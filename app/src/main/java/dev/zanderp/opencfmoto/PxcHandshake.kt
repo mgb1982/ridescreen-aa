@@ -79,6 +79,10 @@ class PxcHandshake(
                 startAppStatusLoop(socket)
                 startTouchFlagProbe(socket)
             }
+            PxcFrame.CMD_CHANNEL_MCU_CTRL,
+            PxcFrame.CMD_CHANNEL_MCU_DATA,
+            PxcFrame.CMD_CHANNEL_MCULITE_CTRL,
+            PxcFrame.CMD_CHANNEL_MCULITE_DATA -> MInstProbe.onChannelSelect(tag, frame, out, log)
             PxcFrame.CMD_CLIENT_INFO -> onClientInfo(tag, frame, out)
             PxcFrame.CMD_QUERY_SPEED -> {
                 log("[$tag] QUERY_SPEED ${frame.payload.asText()} → reply 0x10691")
@@ -109,6 +113,7 @@ class PxcHandshake(
             PxcFrame.CMD_HU_TIME_SYNC -> onHuTimeSync(tag, frame, out)
             PxcFrame.CMD_HU_QUERY_TIME -> onHuQueryTime(tag, frame, out)
             else -> {
+                if (MInstProbe.isMinstFamily(frame.cmd)) MInstProbe.onFrame(tag, frame, log)
                 if (frame.cmd == DashButtons.CMD_SEND_BTN_EVENT) {
                     // Handled on the side; the reply stays the profile's usual cmd+1 ack below.
                     onDashButton?.invoke(String(frame.payload, Charsets.UTF_8))
