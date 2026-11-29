@@ -358,21 +358,30 @@ class PxcHandshake(
                         "looks good, no resync")
                     return
                 }
-                if (ClockLab.dashLooksStuck(slowAfterResync)) {
-                    log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms (≥ ${threshold}ms) — still late after " +
-                        "$slowAfterResync resync(s) in a row this dash boot; the dash looks stuck, not dropping the link " +
-                        "again. Rider: with the bike stopped, lock + unlock (or key off/on) to reboot the dash")
-                    ClockLab.resyncStuck = true
-                    ClockLab.resyncGaveUp = true
-                    ConnectionState.refresh()
-                    return
-                }
-                if (resyncsThisBoot >= MAX_RESYNCS_PER_BOOT) {
-                    log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms (≥ ${threshold}ms) but already resynced " +
-                        "$resyncsThisBoot× this dash boot — giving up (the rider can tap the dash clock to retry)")
-                    ClockLab.resyncGaveUp = true
-                    ConnectionState.refresh()
-                    return
+                // v2.6 cold-boot fallback: a fresh dash boot that still asks late after the SMART
+                // budget gets ONE extra resync before we declare it stuck / give up.
+                val coldBoot = !coldBootExtraResyncUsed && dashInfoAtEpochMs > 0L &&
+                    DashBoot.uptimeNowMs(dashUptimeAtInfoMs, dashInfoAtEpochMs, System.currentTimeMillis()) < COLD_BOOT_UPTIME_MS
+                if (!coldBoot) {
+                    if (ClockLab.dashLooksStuck(slowAfterResync)) {
+                        log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms (≥ ${threshold}ms) — still late after " +
+                            "$slowAfterResync resync(s) in a row this dash boot; the dash looks stuck, not dropping the link " +
+                            "again. Rider: with the bike stopped, lock + unlock (or key off/on) to reboot the dash")
+                        ClockLab.resyncStuck = true
+                        ClockLab.resyncGaveUp = true
+                        ConnectionState.refresh()
+                        return
+                    }
+                    if (resyncsThisBoot >= MAX_RESYNCS_PER_BOOT) {
+                        log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms (≥ ${threshold}ms) but already resynced " +
+                            "$resyncsThisBoot× this dash boot — giving up (the rider can tap the dash clock to retry)")
+                        ClockLab.resyncGaveUp = true
+                        ConnectionState.refresh()
+                        return
+                    }
+                } else {
+                    coldBootExtraResyncUsed = true
+                    log("[RESYNC] smart: fresh dash boot (up ~${DashBoot.fmtSeconds(DashBoot.uptimeNowMs(dashUptimeAtInfoMs, dashInfoAtEpochMs, System.currentTimeMillis()))} < ${COLD_BOOT_UPTIME_MS / 1000}s) — cold-boot fallback, one extra resync")
                 }
                 "smart: QUERY_TIME after ${askedAfterMs}ms (≥ ${threshold}ms) — " +
                     "resync ${resyncsThisBoot + 1}/$MAX_RESYNCS_PER_BOOT"
@@ -579,6 +588,10 @@ class PxcHandshake(
         /** 2.3's SMART threshold; the live value is [ClockLab.smartThresholdMs] (v2.4 test). */
         const val SLOW_QUERY_TIME_MS = 2_000L
         const val MAX_RESYNCS_PER_BOOT = 3
+        /** v2.6 cold-boot fallback: a dash that has been up less than this and still asks late gets
+         *  ONE extra resync past the SMART budget. Field: cold mornings (25-26 Nov 2026, 125X) the 4th
+         *  reconnect set the clock when the first three stayed late. */
+        const val COLD_BOOT_UPTIME_MS = 90_000L
 
         /**
          * Resyncs done in the current dash boot (reset by the CHECK_SN of a new boot, and by a
@@ -586,6 +599,8 @@ class PxcHandshake(
          * no resync at all and could stay at 00:00 — field log 8 Oct 2026).
          */
         @Volatile private var resyncsThisBoot = 0
+        /** True once the cold-boot fallback (extra resync) was spent this dash boot. */
+        @Volatile private var coldBootExtraResyncUsed = false
         /** elapsedRealtime of the last automatic resync drop of this boot (0 = none). */
         @Volatile private var lastResyncAtElapsed = 0L
         /** Bumped on every new dash connection and on a manual Connect: a deferred resync drop checks it. */
@@ -639,6 +654,7 @@ class PxcHandshake(
         val out = socket.getOutputStream()
         checkSnThisSession = true
         resyncsThisBoot = 0
+        coldBootExtraResyncUsed = false
         lastResyncAtElapsed = 0L
         slowAfterResync = 0
         reconnectFromResync = false
