@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RideScreen per iPhone · Mappa e dati sul cruscotto della tua moto</title>
+<meta name="description" content="RideScreen per iPhone disegna mappa, navigazione e dati della tua moto sul suo cruscotto, anche con l'iPhone bloccato. Gratis sull'App Store, con uno sblocco una tantum.">
+<link rel="canonical" href="https://ridescreen.app/it/ios/">
+<link rel="alternate" hreflang="es" href="https://ridescreen.app/ios/"><link rel="alternate" hreflang="ca" href="https://ridescreen.app/ca/ios/"><link rel="alternate" hreflang="en" href="https://ridescreen.app/en/ios/"><link rel="alternate" hreflang="it" href="https://ridescreen.app/it/ios/"><link rel="alternate" hreflang="th" href="https://ridescreen.app/th/ios/"><link rel="alternate" hreflang="x-default" href="https://ridescreen.app/en/ios/">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.png" type="image/png"><link rel="apple-touch-icon" href="../../img/icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ridescreen.app/it/ios/"><meta property="og:title" content="RideScreen per iPhone"><meta property="og:description" content="La mappa e i dati della tua moto sul cruscotto, con l'iPhone bloccato.">
+<meta property="og:image" content="https://ridescreen.app/img/og-ios-en.jpg"><meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#161D18">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"RideScreen","operatingSystem":"iOS 16+","applicationCategory":"NavigationApplication","description":"RideScreen per iPhone disegna mappa, navigazione e dati della tua moto sul suo cruscotto, anche con l'iPhone bloccato. Gratis sull'App Store, con uno sblocco una tantum.","url":"https://ridescreen.app/it/ios/","downloadUrl":"https://apps.apple.com/app/id6837837867","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["es","ca","en","it","th"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
+<style>
+/* Same palette and type as the guides (the app's own): forest green surfaces, brass accent. */
+:root {
+  --bg: #161D18; --surface: #212B24; --surface-2: #2A362E; --fg: #EEF2EA; --muted: #A9B5A6;
+  --accent: #D1A955; --accent-ink: #18211A; --line: #34423A;
+  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
+    --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
+  --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 18px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6.4vw, 62px); line-height: 1.02; letter-spacing: -.01em; }
+h1 span, h2 span { color: var(--accent); }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: 1.08; }
+h3 { font-size: 19px; font-weight: 700; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.muted { color: var(--muted); }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 700; font-size: 18px; white-space: nowrap; flex-shrink: 0; }
+.brand img { width: 34px; height: 34px; border-radius: 50%; }
+.top nav { margin-left: auto; display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: flex-end; }
+.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+.top nav a:hover { color: var(--fg); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-block: 28px 56px; }
+.hero .lede { color: var(--muted); font-size: 19px; margin: 18px 0 26px; max-width: 54ch; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { border: 2px solid var(--line); color: var(--fg); }
+.btn:hover { filter: brightness(1.06); }
+.facts { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.facts.alt { margin-top: 6px; }
+.facts.alt a { color: var(--muted); text-decoration: underline; }
+.hero-media { position: relative; justify-self: center; width: min(360px, 100%); }
+.hero-media .video { border-radius: 26px; border: 3px solid var(--line); aspect-ratio: 9 / 16; object-fit: cover; width: 100%; }
+.hero-media .phone { position: absolute; width: 46%; left: -18%; bottom: -6%; border-radius: 20px; border: 3px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+.badge { position: absolute; right: -10px; top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+
+/* sections */
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+section > .eyebrow { display: block; margin-bottom: 6px; }
+.sub { color: var(--muted); max-width: 62ch; margin: 12px 0 0; }
+
+.bikes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+.chip.main { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.card .ic { font-size: 28px; line-height: 1; }
+.card h3 { margin-top: 12px; }
+.card p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
+.card .tag { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+
+.shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-top: 26px; }
+.shots figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; }
+.shots img { border-radius: 18px; border: 2px solid var(--line); }
+.shots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
+
+.duo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; margin-top: 26px; align-items: center; }
+.duo .dash img { border-radius: 18px; border: 2px solid var(--line); }
+.duo .watch { display: flex; gap: 16px; justify-content: center; }
+.duo .watch img { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 0 6px #2b2b2b, 0 0 0 8px #555; }
+.caption { margin-top: 10px; color: var(--muted); font-size: 15px; text-align: center; }
+
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; padding: 0; list-style: none; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 20px 70px; position: relative; }
+.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--display); display: grid; place-items: center; }
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
+summary { cursor: pointer; font-weight: 700; }
+details p { margin: 10px 0 2px; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding-block: 34px 48px; color: var(--muted); font-size: 14px; }
+footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+footer a { color: var(--fg); }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; gap: 34px; }
+  .hero-media { width: min(300px, 78%); margin-left: 14%; }
+  .duo { grid-template-columns: 1fr; }
+  .top nav { gap: 12px; }
+  .top nav .opt { display: none; }
+}
+.top nav a:has(.flag) { display: inline-flex; align-items: center; }
+.flag { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); display: block; }
+.top nav a:has(.flag):hover .flag { box-shadow: 0 0 0 2px var(--accent); }
+.thanks { margin: 6px 0 0 1.2em; padding: 0; color: var(--muted); columns: 2 220px; }
+.thanks li { margin: 2px 0; break-inside: avoid; }
+
+.ios-note{display:block;margin:0 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-decoration:none;color:var(--fg);font-weight:600;font-size:15px}.ios-note b{color:var(--accent)}
+
+.ios-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:28px 56px}
+.ios-hero h1{font-size:clamp(30px,5vw,50px)}
+.ios-hero .lede{color:var(--muted);font-size:19px;margin:18px 0 26px;max-width:54ch}
+.appstore{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid #6a6a6a;border-radius:14px;padding:10px 22px 10px 16px;text-decoration:none}
+.appstore svg{width:30px;height:30px;fill:#fff}.appstore small{display:block;font-size:12px;line-height:1.1;letter-spacing:.02em}.appstore b{display:block;font-size:23px;line-height:1.1;font-weight:600}
+.shots figure{flex:0 0 230px}
+.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}.cmp th,.cmp td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}.cmp th{background:var(--surface-2)}
+.ios-note{display:block;margin:0 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-decoration:none;color:var(--fg);font-weight:600;font-size:15px}.ios-note b{color:var(--accent)}
+.hero-media .phone-ios{width:min(300px,100%);border-radius:30px;border:3px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+@media(max-width:820px){.ios-hero{grid-template-columns:1fr;gap:34px}.shots figure{flex:0 0 200px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="../"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+    <nav><a href="#funciones" class="opt">Funzioni</a><a href="#compat" class="opt">Compatibilità</a><a href="#empezar" class="opt">Come iniziare</a><a href="../">Android</a><a href="../../ios/" lang="es" hreflang="es" data-lang="es">Español</a><a href="../../ca/ios/" lang="ca" hreflang="ca" data-lang="ca">Català</a><a href="../../en/ios/" lang="en" hreflang="en" data-lang="en">English</a><a href="../../th/ios/" lang="th" hreflang="th" data-lang="th">ไทย</a></nav>
+  </header>
+  <div class="ios-hero">
+    <div>
+      <div class="eyebrow">Per iPhone · iOS 16 o successivo</div>
+      <h1>La mappa e i dati della tua moto sul cruscotto, <span>con l'iPhone bloccato</span></h1>
+      <p class="lede">RideScreen per iPhone disegna mappa, navigazione, velocità e dati del motore sullo schermo della tua moto, e continua a farlo con il telefono in tasca. Cruscotti a tuo gusto, percorsi con record, chiave keyless e molto altro.</p>
+      <div class="cta">
+        <a class="store-badge" href="https://apps.apple.com/app/id6837837867"><img src="../../img/appstore-badge-en.svg" alt="Scarica sull'App Store" width="144" height="48"></a>
+        <a class="btn ghost" href="#empezar">Come iniziare</a>
+      </div>
+      <p class="facts">Gratis: un test di compatibilità con la tua moto · sblocco completo con un unico pagamento, senza abbonamento · senza pubblicità</p>
+    </div>
+    <div class="hero-media"><img class="phone-ios" src="../../img/ios/en-01.webp" alt="Home, con la moto collegata" width="540" height="1174"></div>
+  </div>
+  <section id="capturas"><span class="eyebrow">Schermate</span><h2>Che aspetto ha</h2><div class="shots"><figure><img src="../../img/ios/en-01.webp" alt="Home, con la moto collegata" width="540" height="1174" loading="lazy"><figcaption>Home, con la moto collegata</figcaption></figure><figure><img src="../../img/ios/en-02.webp" alt="Scegli il design del cruscotto" width="540" height="1174" loading="lazy"><figcaption>Scegli il design del cruscotto</figcaption></figure><figure><img src="../../img/ios/en-03.webp" alt="Tutti i tuoi percorsi, salvati" width="540" height="1174" loading="lazy"><figcaption>Tutti i tuoi percorsi, salvati</figcaption></figure><figure><img src="../../img/ios/en-04.webp" alt="Una mappa della velocità di ogni percorso" width="540" height="1174" loading="lazy"><figcaption>Una mappa della velocità di ogni percorso</figcaption></figure><figure><img src="../../img/ios/en-05.webp" alt="La tua moto in mano" width="540" height="1174" loading="lazy"><figcaption>La tua moto in mano</figcaption></figure></div></section>
+  <section id="funciones"><span class="eyebrow">Funzioni</span><h2>Tutto quello che fa <span>sul tuo iPhone</span></h2><div class="grid"><div class="card"><div class="ic">🗺️</div><h3>Mappa con il telefono bloccato</h3><p>Disegna la mappa Apple, la tua posizione, la destinazione e la prossima svolta, e continua a inviarla al cruscotto con l'iPhone in tasca.</p></div><div class="card"><div class="ic">🎛️</div><h3>Dieci design del cruscotto</h3><p>Mappa, clean, LED, analogico, VFD, minimal, cockpit, Pit, Classic e Focus, di giorno, di notte o automatici, con margini regolabili.</p></div><div class="card"><div class="ic">🖼️</div><h3>La tua foto come sfondo</h3><p>Metti una tua foto dietro i dati, con il velo che preferisci, e guarda il risultato prima di partire.</p></div><div class="card"><div class="ic">📍</div><h3>Percorsi e record</h3><p>Registra i tuoi percorsi con il GPS, con mappa di calore, record, trofei e riepiloghi settimanali e annuali.</p></div><div class="card"><div class="ic">🧭</div><h3>Percorsi e GPX</h3><p>Pianifica un percorso, importa o esporta GPX e ricevi istruzioni vocali e ai semafori.</p></div><div class="card"><div class="ic">⚙️</div><h3>Dati del motore (OBD)</h3><p>Con un adattatore ELM327 via Bluetooth o Wi‑Fi: giri, temperatura e tensione sul cruscotto.</p></div><div class="card"><div class="ic">🔑</div><h3>Chiave keyless</h3><p>Blocca, sblocca e apri la sella e il serbatoio dal telefono. Scansiona il QR delle informazioni della moto per configurarla.</p></div><div class="card"><div class="ic">🎬</div><h3>Video del percorso</h3><p>Un tuo video con percorso, velocità e tempo sovrapposti, in diversi stili.</p></div><div class="card"><div class="ic">🔔</div><h3>Widget e Siri</h3><p>Controlla la moto dalla schermata home o a voce, e ricevi avvisi di manutenzione, batteria e caduta.</p></div></div></section>
+  <section id="compat"><span class="eyebrow">Compatibilità</span><h2>Funziona con <span>la mia moto</span>?</h2><p class="sub">Ti serve una moto con un cruscotto TFT che mostri un <b>codice QR</b> per collegare un telefono (MotoPlay / EasyConnect). L'app è testata ogni giorno su una Zontes 125X e funziona anche sulla Zontes 368M (cruscotto JCDZ34). Se la tua mostra quel QR, provala: l'app ti dice se è compatibile.</p></section>
+  <section id="android"><span class="eyebrow">Android o iPhone</span><h2>Due app, <span>una per sistema</span></h2><table class='cmp'><thead><tr><th></th><th>RideScreen AA (Android)</th><th>RideScreen (iPhone)</th></tr></thead><tbody><tr><td>Cosa fa</td><td>Mette Android Auto wireless sul cruscotto: Google Maps, Waze, musica e l'Assistente.</td><td>Disegna la propria immagine sul cruscotto: mappa Apple, navigazione e dati della moto.</td></tr><tr><td>Altre app sul cruscotto</td><td>Sì, quelle di Android Auto.</td><td>No. Solo la sua, per i limiti di iOS.</td></tr><tr><td>Prezzo</td><td>Gratis, open source.</td><td>Gratis, con uno sblocco una tantum sull'App Store.</td></tr></tbody></table><p class="muted" style="margin-top:14px">Hai un telefono Android? <a href="../">RideScreen AA</a> è un'app diversa, gratuita e open source.</p></section>
+  <section id="empezar"><span class="eyebrow">Come iniziare</span><h2>Pronto in <span>cinque minuti</span></h2><ol class="steps"><li><h3>Scaricala</h3><p>Installa RideScreen dall'App Store e apri l'app. Accetta i permessi per Bluetooth, rete locale e fotocamera.</p></li><li><h3>Associa il cruscotto</h3><p>Tocca Connetti e scansiona il QR mostrato dal cruscotto. Poi tocca «Unisciti al Wi‑Fi del cruscotto» e accetta la richiesta di iOS (solo una volta).</p></li><li><h3>Connetti</h3><p>Tocca Connetti. L'immagine appare sul cruscotto e nel frattempo l'app registra il percorso. Dopo si collega da sola.</p></li><li><h3>Opzionale: la chiave</h3><p>Nelle impostazioni PKE, scansiona il QR delle informazioni della moto. Se la centralina non risponde, aggiungi la password Bluetooth dell'app ufficiale.</p></li></ol></section>
+  <section id="faq"><span class="eyebrow">Domande</span><h2>Domande <span>frequenti</span></h2><details><summary>Quanto costa?</summary><p>L'app è gratuita per una cosa: verificare che funzioni con la tua moto. Associa, connetti e il cruscotto mostra «La tua moto è compatibile» con la velocità e l'ora. Per usarla davvero (design, mappa, OBD, chiave, percorsi, itinerari, Siri…) c'è lo sblocco completo: un unico pagamento, senza abbonamento, valido su tutti i tuoi dispositivi con lo stesso Apple ID.</p></details><details><summary>Posso usare Waze o Google Maps sul cruscotto?</summary><p>No. Su iPhone l'app può disegnare solo la propria immagine con il telefono bloccato, e questo avviene con la mappa Apple. Puoi incollare una destinazione da Google Maps e lei la naviga.</p></details><details><summary>La chiave keyless non risponde</summary><p>Se la centralina risponde ma non obbedisce, digita nelle impostazioni PKE la password Bluetooth di 6 caratteri che hai impostato quando hai associato la moto nell'app ufficiale. Lasciala vuota se funziona già.</p></details><details><summary>Quali dati raccoglie?</summary><p>I tuoi percorsi e le impostazioni restano sul tuo iPhone. Non ci sono account né pubblicità. L'invio di dati anonimi è facoltativo e non include mai la tua posizione. È tutto nella <a href="../../en/privacy/">privacy policy</a>.</p></details><details><summary>Qualcosa non funziona</summary><p>Impostazioni → Dati anonimi e problemi → Segnala un problema, oppure scrivi a <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a> indicando la tua moto e cosa è successo.</p></details></section>
+</div>
+<footer><div class="wrap"><div class="links"><a href="../">Home</a><a href="../guide/">Guida di RideScreen AA</a><a href="../../en/privacy/">Privacy</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div><p>RideScreen per iPhone è un'app indipendente: non è ufficiale e non è affiliata ad alcun produttore di moto. Apple, iPhone, App Store e Apple Maps sono marchi di Apple Inc. Usala responsabilmente: occhi sempre sulla strada.</p></div></footer>
+</body>
+</html>
