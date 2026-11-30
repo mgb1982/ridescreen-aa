@@ -4,7 +4,10 @@ name: Pages (guide + fuel prices)
 # Needs Settings → Pages → Source: GitHub Actions.
 on:
   schedule:
-    - cron: '7 * * * *'
+    # Twice an hour (redundant): GitHub's scheduled workflows are best-effort and can be delayed or
+    # skipped under load, and the source (Minetur) itself refreshes every ~30 min. Two runs/hour keeps
+    # the snapshot fresher than a single hourly run that may not fire.
+    - cron: '7,37 * * * *'
   push:
     branches: [main]
     paths: ['site/**', 'scripts/fuel_tiles.py', '.github/workflows/pages.yml']
