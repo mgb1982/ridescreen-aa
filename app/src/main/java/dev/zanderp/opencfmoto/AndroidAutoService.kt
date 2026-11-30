@@ -817,6 +817,9 @@ class AndroidAutoService : Service() {
                 return
             }
             LogBus.log("[AA] session dropped — receiver still listening for reconnect")
+            // Android 16 blocks the self-mode Activity trigger below ("Permission Denial"), so also
+            // re-arm the :5277 head-unit-server dial — the AA 17.4 path that recovers a dropped session.
+            receiver?.redialHeadUnitServer()
             if (BikeLink.takeAaDropRetry()) {
                 LogBus.log("[AA] re-triggering self-mode after handshake drop")
                 try {

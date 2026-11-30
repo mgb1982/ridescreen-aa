@@ -317,6 +317,20 @@ class AaReceiver(
     private fun releaseSession() = synchronized(sessionLock) { sessionStarting = false }
 
     /**
+     * Re-arm the AA 17.4 `:5277` dial after a session drop. Android 16 blocks the self-mode Activity
+     * trigger ("Permission Denial" — see [AaSelfMode]), so the head-unit-server dial is the recovery
+     * that still works once the rider has started it in Android Auto's developer settings.
+     */
+    fun redialHeadUnitServer() {
+        if (!running || transport != null || sessionStarting) return
+        if (dialThread?.isAlive == true) return   // a dial loop is already running
+        log("[AA] re-arming head unit server dial after drop")
+        dialThread = thread(name = "aa-dial-hu", isDaemon = true) {
+            try { dialHeadunitServerLoop() } catch (_: InterruptedException) {}
+        }
+    }
+
+    /**
      * AA 17.4+ fallback: connect OUT to Android Auto's head unit server instead of waiting for
      * gearhead to connect IN. The AAP roles do not change — we are still the head unit, exactly
      * as on an inbound :5288 socket — only the TCP direction flips, so [handleConnection] runs
