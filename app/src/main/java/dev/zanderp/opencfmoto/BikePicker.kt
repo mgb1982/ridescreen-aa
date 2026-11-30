@@ -24,6 +24,10 @@ object BikePicker {
         Z368G("Zontes 368G", "368"),
         Z368K("Zontes 368K", "368"),
         Z368E("Zontes 368E", "368"),
+        // 703 series: the 703F shares the 368's channel 21334 and 1024×425 panel (confirmed 23 Oct 2026).
+        // The 703R/RR is reported working but its panel is unmeasured, so it stays on automatic.
+        Z703F("Zontes 703F", "368"),
+        Z703R("Zontes 703R", null),
         OTHER("", null),
     }
 
