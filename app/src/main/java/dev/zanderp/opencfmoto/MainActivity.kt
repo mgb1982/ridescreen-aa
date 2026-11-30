@@ -75,10 +75,10 @@ class MainActivity : AppCompatActivity() {
         val qr = QrData.parse(raw)
         if (qr == null) {
             val hint = QrData.parseFailureHint(raw)
-            log("QR parse FAILED — missing ssid/pwd?" + (hint?.let { " ($it)" } ?: ""))
+            log("QR parse FAILED — missing ssid/pwd?" + (hint?.let { " (@${resources.getResourceEntryName(it)})" } ?: ""))
             Toast.makeText(
                 this,
-                hint ?: getString(R.string.main_invalid_qr),
+                getString(hint ?: R.string.main_invalid_qr),
                 Toast.LENGTH_LONG,
             ).show()
             return@registerForActivityResult

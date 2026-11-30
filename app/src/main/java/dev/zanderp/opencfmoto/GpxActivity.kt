@@ -76,50 +76,73 @@ class GpxActivity : AppCompatActivity() {
             )
         } catch (_: Exception) { }
         val name = queryDisplayName(uri) ?: "track.gpx"
-        val dest = File(cacheDir, "gpx-import-${System.currentTimeMillis()}.gpx")
-        contentResolver.openInputStream(uri)?.use { input ->
-            FileOutputStream(dest).use { output -> input.copyTo(output) }
-        } ?: run {
-            Toast.makeText(this, "Could not read file", Toast.LENGTH_SHORT).show()
-            return@registerForActivityResult
-        }
-        val track = runCatching { GpxParser.parse(dest) }.getOrElse {
-            Toast.makeText(this, "Invalid GPX: ${it.message}", Toast.LENGTH_LONG).show()
-            dest.delete()
-            return@registerForActivityResult
-        }
-        if (track.points.isEmpty() && track.waypoints.isEmpty()) {
-            Toast.makeText(this, "GPX has no track points or waypoints", Toast.LENGTH_LONG).show()
-            dest.delete()
-            return@registerForActivityResult
-        }
-        cachedFile = dest
-        parsed = track
-        displayName = track.name.ifBlank { name }
-        offlineReady = false
-        val nav = GpxNav(track)
-        fileLabel.text = buildString {
-            append(displayName)
-            append("  ·  ${track.points.size} pts · ${track.waypoints.size} wpt")
-            if (nav.totalM > 0) {
-                append(" · ").append(GpxNav.formatDistance(nav.totalM, MapPrefs.units(this@GpxActivity)))
+        progressBar.isVisible = true
+        progressLabel.text = "Loading GPX…"
+        // Import (copy + regex parse + nav) is slow for big tracks: run it off the main thread so a
+        // large GPX cannot ANR the UI (Play report 6ce5b37e). UI state is posted back to the main thread.
+        kotlin.concurrent.thread(name = "gpx-import", isDaemon = true) {
+            val dest = File(cacheDir, "gpx-import-${System.currentTimeMillis()}.gpx")
+            val read = try {
+                contentResolver.openInputStream(uri)?.use { input ->
+                    FileOutputStream(dest).use { output -> input.copyTo(output) }
+                } != null
+            } catch (_: Exception) {
+                false
+            }
+            if (!read) {
+                dest.delete()
+                runOnUiThread {
+                    progressBar.isVisible = false
+                    Toast.makeText(this, "Could not read file", Toast.LENGTH_SHORT).show()
+                }
+                return@thread
+            }
+            val track = runCatching { GpxParser.parse(dest) }.getOrElse {
+                dest.delete()
+                runOnUiThread {
+                    progressBar.isVisible = false
+                    Toast.makeText(this, "Invalid GPX: ${it.message}", Toast.LENGTH_LONG).show()
+                }
+                return@thread
+            }
+            if (track.points.isEmpty() && track.waypoints.isEmpty()) {
+                dest.delete()
+                runOnUiThread {
+                    progressBar.isVisible = false
+                    Toast.makeText(this, "GPX has no track points or waypoints", Toast.LENGTH_LONG).show()
+                }
+                return@thread
+            }
+            val nav = GpxNav(track)
+            runOnUiThread {
+                cachedFile = dest
+                parsed = track
+                displayName = track.name.ifBlank { name }
+                offlineReady = false
+                fileLabel.text = buildString {
+                    append(displayName)
+                    append("  ·  ${track.points.size} pts · ${track.waypoints.size} wpt")
+                    if (nav.totalM > 0) {
+                        append(" · ").append(GpxNav.formatDistance(nav.totalM, MapPrefs.units(this@GpxActivity)))
+                    }
+                }
+                projectBtn.isEnabled = true
+                findViewById<MaterialButton>(R.id.gpx_open_map).isEnabled = true
+                offlineBtn.isEnabled = track.points.isNotEmpty()
+                corridorBtn.isEnabled = track.points.isNotEmpty()
+                offlineTrackBtn.isEnabled = track.points.isNotEmpty() && !offlineBusy
+                corridorPois = emptyList()
+                progressLabel.text = "GPX ready — Open on map, or Project to bike when connected."
+                progressBar.isVisible = false
+                MapPlaces.pushHistory(
+                    this,
+                    MapPlace(displayName, track.points.first().lat, track.points.first().lon, "gpx", "GPX track"),
+                )
+                refreshLists()
+                LogBus.log("→ GPX loaded: $displayName (${track.points.size} points)")
+                Toast.makeText(this, "GPX loaded — tap Open GPX on map", Toast.LENGTH_LONG).show()
             }
         }
-        projectBtn.isEnabled = true
-        findViewById<MaterialButton>(R.id.gpx_open_map).isEnabled = true
-        offlineBtn.isEnabled = track.points.isNotEmpty()
-        corridorBtn.isEnabled = track.points.isNotEmpty()
-        offlineTrackBtn.isEnabled = track.points.isNotEmpty() && !offlineBusy
-        corridorPois = emptyList()
-        progressLabel.text = "GPX ready — Open on map, or Project to bike when connected."
-        progressBar.isVisible = false
-        MapPlaces.pushHistory(
-            this,
-            MapPlace(displayName, track.points.first().lat, track.points.first().lon, "gpx", "GPX track"),
-        )
-        refreshLists()
-        LogBus.log("→ GPX loaded: $displayName (${track.points.size} points)")
-        Toast.makeText(this, "GPX loaded — tap Open GPX on map", Toast.LENGTH_LONG).show()
     }
 
     private val importMapLauncher = registerForActivityResult(

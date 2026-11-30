@@ -561,6 +561,13 @@ class SetupActivity : AppCompatActivity() {
         AppSettings.setClockLabQuery(this, mode)
         refreshOptions()
         Toast.makeText(this, "QUERY_TIME: ${mode.id}", Toast.LENGTH_SHORT).show()
+        if (mode == ClockQueryMode.STANDARD) {
+            Toast.makeText(
+                this,
+                "Standard puede poner el reloj a 0:00 en Voge/QJ/X-Cape — solo pruebas",
+                Toast.LENGTH_LONG,
+            ).show()
+        }
     }
 
     private fun setClockLabTimeSync(mode: ClockTimeSyncMode) {

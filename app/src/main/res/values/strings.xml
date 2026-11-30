@@ -556,6 +556,14 @@
     <string name="main_no_bike_paired">No bike paired yet — tap Connect to scan the dash QR</string>
     <string name="main_paired">%1$s saved · tap Connect</string>
     <string name="main_invalid_qr">Invalid QR</string>
+    <string name="qr_hint_keyless">That is the keyless (PKE) pairing QR, not screen mirroring — put the dash on its mirroring screen (screen 3 on the 125X) and scan that QR</string>
+    <string name="qr_hint_morini_no_wifi">Moto Morini QR has no Wifi= field — open the phone-link / MotoFun QR on the dash</string>
+    <string name="qr_hint_bike_info">That QR is bike info (color/VIN), not Wi-Fi pairing — open MotoPlay / EasyConnect / MotoFun QR</string>
+    <string name="qr_hint_carbit_download">That is the Carbit app-download QR, not pairing — open MotoPlay / EasyConnect so the Wi-Fi QR (SSID + password) stays on screen</string>
+    <string name="qr_hint_hotspot">This dash joins your phone hotspot — turn on Android hotspot with the SSID/password shown on the dash, then Connect</string>
+    <string name="qr_hint_carbit_id">Carbit ID QR — enable Android hotspot with the SSID/password on the dash, then Connect</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — need the SoftAP pairing QR (SSID+password on the dash, or g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garage → enter SSID/pwd if the QR is only “download KOVE APP”</string>
+    <string name="qr_hint_url_no_wifi">URL QR without ssid/pwd — need the dash pairing QR (Carbit / EasyConnect / MotoFun / Thinkerride SoftAP), or enable phone hotspot if the dash asks for it</string>
     <string name="main_phone_hotspot_hint">Turn on Android hotspot with the SSID and password shown on the dash, then wait — the bike joins your phone</string>
     <string name="main_phone_hotspot_status">Waiting for bike on phone hotspot…</string>
     <string name="main_phone_hotspot_no_iface">No phone hotspot found — enable Android hotspot with the dash SSID/password, then Connect again</string>
