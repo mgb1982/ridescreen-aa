@@ -556,6 +556,14 @@
     <string name="main_no_bike_paired">Encara no hi ha cap moto aparellada: toqueu Connecta per escanejar el QR del quadre</string>
     <string name="main_paired">%1$s desada · toca Connecta</string>
     <string name="main_invalid_qr">QR no vàlid</string>
+    <string name="qr_hint_keyless">És el QR d\'emparellament de la clau (PKE), no el de mirroring — posa el quadre a la pantalla de mirroring (pantalla 3 a la 125X) i escaneja aquest QR</string>
+    <string name="qr_hint_morini_no_wifi">El QR de Moto Morini no porta Wifi= — obre el QR d\'enllaç de mòbil / MotoFun al quadre</string>
+    <string name="qr_hint_bike_info">Aquest QR és informació de la moto (color/VIN), no d\'emparellament Wi-Fi — obre el QR de MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Aquest és el QR de baixada de l\'app de Carbit, no el d\'emparellament — obre MotoPlay / EasyConnect perquè el QR Wi-Fi (SSID + contrasenya) es quedi en pantalla</string>
+    <string name="qr_hint_hotspot">Aquest quadre es connecta al punt d\'accés del mòbil — activa el punt d\'accés d\'Android amb l\'SSID/contrasenya que mostra el quadre i prem Connecta</string>
+    <string name="qr_hint_carbit_id">QR d\'ID de Carbit — activa el punt d\'accés d\'Android amb l\'SSID/contrasenya del quadre i prem Connecta</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — et cal el QR d\'emparellament SoftAP (SSID+contrasenya al quadre, o g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garatge → introdueix SSID/contrasenya si el QR només diu «download KOVE APP»</string>
+    <string name="qr_hint_url_no_wifi">URL sense SSID/contrasenya — et cal el QR d\'emparellament del quadre (SoftAP de Carbit / EasyConnect / MotoFun / Thinkerride), o activa el punt d\'accés del mòbil si el quadre ho demana</string>
     <string name="main_phone_hotspot_hint">Activa el punt d\'accés d\'Android amb l\'SSID i la contrasenya que es mostren al quadre de comandament i espera: la moto es connectarà al teu telèfon</string>
     <string name="main_phone_hotspot_status">Esperant la moto al punt d\'accés del telèfon…</string>
     <string name="main_phone_hotspot_no_iface">No s\'ha trobat cap punt d\'accés del telèfon — activa el punt d\'accés d\'Android amb l\'SSID i la contrasenya del quadre i torna a prémer Connecta</string>

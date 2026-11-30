@@ -263,35 +263,30 @@ data class QrData(
         fun loggableRaw(raw: String): String =
             if (isKeylessPairingQr(raw)) "keyless pairing QR (${raw.trim().split(';').size} fields, not logged)" else raw
 
-        fun parseFailureHint(raw: String): String? {
+        /** Localized hint resource for a QR that is not the dash pairing QR, or null when unknown. */
+        fun parseFailureHint(raw: String): Int? {
             val t = raw.trim()
-            when {
-                isKeylessPairingQr(t) ->
-                    return "that is the keyless (PKE) pairing QR, not screen mirroring — put the dash on its mirroring screen (screen 3 on the 125X) and scan that QR"
+            return when {
+                isKeylessPairingQr(t) -> R.string.qr_hint_keyless
                 t.contains("motomorini.com", ignoreCase = true) &&
-                    !t.contains("Wifi=", ignoreCase = true) ->
-                    return "Moto Morini QR has no Wifi= field — open the phone-link / MotoFun QR on the dash"
+                    !t.contains("Wifi=", ignoreCase = true) -> R.string.qr_hint_morini_no_wifi
                 Regex("""(?i)^code:.*engine:.*vin:""").containsMatchIn(t) ||
                     t.contains("color:", ignoreCase = true) && t.contains("vin:", ignoreCase = true) ->
-                    return "that QR is bike info (color/VIN), not Wi‑Fi pairing — open MotoPlay / EasyConnect / MotoFun QR"
+                    R.string.qr_hint_bike_info
                 t.contains("carbit.com", ignoreCase = true) &&
-                    t.contains("downsdk", ignoreCase = true) ->
-                    return "that is the Carbit app-download QR, not pairing — open MotoPlay / EasyConnect so the Wi-Fi QR (SSID + password) stays on screen"
+                    t.contains("downsdk", ignoreCase = true) -> R.string.qr_hint_carbit_download
                 t.contains("carbit.com", ignoreCase = true) &&
                     !t.contains("ssid=", ignoreCase = true) &&
                     (t.contains("action=128", ignoreCase = true) || t.contains("bm=", ignoreCase = true)) ->
-                    return "this dash joins your phone hotspot — turn on Android hotspot with the SSID/password shown on the dash, then Connect"
-                Regex("""(?i)^CARBIT[0-9A-F]{12}$""").containsMatchIn(t) ->
-                    return "Carbit ID QR — enable Android hotspot with the SSID/password on the dash, then Connect"
+                    R.string.qr_hint_hotspot
+                Regex("""(?i)^CARBIT[0-9A-F]{12}$""").containsMatchIn(t) -> R.string.qr_hint_carbit_id
                 t.contains("thinkerride.com", ignoreCase = true) ||
                     t.contains("kove", ignoreCase = true) && t.contains("download", ignoreCase = true) ||
-                    t.contains("KOVE APP", ignoreCase = true) ->
-                    return "Kove/Thinkerride — need the SoftAP pairing QR (SSID+password on the dash, or g.thinkerride.com?SSID&PWD&ap=1). Garage → enter SSID/pwd if the QR is only “download KOVE APP”"
+                    t.contains("KOVE APP", ignoreCase = true) -> R.string.qr_hint_kove
                 t.startsWith("http", ignoreCase = true) &&
                     !t.contains("ssid=", ignoreCase = true) &&
-                    !t.contains("Wifi=", ignoreCase = true) ->
-                    return "URL QR without ssid/pwd — need the dash pairing QR (Carbit / EasyConnect / MotoFun / Thinkerride SoftAP), or enable phone hotspot if the dash asks for it"
-                else -> return null
+                    !t.contains("Wifi=", ignoreCase = true) -> R.string.qr_hint_url_no_wifi
+                else -> null
             }
         }
 

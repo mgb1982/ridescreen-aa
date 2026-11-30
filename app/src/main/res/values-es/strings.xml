@@ -513,6 +513,14 @@
     <string name="main_no_bike_paired">Aún no hay ninguna moto emparejada: toca Conectar para escanear el QR del tablero</string>
     <string name="main_paired">%1$s guardada · toca Conectar</string>
     <string name="main_invalid_qr">QR no válido</string>
+    <string name="qr_hint_keyless">Es el QR de emparejamiento de la llave (PKE), no el de mirroring — pon el cuadro en su pantalla de mirroring (pantalla 3 en la 125X) y escanea ese QR</string>
+    <string name="qr_hint_morini_no_wifi">El QR de Moto Morini no trae Wifi= — abre el QR de enlace de móvil / MotoFun en el cuadro</string>
+    <string name="qr_hint_bike_info">Ese QR es información de la moto (color/VIN), no de emparejamiento Wi-Fi — abre el QR de MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Ese es el QR de descarga de la app de Carbit, no el de emparejamiento — abre MotoPlay / EasyConnect para que el QR Wi-Fi (SSID + contraseña) se quede en pantalla</string>
+    <string name="qr_hint_hotspot">Este cuadro se conecta al punto de acceso del móvil — activa el punto de acceso de Android con el SSID/contraseña que muestra el cuadro y pulsa Conectar</string>
+    <string name="qr_hint_carbit_id">QR de ID de Carbit — activa el punto de acceso de Android con el SSID/contraseña del cuadro y pulsa Conectar</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — necesitas el QR de emparejamiento SoftAP (SSID+contraseña en el cuadro, o g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garaje → introduce SSID/contraseña si el QR solo dice «download KOVE APP»</string>
+    <string name="qr_hint_url_no_wifi">URL sin SSID/contraseña — necesitas el QR de emparejamiento del cuadro (SoftAP de Carbit / EasyConnect / MotoFun / Thinkerride), o activa el punto de acceso del móvil si el cuadro lo pide</string>
     <string name="main_phone_hotspot_hint">Enciende el punto de acceso de Android con el SSID y la contraseña que muestra el tablero y espera: la moto se conecta a tu teléfono</string>
     <string name="main_phone_hotspot_status">Esperando a la moto en el punto de acceso del teléfono…</string>
     <string name="main_phone_hotspot_no_iface">No se encontró el punto de acceso del teléfono: actívalo en Android con el SSID y la contraseña del tablero y vuelve a Conectar</string>
