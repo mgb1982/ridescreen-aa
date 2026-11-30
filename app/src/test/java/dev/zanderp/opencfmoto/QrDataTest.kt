@@ -42,7 +42,7 @@ class QrDataTest {
         assertNull(QrData.parse("code:&engine:&vin:&color:Fuji White"))
         val hint = QrData.parseFailureHint("code:&engine:&vin:&color:Fuji White")
         assertNotNull(hint)
-        assertTrue(hint!!.contains("bike info", ignoreCase = true))
+        assertEquals(R.string.qr_hint_bike_info, hint!!)
     }
 
     @Test
@@ -109,6 +109,6 @@ class QrDataTest {
         assertNull(QrData.parse("http://g.thinkerride.com?ap=1"))
         val hint = QrData.parseFailureHint("http://g.thinkerride.com/download")
         assertNotNull(hint)
-        assertTrue(hint!!.contains("Thinkerride", ignoreCase = true) || hint.contains("Kove", ignoreCase = true))
+        assertEquals(R.string.qr_hint_kove, hint!!)
     }
 }
