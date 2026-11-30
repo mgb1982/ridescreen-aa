@@ -43,7 +43,7 @@ export default {
       if (request.method === "POST" && url.pathname === "/v1/apple") {
         // App Store Server Notifications (iOS purchases) → Telegram.
         return await handleApple(request, env, {
-          notify: async (html) => { if (await alertBudget(env)) await tgSend(env, html); },
+          notify: async (html) => { if (await alertBudget(env, "alerts:apple")) await tgSend(env, html); },
           firstTime: async (uuid) => {
             // Apple retries until it gets a 200: remember the id for the day (the weekly cleanup drops it).
             const day = Math.floor(Date.now() / 86_400_000);
@@ -106,6 +106,7 @@ async function ingest(request, env, ctx) {
   const version = clip(b.version, 40);
   const versionCode = toInt(b.versionCode);
   const sdk = toInt(b.androidSdk);
+  const platform = b.platform === "ios" ? "ios" : "android";
   const locale = clip(b.locale, 20);
   // null when an older build doesn't send them: keep what we already know about this install.
   const device = b.device ? clip(b.device, 60) : null;
@@ -160,21 +161,22 @@ async function ingest(request, env, ctx) {
   if (fp) {
     const row = await env.DB.prepare("SELECT count FROM fingerprints WHERE id = ?").bind(fp.id).first();
     const n = row ? row.count : 1;
-    if (n === 1 || REALERT_AT.has(n)) ctx.waitUntil(alert(env, type, fp, n, version, sdk, payload));
+    if (n === 1 || REALERT_AT.has(n)) ctx.waitUntil(alert(env, type, fp, n, version, sdk, platform, payload));
   }
   if (isNew && type === "ping") ctx.waitUntil(newInstallNote(env, version));
   return text("ok");
 }
 
-async function alert(env, type, fp, n, version, sdk, payload) {
+async function alert(env, type, fp, n, version, sdk, platform, payload) {
   if (!(await alertBudget(env))) return;
   const icon = type === "crash" ? "💥" : "⚠️";
   const head = n === 1
     ? `${icon} <b>${type === "crash" ? "Cierre inesperado nuevo" : "Error nuevo"}</b>`
     : `${icon} <b>Se repite</b> (${n} veces)`;
+  const os = platform === "ios" ? "iOS" : `Android API ${sdk}`;
   const msg =
     `${head}\n<code>${esc(fp.title)}</code>\n` +
-    `v${esc(version)} · Android API ${sdk}\n` +
+    `v${esc(version)} · ${os}\n` +
     `id <code>${fp.id}</code> — /ver_${fp.id}` +
     (n === 1 ? `\n\n<pre>${esc(payload.slice(0, 2500))}</pre>` : "");
   await tgSend(env, msg);
@@ -191,10 +193,10 @@ async function newInstallNote(env) {
   await tgSend(env, `🏍 Nueva instalación activa (total: ${t ? t.n : "?"})`, true);
 }
 
-async function alertBudget(env) {
+async function alertBudget(env, key = "alerts") {
   const r = await env.DB.prepare(
-    "INSERT INTO rate (key, bucket, n) VALUES ('alerts', ?, 1) ON CONFLICT(key, bucket) DO UPDATE SET n = n + 1 RETURNING n"
-  ).bind(hourBucket(Date.now())).first();
+    "INSERT INTO rate (key, bucket, n) VALUES (?, ?, 1) ON CONFLICT(key, bucket) DO UPDATE SET n = n + 1 RETURNING n"
+  ).bind(key, hourBucket(Date.now())).first();
   return !r || r.n <= MAX_ALERTS_PER_HOUR;
 }
 
