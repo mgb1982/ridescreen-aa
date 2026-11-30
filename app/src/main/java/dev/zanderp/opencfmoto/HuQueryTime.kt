@@ -47,14 +47,14 @@ internal object HuQueryTime {
     }
 
     /**
-     * Default answer for every dash that is not a Zontes clock-fix channel (v2.5).
+     * Opt-in "Standard" tester knob (Clock lab) — **NOT the default**. The default for a channel that
+     * is not a Zontes clock-fix channel is an EMPTY 0x10451 (see [PxcHandshake.onHuQueryTime]).
      *
-     * We used to answer these with an EMPTY 0x10451. A rider's Voge log (MOTO-HUB, Aug 2026: one 0x10450
-     * after the handshake, no 0x10600 in five days) shows what that does: the only clock question the dash
-     * ever asks gets no clock, so it never learns the time. 2.0.11/2.0.12 sent `time` + `dateTime` to all
-     * and Griffin / X-Cape / Voge / QJ jumped hours; this body follows what MOTO-HUB ships instead:
-     * `time` (epoch ms), `currentTime` (epoch + local offset) and `currentTimeZone`, and `dateTime` ONLY
-     * when the dash itself advertised `supportSyncCorrectTime` (Carbit does the same).
+     * History: 2.0.11/2.0.12 sent `time` + `dateTime` to every HU and Griffin / X-Cape / Voge / QJ
+     * jumped hours, so 2.0.13 empty-acked again. This body follows what MOTO-HUB ships instead —
+     * `time` (epoch ms), `currentTime` (epoch + local offset), `currentTimeZone`, and `dateTime` ONLY
+     * when the dash advertised `supportSyncCorrectTime`. It is still **not safe everywhere**: a Voge
+     * (channel 37501) report resets to 0:00 with it, so keep it a tester-only option.
      */
     fun standard(
         channel: String?,
