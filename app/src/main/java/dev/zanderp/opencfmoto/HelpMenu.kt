@@ -5,7 +5,12 @@ package dev.zanderp.opencfmoto
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.graphics.Typeface
 import android.net.Uri
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
 import android.widget.Toast
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
@@ -56,7 +61,7 @@ object HelpMenu {
  */
 object WhatsNew {
     /** Bump together with whats_new_body / whats_new_title for the next feature release. */
-    private const val RELEASE = "2.5"
+    private const val RELEASE = "2.5.1"
     private const val PREFS = "whats_new"
     private const val KEY_SEEN = "seen"
 
@@ -76,9 +81,45 @@ object WhatsNew {
 
     fun show(activity: Activity) {
         if (activity.isFinishing || activity.isDestroyed) return
+        val density = activity.resources.displayMetrics.density
+        fun dp(v: Int) = (v * density).toInt()
+
+        // 2.5.1 news (expanded), then the 2.5 news collapsed behind a tap-to-expand header.
+        val body = TextView(activity).apply {
+            text = activity.getString(R.string.whats_new_body)
+            textSize = 15f
+            setLineSpacing(0f, 1.15f)
+        }
+        val header = TextView(activity).apply {
+            text = "▸ " + activity.getString(R.string.whats_new_title_25)
+            textSize = 15f
+            setTypeface(null, Typeface.BOLD)
+            setPadding(0, dp(16), 0, 0)
+        }
+        val old = TextView(activity).apply {
+            text = activity.getString(R.string.whats_new_body_25)
+            textSize = 14f
+            setLineSpacing(0f, 1.15f)
+            visibility = View.GONE
+        }
+        header.setOnClickListener {
+            val expand = old.visibility == View.GONE
+            old.visibility = if (expand) View.VISIBLE else View.GONE
+            header.text = (if (expand) "▾ " else "▸ ") + activity.getString(R.string.whats_new_title_25)
+        }
+
+        val content = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(8), dp(16), 0)
+            addView(body)
+            addView(header)
+            addView(old)
+        }
+        val scroll = ScrollView(activity).apply { addView(content) }
+
         MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.whats_new_title)
-            .setMessage(R.string.whats_new_body)
+            .setView(scroll)
             .setPositiveButton(R.string.whats_new_ok, null)
             // v2.5: a quiet second button; the sheet only shows once per release.
             .setNeutralButton(R.string.help_support) { _, _ -> Support.open(activity) }

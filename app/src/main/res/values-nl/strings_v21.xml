@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trips_logging_off">Ritregistratie staat uit: nieuwe ritten worden niet opgeslagen (en niet geteld voor records, trofeeën of onderhoud).</string>
     <string name="trips_logging_enable">Inschakelen</string>
@@ -38,9 +38,9 @@
     <string name="parked_add_photo">📸 Foto toevoegen</string>
     <string name="parked_retake_photo">📸 Foto opnieuw maken</string>
     <string name="parked_delete">🗑️ Deze plek vergeten</string>
-    <string name="whats_new_title">Nieuw in v2.5</string>
+    <string name="whats_new_title_25">Nieuw in v2.5</string>
     <string name="whats_new_ok">Begrepen</string>
-    <string name="whats_new_body">📊 Jouw dashboard, op jouw manier: 9 nieuwe ontwerpen, een accentkleur, je eigen achtergrondfoto en gesplitst scherm Android Auto + gegevens.\n\n⏱️ 0–60- en 0–100-km/u-timer met aftellen op het dashboard.\n\n🏍️ Je rit wordt opgenomen, ook met je telefoon in je zak. Hellingshoek, G-krachten en hartslag in dashboards en video\'s, en een nieuwe HUD-videostijl.\n\n⌚ Vergrendel de motor vanaf je horloge en werk de horloge-app bij vanaf je telefoon.\n\n🔌 OBD: de kilometerstand van de motor en het gas herschaald tot 100 %.\n\n🏠 Nieuwe menu\'s: Start, Ritten, Motor en Instellingen (Help staat nu in Instellingen).\n\n☕ RideScreen AA is gratis, zonder advertenties en wordt door één persoon gemaakt met jullie hulp. Rijdt het met je mee? Dan kun je het hieronder steunen.</string>
+    <string name="whats_new_body_25">📊 Jouw dashboard, op jouw manier: 9 nieuwe ontwerpen, een accentkleur, je eigen achtergrondfoto en gesplitst scherm Android Auto + gegevens.\n\n⏱️ 0–60- en 0–100-km/u-timer met aftellen op het dashboard.\n\n🏍️ Je rit wordt opgenomen, ook met je telefoon in je zak. Hellingshoek, G-krachten en hartslag in dashboards en video\'s, en een nieuwe HUD-videostijl.\n\n⌚ Vergrendel de motor vanaf je horloge en werk de horloge-app bij vanaf je telefoon.\n\n🔌 OBD: de kilometerstand van de motor en het gas herschaald tot 100 %.\n\n🏠 Nieuwe menu\'s: Start, Ritten, Motor en Instellingen (Help staat nu in Instellingen).\n\n☕ RideScreen AA is gratis, zonder advertenties en wordt door één persoon gemaakt met jullie hulp. Rijdt het met je mee? Dan kun je het hieronder steunen.</string>
     <string name="park_photo_need_camera">Sta de camera toe om de parkeerfoto te maken</string>
     <string name="fit_open">🎯 Het scherm op het dashboard passen (live)</string>
     <string name="fit_open_hint">Pijltjes op de telefoon, resultaat live op de motor. Verbind eerst om het op het dashboard te zien.</string>

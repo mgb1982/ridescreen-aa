@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trips_logging_off">Sürüş kaydı kapalı: yeni sürüşler kaydedilmez (rekorlara, başarımlara ve bakıma da sayılmaz).</string>
     <string name="trips_logging_enable">Aç</string>
@@ -38,9 +38,9 @@
     <string name="parked_add_photo">📸 Fotoğraf ekle</string>
     <string name="parked_retake_photo">📸 Fotoğrafı yeniden çek</string>
     <string name="parked_delete">🗑️ Bu yeri unut</string>
-    <string name="whats_new_title">v2.5\'teki yenilikler</string>
+    <string name="whats_new_title_25">v2.5\'teki yenilikler</string>
     <string name="whats_new_ok">Anlaşıldı</string>
-    <string name="whats_new_body">📊 Göstergen, istediğin gibi: 9 yeni tasarım, vurgu rengi, kendi arka plan fotoğrafın ve Android Auto + veri bölünmüş ekranı.\n\n⏱️ Göstergede geri sayımlı 0–60 ve 0–100 km/s ölçümü.\n\n🏍️ Telefon cebindeyken bile sürüş kaydedilir. Yatış açısı, G kuvvetleri ve nabız dashboard\'larda ve videolarda; ayrıca yeni HUD video stili.\n\n⌚ Motosikleti saatten kilitle ve saat uygulamasını telefondan güncelle.\n\n🔌 OBD: motosikletin kilometresi ve %100\'e ulaşacak şekilde yeniden ölçeklenen gaz.\n\n🏠 Yeni menüler: Ana sayfa, Sürüşler, Motosiklet ve Ayarlar (Yardım artık Ayarlar\'da).\n\n☕ RideScreen AA ücretsiz, reklamsız ve sizin yardımınızla tek bir kişi tarafından yapılıyor. Sana eşlik ediyorsa aşağıdan destek olabilirsin.</string>
+    <string name="whats_new_body_25">📊 Göstergen, istediğin gibi: 9 yeni tasarım, vurgu rengi, kendi arka plan fotoğrafın ve Android Auto + veri bölünmüş ekranı.\n\n⏱️ Göstergede geri sayımlı 0–60 ve 0–100 km/s ölçümü.\n\n🏍️ Telefon cebindeyken bile sürüş kaydedilir. Yatış açısı, G kuvvetleri ve nabız dashboard\'larda ve videolarda; ayrıca yeni HUD video stili.\n\n⌚ Motosikleti saatten kilitle ve saat uygulamasını telefondan güncelle.\n\n🔌 OBD: motosikletin kilometresi ve %100\'e ulaşacak şekilde yeniden ölçeklenen gaz.\n\n🏠 Yeni menüler: Ana sayfa, Sürüşler, Motosiklet ve Ayarlar (Yardım artık Ayarlar\'da).\n\n☕ RideScreen AA ücretsiz, reklamsız ve sizin yardımınızla tek bir kişi tarafından yapılıyor. Sana eşlik ediyorsa aşağıdan destek olabilirsin.</string>
     <string name="park_photo_need_camera">Park fotoğrafını çekmek için kameraya izin ver</string>
     <string name="fit_open">🎯 Ekranı göstergeye uyarla (canlı)</string>
     <string name="fit_open_hint">Oklar telefonda, sonuç motorda canlı görünür. Ekranda görmek için önce bağlan.</string>

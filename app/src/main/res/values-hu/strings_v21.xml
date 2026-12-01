@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trips_logging_off">Az útnaplózás ki van kapcsolva: az új utak nem mentődnek el (és nem számítanak a rekordokba, trófeákba vagy karbantartásba).</string>
     <string name="trips_logging_enable">Bekapcsolás</string>
@@ -38,9 +38,9 @@
     <string name="parked_add_photo">📸 Fotó hozzáadása</string>
     <string name="parked_retake_photo">📸 Fotó újrakészítése</string>
     <string name="parked_delete">🗑️ Parkolóhely elfelejtése</string>
-    <string name="whats_new_title">A v2.5 újdonságai</string>
+    <string name="whats_new_title_25">A v2.5 újdonságai</string>
     <string name="whats_new_ok">Értem</string>
-    <string name="whats_new_body">📊 A műszerfalad, ahogy szeretnéd: 9 új kinézet, kiemelőszín, saját háttérfotó és osztott képernyő Android Auto + adatok.\n\n⏱️ 0–60 és 0–100 km/h időmérő visszaszámlálással a műszerfalon.\n\n🏍️ Az út akkor is rögzül, ha a telefon a zsebedben van. Dőlésszög, G-erők és pulzus a dashboardokon és a videókban, és új HUD videóstílus.\n\n⌚ Zárd le a motort az óráról, és frissítsd az óra alkalmazását a telefonról.\n\n🔌 OBD: a motor kilométeróra-állása és a gáz 100 %-ra skálázva.\n\n🏠 Új menük: Kezdőlap, Utak, Motor és Beállítások (a Súgó most a Beállításokban van).\n\n☕ A RideScreen AA ingyenes, reklámmentes, és egyetlen ember készíti a ti segítségetekkel. Ha veled tart, alább támogathatod.</string>
+    <string name="whats_new_body_25">📊 A műszerfalad, ahogy szeretnéd: 9 új kinézet, kiemelőszín, saját háttérfotó és osztott képernyő Android Auto + adatok.\n\n⏱️ 0–60 és 0–100 km/h időmérő visszaszámlálással a műszerfalon.\n\n🏍️ Az út akkor is rögzül, ha a telefon a zsebedben van. Dőlésszög, G-erők és pulzus a dashboardokon és a videókban, és új HUD videóstílus.\n\n⌚ Zárd le a motort az óráról, és frissítsd az óra alkalmazását a telefonról.\n\n🔌 OBD: a motor kilométeróra-állása és a gáz 100 %-ra skálázva.\n\n🏠 Új menük: Kezdőlap, Utak, Motor és Beállítások (a Súgó most a Beállításokban van).\n\n☕ A RideScreen AA ingyenes, reklámmentes, és egyetlen ember készíti a ti segítségetekkel. Ha veled tart, alább támogathatod.</string>
     <string name="park_photo_need_camera">Engedélyezd a kamerát, hogy parkolási fotót készíthessen</string>
     <string name="fit_open">🎯 Képernyő igazítása a műszerfalhoz (élő)</string>
     <string name="fit_open_hint">Nyilak a telefonon, az eredmény élőben a motoron. Előbb csatlakozz, hogy a műszerfalon is láthasd.</string>

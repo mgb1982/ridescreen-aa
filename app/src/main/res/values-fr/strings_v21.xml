@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trips_logging_off">Enregistrement des trajets désactivé : les nouveaux trajets ne sont pas sauvegardés (et ne comptent pas pour les records, les trophées ni l’entretien).</string>
     <string name="trips_logging_enable">Activer</string>
@@ -38,9 +38,9 @@
     <string name="parked_add_photo">📸 Ajouter une photo</string>
     <string name="parked_retake_photo">📸 Reprendre la photo</string>
     <string name="parked_delete">🗑️ Oublier cet emplacement</string>
-    <string name="whats_new_title">Nouveautés de la v2.5</string>
+    <string name="whats_new_title_25">Nouveautés de la v2.5</string>
     <string name="whats_new_ok">Compris</string>
-    <string name="whats_new_body">📊 Votre tableau de bord, à votre façon : 9 nouveaux designs, une couleur d\'accent, votre photo de fond et l\'écran partagé Android Auto + données.\n\n⏱️ Chrono 0–60 et 0–100 km/h avec compte à rebours sur le tableau de bord.\n\n🏍️ Le trajet est enregistré même avec le téléphone dans la poche. Inclinaison, forces G et pouls dans les dashboards et les vidéos, et un nouveau style de vidéo HUD.\n\n⌚ Verrouillez la moto depuis la montre et mettez à jour l\'app de la montre depuis le téléphone.\n\n🔌 OBD : le kilométrage de la moto et l\'accélérateur recalibré pour atteindre 100 %.\n\n🏠 Nouveaux menus : Accueil, Trajets, Moto et Réglages (l\'Aide est maintenant dans Réglages).\n\n☕ RideScreen AA est gratuit, sans pub et fait par une seule personne avec votre aide. S\'il vous accompagne, vous pouvez le soutenir ci-dessous.</string>
+    <string name="whats_new_body_25">📊 Votre tableau de bord, à votre façon : 9 nouveaux designs, une couleur d\'accent, votre photo de fond et l\'écran partagé Android Auto + données.\n\n⏱️ Chrono 0–60 et 0–100 km/h avec compte à rebours sur le tableau de bord.\n\n🏍️ Le trajet est enregistré même avec le téléphone dans la poche. Inclinaison, forces G et pouls dans les dashboards et les vidéos, et un nouveau style de vidéo HUD.\n\n⌚ Verrouillez la moto depuis la montre et mettez à jour l\'app de la montre depuis le téléphone.\n\n🔌 OBD : le kilométrage de la moto et l\'accélérateur recalibré pour atteindre 100 %.\n\n🏠 Nouveaux menus : Accueil, Trajets, Moto et Réglages (l\'Aide est maintenant dans Réglages).\n\n☕ RideScreen AA est gratuit, sans pub et fait par une seule personne avec votre aide. S\'il vous accompagne, vous pouvez le soutenir ci-dessous.</string>
     <string name="park_photo_need_camera">Autorise l’accès à l’appareil photo pour prendre la photo du stationnement.</string>
     <string name="fit_open">🎯 Ajuster l’écran au tableau de bord (en direct)</string>
     <string name="fit_open_hint">Flèches sur le téléphone, résultat en direct sur la moto. Connecte-toi d’abord pour voir le résultat sur le tableau de bord.</string>

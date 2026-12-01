@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trips_logging_off">Înregistrarea turelor e oprită: turele noi nu se salvează (nici nu se numără pentru recorduri, trofee sau întreținere).</string>
     <string name="trips_logging_enable">Pornește</string>
@@ -38,9 +38,9 @@
     <string name="parked_add_photo">📸 Adaugă poză</string>
     <string name="parked_retake_photo">📸 Fă altă poză</string>
     <string name="parked_delete">🗑️ Uită locul acesta</string>
-    <string name="whats_new_title">Noutăți în v2.5</string>
+    <string name="whats_new_title_25">Noutăți în v2.5</string>
     <string name="whats_new_ok">Am înțeles</string>
-    <string name="whats_new_body">📊 Bordul tău, cum vrei tu: 9 design-uri noi, culoare de accent, propria fotografie de fundal și ecran împărțit Android Auto + date.\n\n⏱️ Cronometru 0–60 și 0–100 km/h cu numărătoare inversă pe bord.\n\n🏍️ Cursa se înregistrează chiar și cu telefonul în buzunar. Înclinare, forțe G și puls în dashboarduri și videoclipuri, plus un nou stil video HUD.\n\n⌚ Blochează motocicleta de pe ceas și actualizează aplicația ceasului de pe telefon.\n\n🔌 OBD: kilometrajul motocicletei și accelerația rescalată până la 100 %.\n\n🏠 Meniuri noi: Acasă, Curse, Motocicletă și Setări (Ajutorul e acum în Setări).\n\n☕ RideScreen AA este gratuit, fără reclame și îl face o singură persoană cu ajutorul vostru. Dacă te însoțește, îl poți susține mai jos.</string>
+    <string name="whats_new_body_25">📊 Bordul tău, cum vrei tu: 9 design-uri noi, culoare de accent, propria fotografie de fundal și ecran împărțit Android Auto + date.\n\n⏱️ Cronometru 0–60 și 0–100 km/h cu numărătoare inversă pe bord.\n\n🏍️ Cursa se înregistrează chiar și cu telefonul în buzunar. Înclinare, forțe G și puls în dashboarduri și videoclipuri, plus un nou stil video HUD.\n\n⌚ Blochează motocicleta de pe ceas și actualizează aplicația ceasului de pe telefon.\n\n🔌 OBD: kilometrajul motocicletei și accelerația rescalată până la 100 %.\n\n🏠 Meniuri noi: Acasă, Curse, Motocicletă și Setări (Ajutorul e acum în Setări).\n\n☕ RideScreen AA este gratuit, fără reclame și îl face o singură persoană cu ajutorul vostru. Dacă te însoțește, îl poți susține mai jos.</string>
     <string name="park_photo_need_camera">Permite camerei să facă poza de parcare</string>
     <string name="fit_open">🎯 Potrivește ecranul cu bordul (live)</string>
     <string name="fit_open_hint">Săgețile pe telefon, rezultatul live pe moto. Conectează-te întâi ca să-l vezi pe bord.</string>

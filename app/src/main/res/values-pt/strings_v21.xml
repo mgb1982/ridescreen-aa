@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="trips_logging_off">A gravação de percursos está desligada: os novos percursos não são guardados nem contam para recordes, troféus ou manutenção.</string>
     <string name="trips_logging_enable">Ativar</string>
@@ -38,9 +38,9 @@
     <string name="parked_add_photo">📸 Adicionar fotografia</string>
     <string name="parked_retake_photo">📸 Tirar nova fotografia</string>
     <string name="parked_delete">🗑️ Esquecer este local</string>
-    <string name="whats_new_title">Novidades da v2.5</string>
+    <string name="whats_new_title_25">Novidades da v2.5</string>
     <string name="whats_new_ok">Percebi</string>
-    <string name="whats_new_body">📊 O seu painel, à sua maneira: 9 designs novos, cor de destaque, a sua foto de fundo e ecrã dividido Android Auto + dados.\n\n⏱️ Cronómetro 0–60 e 0–100 km/h com contagem decrescente no painel.\n\n🏍️ A viagem é gravada mesmo com o telemóvel no bolso. Inclinação, forças G e pulsação nos dashboards e vídeos, e um novo estilo de vídeo HUD.\n\n⌚ Bloqueie a mota a partir do relógio e atualize a app do relógio a partir do telemóvel.\n\n🔌 OBD: a quilometragem da mota e o acelerador reescalado para chegar aos 100 %.\n\n🏠 Menus novos: Início, Viagens, Mota e Definições (a Ajuda está agora em Definições).\n\n☕ O RideScreen AA é gratuito, sem anúncios e feito por uma só pessoa com a vossa ajuda. Se o acompanha, pode apoiá-lo aqui em baixo.</string>
+    <string name="whats_new_body_25">📊 O seu painel, à sua maneira: 9 designs novos, cor de destaque, a sua foto de fundo e ecrã dividido Android Auto + dados.\n\n⏱️ Cronómetro 0–60 e 0–100 km/h com contagem decrescente no painel.\n\n🏍️ A viagem é gravada mesmo com o telemóvel no bolso. Inclinação, forças G e pulsação nos dashboards e vídeos, e um novo estilo de vídeo HUD.\n\n⌚ Bloqueie a mota a partir do relógio e atualize a app do relógio a partir do telemóvel.\n\n🔌 OBD: a quilometragem da mota e o acelerador reescalado para chegar aos 100 %.\n\n🏠 Menus novos: Início, Viagens, Mota e Definições (a Ajuda está agora em Definições).\n\n☕ O RideScreen AA é gratuito, sem anúncios e feito por uma só pessoa com a vossa ajuda. Se o acompanha, pode apoiá-lo aqui em baixo.</string>
     <string name="park_photo_need_camera">Permite o acesso à câmara para tirar a fotografia do estacionamento</string>
     <string name="fit_open">🎯 Ajustar o ecrã ao painel (em direto)</string>
     <string name="fit_open_hint">Setas no telemóvel, resultado em direto na mota. Liga primeiro para veres o resultado no painel.</string>

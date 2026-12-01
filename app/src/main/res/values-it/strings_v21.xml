@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="trips_logging_off">La registrazione dei viaggi è spenta: i nuovi giri non vengono salvati (né contano per record, trofei o manutenzione).</string>
     <string name="trips_logging_enable">Attiva</string>
@@ -38,9 +38,9 @@
     <string name="parked_add_photo">📸 Aggiungi una foto</string>
     <string name="parked_retake_photo">📸 Rifai la foto</string>
     <string name="parked_delete">🗑️ Dimentica questo posto</string>
-    <string name="whats_new_title">Novità della v2.5</string>
+    <string name="whats_new_title_25">Novità della v2.5</string>
     <string name="whats_new_ok">Capito</string>
-    <string name="whats_new_body">📊 Il tuo cruscotto, a modo tuo: 9 nuovi design, colore d\'accento, la tua foto di sfondo e schermo diviso Android Auto + dati.\n\n⏱️ Cronometro 0–60 e 0–100 km/h con conto alla rovescia sul cruscotto.\n\n🏍️ Il viaggio viene registrato anche con il telefono in tasca. Piega, forze G e battito nei dashboard e nei video, e un nuovo stile video HUD.\n\n⌚ Blocca la moto dall\'orologio e aggiorna l\'app dell\'orologio dal telefono.\n\n🔌 OBD: il chilometraggio della moto e l\'acceleratore riscalato fino al 100 %.\n\n🏠 Nuovi menu: Home, Viaggi, Moto e Impostazioni (l\'Aiuto ora è in Impostazioni).\n\n☕ RideScreen AA è gratis, senza pubblicità e lo fa una sola persona con il vostro aiuto. Se ti accompagna, puoi sostenerlo qui sotto.</string>
+    <string name="whats_new_body_25">📊 Il tuo cruscotto, a modo tuo: 9 nuovi design, colore d\'accento, la tua foto di sfondo e schermo diviso Android Auto + dati.\n\n⏱️ Cronometro 0–60 e 0–100 km/h con conto alla rovescia sul cruscotto.\n\n🏍️ Il viaggio viene registrato anche con il telefono in tasca. Piega, forze G e battito nei dashboard e nei video, e un nuovo stile video HUD.\n\n⌚ Blocca la moto dall\'orologio e aggiorna l\'app dell\'orologio dal telefono.\n\n🔌 OBD: il chilometraggio della moto e l\'acceleratore riscalato fino al 100 %.\n\n🏠 Nuovi menu: Home, Viaggi, Moto e Impostazioni (l\'Aiuto ora è in Impostazioni).\n\n☕ RideScreen AA è gratis, senza pubblicità e lo fa una sola persona con il vostro aiuto. Se ti accompagna, puoi sostenerlo qui sotto.</string>
     <string name="park_photo_need_camera">Consenti la fotocamera per scattare la foto del parcheggio</string>
     <string name="fit_open">🎯 Adatta lo schermo al cruscotto (in diretta)</string>
     <string name="fit_open_hint">Frecce sul telefono, risultato in diretta sulla moto. Collegati prima per vederlo sul cruscotto.</string>
