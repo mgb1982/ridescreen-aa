@@ -348,6 +348,11 @@ object ImportLink {
     fun open(ctx: Context, onReady: (Network) -> Unit, onFail: () -> Unit) {
         val app = ctx.applicationContext
         network?.let { onReady(it); return }
+        // The projection Stop parks the bike Wi-Fi when "keep Wi-Fi after disconnect" is on; that parked
+        // association races our own request (onAvailable, then onLost ~0.3 s later) and kills the import,
+        // and its reconnect then re-projects (368G import log). Fully release it so this request owns the
+        // network cleanly and nothing re-projects behind the import.
+        BikeWifi.leave(app) { msg -> DashcamImport.log(msg) }
         val qr = BikeMemory.lastQr(app)
         if (qr == null || qr.ssid.isBlank()) { DashcamImport.log("no saved bike"); onFail(); return }
         val cm = app.getSystemService(ConnectivityManager::class.java) ?: run { onFail(); return }
