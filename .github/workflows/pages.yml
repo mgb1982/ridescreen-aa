@@ -7,7 +7,7 @@ on:
     - cron: '7 * * * *'
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/fuel_tiles.py', '.github/workflows/pages.yml']
+    paths: ['site/**', 'scripts/fuel_tiles.py', 'scripts/fuel_restore.py', 'scripts/fuel_keys_seed.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -27,8 +27,17 @@ jobs:
       - name: Fuel prices → tiles
         run: |
           cp -r site /tmp/site
-          python3 scripts/fuel_tiles.py /tmp/site
-          echo "::notice::$(cat /tmp/site/fuel/index.json)"
+          if python3 scripts/fuel_tiles.py /tmp/site; then
+            echo "::notice::$(cat /tmp/site/fuel/index.json)"
+          else
+            # The Ministry's server is down (503 for hours has happened): keep publishing the site with the last
+            # published prices instead of failing the whole deploy. index.json gets "stale": true. If the live tiles
+            # cannot be read completely this step fails too, so a site without fuel data is never published.
+            echo "::warning::Minetur unavailable — republishing the last published fuel tiles (stale)"
+            rm -rf /tmp/site/fuel
+            python3 scripts/fuel_restore.py /tmp/site
+            echo "::notice::$(cat /tmp/site/fuel/index.json)"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/site
