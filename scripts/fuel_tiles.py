@@ -55,4 +55,7 @@ for key, st in tiles.items():
         json.dump({"t": when, "s": st}, f, ensure_ascii=False, separators=(",", ":"))
 with open(os.path.join(out, "index.json"), "w") as f:
     json.dump({"t": when, "stations": n, "tiles": len(tiles), "built": int(time.time())}, f)
+# List of tile names, so scripts/fuel_restore.py can republish the last good set if the source is down.
+with open(os.path.join(out, "keys.json"), "w") as f:
+    json.dump(sorted(tiles), f, separators=(",", ":"))
 print(f"{n} stations with SP95 in {len(tiles)} tiles (source {when})")
