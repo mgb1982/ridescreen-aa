@@ -33,4 +33,29 @@ class UpdateCheckerForkTest {
         assertNull(UpdateChecker.isNewerFork("zontes-3", "1", manual = false))
         assertNull(UpdateChecker.isNewerFork("2.0.19-pre", "1", manual = false))
     }
+
+    @Test
+    fun releaseCandidateIsOfferedItsFinal() {
+        assertEquals(true, UpdateChecker.isNewerFork("v2.5.1", "2.5.1-rc2", manual = false))
+        assertEquals(true, UpdateChecker.isNewerFork("v2.5.1", "2.5.1-rc1", manual = false))
+        assertEquals(true, UpdateChecker.isNewerFork("v2.5.1", "2.5.1-RC3", manual = true))
+    }
+
+    @Test
+    fun releaseCandidateIsNotOfferedAnOlderRelease() {
+        assertEquals(false, UpdateChecker.isNewerFork("v2.5", "2.5.1-rc2", manual = false))
+        assertEquals(false, UpdateChecker.isNewerFork("v2.5", "2.5.1-rc2", manual = true))
+    }
+
+    @Test
+    fun releaseCandidateIsOfferedALaterRelease() {
+        assertEquals(true, UpdateChecker.isNewerFork("v2.5.2", "2.5.1-rc2", manual = false))
+        assertEquals(true, UpdateChecker.isNewerFork("v2.6", "2.5.1-rc2", manual = false))
+    }
+
+    @Test
+    fun finalIsNotOfferedItself() {
+        assertEquals(false, UpdateChecker.isNewerFork("v2.5.1", "2.5.1", manual = false))
+        assertEquals(false, UpdateChecker.isNewerFork("v2.5", "2.5.1", manual = false))
+    }
 }
