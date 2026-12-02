@@ -38,6 +38,8 @@
     <string name="parked_add_photo">📸 Adicionar fotografia</string>
     <string name="parked_retake_photo">📸 Tirar nova fotografia</string>
     <string name="parked_delete">🗑️ Esquecer este local</string>
+    <string name="whats_new_title">Novidades da v2.5.1</string>
+    <string name="whats_new_body">📱 O Android Auto tenta voltar a ligar-se sozinho depois de uma quebra (Xiaomi / Android 16+). (em teste)\n\n🎥 Importar clipes da câmara (368G): correção para importações que falhavam a meio quando o Wi-Fi ficava ligado. (em teste)\n\n🔤 O aviso de «QR errado» já aparece no teu idioma e diz exatamente que QR ler.\n\n🏍️ Seletor de mota: Zontes 703F adicionada.\n\n🗺️ Importar rotas GPX grandes já não bloqueia. (em teste)</string>
     <string name="whats_new_title_25">Novidades da v2.5</string>
     <string name="whats_new_ok">Percebi</string>
     <string name="whats_new_body_25">📊 O seu painel, à sua maneira: 9 designs novos, cor de destaque, a sua foto de fundo e ecrã dividido Android Auto + dados.\n\n⏱️ Cronómetro 0–60 e 0–100 km/h com contagem decrescente no painel.\n\n🏍️ A viagem é gravada mesmo com o telemóvel no bolso. Inclinação, forças G e pulsação nos dashboards e vídeos, e um novo estilo de vídeo HUD.\n\n⌚ Bloqueie a mota a partir do relógio e atualize a app do relógio a partir do telemóvel.\n\n🔌 OBD: a quilometragem da mota e o acelerador reescalado para chegar aos 100 %.\n\n🏠 Menus novos: Início, Viagens, Mota e Definições (a Ajuda está agora em Definições).\n\n☕ O RideScreen AA é gratuito, sem anúncios e feito por uma só pessoa com a vossa ajuda. Se o acompanha, pode apoiá-lo aqui em baixo.</string>

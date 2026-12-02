@@ -382,6 +382,14 @@
     <string name="main_no_bike_paired">No bike paired yet — tap Connect to scan the dash QR</string>
     <string name="main_paired">Paired: %1$s — tap Connect to reconnect</string>
     <string name="main_invalid_qr">Invalid QR</string>
+    <string name="qr_hint_keyless">이것은 화면 미러링이 아니라 키(PKE) 페어링 QR입니다 — 계기판을 미러링 화면(125X는 3번 화면)으로 바꾸고 그 QR을 스캔하세요</string>
+    <string name="qr_hint_morini_no_wifi">Moto Morini QR에는 Wifi= 항목이 없습니다 — 계기판에서 휴대폰 연결 / MotoFun QR을 여세요</string>
+    <string name="qr_hint_bike_info">이 QR은 오토바이 정보(색상/VIN)이며 Wi-Fi 페어링이 아닙니다 — MotoPlay / EasyConnect / MotoFun QR을 여세요</string>
+    <string name="qr_hint_carbit_download">이것은 Carbit 앱 다운로드 QR이며 페어링이 아닙니다 — MotoPlay / EasyConnect를 열어 Wi-Fi QR(SSID + 비밀번호)이 화면에 남게 하세요</string>
+    <string name="qr_hint_hotspot">이 계기판은 휴대폰 핫스팟에 연결됩니다 — 계기판에 표시된 SSID/비밀번호로 Android 핫스팟을 켠 뒤 Connect를 누르세요</string>
+    <string name="qr_hint_carbit_id">Carbit ID QR — 계기판의 SSID/비밀번호로 Android 핫스팟을 켠 뒤 Connect를 누르세요</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — SoftAP 페어링 QR이 필요합니다(계기판의 SSID+비밀번호 또는 g.thinkerride.com?SSID&amp;PWD&amp;ap=1). QR이 “download KOVE APP”뿐이면 Garage에서 SSID/비밀번호를 입력하세요</string>
+    <string name="qr_hint_url_no_wifi">ssid/비밀번호가 없는 URL QR — 계기판의 페어링 QR(Carbit / EasyConnect / MotoFun / Thinkerride SoftAP)이 필요합니다. 계기판이 요구하면 휴대폰 핫스팟을 켜세요</string>
     <string name="main_donate_failed">Couldn\'t open donate link</string>
     <string name="main_settings_failed">Couldn\'t open app settings</string>
     <string name="main_download_failed">Couldn\'t open download link</string>

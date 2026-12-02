@@ -358,6 +358,14 @@
     <string name="main_no_bike_paired">Nog geen motor gekoppeld: tik op Verbinden om de QR-code op het dashboard te scannen</string>
     <string name="main_paired">Gekoppeld: %1$s — tik op Verbinden om opnieuw verbinding te maken</string>
     <string name="main_invalid_qr">Ongeldige QR</string>
+    <string name="qr_hint_keyless">Dit is de koppel-QR van de sleutel (PKE), niet die van schermspiegeling — zet het dashboard op het spiegelscherm (scherm 3 bij de 125X) en scan die QR</string>
+    <string name="qr_hint_morini_no_wifi">De Moto Morini-QR heeft geen veld Wifi= — open op het dashboard de QR voor telefoonkoppeling / MotoFun</string>
+    <string name="qr_hint_bike_info">Deze QR bevat motorinfo (kleur/VIN), geen wifi-koppeling — open de QR van MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Dit is de downloadcode van de Carbit-app, geen koppeling — open MotoPlay / EasyConnect zodat de wifi-QR (SSID + wachtwoord) in beeld blijft</string>
+    <string name="qr_hint_hotspot">Dit dashboard maakt verbinding met de hotspot van je telefoon — zet de Android-hotspot aan met de SSID/het wachtwoord van het dashboard en tik op Verbinden</string>
+    <string name="qr_hint_carbit_id">Carbit-ID-QR — zet de Android-hotspot aan met de SSID/het wachtwoord van het dashboard en tik op Verbinden</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — je hebt de SoftAP-koppel-QR nodig (SSID+wachtwoord op het dashboard, of g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garage → voer SSID/wachtwoord in als de QR alleen “download KOVE APP” zegt</string>
+    <string name="qr_hint_url_no_wifi">URL-QR zonder ssid/wachtwoord — je hebt de koppel-QR van het dashboard nodig (SoftAP van Carbit / EasyConnect / MotoFun / Thinkerride), of zet de telefoonhotspot aan als het dashboard erom vraagt</string>
     <string name="main_donate_failed">Kan donatielink niet openen</string>
     <string name="main_settings_failed">Kan app-instellingen niet openen</string>
     <string name="main_download_failed">Kan de downloadlink niet openen</string>

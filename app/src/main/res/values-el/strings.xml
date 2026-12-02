@@ -556,6 +556,14 @@
     <string name="main_no_bike_paired">Δεν έχει γίνει ακόμη σύζευξη μοτοσικλέτας — πάτησε Σύνδεση για να σαρώσεις το QR του ταμπλό</string>
     <string name="main_paired">Το %1$s αποθηκεύτηκε · πάτησε Σύνδεση</string>
     <string name="main_invalid_qr">Μη έγκυρο QR</string>
+    <string name="qr_hint_keyless">Αυτό είναι το QR σύζευξης του κλειδιού (PKE), όχι του screen mirroring — βάλε το ταμπλό στην οθόνη mirroring (οθόνη 3 στη 125X) και σάρωσε αυτό το QR</string>
+    <string name="qr_hint_morini_no_wifi">Το QR της Moto Morini δεν έχει πεδίο Wifi= — άνοιξε στο ταμπλό το QR σύνδεσης τηλεφώνου / MotoFun</string>
+    <string name="qr_hint_bike_info">Αυτό το QR είναι πληροφορίες της μοτοσυκλέτας (χρώμα/VIN), όχι σύζευξη Wi-Fi — άνοιξε το QR του MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Αυτό είναι το QR λήψης της εφαρμογής Carbit, όχι σύζευξης — άνοιξε το MotoPlay / EasyConnect ώστε να μείνει στην οθόνη το QR Wi-Fi (SSID + κωδικός)</string>
+    <string name="qr_hint_hotspot">Αυτό το ταμπλό συνδέεται στο σημείο πρόσβασης του τηλεφώνου — ενεργοποίησε το hotspot του Android με το SSID/κωδικό που δείχνει το ταμπλό και πάτα Σύνδεση</string>
+    <string name="qr_hint_carbit_id">QR με ID Carbit — ενεργοποίησε το hotspot του Android με το SSID/κωδικό του ταμπλό και πάτα Σύνδεση</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — χρειάζεσαι το QR σύζευξης SoftAP (SSID+κωδικός στο ταμπλό ή g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Γκαράζ → βάλε SSID/κωδικό αν το QR γράφει μόνο «download KOVE APP»</string>
+    <string name="qr_hint_url_no_wifi">QR με URL χωρίς ssid/κωδικό — χρειάζεσαι το QR σύζευξης του ταμπλό (SoftAP Carbit / EasyConnect / MotoFun / Thinkerride) ή ενεργοποίησε το hotspot του τηλεφώνου αν το ζητά το ταμπλό</string>
     <string name="main_phone_hotspot_hint">Ενεργοποίησε το σημείο πρόσβασης Android με το SSID και τον κωδικό που εμφανίζονται στο ταμπλό και περίμενε να συνδεθεί η μοτοσικλέτα στο τηλέφωνό σου</string>
     <string name="main_phone_hotspot_status">Αναμονή μοτοσικλέτας στο σημείο πρόσβασης του τηλεφώνου…</string>
     <string name="main_phone_hotspot_no_iface">Δεν βρέθηκε σημείο πρόσβασης στο τηλέφωνο — ενεργοποίησε το σημείο πρόσβασης Android με το SSID/τον κωδικό του ταμπλό και δοκίμασε ξανά τη Σύνδεση</string>

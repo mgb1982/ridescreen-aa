@@ -496,6 +496,14 @@
     <string name="main_no_bike_paired">Még nincs párosított motor — koppints a Csatlakozásra a műszerfalon lévő QR beolvasásához</string>
     <string name="main_paired">Párosítva: %1$s — koppints a Csatlakozásra az újracsatlakozáshoz</string>
     <string name="main_invalid_qr">Érvénytelen QR</string>
+    <string name="qr_hint_keyless">Ez a kulcs (PKE) párosítási QR-kódja, nem a képernyőtükrözésé — állítsd a műszerfalat a tükrözés képernyőjére (125X-en a 3-as), és azt a QR-kódot olvasd be</string>
+    <string name="qr_hint_morini_no_wifi">A Moto Morini QR-kódjában nincs Wifi= mező — nyisd meg a műszerfalon a telefon-kapcsolat / MotoFun QR-kódot</string>
+    <string name="qr_hint_bike_info">Ez a QR-kód a motor adatait tartalmazza (szín/VIN), nem Wi-Fi párosítást — nyisd meg a MotoPlay / EasyConnect / MotoFun QR-kódját</string>
+    <string name="qr_hint_carbit_download">Ez a Carbit-alkalmazás letöltő QR-kódja, nem a párosításé — nyisd meg a MotoPlay / EasyConnect appot, hogy a Wi-Fi QR-kód (SSID + jelszó) a képernyőn maradjon</string>
+    <string name="qr_hint_hotspot">Ez a műszerfal a telefon hotspotjához csatlakozik — kapcsold be az Android hotspotot a műszerfalon látható SSID-vel/jelszóval, majd koppints a Csatlakozásra</string>
+    <string name="qr_hint_carbit_id">Carbit-azonosító QR — kapcsold be az Android hotspotot a műszerfal SSID-jével/jelszavával, majd koppints a Csatlakozásra</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — a SoftAP párosítási QR-kód kell (SSID+jelszó a műszerfalon, vagy g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garázs → add meg az SSID-t/jelszót, ha a QR csak „download KOVE APP”</string>
+    <string name="qr_hint_url_no_wifi">URL-QR ssid/jelszó nélkül — a műszerfal párosítási QR-kódja kell (Carbit / EasyConnect / MotoFun / Thinkerride SoftAP), vagy kapcsold be a telefon hotspotját, ha a műszerfal kéri</string>
     <string name="main_donate_failed">Az adomány link nem nyitható meg</string>
     <string name="main_settings_failed">Az alkalmazás beállítások nem nyithatók meg</string>
     <string name="main_download_failed">A letöltési link nem nyitható meg</string>

@@ -38,6 +38,8 @@
     <string name="parked_add_photo">📸 Adaugă poză</string>
     <string name="parked_retake_photo">📸 Fă altă poză</string>
     <string name="parked_delete">🗑️ Uită locul acesta</string>
+    <string name="whats_new_title">Noutăți în v2.5.1</string>
+    <string name="whats_new_body">📱 Android Auto încearcă să se reconecteze singur după o întrerupere (Xiaomi / Android 16+). (în testare)\n\n🎥 Importul clipurilor camerei (368G): corecție pentru importurile care se opreau la jumătate când Wi-Fi rămânea conectat. (în testare)\n\n🔤 Avertismentul „QR greșit” este acum în limba ta și spune exact ce QR să scanezi.\n\n🏍️ Selector de moto: adăugată Zontes 703F.\n\n🗺️ Importul traseelor GPX mari nu se mai blochează. (în testare)</string>
     <string name="whats_new_title_25">Noutăți în v2.5</string>
     <string name="whats_new_ok">Am înțeles</string>
     <string name="whats_new_body_25">📊 Bordul tău, cum vrei tu: 9 design-uri noi, culoare de accent, propria fotografie de fundal și ecran împărțit Android Auto + date.\n\n⏱️ Cronometru 0–60 și 0–100 km/h cu numărătoare inversă pe bord.\n\n🏍️ Cursa se înregistrează chiar și cu telefonul în buzunar. Înclinare, forțe G și puls în dashboarduri și videoclipuri, plus un nou stil video HUD.\n\n⌚ Blochează motocicleta de pe ceas și actualizează aplicația ceasului de pe telefon.\n\n🔌 OBD: kilometrajul motocicletei și accelerația rescalată până la 100 %.\n\n🏠 Meniuri noi: Acasă, Curse, Motocicletă și Setări (Ajutorul e acum în Setări).\n\n☕ RideScreen AA este gratuit, fără reclame și îl face o singură persoană cu ajutorul vostru. Dacă te însoțește, îl poți susține mai jos.</string>

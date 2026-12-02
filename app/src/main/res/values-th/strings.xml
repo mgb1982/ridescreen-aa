@@ -555,6 +555,14 @@
     <string name="main_no_bike_paired">ยังไม่ได้จับคู่รถ แตะเชื่อมต่อเพื่อสแกน QR บนหน้าปัด</string>
     <string name="main_paired">บันทึก %1$s แล้ว · แตะเชื่อมต่อ</string>
     <string name="main_invalid_qr">QR ไม่ถูกต้อง</string>
+    <string name="qr_hint_keyless">นี่คือ QR จับคู่กุญแจ (PKE) ไม่ใช่ QR ของการฉายหน้าจอ — ตั้งหน้าปัดไว้ที่อินเทอร์เฟซฉายหน้าจอ (หน้าจอ 3 บน 125X) แล้วสแกน QR นั้น</string>
+    <string name="qr_hint_morini_no_wifi">QR ของ Moto Morini ไม่มีฟิลด์ Wifi= — เปิด QR เชื่อมต่อโทรศัพท์ / MotoFun บนหน้าปัด</string>
+    <string name="qr_hint_bike_info">QR นี้เป็นข้อมูลรถ (สี/VIN) ไม่ใช่การจับคู่ Wi-Fi — เปิด QR ของ MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">นี่คือ QR ดาวน์โหลดแอป Carbit ไม่ใช่การจับคู่ — เปิด MotoPlay / EasyConnect เพื่อให้ QR Wi-Fi (SSID + รหัสผ่าน) ค้างอยู่บนหน้าจอ</string>
+    <string name="qr_hint_hotspot">หน้าปัดนี้เชื่อมต่อกับฮอตสปอตของโทรศัพท์ — เปิดฮอตสปอต Android ด้วย SSID/รหัสผ่านที่แสดงบนหน้าปัด แล้วแตะเชื่อมต่อ</string>
+    <string name="qr_hint_carbit_id">QR รหัส Carbit — เปิดฮอตสปอต Android ด้วย SSID/รหัสผ่านบนหน้าปัด แล้วแตะเชื่อมต่อ</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — ต้องใช้ QR จับคู่ SoftAP (SSID+รหัสผ่านบนหน้าปัด หรือ g.thinkerride.com?SSID&amp;PWD&amp;ap=1) โรงรถ → ใส่ SSID/รหัสผ่านเองถ้า QR เขียนแค่ “download KOVE APP”</string>
+    <string name="qr_hint_url_no_wifi">QR แบบ URL ที่ไม่มี ssid/รหัสผ่าน — ต้องใช้ QR จับคู่ของหน้าปัด (SoftAP ของ Carbit / EasyConnect / MotoFun / Thinkerride) หรือเปิดฮอตสปอตโทรศัพท์ถ้าหน้าปัดร้องขอ</string>
     <string name="main_phone_hotspot_hint">เปิดฮอตสปอต Android โดยใช้ SSID และรหัสผ่านที่แสดงบนหน้าปัด แล้วรอให้รถเชื่อมต่อกับโทรศัพท์</string>
     <string name="main_phone_hotspot_status">กำลังรอรถเชื่อมต่อกับฮอตสปอตของโทรศัพท์…</string>
     <string name="main_phone_hotspot_no_iface">ไม่พบฮอตสปอตของโทรศัพท์ เปิดฮอตสปอต Android ด้วย SSID/รหัสผ่านบนหน้าปัด แล้วแตะเชื่อมต่ออีกครั้ง</string>

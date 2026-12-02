@@ -38,6 +38,8 @@
     <string name="parked_add_photo">📸 Ajouter une photo</string>
     <string name="parked_retake_photo">📸 Reprendre la photo</string>
     <string name="parked_delete">🗑️ Oublier cet emplacement</string>
+    <string name="whats_new_title">Nouveautés de la v2.5.1</string>
+    <string name="whats_new_body">📱 Android Auto essaie de se reconnecter tout seul après une coupure (Xiaomi / Android 16+). (en test)\n\n🎥 Import des clips de la caméra (368G) : correction des imports qui s’interrompaient quand le Wi-Fi restait connecté. (en test)\n\n🔤 L’avertissement « mauvais QR » est maintenant dans ta langue et indique exactement quel QR scanner.\n\n🏍️ Choix de la moto : Zontes 703F ajoutée.\n\n🗺️ L’import de gros itinéraires GPX ne se fige plus. (en test)</string>
     <string name="whats_new_title_25">Nouveautés de la v2.5</string>
     <string name="whats_new_ok">Compris</string>
     <string name="whats_new_body_25">📊 Votre tableau de bord, à votre façon : 9 nouveaux designs, une couleur d\'accent, votre photo de fond et l\'écran partagé Android Auto + données.\n\n⏱️ Chrono 0–60 et 0–100 km/h avec compte à rebours sur le tableau de bord.\n\n🏍️ Le trajet est enregistré même avec le téléphone dans la poche. Inclinaison, forces G et pouls dans les dashboards et les vidéos, et un nouveau style de vidéo HUD.\n\n⌚ Verrouillez la moto depuis la montre et mettez à jour l\'app de la montre depuis le téléphone.\n\n🔌 OBD : le kilométrage de la moto et l\'accélérateur recalibré pour atteindre 100 %.\n\n🏠 Nouveaux menus : Accueil, Trajets, Moto et Réglages (l\'Aide est maintenant dans Réglages).\n\n☕ RideScreen AA est gratuit, sans pub et fait par une seule personne avec votre aide. S\'il vous accompagne, vous pouvez le soutenir ci-dessous.</string>

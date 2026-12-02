@@ -358,6 +358,14 @@
     <string name="main_no_bike_paired">Ainda não há nenhuma mota emparelhada. Toca em Ligar para ler o QR do painel.</string>
     <string name="main_paired">Emparelhada: %1$s — toca em Ligar para voltar a ligar</string>
     <string name="main_invalid_qr">Código QR inválido</string>
+    <string name="qr_hint_keyless">Este é o QR de emparelhamento da chave (PKE), não o do espelhamento de ecrã — põe o painel da mota na interface de espelhamento de ecrã (ecrã 3 na 125X) e lê esse QR</string>
+    <string name="qr_hint_morini_no_wifi">O QR da Moto Morini não tem o campo Wifi= — abre no painel o QR de ligação do telemóvel / MotoFun</string>
+    <string name="qr_hint_bike_info">Este QR é informação da mota (cor/VIN), não emparelhamento Wi-Fi — abre o QR do MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Este é o QR de transferência da app Carbit, não o de emparelhamento — abre o MotoPlay / EasyConnect para que o QR Wi-Fi (SSID + palavra-passe) fique no ecrã</string>
+    <string name="qr_hint_hotspot">Este painel liga-se ao ponto de acesso do telemóvel — ativa o ponto de acesso Android com o SSID/palavra-passe do painel e toca em Ligar</string>
+    <string name="qr_hint_carbit_id">QR com ID Carbit — ativa o ponto de acesso Android com o SSID/palavra-passe do painel e toca em Ligar</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — precisas do QR de emparelhamento SoftAP (SSID+palavra-passe no painel, ou g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garagem → introduz SSID/palavra-passe se o QR só disser “download KOVE APP”</string>
+    <string name="qr_hint_url_no_wifi">QR de URL sem ssid/palavra-passe — precisas do QR de emparelhamento do painel (SoftAP Carbit / EasyConnect / MotoFun / Thinkerride), ou ativa o ponto de acesso do telemóvel se o painel o pedir</string>
     <string name="main_donate_failed">Não foi possível abrir o link de doação</string>
     <string name="main_settings_failed">Não foi possível abrir as definições da aplicação</string>
     <string name="main_download_failed">Não foi possível abrir o link de download</string>

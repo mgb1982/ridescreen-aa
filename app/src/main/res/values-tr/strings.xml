@@ -382,6 +382,14 @@
     <string name="main_no_bike_paired">Henüz eşleştirilen motor yok — ekranın QR kodunu taramak için Bağlan\'a dokun</string>
     <string name="main_paired">Eşleştirildi: %1$s — yeniden bağlanmak için Bağlan\'a dokun</string>
     <string name="main_invalid_qr">Geçersiz QR</string>
+    <string name="qr_hint_keyless">Bu, ekran yansıtma değil anahtarın (PKE) eşleştirme QR’ı — göstergeyi ekran yansıtma arayüzüne al (125X’te ekran 3) ve o QR’ı tara</string>
+    <string name="qr_hint_morini_no_wifi">Moto Morini QR’ında Wifi= alanı yok — göstergede telefon bağlantısı / MotoFun QR’ını aç</string>
+    <string name="qr_hint_bike_info">Bu QR motosiklet bilgisi (renk/VIN), Wi-Fi eşleştirmesi değil — MotoPlay / EasyConnect / MotoFun QR’ını aç</string>
+    <string name="qr_hint_carbit_download">Bu, Carbit uygulamasının indirme QR’ı, eşleştirme değil — Wi-Fi QR’ı (SSID + şifre) ekranda kalsın diye MotoPlay / EasyConnect’i aç</string>
+    <string name="qr_hint_hotspot">Bu gösterge telefonunun erişim noktasına bağlanır — Android erişim noktasını göstergedeki SSID/şifreyle aç ve Bağlan’a dokun</string>
+    <string name="qr_hint_carbit_id">Carbit ID QR’ı — Android erişim noktasını göstergedeki SSID/şifreyle aç ve Bağlan’a dokun</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — SoftAP eşleştirme QR’ı gerekir (göstergede SSID+şifre veya g.thinkerride.com?SSID&amp;PWD&amp;ap=1). QR yalnızca “download KOVE APP” diyorsa Garaj → SSID/şifreyi gir</string>
+    <string name="qr_hint_url_no_wifi">ssid/şifresiz URL QR’ı — göstergenin eşleştirme QR’ı gerekir (Carbit / EasyConnect / MotoFun / Thinkerride SoftAP) ya da gösterge isterse telefon erişim noktasını aç</string>
     <string name="main_donate_failed">Bağış bağlantısı açılamadı</string>
     <string name="main_settings_failed">Uygulama ayarları açılamadı</string>
     <string name="main_download_failed">İndirme bağlantısı açılamadı</string>

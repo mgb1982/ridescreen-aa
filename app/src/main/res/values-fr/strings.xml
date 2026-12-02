@@ -358,6 +358,14 @@
     <string name="main_no_bike_paired">Aucune moto appairée : appuie sur Connecter pour scanner le QR du tableau de bord</string>
     <string name="main_paired">Appairée : %1$s. Appuie sur Connecter pour te reconnecter.</string>
     <string name="main_invalid_qr">QR invalide</string>
+    <string name="qr_hint_keyless">C’est le QR d’appairage de la clé (PKE), pas celui de la duplication d’écran — mets l’écran de la moto sur l’interface de duplication d’écran (écran 3 sur la 125X) et scanne ce QR</string>
+    <string name="qr_hint_morini_no_wifi">Le QR Moto Morini n’a pas de champ Wifi= — ouvre sur l’écran le QR de liaison du téléphone / MotoFun</string>
+    <string name="qr_hint_bike_info">Ce QR contient les infos de la moto (couleur/VIN), pas un appairage Wi-Fi — ouvre le QR de MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">C’est le QR de téléchargement de l’app Carbit, pas l’appairage — ouvre MotoPlay / EasyConnect pour que le QR Wi-Fi (SSID + mot de passe) reste à l’écran</string>
+    <string name="qr_hint_hotspot">Cet écran se connecte au point d’accès du téléphone — active le point d’accès Android avec le SSID/mot de passe affichés sur l’écran, puis touche Connecter</string>
+    <string name="qr_hint_carbit_id">QR d’ID Carbit — active le point d’accès Android avec le SSID/mot de passe de l’écran, puis touche Connecter</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — il te faut le QR d’appairage SoftAP (SSID+mot de passe sur l’écran, ou g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garage → saisis SSID/mot de passe si le QR indique seulement « download KOVE APP »</string>
+    <string name="qr_hint_url_no_wifi">QR d’URL sans ssid/mot de passe — il te faut le QR d’appairage de l’écran (SoftAP Carbit / EasyConnect / MotoFun / Thinkerride), ou active le point d’accès du téléphone si l’écran le demande</string>
     <string name="main_donate_failed">Impossible d\'ouvrir le lien de don</string>
     <string name="main_settings_failed">Impossible d\'ouvrir les paramètres de l\'application</string>
     <string name="main_download_failed">Impossible d\'ouvrir le lien de téléchargement</string>

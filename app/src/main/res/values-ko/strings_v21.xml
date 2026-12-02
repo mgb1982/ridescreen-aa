@@ -38,6 +38,8 @@
     <string name="parked_add_photo">📸 사진 추가</string>
     <string name="parked_retake_photo">📸 사진 다시 찍기</string>
     <string name="parked_delete">🗑️ 이 위치 지우기</string>
+    <string name="whats_new_title">v2.5.1의 새로운 기능</string>
+    <string name="whats_new_body">📱 Android Auto가 연결이 끊긴 뒤 스스로 다시 연결을 시도합니다 (Xiaomi / Android 16+). (테스트 중)\n\n🎥 카메라 클립 가져오기(368G): Wi-Fi가 연결된 채로 남아 가져오기가 중간에 끊기던 문제를 수정했습니다. (테스트 중)\n\n🔤 «잘못된 QR» 안내가 이제 내 언어로 나오며 어떤 QR을 스캔해야 하는지 정확히 알려 줍니다.\n\n🏍️ 오토바이 선택: Zontes 703F를 추가했습니다.\n\n🗺️ 큰 GPX 경로를 가져올 때 더 이상 멈추지 않습니다. (테스트 중)</string>
     <string name="whats_new_title_25">v2.5의 새로운 기능</string>
     <string name="whats_new_ok">확인</string>
     <string name="whats_new_body_25">📊 내 마음대로 꾸미는 계기판: 새 디자인 9종, 강조 색상, 내 배경 사진, Android Auto + 데이터 분할 화면.\n\n⏱️ 계기판에 카운트다운이 나오는 0–60, 0–100 km/h 측정.\n\n🏍️ 휴대폰을 주머니에 넣어도 주행이 기록됩니다. 대시보드와 영상에 기울기, G 포스, 심박수 표시, 새로운 HUD 영상 스타일도 추가.\n\n⌚ 시계에서 바이크를 잠그고, 휴대폰에서 시계 앱을 업데이트하세요.\n\n🔌 OBD: 바이크 주행거리와 100 %까지 다시 맞춘 스로틀.\n\n🏠 새 메뉴: 홈, 주행, 바이크, 설정 (도움말은 이제 설정에 있습니다).\n\n☕ RideScreen AA는 무료이고 광고가 없으며, 여러분의 도움으로 한 사람이 만듭니다. 함께 달리고 있다면 아래에서 응원해 주세요.</string>
