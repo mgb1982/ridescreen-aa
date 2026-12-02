@@ -390,6 +390,14 @@
     <string name="main_no_bike_paired">Nie sparowano jeszcze żadnego motocykla — dotknij Połącz, aby zeskanować kod QR z ekranu motocykla</string>
     <string name="main_paired">Sparowano: %1$s — dotknij Połącz, aby połączyć się ponownie</string>
     <string name="main_invalid_qr">Nieprawidłowy kod QR</string>
+    <string name="qr_hint_keyless">To kod QR parowania kluczyka (PKE), a nie screen mirroring — przełącz ekran motocykla na interfejs lustrzanego odbicia (ekran 3 w 125X) i zeskanuj ten kod QR</string>
+    <string name="qr_hint_morini_no_wifi">Kod QR Moto Morini nie ma pola Wifi= — otwórz na ekranie motocykla kod QR połączenia z telefonem / MotoFun</string>
+    <string name="qr_hint_bike_info">Ten kod QR to informacje o motocyklu (kolor/VIN), a nie parowanie Wi-Fi — otwórz kod QR MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">To kod QR do pobrania aplikacji Carbit, a nie parowanie — otwórz MotoPlay / EasyConnect, aby kod QR Wi-Fi (SSID + hasło) został na ekranie</string>
+    <string name="qr_hint_hotspot">Ten ekran łączy się z hotspotem telefonu — włącz hotspot Androida z SSID/hasłem pokazanym na ekranie i dotknij Połącz</string>
+    <string name="qr_hint_carbit_id">Kod QR z ID Carbit — włącz hotspot Androida z SSID/hasłem z ekranu motocykla i dotknij Połącz</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — potrzebujesz kodu QR parowania SoftAP (SSID+hasło na ekranie lub g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garaż → wpisz SSID/hasło, jeśli kod QR mówi tylko „download KOVE APP”</string>
+    <string name="qr_hint_url_no_wifi">Kod QR z URL bez ssid/hasła — potrzebujesz kodu QR parowania ekranu (SoftAP Carbit / EasyConnect / MotoFun / Thinkerride) albo włącz hotspot telefonu, jeśli ekran o to prosi</string>
     <string name="main_donate_failed">Nie można otworzyć linku do przekazania darowizny</string>
     <string name="main_settings_failed">Nie udało się otworzyć ustawień aplikacji</string>
     <string name="main_download_failed">Nie można otworzyć linku do pobrania</string>

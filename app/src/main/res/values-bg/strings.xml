@@ -520,6 +520,14 @@
     <string name="main_no_bike_paired">Все още няма сдвоен мотор — докоснете Свързване, за да сканирате QR кода на таблото</string>
     <string name="main_paired">Сдвоен: %1$s — докоснете Свързване за повторно свързване</string>
     <string name="main_invalid_qr">Невалиден QR код</string>
+    <string name="qr_hint_keyless">Това е QR кодът за сдвояване на ключа (PKE), а не за screen mirroring — включи таблото на екрана за mirroring (екран 3 при 125X) и сканирай този QR</string>
+    <string name="qr_hint_morini_no_wifi">QR кодът на Moto Morini няма поле Wifi= — отвори на таблото QR кода за връзка с телефона / MotoFun</string>
+    <string name="qr_hint_bike_info">Този QR е информация за мотора (цвят/VIN), а не за Wi-Fi сдвояване — отвори QR кода на MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Това е QR кодът за изтегляне на приложението Carbit, а не за сдвояване — отвори MotoPlay / EasyConnect, за да остане на екрана Wi-Fi QR кодът (SSID + парола)</string>
+    <string name="qr_hint_hotspot">Това табло се свързва към хотспота на телефона — включи хотспота на Android със SSID/паролата от таблото и натисни Свързване</string>
+    <string name="qr_hint_carbit_id">QR с ID на Carbit — включи хотспота на Android със SSID/паролата от таблото и натисни Свързване</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — трябва ти QR кодът за сдвояване SoftAP (SSID+парола на таблото или g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Гараж → въведи SSID/парола, ако QR кодът е само „download KOVE APP“</string>
+    <string name="qr_hint_url_no_wifi">QR с URL без ssid/парола — трябва ти QR кодът за сдвояване на таблото (SoftAP на Carbit / EasyConnect / MotoFun / Thinkerride) или включи хотспота на телефона, ако таблото го поиска</string>
     <string name="main_phone_hotspot_hint">Включете хотспота (hotspot) на Android със SSID и паролата, показани на таблото, след което изчакайте — моторът ще се присъедини към телефона ви</string>
     <string name="main_phone_hotspot_status">Изчакване на мотора към хотспота на телефона…</string>
     <string name="main_phone_hotspot_no_iface">Не е намерен хотспот на телефона — активирайте хотспота на Android със SSID/парола от таблото, след което се Свържете отново</string>

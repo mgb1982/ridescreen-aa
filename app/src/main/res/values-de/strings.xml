@@ -358,6 +358,14 @@
     <string name="main_no_bike_paired">Noch kein Motorrad gekoppelt – tipp auf „Verbinden“, um den QR des Displays zu scannen</string>
     <string name="main_paired">Gekoppelt: %1$s – tipp auf „Verbinden“, um die Verbindung wiederherzustellen</string>
     <string name="main_invalid_qr">Ungültiger QR</string>
+    <string name="qr_hint_keyless">Das ist der Kopplungs-QR des Keyless-Schlüssels (PKE), nicht der für die Bildschirmspiegelung — stelle das Display auf die Bildschirmspiegelung (Bildschirm 3 bei der 125X) und scanne diesen QR</string>
+    <string name="qr_hint_morini_no_wifi">Der Moto-Morini-QR hat kein Feld Wifi= — öffne am Display den QR für die Telefonverbindung / MotoFun</string>
+    <string name="qr_hint_bike_info">Dieser QR enthält Motorrad-Infos (Farbe/VIN), keine WLAN-Kopplung — öffne den QR von MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Das ist der QR zum Herunterladen der Carbit-App, keine Kopplung — öffne MotoPlay / EasyConnect, damit der WLAN-QR (SSID + Passwort) angezeigt bleibt</string>
+    <string name="qr_hint_hotspot">Dieses Display verbindet sich mit dem Hotspot deines Telefons — aktiviere den Android-Hotspot mit der SSID/dem Passwort vom Display und tippe auf Verbinden</string>
+    <string name="qr_hint_carbit_id">Carbit-ID-QR — aktiviere den Android-Hotspot mit der SSID/dem Passwort vom Display und tippe auf Verbinden</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — du brauchst den SoftAP-Kopplungs-QR (SSID+Passwort am Display oder g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garage → gib SSID/Passwort ein, falls der QR nur „download KOVE APP“ zeigt</string>
+    <string name="qr_hint_url_no_wifi">URL-QR ohne SSID/Passwort — du brauchst den Kopplungs-QR des Displays (SoftAP von Carbit / EasyConnect / MotoFun / Thinkerride) oder aktiviere den Hotspot des Telefons, wenn das Display ihn verlangt</string>
     <string name="main_donate_failed">Der Spendenlink konnte nicht geöffnet werden</string>
     <string name="main_settings_failed">Die App-Einstellungen konnten nicht geöffnet werden</string>
     <string name="main_download_failed">Der Download-Link konnte nicht geöffnet werden</string>

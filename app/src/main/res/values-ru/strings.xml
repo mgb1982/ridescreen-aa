@@ -558,6 +558,14 @@
     <string name="main_no_bike_paired">Мотоцикл ещё не сопряжён — нажми «Подключить», чтобы отсканировать QR-код дисплея</string>
     <string name="main_paired">%1$s сохранён · нажми «Подключить»</string>
     <string name="main_invalid_qr">Неверный QR-код</string>
+    <string name="qr_hint_keyless">Это QR для сопряжения ключа (PKE), а не для дублирования экрана — переключи дисплей на экран дублирования (экран 3 на 125X) и отсканируй этот QR</string>
+    <string name="qr_hint_morini_no_wifi">В QR Moto Morini нет поля Wifi= — открой на дисплее QR для связи с телефоном / MotoFun</string>
+    <string name="qr_hint_bike_info">Этот QR — информация о мотоцикле (цвет/VIN), а не сопряжение по Wi-Fi — открой QR MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Это QR для скачивания приложения Carbit, а не для сопряжения — открой MotoPlay / EasyConnect, чтобы QR Wi-Fi (SSID + пароль) оставался на экране</string>
+    <string name="qr_hint_hotspot">Этот дисплей подключается к точке доступа телефона — включи точку доступа Android с SSID/паролем с дисплея и нажми «Подключить»</string>
+    <string name="qr_hint_carbit_id">QR с ID Carbit — включи точку доступа Android с SSID/паролем с дисплея и нажми «Подключить»</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — нужен QR для сопряжения SoftAP (SSID+пароль на дисплее или g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Гараж → введи SSID/пароль, если в QR только «download KOVE APP»</string>
+    <string name="qr_hint_url_no_wifi">QR с URL без ssid/пароля — нужен QR для сопряжения дисплея (SoftAP Carbit / EasyConnect / MotoFun / Thinkerride) или включи точку доступа телефона, если дисплей этого просит</string>
     <string name="main_phone_hotspot_hint">Включи точку доступа Android с SSID и паролем, показанными на дисплее, затем подожди — мотоцикл подключится к телефону</string>
     <string name="main_phone_hotspot_status">Ожидание мотоцикла на точке доступа телефона…</string>
     <string name="main_phone_hotspot_no_iface">Точка доступа телефона не найдена — включи её в Android с SSID/паролем дисплея, затем снова нажми «Подключить»</string>

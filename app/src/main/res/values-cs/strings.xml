@@ -358,6 +358,14 @@
     <string name="main_no_bike_paired">Ještě není spárován žádný motocykl – klepnutím na Připojit naskenujte QR kód na pomlčce</string>
     <string name="main_paired">Spárováno: %1$s – klepnutím na Připojit se znovu připojte</string>
     <string name="main_invalid_qr">Neplatný QR kód</string>
+    <string name="qr_hint_keyless">Toto je QR kód pro spárování klíče (PKE), ne pro screen mirroring — přepni desku na obrazovku zrcadlení (obrazovka 3 u 125X) a naskenuj ten QR kód</string>
+    <string name="qr_hint_morini_no_wifi">QR kód Moto Morini nemá pole Wifi= — otevři na desce QR kód propojení s telefonem / MotoFun</string>
+    <string name="qr_hint_bike_info">Tento QR kód jsou informace o motorce (barva/VIN), ne párování Wi-Fi — otevři QR kód MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Toto je QR kód ke stažení aplikace Carbit, ne párování — otevři MotoPlay / EasyConnect, aby na obrazovce zůstal QR kód Wi-Fi (SSID + heslo)</string>
+    <string name="qr_hint_hotspot">Tato deska se připojuje k hotspotu telefonu — zapni hotspot Androidu s SSID/heslem zobrazeným na desce a klepni na Připojit</string>
+    <string name="qr_hint_carbit_id">QR kód s ID Carbit — zapni hotspot Androidu s SSID/heslem z desky a klepni na Připojit</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — potřebuješ párovací QR kód SoftAP (SSID+heslo na desce nebo g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garáž → zadej SSID/heslo, pokud je QR kód jen „download KOVE APP“</string>
+    <string name="qr_hint_url_no_wifi">QR kód s URL bez ssid/hesla — potřebuješ párovací QR kód desky (SoftAP Carbit / EasyConnect / MotoFun / Thinkerride) nebo zapni hotspot telefonu, pokud ho deska požaduje</string>
     <string name="main_donate_failed">Nepodařilo se otevřít darovací odkaz</string>
     <string name="main_settings_failed">Nastavení aplikace nelze otevřít</string>
     <string name="main_download_failed">Odkaz ke stažení nelze otevřít</string>

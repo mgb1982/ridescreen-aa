@@ -358,6 +358,14 @@
     <string name="main_no_bike_paired">Nicio moto asociată — atinge Conectează ca să scanezi QR-ul de pe bord</string>
     <string name="main_paired">Asociat: %1$s — atinge Conectează ca să te reconectezi</string>
     <string name="main_invalid_qr">QR invalid</string>
+    <string name="qr_hint_keyless">Acesta este QR-ul de asociere al cheii (PKE), nu cel de screen mirroring — pune bordul pe ecranul de oglindire (ecranul 3 la 125X) și scanează acel QR</string>
+    <string name="qr_hint_morini_no_wifi">QR-ul Moto Morini nu are câmpul Wifi= — deschide pe bord QR-ul de legătură cu telefonul / MotoFun</string>
+    <string name="qr_hint_bike_info">Acest QR conține informații despre moto (culoare/VIN), nu asociere Wi-Fi — deschide QR-ul MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Acesta este QR-ul de descărcare a aplicației Carbit, nu cel de asociere — deschide MotoPlay / EasyConnect ca QR-ul Wi-Fi (SSID + parolă) să rămână pe ecran</string>
+    <string name="qr_hint_hotspot">Acest bord se conectează la hotspotul telefonului — pornește hotspotul Android cu SSID/parola afișate pe bord, apoi atinge Conectează</string>
+    <string name="qr_hint_carbit_id">QR cu ID Carbit — pornește hotspotul Android cu SSID/parola de pe bord, apoi atinge Conectează</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — ai nevoie de QR-ul de asociere SoftAP (SSID+parolă pe bord sau g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garaj → introdu SSID/parola dacă QR-ul spune doar „download KOVE APP”</string>
+    <string name="qr_hint_url_no_wifi">QR cu URL fără ssid/parolă — ai nevoie de QR-ul de asociere al bordului (SoftAP Carbit / EasyConnect / MotoFun / Thinkerride) sau pornește hotspotul telefonului dacă bordul îl cere</string>
     <string name="main_donate_failed">Nu s-a putut deschide linkul de donație</string>
     <string name="main_settings_failed">Nu s-au putut deschide setările aplicației</string>
     <string name="main_download_failed">Nu s-a putut deschide linkul de descărcare</string>

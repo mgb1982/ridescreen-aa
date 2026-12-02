@@ -552,6 +552,14 @@
     <string name="main_no_bike_paired">Ancora nessuna moto abbinata — tocca Collega per scansionare il QR del cruscotto</string>
     <string name="main_paired">%1$s salvata · tocca Collega</string>
     <string name="main_invalid_qr">QR non valido</string>
+    <string name="qr_hint_keyless">Questo è il QR di abbinamento della chiave (PKE), non quello dello screen mirroring — metti il cruscotto sull\'interfaccia di screen mirroring (la schermata 3 sulla 125X) e scansiona quel QR</string>
+    <string name="qr_hint_morini_no_wifi">Il QR di Moto Morini non ha il campo Wifi= — apri sul cruscotto il QR di collegamento del telefono / MotoFun</string>
+    <string name="qr_hint_bike_info">Questo QR contiene le informazioni della moto (colore/VIN), non l\'abbinamento Wi-Fi — apri il QR di MotoPlay / EasyConnect / MotoFun</string>
+    <string name="qr_hint_carbit_download">Questo è il QR di download dell\'app Carbit, non l\'abbinamento — apri MotoPlay / EasyConnect così il QR Wi-Fi (SSID + password) resta sullo schermo</string>
+    <string name="qr_hint_hotspot">Questo cruscotto si collega all\'hotspot del telefono — attiva l\'hotspot di Android con SSID/password mostrati sul cruscotto, poi tocca Collega</string>
+    <string name="qr_hint_carbit_id">QR con ID Carbit — attiva l\'hotspot di Android con SSID/password del cruscotto, poi tocca Collega</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — serve il QR di abbinamento SoftAP (SSID+password sul cruscotto, o g.thinkerride.com?SSID&amp;PWD&amp;ap=1). Garage → inserisci SSID/password se il QR dice solo “download KOVE APP”</string>
+    <string name="qr_hint_url_no_wifi">QR con URL senza ssid/password — serve il QR di abbinamento del cruscotto (SoftAP di Carbit / EasyConnect / MotoFun / Thinkerride), oppure attiva l\'hotspot del telefono se il cruscotto lo chiede</string>
     <string name="main_phone_hotspot_hint">Attiva l\'hotspot di Android con l\'SSID e la password mostrati sul cruscotto, poi aspetta — la moto si collega al tuo telefono</string>
     <string name="main_phone_hotspot_status">In attesa della moto sull\'hotspot del telefono…</string>
     <string name="main_phone_hotspot_no_iface">Nessun hotspot del telefono trovato — attiva l\'hotspot di Android con SSID/password del cruscotto, poi tocca di nuovo Collega</string>
