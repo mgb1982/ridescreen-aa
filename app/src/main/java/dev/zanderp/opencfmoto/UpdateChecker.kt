@@ -99,16 +99,21 @@ object UpdateChecker {
         return isNewer(latest, currentVersion)
     }
 
+    /**
+     * "2.5.1-rc2" is a release candidate OF 2.5.1, so it is older than the final "2.5.1" — not "2.5.1.2",
+     * which is what reading every digit gave (2.5.1-rc2 testers would never have been offered 2.5.1).
+     */
     internal fun isNewer(latest: String, current: String): Boolean {
+        val rc = Regex("^(.*?)-rc\\d*$", RegexOption.IGNORE_CASE).find(current.trim())
         val a = numbers(latest)
-        val b = numbers(current)
+        val b = numbers(rc?.groupValues?.get(1) ?: current)
         if (a.isEmpty()) return false
         for (i in 0 until maxOf(a.size, b.size)) {
             val x = a.getOrElse(i) { 0 }
             val y = b.getOrElse(i) { 0 }
             if (x != y) return x > y
         }
-        return false
+        return rc != null   // same numbers: the final beats its own release candidate
     }
 
     private fun numbers(v: String): List<Int> =
