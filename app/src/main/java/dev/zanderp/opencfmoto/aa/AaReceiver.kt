@@ -326,7 +326,7 @@ class AaReceiver(
         if (dialThread?.isAlive == true) return   // a dial loop is already running
         log("[AA] re-arming head unit server dial after drop")
         dialThread = thread(name = "aa-dial-hu", isDaemon = true) {
-            try { dialHeadunitServerLoop() } catch (_: InterruptedException) {}
+            try { dialHeadunitServerLoop(reportMiss = false) } catch (_: InterruptedException) {}
         }
     }
 
@@ -337,7 +337,7 @@ class AaReceiver(
      * unmodified. Needs the rider to have started the server from Android Auto's developer settings
      * (tap Version 10x, then the overflow menu).
      */
-    private fun dialHeadunitServerLoop() {
+    private fun dialHeadunitServerLoop(reportMiss: Boolean = true) {
         Thread.sleep(FIRST_DIAL_DELAY_MS)
         var attempt = 0
         while (running && attempt < DIAL_ATTEMPTS) {
@@ -366,8 +366,10 @@ class AaReceiver(
             }
             Thread.sleep(DIAL_INTERVAL_MS)
         }
+        // A re-dial after a drop (reportMiss = false) must not claim "the server is not running": Android Auto
+        // may simply be closed because the rider left, and that would show a false "start the server" hint.
         if (running && transport == null) {
-            dev.zanderp.opencfmoto.HeadUnitServer.report(false)
+            if (reportMiss) dev.zanderp.opencfmoto.HeadUnitServer.report(false)
             log(
                 "[AA] head unit server never answered on :$HEADUNIT_SERVER_PORT — in Android Auto " +
                     "tap Version 10x, then overflow menu → Start head unit server",
