@@ -148,6 +148,8 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     // v2.3 passenger mode: phone-to-phone over Bluetooth (PaxLink).
     implementation("com.google.android.gms:play-services-nearby:19.3.0")
+    // Proyección a cuadros no Carbit: SmartDeviceLink, protocolo open source (Apache-2.0).
+    implementation("com.smartdevicelink:sdl_android:5.8.0")
     // Donations in the Play build (Google Play Billing; Play requires Billing Library 8+).
     "playImplementation"("com.android.billingclient:billing:8.0.0")
     testImplementation(libs.junit)
