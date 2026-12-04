@@ -1552,6 +1552,7 @@ class MainActivity : AppCompatActivity() {
         })
         // 2.6 menus: passenger mode, keyless box, OBD, camera clips and heart rate moved to the Trips / Bike
         // tabs; the DVR probe to Settings ▸ Advanced. Help only holds help.
+        add(getString(R.string.brand_diag_title) to { startActivity(Intent(this@MainActivity, BrandDiagActivity::class.java)); Unit })
         add(getString(R.string.help_support) to { Support.open(this@MainActivity); Unit })
     }
 

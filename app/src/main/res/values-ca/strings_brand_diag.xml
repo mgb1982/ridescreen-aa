@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brand_diag_title">Diagnòstic de marca</string>
+    <string name="brand_diag_intro">Sonda de només lectura: registra què anuncia la teva moto (Bluetooth, Wi-Fi, USB) per poder-li donar suport. No escriu ni emparella res.</string>
+    <string name="brand_diag_start">Inicia</string>
+    <string name="brand_diag_stop">Atura</string>
+    <string name="brand_diag_running">Gravant… deixa-la córrer 2 minuts, prem Atura i comparteix els registres.</string>
+    <string name="brand_diag_stopped">Gravació aturada.</string>
+    <string name="brand_diag_hint_bmw">Amb la moto aturada, engega-la. Al quadre, entra a Configuració › Connexions i comença l\'aparellament. Prem Inicia i deixa córrer la sonda 2 minuts.</string>
+    <string name="brand_diag_hint_linkbox">Amb la moto aturada, engega-la i obre el menú de connexió o Bluetooth del quadre si en té. Prem Inicia i deixa córrer la sonda 2 minuts.</string>
+    <string name="brand_diag_hint_yconnect">Amb la moto aturada, engega-la i obre el menú de connexió o Bluetooth del quadre si en té. Prem Inicia i deixa córrer la sonda 2 minuts.</string>
+    <string name="brand_diag_hint_other">Amb la moto aturada, engega-la. Si el quadre té un menú de connexió, Bluetooth o mòbil, activa\'l. Si hi ha un port USB vora el quadre, prova també amb cable. Si fas servir l\'app oficial de Yamaha, tanca-la abans. Deixa córrer la sonda 2 minuts, prem Atura i comparteix els registres.</string>
+    <string name="brand_diag_project">Projectar al quadre (SDL)</string>
+    <string name="brand_diag_linkbox">Connectar Yamaha (auto: sonda + SDL)</string>
+    <string name="brand_diag_model">Model</string>
+    <string name="brand_diag_projecting">Projectant a %s…</string>
+    <string name="brand_diag_not_on_bike_wifi">No ets a la xarxa de la moto — connecta\'t abans al seu Wi-Fi.</string>
+</resources>

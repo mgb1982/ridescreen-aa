@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brand_diag_title">Brand diagnostic</string>
+    <string name="brand_diag_intro">Read-only probe: it records what your bike advertises (Bluetooth, Wi-Fi, USB) so we can add support. It never writes or pairs anything.</string>
+    <string name="brand_diag_start">Start</string>
+    <string name="brand_diag_stop">Stop</string>
+    <string name="brand_diag_running">Recording… leave it running 2 minutes, then press Stop and share the logs.</string>
+    <string name="brand_diag_stopped">Recording stopped.</string>
+    <string name="brand_diag_hint_bmw">With the bike stopped, turn it on. On the dash, open Settings › Connections and start pairing. Press Start and let the probe run 2 minutes.</string>
+    <string name="brand_diag_hint_linkbox">With the bike stopped, turn it on and open the dash connection or Bluetooth menu if it has one. Press Start and let the probe run 2 minutes.</string>
+    <string name="brand_diag_hint_yconnect">With the bike stopped, turn it on and open the dash connection or Bluetooth menu if it has one. Press Start and let the probe run 2 minutes.</string>
+    <string name="brand_diag_hint_other">With the bike stopped, turn it on. If the dash has a connection, Bluetooth or mobile menu, enable it. If there is a USB port by the dash, try a cable too. If you use the official Yamaha app, close it first. Let the probe run 2 minutes, press Stop and share the logs.</string>
+    <string name="brand_diag_project">Project to the dash (SDL)</string>
+    <string name="brand_diag_linkbox">Connect Yamaha (auto: probe + SDL)</string>
+    <string name="brand_diag_model">Model</string>
+    <string name="brand_diag_projecting">Projecting to %s…</string>
+    <string name="brand_diag_not_on_bike_wifi">Not on the bike network — connect to its Wi-Fi first.</string>
+</resources>

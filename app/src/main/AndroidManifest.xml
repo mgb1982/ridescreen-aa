@@ -67,6 +67,10 @@
     <uses-feature
         android:name="android.hardware.camera.any"
         android:required="false" />
+    <!-- Diagnóstico de marca: sondeo de USB (solo lectura, opcional). -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
 
     <!-- Needed on Android 11+ to launch Google Android Auto's self-mode entry points. -->
     <queries>
@@ -103,6 +107,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.OpenCfMoto">
+        <activity
+            android:name=".BrandDiagActivity"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|density|uiMode"

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brand_diag_title">Diagnóstico de marca</string>
+    <string name="brand_diag_intro">Sonda de solo lectura: registra lo que anuncia tu moto (Bluetooth, Wi-Fi, USB) para poder darle soporte. No escribe ni empareja nada.</string>
+    <string name="brand_diag_start">Iniciar</string>
+    <string name="brand_diag_stop">Parar</string>
+    <string name="brand_diag_running">Grabando… déjala correr 2 minutos, pulsa Parar y comparte los registros.</string>
+    <string name="brand_diag_stopped">Grabación parada.</string>
+    <string name="brand_diag_hint_bmw">Con la moto parada, enciéndela. En el cuadro, entra en Ajustes › Conexiones y empieza el emparejamiento. Pulsa Iniciar y deja correr la sonda 2 minutos.</string>
+    <string name="brand_diag_hint_linkbox">Con la moto parada, enciéndela y abre el menú de conexión o Bluetooth del cuadro si lo tiene. Pulsa Iniciar y deja correr la sonda 2 minutos.</string>
+    <string name="brand_diag_hint_yconnect">Con la moto parada, enciéndela y abre el menú de conexión o Bluetooth del cuadro si lo tiene. Pulsa Iniciar y deja correr la sonda 2 minutos.</string>
+    <string name="brand_diag_hint_other">Con la moto parada, enciéndela. Si el cuadro tiene un menú de conexión, Bluetooth o móvil, actívalo. Si hay un puerto USB junto al cuadro, prueba también con cable. Si usas la app oficial de Yamaha, ciérrala antes. Deja correr la sonda 2 minutos, pulsa Parar y comparte los registros.</string>
+    <string name="brand_diag_project">Proyectar al cuadro (SDL)</string>
+    <string name="brand_diag_linkbox">Conectar Yamaha (auto: sonda + SDL)</string>
+    <string name="brand_diag_model">Modelo</string>
+    <string name="brand_diag_projecting">Proyectando a %s…</string>
+    <string name="brand_diag_not_on_bike_wifi">No estás en la red de la moto — conéctate antes a su Wi-Fi.</string>
+</resources>
