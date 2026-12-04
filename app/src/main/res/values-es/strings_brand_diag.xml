@@ -13,6 +13,7 @@
     <string name="brand_diag_project">Proyectar al cuadro (SDL)</string>
     <string name="brand_diag_linkbox">Conectar Yamaha (auto: sonda + SDL)</string>
     <string name="brand_diag_model">Modelo</string>
+    <string name="brand_diag_year">Año</string>
     <string name="brand_diag_projecting">Proyectando a %s…</string>
     <string name="brand_diag_not_on_bike_wifi">No estás en la red de la moto — conéctate antes a su Wi-Fi.</string>
 </resources>

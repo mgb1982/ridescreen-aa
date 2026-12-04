@@ -26,6 +26,7 @@ class BrandDiagActivity : Activity() {
     private var running = false
     private lateinit var hint: TextView
     private lateinit var modelBtn: Button
+    private lateinit var yearBtn: Button
     private lateinit var projectBtn: Button
     private lateinit var linkboxBtn: Button
     private lateinit var toggle: Button
@@ -60,6 +61,14 @@ class BrandDiagActivity : Activity() {
             setOnClickListener { pickModel() }
         }
         content.addView(modelBtn, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+
+        yearBtn = Button(this).apply {
+            text = getString(R.string.brand_diag_year) + ": " + (year?.toString() ?: "—")
+            isAllCaps = false; visibility = View.GONE
+            setOnClickListener { pickYear() }
+        }
+        content.addView(yearBtn, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
 
         projectBtn = Button(this).apply {
@@ -128,6 +137,17 @@ class BrandDiagActivity : Activity() {
             .show()
     }
 
+    private fun pickYear() {
+        val years = (2020..2026).toList()
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.brand_diag_year)
+            .setItems(years.map { it.toString() }.toTypedArray()) { _, i ->
+                year = years[i]
+                yearBtn.text = getString(R.string.brand_diag_year) + ": " + years[i]
+            }
+            .show()
+    }
+
     private fun select(b: BrandDiag.Brand) {
         brand = b
         hint.text = when (b) {
@@ -138,6 +158,7 @@ class BrandDiagActivity : Activity() {
         }
         hint.visibility = View.VISIBLE
         modelBtn.visibility = if (b == BrandDiag.Brand.YAMAHA_OTHER) View.VISIBLE else View.GONE
+        yearBtn.visibility = if (b == BrandDiag.Brand.YAMAHA_OTHER) View.VISIBLE else View.GONE
         projectBtn.visibility = View.VISIBLE
         linkboxBtn.visibility = View.VISIBLE
         toggle.visibility = View.VISIBLE

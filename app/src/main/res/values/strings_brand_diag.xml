@@ -13,6 +13,7 @@
     <string name="brand_diag_project">Project to the dash (SDL)</string>
     <string name="brand_diag_linkbox">Connect Yamaha (auto: probe + SDL)</string>
     <string name="brand_diag_model">Model</string>
+    <string name="brand_diag_year">Year</string>
     <string name="brand_diag_projecting">Projecting to %s…</string>
     <string name="brand_diag_not_on_bike_wifi">Not on the bike network — connect to its Wi-Fi first.</string>
 </resources>
