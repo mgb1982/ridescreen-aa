@@ -297,6 +297,12 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         }, "dash-style-preview").start()
     }
 
+    /** Back from the editor: a design may have been saved (or deleted elsewhere). */
+    override fun onResume() {
+        super.onResume()
+        rootView?.let { render(it) }
+    }
+
     override fun onDestroyView() {
         rootView = null
         super.onDestroyView()

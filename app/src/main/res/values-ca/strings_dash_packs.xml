@@ -16,4 +16,8 @@
     <string name="dash_pack_title">Disseny de RideScreen</string>
     <string name="dash_pack_open_label">Disseny de RideScreen</string>
     <string name="dash_pack_share_text">Disseny de quadre «%1$s» per a RideScreen AA. Obre el fitxer amb l\'app per importar-lo.</string>
+    <string name="dash_pack_create">Crea…</string>
+    <string name="dash_pack_edit">Edita</string>
+    <string name="dash_editor_leave">Hi ha canvis sense desar. Vols sortir de l\'editor?</string>
+    <string name="dash_editor_leave_yes">Surt</string>
 </resources>

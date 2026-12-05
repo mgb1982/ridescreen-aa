@@ -143,6 +143,12 @@
                 <data android:mimeType="application/octet-stream" />
             </intent-filter>
         </activity>
+        <!-- 2.6 · the dash pack editor (assets/editor, also on ridescreen.app/editor); kept alive across rotation. -->
+        <activity
+            android:name=".DashEditorActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".DashboardToggleActivity"
             android:exported="false"

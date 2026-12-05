@@ -6,7 +6,11 @@ A dash pack is a dashboard design in a file. Riders import it without updating t
 anything a dashboard can't. The reader is `DashPack.kt`; anything it doesn't know makes the whole pack invalid,
 with a short reason.
 
-Official packs are built from `dashpacks/<id>/pack.py` with `python3 -I dashpacks/build.py <id>` (see `dashpacks/`).
+**Making one**: the editor (`app/src/main/assets/editor/`) opens from Style ▸ *Create…* / *Edit* in the app
+(offline, saves straight into the rider's list) and is the same page published at ridescreen.app/editor
+(`scripts/editor_to_site.sh` copies it into `site/`), which downloads the `.rsdash`. It draws with `render.js`, the
+JavaScript twin of `DashPackRenderer.kt`: a change to one goes to the other. The official packs are built from
+`dashpacks/<id>/pack.py` with `python3 -I dashpacks/build.py <id>` (see `dashpacks/`).
 
 ## The file
 

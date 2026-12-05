@@ -1,0 +1,213 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// RideScreen dash pack editor · the JavaScript twin of DashPackRenderer.kt. Same order, same maths, so what the
+// editor shows is what the bike shows. Any change here goes to the Kotlin renderer too (and the reverse).
+'use strict';
+
+const PR = (() => {
+  const rad = (d) => (d * Math.PI) / 180;
+  /** Android's BlurMaskFilter radius → a CSS blur standard deviation (Skia's ConvertRadiusToSigma). */
+  const sigma = (r) => r * 0.57735 + 0.5;
+
+  /** '#RRGGBB' / '#AARRGGBB' → 'rgba()', with an extra alpha factor. */
+  function css(c, alpha = 1) {
+    if (!c) return 'transparent';
+    const h = c.slice(1);
+    let a = 1, rgb = h;
+    if (h.length === 8) { a = parseInt(h.slice(0, 2), 16) / 255; rgb = h.slice(2); }
+    const n = parseInt(rgb, 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${(a * alpha).toFixed(4)})`;
+  }
+
+  function fraction(v, min, max) {
+    if (v == null || Number.isNaN(v) || max === min) return null;
+    return Math.min(1, Math.max(0, (v - min) / (max - min)));
+  }
+  const litCount = (f, n) => (f == null ? 0 : Math.min(n, Math.max(0, Math.floor(f * n + 1e-4))));
+  const stepped = (f, steps) => (steps > 0 ? Math.floor(f * steps) / steps : f);
+
+  function format(bind, v, decimals, div, missing) {
+    if (v == null || Number.isNaN(v)) return missing;
+    if (bind === 'clock') {
+      const m = Math.min(1439, Math.max(0, Math.floor(v)));
+      return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    }
+    return (v / div).toFixed(Math.min(3, Math.max(0, decimals)));
+  }
+
+  function fontCss(name, size) { return `${size}px "${(DP.FONTS[name] || 'archivo_black')}"`; }
+
+  // ── layers ──────────────────────────────────────────────────────────────────────────────────────
+
+  function image(c, l, img) {
+    if (!img) return;
+    c.save(); c.globalAlpha = l.alpha ?? 1;
+    c.drawImage(img, l.x, l.y, l.w, l.h);
+    c.restore();
+  }
+
+  function text(c, l, data) {
+    const v = l.bind ? data[l.bind] : null;
+    const main = l.bind ? format(l.bind, v, l.decimals || 0, l.div || 1, l.missing ?? '—') : (l.text || '');
+    const unit = l.bind && v != null ? (l.unit || '') : '';
+    if (!main) return;
+    const skew = l.skew || 0, spacing = l.spacing || 0, alpha = l.alpha ?? 1;
+    let size = l.size, uSize = l.unitSize || l.size;
+    const setup = (s) => { c.font = fontCss(l.font || 'archivo-black', s); c.letterSpacing = `${spacing * s}px`; };
+    setup(size); let wMain = c.measureText(main).width;
+    setup(uSize); let wUnit = unit ? c.measureText(unit).width : 0;
+    if (l.maxWidth && wMain + wUnit > l.maxWidth) {
+      const k = l.maxWidth / (wMain + wUnit); size *= k; uSize *= k; wMain *= k; wUnit *= k;
+    }
+    const total = wMain + wUnit;
+    const x0 = l.align === 'center' ? l.x - total / 2 : l.align === 'right' ? l.x - total : l.x;
+    const run = (prep) => {
+      for (const [s, str, dx] of [[size, main, 0], [uSize, unit, wMain]]) {
+        if (!str) continue;
+        c.save();
+        c.translate(x0 + dx, l.y); c.transform(1, 0, skew, 1, 0, 0);   // Android's textSkewX: x += skew·y
+        setup(s); prep(s);
+        if (c._stroke) c.strokeText(str, 0, 0); else c.fillText(str, 0, 0);
+        c._stroke = false;
+        c.restore();
+      }
+    };
+    const hasFill = !!(l.color || l.gradient);
+    if (l.glow) run(() => {
+      c.filter = `blur(${sigma(l.glow.radius)}px)`;
+      if (!hasFill && l.stroke) { c._stroke = true; c.lineWidth = l.stroke.width + 2; c.lineJoin = 'round'; c.strokeStyle = css(l.glow.color, alpha); }
+      else c.fillStyle = css(l.glow.color, alpha);
+    });
+    if (hasFill) run((s) => {
+      const g = l.gradient;
+      if (g && g.length > 1) {
+        const gr = c.createLinearGradient(0, -s * 0.74, 0, 0);
+        g.forEach((col, i) => gr.addColorStop(l.stops ? l.stops[i] : i / (g.length - 1), css(col, alpha)));
+        c.fillStyle = gr;
+      } else c.fillStyle = css(g ? g[0] : l.color, alpha);
+    });
+    if (l.stroke) run(() => { c._stroke = true; c.lineWidth = l.stroke.width; c.lineJoin = 'round'; c.strokeStyle = css(l.stroke.color, alpha); });
+  }
+
+  function arcPath(c, l, sweep) {
+    c.beginPath();
+    c.arc(l.cx, l.cy, l.r, rad(l.start), rad(l.start + sweep), sweep < 0);
+  }
+
+  function arc(c, l, data, still) {
+    const cap = l.cap === 'butt' ? 'butt' : 'round';
+    if (still) {
+      if (l.track) { arcPath(c, l, l.sweep); c.lineWidth = l.width; c.lineCap = cap; c.strokeStyle = css(l.track); c.stroke(); }
+      return;
+    }
+    const f = fraction(data[l.bind], l.min || 0, l.max);
+    if (f == null || f <= 0) return;
+    const sw = l.sweep * f;
+    if (l.glow) {
+      c.save(); c.filter = `blur(${sigma(l.glow.radius)}px)`;
+      arcPath(c, l, sw); c.lineWidth = l.width + l.glow.radius * 0.8; c.lineCap = cap; c.strokeStyle = css(l.glow.color); c.stroke();
+      c.restore();
+    }
+    arcPath(c, l, sw); c.lineWidth = l.width; c.lineCap = cap;
+    const cols = l.colors || [l.color];
+    if (cols.length === 1) c.strokeStyle = css(cols[0]);
+    else {
+      const span = Math.min(1, Math.max(0.01, Math.abs(l.sweep) / 360));
+      const list = l.sweep >= 0 ? cols : [...cols].reverse();
+      const from = l.sweep >= 0 ? l.start : l.start + l.sweep;
+      const g = c.createConicGradient(rad(from), l.cx, l.cy);
+      list.forEach((col, i) => g.addColorStop((span * i) / (list.length - 1), css(col)));
+      if (span < 1) g.addColorStop(1, css(list[list.length - 1]));
+      c.strokeStyle = g;
+    }
+    c.stroke();
+    if (l.core) { arcPath(c, l, sw); c.lineWidth = l.core.width; c.lineCap = cap; c.strokeStyle = css(l.core.color); c.stroke(); }
+    if (l.dot) {
+      const a = rad(l.start + sw), x = l.cx + l.r * Math.cos(a), y = l.cy + l.r * Math.sin(a);
+      if (l.dot.glow) {
+        c.save(); c.filter = `blur(${sigma(l.dot.glow.radius)}px)`; c.fillStyle = css(l.dot.glow.color);
+        c.beginPath(); c.arc(x, y, l.dot.r + l.dot.glow.radius * 0.5, 0, 2 * Math.PI); c.fill(); c.restore();
+      }
+      c.fillStyle = css(l.dot.color); c.beginPath(); c.arc(x, y, l.dot.r, 0, 2 * Math.PI); c.fill();
+    }
+  }
+
+  function roundRect(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, Math.min(r || 0, w / 2, h / 2)); }
+
+  function bar(c, l, data, still, img) {
+    if (still) { if (l.track) { c.fillStyle = css(l.track); roundRect(c, l.x, l.y, l.w, l.h, l.radius); c.fill(); } return; }
+    const f0 = fraction(data[l.bind], l.min || 0, l.max);
+    if (f0 == null) return;
+    const f = stepped(f0, l.steps || 0);
+    if (f <= 0) return;
+    const r = l.dir === 'up' ? [l.x, l.y + l.h * (1 - f), l.w, l.h * f] : [l.x, l.y, l.w * f, l.h];
+    if (l.src) {
+      if (!img) return;
+      c.save(); c.beginPath(); c.rect(...r); c.clip(); c.drawImage(img, l.x, l.y, l.w, l.h); c.restore();
+      return;
+    }
+    if (l.glow) {
+      c.save(); c.filter = `blur(${sigma(l.glow.radius)}px)`; c.fillStyle = css(l.glow.color);
+      roundRect(c, ...r, l.radius); c.fill(); c.restore();
+    }
+    c.fillStyle = css(l.color); roundRect(c, ...r, l.radius); c.fill();
+  }
+
+  function needle(c, l, data, img) {
+    const f = fraction(data[l.bind], l.min || 0, l.max);
+    if (f == null) return;
+    const deg = l.start + l.sweep * f;
+    if (l.src) {
+      if (!img) return;
+      c.save(); c.translate(l.cx, l.cy); c.rotate(rad(deg));
+      c.drawImage(img, -(l.pivotX || 0), -(l.pivotY || 0), l.w, l.h); c.restore();
+      return;
+    }
+    const a = rad(deg), ca = Math.cos(a), sa = Math.sin(a), tail = l.tail || 0;
+    const line = () => { c.beginPath(); c.moveTo(l.cx - tail * ca, l.cy - tail * sa); c.lineTo(l.cx + l.length * ca, l.cy + l.length * sa); };
+    c.lineCap = 'round';
+    if (l.glow) {
+      c.save(); c.filter = `blur(${sigma(l.glow.radius)}px)`; line();
+      c.lineWidth = l.width + l.glow.radius * 0.6; c.strokeStyle = css(l.glow.color); c.stroke(); c.restore();
+    }
+    line(); c.lineWidth = l.width; c.strokeStyle = css(l.color); c.stroke();
+  }
+
+  function lamp(c, it, img) {
+    if (!img) return;
+    c.save();
+    if (it.rot) { c.translate(it.x + it.w / 2, it.y + it.h / 2); c.rotate(rad(it.rot)); c.translate(-(it.x + it.w / 2), -(it.y + it.h / 2)); }
+    c.drawImage(img, it.x, it.y, it.w, it.h);
+    c.restore();
+  }
+
+  function lamps(c, l, data, still, imgs) {
+    if (still) { for (const it of l.items) if (it.off) lamp(c, it, imgs(it.off)); return; }
+    const n = litCount(fraction(data[l.bind], l.min || 0, l.max), l.items.length);
+    for (let i = 0; i < n; i++) lamp(c, l.items[i], imgs(l.items[i].on));
+  }
+
+  const isLive = (l) => (l.type === 'text' ? !!l.bind : l.type !== 'image');
+
+  /** Draws [layers] into [c] (already scaled to 800×416 units), static pass then live pass, like the app. */
+  function draw(c, layers, data, imgs) {
+    for (const still of [true, false]) {
+      for (const l of layers) {
+        c.save();
+        if (l.rot && (l.type === 'text' || l.type === 'bar')) { c.translate(l.rx || 0, l.ry || 0); c.rotate(rad(l.rot)); c.translate(-(l.rx || 0), -(l.ry || 0)); }
+        try {
+          switch (l.type) {
+            case 'image': if (still) image(c, l, imgs(l.src)); break;
+            case 'text': if (still !== isLive(l)) text(c, l, data); break;
+            case 'arc': arc(c, l, data, still); break;
+            case 'bar': bar(c, l, data, still, l.src ? imgs(l.src) : null); break;
+            case 'needle': if (!still) needle(c, l, data, l.src ? imgs(l.src) : null); break;
+            case 'lamps': lamps(c, l, data, still, imgs); break;
+          }
+        } catch (e) { /* one bad layer must not take the whole dash down */ }
+        c.restore();
+      }
+    }
+  }
+
+  return { draw, css, fraction, litCount, stepped, format, fontCss };
+})();

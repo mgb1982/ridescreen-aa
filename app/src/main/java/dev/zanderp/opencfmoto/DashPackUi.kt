@@ -121,9 +121,15 @@ object DashPackUi {
             setTextColor(primary)
             setOnClickListener { click() }
         }
-        val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
-        val buttons = mutableListOf(button(R.string.dash_pack_import) { onImport() })
+        fun addRow(buttons: List<MaterialButton>) {
+            val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+            buttons.forEachIndexed { i, b -> row.addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i > 0) marginStart = dp(8) }) }
+            host.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        }
+        addRow(listOf(button(R.string.dash_pack_create) { DashEditorActivity.open(ctx) }, button(R.string.dash_pack_import) { onImport() }))
         if (active != null) {
+            val buttons = mutableListOf<MaterialButton>()
+            buttons += button(R.string.dash_pack_edit) { DashEditorActivity.open(ctx, active.pack.id) }
             buttons += button(R.string.dash_pack_share) { share(ctx, active) }
             buttons += button(R.string.dash_pack_delete) {
                 MaterialAlertDialogBuilder(ctx)
@@ -137,8 +143,7 @@ object DashPackUi {
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()
             }
+            addRow(buttons)
         }
-        buttons.forEachIndexed { i, b -> row.addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i > 0) marginStart = dp(8) }) }
-        host.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
     }
 }

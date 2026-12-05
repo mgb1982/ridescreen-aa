@@ -16,4 +16,8 @@
     <string name="dash_pack_title">RideScreen design</string>
     <string name="dash_pack_open_label">RideScreen design</string>
     <string name="dash_pack_share_text">Dashboard design “%1$s” for RideScreen AA. Open the file with the app to import it.</string>
+    <string name="dash_pack_create">Create…</string>
+    <string name="dash_pack_edit">Edit</string>
+    <string name="dash_editor_leave">There are unsaved changes. Leave the editor?</string>
+    <string name="dash_editor_leave_yes">Leave</string>
 </resources>
