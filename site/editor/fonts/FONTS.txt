@@ -1,0 +1,6 @@
+Fonts used by the RideScreen design editor (the same files the app ships):
+
+Archivo (Black, ExtraBold, SemiBold, Medium, Regular) by Omnibus-Type.
+Barlow Condensed (Bold, Bold Italic, SemiBold Italic, Medium) by Jeremy Tribby.
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RideScreen · Editor de diseños</title>
+<meta name="description" content="Crea diseños de cuadro (.rsdash) para RideScreen AA: fondo propio, velocidad, revoluciones, barras y luces.">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header class="top">
+  <button id="btn-back" class="icon" hidden aria-label="Back">←</button>
+  <input id="pack-name" class="name" maxlength="40" spellcheck="false" aria-label="Name">
+  <div class="seg" id="variant">
+    <button data-v="night" class="on">Noche</button><button data-v="day">Día</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage">
+    <div class="canvas-wrap"><canvas id="cv" width="1600" height="832"></canvas></div>
+    <div class="stage-bar">
+      <label class="check"><input type="checkbox" id="safe" checked> <span data-t="hidden_zone"></span></label>
+      <span class="spacer"></span>
+      <button id="btn-undo" class="icon" data-title="undo">↶</button>
+      <button id="btn-redo" class="icon" data-title="redo">↷</button>
+    </div>
+    <div id="day-banner" class="banner" hidden>
+      <span data-t="day_uses_night"></span> <button id="btn-make-day" class="small" data-t="make_day"></button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <nav class="tabs" id="tabs">
+      <button data-tab="layers" class="on" data-t="tab_layers"></button>
+      <button data-tab="edit" data-t="tab_edit"></button>
+      <button data-tab="test" data-t="tab_test"></button>
+      <button data-tab="pack" data-t="tab_pack"></button>
+    </nav>
+    <div class="tab-body" id="tab-layers"></div>
+    <div class="tab-body" id="tab-edit" hidden></div>
+    <div class="tab-body" id="tab-test" hidden></div>
+    <div class="tab-body" id="tab-pack" hidden></div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <button id="btn-save" class="primary"></button>
+</footer>
+
+<input type="file" id="file-image" accept="image/*" hidden>
+<input type="file" id="file-pack" accept=".rsdash,application/zip,application/octet-stream" hidden>
+<div id="toast" class="toast" hidden></div>
+<div id="busy" class="busy" hidden><div class="spinner"></div></div>
+<div id="dialog" class="dialog" hidden><div class="dialog-box"><div id="dialog-body"></div><div class="dialog-actions" id="dialog-actions"></div></div></div>
+
+<script src="i18n.js"></script>
+<script src="pack.js"></script>
+<script src="render.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
