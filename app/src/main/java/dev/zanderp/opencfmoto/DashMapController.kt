@@ -54,6 +54,18 @@ class DashMapController(
         m.setBackgroundColor(0xFF101418.toInt())
     }
 
+    /** See [MapViewGuard]: after the view leaves its window osmdroid has already torn it down. */
+    private val guard = MapViewGuard()
+
+    init {
+        map.addOnAttachStateChangeListener(object : android.view.View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: android.view.View) {}
+            override fun onViewDetachedFromWindow(v: android.view.View) {
+                if (guard.markDead("detached")) LogBus.log("[MAP] osmdroid view left its window; map updates dropped from now on")
+            }
+        })
+    }
+
     /** Remaining route — bright Google-blue. */
     private val remainLine = Polyline(map).apply {
         outlinePaint.color = Color.parseColor("#1A73E8")
@@ -108,6 +120,7 @@ class DashMapController(
     private var onLongPress: ((Double, Double) -> Unit)? = null
 
     fun setOnLongPress(cb: (Double, Double) -> Unit) {
+        if (!guard.usable) return
         onLongPress = cb
     }
 
@@ -131,11 +144,14 @@ class DashMapController(
 
     fun onCreate(@Suppress("UNUSED_PARAMETER") savedInstanceState: Bundle?) {}
     fun onStart() {}
-    fun onResume() { map.onResume() }
-    fun onPause() { map.onPause() }
+    fun onResume() { if (guard.usable) map.onResume() }
+    fun onPause() { if (guard.usable) map.onPause() }
     fun onStop() {}
     fun onDestroy() {
-        try { map.onDetach() } catch (_: Exception) {}
+        val wasUsable = guard.usable
+        guard.markDead("destroyed")
+        // If osmdroid already detached itself (view left its window), do not detach twice.
+        if (wasUsable) try { map.onDetach() } catch (_: Exception) {}
     }
     fun onLowMemory() {}
 
@@ -146,6 +162,7 @@ class DashMapController(
     fun applyTheme(night: Boolean) = applyNight(night)
 
     private fun applyNight(night: Boolean) {
+        if (!guard.usable) return
         map.overlayManager.tilesOverlay.setColorFilter(
             if (night) TilesOverlay.INVERT_COLORS else null,
         )
@@ -153,17 +170,20 @@ class DashMapController(
     }
 
     fun setRouteRemain(points: List<Pair<Double, Double>>) {
+        if (!guard.usable) return
         previewLine.setPoints(emptyList())
         remainLine.setPoints(points.map { GeoPoint(it.first, it.second) })
         map.invalidate()
     }
 
     fun setRouteDone(points: List<Pair<Double, Double>>) {
+        if (!guard.usable) return
         doneLine.setPoints(points.map { GeoPoint(it.first, it.second) })
         map.invalidate()
     }
 
     fun setPreviewRoute(points: List<Pair<Double, Double>>) {
+        if (!guard.usable) return
         remainLine.setPoints(emptyList())
         doneLine.setPoints(emptyList())
         clearAltPreviews()
@@ -176,6 +196,7 @@ class DashMapController(
         selected: List<Pair<Double, Double>>,
         alternatives: List<List<Pair<Double, Double>>>,
     ) {
+        if (!guard.usable) return
         remainLine.setPoints(emptyList())
         doneLine.setPoints(emptyList())
         clearAltPreviews()
@@ -199,6 +220,7 @@ class DashMapController(
     }
 
     private fun clearAltPreviews() {
+        if (!guard.usable) return
         for (line in altPreviewLines) {
             try { map.overlays.remove(line) } catch (_: Exception) {}
         }
@@ -206,22 +228,26 @@ class DashMapController(
     }
 
     fun clearPreviewRoute() {
+        if (!guard.usable) return
         clearAltPreviews()
         previewLine.setPoints(emptyList())
         map.invalidate()
     }
 
     fun setToDest(fromLat: Double, fromLon: Double, toLat: Double, toLon: Double) {
+        if (!guard.usable) return
         toDestLine.setPoints(listOf(GeoPoint(fromLat, fromLon), GeoPoint(toLat, toLon)))
         map.invalidate()
     }
 
     fun clearToDest() {
+        if (!guard.usable) return
         toDestLine.setPoints(emptyList())
         map.invalidate()
     }
 
     fun clearRoutes() {
+        if (!guard.usable) return
         remainLine.setPoints(emptyList())
         doneLine.setPoints(emptyList())
         clearAltPreviews()
@@ -231,6 +257,7 @@ class DashMapController(
     }
 
     fun setMe(lat: Double, lon: Double, bearingDeg: Float = lastBearing) {
+        if (!guard.usable) return
         lastBearing = bearingDeg
         me.position = GeoPoint(lat, lon)
         // Flat marker: rotation is relative to map north → arrow points along travel.
@@ -239,6 +266,7 @@ class DashMapController(
     }
 
     fun setDestination(place: MapPlace?) {
+        if (!guard.usable) return
         destMarker?.let { map.overlays.remove(it) }
         destMarker = null
         if (place == null || (place.lat == 0.0 && place.lon == 0.0)) {
@@ -257,6 +285,7 @@ class DashMapController(
     }
 
     fun setPins(places: List<MapPlace>) {
+        if (!guard.usable) return
         for (m in pinMarkers) map.overlays.remove(m)
         pinMarkers.clear()
         for (p in places) {
@@ -293,6 +322,7 @@ class DashMapController(
         headingUp: Boolean = true,
         moving: Boolean = true,
     ) {
+        if (!guard.usable) return
         lastBearing = bearingDeg
         me.position = GeoPoint(lat, lon)
         if (headingUp) {
@@ -323,12 +353,14 @@ class DashMapController(
     }
 
     fun setCenter(lat: Double, lon: Double, zoom: Double = 16.0) {
+        if (!guard.usable) return
         map.controller.setZoom(zoom)
         map.controller.setCenter(GeoPoint(lat, lon))
         map.invalidate()
     }
 
     fun zoomToRoute(points: List<Pair<Double, Double>>, padPx: Int = 72) {
+        if (!guard.usable) return
         if (points.isEmpty()) return
         if (points.size < 2) {
             map.mapOrientation = 0f
@@ -338,6 +370,7 @@ class DashMapController(
         // Wait until the MapView has a real size — zoomToBoundingBox crashes / no-ops at 0x0
         // (common when swapping GPX into an existing phone preview).
         val apply = Runnable {
+            if (!guard.usable) return@Runnable
             try {
                 if (map.width <= 0 || map.height <= 0) {
                     map.postDelayed({ zoomToRoute(points, padPx) }, 50)
@@ -360,23 +393,27 @@ class DashMapController(
     }
 
     fun zoomToRoutes(routes: List<List<Pair<Double, Double>>>) {
+        if (!guard.usable) return
         val flat = routes.flatten()
         if (flat.isEmpty()) return
         map.mapOrientation = 0f
         // Larger pad so the preview card / FABs don't eat the route overview.
         zoomToRoute(flat, padPx = 160)
         map.postDelayed({
+            if (!guard.usable) return@postDelayed
             map.mapOrientation = 0f
             zoomToRoute(flat, padPx = 160)
         }, 350)
     }
 
     fun zoomBy(delta: Double) {
+        if (!guard.usable) return
         val z = (map.zoomLevelDouble + delta).coerceIn(5.0, 20.0)
         map.controller.setZoom(z)
     }
 
     fun resetNorth() {
+        if (!guard.usable) return
         map.mapOrientation = 0f
         map.invalidate()
     }
