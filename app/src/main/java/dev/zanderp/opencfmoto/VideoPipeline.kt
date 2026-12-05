@@ -637,72 +637,116 @@ class VideoPipeline(
             if (idx < 0) continue
             val buf = try { codec.getOutputBuffer(idx) } catch (e: Exception) { null }
             if (buf != null && info.size > 0) {
-                buf.position(info.offset)
-                buf.limit(info.offset + info.size)
-                val bytes = ByteArray(info.size)
-                buf.get(bytes)
-
-                if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
-                    codecConfig = bytes   // SPS/PPS — hold, prepend to next keyframe
-                    log("[VIDEO] got codec config (SPS/PPS) ${bytes.size}b")
-                } else {
-                    val isKey = info.flags and MediaCodec.BUFFER_FLAG_KEY_FRAME != 0
-                    encodedFrames++
-                    if (isKey) encodedKeyframes++
-                    // One short line every 30 s, also with the option off so there is a baseline to compare with.
-                    frameStats.add(bytes.size, isKey)
-                    frameStats.take(System.currentTimeMillis(), intraRefreshOn)?.let { log(it) }
-                    if (awaitKeyframe && !isKey) {
-                        // A bike client just attached but this is a P-frame — it references frames the
-                        // client never received, so serving it would leave the dash decoder uninitialised
-                        // (black). Drop until the next keyframe. (Buffer still released below.)
-                    } else {
-                        if (isKey) awaitKeyframe = false
-                        val out = if (isKey && codecConfig != null) codecConfig!! + bytes else bytes
-                        writeDump(out)
-                        // The bike fell behind (Wi‑Fi hiccup) and the queue is full. Dropping just the
-                        // oldest frame (as before) breaks the H.264 reference chain: every later
-                        // P-frame points at a picture the dash never got, and its decoder paints grey
-                        // until a keyframe happens to get through (Francis, 15 Oct: seconds of grey on
-                        // the map). Instead: drop the whole backlog, keep the dash on its last good
-                        // picture and restart from a fresh keyframe right away.
-                        // A2: while nobody pulls, output is discarded (not queued, not counted as drops).
-                        val queued = !linkPaused && frameQueue.offerLast(out)
-                        val nowMs = System.currentTimeMillis()
-                        val kind = if (queued) null else LossPolicy.classify(
-                            linkPaused, linkKnownDown(), if (lastPullMs > 0L) nowMs - lastPullMs else 0L, lossSplitOn,
-                        )
-                        if (kind == LossKind.LINK_DOWN) {
-                            loss.onLinkDown()
-                            // Nobody is pulling (or the Wi-Fi is gone): stop feeding the encoder, don't call it congestion.
-                            if (!linkPaused) pauseForIdleLink(nowMs)
-                        } else if (kind == LossKind.SATURATED) {
-                            val lost = frameQueue.size + 1
-                            loss.onSaturated(lost.toLong())
-                            frameQueue.clear()
-                            droppedFrames += lost
-                            if (isKey) {
-                                frameQueue.offerLast(out)      // a keyframe is a clean restart by itself
-                            } else {
-                                awaitKeyframe = true
-                                try {
-                                    codec.setParameters(android.os.Bundle().apply {
-                                        putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
-                                    })
-                                } catch (_: Exception) {}
-                            }
-                            val now = System.currentTimeMillis()
-                            backlogDrops++
-                            if (now - lastBacklogLog > 5_000) {
-                                log("[VIDEO] dash fell behind — dropped $lost queued frames, restarting on a keyframe (${backlogDrops}× so far)")
-                                lastBacklogLog = now
-                            }
-                        }
-                    }
+                try {
+                    handleEncodedOutput(codec, buf, info)
+                } catch (oom: OutOfMemoryError) {
+                    // An OOM used to escape this loop (it only caught Exception) and kill video-drain,
+                    // which cut the projection for good (Motorola Edge 50 Fusion, Android 16).
+                    onDrainOutOfMemory(codec, info.size)
                 }
             }
             try { codec.releaseOutputBuffer(idx, false) } catch (_: Exception) {}
         }
+    }
+
+    /**
+     * One encoder output buffer. Copies the bytes only when they are going somewhere (queue or dump),
+     * straight into one array of the final size (SPS/PPS + frame for a keyframe), so a frame costs
+     * at most one allocation and a discarded frame costs none. The queued array is handed to the
+     * socket thread, which keeps it, so it cannot be a shared, reused buffer.
+     */
+    private fun handleEncodedOutput(codec: MediaCodec, buf: java.nio.ByteBuffer, info: MediaCodec.BufferInfo) {
+        val size = info.size
+        buf.position(info.offset)
+        buf.limit(info.offset + size)
+
+        if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
+            val bytes = ByteArray(size)
+            buf.get(bytes)
+            codecConfig = bytes   // SPS/PPS — hold, prepend to next keyframe
+            log("[VIDEO] got codec config (SPS/PPS) ${bytes.size}b")
+            return
+        }
+        val isKey = info.flags and MediaCodec.BUFFER_FLAG_KEY_FRAME != 0
+        encodedFrames++
+        if (isKey) encodedKeyframes++
+        // One short line every 30 s, also with the option off so there is a baseline to compare with.
+        frameStats.add(size, isKey)
+        frameStats.take(System.currentTimeMillis(), intraRefreshOn)?.let { log(it) }
+        if (awaitKeyframe && !isKey) {
+            // A bike client just attached but this is a P-frame — it references frames the
+            // client never received, so serving it would leave the dash decoder uninitialised
+            // (black). Drop until the next keyframe, without copying it.
+            return
+        }
+        if (isKey) awaitKeyframe = false
+        // A2: while nobody pulls, output is discarded, so there is nothing to copy unless a dump is on.
+        val out: ByteArray? = if (!linkPaused || dumpOut != null) {
+            EncodedFrame.assemble(if (isKey) codecConfig else null, size) { dst, off -> buf.get(dst, off, size) }
+        } else null
+        out?.let { writeDump(it) }
+        // The bike fell behind (Wi‑Fi hiccup) and the queue is full. Dropping just the
+        // oldest frame (as before) breaks the H.264 reference chain: every later
+        // P-frame points at a picture the dash never got, and its decoder paints grey
+        // until a keyframe happens to get through (Francis, 15 Oct: seconds of grey on
+        // the map). Instead: drop the whole backlog, keep the dash on its last good
+        // picture and restart from a fresh keyframe right away.
+        // A2: while nobody pulls, output is discarded (not queued, not counted as drops).
+        val queued = out != null && !linkPaused && frameQueue.offerLast(out)
+        val nowMs = System.currentTimeMillis()
+        val kind = if (queued) null else LossPolicy.classify(
+            linkPaused, linkKnownDown(), if (lastPullMs > 0L) nowMs - lastPullMs else 0L, lossSplitOn,
+        )
+        if (kind == LossKind.LINK_DOWN) {
+            loss.onLinkDown()
+            // Nobody is pulling (or the Wi-Fi is gone): stop feeding the encoder, don't call it congestion.
+            if (!linkPaused) pauseForIdleLink(nowMs)
+        } else if (kind == LossKind.SATURATED) {
+            val lost = frameQueue.size + 1
+            loss.onSaturated(lost.toLong())
+            frameQueue.clear()
+            droppedFrames += lost
+            if (isKey && out != null) {
+                frameQueue.offerLast(out)      // a keyframe is a clean restart by itself
+            } else {
+                awaitKeyframe = true
+                try {
+                    codec.setParameters(android.os.Bundle().apply {
+                        putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
+                    })
+                } catch (_: Exception) {}
+            }
+            val now = System.currentTimeMillis()
+            backlogDrops++
+            if (now - lastBacklogLog > 5_000) {
+                log("[VIDEO] dash fell behind — dropped $lost queued frames, restarting on a keyframe (${backlogDrops}× so far)")
+                lastBacklogLog = now
+            }
+        }
+    }
+
+    private var drainOoms = 0
+    private var lastDrainOomLog = 0L
+
+    /**
+     * Out of memory while copying one frame: drop it and the queued backlog (frees their arrays),
+     * resume on the next keyframe, ask the encoder for one now and keep the drain thread alive.
+     * Not counted as congestion, so the adaptive controller does not cut the bitrate for it.
+     */
+    private fun onDrainOutOfMemory(codec: MediaCodec, size: Int) {
+        frameQueue.clear()
+        awaitKeyframe = true
+        drainOoms++
+        try {
+            codec.setParameters(android.os.Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) })
+        } catch (_: Exception) {}
+        try {
+            val now = System.currentTimeMillis()
+            if (drainOoms <= 3 || now - lastDrainOomLog > 5_000) {
+                lastDrainOomLog = now
+                log("[VIDEO] out of memory copying a ${size}b frame: dropped it and the queue, waiting for a keyframe (${drainOoms}× so far)")
+            }
+        } catch (_: OutOfMemoryError) {}
     }
 
     /**
