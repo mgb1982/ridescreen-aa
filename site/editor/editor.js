@@ -46,6 +46,7 @@ const BIND = {
 };
 function applyBind(l) {
   const b = BIND[l.bind]; if (!b) return;
+  if (l.scale) { if (l.bind === 'speed' || l.bind === 'rpm') l.scale = l.bind; else delete l.scale; }
   if (l.type === 'text') {
     if (b.unit) { l.unit = b.unit; if (!l.unitSize) l.unitSize = round(l.size * 0.5); } else { delete l.unit; delete l.unitSize; }
     if (b.decimals) l.decimals = b.decimals; else delete l.decimals;
@@ -400,6 +401,8 @@ const PRESETS = {
   arc: () => ({ type: 'arc', bind: 'rpm', min: 0, max: 14000, cx: 400, cy: 230, r: 160, width: 10, start: 200, sweep: 140, colors: ['#19e6ff', '#ff3fb4'], track: '#33ffffff', glow: { color: '#aaff3fb4', radius: 8 } }),
   bar: () => ({ type: 'bar', bind: 'throttle', min: 0, max: 100, x: 560, y: 120, w: 200, h: 14, radius: 7, color: '#f08a24', track: '#33ffffff' }),
   needle: () => ({ type: 'needle', bind: 'speed', min: 0, max: 240, cx: 400, cy: 230, start: 135, sweep: 270, length: 120, tail: 16, width: 4, color: '#ff4040', glow: { color: '#aaff2020', radius: 6 } }),
+  ticks: () => ({ type: 'ticks', scale: 'rpm', div: 1000, cx: 400, cy: 230, r: 182, start: 200, sweep: 140, size: 12, font: 'archivo-extrabold', color: '#ddffffff',
+    tick: { r1: 166, r2: 174, width: 2, color: '#ccffffff' }, minor: { r1: 169, r2: 174, width: 1, color: '#66ffffff' }, minorPer: 1 }),
   lamps: () => ({ type: 'lamps', bind: 'rpm', min: 0, max: 14000, items: [], _gen: { count: 12, layout: 'line', x1: 220, y1: 40, x2: 580, y2: 40, cx: 400, cy: 230, r: 180, start: 200, sweep: 140, size: 9, on: '#25d366', on2: '#ff2a2a', off: '#30343a' } }),
 };
 
@@ -452,6 +455,7 @@ function renderTab() {
 }
 
 function layerLabel(l) {
+  if (l.type === 'ticks') return T('scale_' + l.scale);
   if (l.type === 'text') return l.bind ? T('b_' + l.bind) : `“${l.text}”`;
   if (l.type === 'image') return isBackdrop(l) ? T('add_bg') : l.src;
   return l.bind ? T('b_' + l.bind) : '';
@@ -462,7 +466,7 @@ function tabLayers(host) {
   const L = editable();
   const chips = el('div', { class: 'chips' });
   for (const [k, t] of [['bg', 'add_bg'], ['speed', 'add_speed'], ['value', 'add_value'], ['arc', 'add_arc'], ['bar', 'add_bar'],
-    ['lamps', 'add_lamps'], ['needle', 'add_needle'], ['label', 'add_label'], ['clock', 'add_clock'], ['image', 'add_image']]) {
+    ['lamps', 'add_lamps'], ['ticks', 'add_ticks'], ['needle', 'add_needle'], ['label', 'add_label'], ['clock', 'add_clock'], ['image', 'add_image']]) {
     chips.append(el('button', { text: T(t), disabled: !L, onclick: () => addLayer(k) }));
   }
   host.append(chips, el('h3', { text: T('tab_layers') }));
@@ -573,7 +577,16 @@ function tabEdit(host) {
   if (!isBackdrop(l)) host.append(positionTools(l));
   const f = el('div', { class: 'form' });
   const scale = (b) => (b === 'rpm' ? [0, 20000] : b === 'speed' ? [0, 300] : [0, 200]);
-  const minmax = () => [num(l, 'min', T('f_min')), num(l, 'max', T('f_max'))];
+  const minmax = () => {
+    const out = [num(l, 'min', T('f_min')), num(l, 'max', T('f_max'))];
+    if (l.bind === 'speed' || l.bind === 'rpm') {
+      const sw = el('input', { type: 'checkbox', checked: !!l.scale });
+      sw.addEventListener('change', () => { if (sw.checked) l.scale = l.bind; else delete l.scale; commit(); });
+      out.push(el('div', { class: 'group' }, el('label', {}, sw, T('f_scale')), el('p', { class: 'hint', text: T('f_scale_hint') })));
+      if (l.scale) out[1].querySelector('input').disabled = true;
+    }
+    return out;
+  };
   switch (l.type) {
     case 'image':
       if (isBackdrop(l)) host.append(el('p', { class: 'hint', text: T('bg_hint') }));
@@ -639,6 +652,18 @@ function tabEdit(host) {
         num(l, 'width', T('f_width'), { min: 0.5, step: 0.5 }), colour(l, 'color', T('f_color')));
       f.append(optional(l, 'glow', T('f_glow'), { color: '#aaffffff', radius: 6 }, glowFields(l, 'glow')));
       break;
+    case 'ticks': {
+      f.append(choice(l, 'scale', T('f_bind'), [['speed', T('scale_speed')], ['rpm', T('scale_rpm')]], { wide: true, after: () => { if (l.scale === 'rpm') l.div = 1000; else delete l.div; } }),
+        num(l, 'cx', T('f_cx')), num(l, 'cy', T('f_cy')), num(l, 'r', T('f_r'), { min: 1, range: [10, 400], wide: true }),
+        num(l, 'start', T('f_start'), { range: [-360, 360] }), num(l, 'sweep', T('f_sweep'), { range: [-360, 360] }),
+        num(l, 'every', T('f_every'), { min: 0, def: 'auto' }), num(l, 'size', T('f_size'), { min: 4, max: 200 }),
+        choice(l, 'font', T('f_font'), fontOptions(), { def: 'archivo-extrabold' }), colour(l, 'color', T('f_color')),
+        optional(l, 'glow', T('f_glow'), { color: '#aaffffff', radius: 6 }, glowFields(l, 'glow')),
+        optional(l, 'tick', T('f_tick'), { r1: l.r - 16, r2: l.r - 8, width: 2, color: '#ccffffff' }, () => [num(l, 'tick.r1', T('f_r1')), num(l, 'tick.r2', T('f_r2')), num(l, 'tick.width', T('f_width'), { min: 0.5, step: 0.5 }), colour(l, 'tick.color', T('f_color'))]),
+        optional(l, 'minor', T('f_minor'), { r1: l.r - 13, r2: l.r - 8, width: 1, color: '#66ffffff' }, () => [num(l, 'minor.r1', T('f_r1')), num(l, 'minor.r2', T('f_r2')), num(l, 'minor.width', T('f_width'), { min: 0.5, step: 0.5 }), colour(l, 'minor.color', T('f_color')), num(l, 'minorPer', T('f_minorPer'), { min: 0, max: 9 })]));
+      host.append(el('p', { class: 'hint', text: T('ticks_hint') }));
+      break;
+    }
     case 'lamps': {
       f.append(choice(l, 'bind', T('f_bind'), bindOptions(false), { wide: true, after: () => applyBind(l) }), ...minmax());
       if (l._gen) {
@@ -726,6 +751,12 @@ function tabTest(host) {
   host.append(el('p', { class: 'hint', text: T('test_hint') }));
   const box = el('label', { class: 'check' }, el('input', { type: 'checkbox', checked: S.noObd, onchange: (e) => { S.noObd = e.target.checked; draw(); } }), T('no_obd'));
   host.append(box, el('div', { class: 'row-actions' }, el('button', { class: S.demo ? 'small primary' : 'small', text: S.demo ? '■ ' + T('demo_stop') : '▶ ' + T('demo'), onclick: toggleDemo })));
+  const sc = (key, opts, label) => {
+    const s = el('select', {}, opts.map((v) => el('option', { value: v, text: key === 'rpm' ? `${v / 1000}k` : String(v), selected: PR.scale[key] === v })));
+    s.addEventListener('change', () => { PR.scale[key] = +s.value; draw(); });
+    return field(label, s);
+  };
+  host.append(el('div', { class: 'form' }, sc('speed', [120, 140, 160, 200, 240], T('test_scale_speed')), sc('rpm', [10000, 12000, 14000], T('test_scale_rpm'))));
   const ranges = Object.fromEntries(Object.entries(BIND).map(([k, b]) => [k, [b.min, Math.max(b.max, k === 'rpm' ? 16000 : b.max)]]));
   const used = new Set((shown() || []).map((l) => l.bind).filter(Boolean));
   const keys = [...new Set(['speed', 'rpm', ...used])].filter((k) => ranges[k]);
