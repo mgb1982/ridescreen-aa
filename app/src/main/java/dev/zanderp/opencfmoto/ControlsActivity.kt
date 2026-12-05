@@ -482,80 +482,10 @@ class ControlsActivity : AppCompatActivity() {
     // ── custom dashboard (v2.4)
 
     private fun setupDashboard() {
+        // 2.6 · One style picker: the same sheet as the background (built-in designs, imported ones, Create… / Import…).
         findViewById<MaterialButton>(R.id.btn_dash_design).setOnClickListener {
-            val density = resources.displayMetrics.density
-            fun dp(value: Int) = (value * density).toInt()
-            val themeAttrs = obtainStyledAttributes(intArrayOf(
-                com.google.android.material.R.attr.colorSurface,
-                android.R.attr.colorAccent,
-                com.google.android.material.R.attr.colorOnSurface,
-            ))
-            val surface = themeAttrs.getColor(0, android.graphics.Color.DKGRAY)
-            val accent = themeAttrs.getColor(1, android.graphics.Color.CYAN)
-            val foreground = themeAttrs.getColor(2, android.graphics.Color.WHITE)
-            themeAttrs.recycle()
-            val list = android.widget.LinearLayout(this).apply {
-                orientation = android.widget.LinearLayout.VERTICAL
-                setPadding(dp(12), dp(4), dp(12), dp(4))
-            }
-            val scroll = android.widget.ScrollView(this).apply { addView(list) }
-            lateinit var picker: androidx.appcompat.app.AlertDialog
-            for (design in DashboardMode.Design.entries) {
-                val selected = design == DashboardMode.design(this)
-                val title = when (design) {
-                    DashboardMode.Design.SPORT -> R.string.dash_design_sport
-                    DashboardMode.Design.RACING -> R.string.dash_design_racing
-                    DashboardMode.Design.TOURING -> R.string.dash_design_touring
-                    DashboardMode.Design.CLEAN -> R.string.dash_design_clean
-                    DashboardMode.Design.PIT -> R.string.dash_design_pit
-                    DashboardMode.Design.CLASSIC -> R.string.dash_design_classic
-                    DashboardMode.Design.FOCUS -> R.string.dash_design_focus
-                    DashboardMode.Design.LED -> R.string.dash_design_led
-                    DashboardMode.Design.ANALOG -> R.string.dash_design_analog
-                    DashboardMode.Design.VFD -> R.string.dash_design_vfd
-                    DashboardMode.Design.MINIMAL -> R.string.dash_design_minimal
-                    DashboardMode.Design.COCKPIT -> R.string.dash_design_cockpit
-                    DashboardMode.Design.WINDOW -> R.string.dash_design_window
-                }
-                val card = android.widget.LinearLayout(this).apply {
-                    orientation = android.widget.LinearLayout.VERTICAL
-                    setPadding(dp(12), dp(10), dp(12), dp(10))
-                    background = android.graphics.drawable.GradientDrawable().apply {
-                        cornerRadius = dp(12).toFloat()
-                        setColor(surface)
-                        setStroke(dp(if (selected) 2 else 1), if (selected) accent else foreground and 0x33FFFFFF)
-                    }
-                    isClickable = true
-                    isFocusable = true
-                }
-                val heading = TextView(this).apply {
-                    text = (if (selected) "✓  " else "") + getString(title)
-                    textSize = 16f
-                    setTextColor(foreground)
-                    setTypeface(typeface, android.graphics.Typeface.BOLD)
-                }
-                val image = android.widget.ImageView(this).apply {
-                    scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
-                    adjustViewBounds = true
-                    // Drawn by the same renderer as the dash (sample data), so the preview is what the bike shows.
-                    setImageBitmap(DashboardMode.preview(this@ControlsActivity, design, 800, 416))
-                    contentDescription = getString(title)
-                }
-                card.addView(heading)
-                card.addView(image, android.widget.LinearLayout.LayoutParams(-1, dp(210)).apply { topMargin = dp(6) })
-                card.setOnClickListener {
-                    DashboardMode.setDesign(this, design)
-                    updateWindowCropRow()
-                    picker.dismiss()
-                }
-                list.addView(card, android.widget.LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
-            }
-            picker = androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle(R.string.controls_dash_design)
-                .setView(scroll)
-                .setNegativeButton(android.R.string.cancel, null)
-                .create()
-            picker.show()
+            if (supportFragmentManager.findFragmentByTag(DashStyleSheet.TAG) == null)
+                DashStyleSheet().show(supportFragmentManager, DashStyleSheet.TAG)
         }
         // Gauge full scale for this bike: speed first, then RPM (two short single-choice lists).
         findViewById<MaterialButton>(R.id.btn_dash_scale).setOnClickListener {
