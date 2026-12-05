@@ -70,6 +70,23 @@ object DashPack {
         fun label(): String = String.format(Locale.US, "%02d-%02d…%02d-%02d", fromMonth, fromDay, untilMonth, untilDay)
     }
 
+    /**
+     * Gauges marked with a scale use the bike's full scale (Controls ▸ dashboard: 120–240 km/h, 10,000–14,000 rpm)
+     * instead of their own [max].
+     */
+    enum class Scale(val id: String) { SPEED("speed"), RPM("rpm") }
+
+    /** The top of a gauge: the bike's scale when it follows one, else its own. */
+    fun maxOf(own: Double, scale: Scale?, speedMax: Int, rpmMax: Int): Double = when (scale) {
+        Scale.SPEED -> speedMax.toDouble()
+        Scale.RPM -> rpmMax.toDouble()
+        null -> own
+    }
+
+    /** Label step for a dial up to [top] (already divided): the smallest round step that gives at most 7 labels. */
+    fun labelStep(top: Double): Double =
+        listOf(1.0, 2.0, 5.0, 10.0, 20.0, 40.0, 50.0, 100.0, 200.0, 500.0, 1000.0).firstOrNull { top / it <= 7.0 } ?: (top / 7.0)
+
     /** A text or bar drawn turned by [deg] round ([x], [y]) (a tilted label). */
     data class Turn(val deg: Float, val x: Float, val y: Float)
 
@@ -77,6 +94,7 @@ object DashPack {
         /** Drawn in the cached static pass when false; every frame when true. */
         abstract val live: Boolean
         open val turn: Turn? get() = null
+        open val scale: Scale? get() = null
 
         data class Image(val src: String, val x: Float, val y: Float, val w: Float, val h: Float, val alpha: Float) : Layer() {
             override val live get() = false
@@ -103,7 +121,7 @@ object DashPack {
         data class Arc(
             val cx: Float, val cy: Float, val r: Float, val width: Float, val start: Float, val sweep: Float,
             val bind: String, val min: Double, val max: Double, val colors: IntArray, val track: Int?,
-            val round: Boolean, val glow: Glow?, val core: Stroke?, val dot: Dot?,
+            val round: Boolean, val glow: Glow?, val core: Stroke?, val dot: Dot?, override val scale: Scale? = null,
         ) : Layer() {
             override val live get() = true
         }
@@ -112,7 +130,7 @@ object DashPack {
         data class Bar(
             val x: Float, val y: Float, val w: Float, val h: Float, val bind: String, val min: Double, val max: Double,
             val dir: Dir, val src: String?, val color: Int?, val track: Int?, val radius: Float, val steps: Int,
-            val glow: Glow?, override val turn: Turn? = null,
+            val glow: Glow?, override val turn: Turn? = null, override val scale: Scale? = null,
         ) : Layer() {
             override val live get() = true
         }
@@ -122,15 +140,33 @@ object DashPack {
             val cx: Float, val cy: Float, val bind: String, val min: Double, val max: Double,
             val start: Float, val sweep: Float, val src: String?, val w: Float, val h: Float,
             val pivotX: Float, val pivotY: Float, val length: Float, val tail: Float, val width: Float,
-            val color: Int, val glow: Glow?,
+            val color: Int, val glow: Glow?, override val scale: Scale? = null,
         ) : Layer() {
             override val live get() = true
         }
 
         /** A row of lamps (shift lights, bulbs): [Lamp.off] in the static pass, the first N [Lamp.on] live. */
-        data class Lamps(val bind: String, val min: Double, val max: Double, val items: List<Lamp>) : Layer() {
+        data class Lamps(
+            val bind: String, val min: Double, val max: Double, val items: List<Lamp>, override val scale: Scale? = null,
+        ) : Layer() {
             override val live get() = true
         }
+
+        /**
+         * The numbers (and marks) of a dial, following the bike's scale: along an arc from [start] over [sweep], a label
+         * every [every] (0 = chosen so there are at most 7), with major [tick] marks at the labels and [minor] ones
+         * [minorPer] times between them. Static (redrawn when the scale changes).
+         */
+        data class Ticks(
+            override val scale: Scale, val cx: Float, val cy: Float, val r: Float, val start: Float, val sweep: Float,
+            val every: Double, val div: Double, val size: Float, val font: String, val color: Int, val glow: Glow?,
+            val tick: Mark?, val minor: Mark?, val minorPer: Int,
+        ) : Layer() {
+            override val live get() = false
+        }
+
+        /** A radial mark from [r1] to [r2]. */
+        data class Mark(val r1: Float, val r2: Float, val width: Float, val color: Int)
 
         data class Lamp(val x: Float, val y: Float, val w: Float, val h: Float, val rot: Float, val on: String, val off: String?)
     }
@@ -265,12 +301,12 @@ object DashPack {
                 Layer.Arc(
                     num(l, "cx"), num(l, "cy"), pos(l, "r"), pos(l, "width"), num(l, "start"),
                     num(l, "sweep").also { if (it == 0f || kotlin.math.abs(it) > 360f) throw Invalid("sweep must be ±1..360") },
-                    bind(l), num(l, "min", 0f).toDouble(), num(l, "max").toDouble(), colors,
+                    bind(l), num(l, "min", 0f).toDouble(), max(l), colors,
                     if (l.has("track")) color(l.optString("track")) else null,
                     l.optString("cap", "round") == "round", glow(l.optJSONObject("glow")),
                     stroke(l.optJSONObject("core")), l.optJSONObject("dot")?.let {
                         Dot(color(it.optString("color")), pos(it, "r"), glow(it.optJSONObject("glow")))
-                    },
+                    }, scale(l),
                 )
             }
             "bar" -> {
@@ -279,23 +315,23 @@ object DashPack {
                 if (src == null && color == null) throw Invalid("needs \"src\" or \"color\"")
                 Layer.Bar(
                     num(l, "x"), num(l, "y"), pos(l, "w"), pos(l, "h"), bind(l), num(l, "min", 0f).toDouble(),
-                    num(l, "max").toDouble(),
+                    max(l),
                     when (l.optString("dir", "right")) { "right" -> Dir.RIGHT; "up" -> Dir.UP; else -> throw Invalid("dir must be right or up") },
                     src, color, if (l.has("track")) color(l.optString("track")) else null,
                     l.optDouble("radius", 0.0).toFloat().coerceIn(0f, 200f), l.optInt("steps", 0).coerceIn(0, 100),
-                    glow(l.optJSONObject("glow")), turn(l),
+                    glow(l.optJSONObject("glow")), turn(l), scale(l),
                 )
             }
             "needle" -> {
                 val src = optImg("src")
                 Layer.Needle(
-                    num(l, "cx"), num(l, "cy"), bind(l), num(l, "min", 0f).toDouble(), num(l, "max").toDouble(),
+                    num(l, "cx"), num(l, "cy"), bind(l), num(l, "min", 0f).toDouble(), max(l),
                     num(l, "start"), num(l, "sweep"), src,
                     if (src != null) pos(l, "w") else 0f, if (src != null) pos(l, "h") else 0f,
                     num(l, "pivotX", 0f), num(l, "pivotY", 0f),
                     if (src == null) pos(l, "length") else 0f, num(l, "tail", 0f),
                     if (src == null) pos(l, "width") else 0f,
-                    if (src == null) color(l.optString("color")) else 0, glow(l.optJSONObject("glow")),
+                    if (src == null) color(l.optString("color")) else 0, glow(l.optJSONObject("glow")), scale(l),
                 )
             }
             "lamps" -> {
@@ -312,7 +348,20 @@ object DashPack {
                     Layer.Lamp(num(it, "x"), num(it, "y"), pos(it, "w"), pos(it, "h"), it.optDouble("rot", 0.0).toFloat(),
                         lampImg("on"), if (it.has("off")) lampImg("off") else null)
                 }
-                Layer.Lamps(bind(l), num(l, "min", 0f).toDouble(), num(l, "max").toDouble(), items)
+                Layer.Lamps(bind(l), num(l, "min", 0f).toDouble(), max(l), items, scale(l))
+            }
+            "ticks" -> {
+                val font = l.optString("font", "archivo-extrabold")
+                if (font !in FONTS) throw Invalid("unknown font \"$font\"")
+                fun mark(o: JSONObject?) = o?.let { Layer.Mark(num(it, "r1"), num(it, "r2"), pos(it, "width").coerceAtMost(20f), color(it.optString("color"))) }
+                Layer.Ticks(
+                    scale(l) ?: throw Invalid("needs \"scale\" (speed or rpm)"), num(l, "cx"), num(l, "cy"), pos(l, "r"),
+                    num(l, "start"), num(l, "sweep").also { if (it == 0f || abs(it) > 360f) throw Invalid("sweep must be ±1..360") },
+                    l.optDouble("every", 0.0).takeIf { !it.isNaN() && it >= 0.0 } ?: 0.0,
+                    l.optDouble("div", 1.0).takeIf { it != 0.0 && !it.isNaN() } ?: 1.0,
+                    pos(l, "size").coerceAtMost(200f), font, color(l.optString("color")), glow(l.optJSONObject("glow")),
+                    mark(l.optJSONObject("tick")), mark(l.optJSONObject("minor")), l.optInt("minorPer", 0).coerceIn(0, 9),
+                )
             }
             else -> throw Invalid("unknown type \"$type\"")
         }
@@ -323,6 +372,19 @@ object DashPack {
         val deg = num(l, "rot")
         if (abs(deg) > 360f) throw Invalid("rot must be -360..360")
         return if (deg == 0f) null else Turn(deg, num(l, "rx"), num(l, "ry"))
+    }
+
+    private fun scale(l: JSONObject): Scale? {
+        if (!l.has("scale")) return null
+        val id = l.optString("scale")
+        return Scale.entries.firstOrNull { it.id == id } ?: throw Invalid("scale must be speed or rpm")
+    }
+
+    /** "max" is required, unless the gauge follows the bike's scale (then it is only the editor's preview value). */
+    private fun max(l: JSONObject): Double = when {
+        l.has("max") -> num(l, "max").toDouble()
+        l.has("scale") -> if (l.optString("scale") == "rpm") 14_000.0 else 240.0
+        else -> throw Invalid("\"max\" is required")
     }
 
     private fun checkBind(b: String) { if (b !in BINDS) throw Invalid("unknown bind \"$b\"") }

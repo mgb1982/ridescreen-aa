@@ -92,6 +92,15 @@ its pivot at `pivotX`, `pivotY`, or a line `length`, `tail`, `width`, `color`, `
 **lamps**: `bind`, `min`, `max`, `items` (1–64) of `{x, y, w, h, rot, on, off}`: `off` pictures are static, the
 first N `on` pictures light up (N = share of the value). Bulbs, shift lights, LED rows.
 
+**ticks**: the numbers and marks of a dial that follow the bike's scale: `scale` (`speed`/`rpm`), `cx`, `cy`, `r`
+(where the numbers sit), `start`, `sweep`, `size`, `font`, `color`, `glow`, `div` (1000 for rpm), `every` (0 = a
+round step giving at most 7 numbers), `tick` `{r1, r2, width, color}` at each number, `minor` (same) `minorPer` times
+between two numbers.
+
+**Following the bike's scale**: `arc`, `bar`, `needle` and `lamps` take `"scale": "speed"` or `"rpm"`; their top is
+then the rider's setting (Settings ▸ Dashboard: 120–240 km/h, 10,000–14,000 rpm) and `max` is only a preview value.
+Draw the dial's numbers as a `ticks` layer, not in the picture, so they match.
+
 ## Checking a pack
 
 The import refuses a pack with a reason ("layer 3 (text): unknown font …"). To see exactly what the app draws, the

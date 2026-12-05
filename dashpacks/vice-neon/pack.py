@@ -133,14 +133,7 @@ def background(variant):
     o.append(f'<path d="{arc(R, A0, A1)}" stroke="#7a5a9a" stroke-width="1" fill="none" opacity=".6" stroke-linecap="round"/>')
     red0 = A0 + (A1 - A0) * RED / RPM_MAX
     o.append(f'<path d="{arc(R + 12, red0, A1)}" stroke="#ff2e5e" stroke-width="2.5" fill="none" filter="url(#neon)" opacity=".9"/>')
-    neon_t = 'filter="url(#neon)"' if k["tick_neon"] else ''
-    for kk in range(0, 15):
-        a = A0 + (A1 - A0) * kk / 14
-        x1, y1 = P(R + 7, a); x2, y2 = P(R + (14 if kk % 2 == 0 else 10), a)
-        o.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{k["tick"]}" stroke-width="{1.6 if kk % 2 == 0 else 1}" opacity=".85"/>')
-        if kk % 2 == 0:
-            tx, ty = P(R + 26, a)
-            o.append(f'<text x="{tx:.1f}" y="{ty + 4:.1f}" font-size="11" font-style="italic" text-anchor="middle" fill="{k["tick"]}" {neon_t}>{kk}</text>')
+    # tachometer marks and numbers: a live "ticks" layer (they follow the bike's scale)
     o.append(f'<text x="400" y="{SY + 26}" font-size="15" letter-spacing="10" text-anchor="middle" fill="{k["kmh"]}" font-style="italic" {"filter=\"url(#neon)\"" if k["kmh_neon"] else ""}>KM/H</text>')
     o.append(f'<rect x="318" y="{SY + 36}" width="164" height="20" rx="10" fill="#0d0420" opacity=".85"/><rect x="318" y="{SY + 36}" width="164" height="20" rx="10" fill="none" stroke="#ffd34a" stroke-width="1" opacity=".7"/>')
     o.append(f'<text x="386" y="{SY + 50}" font-size="11" letter-spacing="3" fill="#ffd34a" filter="url(#neon)">×1000 RPM</text>')
@@ -180,8 +173,14 @@ def layers(variant):
     night = variant == "night"
     L = [{"type": "image", "src": f"bg_{variant}.png", "x": 0, "y": 0, "w": W, "h": H}]
     L.append({"type": "arc", "bind": "rpm", "cx": CX, "cy": CY, "r": R, "width": 6, "start": A0, "sweep": A1 - A0, "min": 0,
-              "max": RPM_MAX, "colors": ["#19e6ff", "#8f8fea", "#ff3fb4"], "glow": {"color": "#c0ff4fd8" if night else "#80ff4fd8", "radius": 7},
+              "max": RPM_MAX, "scale": "rpm", "colors": ["#19e6ff", "#8f8fea", "#ff3fb4"], "glow": {"color": "#c0ff4fd8" if night else "#80ff4fd8", "radius": 7},
               "core": {"color": "#d9ffffff", "width": 1.8}})
+    tick = PAL[variant]["tick"]
+    L.append({"type": "ticks", "scale": "rpm", "div": 1000, "cx": CX, "cy": CY, "r": R + 26, "start": A0, "sweep": A1 - A0, "size": 13,
+              "font": "barlow-bold-italic", "color": "#ee" + tick[1:], "glow": {"color": "#aaff3fb4", "radius": 5} if night else None,
+              "tick": {"r1": R + 7, "r2": R + 14, "width": 1.6, "color": "#dd" + tick[1:]},
+              "minor": {"r1": R + 7, "r2": R + 10, "width": 1, "color": "#aa" + tick[1:]}, "minorPer": 1})
+    if not night: del L[-1]["glow"]
     common = {"type": "text", "bind": "speed", "x": SX, "y": SY, "size": 112, "font": "archivo-black", "align": "center", "skew": -0.22, "maxWidth": 250}
     L.append(dict(common, x=SX + 6, y=SY + 8, color="#e6ff2e93"))
     L.append(dict(common, stroke={"color": "#19e6ff", "width": 6}, glow={"color": "#ff19e6ff" if night else "#9919e6ff", "radius": 9}))
@@ -203,5 +202,5 @@ def layers(variant):
 
 def manifest():
     return {"format": 1, "id": "vice-neon", "name": "Vice Neon", "names": {"es": "Vice Neon", "ca": "Vice Neon"},
-            "author": "RideScreen", "version": 1,
+            "author": "RideScreen", "version": 2,
             "night": {"layers": layers("night")}, "day": {"layers": layers("day")}}

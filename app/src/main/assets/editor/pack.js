@@ -18,7 +18,8 @@ const DP = {
     'barlow-bold-italic': 'barlow_condensed_bold_italic', 'barlow-semibold-italic': 'barlow_condensed_semibold_italic',
     'barlow-medium': 'barlow_condensed_medium',
   },
-  TYPES: ['image', 'text', 'arc', 'bar', 'needle', 'lamps'],
+  TYPES: ['image', 'text', 'arc', 'bar', 'needle', 'lamps', 'ticks'],
+  SCALES: ['speed', 'rpm'],
 };
 
 // ── zip ───────────────────────────────────────────────────────────────────────────────────────────
@@ -136,6 +137,8 @@ function checkPack(m, pictureNames) {
       const img = (n) => { if (!DP.IMAGE_NAME.test(n || '')) bad(T('err_picture')); else { used.add(n); if (!pictureNames.has(n)) bad(`${T('err_missing_picture')} ${n}`); } };
       const bind = () => { if (!DP.BINDS.includes(l.bind)) bad(T('err_bind')); };
       const glow = (g) => { if (g) { col(g.color, 'glow'); if (!(g.radius > 0)) bad('glow radius'); } };
+      if (has(l, 'scale') && !DP.SCALES.includes(l.scale)) bad('scale');
+      const maxOk = () => { if (!has(l, 'scale')) num('max'); else num('max', false); };
       switch (l.type) {
         case 'image': img(l.src); num('x'); num('y'); posn('w'); posn('h'); break;
         case 'text':
@@ -149,23 +152,29 @@ function checkPack(m, pictureNames) {
           if (l.stroke) { col(l.stroke.color, 'stroke'); if (!(l.stroke.width > 0)) bad('stroke width'); }
           glow(l.glow); num('x'); num('y'); posn('size'); break;
         case 'arc':
-          bind(); num('cx'); num('cy'); posn('r'); posn('width'); num('start'); num('sweep'); num('max');
+          bind(); num('cx'); num('cy'); posn('r'); posn('width'); num('start'); num('sweep'); maxOk();
           if (!l.sweep || Math.abs(l.sweep) > 360) bad('sweep');
           if (l.colors) l.colors.forEach((c) => col(c, 'colors')); else col(l.color, 'color');
           if (l.track) col(l.track, 'track'); glow(l.glow);
           if (l.core) col(l.core.color, 'core'); if (l.dot) { col(l.dot.color, 'dot'); glow(l.dot.glow); } break;
         case 'bar':
-          bind(); num('x'); num('y'); posn('w'); posn('h'); num('max');
+          bind(); num('x'); num('y'); posn('w'); posn('h'); maxOk();
           if (l.src) img(l.src); else if (l.color) col(l.color, 'color'); else bad(T('err_bar_paint'));
           if (l.track) col(l.track, 'track'); glow(l.glow); break;
         case 'needle':
-          bind(); num('cx'); num('cy'); num('start'); num('sweep'); num('max');
+          bind(); num('cx'); num('cy'); num('start'); num('sweep'); maxOk();
           if (l.src) { img(l.src); posn('w'); posn('h'); } else { posn('length'); posn('width'); col(l.color, 'color'); }
           glow(l.glow); break;
         case 'lamps':
-          bind(); num('max');
+          bind(); maxOk();
           if (!Array.isArray(l.items) || !l.items.length || l.items.length > DP.MAX_LAMPS) bad(`1–${DP.MAX_LAMPS}`);
           (l.items || []).forEach((it) => { img(it.on); if (it.off) img(it.off); });
+          break;
+        case 'ticks':
+          if (!DP.SCALES.includes(l.scale)) bad('scale');
+          num('cx'); num('cy'); posn('r'); num('start'); num('sweep'); posn('size'); col(l.color, 'color');
+          if (!DP.FONTS[l.font || 'archivo-extrabold']) bad(T('err_font'));
+          if (l.tick) col(l.tick.color, 'tick'); if (l.minor) col(l.minor.color, 'minor'); glow(l.glow);
           break;
       }
       // Readable things under the dash's own strip.
@@ -188,6 +197,7 @@ function layerBox(l, measure) {
       const x = l.align === 'center' ? l.x - w / 2 : l.align === 'right' ? l.x - w : l.x;
       return { x, y: l.y - l.size * 0.78, w, h: l.size * 0.92 };
     }
+    case 'ticks': { const r = l.r + (l.size || 10); return { x: l.cx - r, y: l.cy - r, w: 2 * r, h: 2 * r }; }
     case 'arc': return { x: l.cx - l.r - l.width / 2, y: l.cy - l.r - l.width / 2, w: 2 * l.r + l.width, h: 2 * l.r + l.width };
     case 'needle': { const r = l.src ? Math.max(l.w, l.h) : Math.max(l.length, l.tail || 0); return { x: l.cx - r, y: l.cy - r, w: 2 * r, h: 2 * r }; }
     case 'lamps': {

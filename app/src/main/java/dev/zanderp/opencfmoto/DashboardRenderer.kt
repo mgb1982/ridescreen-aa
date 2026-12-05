@@ -335,7 +335,7 @@ internal object DashboardRenderer {
             if (pack != null) DashPackRenderer.bleed(lc, pack, w, h, day = light)
             lc.save(); lc.translate(dx, dy); lc.scale(scale, scale)
             pass = Pass.STATIC
-            if (pack != null) DashPackRenderer.draw(ctx, lc, pack, d, day = light, still = true)
+            if (pack != null) DashPackRenderer.draw(ctx, lc, pack, d, day = light, still = true, speedMax = speedMax, rpmMax = rpmMax)
             else drawFace(ctx, lc, d, p, design, all, cards)
             lc.restore()
             layer = layerBmp
@@ -345,7 +345,7 @@ internal object DashboardRenderer {
         c.save(); c.translate(dx, dy); c.scale(scale, scale)
         pass = Pass.LIVE
         if (pack != null) {
-            DashPackRenderer.draw(ctx, c, pack, d, day = light, still = false)
+            DashPackRenderer.draw(ctx, c, pack, d, day = light, still = false, speedMax = speedMax, rpmMax = rpmMax)
             if (DashFallback.showWarning(d.obdConfigured, d.obdLive)) txt(c, ctx.getString(R.string.dash_no_obd), 24f, 22f, 13f, p.muted, fLabel)
         } else drawFace(ctx, c, d, p, design, all, cards)
         c.restore()

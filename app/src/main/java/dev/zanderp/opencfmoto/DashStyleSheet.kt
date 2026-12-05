@@ -84,6 +84,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val v = inflater.inflate(R.layout.sheet_dash_style, container, false)
         previewView = v.findViewById(R.id.style_sheet_preview)
+        setupSwipe(v)
         listView = v.findViewById(R.id.style_sheet_list)
         accentsView = v.findViewById(R.id.style_sheet_accents)
         bgView = v.findViewById(R.id.style_sheet_bg)
@@ -113,11 +114,91 @@ class DashStyleSheet : BottomSheetDialogFragment() {
 
     private fun designName(design: DashboardMode.Design): String = getString(designLabelRes(design))
 
+    // ── swipe through the designs (like the iPhone app): imported ones that can be used today, then the built-in ones
+
+    private sealed class Choice {
+        data class Builtin(val design: DashboardMode.Design) : Choice()
+        data class Imported(val inst: DashPackStore.Installed) : Choice()
+    }
+
+    private fun choices(ctx: Context): List<Choice> =
+        DashPackStore.list(ctx).filter { DashPackUi.availableToday(it) }.map { Choice.Imported(it) } +
+            DashboardMode.Design.entries.map { Choice.Builtin(it) }
+
+    private fun currentIndex(ctx: Context, list: List<Choice>): Int {
+        val active = DashboardMode.activePack(ctx)
+        val design = DashboardMode.design(ctx)
+        return list.indexOfFirst {
+            if (active != null) it is Choice.Imported && it.inst.pack.id == active.pack.id
+            else it is Choice.Builtin && it.design == design
+        }.coerceAtLeast(0)
+    }
+
+    private fun choiceName(ctx: Context, c: Choice): String = when (c) {
+        is Choice.Builtin -> designName(c.design)
+        is Choice.Imported -> DashPackUi.name(ctx, c.inst)
+    }
+
+    private fun step(root: View, delta: Int) {
+        val ctx = requireContext()
+        val list = choices(ctx)
+        if (list.size < 2) return
+        val target = list[DashStyleRows.wrap(currentIndex(ctx, list) + delta, list.size)]
+        when (target) {
+            is Choice.Builtin -> DashboardMode.setDesign(ctx, target.design)
+            is Choice.Imported -> DashboardMode.setPack(ctx, target.inst.pack.id)
+        }
+        val w = previewView.width.toFloat().coerceAtLeast(1f)
+        previewView.animate().translationX(-delta * w * .6f).alpha(0f).setDuration(110).withEndAction {
+            previewView.translationX = delta * w * .4f
+            render(root)
+            previewView.animate().translationX(0f).alpha(1f).setDuration(170).start()
+        }.start()
+    }
+
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    private fun setupSwipe(root: View) {
+        val slop = android.view.ViewConfiguration.get(requireContext()).scaledTouchSlop
+        var downX = 0f
+        var downY = 0f
+        var dragging = false
+        previewView.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> { downX = e.rawX; downY = e.rawY; dragging = false; true }
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    val dx = e.rawX - downX
+                    if (!dragging && kotlin.math.abs(dx) > slop && kotlin.math.abs(dx) > kotlin.math.abs(e.rawY - downY)) {
+                        dragging = true
+                        v.parent.requestDisallowInterceptTouchEvent(true)   // the sheet keeps its vertical drag
+                    }
+                    if (dragging) v.translationX = dx * .6f
+                    true
+                }
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                    val dx = e.rawX - downX
+                    if (dragging && kotlin.math.abs(dx) > v.width * .15f) step(root, if (dx < 0) 1 else -1)
+                    else v.animate().translationX(0f).setDuration(150).start()
+                    v.parent.requestDisallowInterceptTouchEvent(false)
+                    true
+                }
+                else -> false
+            }
+        }
+        root.findViewById<View>(R.id.style_sheet_prev).setOnClickListener { step(root, -1) }
+        root.findViewById<View>(R.id.style_sheet_next).setOnClickListener { step(root, 1) }
+    }
+
     private fun render(root: View) {
         val ctx = requireContext()
         val density = resources.displayMetrics.density
         fun dp(n: Int) = (n * density).toInt()
 
+        run {
+            val list = choices(ctx)
+            val i = currentIndex(ctx, list)
+            root.findViewById<TextView>(R.id.style_sheet_caption).text =
+                getString(R.string.dash_style_caption, choiceName(ctx, list[i]), i + 1, list.size)
+        }
         // Style list (no built-in row is ticked while an imported design is in use)
         val active = DashboardMode.activePack(ctx)
         listView.removeAllViews()

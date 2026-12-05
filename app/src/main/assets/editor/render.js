@@ -34,6 +34,11 @@ const PR = (() => {
     return (v / div).toFixed(Math.min(3, Math.max(0, decimals)));
   }
 
+  /** The bike's full scale used for gauges that follow it (the editor's Test tab sets it). */
+  const scale = { speed: 240, rpm: 14000 };
+  const top = (l) => (l.scale ? scale[l.scale] : l.max);
+  function labelStep(t) { return [1, 2, 5, 10, 20, 40, 50, 100, 200, 500, 1000].find((s) => t / s <= 7) ?? t / 7; }
+
   function fontCss(name, size) { return `${size}px "${(DP.FONTS[name] || 'archivo_black')}"`; }
 
   // ── layers ──────────────────────────────────────────────────────────────────────────────────────
@@ -99,7 +104,7 @@ const PR = (() => {
       if (l.track) { arcPath(c, l, l.sweep); c.lineWidth = l.width; c.lineCap = cap; c.strokeStyle = css(l.track); c.stroke(); }
       return;
     }
-    const f = fraction(data[l.bind], l.min || 0, l.max);
+    const f = fraction(data[l.bind], l.min || 0, top(l));
     if (f == null || f <= 0) return;
     const sw = l.sweep * f;
     if (l.glow) {
@@ -135,7 +140,7 @@ const PR = (() => {
 
   function bar(c, l, data, still, img) {
     if (still) { if (l.track) { c.fillStyle = css(l.track); roundRect(c, l.x, l.y, l.w, l.h, l.radius); c.fill(); } return; }
-    const f0 = fraction(data[l.bind], l.min || 0, l.max);
+    const f0 = fraction(data[l.bind], l.min || 0, top(l));
     if (f0 == null) return;
     const f = stepped(f0, l.steps || 0);
     if (f <= 0) return;
@@ -153,7 +158,7 @@ const PR = (() => {
   }
 
   function needle(c, l, data, img) {
-    const f = fraction(data[l.bind], l.min || 0, l.max);
+    const f = fraction(data[l.bind], l.min || 0, top(l));
     if (f == null) return;
     const deg = l.start + l.sweep * f;
     if (l.src) {
@@ -182,11 +187,28 @@ const PR = (() => {
 
   function lamps(c, l, data, still, imgs) {
     if (still) { for (const it of l.items) if (it.off) lamp(c, it, imgs(it.off)); return; }
-    const n = litCount(fraction(data[l.bind], l.min || 0, l.max), l.items.length);
+    const n = litCount(fraction(data[l.bind], l.min || 0, top(l)), l.items.length);
     for (let i = 0; i < n; i++) lamp(c, l.items[i], imgs(l.items[i].on));
   }
 
-  const isLive = (l) => (l.type === 'text' ? !!l.bind : l.type !== 'image');
+  function ticks(c, l) {
+    const max = scale[l.scale] / (l.div || 1), step = l.every > 0 ? l.every : labelStep(max), n = Math.floor(max / step + 1e-6);
+    const ang = (v) => rad(l.start + l.sweep * (v / max));
+    const mark = (m, v) => { const a = ang(v); c.beginPath(); c.moveTo(l.cx + m.r1 * Math.cos(a), l.cy + m.r1 * Math.sin(a)); c.lineTo(l.cx + m.r2 * Math.cos(a), l.cy + m.r2 * Math.sin(a)); c.lineWidth = m.width; c.lineCap = 'round'; c.strokeStyle = css(m.color); c.stroke(); };
+    c.font = fontCss(l.font || 'archivo-extrabold', l.size); c.textAlign = 'center'; c.letterSpacing = '0px';
+    for (let i = 0; i <= n; i++) {
+      const v = i * step;
+      if (l.tick) mark(l.tick, v);
+      if (l.minor && l.minorPer > 0 && i < n) for (let k = 1; k <= l.minorPer; k++) mark(l.minor, v + (step * k) / (l.minorPer + 1));
+      const a = ang(v), label = step % 1 === 0 ? String(Math.round(v)) : v.toFixed(1);
+      const x = l.cx + l.r * Math.cos(a), y = l.cy + l.r * Math.sin(a) + l.size * 0.36;
+      if (l.glow) { c.save(); c.filter = `blur(${sigma(l.glow.radius)}px)`; c.fillStyle = css(l.glow.color); c.fillText(label, x, y); c.restore(); }
+      c.fillStyle = css(l.color); c.fillText(label, x, y);
+    }
+    c.textAlign = 'start';
+  }
+
+  const isLive = (l) => (l.type === 'text' ? !!l.bind : l.type !== 'image' && l.type !== 'ticks');
 
   /** Draws [layers] into [c] (already scaled to 800×416 units), static pass then live pass, like the app. */
   function draw(c, layers, data, imgs) {
@@ -202,6 +224,7 @@ const PR = (() => {
             case 'bar': bar(c, l, data, still, l.src ? imgs(l.src) : null); break;
             case 'needle': if (!still) needle(c, l, data, l.src ? imgs(l.src) : null); break;
             case 'lamps': lamps(c, l, data, still, imgs); break;
+            case 'ticks': if (still) ticks(c, l); break;
           }
         } catch (e) { /* one bad layer must not take the whole dash down */ }
         c.restore();
@@ -209,5 +232,5 @@ const PR = (() => {
     }
   }
 
-  return { draw, css, fraction, litCount, stepped, format, fontCss };
+  return { draw, css, fraction, litCount, stepped, format, fontCss, scale };
 })();

@@ -4,6 +4,11 @@
 
 const I18N = {
   es: {
+    add_ticks: 'Escala', type_ticks: 'Escala', scale_speed: 'Velocidad', scale_rpm: 'Revoluciones',
+    f_scale: 'Seguir la escala de la moto', f_scale_hint: 'El máximo lo pone el ajuste de escala de cada moto (Ajustes ▸ Dashboard), como en los diseños de serie.',
+    f_every: 'Número cada', f_tick: 'Marcas', f_minor: 'Marcas pequeñas', f_minorPer: 'Pequeñas entre cada dos', f_r1: 'Radio interior', f_r2: 'Radio exterior',
+    ticks_hint: 'Los números y marcas se recalculan con la escala de cada moto. Pruébalo en Probar.',
+    test_scale_speed: 'Escala de velocidad (moto)', test_scale_rpm: 'Escala de rpm (moto)',
     up: '↑ Delante', down: '↓ Detrás', up_hint: 'Dibujar por encima de lo demás', down_hint: 'Dibujar por debajo',
     position: 'Posición y alineación', lock: 'Bloquear', unlock: 'Desbloquear', centre_h: 'Centrar', centre_v: 'Centrar', centre_both: 'Al centro', step: 'Paso',
     align_with: 'Alinear con', al_left: 'Izq.', al_cx: 'Centro', al_right: 'Der.', al_top: 'Arriba', al_cy: 'Medio', al_bottom: 'Abajo',
@@ -63,6 +68,11 @@ const I18N = {
     err_image: 'No se ha podido usar esa imagen', loading: 'Cargando…',
   },
   ca: {
+    add_ticks: 'Escala', type_ticks: 'Escala', scale_speed: 'Velocitat', scale_rpm: 'Revolucions',
+    f_scale: 'Segueix l\'escala de la moto', f_scale_hint: 'El màxim el posa l\'ajust d\'escala de cada moto (Ajustos ▸ Dashboard), com als dissenys de sèrie.',
+    f_every: 'Número cada', f_tick: 'Marques', f_minor: 'Marques petites', f_minorPer: 'Petites entre cada dues', f_r1: 'Radi interior', f_r2: 'Radi exterior',
+    ticks_hint: 'Els números i les marques es recalculen amb l\'escala de cada moto. Prova-ho a Prova.',
+    test_scale_speed: 'Escala de velocitat (moto)', test_scale_rpm: 'Escala de rpm (moto)',
     up: '↑ Davant', down: '↓ Darrere', up_hint: 'Dibuixa per sobre de la resta', down_hint: 'Dibuixa per sota',
     position: 'Posició i alineació', lock: 'Bloqueja', unlock: 'Desbloqueja', centre_h: 'Centra', centre_v: 'Centra', centre_both: 'Al centre', step: 'Pas',
     align_with: 'Alinea amb', al_left: 'Esq.', al_cx: 'Centre', al_right: 'Dta.', al_top: 'Dalt', al_cy: 'Mig', al_bottom: 'Baix',
@@ -95,6 +105,11 @@ const I18N = {
     pack_hint: 'Si importes un disseny amb el mateix identificador, substitueix l\'anterior.',
   },
   en: {
+    add_ticks: 'Scale', type_ticks: 'Scale', scale_speed: 'Speed', scale_rpm: 'RPM',
+    f_scale: 'Follow the bike\'s scale', f_scale_hint: 'The top comes from each bike\'s scale setting (Settings ▸ Dashboard), like the built-in designs.',
+    f_every: 'Number every', f_tick: 'Marks', f_minor: 'Small marks', f_minorPer: 'Small marks between two', f_r1: 'Inner radius', f_r2: 'Outer radius',
+    ticks_hint: 'The numbers and marks follow each bike\'s scale. Try it in Test.',
+    test_scale_speed: 'Speed scale (bike)', test_scale_rpm: 'RPM scale (bike)',
     up: '↑ Forward', down: '↓ Backward', up_hint: 'Draw above the rest', down_hint: 'Draw underneath',
     position: 'Position and alignment', lock: 'Lock', unlock: 'Unlock', centre_h: 'Centre', centre_v: 'Centre', centre_both: 'Middle', step: 'Step',
     align_with: 'Align with', al_left: 'Left', al_cx: 'Centre', al_right: 'Right', al_top: 'Top', al_cy: 'Middle', al_bottom: 'Bottom',

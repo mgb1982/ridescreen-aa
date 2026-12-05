@@ -20,4 +20,7 @@
     <string name="dash_pack_edit">Editar</string>
     <string name="dash_editor_leave">Hay cambios sin guardar. ¿Salir del editor?</string>
     <string name="dash_editor_leave_yes">Salir</string>
+    <string name="dash_style_caption">%1$s  ·  %2$d/%3$d</string>
+    <string name="dash_style_prev">Diseño anterior</string>
+    <string name="dash_style_next">Diseño siguiente</string>
 </resources>

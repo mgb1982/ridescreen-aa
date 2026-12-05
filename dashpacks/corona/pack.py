@@ -121,13 +121,7 @@ def background(variant):
     o.append(f'<circle cx="{CX}" cy="{CY}" r="108" fill="url(#goldRing)"/><circle cx="{CX}" cy="{CY}" r="102" fill="url(#face)"/>'
              f'<circle cx="{CX}" cy="{CY}" r="102" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>')
     o.append(f'<path d="{arc(92, A0, A1)}" stroke="#2a2410" stroke-width="7" fill="none" stroke-linecap="round"/>')
-    for v in range(0, SPEED_MAX + 1, 10):
-        a = A0 + (A1 - A0) * v / SPEED_MAX; major = v % 40 == 0
-        x1, y1 = P(84 if major else 87, a); x2, y2 = P(78 if major else 83, a)
-        o.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#e8c370" stroke-width="{2 if major else 1}" opacity="{1 if major else .6}"/>')
-        if major:
-            tx, ty = P(66, a)
-            o.append(f'<text x="{tx:.1f}" y="{ty + 3.5:.1f}" font-size="10" fill="#e8c370" text-anchor="middle">{v}</text>')
+    # speed marks and numbers are a live "ticks" layer (they follow the bike's scale)
     o.append(f'<text x="{CX}" y="{CY + 40}" font-size="11" letter-spacing="4" text-anchor="middle" fill="#e8c370">KM/H</text>')
     o.append(f'<text x="{CX - 12}" y="{CY + 76}" font-size="10" letter-spacing="2" fill="#cfe3ff">×1000 RPM</text>')
     o.append(f'<path d="M{CX - 88} {CY - 30} A100 100 0 0 1 {CX + 70} {CY - 72} Q{CX} {CY - 60} {CX - 88} {CY - 30}Z" fill="#fff" opacity=".07"/>')
@@ -141,9 +135,7 @@ def background(variant):
     for i in range(BULBS):
         _, mx, my, nx, ny, ang = bulb_anchor(i)
         o.append(f'<g transform="translate({mx + nx * SAG:.1f},{my + ny * SAG:.1f}) rotate({ang:.1f}) scale({BULB_SCALE})">{bulb_shape(BULB_COLOURS[i % 5], False)}</g>')
-    for k2 in range(0, BULBS + 1, 2):
-        tx, ty = P(180, 195 + k2 * (150 / BULBS))
-        o.append(f'<text x="{tx:.1f}" y="{ty + 3:.1f}" font-size="10" text-anchor="middle" fill="{k["num"]}" opacity=".8">{k2}</text>')
+    # RPM numbers: a "ticks" layer too
     # velvet bow
     o.append(f'''<g transform="translate({CX},{CY + 138})" filter="url(#soft)">
 <path d="M-6 6 L-26 46 L-12 42 L-4 52 L2 10Z" fill="#8e0b16"/><path d="M6 6 L28 44 L14 41 L8 52 L-1 10Z" fill="#a50f1b"/>
@@ -211,9 +203,14 @@ def layers(variant):
         cx = sx + lx * math.cos(t) - ly * math.sin(t); cy = sy + lx * math.sin(t) + ly * math.cos(t)
         items.append({"x": round(cx - bw / 2, 2), "y": round(cy - bh / 2, 2), "w": round(bw, 2), "h": round(bh, 2),
                       "rot": round(ang, 2), "on": f"bulbs/{BULB_COLOURS[i % 5][1:]}.png"})
-    L.append({"type": "lamps", "bind": "rpm", "min": 0, "max": RPM_MAX, "items": items})
+    L.append({"type": "lamps", "bind": "rpm", "min": 0, "max": RPM_MAX, "scale": "rpm", "items": items})
+    L.append({"type": "ticks", "scale": "rpm", "div": 1000, "cx": CX, "cy": CY, "r": 180, "start": 195, "sweep": 150, "size": 10,
+              "font": "archivo-extrabold", "color": "#cc" + SKY[variant]["num"][1:]})
+    L.append({"type": "ticks", "scale": "speed", "cx": CX, "cy": CY, "r": 66, "start": A0, "sweep": A1 - A0, "size": 10,
+              "font": "archivo-extrabold", "color": "#e8c370", "tick": {"r1": 78, "r2": 84, "width": 2, "color": "#e8c370"},
+              "minor": {"r1": 83, "r2": 87, "width": 1, "color": "#99e8c370"}, "minorPer": 3})
     L.append({"type": "arc", "bind": "speed", "cx": CX, "cy": CY, "r": 92, "width": 7, "start": A0, "sweep": A1 - A0,
-              "min": 0, "max": SPEED_MAX, "color": "#ffcf5a", "glow": {"color": "#c0ffcf5a", "radius": 8},
+              "min": 0, "max": SPEED_MAX, "scale": "speed", "color": "#ffcf5a", "glow": {"color": "#c0ffcf5a", "radius": 8},
               "dot": {"color": "#fff6d6", "r": 5, "glow": {"color": "#ffffe08a", "radius": 6}}})
     L.append({"type": "text", "bind": "speed", "x": CX, "y": CY + 22, "size": 70, "font": "archivo-black", "align": "center",
               "maxWidth": 112, "color": "#99000000", "glow": {"color": "#80000000", "radius": 3}})
@@ -237,5 +234,5 @@ def layers(variant):
 
 def manifest():
     return {"format": 1, "id": "corona", "name": "Corona", "names": {"es": "Corona navideña", "ca": "Corona de Nadal", "en": "Christmas wreath"},
-            "author": "RideScreen", "version": 1, "available": {"from": "12-01", "until": "01-06"},
+            "author": "RideScreen", "version": 2, "available": {"from": "12-01", "until": "01-06"},
             "night": {"layers": layers("night")}, "day": {"layers": layers("day")}}

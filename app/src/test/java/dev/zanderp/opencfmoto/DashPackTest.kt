@@ -150,4 +150,38 @@ class DashPackTest {
         val p = DashPack.parse(pack(night = """[{"type":"image","src":"a.png","x":10,"y":0,"w":100,"h":100}]"""))
         assertNull(with(DashPack) { p.backdrop(day = false) })
     }
+
+    @Test fun gaugesCanFollowTheBikesScale() {
+        val p = DashPack.parse(pack(night = """[
+            {"type":"arc","bind":"rpm","scale":"rpm","cx":400,"cy":230,"r":160,"width":8,"start":200,"sweep":140,"color":"#ffffff"},
+            {"type":"ticks","scale":"speed","cx":400,"cy":200,"r":66,"start":135,"sweep":270,"size":10,"color":"#e8c370",
+             "tick":{"r1":78,"r2":84,"width":2,"color":"#e8c370"},"minorPer":3}]"""))
+        val arc = p.night[0] as DashPack.Layer.Arc
+        assertEquals(DashPack.Scale.RPM, arc.scale)
+        assertEquals(14000.0, arc.max, 0.0)   // preview value when "max" is left out
+        assertEquals(10000.0, DashPack.maxOf(arc.max, arc.scale, 140, 10_000), 0.0)
+        assertEquals(500.0, DashPack.maxOf(500.0, null, 140, 10_000), 0.0)
+        val t = p.night[1] as DashPack.Layer.Ticks
+        assertEquals(DashPack.Scale.SPEED, t.scale)
+        assertFalse(t.live)
+        try { DashPack.parse(pack(night = """[{"type":"arc","bind":"rpm","cx":1,"cy":1,"r":1,"width":1,"start":0,"sweep":90,"color":"#ffffff"}]""")); fail() }
+        catch (e: DashPack.Invalid) { assertTrue(e.message!!.contains("max")) }
+        try { DashPack.parse(pack(night = """[{"type":"ticks","scale":"gear","cx":1,"cy":1,"r":1,"start":0,"sweep":90,"size":9,"color":"#ffffff"}]""")); fail() }
+        catch (e: DashPack.Invalid) { assertTrue(e.message!!.contains("scale")) }
+    }
+
+    @Test fun dialLabelsStayReadable() {
+        assertEquals(40.0, DashPack.labelStep(240.0), 0.0)
+        assertEquals(20.0, DashPack.labelStep(140.0), 0.0)
+        assertEquals(2.0, DashPack.labelStep(14.0), 0.0)
+        assertEquals(2.0, DashPack.labelStep(10.0), 0.0)
+        assertEquals(1.0, DashPack.labelStep(6.0), 0.0)
+    }
+
+    @Test fun swipingWrapsRound() {
+        assertEquals(0, DashStyleRows.wrap(15, 15))
+        assertEquals(14, DashStyleRows.wrap(-1, 15))
+        assertEquals(3, DashStyleRows.wrap(3, 15))
+        assertEquals(0, DashStyleRows.wrap(5, 0))
+    }
 }

@@ -30,7 +30,17 @@ internal object DashPackRenderer {
     private val matrix = Matrix()
     private val fonts = HashMap<String, Typeface>()
 
-    fun draw(ctx: Context, c: Canvas, inst: DashPackStore.Installed, d: DashboardMode.Data, day: Boolean, still: Boolean) {
+    /** The bike's full scale for gauges that follow it ([DashPack.Scale]); set by [draw]. */
+    private var speedMax = 240
+    private var rpmMax = 14_000
+    private fun top(l: DashPack.Layer, own: Double) = DashPack.maxOf(own, l.scale, speedMax, rpmMax)
+
+    fun draw(
+        ctx: Context, c: Canvas, inst: DashPackStore.Installed, d: DashboardMode.Data, day: Boolean, still: Boolean,
+        speedMax: Int = 240, rpmMax: Int = 14_000,
+    ) {
+        this.speedMax = speedMax
+        this.rpmMax = rpmMax
         for (layer in inst.pack.layers(day)) {
             val turn = layer.turn
             if (turn != null) { c.save(); c.rotate(turn.deg, turn.x, turn.y) }
@@ -42,6 +52,7 @@ internal object DashPackRenderer {
                     is DashPack.Layer.Bar -> bar(c, inst, layer, d, still)
                     is DashPack.Layer.Needle -> if (!still) needle(c, inst, layer, d)
                     is DashPack.Layer.Lamps -> lamps(c, inst, layer, d, still)
+                    is DashPack.Layer.Ticks -> if (still) ticks(ctx, c, layer)
                 }
             } catch (_: Exception) {
                 // One bad layer (a picture that went missing…) must not take the whole dash down.
@@ -231,7 +242,7 @@ internal object DashPackRenderer {
             }
             return
         }
-        val f = DashPack.fraction(value(d, l.bind), l.min, l.max) ?: return
+        val f = DashPack.fraction(value(d, l.bind), l.min, top(l, l.max)) ?: return
         if (f <= 0f) return
         val sw = l.sweep * f
         l.glow?.let { g ->
@@ -281,7 +292,7 @@ internal object DashPackRenderer {
             }
             return
         }
-        val f0 = DashPack.fraction(value(d, l.bind), l.min, l.max) ?: return
+        val f0 = DashPack.fraction(value(d, l.bind), l.min, top(l, l.max)) ?: return
         val f = DashPack.stepped(f0, l.steps)
         if (f <= 0f) return
         if (l.dir == DashPack.Dir.RIGHT) rect.set(l.x, l.y, l.x + l.w * f, l.y + l.h)
@@ -305,7 +316,7 @@ internal object DashPackRenderer {
     }
 
     private fun needle(c: Canvas, inst: DashPackStore.Installed, l: DashPack.Layer.Needle, d: DashboardMode.Data) {
-        val f = DashPack.fraction(value(d, l.bind), l.min, l.max) ?: return
+        val f = DashPack.fraction(value(d, l.bind), l.min, top(l, l.max)) ?: return
         val deg = l.start + l.sweep * f
         if (l.src != null) {
             val bmp = bitmap(inst, l.src) ?: return
@@ -340,8 +351,35 @@ internal object DashPackRenderer {
             for (lamp in l.items) lamp.off?.let { drawLamp(c, inst, lamp, it) }
             return
         }
-        val n = DashPack.litCount(DashPack.fraction(value(d, l.bind), l.min, l.max), l.items.size)
+        val n = DashPack.litCount(DashPack.fraction(value(d, l.bind), l.min, top(l, l.max)), l.items.size)
         for (i in 0 until n) drawLamp(c, inst, l.items[i], l.items[i].on)
+    }
+
+    private fun ticks(ctx: Context, c: Canvas, l: DashPack.Layer.Ticks) {
+        val max = (if (l.scale == DashPack.Scale.SPEED) speedMax else rpmMax) / l.div
+        val step = if (l.every > 0) l.every else DashPack.labelStep(max)
+        val n = (max / step + 1e-6).toInt()
+        fun angle(v: Double) = Math.toRadians((l.start + l.sweep * (v / max)).toDouble())
+        fun mark(m: DashPack.Layer.Mark, v: Double) {
+            val a = angle(v); val ca = cos(a).toFloat(); val sa = sin(a).toFloat()
+            reset(); paint.style = Paint.Style.STROKE; paint.strokeWidth = m.width; paint.strokeCap = Paint.Cap.ROUND; paint.color = m.color
+            c.drawLine(l.cx + m.r1 * ca, l.cy + m.r1 * sa, l.cx + m.r2 * ca, l.cy + m.r2 * sa, paint)
+        }
+        for (i in 0..n) {
+            val v = i * step
+            l.tick?.let { mark(it, v) }
+            if (l.minor != null && l.minorPer > 0 && i < n) for (k in 1..l.minorPer) mark(l.minor, v + step * k / (l.minorPer + 1))
+            val a = angle(v)
+            val label = if (step % 1.0 == 0.0) v.toLong().toString() else String.format(java.util.Locale.US, "%.1f", v)
+            val x = l.cx + l.r * cos(a).toFloat(); val y = l.cy + l.r * sin(a).toFloat() + l.size * .36f
+            reset(); paint.typeface = font(ctx, l.font); paint.textSize = l.size; paint.textAlign = Paint.Align.CENTER
+            l.glow?.let { g ->
+                paint.color = g.color; paint.maskFilter = BlurMaskFilter(g.radius, BlurMaskFilter.Blur.NORMAL)
+                c.drawText(label, x, y, paint); paint.maskFilter = null
+            }
+            paint.color = l.color
+            c.drawText(label, x, y, paint)
+        }
     }
 
     private fun drawLamp(c: Canvas, inst: DashPackStore.Installed, lamp: DashPack.Layer.Lamp, src: String) {
