@@ -118,6 +118,31 @@
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
         </activity>
+        <!-- 2.6 · imported designs (.rsdash): "Open with" / "Share" from chat apps and file managers. They rarely know
+             the type, so zip and octet-stream files are taken and the import itself checks the content. -->
+        <activity
+            android:name=".DashPackImportActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="@string/dash_pack_open_label"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".DashboardToggleActivity"
             android:exported="false"

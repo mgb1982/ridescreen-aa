@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2.6 · imported designs (.rsdash). Only en/es/ca so far: the other languages fall back to English. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="dash_packs_title">Imported designs</string>
+    <string name="dash_packs_hint">Designs are .rsdash files. Open one from WhatsApp, Telegram or Files, or import it here.</string>
+    <string name="dash_pack_import">Import…</string>
+    <string name="dash_pack_share">Share</string>
+    <string name="dash_pack_delete">Delete</string>
+    <string name="dash_pack_delete_confirm">Delete “%1$s” from this phone?</string>
+    <string name="dash_pack_imported">“%1$s” imported</string>
+    <string name="dash_pack_updated">“%1$s” updated</string>
+    <string name="dash_pack_failed">That file is not a RideScreen design: %1$s</string>
+    <string name="dash_pack_unavailable">Available %1$s</string>
+    <string name="dash_pack_use_now">Use it now</string>
+    <string name="dash_pack_later">Later</string>
+    <string name="dash_pack_title">RideScreen design</string>
+    <string name="dash_pack_open_label">RideScreen design</string>
+    <string name="dash_pack_share_text">Dashboard design “%1$s” for RideScreen AA. Open the file with the app to import it.</string>
+</resources>

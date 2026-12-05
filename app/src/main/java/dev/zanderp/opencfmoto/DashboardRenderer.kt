@@ -248,6 +248,8 @@ internal object DashboardRenderer {
         accent: Int = 0,
         /** 2.5 · the rider's own picture behind the dash. */
         bg: DashBackground.Setting = DashBackground.Setting.DEFAULT,
+        /** An imported design ([DashPack]) instead of [design]; it paints everything itself (no accent, no picture). */
+        pack: DashPackStore.Installed? = null,
     ): Bitmap {
         loadFonts(ctx)
         var target = if (standalone) null else bitmap
@@ -304,20 +306,20 @@ internal object DashboardRenderer {
         val cards = DashFallback.cardIds(DashLayout.orderedCards(cardOrder, visible), visible, plan)
             .mapNotNull { all[it] ?: phone[it] }
         // WINDOW draws in real canvas pixels (AaWindowLayout); the others in the virtual 800x416 space.
-        val real = design == DashboardMode.Design.WINDOW
+        val real = design == DashboardMode.Design.WINDOW && pack == null
         val scale = if (real) 1f else minOf(w / W, h / H)
         val dx = if (real) 0f else (w - W * scale) / 2f
         val dy = if (real) 0f else (h - H * scale) / 2f
 
         val key = "${design.id}|$light|${w}x$h|$speedMax|$rpmMax|${visible.sorted().joinToString(",")}|" +
-            "${cards.joinToString(",") { it.id }}|$accent|$standalone|${plan?.key}|${bg.key()}"
+            "${cards.joinToString(",") { it.id }}|$accent|$standalone|${plan?.key}|${bg.key()}|${pack?.stamp}"
         if (key != layerKey || layer == null) {
             layer?.recycle()
             val layerBmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val lc = Canvas(layerBmp)
             lc.drawColor(p.bg)
             // Rider's picture (decoded to w×h once, see [bgBitmap]) + a veil of the palette's own background colour.
-            val img = if (bg.isImage) bgBitmap(w, h, bg, standalone) else { releaseBg(); null }
+            val img = if (bg.isImage && pack == null) bgBitmap(w, h, bg, standalone) else { releaseBg(); null }
             if (img != null) {
                 if (DashBackground.isPngName(bg.path) && design != DashboardMode.Design.WINDOW) {
                     // A crest with transparent pixels: the original background shows through it.
@@ -330,9 +332,11 @@ internal object DashboardRenderer {
                 lc.drawColor(alpha(p.bg, DashBackground.veilAlpha(bg.veil)))
             }
             imageBg = img != null
+            if (pack != null) DashPackRenderer.bleed(lc, pack, w, h, day = light)
             lc.save(); lc.translate(dx, dy); lc.scale(scale, scale)
             pass = Pass.STATIC
-            drawFace(ctx, lc, d, p, design, all, cards)
+            if (pack != null) DashPackRenderer.draw(ctx, lc, pack, d, day = light, still = true)
+            else drawFace(ctx, lc, d, p, design, all, cards)
             lc.restore()
             layer = layerBmp
             layerKey = key
@@ -340,7 +344,10 @@ internal object DashboardRenderer {
         c.drawBitmap(layer!!, 0f, 0f, null)
         c.save(); c.translate(dx, dy); c.scale(scale, scale)
         pass = Pass.LIVE
-        drawFace(ctx, c, d, p, design, all, cards)
+        if (pack != null) {
+            DashPackRenderer.draw(ctx, c, pack, d, day = light, still = false)
+            if (DashFallback.showWarning(d.obdConfigured, d.obdLive)) txt(c, ctx.getString(R.string.dash_no_obd), 24f, 22f, 13f, p.muted, fLabel)
+        } else drawFace(ctx, c, d, p, design, all, cards)
         c.restore()
         return target!!
     }

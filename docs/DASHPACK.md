@@ -1,0 +1,95 @@
+# Dash packs (`.rsdash`): dashboards as files
+
+A dash pack is a dashboard design in a file. Riders import it without updating the app (Home ▸ dashboard ▸ Style ▸
+*Import…*, or open/share the file from WhatsApp, Telegram or Files) and pass it on with *Share*.
+**Data only, never code**: the app draws every pack with its own engine (`DashPackRenderer`), so a pack can't do
+anything a dashboard can't. The reader is `DashPack.kt`; anything it doesn't know makes the whole pack invalid,
+with a short reason.
+
+Official packs are built from `dashpacks/<id>/pack.py` with `python3 -I dashpacks/build.py <id>` (see `dashpacks/`).
+
+## The file
+
+A zip with:
+
+- `dash.json`: the manifest (below), at most 512 KB.
+- Pictures: `png`, `webp` or `jpg`, names `a-z 0-9 _ -`, optionally one folder deep (`bulbs/red.png`), each at most
+  2048×2048 px and 6 MB. At most 128 files, 16 MB zipped and 32 MB unzipped. Nothing else (no folders above the
+  pack, no other file types; `__MACOSX/` and `.DS_Store` are skipped).
+
+## Design space
+
+Everything is placed in **800×416 units** (the size of the built-in designs). The app scales the design uniformly
+into the bike's canvas and centres it; on a wider or taller dash the sides continue the pack's first picture if it
+covers the whole space. Draw pictures at 2× (1600×832) for sharp results.
+
+The bike's dash lays its own strip over the bottom of the frame: keep anything readable **above y = 326**, and right
+of x = 676 above y = 284.
+
+## Manifest
+
+```json
+{
+  "format": 1,
+  "id": "vice-neon",
+  "name": "Vice Neon",
+  "names": {"es": "Vice Neon", "ca": "Vice Neon"},
+  "author": "RideScreen",
+  "version": 1,
+  "available": {"from": "12-01", "until": "01-06"},
+  "night": {"layers": [ ... ]},
+  "day":   {"layers": [ ... ]}
+}
+```
+
+| Field | |
+|---|---|
+| `format` | `1` |
+| `id` | `a-z 0-9 -`, up to 40. Importing a pack with the same id replaces it. |
+| `name`, `names` | Up to 40 characters; `names` by language code. |
+| `author`, `version` | Shown in the list; `version` is a whole number. |
+| `available` | Optional, `MM-DD` both included; wraps over New Year. Outside it the pack can't be chosen and the bike shows the built-in design. |
+| `night` | Required. `day` is optional (night is used by day too). |
+
+Layers are drawn in order (first = bottom), at most 200 per variant. Colours are `#RRGGBB` or `#AARRGGBB`. Angles as
+on Android: 0° = east (right), clockwise. A layer without a reading is drawn once and cached; layers with `bind`
+are redrawn every frame, so keep the heavy art in pictures.
+
+### Readings (`bind`)
+
+`speed` (km/h), `rpm`, `coolant` (°C), `throttle` (%), `volt`, `load` (%), `intake` (°C), `baro` (kPa),
+`absolute_load`, `relative_throttle`, `clock` (shows as HH:mm), `trip_km`, `avg_kmh`, `max_kmh`, `phone_battery` (%),
+`altitude` (m), `heading` (°), `outside` (°C), `next_turn_m`.
+
+Without OBD most engine readings are missing: text shows `missing` (default `—`), gauges and lamps stay unlit.
+
+### Layer types
+
+**image**: `src`, `x`, `y`, `w`, `h`, `alpha` (0–1).
+
+**text**: fixed `text`, or a reading: `bind`, `decimals` (0–3), `div` (e.g. 1000 for rpm), `unit`, `unitSize`
+(smaller unit after the value), `missing`. Then `x`, `y` (baseline), `size`, `font`, `align` (`left`, `center`,
+`right`), `color` and/or `gradient` (colours top to baseline) with optional `stops` (0–1), `stroke`
+`{color, width}`, `glow` `{color, radius}`, `skew` (-1–1, italic look ≈ -0.22), `spacing` (em), `maxWidth`
+(shrinks to fit), `alpha`, `rot` + `rx`, `ry` (turn round a point).
+Fonts: `archivo-black`, `archivo-extrabold`, `archivo-semibold`, `archivo-medium`, `archivo-regular`, `barlow-bold`,
+`barlow-bold-italic`, `barlow-semibold-italic`, `barlow-medium`.
+
+**arc**: `bind`, `min`, `max`, `cx`, `cy`, `r`, `width`, `start`, `sweep`, `color` or `colors` (spread along the
+whole sweep), `track` (static colour of the unlit part), `cap` (`round`/`butt`), `glow`, `core` `{color, width}`
+(thin bright line on top), `dot` `{color, r, glow}` (at the tip).
+
+**bar**: `bind`, `min`, `max`, `x`, `y`, `w`, `h`, `dir` (`right`/`up`), a `color` (with `radius`, `glow`) or a
+picture `src` revealed as the value grows, `steps` (0 = smooth, 20 = twenty segments), `track`, `rot` + `rx`, `ry`.
+
+**needle**: `bind`, `min`, `max`, `cx`, `cy`, `start`, `sweep`; either a picture `src`, `w`, `h` pointing east with
+its pivot at `pivotX`, `pivotY`, or a line `length`, `tail`, `width`, `color`, `glow`.
+
+**lamps**: `bind`, `min`, `max`, `items` (1–64) of `{x, y, w, h, rot, on, off}`: `off` pictures are static, the
+first N `on` pictures light up (N = share of the value). Bulbs, shift lights, LED rows.
+
+## Checking a pack
+
+The import refuses a pack with a reason ("layer 3 (text): unknown font …"). To see exactly what the app draws, the
+official packs are rendered through the real renderer with a local Robolectric test before release; screenshots
+from a browser are only a guide.

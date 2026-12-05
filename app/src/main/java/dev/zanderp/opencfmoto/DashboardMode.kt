@@ -114,9 +114,43 @@ object DashboardMode {
     fun design(ctx: Context): Design = Design.byId(BikeScope.getString(prefs(ctx), ctx, "design", null))
     fun setDesign(ctx: Context, value: Design) {
         BikeScope.putString(prefs(ctx), ctx, "design", value.id)
+        BikeScope.putString(prefs(ctx), ctx, "pack", "")   // a built-in design replaces an imported one
+        packMemo = null
         // The window design needs Android Auto's video: the saver (video focus LOSS) can't apply there.
         if (wanted) { val app = ctx.applicationContext; applySaver(app, saver(app) && !aaWindow(app)) }
     }
+
+    // 2.6 · imported designs ([DashPack]); per bike, like the design. Empty = the built-in [design].
+    fun packId(ctx: Context): String? = BikeScope.getString(prefs(ctx), ctx, "pack", null)?.takeIf { it.isNotEmpty() }
+    fun setPack(ctx: Context, id: String) {
+        BikeScope.putString(prefs(ctx), ctx, "pack", id)
+        packMemo = null
+        if (wanted) { val app = ctx.applicationContext; applySaver(app, saver(app)) }
+    }
+    /** After an import or a delete: the next frame looks the pack up again. */
+    fun packsChanged() { packMemo = null }
+
+    private class PackMemo(val key: String, val day: Int, val at: Long, val pack: DashPackStore.Installed?)
+    @Volatile private var packMemo: PackMemo? = null
+
+    /**
+     * The imported design in use, or null for the built-in one: none chosen, deleted, or outside its dates
+     * (Christmas can't be used after 6 January: the bike falls back to the built-in design). Asked every frame,
+     * so the answer is kept for 5 s.
+     */
+    fun activePack(ctx: Context): DashPackStore.Installed? {
+        val now = SystemClock.elapsedRealtime()
+        val id = packId(ctx) ?: return null
+        val cal = java.util.Calendar.getInstance()
+        val today = (cal.get(java.util.Calendar.MONTH) + 1) * 100 + cal.get(java.util.Calendar.DAY_OF_MONTH)
+        packMemo?.let { m -> if (m.key == id && m.day == today && now - m.at < 5_000) return m.pack }
+        val inst = DashPackStore.get(ctx, id)?.takeIf { it.pack.availableOn(today / 100, today % 100) }
+        if (inst == null && packMemo?.key != id) LogBus.log("[DASHPACK] $id not available — built-in design shown")
+        packMemo = PackMemo(id, today, now, inst)
+        return inst
+    }
+    /** Part of every preview cache key. */
+    fun packKey(ctx: Context): String = activePack(ctx)?.stamp ?: ""
 
     // 2.5 · the rider's own picture behind the dashboards (per bike, see [DashBackground]).
     /** IMAGE only when this bike's own file exists (the saved mode can be inherited from the global key). */
@@ -157,7 +191,7 @@ object DashboardMode {
     }
 
     /** 2.5 · the dashboard shows Android Auto in a window ([AaWindowLayout]). */
-    fun aaWindow(ctx: Context): Boolean = design(ctx) == Design.WINDOW
+    fun aaWindow(ctx: Context): Boolean = design(ctx) == Design.WINDOW && activePack(ctx) == null
 
     /** Sample snapshot for the style picker; copied because the renderer reuses its live bitmap. */
     fun preview(ctx: Context, design: Design, width: Int, height: Int): android.graphics.Bitmap {
@@ -171,7 +205,7 @@ object DashboardMode {
         // 2.5: the rider's own fields, order and colour, so the picker shows what the bike will.
         return DashboardRenderer.render(
             ctx, width, height, sample, isLight(ctx), design, visibleFields(ctx), standalone = true,
-            cardOrder = cardOrder(ctx), accent = accent(ctx), bg = background(ctx),
+            cardOrder = cardOrder(ctx), accent = accent(ctx), bg = background(ctx), pack = activePack(ctx),
         )
     }
 
@@ -366,7 +400,7 @@ object DashboardMode {
             ctx,
             DashboardRenderer.render(
                 ctx, w, h, collect(ctx), isLight(ctx), design(ctx), visibleFields(ctx),
-                cardOrder = cardOrder(ctx), accent = accent(ctx), bg = background(ctx),
+                cardOrder = cardOrder(ctx), accent = accent(ctx), bg = background(ctx), pack = activePack(ctx),
             ),
         )
 

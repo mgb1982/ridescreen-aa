@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2.6 · imported designs (.rsdash). Only en/es/ca so far: the other languages fall back to English. -->
+<resources>
+    <string name="dash_packs_title">Dissenys importats</string>
+    <string name="dash_packs_hint">Els dissenys són fitxers .rsdash. Obre\'ls des de WhatsApp, Telegram o Fitxers, o importa\'ls aquí.</string>
+    <string name="dash_pack_import">Importa…</string>
+    <string name="dash_pack_share">Comparteix</string>
+    <string name="dash_pack_delete">Esborra</string>
+    <string name="dash_pack_delete_confirm">Vols esborrar «%1$s» d\'aquest mòbil?</string>
+    <string name="dash_pack_imported">«%1$s» importat</string>
+    <string name="dash_pack_updated">«%1$s» actualitzat</string>
+    <string name="dash_pack_failed">Aquest fitxer no és un disseny de RideScreen: %1$s</string>
+    <string name="dash_pack_unavailable">Disponible %1$s</string>
+    <string name="dash_pack_use_now">Fes-lo servir ara</string>
+    <string name="dash_pack_later">Més tard</string>
+    <string name="dash_pack_title">Disseny de RideScreen</string>
+    <string name="dash_pack_open_label">Disseny de RideScreen</string>
+    <string name="dash_pack_share_text">Disseny de quadre «%1$s» per a RideScreen AA. Obre el fitxer amb l\'app per importar-lo.</string>
+</resources>

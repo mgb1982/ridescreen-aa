@@ -1575,7 +1575,7 @@ class MainActivity : AppCompatActivity() {
         val card = findViewById<View?>(R.id.dash_card) ?: return
         val connected = AaVideoBridge.pipeline != null && ConnectionState.phase == Phase.STREAMING
         val design = DashboardMode.design(this)
-        val key = "${design.id}|${DashboardMode.isLight(this)}|${DashboardMode.accent(this)}|${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}"
+        val key = "${design.id}|${DashboardMode.isLight(this)}|${DashboardMode.accent(this)}|${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}|${DashboardMode.packKey(this)}"
         val img = findViewById<ImageView>(R.id.dash_card_preview)
         if (redrawPreview && key != dashCardKey) {
             dashCardKey = key
@@ -1586,7 +1586,7 @@ class MainActivity : AppCompatActivity() {
             }, "dash-card-preview").start()
         }
         val on = DashboardMode.wanted && connected
-        val designName = getString(when (design) {
+        val designName = DashboardMode.activePack(this)?.let { DashPackUi.name(this, it) } ?: getString(when (design) {
             DashboardMode.Design.SPORT -> R.string.dash_design_sport
             DashboardMode.Design.RACING -> R.string.dash_design_racing
             DashboardMode.Design.TOURING -> R.string.dash_design_touring

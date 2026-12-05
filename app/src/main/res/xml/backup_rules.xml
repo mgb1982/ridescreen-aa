@@ -13,6 +13,7 @@
     <exclude domain="sharedpref" path="pke_unlock.xml" />
     <exclude domain="file" path="blackbox/" />
     <exclude domain="file" path="dash_bg/" />
+    <exclude domain="file" path="dash_packs/" />
     <exclude domain="file" path="trigger_trace.txt" />
     <exclude domain="file" path="logs/" />
     <exclude domain="file" path="log-history/" />

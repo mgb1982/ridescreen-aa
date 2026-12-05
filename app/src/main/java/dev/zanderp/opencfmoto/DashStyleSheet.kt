@@ -35,6 +35,8 @@ class DashStyleSheet : BottomSheetDialogFragment() {
     private lateinit var bgView: LinearLayout
     private var previewKey = ""
     private lateinit var pickBackground: androidx.activity.result.ActivityResultLauncher<PickVisualMediaRequest>
+    private lateinit var pickPack: androidx.activity.result.ActivityResultLauncher<Array<String>>
+    private lateinit var packsView: LinearLayout
     private var rootView: View? = null
 
     /** Registered here, not in a click: the picker's result can arrive after the sheet was recreated. */
@@ -43,6 +45,24 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         pickBackground = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
             if (uri != null) importBackground(uri)
         }
+        // "*/*": chat apps and file managers rarely know a .rsdash type; the import checks the content.
+        pickPack = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            if (uri != null) importPack(uri)
+        }
+    }
+
+    private fun importPack(uri: Uri) {
+        val app = requireContext().applicationContext
+        Thread({
+            val result = DashPackStore.import(app, uri)
+            if (result is DashPackStore.Result.Ok) DashPackUi.useIfAvailable(app, result.installed)
+            DashboardMode.packsChanged()
+            activity?.runOnUiThread {
+                if (!isAdded) return@runOnUiThread
+                Toast.makeText(app, DashPackUi.resultText(app, result), Toast.LENGTH_LONG).show()
+                rootView?.let { render(it) }
+            }
+        }, "dash-pack-import").start()
     }
 
     private fun importBackground(uri: Uri) {
@@ -67,6 +87,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         listView = v.findViewById(R.id.style_sheet_list)
         accentsView = v.findViewById(R.id.style_sheet_accents)
         bgView = v.findViewById(R.id.style_sheet_bg)
+        packsView = v.findViewById(R.id.style_sheet_packs)
         rootView = v
         for ((id, t) in listOf(
             R.id.style_sheet_theme_auto to DashboardMode.Theme.AUTO,
@@ -97,9 +118,11 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         val density = resources.displayMetrics.density
         fun dp(n: Int) = (n * density).toInt()
 
-        // Style list
+        // Style list (no built-in row is ticked while an imported design is in use)
+        val active = DashboardMode.activePack(ctx)
         listView.removeAllViews()
-        for (row in DashStyleRows.rows(DashboardMode.Design.entries, DashboardMode.design(ctx))) {
+        for (row0 in DashStyleRows.rows(DashboardMode.Design.entries, DashboardMode.design(ctx))) {
+            val row = if (active != null) DashStyleRows.Row(row0.item, false) else row0
             val item = TextView(ctx).apply {
                 text = DashStyleRows.label(designName(row.item), row.selected)
                 textSize = 16f
@@ -121,6 +144,14 @@ class DashStyleSheet : BottomSheetDialogFragment() {
             }
             listView.addView(item, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
         }
+
+        // Imported designs: their rows, Import…, and Share / Delete for the one in use.
+        DashPackUi.renderSection(this, packsView, active, onChanged = { render(root) }, onImport = { pickPack.launch(arrayOf("*/*")) })
+        // An imported design paints itself: the accent and the picture don't apply to it.
+        val ownLook = if (active == null) View.VISIBLE else View.GONE
+        root.findViewById<View>(R.id.style_sheet_accent_title).visibility = ownLook
+        root.findViewById<View>(R.id.style_sheet_accent_scroll).visibility = ownLook
+        bgView.visibility = ownLook
 
         // Accent swatches (same presets as the old accent dialog; 0 = the style's own colour)
         accentsView.removeAllViews()
@@ -254,7 +285,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
     private fun drawPreview(ctx: Context) {
         val design = DashboardMode.design(ctx)
         val key = DashStyleRows.previewKey(design.id, DashboardMode.isLight(ctx), DashboardMode.accent(ctx), 800, 416,
-            DashboardMode.background(ctx).key())
+            DashboardMode.background(ctx).key() + "|" + DashboardMode.packKey(ctx))
         if (key == previewKey) return
         previewKey = key
         val app = ctx.applicationContext
