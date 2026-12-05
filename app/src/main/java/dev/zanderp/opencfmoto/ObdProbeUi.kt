@@ -77,6 +77,7 @@ object ObdProbeUi {
             .show()
     }
 
+    @Suppress("MissingPermission")
     private fun run(activity: Activity, device: BluetoothDevice) {
         val dp = activity.resources.displayMetrics.density
         val text = TextView(activity).apply {
@@ -112,14 +113,14 @@ object ObdProbeUi {
                     .joinToString("\n\n")
                 dialog.setCancelable(true)
                 dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE)?.isEnabled = true
-                if (res.failure == null && name != null) offerLive(activity, dialog, name)
+                if (res.failure == null && name != null) offerLive(activity, dialog, name, runCatching { device.address }.getOrNull())
                 else io.execute { ObdLive.start(app) }
             }
         }
     }
 
     /** After a good test: keep reading this adapter while projecting (or stop doing so). */
-    private fun offerLive(activity: Activity, dialog: androidx.appcompat.app.AlertDialog, name: String) {
+    private fun offerLive(activity: Activity, dialog: androidx.appcompat.app.AlertDialog, name: String, address: String?) {
         val app = activity.applicationContext
         val btn = dialog.getButton(android.content.DialogInterface.BUTTON_NEUTRAL) ?: return
         fun label() { btn.setText(if (AppSettings.obdLiveAdapter(app) == name) R.string.obd_live_off else R.string.obd_live_on) }
@@ -128,6 +129,8 @@ object ObdProbeUi {
         btn.setOnClickListener {
             val on = AppSettings.obdLiveAdapter(app) != name
             AppSettings.setObdLiveAdapter(app, if (on) name else null)
+            // Remember which device it is (address stays on the phone, never logged).
+            if (on) runCatching { ObdLinkMemory.rememberLiveAddress(app, name, address) }
             LogBus.log("[OBD] continuous reading ${if (on) "on for '$name'" else "off"}")
             Toast.makeText(activity, activity.getString(if (on) R.string.obd_live_enabled else R.string.obd_live_disabled, name), Toast.LENGTH_LONG).show()
             label()

@@ -59,7 +59,7 @@ object ObdProbe {
         log("probe start · adapter '$name' (read only: AT, 01xx, 03)")
         runCatching { adapter.cancelDiscovery() }
         val t0 = SystemClock.elapsedRealtime()
-        val socket = connect(device) ?: return Result(Failure.NO_LINK, emptyList())
+        val socket = connect(ctx, device) ?: return Result(Failure.NO_LINK, emptyList())
         log("connected in ${SystemClock.elapsedRealtime() - t0} ms")
         val out = ArrayList<String>()
         try {
@@ -133,20 +133,34 @@ object ObdProbe {
         }
     }
 
-    internal fun connect(device: BluetoothDevice): BluetoothSocket? {
-        val attempts: List<Pair<String, () -> BluetoothSocket>> = listOf(
-            "secure" to { device.createRfcommSocketToServiceRecord(SPP) },
-            "insecure" to { device.createInsecureRfcommSocketToServiceRecord(SPP) },
-            // Some cheap clones only answer on channel 1 without an SDP record.
-            "channel 1" to { device.javaClass.getMethod("createRfcommSocket", Int::class.javaPrimitiveType).invoke(device, 1) as BluetoothSocket },
-        )
-        for ((how, make) in attempts) {
-            val s = runCatching { make() }.getOrNull() ?: continue
-            try { s.connect(); log("RFCOMM link ($how)"); return s }
-            catch (e: Exception) { log("RFCOMM $how failed: ${e.message}"); runCatching { s.close() } }
+    internal fun connect(ctx: Context, device: BluetoothDevice): BluetoothSocket? {
+        val name = runCatching { device.name }.getOrNull()
+        val address = runCatching { device.address }.getOrNull()
+        val remembered = runCatching { ObdLinkMemory.strategy(ctx, address, name) }.getOrNull()
+        val pinFree = ObdLinkPlan.looksPinFree(name)
+        val order = ObdLinkPlan.order(remembered, pinFree)
+        log("RFCOMM order: ${order.joinToString(" → ") { it.label }}" +
+            (if (remembered != null) " (remembered ${remembered.label})" else "") +
+            (if (pinFree) " (adapter pairs without PIN: insecure early)" else ""))
+        for (how in order) {
+            val s = runCatching { open(device, how) }.getOrNull() ?: continue
+            try {
+                s.connect()
+                log("RFCOMM link (${how.label})" + if (how != remembered) " · remembered for this adapter" else "")
+                if (how != remembered) runCatching { ObdLinkMemory.rememberStrategy(ctx, address, name, how) }
+                return s
+            } catch (e: Exception) { log("RFCOMM ${how.label} failed: ${e.message}"); runCatching { s.close() } }
         }
         log("no link to the adapter — paired? still connected to another app (Torque)? is it BLE-only?")
         return null
+    }
+
+    private fun open(device: BluetoothDevice, how: ObdLinkPlan.Strategy): BluetoothSocket = when (how) {
+        ObdLinkPlan.Strategy.SECURE -> device.createRfcommSocketToServiceRecord(SPP)
+        ObdLinkPlan.Strategy.INSECURE -> device.createInsecureRfcommSocketToServiceRecord(SPP)
+        // Some cheap clones only answer on channel 1 without an SDP record.
+        ObdLinkPlan.Strategy.CHANNEL1 ->
+            device.javaClass.getMethod("createRfcommSocket", Int::class.javaPrimitiveType).invoke(device, 1) as BluetoothSocket
     }
 
     /** ELM327 request/response: one command, read until the ">" prompt. */

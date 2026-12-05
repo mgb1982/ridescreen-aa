@@ -225,10 +225,21 @@ object ObdLive {
     private fun session(ctx: Context, adapterName: String): Boolean {
         val bt = ctx.getSystemService(BluetoothManager::class.java)?.adapter
         if (bt == null || !bt.isEnabled) return false
-        val dev = runCatching { bt.bondedDevices.firstOrNull { runCatching { it.name }.getOrNull() == adapterName } }.getOrNull()
+        // By the saved address first (survives a rename or a twin with the same name), then by exact name.
+        val saved = runCatching { ObdLinkMemory.liveAddress(ctx, adapterName) }.getOrNull()
+        val dev = runCatching {
+            ObdLinkPlan.pick(
+                bt.bondedDevices.toList(), saved, adapterName,
+                address = { d -> runCatching { d.address }.getOrNull() },
+                nameOf = { d -> runCatching { d.name }.getOrNull() },
+            )
+        }.getOrNull()
         if (dev == null) { log("live reader: '$adapterName' is not paired any more"); return false }
+        val byAddress = saved != null && runCatching { dev.address }.getOrNull().equals(saved, ignoreCase = true)
+        if (!byAddress) runCatching { ObdLinkMemory.rememberLiveAddress(ctx, adapterName, dev.address) }
+        log("live reader: adapter found by ${if (byAddress) "saved address" else "name"}")
         runCatching { bt.cancelDiscovery() }
-        val socket = ObdProbe.connect(dev) ?: return false
+        val socket = ObdProbe.connect(ctx, dev) ?: return false
         val stats = ObdExtras.Stats()   // every PID read on this connection, for the closing "ranges" line
         try {
             val elm = ObdProbe.Elm(socket.inputStream, socket.outputStream)
