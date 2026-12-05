@@ -11,7 +11,12 @@ The app downloads only the tiles around the rider.
 """
 import json, math, os, sys, time, urllib.request
 
-URL = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"
+# The same Ministry service is published on two hosts. sedeaplicaciones answered 503 from 2 to 5 Dec 2026 while
+# energia.serviciosmin kept serving fresh data, so both are tried on every attempt.
+URLS = [
+    "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+    "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+]
 out = os.path.join(sys.argv[1] if len(sys.argv) > 1 else "site", "fuel")
 
 
@@ -24,15 +29,21 @@ def num(s):
 
 def fetch():
     last = None
-    for attempt in range(4):
-        try:
-            req = urllib.request.Request(URL, headers={"Accept": "application/json", "User-Agent": "RideScreenAA-fuel/1.0 (+https://github.com/mgb1982/ridescreen-aa)"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return json.load(r)
-        except Exception as e:
-            last = e
-            print(f"fetch failed ({e}), retrying…", file=sys.stderr)
-            time.sleep(20 * (attempt + 1))
+    for attempt in range(3):
+        for url in URLS:
+            host = url.split("/")[2]
+            try:
+                req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "RideScreenAA-fuel/1.0 (+https://github.com/mgb1982/ridescreen-aa)"})
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    data = json.loads(r.read().decode("utf-8-sig"))
+                if data.get("ResultadoConsulta", "OK") != "OK" or not data.get("ListaEESSPrecio"):
+                    raise ValueError(f"ResultadoConsulta={data.get('ResultadoConsulta')!r}")
+                print(f"prices from {host}", file=sys.stderr)
+                return data
+            except Exception as e:
+                last = e
+                print(f"fetch failed at {host} ({e})", file=sys.stderr)
+        time.sleep(20 * (attempt + 1))
     raise SystemExit(f"could not download prices: {last}")
 
 
