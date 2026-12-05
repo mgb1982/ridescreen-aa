@@ -192,6 +192,7 @@ class TripMapActivity : AppCompatActivity() {
     }
 
     private fun updatePlayback(trip: Trip, timeMs: Long) {
+        if (isDestroyed) return
         playbackTimeMs = timeMs.coerceIn(trip.start, trip.end)
         val points = trip.points
         var i = points.binarySearchBy(playbackTimeMs) { it.time }
@@ -617,6 +618,13 @@ class TripMapActivity : AppCompatActivity() {
         super.onPause()
         pausePlayback()
         if (this::map.isInitialized) map.onPause()
+    }
+
+    override fun onDestroy() {
+        // The replay tick must not outlive the map: osmdroid tears the view down when it
+        // leaves the window, and a new Marker(map) after that crashes inside osmdroid.
+        playbackHandler.removeCallbacksAndMessages(null)
+        super.onDestroy()
     }
 
     companion object {
