@@ -83,10 +83,12 @@ class ProjectionService : Service() {
                 wl.setReferenceCounted(false)
                 wl.acquire(4 * 60 * 60 * 1000L) // 4h ride ceiling
                 wakeLock = wl
+                activeWake = wl
                 LogBus.log("[MIRROR] keep-screen-on wake lock held")
             } else {
                 wakeLock?.let { if (it.isHeld) it.release() }
                 wakeLock = null
+                activeWake = null
             }
         } catch (e: Exception) {
             LogBus.log("[MIRROR] keep-screen-on failed: $e")
@@ -96,6 +98,13 @@ class ProjectionService : Service() {
     companion object {
         private const val ACTION_KEEP_SCREEN = "dev.zanderp.opencfmoto.KEEP_SCREEN"
         private const val EXTRA_KEEP = "keep"
+
+        /** The mirror's keep-screen wake lock, for the [GREEN] diagnostics only. */
+        @Volatile private var activeWake: PowerManager.WakeLock? = null
+
+        /** Mirror keep-screen lock as held / free / none, for [ScreenDiag]. */
+        fun keepScreenDiag(): String =
+            GreenDiagFormat.lock(activeWake != null, activeWake?.isHeld == true) + " fgs=$isForeground"
 
         /** True once startForeground() has completed — poll this before getMediaProjection(). */
         @Volatile var isForeground = false

@@ -146,6 +146,13 @@ class AndroidAutoService : Service() {
     private fun startWatchdog() {
         if (watchdogStarted) return
         watchdogStarted = true
+        ScreenDiag.locks = {
+            "cpu=${GreenDiagFormat.lock(wakeLock != null, wakeLock?.isHeld == true)}(wanted=$wakeLockWanted)" +
+                " screen=${GreenDiagFormat.lock(screenWakeLock != null, screenWakeLock?.isHeld == true)}" +
+                " wifiLL=${GreenDiagFormat.lock(wifiLockLowLatency != null, wifiLockLowLatency?.isHeld == true)}" +
+                " wifiHP=${GreenDiagFormat.lock(wifiLockHighPerf != null, wifiLockHighPerf?.isHeld == true)}" +
+                " parked=$aaParked gpx=${GpxSession.active} pocketCover=${PocketCover.covering}"
+        }
         watchdogHandler.postDelayed(object : Runnable {
             override fun run() {
                 if (!isRunning) return
@@ -889,6 +896,7 @@ class AndroidAutoService : Service() {
         isRunning = false
         aaParked = false
         if (active === this) active = null
+        ScreenDiag.locks = null
         watchdogHandler.removeCallbacksAndMessages(null)
         try { TripAutoLog.sync(this) } catch (_: Exception) {}
         try { SpeedVolume.sync(this) } catch (_: Exception) {}
