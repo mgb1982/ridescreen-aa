@@ -63,8 +63,14 @@ internal object DashPackRenderer {
         if (dx < 1f && dy < 1f) return
         val bg = with(DashPack) { inst.pack.backdrop(day) } ?: return
         val src = bitmap(inst, bg.src) ?: return
-        val sw = (src.width * .03f).toInt().coerceAtLeast(1)
-        val sh = (src.height * .03f).toInt().coerceAtLeast(1)
+        // The part of the picture inside the design space (a background framed in the editor can be larger).
+        val kx = src.width / bg.w; val ky = src.height / bg.h
+        val vx0 = ((0f - bg.x) * kx).toInt().coerceIn(0, src.width - 1)
+        val vy0 = ((0f - bg.y) * ky).toInt().coerceIn(0, src.height - 1)
+        val vx1 = ((DashPack.W - bg.x) * kx).toInt().coerceIn(vx0 + 1, src.width)
+        val vy1 = ((DashPack.H - bg.y) * ky).toInt().coerceIn(vy0 + 1, src.height)
+        val sw = ((vx1 - vx0) * .03f).toInt().coerceAtLeast(1)
+        val sh = ((vy1 - vy0) * .03f).toInt().coerceAtLeast(1)
         fun strip(x: Int, y: Int, sw0: Int, sh0: Int, dst: RectF) {
             val part = Bitmap.createBitmap(src, x, y, sw0, sh0)
             val small = Bitmap.createScaledBitmap(part, if (sw0 < sh0) 2 else 24, if (sw0 < sh0) 24 else 2, true)
@@ -74,12 +80,12 @@ internal object DashPackRenderer {
         }
         val top = dy; val bottom = dy + DashPack.H * k
         if (dx >= 1f) {
-            strip(0, 0, sw, src.height, RectF(0f, top, dx + 1f, bottom))
-            strip(src.width - sw, 0, sw, src.height, RectF(w - dx - 1f, top, w.toFloat(), bottom))
+            strip(vx0, vy0, sw, vy1 - vy0, RectF(0f, top, dx + 1f, bottom))
+            strip(vx1 - sw, vy0, sw, vy1 - vy0, RectF(w - dx - 1f, top, w.toFloat(), bottom))
         }
         if (dy >= 1f) {
-            strip(0, 0, src.width, sh, RectF(0f, 0f, w.toFloat(), dy + 1f))
-            strip(0, src.height - sh, src.width, sh, RectF(0f, h - dy - 1f, w.toFloat(), h.toFloat()))
+            strip(vx0, vy0, vx1 - vx0, sh, RectF(0f, 0f, w.toFloat(), dy + 1f))
+            strip(vx0, vy1 - sh, vx1 - vx0, sh, RectF(0f, h - dy - 1f, w.toFloat(), h.toFloat()))
         }
     }
 
