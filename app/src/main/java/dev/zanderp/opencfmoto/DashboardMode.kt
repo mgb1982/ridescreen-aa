@@ -194,17 +194,20 @@ object DashboardMode {
     fun aaWindow(ctx: Context): Boolean = design(ctx) == Design.WINDOW && activePack(ctx) == null
 
     /** Sample snapshot for the style picker; copied because the renderer reuses its live bitmap. */
-    fun preview(ctx: Context, design: Design, width: Int, height: Int): android.graphics.Bitmap {
+    /** The style sheet's sample sliders (speed, rpm, coolant, volts), like the iPhone app's. */
+    class Sample(val speedKmh: Double, val rpm: Double, val coolant: Double, val volt: Double)
+
+    fun preview(ctx: Context, design: Design, width: Int, height: Int, sample: Sample? = null): android.graphics.Bitmap {
         // A rider without an adapter sees the phone layout (what their bike will show); the others, the OBD one.
         val noObd = !DashPhone.adapterConfigured(ctx)
-        val sample = if (noObd) sampleNoObd() else Data(
-            rpm = 1832.0, speedKmh = 0.0, speedFromGps = false, coolant = 94.0,
-            throttle = 10.0, volt = 14.1, load = 44.0, intake = 42.0,
+        val data = if (noObd) sampleNoObd(speedKmh = sample?.speedKmh ?: 24.0) else Data(
+            rpm = sample?.rpm ?: 1832.0, speedKmh = sample?.speedKmh ?: 0.0, speedFromGps = false, coolant = sample?.coolant ?: 94.0,
+            throttle = 10.0, volt = sample?.volt ?: 14.1, load = 44.0, intake = 42.0,
             baro = 100.0, absoluteLoad = 32.0, relativeThrottle = 10.0, obdLive = true,
         )
         // 2.5: the rider's own fields, order and colour, so the picker shows what the bike will.
         return DashboardRenderer.render(
-            ctx, width, height, sample, isLight(ctx), design, visibleFields(ctx), standalone = true,
+            ctx, width, height, data, isLight(ctx), design, visibleFields(ctx), standalone = true,
             cardOrder = cardOrder(ctx), accent = accent(ctx), bg = background(ctx), pack = activePack(ctx),
         )
     }
@@ -240,8 +243,8 @@ object DashboardMode {
     fun fieldIds(): List<String> = fieldIds
 
     /** Sample phone readings for the previews and the offline "Cuadro": a trip of 12.4 km at 24 km/h average, 76 % battery, a turn in 350 m. */
-    internal fun sampleNoObd(nowMs: Long = System.currentTimeMillis()) = Data(
-        rpm = null, speedKmh = 24.0, speedFromGps = true, coolant = null, throttle = null, volt = null,
+    internal fun sampleNoObd(nowMs: Long = System.currentTimeMillis(), speedKmh: Double = 24.0) = Data(
+        rpm = null, speedKmh = speedKmh, speedFromGps = true, coolant = null, throttle = null, volt = null,
         load = null, intake = null, baro = null, absoluteLoad = null, relativeThrottle = null, obdLive = false,
         clockMs = nowMs, tripKm = 12.4, tripMovingMs = (12.4 / 24.0 * 3_600_000.0).toLong(), avgKmh = 24.0, maxKmh = 88.0,
         phoneBatteryPct = 76, nextTurnM = 350, altitudeM = 312.0, headingDeg = 48.0, outsideC = 18.0,

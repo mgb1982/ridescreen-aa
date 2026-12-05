@@ -11,6 +11,9 @@ object DashStyleRows {
     fun label(name: String, selected: Boolean): String = if (selected) "✓  $name" else name
 
     /** Cache key of the big preview: a change in any part means the picture must be redrawn. */
+    /** A swipe on the preview: past [min] and more horizontal than vertical (the iPhone app's rule, 40 pt). */
+    fun isSwipe(dx: Float, dy: Float, min: Float): Boolean = kotlin.math.abs(dx) > min && kotlin.math.abs(dx) > kotlin.math.abs(dy)
+
     /** Index [i] wrapped into 0 until [size] (swiping past the last design goes back to the first). */
     fun wrap(i: Int, size: Int): Int = if (size <= 0) 0 else ((i % size) + size) % size
 

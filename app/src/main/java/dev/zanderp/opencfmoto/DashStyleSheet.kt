@@ -139,48 +139,40 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         is Choice.Imported -> DashPackUi.name(ctx, c.inst)
     }
 
+    /** Like the iPhone app: the next (or previous) design is saved at once and the pinned preview redrawn. */
     private fun step(root: View, delta: Int) {
         val ctx = requireContext()
         val list = choices(ctx)
         if (list.size < 2) return
-        val target = list[DashStyleRows.wrap(currentIndex(ctx, list) + delta, list.size)]
-        when (target) {
+        when (val target = list[DashStyleRows.wrap(currentIndex(ctx, list) + delta, list.size)]) {
             is Choice.Builtin -> DashboardMode.setDesign(ctx, target.design)
             is Choice.Imported -> DashboardMode.setPack(ctx, target.inst.pack.id)
         }
-        val w = previewView.width.toFloat().coerceAtLeast(1f)
-        previewView.animate().translationX(-delta * w * .6f).alpha(0f).setDuration(110).withEndAction {
-            previewView.translationX = delta * w * .4f
-            render(root)
-            previewView.animate().translationX(0f).alpha(1f).setDuration(170).start()
-        }.start()
+        render(root)
     }
 
     @android.annotation.SuppressLint("ClickableViewAccessibility")
     private fun setupSwipe(root: View) {
-        val slop = android.view.ViewConfiguration.get(requireContext()).scaledTouchSlop
+        // A swipe counts past 40 dp and when it is more horizontal than vertical: left = next, right = previous.
+        val min = 40 * resources.displayMetrics.density
         var downX = 0f
         var downY = 0f
-        var dragging = false
         previewView.setOnTouchListener { v, e ->
             when (e.actionMasked) {
-                android.view.MotionEvent.ACTION_DOWN -> { downX = e.rawX; downY = e.rawY; dragging = false; true }
+                android.view.MotionEvent.ACTION_DOWN -> { downX = e.rawX; downY = e.rawY; v.parent.requestDisallowInterceptTouchEvent(true); true }
                 android.view.MotionEvent.ACTION_MOVE -> {
-                    val dx = e.rawX - downX
-                    if (!dragging && kotlin.math.abs(dx) > slop && kotlin.math.abs(dx) > kotlin.math.abs(e.rawY - downY)) {
-                        dragging = true
-                        v.parent.requestDisallowInterceptTouchEvent(true)   // the sheet keeps its vertical drag
-                    }
-                    if (dragging) v.translationX = dx * .6f
+                    // A mostly vertical move goes back to the sheet (it scrolls or closes).
+                    if (kotlin.math.abs(e.rawY - downY) > kotlin.math.abs(e.rawX - downX) * 1.2f) v.parent.requestDisallowInterceptTouchEvent(false)
                     true
                 }
-                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                android.view.MotionEvent.ACTION_UP -> {
                     val dx = e.rawX - downX
-                    if (dragging && kotlin.math.abs(dx) > v.width * .15f) step(root, if (dx < 0) 1 else -1)
-                    else v.animate().translationX(0f).setDuration(150).start()
+                    val dy = e.rawY - downY
+                    if (DashStyleRows.isSwipe(dx, dy, min)) step(root, if (dx < 0) 1 else -1)
                     v.parent.requestDisallowInterceptTouchEvent(false)
                     true
                 }
+                android.view.MotionEvent.ACTION_CANCEL -> { v.parent.requestDisallowInterceptTouchEvent(false); true }
                 else -> false
             }
         }
@@ -196,8 +188,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         run {
             val list = choices(ctx)
             val i = currentIndex(ctx, list)
-            root.findViewById<TextView>(R.id.style_sheet_caption).text =
-                getString(R.string.dash_style_caption, choiceName(ctx, list[i]), i + 1, list.size)
+            root.findViewById<TextView>(R.id.style_sheet_caption).text = choiceName(ctx, list[i])
         }
         // Style list (no built-in row is ticked while an imported design is in use)
         val active = DashboardMode.activePack(ctx)
@@ -287,6 +278,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         }
 
         renderBackground(ctx) { dp(it) }
+        renderSample(root)
         drawPreview(ctx)
     }
 
@@ -362,16 +354,65 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
     }
 
+    // Sample values for the preview (like the iPhone app's sliders); they only change the picture, not the bike.
+    private var sampleSpeed = 87.0
+    private var sampleRpm = 6400.0
+    private var sampleCoolant = 94.0
+    private var sampleVolt = 14.1
+    private var sampleBuilt = false
+
+    private fun renderSample(root: View) {
+        if (sampleBuilt) return
+        sampleBuilt = true
+        val ctx = requireContext()
+        val host = root.findViewById<LinearLayout>(R.id.style_sheet_sample)
+        val ink = ContextCompat.getColor(ctx, R.color.text_secondary)
+        host.addView(TextView(ctx).apply { setText(R.string.dash_sample_title); textSize = 13f; setTextColor(ink) })
+        fun slider(label: Int, min: Double, max: Double, step: Double, get: () -> Double, set: (Double) -> Unit, fmt: (Double) -> String) {
+            val title = TextView(ctx).apply { textSize = 12f; setTextColor(ink) }
+            fun caption() { title.text = getString(label, fmt(get())) }
+            caption()
+            host.addView(title)
+            host.addView(SeekBar(ctx).apply {
+                this.max = ((max - min) / step).toInt()
+                progress = ((get() - min) / step).toInt()
+                setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                    override fun onProgressChanged(seekBar: SeekBar, p: Int, fromUser: Boolean) {
+                        if (!fromUser) return
+                        set(min + p * step); caption(); drawPreview(ctx)
+                    }
+                    override fun onStartTrackingTouch(seekBar: SeekBar) {}
+                    override fun onStopTrackingTouch(seekBar: SeekBar) {}
+                })
+            })
+        }
+        slider(R.string.dash_sample_speed, 0.0, 240.0, 1.0, { sampleSpeed }, { sampleSpeed = it }) { "%.0f".format(it) }
+        slider(R.string.dash_sample_rpm, 0.0, 14000.0, 100.0, { sampleRpm }, { sampleRpm = it }) { "%.0f".format(it) }
+        slider(R.string.dash_sample_coolant, 40.0, 130.0, 1.0, { sampleCoolant }, { sampleCoolant = it }) { "%.0f".format(it) }
+        slider(R.string.dash_sample_volt, 10.0, 15.0, 0.1, { sampleVolt }, { sampleVolt = it }) { "%.1f".format(it) }
+    }
+
+    /** Full height, so the pinned preview and the list below both fit. */
+    override fun onStart() {
+        super.onStart()
+        (dialog as? com.google.android.material.bottomsheet.BottomSheetDialog)?.let { d ->
+            d.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.let { it.layoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT }
+            d.behavior.skipCollapsed = true
+            d.behavior.state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
+        }
+    }
+
     /** Big preview, drawn off the UI thread; a newer key makes an older result be dropped. */
     private fun drawPreview(ctx: Context) {
         val design = DashboardMode.design(ctx)
         val key = DashStyleRows.previewKey(design.id, DashboardMode.isLight(ctx), DashboardMode.accent(ctx), 800, 416,
-            DashboardMode.background(ctx).key() + "|" + DashboardMode.packKey(ctx))
+            DashboardMode.background(ctx).key() + "|" + DashboardMode.packKey(ctx) + "|$sampleSpeed|$sampleRpm|$sampleCoolant|$sampleVolt")
         if (key == previewKey) return
         previewKey = key
         val app = ctx.applicationContext
         Thread({
-            val bmp = try { DashboardMode.preview(app, design, 800, 416) } catch (_: Exception) { null }
+            val sample = DashboardMode.Sample(sampleSpeed, sampleRpm, sampleCoolant, sampleVolt)
+            val bmp = try { DashboardMode.preview(app, design, 800, 416, sample) } catch (_: Exception) { null }
             activity?.runOnUiThread {
                 if (bmp != null && isAdded && previewKey == key) previewView.setImageBitmap(bmp)
             }

@@ -20,7 +20,12 @@
     <string name="dash_pack_edit">Edit</string>
     <string name="dash_editor_leave">There are unsaved changes. Leave the editor?</string>
     <string name="dash_editor_leave_yes">Leave</string>
-    <string name="dash_style_caption">%1$s  ·  %2$d/%3$d</string>
     <string name="dash_style_prev">Previous design</string>
     <string name="dash_style_next">Next design</string>
+    <string name="dash_style_swipe_hint">swipe to change</string>
+    <string name="dash_sample_title">Sample values (preview only)</string>
+    <string name="dash_sample_speed">Speed: %1$s km/h</string>
+    <string name="dash_sample_rpm">RPM: %1$s</string>
+    <string name="dash_sample_coolant">Coolant: %1$s °C</string>
+    <string name="dash_sample_volt">Voltage: %1$s V</string>
 </resources>

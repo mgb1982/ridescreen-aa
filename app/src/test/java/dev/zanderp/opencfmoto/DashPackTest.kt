@@ -184,4 +184,11 @@ class DashPackTest {
         assertEquals(3, DashStyleRows.wrap(3, 15))
         assertEquals(0, DashStyleRows.wrap(5, 0))
     }
+
+    @Test fun swipeRuleIsTheIphoneOne() {
+        assertTrue(DashStyleRows.isSwipe(-60f, 10f, 40f))
+        assertTrue(DashStyleRows.isSwipe(45f, -30f, 40f))
+        assertFalse(DashStyleRows.isSwipe(35f, 0f, 40f))       // too short
+        assertFalse(DashStyleRows.isSwipe(60f, 80f, 40f))      // more vertical than horizontal
+    }
 }
