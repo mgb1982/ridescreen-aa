@@ -99,6 +99,7 @@ class AaReceiver(
         if (running) { log("[AA] already running"); return }
         running = true
         AaLog.sink = log
+        dev.zanderp.opencfmoto.ScreenDiag.decoder = { videoDecoder.greenDiag() }
         ConscryptInitializer.initialize()
 
         // Loopback listen must not ride a dead bike Network bind (ENONET after Wi‑Fi loss).
@@ -161,6 +162,7 @@ class AaReceiver(
 
     fun stop() {
         running = false
+        dev.zanderp.opencfmoto.ScreenDiag.decoder = null
         AaVideoBridge.aaSessionLive = false
         AaVideoBridge.aaDecoding = false
         AaVideoBridge.touchSink = null

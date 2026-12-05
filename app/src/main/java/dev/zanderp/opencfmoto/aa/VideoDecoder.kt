@@ -56,6 +56,20 @@ class VideoDecoder {
     /** When we last fed an input buffer — used to tell a real decoder stall (input flowing, no output)
      *  from Android Auto simply pausing video (no input) during a UI transition or call. */
     @Volatile private var lastInputMs = 0L
+    // [GREEN] diagnostics: running totals (frameCount / inputCount reset every fps window).
+    @Volatile private var totalIn = 0L
+    @Volatile private var totalOut = 0L
+
+    /** One-line decoder state for the [GREEN] snapshots (ScreenDiag). */
+    fun greenDiag(): String {
+        val now = SystemClock.elapsedRealtime()
+        val surf = mSurface
+        return "run=$running codec=${currentCodecName ?: "none"} cfg=$codecConfigured ${mWidth}x$mHeight" +
+            " in=$totalIn lastIn=${dev.zanderp.opencfmoto.GreenDiagFormat.age(now, lastInputMs)}" +
+            " out=$totalOut lastOut=${dev.zanderp.opencfmoto.GreenDiagFormat.age(now, lastFrameRenderedMs)}" +
+            " surface=${if (surf == null) "none" else if (surf.isValid) "valid" else "INVALID"}" +
+            " restartPending=$decoderNeedsRestart" + (decoderRestartReason?.let { "($it)" } ?: "")
+    }
 
     /** Invoked when the decoder must be re-primed — the transport requests a fresh keyframe. */
     var onDecoderError: (() -> Unit)? = null
@@ -331,6 +345,7 @@ class VideoDecoder {
             currentCodec.queueInputBuffer(inputIndex, 0, inputBuffer.limit(), pts, flags)
             lastInputMs = SystemClock.elapsedRealtime()
             inputCount++
+            totalIn++
             silenceLogged = false
             return true
         } catch (e: Exception) {
@@ -361,6 +376,7 @@ class VideoDecoder {
                     onFirstFrameListener?.let { it(); onFirstFrameListener = null }
 
                     frameCount++
+                    totalOut++
                     val now = System.currentTimeMillis()
                     val elapsed = now - lastFpsLogTime
                     if (elapsed >= 1000) {
