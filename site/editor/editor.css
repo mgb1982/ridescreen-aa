@@ -87,3 +87,13 @@ h3 { font: 12px archivo_extrabold, sans-serif; letter-spacing: .08em; text-trans
   .stage { flex: 1; position: sticky; top: 56px; padding-right: 0; }
   .panel { width: 400px; flex: none; max-height: calc(100vh - 56px); overflow: auto; position: sticky; top: 56px; }
 }
+
+.layers .lock { font-size: 13px; }
+.nudge { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 6px; }
+.nudge button { min-width: 44px; font-size: 16px; }
+.nudge .step { font-size: 12px; margin-left: auto; }
+.group .row-actions { margin: 4px 0; }
+.help { padding-left: 18px; margin: 6px 0 0; }
+.help li { margin: 6px 0; color: var(--text2); }
+.pos summary { cursor: pointer; font-size: 13px; color: var(--text2); padding: 2px 0; }
+.pos[open] summary { margin-bottom: 6px; }

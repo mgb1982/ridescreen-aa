@@ -31,7 +31,29 @@ const S = {
     relative_throttle: 34, clock: 10 * 60 + 42, trip_km: 123.4, avg_kmh: 54, max_kmh: 131, phone_battery: 76, altitude: 640,
     heading: 270, outside: 18, next_turn_m: 350 },
   noObd: false, safe: true, dirty: false, idAuto: true,
+  guides: [], demo: null, step: 1, posOpen: false,
 };
+
+/** What each reading usually needs: the gauge range and, for text, the unit and decimals. Applied when a reading is picked. */
+const BIND = {
+  speed: { min: 0, max: 240, unit: '' }, rpm: { min: 0, max: 14000, unit: '', div: 1000, decimals: 1 },
+  coolant: { min: 40, max: 130, unit: '°C' }, throttle: { min: 0, max: 100, unit: '%' }, volt: { min: 10, max: 16, unit: 'V', decimals: 1 },
+  load: { min: 0, max: 100, unit: '%' }, intake: { min: -10, max: 60, unit: '°C' }, baro: { min: 50, max: 110, unit: 'kPa' },
+  absolute_load: { min: 0, max: 100, unit: '%' }, relative_throttle: { min: 0, max: 100, unit: '%' }, clock: { min: 0, max: 1439, unit: '' },
+  trip_km: { min: 0, max: 500, unit: 'km', decimals: 1 }, avg_kmh: { min: 0, max: 200, unit: 'km/h' }, max_kmh: { min: 0, max: 300, unit: 'km/h' },
+  phone_battery: { min: 0, max: 100, unit: '%' }, altitude: { min: 0, max: 3000, unit: 'm' }, heading: { min: 0, max: 360, unit: '°' },
+  outside: { min: -10, max: 45, unit: '°C' }, next_turn_m: { min: 0, max: 1000, unit: 'm' },
+};
+function applyBind(l) {
+  const b = BIND[l.bind]; if (!b) return;
+  if (l.type === 'text') {
+    if (b.unit) { l.unit = b.unit; if (!l.unitSize) l.unitSize = round(l.size * 0.5); } else { delete l.unit; delete l.unitSize; }
+    if (b.decimals) l.decimals = b.decimals; else delete l.decimals;
+    if (b.div) l.div = b.div; else delete l.div;
+  } else { l.min = b.min; l.max = b.max; }
+}
+/** Centre of the part of the screen the dash leaves visible (it covers the strip under y = 326). */
+const VIS_CY = DP.SAFE_BOTTOM / 2;
 const undoStack = [], redoStack = [];
 const snapshot = () => JSON.stringify({ meta: S.meta, night: S.night, day: S.day });
 function restore(js) { const o = JSON.parse(js); S.meta = o.meta; S.night = o.night; S.day = o.day; }
@@ -51,7 +73,46 @@ function commit(keepSel = true) {
   refresh();
 }
 let lastSaved = '';
-function setDirty(d) { S.dirty = d; try { APP && APP.setDirty(d); } catch (e) { /* older app */ } }
+function setDirty(d) {
+  S.dirty = d;
+  try { APP && APP.setDirty(d); } catch (e) { /* older app */ }
+  if (d) Draft.later();   // cleared only when saved or discarded, never by opening or starting a design
+}
+/** The design in progress, kept in the browser (IndexedDB) a moment after every change; cleared once saved. */
+const Draft = {
+  db: null, timer: 0,
+  open() {
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((ok, ko) => {
+      try {
+        const r = indexedDB.open('rsdash-editor', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('draft');
+        r.onsuccess = () => { this.db = r.result; ok(this.db); };
+        r.onerror = () => ko(r.error);
+      } catch (e) { ko(e); }
+    });
+  },
+  async tx(mode, fn) { const db = await this.open(); return new Promise((ok, ko) => { const t = db.transaction('draft', mode); const req = fn(t.objectStore('draft')); t.oncomplete = () => ok(req && req.result); t.onerror = () => ko(t.error); }); },
+  later() { clearTimeout(this.timer); this.timer = setTimeout(() => this.save(), 1500); },
+  async save() {
+    try {
+      const L = [...(S.night || []), ...(S.day || [])];
+      const used = new Set(L.flatMap((l) => [l.src, ...(l.items || []).flatMap((it) => [it.on, it.off])]).filter(Boolean));
+      const images = [...S.images].filter(([n]) => used.has(n)).map(([n, v]) => [n, v.bytes]);
+      await this.tx('readwrite', (st) => st.put({ json: snapshot(), images, at: Date.now() }, 'current'));
+    } catch (e) { /* private mode or no storage: the editor still works */ }
+  },
+  async load() { try { return await this.tx('readonly', (st) => st.get('current')); } catch (e) { return null; } },
+  async clear() { clearTimeout(this.timer); try { await this.tx('readwrite', (st) => st.delete('current')); } catch (e) { /* nothing kept */ } },
+};
+async function restoreDraft(d) {
+  S.images.clear();
+  for (const [n, b] of d.images) await addImageBytes(n, b);
+  restore(d.json); S.idAuto = false; S.sel = -1; S.variant = 'night';
+  undoStack.length = 0; redoStack.length = 0; lastSaved = snapshot(); S.dirty = true;
+  try { APP && APP.setDirty(true); } catch (e) { /* older app */ }
+  refresh();
+}
 
 // ── preview ─────────────────────────────────────────────────────────────────────────────────────
 
@@ -67,6 +128,11 @@ function draw() {
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, DP.W, DP.H);
     PR.draw(ctx, shown(), dataNow(), (n) => S.images.get(n)?.bmp);
     if (S.safe) hiddenStrip();
+    if (S.guides.length) {
+      ctx.save(); ctx.strokeStyle = 'rgba(25,230,255,.9)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      for (const g of S.guides) { ctx.beginPath(); if (g === 'x') { ctx.moveTo(DP.W / 2, 0); ctx.lineTo(DP.W / 2, DP.H); } else { ctx.moveTo(0, VIS_CY); ctx.lineTo(DP.W, VIS_CY); } ctx.stroke(); }
+      ctx.restore();
+    }
     const l = selected();
     if (l) { const b = layerBox(l, measure); if (b) { ctx.save(); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5; ctx.strokeStyle = '#f08a24'; ctx.strokeRect(b.x - 2, b.y - 2, b.w + 4, b.h + 4); ctx.restore(); } }
   });
@@ -83,8 +149,9 @@ function hiddenStrip() {
   ctx.restore();
 }
 function dataNow() {
-  if (!S.noObd) return S.data;
-  const d = { ...S.data };
+  const base = S.demo ? { ...S.data, ...S.demo.values } : S.data;
+  if (!S.noObd) return base;
+  const d = { ...base };
   for (const k of ['rpm', 'coolant', 'throttle', 'volt', 'load', 'intake', 'baro', 'absolute_load', 'relative_throttle']) d[k] = null;
   return d;
 }
@@ -105,11 +172,11 @@ const pointers = new Map();
 let gesture = null;
 function toPack(e) { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * DP.W, y: ((e.clientY - r.top) / r.height) * DP.H }; }
 function isBackdrop(l) { return l.type === 'image' && l.x <= 0 && l.y <= 0 && l.x + l.w >= DP.W && l.y + l.h >= DP.H; }
-const backdropIndex = () => { const L = editable(); return L ? L.findIndex(isBackdrop) : -1; };
+const backdropIndex = () => { const L = editable(); return L ? L.findIndex((l) => isBackdrop(l) && !l._lock) : -1; };
 function hit(p) {
   const L = editable(); if (!L) return -1;
   for (let i = L.length - 1; i >= 0; i--) {
-    if (isBackdrop(L[i])) continue;
+    if (isBackdrop(L[i]) || L[i]._lock) continue;
     const b = layerBox(L[i], measure);
     if (b && p.x >= b.x - 6 && p.x <= b.x + b.w + 6 && p.y >= b.y - 6 && p.y <= b.y + b.h + 6) return i;
   }
@@ -146,12 +213,32 @@ function moved(o, dx, dy) {
   if (isBackdrop(o)) { const l = clone(o); l.x += dx; l.y += dy; return coverClamp(l); }
   return scaled(o, 1, { x: 0, y: 0 }, dx, dy);
 }
+/** Something dragged or enlarged never leaves the screen completely: at least 24 units of it stay inside. */
+function keepInside(l) {
+  if (isBackdrop(l)) return l;
+  const b = layerBox(l, measure); if (!b) return l;
+  const m = 24;
+  const sx = b.x + b.w < m ? m - (b.x + b.w) : b.x > DP.W - m ? DP.W - m - b.x : 0;
+  const sy = b.y + b.h < m ? m - (b.y + b.h) : b.y > DP.H - m ? DP.H - m - b.y : 0;
+  return sx || sy ? moved(l, round(sx), round(sy)) : l;
+}
+/** While dragging: the centre snaps to the screen's middle (and to the middle of the visible part). */
+function snapped(l) {
+  S.guides = [];
+  if (isBackdrop(l)) return l;
+  const b = layerBox(l, measure); if (!b) return l;
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  let dx = 0, dy = 0;
+  if (Math.abs(cx - DP.W / 2) < 5) { dx = DP.W / 2 - cx; S.guides.push('x'); }
+  if (Math.abs(cy - VIS_CY) < 5) { dy = VIS_CY - cy; S.guides.push('y'); }
+  return dx || dy ? moved(l, round(dx, 2), round(dy, 2)) : l;
+}
 function startGesture() {
   const pts = [...pointers.values()];
   const L = editable(); if (!L) { gesture = null; return; }
   if (pts.length >= 2) {
     // Pinch: the selected element, or the background when nothing (or the background) is selected.
-    const target = S.sel >= 0 ? S.sel : backdropIndex();
+    const target = S.sel >= 0 && !L[S.sel]._lock ? S.sel : backdropIndex();
     if (target < 0) { gesture = null; return; }
     const [a, b] = pts;
     gesture = { kind: 'pinch', i: target, orig: clone(L[target]), d0: Math.hypot(a.x - b.x, a.y - b.y) || 1,
@@ -178,13 +265,13 @@ cv.addEventListener('pointermove', (e) => {
     const [a, b] = [...pointers.values()];
     if (!b) return;
     const s = Math.hypot(a.x - b.x, a.y - b.y) / g.d0, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-    L[g.i] = scaled(g.orig, s, g.m0, m.x - g.m0.x, m.y - g.m0.y);
+    L[g.i] = keepInside(scaled(g.orig, s, g.m0, m.x - g.m0.x, m.y - g.m0.y));
     g.moved = true; draw(); return;
   }
   const p = pointers.get(e.pointerId), dx = round(p.x - g.p.x, 1), dy = round(p.y - g.p.y, 1);
   if (!g.moved && Math.hypot(dx, dy) < 2) return;
   g.moved = true;
-  L[g.i] = moved(g.orig, dx, dy);
+  L[g.i] = keepInside(snapped(moved(g.orig, dx, dy)));
   draw();
 });
 function endPointer(e) {
@@ -194,6 +281,7 @@ function endPointer(e) {
   // A pinch ends finger by finger: the one left behind does nothing until it is lifted too.
   if (pointers.size > 0) { if (g && g.moved) commit(); gesture = { kind: 'done' }; return; }
   gesture = null;
+  S.guides = [];
   if (!g || g.kind === 'done') return;
   if (g.moved) { commit(); if (S.tab === 'edit') renderTab(); }
   else if (g.empty) { S.sel = -1; refresh(); }
@@ -381,8 +469,9 @@ function tabLayers(host) {
   const list = el('ul', { class: 'layers' });
   (shown() || []).slice().reverse().forEach((l, ri) => {
     const i = shown().length - 1 - ri;
-    list.append(el('li', { class: i === S.sel ? 'on' : '', onclick: () => { S.sel = i; refresh(); } },
-      el('span', { class: 't', text: T('type_' + l.type) }), el('span', { class: 'n', text: layerLabel(l) })));
+    list.append(el('li', { class: i === S.sel ? 'on' : '', onclick: () => { if (S.sel === i) setTab('edit'); else { S.sel = i; refresh(); } } },
+      el('span', { class: 't', text: T('type_' + l.type) }), el('span', { class: 'n', text: layerLabel(l) }),
+      l._lock ? el('span', { class: 'lock', text: '🔒' }) : null));
   });
   host.append(list);
   if (selected()) host.append(layerActions());
@@ -391,9 +480,11 @@ function tabLayers(host) {
 function layerActions() {
   const L = editable(), i = S.sel;
   const move = (d) => { const j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; S.sel = j; commit(); };
+  const l = L[i];
   return el('div', { class: 'row-actions' },
-    el('button', { class: 'small', text: T('up'), onclick: () => move(1) }),
-    el('button', { class: 'small', text: T('down'), onclick: () => move(-1) }),
+    el('button', { class: 'small', text: T('up'), title: T('up_hint'), onclick: () => move(1) }),
+    el('button', { class: 'small', text: T('down'), title: T('down_hint'), onclick: () => move(-1) }),
+    el('button', { class: 'small', text: l._lock ? T('unlock') : T('lock'), onclick: () => { if (l._lock) delete l._lock; else l._lock = true; commit(); } }),
     el('button', { class: 'small', text: T('duplicate'), onclick: () => { const c = moved(L[i], 12, 12); L.splice(i + 1, 0, c); S.sel = i + 1; commit(); } }),
     el('button', { class: 'small danger', text: T('delete'), onclick: () => { L.splice(i, 1); S.sel = -1; commit(); } }));
 }
@@ -479,6 +570,7 @@ function tabEdit(host) {
   const l = selected();
   if (!l) { host.append(el('p', { class: 'hint', text: S.variant === 'day' && !S.day ? T('day_uses_night') : T('no_selection') })); return; }
   host.append(el('h3', { text: `${T('type_' + l.type)} · ${layerLabel(l)}` }), layerActions());
+  if (!isBackdrop(l)) host.append(positionTools(l));
   const f = el('div', { class: 'form' });
   const scale = (b) => (b === 'rpm' ? [0, 20000] : b === 'speed' ? [0, 300] : [0, 200]);
   const minmax = () => [num(l, 'min', T('f_min')), num(l, 'max', T('f_max'))];
@@ -493,7 +585,7 @@ function tabEdit(host) {
         }) }), true));
       break;
     case 'text': {
-      f.append(choice(l, 'bind', T('f_bind'), bindOptions(true), { wide: true, after: () => { if (!l.bind && !l.text) l.text = 'TEXT'; if (l.bind) delete l.text; } }));
+      f.append(choice(l, 'bind', T('f_bind'), bindOptions(true), { wide: true, after: () => { if (!l.bind && !l.text) l.text = 'TEXT'; if (l.bind) { delete l.text; applyBind(l); } } }));
       if (l.bind) f.append(num(l, 'decimals', T('f_decimals'), { min: 0, max: 3 }), num(l, 'div', T('f_div'), { min: 1 }),
         txt(l, 'unit', T('f_unit'), { max: 8 }), num(l, 'unitSize', T('f_unitSize'), { min: 1 }), txt(l, 'missing', T('f_missing'), { max: 8, keepEmpty: true }));
       else f.append(txt(l, 'text', T('f_text'), { wide: true }));
@@ -501,7 +593,7 @@ function tabEdit(host) {
         choice(l, 'font', T('f_font'), fontOptions(), { def: 'archivo-black' }),
         choice(l, 'align', T('f_align'), [['left', T('left')], ['center', T('center')], ['right', T('right')]], { def: 'left' }));
       const mode = l.gradient ? 'g' : l.color ? 'c' : 'n';
-      f.append(choice({ m: mode }, 'm', T('f_color'), [['c', T('f_color')], ['g', T('f_gradient')], ['n', '—']], { wide: true, after: () => {} }));
+      f.append(choice({ m: mode }, 'm', T('f_fill'), [['c', T('f_color')], ['g', T('f_gradient')], ['n', '—']], { wide: true, after: () => {} }));
       f.lastChild.querySelector('select').addEventListener('change', (e) => {
         const v = e.target.value; delete l.stops;
         if (v === 'c') { l.color = (l.gradient || [])[0] || '#ffffff'; delete l.gradient; }
@@ -519,7 +611,7 @@ function tabEdit(host) {
       break;
     }
     case 'arc':
-      f.append(choice(l, 'bind', T('f_bind'), bindOptions(false), { wide: true }), ...minmax(),
+      f.append(choice(l, 'bind', T('f_bind'), bindOptions(false), { wide: true, after: () => applyBind(l) }), ...minmax(),
         num(l, 'cx', T('f_cx')), num(l, 'cy', T('f_cy')), num(l, 'r', T('f_r'), { min: 1, range: [10, 400], wide: true }),
         num(l, 'width', T('f_width'), { min: 1, range: [1, 60] }), choice(l, 'cap', T('f_cap'), [['round', T('round')], ['butt', T('butt')]], { def: 'round' }),
         num(l, 'start', T('f_start'), { range: [-360, 360] }), num(l, 'sweep', T('f_sweep'), { range: [-360, 360] }));
@@ -532,7 +624,7 @@ function tabEdit(host) {
         optional(l, 'dot', T('f_dot'), { color: '#ffffff', r: 5 }, () => [colour(l, 'dot.color', T('f_color')), num(l, 'dot.r', T('f_r'), { min: 1 })]));
       break;
     case 'bar':
-      f.append(choice(l, 'bind', T('f_bind'), bindOptions(false), { wide: true }), ...minmax(),
+      f.append(choice(l, 'bind', T('f_bind'), bindOptions(false), { wide: true, after: () => applyBind(l) }), ...minmax(),
         num(l, 'x', T('f_x')), num(l, 'y', T('f_y')), num(l, 'w', T('f_w'), { min: 1 }), num(l, 'h', T('f_h'), { min: 1 }),
         choice(l, 'dir', T('f_dir'), [['right', T('right_dir')], ['up', T('up_dir')]], { def: 'right' }),
         num(l, 'steps', T('f_steps'), { min: 0, max: 100 }), num(l, 'radius', T('f_radius'), { min: 0 }));
@@ -541,14 +633,14 @@ function tabEdit(host) {
         optional(l, 'glow', T('f_glow'), { color: '#aaffffff', radius: 8 }, glowFields(l, 'glow')), rotation(l));
       break;
     case 'needle':
-      f.append(choice(l, 'bind', T('f_bind'), bindOptions(false), { wide: true }), ...minmax(),
+      f.append(choice(l, 'bind', T('f_bind'), bindOptions(false), { wide: true, after: () => applyBind(l) }), ...minmax(),
         num(l, 'cx', T('f_cx')), num(l, 'cy', T('f_cy')), num(l, 'start', T('f_start')), num(l, 'sweep', T('f_sweep')));
       if (!l.src) f.append(num(l, 'length', T('f_length'), { min: 1 }), num(l, 'tail', T('f_tail'), { min: 0 }),
         num(l, 'width', T('f_width'), { min: 0.5, step: 0.5 }), colour(l, 'color', T('f_color')));
       f.append(optional(l, 'glow', T('f_glow'), { color: '#aaffffff', radius: 6 }, glowFields(l, 'glow')));
       break;
     case 'lamps': {
-      f.append(choice(l, 'bind', T('f_bind'), bindOptions(false), { wide: true }), ...minmax());
+      f.append(choice(l, 'bind', T('f_bind'), bindOptions(false), { wide: true, after: () => applyBind(l) }), ...minmax());
       if (l._gen) {
         const G = l._gen, regen = async () => { busy(true); await buildLamps(l); busy(false); commit(); };
         const gnum = (k, label, o = {}) => { const fld = num(G, k, label, o); fld.addEventListener('change', regen); return fld; };
@@ -568,18 +660,73 @@ function tabEdit(host) {
   }
   host.append(f);
 }
+/** Centre, nudge and align: the precise way to place things on a phone. */
+function positionTools(l) {
+  const L = editable(), i = S.sel;
+  const by = (dx, dy) => { L[i] = keepInside(moved(L[i], round(dx, 2), round(dy, 2))); commit(); };
+  const box = () => layerBox(L[i], measure);
+  const centre = (h, v) => { const b = box(); by(h ? DP.W / 2 - (b.x + b.w / 2) : 0, v ? VIS_CY - (b.y + b.h / 2) : 0); };
+  const g = el('details', { class: 'group pos', open: S.posOpen });
+  g.addEventListener('toggle', () => { S.posOpen = g.open; });
+  g.append(el('summary', { text: T('position') }));
+  g.append(el('div', { class: 'row-actions' },
+    el('button', { class: 'small', text: '⟷ ' + T('centre_h'), onclick: () => centre(true, false) }),
+    el('button', { class: 'small', text: '↕ ' + T('centre_v'), onclick: () => centre(false, true) }),
+    el('button', { class: 'small', text: '✥ ' + T('centre_both'), onclick: () => centre(true, true) })));
+  const st = () => S.step;
+  const pad = el('div', { class: 'nudge' },
+    el('button', { class: 'small', text: '←', onclick: () => by(-st(), 0) }), el('button', { class: 'small', text: '↑', onclick: () => by(0, -st()) }),
+    el('button', { class: 'small', text: '↓', onclick: () => by(0, st()) }), el('button', { class: 'small', text: '→', onclick: () => by(st(), 0) }),
+    el('button', { class: 'small step', text: `${T('step')} ${S.step}`, onclick: (e) => { S.step = S.step === 1 ? 10 : 1; e.target.textContent = `${T('step')} ${S.step}`; } }));
+  g.append(pad);
+  const others = L.map((o, j) => [o, j]).filter(([o, j]) => j !== i && !isBackdrop(o));
+  if (others.length) {
+    const ref = el('select', {}, others.map(([o, j]) => el('option', { value: j, text: `${T('type_' + o.type)} · ${layerLabel(o)}` })));
+    const align = (mode) => {
+      const r = layerBox(L[+ref.value], measure), b = box();
+      const dx = { left: r.x - b.x, cx: r.x + r.w / 2 - (b.x + b.w / 2), right: r.x + r.w - (b.x + b.w) }[mode] ?? 0;
+      const dy = { top: r.y - b.y, cy: r.y + r.h / 2 - (b.y + b.h / 2), bottom: r.y + r.h - (b.y + b.h) }[mode.slice(1)] ?? 0;
+      by(dx, dy);
+    };
+    g.append(field(T('align_with'), ref, true), el('div', { class: 'row-actions' },
+      el('button', { class: 'small', text: T('al_left'), onclick: () => align('left') }),
+      el('button', { class: 'small', text: T('al_cx'), onclick: () => align('cx') }),
+      el('button', { class: 'small', text: T('al_right'), onclick: () => align('right') }),
+      el('button', { class: 'small', text: T('al_top'), onclick: () => align('vtop') }),
+      el('button', { class: 'small', text: T('al_cy'), onclick: () => align('vcy') }),
+      el('button', { class: 'small', text: T('al_bottom'), onclick: () => align('vbottom') })));
+  }
+  return g;
+}
 function rotation(l) {
   const inp = num(l, 'rot', T('f_rot'), { min: -360, max: 360, range: [-45, 45], wide: true });
   inp.addEventListener('input', () => { if (l.rot && l.rx == null) { const b = layerBox(l, measure); l.rx = round(b.x); l.ry = round(b.y + b.h); } if (!l.rot) { delete l.rot; delete l.rx; delete l.ry; } });
   return inp;
 }
 
+/** "Simulate a ride": speed, revs and the rest move on their own (gear changes included) until stopped. */
+function toggleDemo() {
+  if (S.demo) { cancelAnimationFrame(S.demo.raf); S.demo = null; renderTab(); draw(); return; }
+  const t0 = performance.now();
+  S.demo = { values: {}, raf: 0 };
+  const tick = (now) => {
+    if (!S.demo) return;
+    const t = (now - t0) / 1000, gearT = (t % 4) / 4;          // a gear every 4 s
+    const speed = 70 + 55 * Math.sin(t / 6) + 10 * gearT;
+    const rpm = 3500 + 8500 * Math.pow(gearT, 0.8);
+    S.demo.values = { speed: Math.max(0, speed), rpm, throttle: 25 + 70 * gearT, load: 30 + 60 * gearT,
+      coolant: 88 + 8 * Math.sin(t / 10), volt: 14.1 + 0.2 * Math.sin(t / 3), intake: 24 + 4 * Math.sin(t / 8) };
+    draw();
+    S.demo.raf = requestAnimationFrame(tick);
+  };
+  S.demo.raf = requestAnimationFrame(tick);
+  renderTab();
+}
 function tabTest(host) {
   host.append(el('p', { class: 'hint', text: T('test_hint') }));
   const box = el('label', { class: 'check' }, el('input', { type: 'checkbox', checked: S.noObd, onchange: (e) => { S.noObd = e.target.checked; draw(); } }), T('no_obd'));
-  host.append(box);
-  const ranges = { speed: [0, 300], rpm: [0, 16000], coolant: [20, 130], volt: [10, 16], throttle: [0, 100], load: [0, 100], intake: [-10, 60],
-    clock: [0, 1439], phone_battery: [0, 100], outside: [-10, 45], altitude: [0, 3000], heading: [0, 359], trip_km: [0, 999], avg_kmh: [0, 200], max_kmh: [0, 300] };
+  host.append(box, el('div', { class: 'row-actions' }, el('button', { class: S.demo ? 'small primary' : 'small', text: S.demo ? '■ ' + T('demo_stop') : '▶ ' + T('demo'), onclick: toggleDemo })));
+  const ranges = Object.fromEntries(Object.entries(BIND).map(([k, b]) => [k, [b.min, Math.max(b.max, k === 'rpm' ? 16000 : b.max)]]));
   const used = new Set((shown() || []).map((l) => l.bind).filter(Boolean));
   const keys = [...new Set(['speed', 'rpm', ...used])].filter((k) => ranges[k]);
   const wrap = el('div', { class: 'sliders' });
@@ -684,11 +831,11 @@ async function save() {
     if (!built) return;
     if (APP) {
       const res = JSON.parse(APP.savePack(b64(built.zip)));
-      if (res.ok) { setDirty(false); toast(`${T('saved')}: ${res.name}`); } else dialog(el('p', { text: `${T('save_failed')}: ${res.error}` }), [['OK', null, 'primary']]);
+      if (res.ok) { setDirty(false); Draft.clear(); toast(`${T('saved')}: ${res.name}`); } else dialog(el('p', { text: `${T('save_failed')}: ${res.error}` }), [['OK', null, 'primary']]);
     } else {
       const a = el('a', { href: URL.createObjectURL(new Blob([built.zip], { type: 'application/zip' })), download: `${S.meta.id}.rsdash` });
       document.body.append(a); a.click(); a.remove();
-      setDirty(false);
+      setDirty(false); Draft.clear();
     }
     if (built.warnings.length) { const d = el('div'); messages(d, { errors: [], warnings: built.warnings }); dialog(d, [['OK', null, 'primary']]); }
   } catch (e) { dialog(el('p', { text: `${T('save_failed')}: ${e.message}` }), [['OK', null, 'primary']]); }
@@ -746,6 +893,22 @@ function translate() {
   document.querySelector('#variant [data-v=day]').textContent = T('day');
   $('#btn-save').textContent = APP ? T('save_app') : T('download');
 }
+$('#btn-help').addEventListener('click', () => dialog(el('div', {}, el('h3', { text: T('help_title') }),
+  el('ul', { class: 'help' }, ['help_tap', 'help_drag', 'help_bg', 'help_pinch', 'help_snap', 'help_precise', 'help_keys'].map((k) => el('li', { text: T(k) })))),
+  [['OK', null, 'primary']]));
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName) || !$('#dialog').hidden) return;
+  const L = editable(), mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); $(e.shiftKey ? '#btn-redo' : '#btn-undo').click(); return; }
+  if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); $('#btn-redo').click(); return; }
+  if (!L || S.sel < 0) return;
+  const step = e.shiftKey ? 10 : 1;
+  const arrows = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+  if (arrows[e.key]) { e.preventDefault(); L[S.sel] = keepInside(moved(L[S.sel], ...arrows[e.key])); commit(); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); L.splice(S.sel, 1); S.sel = -1; commit(); }
+  else if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); L.splice(S.sel + 1, 0, moved(L[S.sel], 12, 12)); S.sel++; commit(); }
+  else if (e.key === 'Escape') { S.sel = -1; refresh(); }
+});
 window.addEventListener('beforeunload', (e) => { if (S.dirty && !APP) { e.preventDefault(); e.returnValue = ''; } });
 /** Called by the app when the rider presses Back: true = may close now. */
 window.editorCanLeave = () => !S.dirty;
@@ -758,5 +921,10 @@ if (APP) { $('#btn-back').hidden = false; $('#btn-back').addEventListener('click
   busy(false);
   const want = new URLSearchParams(location.search).get('pack');
   if (APP && want) { try { const b = APP.readPack(want); if (b) { await openBytes(unb64(b)); return; } } catch (e) { /* start blank */ } }
+  const d = await Draft.load();
   await newPack();
+  if (d && d.json) {
+    const name = (() => { try { return JSON.parse(d.json).meta.name; } catch (e) { return ''; } })();
+    dialog(el('p', { text: T('draft_found').replace('%s', name) }), [[T('draft_discard'), () => Draft.clear()], [T('draft_restore'), () => restoreDraft(d), 'primary']]);
+  }
 })();
