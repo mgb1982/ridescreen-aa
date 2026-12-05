@@ -105,7 +105,9 @@ internal object DashPackRenderer {
         "speed" -> d.speedKmh
         "rpm" -> d.rpm
         "coolant" -> d.coolant
-        "throttle" -> d.throttle
+        // The same throttle the built-in designs show: the relative one (PID 0x45, scaled by ThrottleScale);
+        // PID 0x11 is no longer asked for, so d.throttle is only a fallback.
+        "throttle" -> d.relativeThrottle ?: d.throttle
         "volt" -> d.volt
         "load" -> d.load
         "intake" -> d.intake
