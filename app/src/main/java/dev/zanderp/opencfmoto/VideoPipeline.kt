@@ -111,6 +111,45 @@ class VideoPipeline(
     // freshly-attached bike client receives is a full SPS+PPS+IDR. See onBikeDataStart().
     @Volatile private var awaitKeyframe = false
 
+    // [GREEN] diagnostics (ScreenDiag), elapsedRealtime ms; 0 = never. Read-only bookkeeping.
+    @Volatile private var diagKeyAskedAt = 0L
+    @Volatile private var diagKeyAskWhy: String? = null
+    @Volatile private var diagKeyEncodedAt = 0L
+    @Volatile private var diagKeyServedAt = 0L
+    @Volatile private var diagOutAt = 0L
+    @Volatile private var diagServedAt = 0L
+    @Volatile private var diagPausedAt = 0L
+    @Volatile private var diagResumedAt = 0L
+    @Volatile private var diagResumeWhy: String? = null
+    /** The last keyframe handed to the queue, to tell when the dash actually pulls it. */
+    @Volatile private var lastKeyOut: ByteArray? = null
+
+    private fun noteKeyAsked(why: String) {
+        diagKeyAskedAt = android.os.SystemClock.elapsedRealtime()
+        diagKeyAskWhy = why
+    }
+
+    /** One-line encoder-side state for the [GREEN] snapshots. */
+    fun greenDiag(): String {
+        val now = android.os.SystemClock.elapsedRealtime()
+        val mode = when {
+            compositor -> "aa"
+            externalSource -> "external"
+            mirrorScaler != null || ProjectionHolder.projection != null -> "mirror"
+            GpxSession.active -> "map"
+            else -> "own"
+        }
+        return "mode=$mode run=$running codec=${if (codec != null) "${encoderW}x$encoderH" else "none"}" +
+            " drain=${drainThread?.isAlive == true}" +
+            " out=$encodedFrames lastOut=${GreenDiagFormat.age(now, diagOutAt)}" +
+            " served=${GreenDiagFormat.age(now, diagServedAt)} queue=${frameQueue.size}" +
+            " paused=$linkPaused pausedAt=${GreenDiagFormat.age(now, diagPausedAt)}" +
+            " resumedAt=${GreenDiagFormat.age(now, diagResumedAt)}" + (diagResumeWhy?.let { "($it)" } ?: "") +
+            " lastPull=${if (lastPullMs > 0L) "${System.currentTimeMillis() - lastPullMs}ms" else "never"}" +
+            " compositor=${aaCompositor != null}" +
+            " · " + GreenDiagFormat.keyframes(now, diagKeyAskedAt, diagKeyAskWhy, diagKeyEncodedAt, diagKeyServedAt, awaitKeyframe)
+    }
+
     // A2 · the dash stopped pulling (link dropped, "waiting for bike Wi-Fi"). Nobody takes frames, so the
     // 8-frame queue overflowed every ~5 s and the adaptive controller read that as congestion and cut the
     // bitrate for nothing (11 Nov 2026 log: 104 "dash fell behind" in minutes without a single pull).
@@ -133,6 +172,7 @@ class VideoPipeline(
     private fun pauseForIdleLink(now: Long) {
         if (linkPaused) return
         linkPaused = true
+        diagPausedAt = android.os.SystemClock.elapsedRealtime()
         frameQueue.clear()
         aaCompositor?.setLinkIdle(true)
         log("[VIDEO] dash stopped pulling for ${(now - lastPullMs) / 1000} s — encoder paused (frames discarded, adaptive frozen) until it's back")
@@ -141,10 +181,13 @@ class VideoPipeline(
     private fun resumeAfterIdleLink(why: String) {
         if (!linkPaused) return
         linkPaused = false
+        diagResumedAt = android.os.SystemClock.elapsedRealtime()
+        diagResumeWhy = why
         aaCompositor?.setLinkIdle(false)
         if (baseBitrate > 0) setEncoderBitrate(baseBitrate)
         frameQueue.clear()
         awaitKeyframe = true
+        noteKeyAsked("resume")
         try {
             codec?.setParameters(android.os.Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) })
         } catch (_: Exception) {}
@@ -156,6 +199,7 @@ class VideoPipeline(
 
     /** Ask the running encoder for an immediate IDR (no queue flush). */
     fun requestKeyframe(reason: String = "manual") {
+        noteKeyAsked(reason)
         try {
             codec?.setParameters(android.os.Bundle().apply {
                 putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
@@ -177,6 +221,7 @@ class VideoPipeline(
     fun start() {
         if (running) return
         running = true
+        ScreenDiag.attach(context, this)
 
         if (compositor) {
             // Android Auto (letterbox) mode: bring up the compositor now so the AA decoder has an
@@ -647,6 +692,8 @@ class VideoPipeline(
                     log("[VIDEO] got codec config (SPS/PPS) ${bytes.size}b")
                 } else {
                     val isKey = info.flags and MediaCodec.BUFFER_FLAG_KEY_FRAME != 0
+                    diagOutAt = android.os.SystemClock.elapsedRealtime()
+                    if (isKey) diagKeyEncodedAt = diagOutAt
                     encodedFrames++
                     if (isKey) encodedKeyframes++
                     // One short line every 30 s, also with the option off so there is a baseline to compare with.
@@ -659,6 +706,7 @@ class VideoPipeline(
                     } else {
                         if (isKey) awaitKeyframe = false
                         val out = if (isKey && codecConfig != null) codecConfig!! + bytes else bytes
+                        if (isKey) lastKeyOut = out
                         writeDump(out)
                         // The bike fell behind (Wi‑Fi hiccup) and the queue is full. Dropping just the
                         // oldest frame (as before) breaks the H.264 reference chain: every later
@@ -685,6 +733,7 @@ class VideoPipeline(
                                 frameQueue.offerLast(out)      // a keyframe is a clean restart by itself
                             } else {
                                 awaitKeyframe = true
+                                noteKeyAsked("backlog")
                                 try {
                                     codec.setParameters(android.os.Bundle().apply {
                                         putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
@@ -819,6 +868,7 @@ class VideoPipeline(
     fun kickIdleFrame() {
         val c = aaCompositor ?: mirrorScaler
         if (c != null) { c.redrawNow(); return }
+        noteKeyAsked("idle kick")
         try {
             codec?.setParameters(android.os.Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) })
         } catch (_: Exception) {}
@@ -830,6 +880,8 @@ class VideoPipeline(
         if (linkPaused) resumeAfterIdleLink("frame request")
         val f = try { frameQueue.pollFirst(timeoutMs, TimeUnit.MILLISECONDS) } catch (e: InterruptedException) { null }
         if (f != null) {
+            diagServedAt = android.os.SystemClock.elapsedRealtime()
+            if (f === lastKeyOut) diagKeyServedAt = diagServedAt
             val ms = loss.onServed(System.currentTimeMillis())
             if (ms != null && lossSplitOn) log("[VIDEO] dash re-attached: picture back after $ms ms (keyframe first)")
         }
@@ -857,6 +909,7 @@ class VideoPipeline(
         if (linkPaused) resumeAfterIdleLink("bike attached")
         frameQueue.clear()
         awaitKeyframe = true
+        noteKeyAsked("bike attached")
         try {
             codec?.setParameters(android.os.Bundle().apply {
                 putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
@@ -910,6 +963,7 @@ class VideoPipeline(
      */
     fun stop(abandonNavigation: Boolean = true) {
         running = false
+        ScreenDiag.detach(this)
         loss.summaryOnce()?.let { log(it) }
         try { dumpOut?.flush(); dumpOut?.close() } catch (_: Exception) {}
         if (dumpOut != null) log("[DUMP] stopped: $dumpPath ($dumpFrames frames) — Share Log to send it")
