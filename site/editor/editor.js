@@ -98,10 +98,14 @@ function measure(l) {
   return l.maxWidth ? Math.min(w, l.maxWidth) : w;
 }
 
-// tap to select, drag to move
-let drag = null;
+// Gestures. One finger: tap selects, drag moves what is under it; on empty space (or with the background
+// selected) it frames the background. Two fingers: pinch to enlarge, with the selected element or else the
+// background. Mouse wheel: the same zoom on a computer.
+const pointers = new Map();
+let gesture = null;
 function toPack(e) { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * DP.W, y: ((e.clientY - r.top) / r.height) * DP.H }; }
 function isBackdrop(l) { return l.type === 'image' && l.x <= 0 && l.y <= 0 && l.x + l.w >= DP.W && l.y + l.h >= DP.H; }
+const backdropIndex = () => { const L = editable(); return L ? L.findIndex(isBackdrop) : -1; };
 function hit(p) {
   const L = editable(); if (!L) return -1;
   for (let i = L.length - 1; i >= 0; i--) {
@@ -111,35 +115,100 @@ function hit(p) {
   }
   return -1;
 }
-cv.addEventListener('pointerdown', (e) => {
-  const p = toPack(e), i = hit(p);
-  if (i < 0) { S.sel = -1; refresh(); return; }
-  S.sel = i;
-  drag = { p, orig: clone(editable()[i]), moved: false };
-  cv.setPointerCapture(e.pointerId);
-  refresh();
-});
-cv.addEventListener('pointermove', (e) => {
-  if (!drag) return;
-  const p = toPack(e), dx = round(p.x - drag.p.x, 0), dy = round(p.y - drag.p.y, 0);
-  if (!drag.moved && Math.hypot(dx, dy) < 2) return;
-  drag.moved = true;
-  editable()[S.sel] = moved(drag.orig, dx, dy);
-  draw();
-});
-cv.addEventListener('pointerup', () => {
-  if (drag && drag.moved) { commit(); if (S.tab === 'edit') renderTab(); }
-  else if (drag) { setTab('edit'); }
-  drag = null;
-});
-function moved(o, dx, dy) {
-  const l = clone(o);
-  const mv = (a, kx, ky) => { if (kx in a) a[kx] = round(a[kx] + dx); if (ky in a) a[ky] = round(a[ky] + dy); };
-  if ('cx' in l) mv(l, 'cx', 'cy'); else if ('x' in l) mv(l, 'x', 'y');
-  if (l.rot) mv(l, 'rx', 'ry');
-  if (l.type === 'lamps') { l.items.forEach((it) => mv(it, 'x', 'y')); if (l._gen) { mv(l._gen, 'x1', 'y1'); mv(l._gen, 'x2', 'y2'); mv(l._gen, 'cx', 'cy'); } }
+/** The background always covers the whole screen: at least 800×416, no gap at any edge. */
+function coverClamp(l) {
+  const k = Math.max(1, DP.W / l.w, DP.H / l.h);
+  l.w *= k; l.h *= k;
+  l.x = Math.min(0, Math.max(DP.W - l.w, l.x)); l.y = Math.min(0, Math.max(DP.H - l.h, l.y));
+  for (const key of ['x', 'y', 'w', 'h']) l[key] = round(l[key], 2);
   return l;
 }
+/** [o] enlarged [s] times round the point [c] (pack units), then moved by [dx], [dy]. */
+function scaled(o, s, c, dx = 0, dy = 0) {
+  const l = clone(o);
+  const px = (x) => round(c.x + (x - c.x) * s + dx, 2), py = (y) => round(c.y + (y - c.y) * s + dy, 2);
+  const mul = (k, min = 0.5) => { if (l[k] != null) l[k] = round(Math.max(min, l[k] * s), 2); };
+  switch (l.type) {
+    case 'image': l.x = px(l.x); l.y = py(l.y); mul('w', 1); mul('h', 1); if (isBackdrop(o)) coverClamp(l); break;
+    case 'text': l.x = px(l.x); l.y = py(l.y); mul('size', 2); mul('unitSize', 2); mul('maxWidth', 2); if (l.stroke) l.stroke.width = round(l.stroke.width * s, 2); break;
+    case 'bar': l.x = px(l.x); l.y = py(l.y); mul('w', 1); mul('h', 1); mul('radius'); break;
+    case 'arc': l.cx = px(l.cx); l.cy = py(l.cy); mul('r', 2); mul('width', 1); break;
+    case 'needle': l.cx = px(l.cx); l.cy = py(l.cy); mul('length', 2); mul('tail'); mul('width', 0.5); mul('w', 1); mul('h', 1); mul('pivotX'); mul('pivotY'); break;
+    case 'lamps':
+      l.items.forEach((it) => { const cx = it.x + it.w / 2, cy = it.y + it.h / 2, w = it.w * s, h = it.h * s; it.w = round(w, 2); it.h = round(h, 2); it.x = round(px(cx) - w / 2, 2); it.y = round(py(cy) - h / 2, 2); });
+      if (l._gen) { const G = l._gen; for (const [kx, ky] of [['x1', 'y1'], ['x2', 'y2'], ['cx', 'cy']]) { G[kx] = px(G[kx]); G[ky] = py(G[ky]); } G.r = round(G.r * s, 2); G.size = round(G.size * s, 2); }
+      break;
+  }
+  if (l.rot) { l.rx = px(l.rx); l.ry = py(l.ry); }
+  return l;
+}
+function moved(o, dx, dy) {
+  if (isBackdrop(o)) { const l = clone(o); l.x += dx; l.y += dy; return coverClamp(l); }
+  return scaled(o, 1, { x: 0, y: 0 }, dx, dy);
+}
+function startGesture() {
+  const pts = [...pointers.values()];
+  const L = editable(); if (!L) { gesture = null; return; }
+  if (pts.length >= 2) {
+    // Pinch: the selected element, or the background when nothing (or the background) is selected.
+    const target = S.sel >= 0 ? S.sel : backdropIndex();
+    if (target < 0) { gesture = null; return; }
+    const [a, b] = pts;
+    gesture = { kind: 'pinch', i: target, orig: clone(L[target]), d0: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+      m0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, moved: false };
+    return;
+  }
+  const p = pts[0], i = hit(p);
+  if (i >= 0) { S.sel = i; gesture = { kind: 'move', i, p, orig: clone(L[i]), moved: false }; refresh(); return; }
+  const bg = backdropIndex();
+  gesture = bg >= 0 ? { kind: 'move', i: bg, p, orig: clone(L[bg]), moved: false, empty: true } : { kind: 'tap', empty: true };
+}
+cv.addEventListener('pointerdown', (e) => {
+  try { cv.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or already gone: keep going */ }
+  if (gesture && gesture.moved) commit();
+  pointers.set(e.pointerId, toPack(e));
+  startGesture();
+});
+cv.addEventListener('pointermove', (e) => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, toPack(e));
+  const g = gesture; if (!g || g.kind === 'tap' || g.kind === 'done') return;
+  const L = editable();
+  if (g.kind === 'pinch') {
+    const [a, b] = [...pointers.values()];
+    if (!b) return;
+    const s = Math.hypot(a.x - b.x, a.y - b.y) / g.d0, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    L[g.i] = scaled(g.orig, s, g.m0, m.x - g.m0.x, m.y - g.m0.y);
+    g.moved = true; draw(); return;
+  }
+  const p = pointers.get(e.pointerId), dx = round(p.x - g.p.x, 1), dy = round(p.y - g.p.y, 1);
+  if (!g.moved && Math.hypot(dx, dy) < 2) return;
+  g.moved = true;
+  L[g.i] = moved(g.orig, dx, dy);
+  draw();
+});
+function endPointer(e) {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.delete(e.pointerId);
+  const g = gesture;
+  // A pinch ends finger by finger: the one left behind does nothing until it is lifted too.
+  if (pointers.size > 0) { if (g && g.moved) commit(); gesture = { kind: 'done' }; return; }
+  gesture = null;
+  if (!g || g.kind === 'done') return;
+  if (g.moved) { commit(); if (S.tab === 'edit') renderTab(); }
+  else if (g.empty) { S.sel = -1; refresh(); }
+  else setTab('edit');
+}
+cv.addEventListener('pointerup', endPointer);
+cv.addEventListener('pointercancel', endPointer);
+cv.addEventListener('wheel', (e) => {
+  const L = editable(); if (!L) return;
+  const i = S.sel >= 0 ? S.sel : backdropIndex(); if (i < 0) return;
+  e.preventDefault();
+  L[i] = scaled(L[i], Math.pow(1.1, -e.deltaY / 100), toPack(e));
+  clearTimeout(cv._wheel); cv._wheel = setTimeout(() => commit(), 300);
+  draw();
+}, { passive: false });
 
 // ── pictures ────────────────────────────────────────────────────────────────────────────────────
 
@@ -155,20 +224,20 @@ function uniqueName(base, ext) {
 }
 const canvasBytes = (c, type, q) => new Promise((ok) => c.toBlob(async (b) => ok(new Uint8Array(await b.arrayBuffer())), type, q));
 
-/** A picture the rider picked, as a full background (cover, 1600×832 JPEG) or a sticker (≤1024 px PNG). */
+/**
+ * A picture the rider picked. Background: kept whole (longest side up to 2048 px, JPEG) and placed to cover the
+ * screen, so it can be framed later with a pinch; [rect] is where it starts. Sticker: ≤1024 px PNG.
+ */
 async function pictureFromFile(file, background) {
   const src = await createImageBitmap(file);
   const c = document.createElement('canvas');
-  if (background) {
-    c.width = DP.W * 2; c.height = DP.H * 2;
-    const k = Math.max(c.width / src.width, c.height / src.height);
-    const w = src.width * k, h = src.height * k;
-    c.getContext('2d').drawImage(src, (c.width - w) / 2, (c.height - h) / 2, w, h);
-    return { bytes: await canvasBytes(c, 'image/jpeg', 0.9), ext: 'jpg', w: DP.W, h: DP.H };
-  }
-  const k = Math.min(1, 1024 / Math.max(src.width, src.height));
+  const k = Math.min(1, (background ? DP.MAX_SIDE : 1024) / Math.max(src.width, src.height));
   c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
   c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  if (background) {
+    const cover = Math.max(DP.W / c.width, DP.H / c.height), w = c.width * cover, h = c.height * cover;
+    return { bytes: await canvasBytes(c, 'image/jpeg', 0.9), ext: 'jpg', rect: coverClamp({ x: (DP.W - w) / 2, y: (DP.H - h) / 2, w, h }) };
+  }
   return { bytes: await canvasBytes(c, 'image/png'), ext: 'png', w: c.width / 2, h: c.height / 2 };
 }
 
@@ -255,7 +324,7 @@ async function addLayer(kind) {
       await addImageBytes(name, pic.bytes);
       if (kind === 'bg') {
         const i = L.findIndex(isBackdrop);
-        const layer = { type: 'image', src: name, x: 0, y: 0, w: DP.W, h: DP.H };
+        const layer = { type: 'image', src: name, ...pic.rect };
         if (i >= 0) L[i] = layer; else L.unshift(layer);
         S.sel = -1;
       } else {
@@ -415,11 +484,12 @@ function tabEdit(host) {
   const minmax = () => [num(l, 'min', T('f_min')), num(l, 'max', T('f_max'))];
   switch (l.type) {
     case 'image':
+      if (isBackdrop(l)) host.append(el('p', { class: 'hint', text: T('bg_hint') }));
       f.append(num(l, 'x', T('f_x')), num(l, 'y', T('f_y')), num(l, 'w', T('f_w'), { min: 1 }), num(l, 'h', T('f_h'), { min: 1 }),
         num(l, 'alpha', T('f_alpha'), { min: 0, max: 1, step: 0.05, range: [0, 1], wide: true }),
         field(T('f_src'), el('button', { class: 'small', text: T('replace_image'), onclick: () => pickImage(async (file) => {
           const pic = await pictureFromFile(file, isBackdrop(l)); const n = uniqueName(isBackdrop(l) ? `bg_${S.variant}` : 'img', pic.ext);
-          await addImageBytes(n, pic.bytes); l.src = n; commit();
+          await addImageBytes(n, pic.bytes); l.src = n; if (pic.rect) Object.assign(l, pic.rect); commit();
         }) }), true));
       break;
     case 'text': {
