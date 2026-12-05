@@ -6,6 +6,22 @@ Basada en [OpenCfMoto](https://github.com/zanderp/open-cfmoto) de Alexandru (zan
 >
 > 📱 [Guía del móvil](https://ridescreen.app/guia/) · ⌚ [Guía del reloj](https://ridescreen.app/reloj/)
 
+### Novedades de la v2.6
+
+**🎨 Diseña tu propio cuadro**
+- **Editor de diseños** en la app (Ajustes → Dashboard → Estilo del dashboard → **Crear…**, o **Editar** sobre un diseño importado) y en la web, en [ridescreen.app/editor](https://ridescreen.app/editor/). Funciona sin conexión dentro de la app.
+- Tu **foto de fondo** (pellizca para ampliar, arrastra para encuadrar) y encima los datos: velocidad, arco de revoluciones, barras, luces, agujas, textos, reloj, imágenes y la **escala** de las esferas.
+- Tocar, arrastrar y pellizcar en la vista previa; centrar, alinear y ajuste fino con flechas; bloquear capas; versión de día y de noche; **«Simular un viaje»** para verlo en movimiento; la zona que tapa el cuadro, marcada.
+
+**📥 Importa y comparte diseños**
+- Los diseños son archivos **.rsdash**: se abren desde WhatsApp, Telegram o Archivos, o con **Importar…**, y se pasan con **Compartir**. La app comprueba cada archivo antes de usarlo (solo datos e imágenes, nunca código).
+- Los dos primeros, en [ridescreen.app/dashpacks](https://ridescreen.app/dashpacks/corona.rsdash): **Corona navideña** (corona de abeto, guirnalda de bombillas por revoluciones, bolas de cristal; se puede elegir del 1 de diciembre al 6 de enero) y **Vice Neon** (ciudad art déco con neones, atardecer sobre el agua, velocidad cromada; de día y de noche).
+- Los diseños importados siguen la **escala de velocidad y RPM** de cada moto, como los de serie.
+
+**👆 Nuevo selector de estilo**
+- Vista previa fija arriba: **desliza** a izquierda o derecha (o toca las flechas) para cambiar de diseño, al momento.
+- Valores de ejemplo (velocidad, revoluciones, temperatura, voltaje) para ver el diseño con otros datos.
+
 ### Novedades de la v2.5
 
 **📊 Dashboard: tu cuadro, a tu manera**

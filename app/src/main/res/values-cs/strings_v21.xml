@@ -38,8 +38,8 @@
     <string name="parked_add_photo">📸 Přidat fotografii</string>
     <string name="parked_retake_photo">📸 Vyfotit znovu</string>
     <string name="parked_delete">🗑️ Zapomenout toto místo</string>
-    <string name="whats_new_title">Novinky ve v2.5.1</string>
-    <string name="whats_new_body">📱 Android Auto se po výpadku pokusí samo znovu připojit (Xiaomi / Android 16+). (zkouší se)\n\n🎥 Import klipů z kamery (368G): oprava pádu importu uprostřed, když zůstala připojená Wi-Fi. (zkouší se)\n\n🔤 Upozornění na „špatný QR“ je nyní ve tvém jazyce a říká přesně, který QR naskenovat.\n\n🏍️ Výběr motorky: přidána Zontes 703F.\n\n🗺️ Import velkých tras GPX už nezamrzá. (zkouší se)</string>
+    <string name="whats_new_title">Novinky ve v2.6</string>
+    <string name="whats_new_body">🎨 Navrhni si vlastní přístrojovku: editor v aplikaci (Nastavení → Dashboard → Styl dashboardu → Vytvořit…) a na ridescreen.app/editor.\n\n📥 Importuj a sdílej návrhy (soubory .rsdash) přes WhatsApp nebo Telegram. První dva: Vánoční věnec (do 6. ledna) a Vice Neon, na ridescreen.app/dashpacks.\n\n👆 Nový výběr stylu: přejeď po náhledu a změň návrh, s ukázkovými hodnotami na vyzkoušení.\n\n📏 Importované návrhy se řídí stupnicí rychlosti a otáček tvé motorky.</string>
     <string name="whats_new_title_25">Novinky ve v2.5</string>
     <string name="whats_new_ok">Rozumím</string>
     <string name="whats_new_body_25">📊 Tvůj přístrojový panel po tvém: 9 nových vzhledů, barva zvýraznění, vlastní fotka na pozadí a rozdělená obrazovka Android Auto + data.\n\n⏱️ Měření 0–60 a 0–100 km/h s odpočtem na panelu.\n\n🏍️ Jízda se nahrává, i když máš telefon v kapse. Náklon, přetížení G a tep v dashboardech a videích a nový styl videa HUD.\n\n⌚ Zamkni motorku z hodinek a aktualizuj aplikaci hodinek z telefonu.\n\n🔌 OBD: nájezd motorky a plyn přepočtený tak, aby dosáhl 100 %.\n\n🏠 Nová menu: Domů, Jízdy, Motorka a Nastavení (Nápověda je teď v Nastavení).\n\n☕ RideScreen AA je zdarma, bez reklam a dělá ji jeden člověk s vaší pomocí. Jestli tě doprovází, můžeš ji podpořit níže.</string>
