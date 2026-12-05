@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Build small per-area files with the SP95 (Gasolina 95 E5) price of every station in Spain.
+"""Build small per-area files with the SP95 (Gasolina 95 E5) price of every station in Spain, plus its SP98 price.
 
 Source: Ministerio para la Transición Ecológica (open data, updated every ~30 min):
   https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/
 The whole list is ~10 MB, too much for a phone, so we cut it into 0.25° tiles (~25 km):
-  <out>/fuel/<floor(lat*4)>_<floor(lon*4)>.json = {"t": "<source date>", "s": [[lat, lon, price, brand, address, town, hours], ...]}
+  <out>/fuel/<floor(lat*4)>_<floor(lon*4)>.json = {"t": "<source date>", "s": [[lat, lon, price, brand, address, town, hours, price98], ...]}
+  price98 is null when the station does not sell Gasolina 98. Readers ignore columns they do not know
+  (Android reads the first seven; iOS 1.3 also reads price98).
 The app downloads only the tiles around the rider.
 """
 import json, math, os, sys, time, urllib.request
@@ -42,10 +44,12 @@ for s in data.get("ListaEESSPrecio", []):
     lat, lon, p = num(s.get("Latitud")), num(s.get("Longitud (WGS84)")), num(s.get("Precio Gasolina 95 E5"))
     if lat is None or lon is None or not p:
         continue
+    p98 = num(s.get("Precio Gasolina 98 E5"))
     key = f"{math.floor(lat * 4)}_{math.floor(lon * 4)}"
     tiles.setdefault(key, []).append([round(lat, 5), round(lon, 5), round(p, 3),
                                       (s.get("Rótulo") or "").strip()[:40], (s.get("Dirección") or "").strip()[:60],
-                                      (s.get("Localidad") or "").strip().title()[:40], (s.get("Horario") or "").strip()[:60]])
+                                      (s.get("Localidad") or "").strip().title()[:40], (s.get("Horario") or "").strip()[:60],
+                                      round(p98, 3) if p98 else None])
     n += 1
 if n < 1000:
     raise SystemExit(f"only {n} stations with SP95 — refusing to publish a broken set")
