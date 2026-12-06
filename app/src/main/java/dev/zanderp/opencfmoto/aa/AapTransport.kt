@@ -164,6 +164,32 @@ class AapTransport(
         AaLog.i("Start Aap transport read loop")
         aapRead = AapRead.Factory.create(connection!!, this, aapVideo)
         pollHandler?.sendEmptyMessage(MSG_POLL)
+        sendHandler?.postDelayed(keepAlive, 1_000L)
+    }
+
+    /**
+     * 2.6.1 · keep-alive pings while the dashboard saver holds Android Auto's screen ([dev.zanderp.opencfmoto.AaSilence]):
+     * with video LOSS and the music on Bluetooth, Android Auto may send nothing for 15 s; its ping answers keep the read
+     * loop from taking a healthy session for dead (which relaunched AA and cut the music).
+     */
+    private var lastPingAtMs = 0L
+    private var pingingLogged = false
+    private val keepAlive: Runnable = object : Runnable {
+        override fun run() {
+            if (!isAlive || onQuit == null) return
+            val held = dev.zanderp.opencfmoto.AaVideoBridge.videoFocusHeld
+            val now = SystemClock.elapsedRealtime()
+            if (dev.zanderp.opencfmoto.AaSilence.pingDue(held, now, lastPingAtMs)) {
+                lastPingAtMs = now
+                if (!pingingLogged) { pingingLogged = true; AaLog.i("AapTransport: keep-alive pings every ${dev.zanderp.opencfmoto.AaSilence.PING_EVERY_MS / 1000} s while the dashboard saver holds the screen") }
+                try {
+                    val ping = Control.PingRequest.newBuilder().setTimestamp(System.nanoTime()).build()
+                    send(AapMessage(Channel.ID_CTR, Control.ControlMsgType.MESSAGE_PING_REQUEST_VALUE, ping))
+                } catch (e: Exception) { AaLog.w("AapTransport: keep-alive ping failed: $e") }
+            }
+            if (!held) pingingLogged = false
+            sendHandler?.postDelayed(this, 1_000L)
+        }
     }
 
     private fun handshake(connection: AccessoryConnection): Boolean {

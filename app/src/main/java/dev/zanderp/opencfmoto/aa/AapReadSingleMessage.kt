@@ -8,6 +8,8 @@ internal class AapReadSingleMessage(connection: AccessoryConnection, ssl: AapSsl
     // 4MB to handle large I-frames.
     private val msgBuffer = ByteArray(4 * 1024 * 1024)
     private val fragmentSizeBuffer = ByteArray(4)
+    /** 2.6.1 · 15 s read timeouts in a row ([dev.zanderp.opencfmoto.AaSilence]); any message resets it. */
+    private var timeoutsInARow = 0
 
     override fun doRead(connection: AccessoryConnection): Int {
         try {
@@ -20,6 +22,15 @@ internal class AapReadSingleMessage(connection: AccessoryConnection, ssl: AapSsl
                     return -1
                 } else if (headerSize == 0) {
                     if (isSocket) {
+                        timeoutsInARow++
+                        val lossHeld = dev.zanderp.opencfmoto.AaVideoBridge.videoFocusHeld
+                        if (dev.zanderp.opencfmoto.AaSilence.onReadTimeout(lossHeld, timeoutsInARow) ==
+                            dev.zanderp.opencfmoto.AaSilence.Verdict.PROBE
+                        ) {
+                            AaLog.w("AapRead: WiFi read timeout (15s) while the dashboard saver holds the screen — giving it back to Android Auto and waiting once more (no relaunch).")
+                            try { dev.zanderp.opencfmoto.DashboardMode.onAaSilentUnderLoss() } catch (_: Exception) {}
+                            return 0
+                        }
                         AaLog.w("AapRead: WiFi read timeout (15s) - connection lost.")
                         return -1
                     }
@@ -30,6 +41,7 @@ internal class AapReadSingleMessage(connection: AccessoryConnection, ssl: AapSsl
                 }
             }
 
+            timeoutsInARow = 0
             recvHeader.decode()
 
             if (isMagicGarbage(recvHeader.buf, 0, recvHeader.buf.size)) {

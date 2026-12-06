@@ -357,6 +357,19 @@ object DashboardMode {
         LogBus.log("[DASHBOARD] saver: $why — focus back to GAIN; LOSS again once the dashboard is up")
     }
 
+    /**
+     * 2.6.1 · Android Auto sent nothing for 15 s while the saver held its screen ([AaSilence]): give the screen back
+     * instead of relaunching it (the relaunch cut the music). The saver stays off for the rest of this session (no
+     * LOSS owed), so a phone that goes silent under LOSS isn't put through it again.
+     */
+    fun onAaSilentUnderLoss() {
+        if (!AaVideoBridge.videoFocusHeld) return
+        AaVideoBridge.videoFocusHeld = false
+        lossPending = false
+        LogBus.log("[DASHBOARD] saver: Android Auto silent 15 s under LOSS — screen given back (GAIN) to check it is alive; saver off until the next connection")
+        try { AaVideoBridge.sendVideoFocus?.invoke(true) } catch (e: Exception) { LogBus.log("[DASHBOARD] saver: focus change failed: $e") }
+    }
+
     /** A3 · hold (true) or give back (false) the screen to Android Auto. */
     private fun applySaver(app: Context, hold: Boolean) {
         saverApp = app

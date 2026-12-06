@@ -184,6 +184,8 @@ internal class AapControlService(private val aapTransport: AapTransport) : AapCo
                 val pingRequest = message.parse(Control.PingRequest.newBuilder()).build()
                 return pingRequest(pingRequest, message.channel)
             }
+            // 2.6.1 · the answer to our own keep-alive ping (AapTransport, while the dashboard saver holds the screen).
+            Control.ControlMsgType.MESSAGE_PING_RESPONSE_VALUE -> return 0
             Control.ControlMsgType.MESSAGE_NAV_FOCUS_REQUEST_VALUE -> {
                 val navigationFocusRequest = message.parse(Control.NavFocusRequestNotification.newBuilder()).build()
                 return navigationFocusRequest(navigationFocusRequest, message.channel)
