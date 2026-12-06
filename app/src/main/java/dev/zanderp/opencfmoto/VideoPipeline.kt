@@ -532,9 +532,9 @@ class VideoPipeline(
                 setBackgroundColor(Color.parseColor("#0D47A1"))
             }
             val title = TextView(pres.context).apply {
-                text = "RideScreen AA"
+                text = context.getString(R.string.wait_aa_title)
                 setTextColor(Color.WHITE)
-                textSize = 28f
+                textSize = 26f
                 gravity = Gravity.CENTER
             }
             val clock = TextView(pres.context).apply {
@@ -542,8 +542,16 @@ class VideoPipeline(
                 textSize = 20f
                 gravity = Gravity.CENTER
             }
+            // 2.6.1 · after a while, what to do (Pepon, 6 Dec: "frame tick 536" told him nothing).
+            val hint = TextView(pres.context).apply {
+                setTextColor(Color.WHITE)
+                textSize = 16f
+                gravity = Gravity.CENTER
+                setPadding(0, 24, 0, 0)
+            }
             root.addView(title)
             root.addView(clock)
+            root.addView(hint)
             pres.setContentView(root)
             pres.show()
             presentation = pres
@@ -553,7 +561,10 @@ class VideoPipeline(
                 var n = 0
                 override fun run() {
                     if (!running) return
-                    clock.text = "frame tick ${n++}"
+                    // Still redrawn every 100 ms (the spinner) so the encoder keeps feeding the dash.
+                    clock.text = WaitScreen.clockLine(n)
+                    if (WaitScreen.showHint(n) && hint.text.isEmpty()) hint.text = context.getString(R.string.wait_aa_hint)
+                    n++
                     main.postDelayed(this, 100)
                 }
             }
