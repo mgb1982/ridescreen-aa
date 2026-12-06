@@ -28,4 +28,6 @@
     <string name="dash_sample_rpm">Revoluciones: %1$s</string>
     <string name="dash_sample_coolant">Temperatura: %1$s °C</string>
     <string name="dash_sample_volt">Voltaje: %1$s V</string>
+    <string name="wait_aa_title">Esperando a Android Auto…</string>
+    <string name="wait_aa_hint">Abre Android Auto en el móvil. Si no arranca, para y vuelve a conectar.</string>
 </resources>
