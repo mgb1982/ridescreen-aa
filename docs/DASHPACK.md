@@ -97,6 +97,14 @@ first N `on` pictures light up (N = share of the value). Bulbs, shift lights, LE
 round step giving at most 7 numbers), `tick` `{r1, r2, width, color}` at each number, `minor` (same) `minorPer` times
 between two numbers.
 
+**screen** (app 2.7 or later; older versions refuse the pack): `x`, `y`, `w`, `h` (at least 60 each way), `fit`
+(`contain`, the default: the whole picture fitted like in the built-in window design, or `cover`: the rectangle is
+filled and the picture cut where it does not fit), `color` (what shows while there is no picture and in the bars of a
+fitted one; black by default). The app lays the projected screen (Android Auto: the map) over this rectangle, on top
+of everything else of the pack inside it, and touches there go to Android Auto. At most one per variant; it is a plain
+rectangle (no rounded corners, nothing of the pack over it), and the rider's bottom crop for the window applies. Keep
+it above the dash's own strip, and big enough to read: a small one is better with `cover`.
+
 **Following the bike's scale**: `arc`, `bar`, `needle` and `lamps` take `"scale": "speed"` or `"rpm"`; their top is
 then the rider's setting (Settings ▸ Dashboard: 120–240 km/h, 10,000–14,000 rpm) and `max` is only a preview value.
 Draw the dial's numbers as a `ticks` layer, not in the picture, so they match.

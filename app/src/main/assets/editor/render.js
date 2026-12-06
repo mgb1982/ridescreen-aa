@@ -191,6 +191,24 @@ const PR = (() => {
     for (let i = 0; i < n; i++) lamp(c, l.items[i], imgs(l.items[i].on));
   }
 
+  /**
+   * Where the projected screen goes. In the app the live picture is laid over this rectangle after the whole design
+   * is drawn, so here it is drawn last too (see draw): its ground colour and a stand-in so the place can be judged.
+   */
+  function screen(c, l) {
+    c.fillStyle = css(l.color || '#000000'); c.fillRect(l.x, l.y, l.w, l.h);
+    c.save(); c.beginPath(); c.rect(l.x, l.y, l.w, l.h); c.clip();
+    const u = Math.min(l.w, l.h);
+    c.fillStyle = 'rgba(46,58,72,1)'; c.fillRect(l.x, l.y, l.w, l.h);
+    c.strokeStyle = 'rgba(120,136,152,.9)'; c.lineWidth = Math.max(2, u * 0.05);
+    c.beginPath(); c.moveTo(l.x - 4, l.y + l.h * 0.72); c.lineTo(l.x + l.w * 0.45, l.y + l.h * 0.5); c.lineTo(l.x + l.w + 4, l.y + l.h * 0.18); c.stroke();
+    c.beginPath(); c.moveTo(l.x + l.w * 0.3, l.y - 4); c.lineTo(l.x + l.w * 0.45, l.y + l.h * 0.5); c.lineTo(l.x + l.w * 0.7, l.y + l.h + 4); c.stroke();
+    c.fillStyle = 'rgba(66,133,244,1)'; c.beginPath(); c.arc(l.x + l.w * 0.45, l.y + l.h * 0.5, Math.max(3, u * 0.05), 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.font = `${Math.max(8, Math.min(14, u * 0.11))}px "archivo_extrabold"`; c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillText('ANDROID AUTO', l.x + 6, l.y + 6);
+    c.restore();
+  }
+
   function ticks(c, l) {
     const max = scale[l.scale] / (l.div || 1), step = l.every > 0 ? l.every : labelStep(max), n = Math.floor(max / step + 1e-6);
     const ang = (v) => rad(l.start + l.sweep * (v / max));
@@ -230,6 +248,7 @@ const PR = (() => {
         c.restore();
       }
     }
+    for (const l of layers) if (l.type === 'screen') { try { screen(c, l); } catch (e) { /* as above */ } }
   }
 
   return { draw, css, fraction, litCount, stepped, format, fontCss, scale };
