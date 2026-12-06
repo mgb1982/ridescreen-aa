@@ -641,6 +641,8 @@ class VideoPipeline(
                 buf.limit(info.offset + info.size)
                 val bytes = ByteArray(info.size)
                 buf.get(bytes)
+                // (A keyframe is then joined to the SPS/PPS once more below; frames are 10–60 KB, so that second copy
+                // is only on keyframes. The bigger costs are the decoder and the dashboard bitmaps: see [MemWatch].)
 
                 if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
                     codecConfig = bytes   // SPS/PPS — hold, prepend to next keyframe
@@ -651,14 +653,15 @@ class VideoPipeline(
                     if (isKey) encodedKeyframes++
                     // One short line every 30 s, also with the option off so there is a baseline to compare with.
                     frameStats.add(bytes.size, isKey)
-                    frameStats.take(System.currentTimeMillis(), intraRefreshOn)?.let { log(it) }
+                    frameStats.take(System.currentTimeMillis(), intraRefreshOn)?.let { log("$it · ${MemWatch.brief()}") }
                     if (awaitKeyframe && !isKey) {
                         // A bike client just attached but this is a P-frame — it references frames the
                         // client never received, so serving it would leave the dash decoder uninitialised
                         // (black). Drop until the next keyframe. (Buffer still released below.)
                     } else {
                         if (isKey) awaitKeyframe = false
-                        val out = if (isKey && codecConfig != null) codecConfig!! + bytes else bytes
+                        val cfg = codecConfig
+                        val out = if (isKey && cfg != null) cfg + bytes else bytes
                         writeDump(out)
                         // The bike fell behind (Wi‑Fi hiccup) and the queue is full. Dropping just the
                         // oldest frame (as before) breaks the H.264 reference chain: every later

@@ -188,6 +188,9 @@ object DashPackStore {
 
     private val bitmaps = HashMap<String, Bitmap?>()
 
+    /** 2.6.1 · memory warning ([MemWatch]): let the decoded pictures go (decoded again when drawn). */
+    fun trimMemory() { synchronized(bitmaps) { bitmaps.clear() } }
+
     /** Decoded picture of an installed pack (kept while the pack is in use; null when it can't be read). */
     fun bitmap(inst: Installed, name: String): Bitmap? {
         val key = inst.stamp + "/" + name

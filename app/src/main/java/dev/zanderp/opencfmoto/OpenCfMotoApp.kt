@@ -14,6 +14,12 @@ class OpenCfMotoApp : Application() {
         try { EarlyCrash.install(base) } catch (_: Throwable) {}
     }
 
+    /** 2.6.1 · log memory warnings and let picture caches go ([MemWatch]). */
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        try { MemWatch.onTrimMemory(level) } catch (_: Throwable) {}
+    }
+
     override fun onCreate() {
         super.onCreate()
         try {
