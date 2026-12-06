@@ -363,6 +363,15 @@ internal object DashboardRenderer {
     private val liveBg = BgSlot()
     private val previewBg = BgSlot()
 
+    /**
+     * 2.6.1 · memory warning ([MemWatch]): drop the decoded background pictures (live and preview); the next frame
+     * decodes the live one again. Not recycled: the GL thread may still be uploading the live bitmap.
+     */
+    @Synchronized
+    fun trimMemory() {
+        for (slot in listOf(liveBg, previewBg)) { slot.bmp = null; slot.key = "" }
+    }
+
     /** The rider went back to the original background: free the decoded pictures. */
     private fun releaseBg() {
         for (slot in listOf(liveBg, previewBg)) {
