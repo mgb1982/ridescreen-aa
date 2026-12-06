@@ -2428,16 +2428,18 @@ class MainActivity : AppCompatActivity() {
                     )
                     runOnUiThread {
                         ConnectionState.set(Phase.ERROR, getString(R.string.main_phone_hotspot_no_iface))
-                        // The scan runs ~45 s; the screen may be gone by now (2.3 crash: BadTokenException).
-                        if (isFinishing || isDestroyed) return@runOnUiThread
-                        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-                            .setTitle(R.string.main_phone_hotspot_dialog_title)
-                            .setMessage(R.string.main_phone_hotspot_no_iface)
-                            .setPositiveButton(R.string.main_phone_hotspot_open_settings) { _, _ ->
-                                PhoneHotspotAssist.openHotspotSettings(this)
-                            }
-                            .setNegativeButton(android.R.string.ok, null)
-                            .show()
+                        // The scan runs ~45 s; the screen may be gone by now (BadTokenException in 2.3 and, with only
+                        // the isFinishing check, still in 2.4.1).
+                        showSafely("hotspot dialog") {
+                            com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                                .setTitle(R.string.main_phone_hotspot_dialog_title)
+                                .setMessage(R.string.main_phone_hotspot_no_iface)
+                                .setPositiveButton(R.string.main_phone_hotspot_open_settings) { _, _ ->
+                                    PhoneHotspotAssist.openHotspotSettings(this)
+                                }
+                                .setNegativeButton(android.R.string.ok, null)
+                                .show()
+                        }
                     }
                     return@Thread
                 }
@@ -2941,7 +2943,19 @@ class MainActivity : AppCompatActivity() {
         }.start()
     }
 
-    private fun showUpdateDialog(release: UpdateChecker.Release) {
+    /**
+     * 2.6.1 · a dialog asked for from a background thread (update check, hotspot scan) can arrive when the screen is
+     * already gone or going: BadTokenException in 2.3–2.5 (update dialog and hotspot scan, telemetry 6 Dec 2026).
+     */
+    private fun canShowDialog(): Boolean =
+        !isFinishing && !isDestroyed && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
+
+    private inline fun showSafely(what: String, show: () -> Unit) {
+        if (!canShowDialog()) { LogBus.log("[UI] $what not shown — the screen is not in front"); return }
+        try { show() } catch (e: android.view.WindowManager.BadTokenException) { LogBus.log("[UI] $what not shown: $e") }
+    }
+
+    private fun showUpdateDialog(release: UpdateChecker.Release) = showSafely("update dialog") {
         val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle("Update ${release.version}")
             .setMessage(ReleaseNotes.toSpanned(release.notes))
