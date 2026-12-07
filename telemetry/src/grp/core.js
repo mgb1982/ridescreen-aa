@@ -20,6 +20,8 @@ export const STILL_KMH = 2;
 export const EMPTY_GRACE_MS = 10 * 60_000; // wipe this long after the last member left
 export const END_GRACE_MS = 2 * 60_000; // wipe this long after the creator ended it (others learn "ended")
 export const MAX_BODY = 2048;
+export const MAX_JOINS = 60; // joins per group in its whole life (join/leave loops would burn the free write quota)
+export const KEEP_ALIVE_MS = 60_000; // keep the object out of hibernation this long after the last request (positions live in memory)
 
 export const LIMITS = {
   riders: MAX_RIDERS,
@@ -94,6 +96,8 @@ export function bearer(request) {
 /** "abcd-efgh", "ABCDEFGH", " abcd efgh " -> "ABCDEFGH"; null if not a valid code. */
 export function normalizeCode(input) {
   if (typeof input !== "string" || input.length > 32) return null;
+  // ASCII only: toUpperCase() folds "ß" to "SS" and "ſ" to "S", which would give several spellings of one code.
+  if (/[^\x20-\x7E\t]/.test(input)) return null;
   const c = input.toUpperCase().replace(/[-\s]/g, "");
   if (c.length !== CODE_LEN) return null;
   for (const ch of c) if (!CODE_ALPHABET.includes(ch)) return null;
@@ -103,7 +107,7 @@ export const formatCode = (c) => c.slice(0, 4) + "-" + c.slice(4);
 
 // ---------------------------------------------------------------- display name
 
-const STRIP = /[\p{Cc}\p{Cs}\p{Co}\u200B\u200E\u200F\u2028\u2029\u202A-\u202E\u2060-\u2069\uFEFF]/gu;
+const STRIP = /[\p{Cc}\p{Cs}\p{Co}\u00AD\u061C\u180E\u200B\u200E\u200F\u2028\u2029\u202A-\u202E\u2060-\u2069\uFEFF\uFFF9-\uFFFB\u{E0000}-\u{E007F}]/gu;
 const MARKUP = /[<>&"'`\\]/g;
 
 /** Trimmed, no control / bidi / zero-width characters, no markup characters, at most 12 visible characters. */
@@ -115,7 +119,8 @@ export function cleanDisplay(input) {
   if (typeof Intl !== "undefined" && Intl.Segmenter) {
     parts = [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(t)].map((s) => s.segment);
   } else parts = [...t];
-  t = parts.slice(0, NAME_MAX).join("").trim();
+  // a cluster can carry unlimited combining marks ("zalgo"): at most 12 code points per cluster
+  t = parts.slice(0, NAME_MAX).map((g) => ([...g].length > 12 ? [...g].slice(0, 12).join("") : g)).join("").trim();
   return t || "Rider";
 }
 

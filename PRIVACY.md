@@ -231,8 +231,12 @@ project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-
   10 minutes, or after **12 hours at most**. Nothing about a group is kept after that.
 - **How to leave.** Tap *Leave group*: your entry is removed at once and the app stops sending. Closing the app or
   losing coverage stops the updates too; the others see you as "lost" and your entry is deleted with the group.
-- **What is not stored.** No account, no phone number, no IP address and no per-rider log. The server compares
-  nothing with the anonymous reports above.
+- **What is not stored.** No account, no phone number, no IP address and no per-rider log written by RideScreen's
+  code; the server compares nothing with the anonymous reports above. To limit abuse, a short-lived counter in the
+  server's memory is kept per client under a name derived from a salted hash that changes every day (not the IP itself).
+- **Server logs of the host.** Cloudflare's own Worker logs, if enabled for this service, may record each request's
+  address (which contains the group code) and connection data for a few days (3 on the free plan). RideScreen's code
+  writes no positions or names to them. [Owner: check this against the dashboard setting before publishing.]
 - **Processor.** Cloudflare, Inc. runs the Worker and the Durable Objects and, like any web host, sees the
   connection (including the IP address) while the request is handled; RideScreen does not store it.
 

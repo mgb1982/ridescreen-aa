@@ -30,8 +30,10 @@ Creates a group; the caller is its first member and its creator.
 
 ### `POST /v2/grp/<code>/join`  body `{display}`
 `200 {riderId, token, expiresAt}`. `404 unknown_group` (unknown, ended or expired: the same answer),
-`409 full` (12 riders), `400 bad_code`, `429 too_many_attempts {retryMs}` (many wrong codes from this client).
-The code is accepted in any case, with or without the dash, with surrounding spaces (`abcd efgh`).
+`409 full` (12 riders at the moment, or 60 joins in the life of this group: join/leave loops are cut off),
+`400 bad_code`, `429 too_many_attempts {retryMs}` (many wrong codes or wrong tokens from this client, see Errors).
+The code is accepted in any case, with or without the dash, with surrounding spaces (`abcd efgh`), **ASCII only**
+(anything else is `400 bad_code`). The alphabet has 31 symbols: `A-Z` without `I`, `L`, `O`, and `2-9`.
 The code only lets you join; reading positions always needs a member token.
 
 ### `POST /v2/grp/<code>/pos`  `Authorization: Bearer <token>`  body `{lat, lon, spd, hdg, ts}`
@@ -42,31 +44,42 @@ All body fields are optional. **A body without `lat`/`lon` (e.g. `{}`) is allowe
 - `st` (state, computed by the server from when the server last *received* a position from that rider):
   - `moving`: a position arrived in the last 45 s and the rider has not been at about 0 km/h (< 2) for over 60 s;
   - `stopped`: speed about 0 for over 60 s (rider still reporting);
-  - `lost`: no fresh position for 45 s (also: no position yet, or the server restarted and the rider has not posted since);
+  - `lost`: no fresh position for 45 s (also: no position yet, or the server restarted and the rider has not posted since).
+    A `lost` rider that has posted before still carries its **last known** `lat, lon, spd, hdg, ts` (show it greyed out,
+    with the age from `ts`); one that never posted, or whose memory was lost, has them `null`;
   - `left`: the rider left less than 60 s ago (position fields `null`); after that the entry disappears.
 - `throttled`: at most one position is stored per rider every 3 s; a faster post is **not an error**, the position is
   ignored and the answer still carries the members.
 - `serverTs`: the server's clock; clients can estimate their clock skew with it.
-- `ts` must be within 2 minutes of server time, else `400 bad_ts {serverTs}`. Positions out of range or not numbers: `400 bad_pos`.
+- `lat`, `lon`: numbers, |lat| <= 90, |lon| <= 180; both or none. `spd`: number, rounded and clamped to 0..400. `hdg`: number,
+  any value (taken modulo 360), `null`/absent = unknown. `ts`: number (ms), optional, default = server time; it must be within
+  2 minutes of server time, else `400 bad_ts {serverTs}`. Not numbers (strings, objects, NaN, huge) or out of range: `400 bad_pos {serverTs}`.
+  A `null` field counts as absent. Names of fields not listed here are ignored.
 - A member's token is never returned.
-- Errors: `401 bad_token` (missing, malformed, or not a member of this group), `404 unknown_group` (the group no longer exists),
-  `410 ended` (ended by its creator or expired; it is deleted shortly after). **404 and 410 both mean "the group is over":
-  stop posting and tell the rider.**
+- Errors: `401 bad_token` (missing, malformed, not a member of this group, or the rider left: forget the token and leave the
+  group UI), `404 unknown_group` (the group no longer exists), `410 ended` (ended by its creator or expired; it is deleted
+  shortly after; only a valid member token sees it, anybody else gets 401). **404 and 410 both mean "the group is over":
+  stop posting and tell the rider.** `429 too_many_attempts {retryMs}`: this client has had many 401/404 answers lately
+  (also on `leave` and `end`); it replaces those failures only, a valid post is never answered with 429 for that reason.
 
 ### `POST /v2/grp/<code>/leave`  Bearer
 Removes the rider's entry at once. `200 {ok:true}`. If it was the creator, the oldest remaining rider becomes the creator.
-When the last member leaves, the group is deleted after 10 minutes (a join in that time cancels it).
+When the last member leaves, the group is deleted after 10 minutes; a join in that time cancels it and the rider who joins
+becomes the creator. Errors: `401 bad_token`, `404 unknown_group`.
 
 ### `POST /v2/grp/<code>/end`  Bearer, creator only
-`200 {ok:true}`; `403 not_creator`. Other members get `410 ended` on their next post, and everything is deleted 2 minutes later.
+`200 {ok:true}`; `403 not_creator`, `401 bad_token`, `404 unknown_group`. Other members get `410 ended` on their next post, and
+everything is deleted 2 minutes later. Calling `end` again is harmless (`200`).
 
 ## Lifetime and privacy
 
 A group lives at most 12 hours. Members (name, SHA-256 of the token) are stored until the group ends; positions are
 kept only in the server's memory (no track history). An alarm deletes everything at expiry, 2 minutes after `end`, or
 10 minutes after the last member left. No IP is stored, nothing is logged per rider.
-**Consequence of memory-only positions:** if Cloudflare evicts the group's object from memory (idle or restart), members
-remain but positions show `lost`/`null` until each rider's next post (10 to 30 s).
+**Consequence of memory-only positions:** the server keeps the group's object in memory for at least 60 s after each request;
+if there is no request for longer, or Cloudflare restarts it (deploys, about once or twice a day), members remain but positions show
+`lost`/`null` until each rider's next post (10 to 30 s). The platform itself (Cloudflare) may keep its own request logs
+(URL, which contains the code, and connection data) for a few days; this server writes no log of positions, names, codes, tokens or IPs.
 
 ## Versioning
 
@@ -82,14 +95,42 @@ remain but positions show `lost`/`null` until each rider's next post (10 to 30 s
 Always a small JSON `{error:"<code>", proto:1, ...}`. Stable codes:
 `bad_proto` 400, `bad_json` 400, `bad_code` 400, `bad_pos` 400, `bad_ts` 400 (+`serverTs`), `bad_token` 401,
 `not_creator` 403, `not_found` 404, `unknown_group` 404, `method` 405, `full` 409, `ended` 410, `too_large` 413,
+(`exists` 409 is internal and never reaches an app: the server draws another code),
 `upgrade_required` 426 (+`min`,`max`), `rate_limited` 429, `too_many_attempts` 429 (+`retryMs`), `busy` 429, `server` 500,
 `unavailable` 503 (server not configured for groups).
 Unknown error codes must be treated as generic failures by the apps.
 
+## Worked example
+
+```
+POST /v2/grp                      X-RS-Proto: 1
+{"display":"Manel"}
+-> 200 {"code":"K7QM-3WXD","riderId":"HT4N2R","token":"Zr0m...32 chars...","expiresAt":1796000000000,
+        "limits":{"riders":12,"maxHours":12,"codeLength":8,"nameChars":12,"posMinGapMs":3000,"stoppedAfterMs":60000,"lostAfterMs":45000},"proto":1}
+
+POST /v2/grp/k7qm3wxd/join        {"display":"Berta"}
+-> 200 {"riderId":"P9CE5A","token":"Qk1x...32 chars...","expiresAt":1796000000000,"proto":1}
+
+POST /v2/grp/K7QM-3WXD/pos        Authorization: Bearer <Manel's token>
+{"lat":41.38879,"lon":2.15899,"spd":62,"hdg":90,"ts":1795960000000}
+-> 200 {"members":[
+          {"id":"HT4N2R","n":"Manel","lat":41.38879,"lon":2.15899,"spd":62,"hdg":90,"ts":1795960000000,"st":"moving"},
+          {"id":"P9CE5A","n":"Berta","lat":null,"lon":null,"spd":null,"hdg":null,"ts":null,"st":"lost"}],
+        "you":"HT4N2R","expiresAt":1796000000000,"serverTs":1795960000412,"proto":1}
+
+POST /v2/grp/K7QM-3WXD/pos        Bearer <Berta's token>      {}      (no GPS fix yet: just the others)
+-> 200 {"members":[ ...same list, Berta without position... ],"you":"P9CE5A",...}
+
+POST /v2/grp/K7QM-3WXD/leave      Bearer <Berta's token>      -> 200 {"ok":true,"proto":1}
+POST /v2/grp/K7QM-3WXD/end        Bearer <Berta's token>      -> 403 {"error":"not_creator","proto":1}
+POST /v2/grp/K7QM-3WXD/end        Bearer <Manel's token>      -> 200 {"ok":true,"proto":1}
+POST /v2/grp/K7QM-3WXD/pos        Bearer <Manel's token>      -> 410 {"error":"ended","proto":1}
+```
+
 ## Display name
 
-At most 12 visible characters (grapheme clusters), trimmed; control, bidi and zero-width characters and the markup characters
-`< > & " ' ` and backslash are removed; empty becomes `Rider`. Emoji are fine. The server derives nothing from it. Apps should apply the same rule locally.
+At most 12 visible characters (grapheme clusters), trimmed; control, bidi, zero-width, soft-hyphen and tag characters and the markup characters
+`< > & " ' ` and backslash are removed (a single character cluster keeps at most 12 code points); empty becomes `Rider`. Emoji are fine. The server derives nothing from it. Apps should apply the same rule locally.
 
 ## Timing rules for the apps
 
@@ -98,6 +139,12 @@ At most 12 visible characters (grapheme clusters), trimmed; control, bidi and ze
 - **No coverage:** back off (10 s, 20 s, 40 s, ... up to 60 s) after network errors; reset when a post succeeds.
 - **Never queue old positions.** Send only the latest fix; drop the rest. A `ts` more than 2 minutes old is rejected anyway.
 - Do not retry a post faster than 3 s. On `429` wait `retryMs` (or 60 s). On `404`/`410` stop and leave the group UI.
+- Clock skew: every answer has `serverTs`. Compute `skew = serverTs - deviceNow` and send `ts = deviceFixTime + skew`
+  (or omit `ts`: the server then uses its own clock). After `400 bad_ts` re-sync from the `serverTs` in that answer, then retry once.
+- What to do per answer: `200` show members. `400 bad_pos`/`bad_json`: bug in the app, drop that fix, do not loop.
+  `401`: this device is no longer a member, forget the token. `404`/`410`: group over. `409 full` (join): tell the rider.
+  `413`: bug. `426`: show "update RideScreen". `429`: wait. `5xx`, `503 unavailable`, network errors: back off as above, keep the token.
+  Anything unknown: treat as a generic failure and back off.
 - Call `leave` when the rider leaves or the ride ends (best effort; the server forgets everybody at the latest after 12 h).
 - Hold the token in memory/secure storage only for the life of the group; forget it on `leave`, `end`, `404`/`410`.
 
@@ -112,7 +159,8 @@ Exceeding a limit makes further operations of that type fail.
 - https://developers.cloudflare.com/workers/platform/limits/ (Workers Free: 100,000 requests/day, 10 ms CPU, 50 subrequests)
 
 Cost of each operation: a position post = **1 Worker request + 1 Durable Object request** and no SQL writes (positions are in
-memory). `join` = 1 + 2 DO requests (limiter + group); `create` = 1 + 2 DO requests + 1 D1 write; a failed join costs 1 more.
+memory). `join` = 1 + 2 DO requests (limiter + group); `create` = 1 + 2 DO requests + 1 D1 write; a failed join, or a 401/404
+on pos/leave/end, costs 1 more (limiter). Alarms count as DO requests and each `setAlarm` as one row written.
 `leave`/`end`/alarms write a handful of rows. The telemetry pings and live links share the same Worker quota.
 
 Per rider and hour: 360 posts moving (every 10 s) or 120 stopped (every 30 s).
@@ -120,8 +168,9 @@ Per rider and hour: 360 posts moving (every 10 s) or 120 stopped (every 30 s).
   e.g. 4 riders for 2 h = 2,880 posts, so about **34 such rides a day** by requests.
 - Duration (worst case, if the object never idles because a post arrives every 10 s): 0.125 GB x 3,600 s = 450 GB-s per group-hour,
   so 13,000 / 450 = about **29 group-hours a day**, i.e. about **14 two-hour rides a day**, whatever the number of riders.
-  This is the tighter bound for big groups. The idle time after which an object leaves memory is not stated on the pricing page
-  (**unconfirmed**); measure it in the dashboard during the first test.
+  This is the tighter bound for big groups. The object is kept out of hibernation for 60 s after each request (a timer, so positions survive between posts),
+  so while a group posts it is billed continuously; the lifecycle page says hibernation needs 10 s of idle without pending timers and
+  eviction 70-140 s (https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/). Measure in the dashboard.
 - Rows written: ~15 per ride; irrelevant.
 When a limit is hit the posts fail until 00:00 UTC; apps back off and show "no connection". The Workers Paid plan lifts the
 request cap (no daily limit) and includes much more duration.

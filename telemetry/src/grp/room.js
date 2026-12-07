@@ -5,7 +5,7 @@
 // Nothing is logged, no IP ever reaches this class.
 
 import {
-  LIMITS, MAX_RIDERS, MAX_LIFE_MS, LEFT_VISIBLE_MS, formatCode, cleanDisplay, generateRiderId, generateToken,
+  LIMITS, MAX_RIDERS, MAX_LIFE_MS, MAX_JOINS, KEEP_ALIVE_MS, LEFT_VISIBLE_MS, formatCode, cleanDisplay, generateRiderId, generateToken,
   sha, ctEq, bearer, validatePos, applyPos, isThrottled, statusOf, wipeAt, isAlive,
 } from "./core.js";
 import { gjson } from "./http.js";
@@ -58,7 +58,14 @@ export class GroupRoom {
     else await this.state.storage.setAlarm(at);
   }
 
+  /** Positions live in memory: a pending timer keeps the object from hibernating (10 s idle) between posts. */
+  keepAlive() {
+    if (this.ka != null) clearTimeout(this.ka);
+    this.ka = setTimeout(() => { this.ka = null; }, KEEP_ALIVE_MS);
+  }
+
   async wipe() {
+    if (this.ka != null) { clearTimeout(this.ka); this.ka = null; }
     await this.state.storage.deleteAll(); // members, meta: nothing about the group survives
     this.meta = null;
     this.members = new Map();
@@ -77,30 +84,32 @@ export class GroupRoom {
   async init(b, now, code) {
     if (this.meta && now < this.meta.expiresAt) return gjson({ error: "exists" }, 409);
     const { token, rec } = await this.newMember(b.display, now);
+    if (this.meta && now < this.meta.expiresAt) return gjson({ error: "exists" }, 409); // re-check after the await
+    if (this.meta) await this.state.storage.deleteAll(); // an expired group not wiped yet: no old member may survive
     this.members = new Map([[rec.id, rec]]);
     this.live = new Map();
     this.left = new Map();
-    this.meta = { createdAt: now, expiresAt: now + MAX_LIFE_MS, creator: rec.id, endedAt: null, emptySince: null };
+    this.meta = { createdAt: now, expiresAt: now + MAX_LIFE_MS, creator: rec.id, endedAt: null, emptySince: null, joined: 1 };
     await this.state.storage.put({ meta: this.meta, ["m:" + rec.id]: rec });
     await this.state.storage.setAlarm(wipeAt(this.meta));
+    this.keepAlive();
     return gjson({ code: formatCode(code), riderId: rec.id, token, expiresAt: this.meta.expiresAt, limits: LIMITS });
   }
 
   async join(b, now) {
     if (!isAlive(this.meta, now)) return gjson({ error: "unknown_group" }, 404);
-    if (this.members.size >= MAX_RIDERS) return gjson({ error: "full" }, 409);
+    if (this.members.size >= MAX_RIDERS || (this.meta.joined || 1) >= MAX_JOINS) return gjson({ error: "full" }, 409);
     const { token, rec } = await this.newMember(b.display, now);
     // re-check after the await: another join may have taken the last place
     if (!isAlive(this.meta, now)) return gjson({ error: "unknown_group" }, 404);
-    if (this.members.size >= MAX_RIDERS) return gjson({ error: "full" }, 409);
+    if (this.members.size >= MAX_RIDERS || (this.meta.joined || 1) >= MAX_JOINS) return gjson({ error: "full" }, 409);
+    const wasEmpty = this.meta.emptySince != null;
     this.members.set(rec.id, rec);
-    const put = { ["m:" + rec.id]: rec };
-    if (this.meta.emptySince != null) {
-      this.meta = { ...this.meta, emptySince: null };
-      put.meta = this.meta;
-    }
-    await this.state.storage.put(put);
-    if (put.meta) await this.state.storage.setAlarm(wipeAt(this.meta));
+    // a group that had been left empty has no valid creator any more: the one who comes back becomes it
+    this.meta = { ...this.meta, joined: (this.meta.joined || 1) + 1, emptySince: null, creator: wasEmpty ? rec.id : this.meta.creator };
+    await this.state.storage.put({ ["m:" + rec.id]: rec, meta: this.meta });
+    if (wasEmpty) await this.state.storage.setAlarm(wipeAt(this.meta));
+    this.keepAlive();
     return gjson({ riderId: rec.id, token, expiresAt: this.meta.expiresAt });
   }
 
@@ -132,9 +141,9 @@ export class GroupRoom {
 
   async pos(request, b, now) {
     if (!this.meta) return gjson({ error: "unknown_group" }, 404);
-    if (!isAlive(this.meta, now)) return gjson({ error: "ended" }, 410);
-    const me = await this.who(request);
+    const me = await this.who(request); // token first: without one, "ended" must not tell a stranger that the group exists
     if (!me) return gjson({ error: "bad_token" }, 401);
+    if (!isAlive(this.meta, now)) return gjson({ error: "ended" }, 410);
     const v = validatePos(b, now);
     if (v.error) return gjson({ error: v.error, serverTs: now }, 400);
     let throttled = false;
@@ -143,6 +152,7 @@ export class GroupRoom {
       if (isThrottled(prev, now)) throttled = true;
       else this.live.set(me.id, applyPos(prev, v.pos, now));
     }
+    this.keepAlive();
     const out = { members: this.view(now), you: me.id, expiresAt: this.meta.expiresAt, serverTs: now };
     if (throttled) out.throttled = true;
     return gjson(out);
@@ -155,6 +165,7 @@ export class GroupRoom {
     this.members.delete(me.id);
     this.live.delete(me.id);
     this.left.set(me.id, { n: me.n, at: now });
+    while (this.left.size > MAX_RIDERS) this.left.delete(this.left.keys().next().value); // join/leave churn stays bounded
     if (this.members.size === 0) {
       this.meta = { ...this.meta, emptySince: now };
     } else if (this.meta.creator === me.id) {

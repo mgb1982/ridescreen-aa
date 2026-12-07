@@ -410,6 +410,104 @@ test("no response ever contains another member's token (or any token hash)", asy
   const withTok = w.seen.filter((s) => /"token"/.test(s.text));
   eq(withTok.length, 4);
 });
+test("second review: code spellings, hidden characters in names", () => {
+  eq(core.normalizeCode("ABCDEFß"), null); // would fold to ABCDEFSS
+  eq(core.normalizeCode("ABCDEFſS"), null);
+  eq(core.normalizeCode("ABCD\u00A0EFGH"), null);
+  eq(core.normalizeCode("abcd\tefgh"), "ABCDEFGH");
+  eq(core.cleanDisplay("a\u00ADb\u061Cc"), "a b c");
+  eq(core.cleanDisplay("x\u{E0041}\u{E0042}y"), "x y");
+  const zalgo = "e" + "\u0301".repeat(150);
+  ok([...core.cleanDisplay(zalgo)].length <= 12, "combining marks capped");
+});
+test("probing codes with a fake token shares the failed-join budget and then tells nothing", async () => {
+  const w = mk();
+  const real = await ride(w, 1);
+  const fake = "a".repeat(32);
+  for (let i = 0; i < 8; i++) eq((await w.call("/v2/grp/ABCD-EFGH/pos", { token: fake, body: {}, ip: "5.5.5.5" })).status, 404);
+  let r = await w.call("/v2/grp/ABCD-EFGH/pos", { token: fake, body: {}, ip: "5.5.5.5" });
+  eq([r.status, r.json.error], [429, "too_many_attempts"]);
+  // an existing group now answers the same: no way to tell existing from unknown
+  r = await w.call(`/v2/grp/${real.code}/pos`, { token: fake, body: {}, ip: "5.5.5.5" });
+  eq([r.status, r.json.error], [429, "too_many_attempts"]);
+  r = await w.call(`/v2/grp/${real.code}/end`, { token: fake, body: {}, ip: "5.5.5.5" });
+  eq(r.status, 429);
+  // a real member of that client is not hurt
+  eq((await w.call(`/v2/grp/${real.code}/pos`, { token: real.riders[0].token, body: {}, ip: "5.5.5.5" })).status, 200);
+});
+test("a stranger learns nothing from an ended group; members still get 410", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 2);
+  await w.call(`/v2/grp/${code}/end`, { token: riders[0].token });
+  const stranger = await pos(w, code, { token: "b".repeat(32) }, {});
+  eq([stranger.status, stranger.json.error], [401, "bad_token"]);
+  eq((await pos(w, code, riders[1], {})).status, 410);
+});
+test("group left empty: the rider who comes back becomes the creator", async () => {
+  const w = mk();
+  const g = await ride(w, 1);
+  await w.call(`/v2/grp/${g.code}/leave`, { token: g.riders[0].token });
+  w.clock.t += 60_000;
+  const j = await w.call(`/v2/grp/${g.code}/join`, { body: { display: "Back" } });
+  eq(j.status, 200);
+  eq((await w.call(`/v2/grp/${g.code}/end`, { token: j.json.token })).status, 200, "the returning rider can end it");
+});
+test("join/leave churn is bounded: 60 joins per group, at most 12 'left' entries", async () => {
+  const w = mk();
+  const g = await ride(w, 1);
+  let last = null;
+  for (let i = 0; i < 70; i++) {
+    const j = await w.call(`/v2/grp/${g.code}/join`, { body: { display: "C" + i } });
+    if (j.status !== 200) { last = [i, j.status, j.json.error]; break; }
+    await w.call(`/v2/grp/${g.code}/leave`, { token: j.json.token });
+  }
+  eq(last, [59, 409, "full"]);
+  const r = await pos(w, g.code, g.riders[0], {});
+  ok(r.json.members.length <= 13, "left entries capped: " + r.json.members.length);
+  ok(JSON.stringify(r.json).length < 2000);
+});
+test("only known fields are forwarded; objects in numeric fields are refused", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 1);
+  let r = await pos(w, code, riders[0], { lat: { a: 1 }, lon: [1], extra: { deep: [[[[1]]]] } });
+  eq([r.status, r.json.error], [400, "bad_pos"]);
+  r = await pos(w, code, riders[0], { lat: 1, lon: 1e999 });
+  eq(r.json.error, "bad_pos");
+  r = await w.call("/v2/grp", { body: { display: { x: 1 } } });
+  eq(r.status, 200);
+  eq((await pos(w, r.json.code, r.json, {})).json.members[0].n, "Rider");
+});
+test("a pending timer keeps the object from hibernating between posts, and wipe cancels it", async () => {
+  const w = mk();
+  const set = globalThis.setTimeout, clr = globalThis.clearTimeout;
+  const live = new Set(); let id = 0;
+  globalThis.setTimeout = (fn, ms) => { live.add(++id); return id; };
+  globalThis.clearTimeout = (h) => { live.delete(h); };
+  try {
+    const { code, riders } = await ride(w, 2);
+    await pos(w, code, riders[0], { lat: 1, lon: 1, ts: w.clock.t });
+    await pos(w, code, riders[1], {});
+    eq(live.size, 1, "exactly one keep-alive timer at a time");
+    await w.call(`/v2/grp/${code}/end`, { token: riders[0].token });
+    w.clock.t += core.END_GRACE_MS + 1;
+    await w.env.GROUPS.fireAlarms(w.clock.t);
+    eq(live.size, 0, "wipe clears it");
+  } finally { globalThis.setTimeout = set; globalThis.clearTimeout = clr; }
+});
+test("a new group on an expired, not yet wiped object keeps no old member", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 2);
+  const name = "g:" + w.norm(code);
+  w.clock.t += 12 * 3_600_000 + 1;
+  const res = await w.env.GROUPS.get({ name }).fetch("https://grp.internal/init", {
+    method: "POST", headers: { "x-grp-code": w.norm(code) }, body: JSON.stringify({ display: "New" }),
+  });
+  eq(res.status, 200);
+  w.env.GROUPS.evict(name);
+  eq((await pos(w, code, riders[1], {})).status, 401, "old token is gone after a reload from storage");
+  eq(w.env.GROUPS.storage(name).map.size, 2, "meta + the new creator only");
+});
+
 test("existing routes unchanged", async () => {
   const w = mk();
   const r = await worker.fetch(new Request(BASE + "/"), w.env, {});

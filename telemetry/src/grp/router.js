@@ -42,7 +42,7 @@ async function route(request, env, url) {
     try { body = JSON.parse(text); } catch { return gjson({ error: "bad_json" }, 400); }
     if (!body || typeof body !== "object" || Array.isArray(body)) return gjson({ error: "bad_json" }, 400);
   }
-  const payload = JSON.stringify(body);
+  const payload = JSON.stringify(pick(body)); // only the known fields go on: no nested junk reaches the group object
 
   if (kind === "create") return create(env, request, payload);
 
@@ -50,7 +50,25 @@ async function route(request, env, url) {
   if (kind === "join") return join(env, request, code, payload);
   if (!code) return gjson({ error: "bad_code" }, 400);
   if (!bearer(request)) return gjson({ error: "bad_token" }, 401); // no Durable Object is woken for this
-  return callRoom(env, code, kind, payload, request.headers.get("authorization"));
+  const res = await callRoom(env, code, kind, payload, request.headers.get("authorization"));
+  // Wrong token / unknown group count as failed attempts too (same budget as failed joins), so these routes cannot be
+  // used to probe codes without limit: once the budget is spent every such failure answers 429 and tells nothing.
+  if ((res.status === 401 || res.status === 404) && env.RATEGUARD) {
+    const g = await guard(env, request, "join", "add");
+    if (g.blocked) return gjson({ error: "too_many_attempts", retryMs: g.retryMs }, 429);
+  }
+  return res;
+}
+
+const FIELDS = ["display", "lat", "lon", "spd", "hdg", "ts"];
+function pick(b) {
+  const o = {};
+  for (const k of FIELDS) {
+    const v = b[k];
+    if (v === undefined || (k === "display" && typeof v !== "string")) continue;
+    o[k] = v !== null && typeof v === "object" ? "invalid" : v; // objects/arrays become a value the validators refuse
+  }
+  return o;
 }
 
 async function create(env, request, payload) {

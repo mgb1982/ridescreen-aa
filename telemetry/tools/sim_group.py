@@ -37,6 +37,7 @@ def main():
     a = ap.parse_args()
     if not a.yes_test_url:
         sys.exit("refusing to run without --yes-test-url (this must be a test deployment)")
+    a.every = max(a.every, 3.0)  # the server stores at most one position per rider every 3 s
     base = a.base.rstrip("/")
     n = max(1, min(a.riders, 12))
 
