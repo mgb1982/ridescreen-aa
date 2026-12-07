@@ -217,6 +217,25 @@ project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-
 - **Trip video fields.** The data fields you choose for a trip video are saved on the phone. The video is
   made and stored on the phone, and shared only when you tap Share.
 
+## Group rides (proposed text, not published)
+
+- **What it is.** An optional feature you start or join each time with an 8-character code. While you are in a
+  group, the app sends to the RideScreen server (the same Cloudflare Worker as the anonymous reports; code in
+  [`telemetry/src/grp/`](telemetry/src/grp/)): your **position, speed, heading and the display name you type**
+  (at most 12 characters), about every 10 seconds (every 30 s when stopped). It needs location permission, also
+  in the background while the ride is active.
+- **Who sees it.** Only the other members of the group, on their phones, while the group lives. Anyone who has
+  the code can join, so share it only with people you ride with. There is no public page and no search.
+- **How long it is kept.** Positions are held in the server's memory only (no track history). The group (member
+  names and a hash of each member's secret) is deleted when its creator ends it, when the last member has left for
+  10 minutes, or after **12 hours at most**. Nothing about a group is kept after that.
+- **How to leave.** Tap *Leave group*: your entry is removed at once and the app stops sending. Closing the app or
+  losing coverage stops the updates too; the others see you as "lost" and your entry is deleted with the group.
+- **What is not stored.** No account, no phone number, no IP address and no per-rider log. The server compares
+  nothing with the anonymous reports above.
+- **Processor.** Cloudflare, Inc. runs the Worker and the Durable Objects and, like any web host, sees the
+  connection (including the IP address) while the request is handled; RideScreen does not store it.
+
 ## Android backups
 
 RideScreen AA allows Android's own backup. These are **excluded** from cloud backups and phone-to-phone
