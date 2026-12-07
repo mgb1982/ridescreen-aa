@@ -4,7 +4,11 @@
 package dev.zanderp.opencfmoto
 
 import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import java.util.Locale
 
 /**
@@ -13,6 +17,20 @@ import java.util.Locale
 class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var ready = false
+
+    // The prompts are navigation guidance: while one is spoken the rider's music is asked to duck
+    // (transient focus), and gets its volume back when the last queued prompt ends.
+    private val audio = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+    private val guidance: AudioAttributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
+    private val focusRequest: AudioFocusRequest =
+        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(guidance)
+            .setOnAudioFocusChangeListener { }
+            .build()
+    private val focus = VoiceFocus()
     // Google/Waze-style: one heads-up ("in 300 m, turn right onto X") then one at the
     // junction ("turn right"). Track which maneuver already got each phase so we don't spam.
     private var preparedIdx = Int.MIN_VALUE
@@ -26,6 +44,16 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
         if (ready) {
             tts?.language = Locale.getDefault()
             tts?.setSpeechRate(0.95f)
+            try { tts?.setAudioAttributes(guidance) } catch (_: Exception) {}
+            tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) {}
+                override fun onDone(utteranceId: String?) = ended(utteranceId)
+                @Deprecated("Deprecated in Java")
+                override fun onError(utteranceId: String?) = ended(utteranceId)
+                override fun onError(utteranceId: String?, errorCode: Int) = ended(utteranceId)
+                // QUEUE_FLUSH drops the prompt being spoken: it ends here, not in onDone.
+                override fun onStop(utteranceId: String?, interrupted: Boolean) = ended(utteranceId)
+            })
         }
     }
 
@@ -112,15 +140,56 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
 
     fun speak(text: String) {
         if (!ready) return
+        val id = "gpx-${System.currentTimeMillis()}"
         try {
-            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "gpx-${System.currentTimeMillis()}")
-        } catch (_: Exception) {}
+            if (focus.begin(id)) audio?.requestAudioFocus(focusRequest)
+            if (tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) ended(id)
+        } catch (_: Exception) {
+            ended(id)
+        }
+    }
+
+    private fun ended(utteranceId: String?) {
+        if (focus.end(utteranceId)) {
+            try { audio?.abandonAudioFocusRequest(focusRequest) } catch (_: Exception) {}
+        }
     }
 
     fun shutdown() {
         try { tts?.stop() } catch (_: Exception) {}
         try { tts?.shutdown() } catch (_: Exception) {}
+        if (focus.reset()) {
+            try { audio?.abandonAudioFocusRequest(focusRequest) } catch (_: Exception) {}
+        }
         tts = null
         ready = false
+    }
+}
+
+/**
+ * Which spoken prompts are still pending, so audio focus is asked for once when the first starts and
+ * given back once when the last ends (a new prompt flushes the one being spoken, whose end arrives late).
+ */
+class VoiceFocus {
+    private val pending = HashSet<String>()
+
+    /** A prompt is about to be spoken. True when focus must be requested (nothing was pending). */
+    @Synchronized fun begin(id: String): Boolean {
+        val first = pending.isEmpty()
+        pending.add(id)
+        return first
+    }
+
+    /** A prompt ended (done, error or flushed). True when focus must be given back (it was the last). */
+    @Synchronized fun end(id: String?): Boolean {
+        if (id == null || !pending.remove(id)) return false
+        return pending.isEmpty()
+    }
+
+    /** Shutting down. True when focus was held. */
+    @Synchronized fun reset(): Boolean {
+        val held = pending.isNotEmpty()
+        pending.clear()
+        return held
     }
 }
