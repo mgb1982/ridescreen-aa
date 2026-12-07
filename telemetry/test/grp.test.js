@@ -508,6 +508,26 @@ test("a new group on an expired, not yet wiped object keeps no old member", asyn
   eq(w.env.GROUPS.storage(name).map.size, 2, "meta + the new creator only");
 });
 
+test("creator is reported on create, join and every pos, and follows hand-over", async () => {
+  const w = mk();
+  const c = await w.create("A");
+  eq(c.json.creator, c.json.riderId);
+  const code = c.json.code;
+  const b = await w.call(`/v2/grp/${code}/join`, { body: { display: "B" } });
+  eq(b.json.creator, c.json.riderId);
+  eq((await pos(w, code, b.json, {})).json.creator, c.json.riderId);
+  await w.call(`/v2/grp/${code}/leave`, { token: c.json.token });
+  eq((await pos(w, code, b.json, {})).json.creator, b.json.riderId, "oldest remaining rider");
+  // empty group, rider comes back
+  await w.call(`/v2/grp/${code}/leave`, { token: b.json.token });
+  w.clock.t += 30_000;
+  const d = await w.call(`/v2/grp/${code}/join`, { body: { display: "D" } });
+  eq(d.json.creator, d.json.riderId);
+  const r = await pos(w, code, d.json, {});
+  eq([r.json.creator, r.json.you], [d.json.riderId, d.json.riderId]);
+  ok(r.json.members.every((m) => m.id !== undefined));
+});
+
 test("existing routes unchanged", async () => {
   const w = mk();
   const r = await worker.fetch(new Request(BASE + "/"), w.env, {});

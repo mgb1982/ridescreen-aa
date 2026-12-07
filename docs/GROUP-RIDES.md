@@ -22,14 +22,14 @@ behaves the same with a locked iPhone (background location + a plain request).
 
 ### `POST /v2/grp`  body `{display}`
 Creates a group; the caller is its first member and its creator.
-`200 {code, riderId, token, expiresAt, limits}`
+`200 {code, riderId, token, expiresAt, creator, limits}` (`creator` = `riderId`)
 - `code`: shown as `XXXX-XXXX` (8 characters). `token`: secret of this rider in this group, **keep it only in the app**
   (it is shown once). `expiresAt`: the group's hard end (creation + 12 h).
 - `limits`: `{riders:12, maxHours:12, codeLength:8, nameChars:12, posMinGapMs:3000, stoppedAfterMs:60000, lostAfterMs:45000}`.
 - Errors: `429 rate_limited` (too many groups from this client), `429 busy` (global cap per hour; retry later).
 
 ### `POST /v2/grp/<code>/join`  body `{display}`
-`200 {riderId, token, expiresAt}`. `404 unknown_group` (unknown, ended or expired: the same answer),
+`200 {riderId, token, expiresAt, creator}` (`creator`: id of the group's current creator). `404 unknown_group` (unknown, ended or expired: the same answer),
 `409 full` (12 riders at the moment, or 60 joins in the life of this group: join/leave loops are cut off),
 `400 bad_code`, `429 too_many_attempts {retryMs}` (many wrong codes or wrong tokens from this client, see Errors).
 The code is accepted in any case, with or without the dash, with surrounding spaces (`abcd efgh`), **ASCII only**
@@ -38,7 +38,9 @@ The code only lets you join; reading positions always needs a member token.
 
 ### `POST /v2/grp/<code>/pos`  `Authorization: Bearer <token>`  body `{lat, lon, spd, hdg, ts}`
 All body fields are optional. **A body without `lat`/`lon` (e.g. `{}`) is allowed: "I have no fix, just give me the others".**
-`200 {members:[{id, n, lat, lon, spd, hdg, ts, st}], you, expiresAt, serverTs}` plus `"throttled": true` when applicable.
+`200 {members:[{id, n, lat, lon, spd, hdg, ts, st}], you, creator, expiresAt, serverTs}` plus `"throttled": true` when applicable.
+- `creator` (string): the `id` of the group's current creator, the only rider who may call `end`. It can change when the creator leaves or
+  a rider rejoins an empty group; when `creator` equals your own id (`you`), show "end for everyone". Read it from every answer.
 - `members` includes the caller (`you` is the caller's `id`). `n` is the display name. `lat, lon, spd, hdg, ts` are `null`
   for a rider with no position yet. `ts` is the timestamp the rider's device gave to the fix.
 - `st` (state, computed by the server from when the server last *received* a position from that rider):
@@ -65,7 +67,7 @@ All body fields are optional. **A body without `lat`/`lon` (e.g. `{}`) is allowe
 ### `POST /v2/grp/<code>/leave`  Bearer
 Removes the rider's entry at once. `200 {ok:true}`. If it was the creator, the oldest remaining rider becomes the creator.
 When the last member leaves, the group is deleted after 10 minutes; a join in that time cancels it and the rider who joins
-becomes the creator. Errors: `401 bad_token`, `404 unknown_group`.
+becomes the creator. Every `pos` answer carries the current `creator`; clients show "end for everyone" only when it equals their own id. Errors: `401 bad_token`, `404 unknown_group`.
 
 ### `POST /v2/grp/<code>/end`  Bearer, creator only
 `200 {ok:true}`; `403 not_creator`, `401 bad_token`, `404 unknown_group`. Other members get `410 ended` on their next post, and
@@ -105,18 +107,18 @@ Unknown error codes must be treated as generic failures by the apps.
 ```
 POST /v2/grp                      X-RS-Proto: 1
 {"display":"Manel"}
--> 200 {"code":"K7QM-3WXD","riderId":"HT4N2R","token":"Zr0m...32 chars...","expiresAt":1796000000000,
+-> 200 {"code":"K7QM-3WXD","riderId":"HT4N2R","token":"Zr0m...32 chars...","expiresAt":1796000000000,"creator":"HT4N2R",
         "limits":{"riders":12,"maxHours":12,"codeLength":8,"nameChars":12,"posMinGapMs":3000,"stoppedAfterMs":60000,"lostAfterMs":45000},"proto":1}
 
 POST /v2/grp/k7qm3wxd/join        {"display":"Berta"}
--> 200 {"riderId":"P9CE5A","token":"Qk1x...32 chars...","expiresAt":1796000000000,"proto":1}
+-> 200 {"riderId":"P9CE5A","token":"Qk1x...32 chars...","expiresAt":1796000000000,"creator":"HT4N2R","proto":1}
 
 POST /v2/grp/K7QM-3WXD/pos        Authorization: Bearer <Manel's token>
 {"lat":41.38879,"lon":2.15899,"spd":62,"hdg":90,"ts":1795960000000}
 -> 200 {"members":[
           {"id":"HT4N2R","n":"Manel","lat":41.38879,"lon":2.15899,"spd":62,"hdg":90,"ts":1795960000000,"st":"moving"},
           {"id":"P9CE5A","n":"Berta","lat":null,"lon":null,"spd":null,"hdg":null,"ts":null,"st":"lost"}],
-        "you":"HT4N2R","expiresAt":1796000000000,"serverTs":1795960000412,"proto":1}
+        "you":"HT4N2R","creator":"HT4N2R","expiresAt":1796000000000,"serverTs":1795960000412,"proto":1}
 
 POST /v2/grp/K7QM-3WXD/pos        Bearer <Berta's token>      {}      (no GPS fix yet: just the others)
 -> 200 {"members":[ ...same list, Berta without position... ],"you":"P9CE5A",...}

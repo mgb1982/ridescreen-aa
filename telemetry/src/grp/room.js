@@ -93,7 +93,7 @@ export class GroupRoom {
     await this.state.storage.put({ meta: this.meta, ["m:" + rec.id]: rec });
     await this.state.storage.setAlarm(wipeAt(this.meta));
     this.keepAlive();
-    return gjson({ code: formatCode(code), riderId: rec.id, token, expiresAt: this.meta.expiresAt, limits: LIMITS });
+    return gjson({ code: formatCode(code), riderId: rec.id, token, expiresAt: this.meta.expiresAt, creator: rec.id, limits: LIMITS });
   }
 
   async join(b, now) {
@@ -110,7 +110,7 @@ export class GroupRoom {
     await this.state.storage.put({ ["m:" + rec.id]: rec, meta: this.meta });
     if (wasEmpty) await this.state.storage.setAlarm(wipeAt(this.meta));
     this.keepAlive();
-    return gjson({ riderId: rec.id, token, expiresAt: this.meta.expiresAt });
+    return gjson({ riderId: rec.id, token, expiresAt: this.meta.expiresAt, creator: this.meta.creator });
   }
 
   /** The member whose token this is (hash compared in constant time against every member), or null. */
@@ -153,7 +153,7 @@ export class GroupRoom {
       else this.live.set(me.id, applyPos(prev, v.pos, now));
     }
     this.keepAlive();
-    const out = { members: this.view(now), you: me.id, expiresAt: this.meta.expiresAt, serverTs: now };
+    const out = { members: this.view(now), you: me.id, creator: this.meta.creator, expiresAt: this.meta.expiresAt, serverTs: now };
     if (throttled) out.throttled = true;
     return gjson(out);
   }
