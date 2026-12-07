@@ -41,7 +41,8 @@
       "preview": "vice-neon-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -61,7 +62,8 @@
       "preview": "costa-sunset-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -82,7 +84,8 @@
       "preview": "escuela-magia-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -103,7 +106,8 @@
       "preview": "mundo-bloques-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -165,7 +169,8 @@
       "preview": "costa-sunset-mapa-noche.jpg",
       "hasMap": true,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     }
   ]

@@ -27,16 +27,16 @@ SEED = {
         "platforms": ["android", "ios"]},
     "vice-neon": {
         "es": "Ciudad art déco con neones, atardecer sobre el agua y velocidad cromada. De día y de noche.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "costa-sunset": {
         "es": "Ciudad costera al atardecer con palmeras y flamencos, minimapa con sus tres barras, estrellas que se encienden con las revoluciones y contador verde. De día y de noche.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "escuela-magia": {
         "es": "Castillo de piedra bajo la luna, astrolabio de latón donde una varita marca las revoluciones, velas flotantes para el acelerador y frascos de poción. De día, un mapa de pergamino.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "mundo-bloques": {
         "es": "Mundo de bloques en pixel art: corazones para el acelerador, barra de experiencia para las revoluciones e inventario que se llena con la velocidad. De día y de noche.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "casita-gatuna": {
         "es": "Para los peques: un arcoíris que dibuja la cabeza de un gato marca las revoluciones, con huellitas y estrellas que se encienden. De día y de noche.",
         "platforms": ["android", "ios"]},
