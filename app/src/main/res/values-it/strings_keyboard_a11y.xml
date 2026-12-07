@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kbd_a11y_label">Tasti tastiera e telecomando RideScreen</string>
+    <string name="kbd_a11y_description">Permette ai tasti di una tastiera o di un telecomando Bluetooth di comandare Android Auto sul cruscotto anche quando RideScreen non è sullo schermo. Legge solo i tasti di tastiere e telecomandi esterni, solo mentre sei collegato al cruscotto; non legge mai il contenuto dello schermo né quello che scrivi sul telefono.</string>
+    <string name="kbd_a11y_button_off">Tasti in background: OFF — attiva…</string>
+    <string name="kbd_a11y_button_on">Tasti in background: ON</string>
+    <string name="kbd_a11y_dialog_message">Perché i tasti insegnati funzionino anche quando Android Auto ha il focus della tastiera, attiva \"Tasti tastiera e telecomando RideScreen\" nelle impostazioni di accessibilità di Android (App installate / App scaricate).\n\nQuando è attivo e RideScreen è collegato al cruscotto, i tasti della tastiera esterna (anche Esc / Indietro) vanno ad Android Auto e non al telefono.</string>
+    <string name="kbd_a11y_open">Apri impostazioni</string>
+</resources>

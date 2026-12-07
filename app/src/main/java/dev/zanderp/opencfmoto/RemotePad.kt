@@ -29,15 +29,20 @@ object RemotePad {
     /** Consume a HID key if it should stand in for a handlebar press. */
     fun consume(ctx: Context, event: KeyEvent): Boolean {
         teachListener?.let { if (it(event)) return true }
+        val down = event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0
         if (!enabled(ctx)) return false
         if (!ButtonMode.isControlAa(ctx)) return false
         if (!isExternalPad(event)) return false
         if (event.action != KeyEvent.ACTION_DOWN && event.action != KeyEvent.ACTION_UP) return false
         if (event.repeatCount > 0 && event.action == KeyEvent.ACTION_DOWN) return true
-        val action = dpadAction(event.keyCode)
-        val gesture = if (action == null) gestureFor(ctx, event.keyCode) else null
+        // A taught key wins, even for the arrows; untaught arrows stay plain D-pad moves.
+        val custom = loadMap(ctx)[event.keyCode]
+        val action = if (custom == null) keyboardAction(event) ?: dpadAction(event.keyCode) else null
+        val gesture = custom ?: if (action == null) defaultGesture(event.keyCode) else null
         if (action == null && gesture == null) return false
-        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+        if (down) {
+            LogBus.log("[PAD] ${KeyEvent.keyCodeToString(event.keyCode)} → ${action?.label ?: gesture?.label}" +
+                if (MediaButtonBridge.instance == null) " (but the button bridge is not running!)" else "")
             if (action != null) MediaButtonBridge.injectAction(action)
             else if (gesture != null) MediaButtonBridge.injectGesture(gesture)
         }
@@ -60,6 +65,28 @@ object RemotePad {
         prefs(ctx).edit().remove(KEY_MAP).apply()
     }
 
+    /**
+     * On a typing keyboard ▲/▼ turn the knob instead: in Android Auto's rotary model the knob steps
+     * through items (app icons, list rows) one by one, while the D-pad only jumps between screen
+     * areas. ◀/▶ stay D-pad. Gamepads and remotes keep plain D-pad arrows.
+     */
+    private fun keyboardAction(event: KeyEvent): ButtonAction? {
+        if (!isTypingKeyboard(event)) return null
+        return when (event.keyCode) {
+            KeyEvent.KEYCODE_DPAD_UP -> ButtonAction.KNOB_BACK
+            KeyEvent.KEYCODE_DPAD_DOWN -> ButtonAction.KNOB_FORWARD
+            else -> null
+        }
+    }
+
+    private fun isTypingKeyboard(event: KeyEvent): Boolean {
+        val dev = event.device ?: return false
+        if (dev.keyboardType != InputDevice.KEYBOARD_TYPE_ALPHABETIC) return false
+        val src = event.source
+        return src and InputDevice.SOURCE_GAMEPAD != InputDevice.SOURCE_GAMEPAD &&
+            src and InputDevice.SOURCE_JOYSTICK != InputDevice.SOURCE_JOYSTICK
+    }
+
     fun dpadAction(keyCode: Int): ButtonAction? = when (keyCode) {
         KeyEvent.KEYCODE_DPAD_UP -> ButtonAction.DPAD_UP
         KeyEvent.KEYCODE_DPAD_DOWN -> ButtonAction.DPAD_DOWN
@@ -79,6 +106,7 @@ object RemotePad {
         KeyEvent.KEYCODE_BUTTON_START,
         KeyEvent.KEYCODE_ENTER -> ButtonGesture.SELECT_PRESS
         KeyEvent.KEYCODE_BUTTON_B,
+        KeyEvent.KEYCODE_ESCAPE,
         KeyEvent.KEYCODE_BACK -> ButtonGesture.SELECT_DOUBLE
         KeyEvent.KEYCODE_BUTTON_X,
         KeyEvent.KEYCODE_HOME -> ButtonGesture.SELECT_LONG
