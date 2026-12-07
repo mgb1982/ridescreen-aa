@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "updated": "2026-12-07",
+  "packs": [
+    {
+      "id": "corona",
+      "version": 2,
+      "name": {
+        "es": "Corona navideña",
+        "ca": "Corona de Nadal",
+        "en": "Christmas wreath"
+      },
+      "description": {
+        "es": "Corona de abeto, guirnalda de bombillas que se encienden con las revoluciones y bolas de cristal. De día y de noche. Se puede elegir del 1 de diciembre al 6 de enero."
+      },
+      "author": "RideScreen",
+      "file": "corona.rsdash",
+      "size": 3471357,
+      "sha256": "c17e8877e42efc9481d6b00c05413572208618a98e7e347879ec9069b74479b1",
+      "preview": "corona-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "vice-neon",
+      "version": 2,
+      "name": {
+        "es": "Vice Neon",
+        "ca": "Vice Neon"
+      },
+      "description": {
+        "es": "Ciudad art déco con neones, atardecer sobre el agua y velocidad cromada. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "vice-neon.rsdash",
+      "size": 4129194,
+      "sha256": "3a5a5979b1aa6e97cd0c655cc449af1ff62c11ff30ef8c4c956a2485221853f8",
+      "preview": "vice-neon-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "costa-sunset",
+      "version": 1,
+      "name": {
+        "es": "Costa Sunset",
+        "ca": "Costa Sunset"
+      },
+      "description": {
+        "es": "Ciudad costera al atardecer con palmeras y flamencos, minimapa con sus tres barras, estrellas que se encienden con las revoluciones y contador verde. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "costa-sunset.rsdash",
+      "size": 4520102,
+      "sha256": "40e6e2cd73096817d62505f1af1f02befc9cc139008b160a803cd819b5c6e794",
+      "preview": "costa-sunset-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "escuela-magia",
+      "version": 2,
+      "name": {
+        "es": "Escuela de Magia",
+        "en": "School of Magic",
+        "ca": "Escola de Màgia"
+      },
+      "description": {
+        "es": "Castillo de piedra bajo la luna, astrolabio de latón donde una varita marca las revoluciones, velas flotantes para el acelerador y frascos de poción. De día, un mapa de pergamino."
+      },
+      "author": "RideScreen",
+      "file": "escuela-magia.rsdash",
+      "size": 4201216,
+      "sha256": "d8fe38728fe175d9db26e3cbb3ae03724c7faacec1918babb5e4f9ca18c3efef",
+      "preview": "escuela-magia-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "mundo-bloques",
+      "version": 2,
+      "name": {
+        "es": "Mundo de Bloques",
+        "en": "Block World",
+        "ca": "Món de Blocs"
+      },
+      "description": {
+        "es": "Mundo de bloques en pixel art: corazones para el acelerador, barra de experiencia para las revoluciones e inventario que se llena con la velocidad. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "mundo-bloques.rsdash",
+      "size": 703579,
+      "sha256": "989cf92841e8cefe1bb31c22fa9e8f417367dfa384287032ebd673308fe77ca1",
+      "preview": "mundo-bloques-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "casita-gatuna",
+      "version": 2,
+      "name": {
+        "es": "Casita Gatuna",
+        "en": "Kitty House",
+        "ca": "Caseta Gatuna"
+      },
+      "description": {
+        "es": "Para los peques: un arcoíris que dibuja la cabeza de un gato marca las revoluciones, con huellitas y estrellas que se encienden. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "casita-gatuna.rsdash",
+      "size": 2440979,
+      "sha256": "bac3391deb204974b6d0f5344d0d5af29ec98384f45c5ff0c99f118bb1f36116",
+      "preview": "casita-gatuna-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "original",
+      "version": 6,
+      "name": {
+        "es": "Original",
+        "en": "Stock"
+      },
+      "description": {
+        "es": "De Pablo: banda de revoluciones curva que se pone en rojo a partir de 9.000 rpm, velocidad grande y franja de datos, también sin OBD. Escala fija de 0 a 10.000 rpm. De día y de noche."
+      },
+      "author": "Pablo",
+      "file": "original.rsdash",
+      "size": 534213,
+      "sha256": "47f78268e484103f4e7dbff13275f6ac390d20bf58f44e04e48237b4585a4198",
+      "preview": "original-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    }
+  ]
+}
