@@ -74,8 +74,8 @@
     <string name="map_dash_no_gps_parking">Sin GPS para marcar el aparcamiento</string>
     <string name="map_dash_parking_marked">Aparcamiento marcado</string>
     <string name="map_dash_marked_on_arrival">Marcado al llegar</string>
-    <string name="map_dash_marked_on_dash">Marcado en el dash</string>
-    <string name="map_dash_set_on_dash">Fijado en el dash</string>
+    <string name="map_dash_marked_on_dash">Marcado en el cuadro</string>
+    <string name="map_dash_set_on_dash">Fijado en el cuadro</string>
     <string name="map_dash_parking_cleared_status">Aparcamiento borrado</string>
     <string name="map_dash_voice_parking_cleared">Aparcamiento borrado</string>
     <string name="map_dash_parking_updated">Aparcamiento actualizado</string>

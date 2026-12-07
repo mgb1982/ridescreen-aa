@@ -74,8 +74,8 @@
     <string name="map_dash_no_gps_parking">Sense GPS per marcar l\'aparcament</string>
     <string name="map_dash_parking_marked">Aparcament marcat</string>
     <string name="map_dash_marked_on_arrival">Marcat en arribar</string>
-    <string name="map_dash_marked_on_dash">Marcat al dash</string>
-    <string name="map_dash_set_on_dash">Fixat al dash</string>
+    <string name="map_dash_marked_on_dash">Marcat al quadre</string>
+    <string name="map_dash_set_on_dash">Fixat al quadre</string>
     <string name="map_dash_parking_cleared_status">Aparcament esborrat</string>
     <string name="map_dash_voice_parking_cleared">Aparcament esborrat</string>
     <string name="map_dash_parking_updated">Aparcament actualitzat</string>
