@@ -4,6 +4,7 @@
 //   POST /v1/ping        what the app sends (AnonymousTelemetry.kt): {uuid,type,version,versionCode,
 //                        androidSdk,locale,device?,ramMb?,payload?}; type = ping | crash | error
 //   POST /tg/<secret>    Telegram webhook (bot commands, only from TELEGRAM_CHAT_ID)
+//   POST /v2/grp...      group rides (src/grp/, docs/GROUP-RIDES.md)
 //   GET  /               health check
 //   cron                 weekly summary to Telegram + 180-day retention cleanup
 //
@@ -12,6 +13,11 @@
 
 import { handleLive, cleanupLive } from "./live.js";
 import { handleExport } from "./export.js";
+import { handleGrp } from "./grp/router.js";
+
+// Durable Object classes (group rides) must be exported from the entry module.
+export { GroupRoom } from "./grp/room.js";
+export { RateGuard } from "./grp/guard.js";
 
 const TYPES = new Set(["ping", "crash", "error"]);
 const MAX_BODY = 64 * 1024;
@@ -31,6 +37,7 @@ export default {
       if (request.method === "POST" && url.pathname.startsWith("/tg/")) return await telegramWebhook(request, env, url);
       if (request.method === "GET" && url.pathname === "/") return text("RideScreen AA telemetry: ok");
       if (request.method === "GET" && url.pathname === "/v1/export") return await handleExport(request, env, url);
+      if (url.pathname === "/v2/grp" || url.pathname.startsWith("/v2/grp/")) return await handleGrp(request, env, url);
       if (url.pathname.startsWith("/v1/live") || url.pathname.startsWith("/l/")) {
         const r = await handleLive(request, env, url);
         if (r) return r;

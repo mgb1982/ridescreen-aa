@@ -26,3 +26,8 @@ app builds report there. Without it, builds send nothing.
 Live-location links (`src/live.js`): `POST /v1/live` → temporary link, positions every ~10 s,
 viewer page at `/l/<id>` polls `/v1/live/<id>/pos?since=<ts>` (only new points; paused while the
 tab is hidden). Ended links are deleted 24 h later by the hourly cron.
+
+Group rides (`src/grp/`, Durable Objects, `POST /v2/grp...`): protocol and free-plan arithmetic in
+[`docs/GROUP-RIDES.md`](../docs/GROUP-RIDES.md). Tests without Node: `py -3 -I -X utf8 telemetry/test/run_playwright.py`
+(Chromium via Playwright; set `PLAYWRIGHT_CHROMIUM` to a chrome.exe if the bundled build differs). After a test
+deployment: `telemetry/tools/sim_group.py <url> --yes-test-url`.
