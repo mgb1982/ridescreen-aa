@@ -147,6 +147,26 @@
       "platforms": [
         "android"
       ]
+    },
+    {
+      "id": "costa-sunset-mapa",
+      "version": 1,
+      "name": {
+        "es": "Costa Sunset · Mapa",
+        "ca": "Costa Sunset · Mapa"
+      },
+      "description": {
+        "es": "Costa Sunset con el mapa real de la app dentro del diseño: tu posición y la ruta en movimiento, tres barras, estrellas que se encienden con las revoluciones y contador verde. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "costa-sunset-mapa.rsdash",
+      "size": 4404068,
+      "sha256": "f7b024ff8b149048e2389e93ed30eb776ec5cc5df414d04f64cd1075008ca04a",
+      "preview": "costa-sunset-mapa-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android"
+      ]
     }
   ]
 }
