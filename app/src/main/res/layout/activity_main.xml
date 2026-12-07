@@ -882,6 +882,47 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <!-- What Connect shows on the dash: Android Auto or the app's own map. -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/connect_mode_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        app:singleSelection="true"
+        app:selectionRequired="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/connect_mode_aa"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="4dp"
+            android:maxLines="1"
+            android:text="@string/connect_mode_aa"
+            app:autoSizeTextType="uniform"
+            app:autoSizeMinTextSize="10sp"
+            app:autoSizeMaxTextSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/connect_mode_map"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="4dp"
+            android:maxLines="1"
+            android:text="@string/connect_mode_map"
+            app:autoSizeTextType="uniform"
+            app:autoSizeMinTextSize="10sp"
+            app:autoSizeMaxTextSize="14sp" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
     <!-- Connect becomes Disconnect while linking or projecting. Pinned like a thumb button. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_connect"
@@ -889,7 +930,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:layout_marginBottom="14dp"
         android:text="@string/main_connect" />
 

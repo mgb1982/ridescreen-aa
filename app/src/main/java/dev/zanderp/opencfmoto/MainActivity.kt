@@ -188,6 +188,20 @@ class MainActivity : AppCompatActivity() {
 
     /** Start the Android Auto → bike projection for [qr]. Shared by the one-tap Connect reconnect
      *  and a fresh scan, so both paths behave identically. */
+    /**
+     * Connect for a saved bike, with what the rider chose to see on the dash ([ConnectMode]): Android Auto,
+     * or the app's own map as a free ride (the same path as Map → free ride, which needs no Android Auto).
+     */
+    private fun startConnect(qr: QrData) {
+        if (ConnectMode.load(this) == ConnectMode.MAP) {
+            log("→ Connect: RideScreen map (no Android Auto)")
+            GpxSession.prepareFreeRide()
+            beginGpxProjection(toBike = true)
+            return
+        }
+        startAaFlow(qr)
+    }
+
     private fun startAaFlow(qr: QrData) {
         connectStartedAt = android.os.SystemClock.elapsedRealtime()
         try {
@@ -870,6 +884,18 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        // What Connect shows on the dash: Android Auto or the app's own map. Kept between launches.
+        val modeGroup = findViewById<com.google.android.material.button.MaterialButtonToggleGroup>(R.id.connect_mode_group)
+        modeGroup.check(if (ConnectMode.load(this) == ConnectMode.MAP) R.id.connect_mode_map else R.id.connect_mode_aa)
+        modeGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            val mode = if (checkedId == R.id.connect_mode_map) ConnectMode.MAP else ConnectMode.ANDROID_AUTO
+            if (mode != ConnectMode.load(this)) {
+                ConnectMode.save(this, mode)
+                log("→ Connect mode: ${mode.stored}")
+            }
+        }
+
         // Connect while idle; Stop while busy / projecting (merged former Stop button).
         connectBtn.setOnClickListener {
             val phase = ConnectionState.phase
@@ -897,7 +923,7 @@ class MainActivity : AppCompatActivity() {
                 GpxSession.clear()
                 ensureLocationPermission()
                 PkeUnlockUi.unlockWithConnect(applicationContext)
-                startAaFlow(saved)
+                startConnect(saved)
             } else {
                 log("→ Connect: no saved bike — scan the dash QR.")
                 startAaScan()
@@ -1182,7 +1208,7 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this, R.string.widget_connect_starting, Toast.LENGTH_SHORT).show()
         ensureLocationPermission()
         PkeUnlockUi.unlockWithConnect(applicationContext)
-        startAaFlow(saved)
+        startConnect(saved)
     }
 
     /** Helmet remote / watch ACL → same one-tap Connect as a saved-QR tap. */
@@ -1200,7 +1226,7 @@ class MainActivity : AppCompatActivity() {
         autoConnectStarted = true
         ProjectionHolder.projection = null
         ensureLocationPermission()
-        startAaFlow(saved)
+        startConnect(saved)
     }
 
     /**
@@ -1259,7 +1285,7 @@ class MainActivity : AppCompatActivity() {
                     log("→ Auto-connect: Android Auto service running with no session (left over) — starting a fresh Connect")
                 }
                 if ((!AndroidAutoService.isRunning || AndroidAutoService.isOrphan) && !ConnectionState.phase.busy) {
-                    activity.startAaFlow(saved)
+                    activity.startConnect(saved)
                 }
             } catch (e: Exception) {
                 LogBus.log("auto-connect failed (app stays open): $e")
@@ -2052,6 +2078,9 @@ class MainActivity : AppCompatActivity() {
         // Connect/Stop always tappable except pure idle race — Stop while busy/live, Connect otherwise.
         connectBtn.isEnabled = true
         applyCancelLockLook()
+        // The choice is for the next Connect: while linking or projecting it cannot be changed.
+        setEnabled(R.id.connect_mode_aa, !busy && !live)
+        setEnabled(R.id.connect_mode_map, !busy && !live)
         // Map stays available while live so the rider can switch dash content.
         setEnabled(R.id.btn_gpx, !busy || live)
         setEnabled(R.id.btn_aa_stop, busy || live)
@@ -3070,7 +3099,7 @@ class MainActivity : AppCompatActivity() {
      * Always hard-switches: stop previous projection, reopen PXC with Map video (keep Wi‑Fi).
      * Phone Dash preview only when not sending to the bike.
      */
-    private fun beginGpxProjection() {
+    private fun beginGpxProjection(toBike: Boolean = false) {
         if (!GpxSession.active) {
             log("→ Map: nothing prepared — open Map / GPX first")
             GpxActivity.start(this)
@@ -3085,7 +3114,7 @@ class MainActivity : AppCompatActivity() {
             ConnectionState.phase == Phase.STARTING_AA ||
             ConnectionState.phase == Phase.AA_VIDEO_LIVE ||
             ConnectionState.phase == Phase.JOINING_WIFI
-        val wantBike = intent?.getBooleanExtra(EXTRA_GPX_TO_BIKE, false) == true || live
+        val wantBike = toBike || intent?.getBooleanExtra(EXTRA_GPX_TO_BIKE, false) == true || live
         if (wantBike) intent?.removeExtra(EXTRA_GPX_TO_BIKE)
         val saved = BikeMemory.lastQr(this)
         if (wantBike && saved != null) {
