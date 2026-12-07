@@ -9,7 +9,6 @@ import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
-import java.util.Locale
 
 /**
  * Spoken cues for Map / GPX — turns, waypoints, off-track.
@@ -42,7 +41,8 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
     override fun onInit(status: Int) {
         ready = status == TextToSpeech.SUCCESS
         if (ready) {
-            tts?.language = Locale.getDefault()
+            // Speak in the language the prompts are written in (English when the phone's has no phrases yet).
+            tts?.language = MapPhrases.current().speechLocale
             tts?.setSpeechRate(0.95f)
             try { tts?.setAudioAttributes(guidance) } catch (_: Exception) {}
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
@@ -73,7 +73,7 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
             // Heads-up further out at speed, execute nearer to the junction.
             val prepareM = (speedMps * 14.0).coerceIn(150.0, 700.0)
             val executeM = (speedMps * 1.6).coerceIn(25.0, 60.0)
-            val phrase = turn.instr.takeIf { it.isNotBlank() } ?: dirPhrase(turn.dir)
+            val phrase = turn.instr.takeIf { it.isNotBlank() } ?: MapPhrases.current().dirPhrase(turn.dir)
             when {
                 // At the junction: short, no distance — "turn right onto X" / "turn right".
                 d <= executeM -> {
@@ -88,7 +88,7 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
                     if (preparedIdx != turn.index) {
                         preparedIdx = turn.index
                         val dist = GpxNav.roundedSpokenDistance(d, units)
-                        speak("In $dist, $phrase")
+                        speak(MapPhrases.current().inDistance(dist, phrase))
                     }
                 }
             }
@@ -99,8 +99,7 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
             val key = "${wpt.lat},${wpt.lon}"
             if (key != lastWptKey) {
                 lastWptKey = key
-                val name = wpt.name?.takeIf { it.isNotBlank() } ?: "waypoint"
-                speak("Approaching $name")
+                speak(MapPhrases.current().approaching(wpt.name?.takeIf { it.isNotBlank() }))
             }
         }
     }
@@ -119,23 +118,6 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
         lastOffTrackSpeakMs = now
         val dist = GpxNav.formatDistance(offTrackM, units)
         speak("${GpxNav.joinRouteSpeak(dir).replaceFirstChar { it.uppercase() }}, $dist")
-    }
-
-    private fun dirPhrase(dir: GpxNav.TurnDir): String = when (dir) {
-        GpxNav.TurnDir.LEFT -> "turn left"
-        GpxNav.TurnDir.RIGHT -> "turn right"
-        GpxNav.TurnDir.SHARP_LEFT -> "make a sharp left"
-        GpxNav.TurnDir.SHARP_RIGHT -> "make a sharp right"
-        GpxNav.TurnDir.SLIGHT_LEFT -> "keep left"
-        GpxNav.TurnDir.SLIGHT_RIGHT -> "keep right"
-        GpxNav.TurnDir.UTURN -> "make a U-turn"
-        GpxNav.TurnDir.ROUNDABOUT -> "enter the roundabout"
-        GpxNav.TurnDir.MERGE_LEFT -> "merge left"
-        GpxNav.TurnDir.MERGE_RIGHT -> "merge right"
-        GpxNav.TurnDir.FORK_LEFT -> "keep left at the fork"
-        GpxNav.TurnDir.FORK_RIGHT -> "keep right at the fork"
-        GpxNav.TurnDir.ARRIVE -> "you have arrived"
-        GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> "continue straight"
     }
 
     fun speak(text: String) {
