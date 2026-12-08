@@ -13,7 +13,7 @@ import kotlin.math.sin
 
 /**
  * The grid index and the simplification of the roads used for the speed limit.
- * Not ported (data layer): testStoredTileRoundTrips, testCorruptStoredTileIsDeletedAndIgnored, testHereLanguageTag.
+ * testStoredTileRoundTrips and testCorruptStoredTileIsDeletedAndIgnored are in SafetyDataTests.kt; testHereLanguageTag is not ported (no HERE).
  */
 class SpeedLimitIndexTests {
     private val base = SafetyPoint(41.0, 2.0)

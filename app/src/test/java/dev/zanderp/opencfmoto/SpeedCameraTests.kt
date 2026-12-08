@@ -14,14 +14,8 @@ import kotlin.math.cos
 /**
  * Port of SpeedCameraTests.swift (the parts that need no network, tile or catalogue layer).
  *
- * Not ported, pending the data layer (OsmSpeedCameraProvider / SafetyDataService): testSpeedLimitParsing,
- * testKindFromTags, testOnlyEnforcementDevicesAreCameras, testParsesOverpassElements, testGarbageParsesToEmpty,
- * testRuntimeRemarkIsAFailureNotAnEmptyArea, testParsesTileWithRoadsAndAverageSpeedSection,
- * testTileQueryAsksForTheRightTags, testBoundingBoxPadsThePath, testCameraDirectionTagsBecomeBearings,
- * testTilePolicy, testIncidentPolicy, testBackoffGrowsAndRespectsRateLimits, testFailureKeepsThePreviousData,
- * testEverySectionEntryStartsTheAverage, testCatalogueParsesNearAndMerges, testCatalogueURLAndTimings,
- * testCatalogueStoreKeepsTheFileAndDropsABadOne.
- * Out of scope: testDeadReckoningWaitsThenMovesWithTheObdSpeed, testDeadReckoningTrustsOnlyGoodFixes,
+ * The data-layer tests (parsing, policies, backoff, catalogue, stored tile) are in SafetyDataTests.kt.
+ * Not ported (HERE: Android has no incidents): testIncidentPolicy. Out of scope: testDeadReckoningWaitsThenMovesWithTheObdSpeed, testDeadReckoningTrustsOnlyGoodFixes,
  * testRoadFollowKeepsToTheRoadAndTheRoute, testIncidentKeysAreStableAndDistinctWithoutIds,
  * testIncidentAlertUsesDistanceToTheGeometryNotTheFirstPoint, testIncidentAlertOnlyForTheRoute,
  * testIncidentsWithEmptyIdsDoNotSilenceEachOther.
