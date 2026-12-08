@@ -10,7 +10,52 @@ Cloudflare Worker + D1 that receives the app's anonymous pings and crash/error r
 - Rate limits: 30 events/hour per install, 20 Telegram alerts/hour.
 
 Telegram commands (only answered in `TELEGRAM_CHAT_ID`): `/resumen [días]`, `/fallos [días]`,
-`/ver_<id>`, `/versiones`. A weekly summary arrives on Mondays.
+`/ver_<id>`, `/versiones`, `/cuadros [días]` (dash models: how many installs connected, failed or never tried; default 30 days).
+A weekly summary arrives on Mondays.
+
+## Dash model in the ping (compatibility list)
+
+`POST /v1/ping` (any `type`) accepts four more **optional** fields, the same for Android and iPhone. Old app versions simply
+do not send them. The server validates every field on its own; an invalid value is dropped (stored as null) and the rest of
+the ping is still accepted, so a bug in an app never costs the ping.
+
+| field | type | allowed | meaning |
+|---|---|---|---|
+| `platform` | string | `"android"` or `"ios"` | which app sends it |
+| `dash` | string | 1 to 40 characters from `A-Z a-z 0-9 space . _ - / + ( )` | the dash model id the bike's pairing code gives (`modelid`, or `ProductID` on Morini-style codes), e.g. a number such as `37426`. Send it exactly as read, trimmed; leave the field out if the code has none |
+| `dashRes` | string | `<width>x<height>`, each 100 to 8192, e.g. `1024x464` | the dash screen size the app learned from the dash. Leave it out if unknown (the iPhone app does not know it) |
+| `link` | string | `"ok"`, `"fail"`, `"none"` | outcome since the last ping: `ok` = the picture was shown on the dash at least once; `fail` = the rider tried to connect to the paired dash but the picture never arrived; `none` = no connection attempt |
+
+Rejected (field stored as null): wrong type, longer than 40, other characters, anything that looks like a MAC address
+(`aa:bb:..`, `aa-bb-..`, 12 hex digits), a number of 9 or more digits, a 6 to 8 character token made only of hex digits that
+mixes letters and digits (Wi-Fi name suffixes), a token of 9 or more characters mixing letters and digits (serials);
+`dashRes` not matching the pattern; `link` or `platform` outside the lists (case-sensitive).
+
+Server side, per install: `dash`, `platform` and `dashRes` keep the last valid value; `link` keeps the best outcome seen for
+the same dash (`ok` over `fail` over `none`); when the dash changes (another bike) it starts again from the new ping.
+Stored in `installs` (migration `0005_dash_model.sql`), deleted with the install after 180 days. `/cuadros` and the
+`installs.byDash` list of `GET /v1/export` group the installs seen in the last 30 days by `dash`:
+`{dash, installs, ok, fail, none, android, ios}`.
+
+**Privacy rule (hard).** The pairing QR also carries secrets: Wi-Fi name and password, MAC address, serial numbers
+(`sn`, `MachineID`), the bike's name and pairing codes. **Only the model id, the screen size and the outcome may be sent.**
+Never put the Wi-Fi name, password, MAC, serial, bike name or any other QR field into `dash`, and never log them in the
+report. The model id is a number shared by thousands of bikes.
+
+Where each app reads the values (names only, no values):
+
+- Android: `platform` constant `"android"`; `dash` = `QrData.modelId` of the saved bike (`BikeMemory.lastQr(ctx)`; Morini codes
+  put `ProductID` there); `dashRes` = `DashMemory.get(ctx, ssid)` formatted `WxH` (the SSID is only the lookup key here, it is
+  not sent); `link`: `ok` if `ConnectionState.phase` reached `Phase.STREAMING` or `MIRRORING` since the last ping, `fail` if a
+  connection was started (`Phase.JOINING_WIFI` or later) and never got there, else `none`. Add them in
+  `AnonymousTelemetry.postOne` next to `device`/`ramMb`.
+- iPhone: `platform` constant `"ios"`; `dash` = `MirrorQR.modelID` of the saved code (`MirrorQR.parse` of the value under
+  `DashConnection.qrKey`); `dashRes` omitted; `link`: `ok` if `DashImageTest.streaming` was true since the last ping, `fail` if
+  a connection was started (`DashConnectionLogic.Phase.connecting`) and never streamed, else `none`. Add them in
+  `TelemetryLogic.body` (and the sample JSON the rider can read).
+
+Not sent on purpose: Wi-Fi name, password, MAC, serial, bike name, transport used, per-stage failure reason (`linkStage`: the
+two apps have different stage models, so it could not be compared), firmware, addresses.
 
 ## Deploy
 

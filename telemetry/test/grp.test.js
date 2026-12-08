@@ -4,7 +4,9 @@ import worker from "../src/index.js";
 import { GroupRoom } from "../src/grp/room.js";
 import { RateGuard } from "../src/grp/guard.js";
 import * as core from "../src/grp/core.js";
-import { FakeNamespace, fakeDb } from "./mock.js";
+import { FakeNamespace, fakeDb, fakeInstallsDb } from "./mock.js";
+import * as dashes from "../src/dashes.js";
+import { webhookSecret } from "../src/index.js";
 
 const T0 = Date.UTC(2026, 11, 7, 10, 0, 0);
 const BASE = "https://t.example";
@@ -544,6 +546,87 @@ test("standing still: stopped after 60 s even with a no-fix post and a long gap 
   w.clock.t += 80_000;
   const r2 = await pos(w, code, a, { lat: 41.4, lon: 2.17, spd: 0, ts: w.clock.t });
   eq(r2.json.members.find((m) => m.id === a.id).st, "moving");
+});
+
+// ------------------------------------------------------------------ dash model in the ping
+const UUID = "3b1f6c3e-8a2d-4f0e-9c11-0a1b2c3d4e5f";
+const ping = (env, extra = {}, uuid = UUID) => worker.fetch(new Request(BASE + "/v1/ping", {
+  method: "POST", body: JSON.stringify({ uuid, type: "ping", version: "2.6", versionCode: 84, androidSdk: 34, locale: "es-ES", ...extra }),
+}), env, { waitUntil() {} });
+const mkEnv = () => ({ DB: fakeInstallsDb() });
+
+test("dash fields: accepted values", () => {
+  eq(dashes.cleanDash("37426"), "37426");
+  eq(dashes.cleanDash("66660703"), "66660703");
+  eq(dashes.cleanDash("  Zontes 350E  "), "Zontes 350E");
+  eq(dashes.cleanDash("CLC450"), "CLC450");
+  eq(dashes.cleanDash("CFDL16 / MotoPlay (66660742)"), "CFDL16 / MotoPlay (66660742)");
+  eq(dashes.cleanRes("1024x464"), "1024x464");
+  eq([dashes.cleanLink("ok"), dashes.cleanLink("fail"), dashes.cleanLink("none")], ["ok", "fail", "none"]);
+  eq([dashes.cleanPlatform("android"), dashes.cleanPlatform("ios")], ["android", "ios"]);
+});
+test("dash fields: every rejection case becomes null", () => {
+  for (const bad of ["aa:bb:cc:dd:ee:ff", "AA-BB-CC-DD-EE-FF", "aabbccddeeff", "ZT_aabbccddeeff", "CFMOTO-1A2B3C", "SN1234567890AB",
+    "123456789012", "x".repeat(41), "mod<b>el", "ssid=Casa", "模型", "", "   ", null, 42, { a: 1 }, ["37426"]]) {
+    eq([JSON.stringify(bad), dashes.cleanDash(bad)], [JSON.stringify(bad), null]);
+  }
+  for (const bad of ["800*480", "800x", "0x480", "99x480", "100000x480", "9000x480", "800x480x2", " 800 x 480", 800, null]) eq([String(bad), dashes.cleanRes(bad)], [String(bad), null]);
+  for (const bad of ["OK", "success", "", 1, null, "ok "]) eq(dashes.cleanLink(bad), null);
+  for (const bad of ["Android", "windows", null]) eq(dashes.cleanPlatform(bad), null);
+});
+test("dash merge: best outcome for the same dash, restart for another", () => {
+  const f = (o, i) => dashes.mergeDash(o, { dash: null, dashRes: null, link: null, ...i });
+  eq(f({}, { dash: "37426", link: "none" }), { dash: "37426", dashRes: null, link: "none" });
+  eq(f({ dash: "37426", link: "none" }, { dash: "37426", link: "fail" }).link, "fail");
+  eq(f({ dash: "37426", link: "ok" }, { dash: "37426", link: "fail" }).link, "ok");
+  eq(f({ dash: "37426", link: "ok" }, { link: "none" }).dash, "37426", "a ping without a dash keeps it");
+  eq(f({ dash: "37426", dash_res: "800x951", link: "ok" }, { dash: "21340", link: "fail" }), { dash: "21340", dashRes: null, link: "fail" });
+  eq(f({ dash: "37426", dash_res: "800x951", link: "ok" }, { dashRes: "1024x464" }).dashRes, "1024x464");
+});
+test("ping: valid dash fields are stored; bad ones are dropped, the rest of the ping still works", async () => {
+  const env = mkEnv();
+  let r = await ping(env, { platform: "android", dash: "37426", dashRes: "800x951", link: "ok" });
+  eq(r.status, 200);
+  let row = env.DB.installs.get(UUID);
+  eq([row.platform, row.dash, row.dash_res, row.link], ["android", "37426", "800x951", "ok"]);
+  const env2 = mkEnv();
+  r = await ping(env2, { platform: "symbian", dash: "aa:bb:cc:dd:ee:ff", dashRes: "big", link: "maybe", device: "samsung SM-X1" });
+  eq(r.status, 200);
+  row = env2.DB.installs.get(UUID);
+  eq([row.platform, row.dash, row.dash_res, row.link, row.device], [null, null, null, null, "samsung SM-X1"]);
+  const env3 = mkEnv(); // old app: no new fields at all
+  eq((await ping(env3)).status, 200);
+  eq([env3.DB.installs.get(UUID).dash, env3.DB.installs.get(UUID).link], [null, null]);
+  // a later ping from the same old app does not wipe what a new one reported
+  await ping(env, {});
+  eq(env.DB.installs.get(UUID).dash, "37426");
+  eq(env.DB.installs.get(UUID).link, "ok");
+});
+test("dash summary: grouping by model, outcome and platform; /cuadros and /v1/export", async () => {
+  const env = { ...mkEnv(), TELEGRAM_BOT_TOKEN: "123:TEST", TELEGRAM_CHAT_ID: "42", EXPORT_TOKEN: "t".repeat(40) };
+  const u = (n) => "00000000-0000-4000-8000-" + String(n).padStart(12, "0");
+  await ping(env, { platform: "android", dash: "37426", link: "ok" }, u(1));
+  await ping(env, { platform: "android", dash: "37426", link: "fail" }, u(2));
+  await ping(env, { platform: "ios", dash: "37426", link: "ok" }, u(3));
+  await ping(env, { platform: "ios", dash: "21340", link: "none" }, u(4));
+  await ping(env, {}, u(5)); // no dash: not listed
+  const g = dashes.groupDashes(await dashes.dashRows(env, 0));
+  eq(g, [
+    { dash: "37426", installs: 3, ok: 2, fail: 1, none: 0, android: 2, ios: 1 },
+    { dash: "21340", installs: 1, ok: 0, fail: 0, none: 1, android: 0, ios: 1 },
+  ]);
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { sent.push(JSON.parse(init.body)); return new Response("{}"); };
+  try {
+    const secret = await webhookSecret(env.TELEGRAM_BOT_TOKEN);
+    const res = await worker.fetch(new Request(BASE + "/tg/" + secret, { method: "POST", body: JSON.stringify({ message: { text: "/cuadros", chat: { id: 42 } } }) }), env, { waitUntil() {} });
+    eq(res.status, 200);
+  } finally { globalThis.fetch = realFetch; }
+  ok(sent.length === 1 && /37426<\/code> ✅2 ❌1 ⏳0 · Android 2 · iOS 1/.test(sent[0].text) && /21340<\/code> ✅0 ❌0 ⏳1/.test(sent[0].text), sent[0] && sent[0].text);
+  const ex = await worker.fetch(new Request(BASE + "/v1/export", { headers: { authorization: "Bearer " + env.EXPORT_TOKEN } }), env, {});
+  eq(ex.status, 200);
+  eq((await ex.json()).installs.byDash[0], { dash: "37426", installs: 3, ok: 2, fail: 1, none: 0, android: 2, ios: 1 });
 });
 
 test("existing routes unchanged", async () => {
