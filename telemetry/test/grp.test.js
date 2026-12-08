@@ -528,6 +528,24 @@ test("creator is reported on create, join and every pos, and follows hand-over",
   ok(r.json.members.every((m) => m.id !== undefined));
 });
 
+test("standing still: stopped after 60 s even with a no-fix post and a long gap (real-deployment sequence)", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 2);
+  const [a, b] = riders;
+  const P = { lat: 41.389, lon: 2.159, spd: 0, hdg: 90 };
+  await pos(w, code, a, { ...P, ts: w.clock.t });
+  w.clock.t += 500; await pos(w, code, b, { ...P, ts: w.clock.t });
+  w.clock.t += 34_500; await pos(w, code, a, {}); // t=35 s, no fix
+  w.clock.t += 40_000; // t=75 s
+  const r = await pos(w, code, a, { ...P, ts: w.clock.t });
+  const me = r.json.members.find((m) => m.id === a.id), ob = r.json.members.find((m) => m.id === b.id);
+  eq([me.st, ob.st, ob.lat], ["stopped", "lost", 41.389]);
+  // but a rider who moved away during the gap starts counting again
+  w.clock.t += 80_000;
+  const r2 = await pos(w, code, a, { lat: 41.4, lon: 2.17, spd: 0, ts: w.clock.t });
+  eq(r2.json.members.find((m) => m.id === a.id).st, "moving");
+});
+
 test("existing routes unchanged", async () => {
   const w = mk();
   const r = await worker.fetch(new Request(BASE + "/"), w.env, {});

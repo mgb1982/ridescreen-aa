@@ -160,7 +160,11 @@ export function validatePos(b, now) {
 export function applyPos(rec, pos, now) {
   const fresh = rec && rec.rx != null && now - rec.rx <= LOST_AFTER_MS;
   const still = pos.spd < STILL_KMH;
-  const stillSince = still ? (fresh && rec.stillSince != null ? rec.stillSince : now) : null;
+  // The still period carries on while reports are regular, or after a gap if the rider is still at the same spot
+  // (no coverage / no-fix posts do not make a parked rider "moving" again).
+  const samePlace = !!rec && rec.lat != null && Math.abs(rec.lat - pos.lat) < 0.0005 &&
+    Math.abs(rec.lon - pos.lon) * Math.cos((pos.lat * Math.PI) / 180) < 0.0005; // about 55 m
+  const stillSince = still ? (rec && rec.stillSince != null && (fresh || samePlace) ? rec.stillSince : now) : null;
   return { ...pos, rx: now, stillSince, wroteAt: now };
 }
 

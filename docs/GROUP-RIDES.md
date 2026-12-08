@@ -45,7 +45,10 @@ All body fields are optional. **A body without `lat`/`lon` (e.g. `{}`) is allowe
   for a rider with no position yet. `ts` is the timestamp the rider's device gave to the fix.
 - `st` (state, computed by the server from when the server last *received* a position from that rider):
   - `moving`: a position arrived in the last 45 s and the rider has not been at about 0 km/h (< 2) for over 60 s;
-  - `stopped`: speed about 0 for over 60 s (rider still reporting);
+  - `stopped`: the rider's reported speed has been below 2 km/h since more than 60 s ago, counted from the first such post, and
+    its latest position post is under 45 s old. The count survives a gap in position posts (no coverage, no-fix posts `{}`) only if
+    the new position is within about 55 m of the previous one; otherwise it restarts at the new post. A first post with speed 0 starts
+    the count, so `stopped` appears at the first post that arrives more than 60 s after it (with a 30 s cadence: the third post);
   - `lost`: no fresh position for 45 s (also: no position yet, or the server restarted and the rider has not posted since).
     A `lost` rider that has posted before still carries its **last known** `lat, lon, spd, hdg, ts` (show it greyed out,
     with the age from `ts`); one that never posted, or whose memory was lost, has them `null`;
