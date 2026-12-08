@@ -277,6 +277,10 @@
         <activity
             android:name=".ChronoActivity"
             android:exported="false" />
+        <!-- Group rides: create or join a group with a code and see the riders (Worker /v2/grp). -->
+        <activity
+            android:name=".GroupRideActivity"
+            android:exported="false" />
         <service
             android:name=".WearListenerService"
             android:exported="true">

@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -28,6 +29,9 @@ import java.util.concurrent.atomic.AtomicBoolean
 class QrScanActivity : AppCompatActivity() {
     companion object {
         const val RESULT_QR = "qr_url"
+        /** Group rides reuse this scanner: no manual bike Wi-Fi entry, and a hint about the group's QR. */
+        const val EXTRA_HIDE_MANUAL = "hide_manual"
+        const val EXTRA_HINT_RES = "hint_res"
     }
 
     private val analyzerExecutor = Executors.newSingleThreadExecutor()
@@ -53,6 +57,8 @@ class QrScanActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_qr_scan)
+        if (intent.getBooleanExtra(EXTRA_HIDE_MANUAL, false)) findViewById<Button>(R.id.btn_manual_wifi).visibility = View.GONE
+        intent.getIntExtra(EXTRA_HINT_RES, 0).takeIf { it != 0 }?.let { findViewById<TextView>(R.id.hint).setText(it) }
         findViewById<Button>(R.id.btn_qr_photo).setOnClickListener {
             photoPicker.launch("image/*")
         }

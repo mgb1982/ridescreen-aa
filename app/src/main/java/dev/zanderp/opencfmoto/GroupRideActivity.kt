@@ -1,0 +1,458 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Part of RideScreen AA (fork of OpenCfMoto). Free software under the GNU AGPL v3 or later.
+package dev.zanderp.opencfmoto
+
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.View
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.util.Locale
+
+/**
+ * Group rides: create a group or join one with a code (typed, pasted or scanned), see the riders on a map and in a list,
+ * share the code, leave, and end the group when you created it. Everything the screen shows comes from [GroupRide].
+ */
+class GroupRideActivity : AppCompatActivity() {
+    companion object {
+        fun start(ctx: Context) = ctx.startActivity(Intent(ctx, GroupRideActivity::class.java))
+        private const val ROWS_EVERY_MS = 5_000L
+    }
+
+    /** Lets the map take the finger inside the scroll view. */
+    private class TouchGuard(ctx: Context) : FrameLayout(ctx) {
+        override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+            parent?.requestDisallowInterceptTouchEvent(ev.actionMasked != MotionEvent.ACTION_UP && ev.actionMasked != MotionEvent.ACTION_CANCEL)
+            return super.dispatchTouchEvent(ev)
+        }
+    }
+
+    private val handler = Handler(Looper.getMainLooper())
+    private lateinit var outBox: View
+    private lateinit var inBox: View
+    private lateinit var nameInput: EditText
+    private lateinit var codeInput: EditText
+    private lateinit var busyView: TextView
+    private lateinit var createBtn: MaterialButton
+    private lateinit var joinBtn: MaterialButton
+    private lateinit var scanBtn: MaterialButton
+    private lateinit var codeView: TextView
+    private lateinit var timeView: TextView
+    private lateinit var statusView: TextView
+    private lateinit var noteView: TextView
+    private lateinit var membersHeader: TextView
+    private lateinit var membersBox: LinearLayout
+    private lateinit var aloneView: TextView
+    private lateinit var endBtn: MaterialButton
+    private lateinit var mapContainer: FrameLayout
+
+    private var engine: DashMapEngine? = null
+    private var resumed = false
+    private var busy = false
+    private var fittedFor = -1
+    private var typing = false
+    private var lastRows = 0L
+
+    private val listener: () -> Unit = { refresh() }
+
+    private val permission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { refresh() }
+
+    private val scanner = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val raw = r.data?.getStringExtra(QrScanActivity.RESULT_QR) ?: return@registerForActivityResult
+        val code = GroupRideLogic.codeFromScan(raw)
+        if (code == null) Toast.makeText(this, R.string.grp_qr_invalid, Toast.LENGTH_LONG).show()
+        else {
+            codeInput.setText(GroupRideLogic.displayCode(code))
+            askConsent(join = true, code = code)
+        }
+    }
+
+    private val tick = object : Runnable {
+        override fun run() {
+            refreshTime()
+            if (android.os.SystemClock.elapsedRealtime() - lastRows >= ROWS_EVERY_MS) renderMembers()
+            handler.postDelayed(this, 1_000L)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_group_ride)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.group_root)) { v, insets ->
+            val b = insets.getInsets(SafeInsets.BARS)
+            v.setPadding(b.left, b.top, b.right, b.bottom)
+            insets
+        }
+        outBox = findViewById(R.id.group_out)
+        inBox = findViewById(R.id.group_in)
+        nameInput = findViewById(R.id.group_name)
+        codeInput = findViewById(R.id.group_code_input)
+        busyView = findViewById(R.id.group_busy)
+        createBtn = findViewById(R.id.group_create)
+        joinBtn = findViewById(R.id.group_join)
+        scanBtn = findViewById(R.id.group_scan)
+        codeView = findViewById(R.id.group_code)
+        timeView = findViewById(R.id.group_time)
+        statusView = findViewById(R.id.group_status)
+        noteView = findViewById(R.id.group_note)
+        membersHeader = findViewById(R.id.group_members_header)
+        membersBox = findViewById(R.id.group_members)
+        aloneView = findViewById(R.id.group_alone)
+        endBtn = findViewById(R.id.group_end)
+        mapContainer = findViewById(R.id.group_map_container)
+
+        nameInput.setText(GroupRide.savedName(this))
+        codeInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                if (typing) return
+                val shown = s?.toString().orEmpty()
+                val fixed = GroupRideLogic.formatTyping(shown)
+                if (fixed != shown) {
+                    typing = true
+                    codeInput.setText(fixed)
+                    codeInput.setSelection(fixed.length)
+                    typing = false
+                }
+            }
+        })
+        createBtn.setOnClickListener { askConsent(join = false, code = null) }
+        joinBtn.setOnClickListener {
+            val code = GroupRideLogic.codeFromScan(codeInput.text.toString())
+            if (code == null) showOutIssue(GroupIssue.WRONG_CODE) else askConsent(join = true, code = code)
+        }
+        scanBtn.setOnClickListener {
+            scanner.launch(
+                Intent(this, QrScanActivity::class.java)
+                    .putExtra(QrScanActivity.EXTRA_HIDE_MANUAL, true)
+                    .putExtra(QrScanActivity.EXTRA_HINT_RES, R.string.grp_scan_hint),
+            )
+        }
+        findViewById<MaterialButton>(R.id.group_share).setOnClickListener { share() }
+        findViewById<MaterialButton>(R.id.group_fit).setOnClickListener { fitMap(force = true) }
+        findViewById<MaterialButton>(R.id.group_leave).setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.grp_leave)
+                .setMessage(R.string.grp_leave_confirm)
+                .setPositiveButton(R.string.grp_leave_action) { _, _ -> GroupRide.leave() }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+        endBtn.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.grp_end)
+                .setMessage(R.string.grp_end_confirm)
+                .setPositiveButton(R.string.grp_end_action) { _, _ ->
+                    GroupRide.end { issue -> if (issue != null) statusView.apply { setText(issueText(issue)); visibility = View.VISIBLE } }
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+        refresh()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        resumed = true
+        GroupRide.addListener(listener)
+        engine?.onResume()
+        GroupRide.kick()
+        refresh()
+        handler.post(tick)
+    }
+
+    override fun onPause() {
+        resumed = false
+        handler.removeCallbacks(tick)
+        GroupRide.removeListener(listener)
+        engine?.onPause()
+        super.onPause()
+    }
+
+    override fun onStop() {
+        engine?.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        engine?.onDestroy()
+        engine = null
+        super.onDestroy()
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+    }
+
+    // ---------------------------------------------------------------- create / join
+
+    /** The consent text is shown every time before creating or joining; nothing is sent before it is accepted. */
+    private fun askConsent(join: Boolean, code: String?) {
+        if (busy) return
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.grp_consent_title)
+            .setMessage(R.string.grp_consent_body)
+            .setPositiveButton(if (join) R.string.grp_consent_join else R.string.grp_consent_create) { _, _ ->
+                val name = GroupRideLogic.cleanDisplay(nameInput.text.toString())
+                GroupRide.saveName(this, nameInput.text.toString().trim())
+                if (!GroupRide.hasLocationPermission(this)) {
+                    permission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+                }
+                setBusy(if (join) R.string.grp_busy_joining else R.string.grp_busy_creating)
+                val done: (GroupIssue?) -> Unit = { issue ->
+                    busy = false
+                    if (issue != null) showOutIssue(issue) else refresh()
+                }
+                if (join) GroupRide.join(this, code.orEmpty(), name, consent = true, done = done)
+                else GroupRide.create(this, name, consent = true, done = done)
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun setBusy(messageRes: Int) {
+        busy = true
+        busyView.setText(messageRes)
+        busyView.setTextColor(getColor(R.color.status_busy))
+        busyView.visibility = View.VISIBLE
+        for (b in listOf(createBtn, joinBtn, scanBtn)) b.isEnabled = false
+    }
+
+    private fun showOutIssue(issue: GroupIssue) {
+        busyView.setText(issueText(issue))
+        busyView.setTextColor(getColor(R.color.status_error))
+        busyView.visibility = View.VISIBLE
+        for (b in listOf(createBtn, joinBtn, scanBtn)) b.isEnabled = true
+    }
+
+    private fun issueText(issue: GroupIssue): Int = when (issue) {
+        GroupIssue.NOT_REACHABLE -> R.string.grp_issue_not_reachable
+        GroupIssue.FULL -> R.string.grp_issue_full
+        GroupIssue.WRONG_CODE -> R.string.grp_issue_wrong_code
+        GroupIssue.ENDED -> R.string.grp_issue_ended
+        GroupIssue.REMOVED -> R.string.grp_issue_removed
+        GroupIssue.UPDATE_NEEDED -> R.string.grp_issue_update_needed
+        GroupIssue.BUSY -> R.string.grp_issue_busy
+        GroupIssue.WAITING -> R.string.grp_issue_waiting
+        GroupIssue.NOT_CREATOR -> R.string.grp_issue_not_creator
+    }
+
+    private fun share() {
+        val s = GroupRide.session ?: return
+        val text = GroupRideLogic.shareText(s.code, getString(R.string.grp_share_text))
+        try {
+            startActivity(
+                Intent.createChooser(
+                    Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text),
+                    getString(R.string.grp_share),
+                ),
+            )
+        } catch (_: Exception) {
+        }
+    }
+
+    // ---------------------------------------------------------------- drawing
+
+    private fun refresh() {
+        val s = GroupRide.session
+        if (!GroupRide.available) {
+            outBox.visibility = View.VISIBLE
+            inBox.visibility = View.GONE
+            busyView.setText(R.string.grp_unavailable)
+            busyView.visibility = View.VISIBLE
+            for (b in listOf(createBtn, joinBtn, scanBtn)) b.isEnabled = false
+            return
+        }
+        if (s == null) {
+            inBox.visibility = View.GONE
+            outBox.visibility = View.VISIBLE
+            if (!busy) {
+                for (b in listOf(createBtn, joinBtn, scanBtn)) b.isEnabled = true
+                val why = GroupRide.issue
+                if (why != null) showOutIssue(why) else busyView.visibility = View.GONE
+            }
+            return
+        }
+        outBox.visibility = View.GONE
+        inBox.visibility = View.VISIBLE
+        codeView.text = GroupRideLogic.displayCode(s.code)
+        endBtn.visibility = if (GroupRide.isCreator()) View.VISIBLE else View.GONE
+        refreshTime()
+        val issue = GroupRide.issue
+        statusView.apply {
+            when {
+                issue != null -> { setText(issueText(issue)); visibility = View.VISIBLE }
+                !GroupRide.connected -> { setText(R.string.grp_connecting); visibility = View.VISIBLE }
+                else -> visibility = View.GONE
+            }
+        }
+        noteView.text = buildString {
+            if (!GroupRide.hasLocationPermission(this@GroupRideActivity)) append(getString(R.string.grp_loc_denied)).append("\n\n")
+            append(getString(R.string.grp_paused_note))
+        }
+        renderMembers()
+        updateMap()
+    }
+
+    private fun refreshTime() {
+        if (GroupRide.session == null) return
+        timeView.text = getString(R.string.grp_time_left, GroupRideLogic.remainingText(GroupRide.remainingSeconds()))
+    }
+
+    private fun renderMembers() {
+        if (GroupRide.session == null) return
+        lastRows = android.os.SystemClock.elapsedRealtime()
+        val infos = GroupRide.infos()
+        membersHeader.text = getString(R.string.grp_members_count, infos.size)
+        membersBox.removeAllViews()
+        for (i in infos) membersBox.addView(row(i))
+        aloneView.visibility = if (infos.size <= 1) View.VISIBLE else View.GONE
+    }
+
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    private fun row(i: GroupMemberInfo): View {
+        val lost = i.member.state == GroupMemberState.LOST
+        val line = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(8), 0, dp(8))
+        }
+        line.addView(
+            TextView(this).apply {
+                text = i.initials
+                setTextColor(Color.WHITE)
+                textSize = 15f
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+                gravity = Gravity.CENTER
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(if (lost) GroupMarkIcon.LOST_GREY else GroupMark.colourOf(i.colourIndex))
+                }
+            },
+            LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(12) },
+        )
+        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        col.addView(
+            TextView(this).apply {
+                text = if (i.isYou) "${i.member.name} ${getString(R.string.grp_you)}" else i.member.name
+                setTextColor(getColor(R.color.text_primary))
+                textSize = 16f
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+            },
+        )
+        col.addView(
+            TextView(this).apply {
+                text = subtitle(i)
+                setTextColor(getColor(if (lost) R.color.status_busy else R.color.text_secondary))
+                textSize = 13f
+            },
+        )
+        line.addView(col, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        val speed = i.member.speedKmh
+        if (speed != null && i.member.state == GroupMemberState.MOVING) {
+            line.addView(
+                TextView(this).apply {
+                    text = Fmt.speed(this@GroupRideActivity, speed)
+                    setTextColor(getColor(R.color.text_primary))
+                    textSize = 15f
+                },
+            )
+        }
+        return line
+    }
+
+    private fun subtitle(i: GroupMemberInfo): String {
+        val parts = ArrayList<String>()
+        val st = i.member.state
+        if (st == GroupMemberState.LOST && i.member.hasPosition && i.ageSeconds != null) {
+            parts.add(getString(R.string.grp_lost_since, ageText(i.ageSeconds)))
+        } else {
+            parts.add(
+                getString(
+                    when (st) {
+                        GroupMemberState.MOVING -> R.string.grp_state_moving
+                        GroupMemberState.STOPPED -> R.string.grp_state_stopped
+                        GroupMemberState.LOST -> R.string.grp_state_lost
+                        GroupMemberState.LEFT -> R.string.grp_state_left
+                    },
+                ),
+            )
+        }
+        i.distanceMeters?.let { parts.add(GroupRideLogic.distanceText(it, Fmt.imperial(this), Locale.getDefault())) }
+        when (i.relation) {
+            GroupRelation.NEAR -> parts.add(getString(R.string.grp_rel_near))
+            GroupRelation.AHEAD -> parts.add(getString(R.string.grp_rel_ahead))
+            GroupRelation.BEHIND -> parts.add(getString(R.string.grp_rel_behind))
+            GroupRelation.UNKNOWN -> Unit
+        }
+        return parts.joinToString(" · ")
+    }
+
+    private fun ageText(seconds: Int): String {
+        val a = GroupRideLogic.age(seconds)
+        return when (a.unit) {
+            GroupAgeUnit.NOW -> getString(R.string.grp_unit_sec, 5)
+            GroupAgeUnit.SECONDS -> getString(R.string.grp_unit_sec, a.value)
+            GroupAgeUnit.MINUTES -> getString(R.string.grp_unit_min, a.value)
+            GroupAgeUnit.HOURS -> getString(R.string.grp_unit_hour, a.value)
+        }
+    }
+
+    // ---------------------------------------------------------------- map
+
+    private fun ensureMap(): DashMapEngine {
+        engine?.let { return it }
+        val guard = TouchGuard(this)
+        mapContainer.addView(guard, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        val e = DashMapEngine(this, guard)
+        e.onCreate(null)
+        if (resumed) e.onResume()
+        engine = e
+        return e
+    }
+
+    private fun updateMap() {
+        if (GroupRide.session == null) return
+        val e = ensureMap()
+        val infos = GroupRide.infos()
+        val marks = GroupRideLogic.allMarks(infos)
+        e.setGroup(marks, 0)
+        GroupRide.myPosition()?.let { e.setMe(it.first, it.second, (it.third ?: 0.0).toFloat()) }
+        // Frame everybody when the first positions arrive and whenever riders join or leave; after that the rider's own panning stays.
+        if (fittedFor != marks.size) fitMap(force = false)
+    }
+
+    private fun fitMap(force: Boolean) {
+        val e = engine ?: return
+        val marks = GroupRideLogic.allMarks(GroupRide.infos())
+        val points = ArrayList<Pair<Double, Double>>()
+        marks.forEach { points.add(it.latitude to it.longitude) }
+        GroupRide.myPosition()?.let { points.add(it.first to it.second) }
+        if (points.isEmpty()) return
+        if (!force && points.size < 2 && fittedFor >= 0) return
+        fittedFor = marks.size
+        e.fitPoints(points)
+    }
+}

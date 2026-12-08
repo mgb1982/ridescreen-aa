@@ -23,6 +23,7 @@ class OpenCfMotoApp : Application() {
         CrashGuard.install(this)
         SearchKeyGuard.install(this)
         AppVisibility.init(this)
+        try { GroupRide.init(this) } catch (e: Exception) { LogBus.log("[GROUP] init failed: $e") }
         CrashGuard.hydrateLogBus(this)
         TriggerTrace.init(this)
         DiskLog.init(this)

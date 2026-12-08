@@ -75,6 +75,29 @@ object DashCards {
         main.postDelayed(r, FAREWELL_MS)
     }
 
+    // ── group ride: a short text card over Android Auto (Google draws that map; no marker can be added to it)
+
+    /** Shows [text] ("Group: 4 · last one at 1.2 km") for [ms] over Android Auto on the dash. Nothing without a card-capable dash. */
+    fun groupCard(ctx: Context, text: String, ms: Long) {
+        if (!enabled(ctx)) return
+        val vp = AaVideoBridge.pipeline ?: return
+        val app = ctx.applicationContext
+        vp.showCard(ms) { w, h -> groupBitmap(app, w, h, text) }
+    }
+
+    private fun groupBitmap(ctx: Context, w: Int, h: Int, text: String): Bitmap {
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val s = minOf(w / 800f, h / 480f)
+        background(ctx, c, w, h, photo = false)
+        val x = 44f * s
+        c.drawText(ctx.getString(R.string.grp_title).uppercase(), x, 62f * s, paint(GOLD, 24f * s, font(ctx, R.font.archivo_semibold), 0.08f))
+        val p = paint(WHITE, 52f * s, font(ctx, R.font.archivo_black))
+        fit(p, text, w - 2 * x)
+        c.drawText(text, x, h / 2f + p.textSize / 3f, p)
+        return bmp
+    }
+
     // ── weather (one request per session start / park, cached)
 
     private data class Wx(val temp: Int, val code: Int, val rainSoon: Int, val rainTomorrow: Int, val at: Long)
