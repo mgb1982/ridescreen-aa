@@ -200,6 +200,7 @@ function scaled(o, s, c, dx = 0, dy = 0) {
     case 'image': l.x = px(l.x); l.y = py(l.y); mul('w', 1); mul('h', 1); if (isBackdrop(o)) coverClamp(l); break;
     case 'text': l.x = px(l.x); l.y = py(l.y); mul('size', 2); mul('unitSize', 2); mul('maxWidth', 2); if (l.stroke) l.stroke.width = round(l.stroke.width * s, 2); break;
     case 'bar': l.x = px(l.x); l.y = py(l.y); mul('w', 1); mul('h', 1); mul('radius'); break;
+    case 'screen': l.x = px(l.x); l.y = py(l.y); mul('w', DP.MIN_SCREEN); mul('h', DP.MIN_SCREEN); break;
     case 'arc': l.cx = px(l.cx); l.cy = py(l.cy); mul('r', 2); mul('width', 1); break;
     case 'needle': l.cx = px(l.cx); l.cy = py(l.cy); mul('length', 2); mul('tail'); mul('width', 0.5); mul('w', 1); mul('h', 1); mul('pivotX'); mul('pivotY'); break;
     case 'lamps':
@@ -403,6 +404,7 @@ const PRESETS = {
   needle: () => ({ type: 'needle', bind: 'speed', min: 0, max: 240, cx: 400, cy: 230, start: 135, sweep: 270, length: 120, tail: 16, width: 4, color: '#ff4040', glow: { color: '#aaff2020', radius: 6 } }),
   ticks: () => ({ type: 'ticks', scale: 'rpm', div: 1000, cx: 400, cy: 230, r: 182, start: 200, sweep: 140, size: 12, font: 'archivo-extrabold', color: '#ddffffff',
     tick: { r1: 166, r2: 174, width: 2, color: '#ccffffff' }, minor: { r1: 169, r2: 174, width: 1, color: '#66ffffff' }, minorPer: 1 }),
+  screen: () => ({ type: 'screen', x: 40, y: 60, w: 300, h: 200, fit: 'cover', color: '#000000' }),
   lamps: () => ({ type: 'lamps', bind: 'rpm', min: 0, max: 14000, items: [], _gen: { count: 12, layout: 'line', x1: 220, y1: 40, x2: 580, y2: 40, cx: 400, cy: 230, r: 180, start: 200, sweep: 140, size: 9, on: '#25d366', on2: '#ff2a2a', off: '#30343a' } }),
 };
 
@@ -425,6 +427,10 @@ async function addLayer(kind) {
       commit();
     });
     return;
+  }
+  if (kind === 'screen') {      // one per variant: a second tap selects the one that is there
+    const at = L.findIndex((x) => x.type === 'screen');
+    if (at >= 0) { S.sel = at; commit(); setTab('edit'); return; }
   }
   const l = PRESETS[kind]();
   if (l.type === 'lamps') { busy(true); await buildLamps(l); busy(false); }
@@ -466,7 +472,7 @@ function tabLayers(host) {
   const L = editable();
   const chips = el('div', { class: 'chips' });
   for (const [k, t] of [['bg', 'add_bg'], ['speed', 'add_speed'], ['value', 'add_value'], ['arc', 'add_arc'], ['bar', 'add_bar'],
-    ['lamps', 'add_lamps'], ['ticks', 'add_ticks'], ['needle', 'add_needle'], ['label', 'add_label'], ['clock', 'add_clock'], ['image', 'add_image']]) {
+    ['lamps', 'add_lamps'], ['ticks', 'add_ticks'], ['needle', 'add_needle'], ['screen', 'add_screen'], ['label', 'add_label'], ['clock', 'add_clock'], ['image', 'add_image']]) {
     chips.append(el('button', { text: T(t), disabled: !L, onclick: () => addLayer(k) }));
   }
   host.append(chips, el('h3', { text: T('tab_layers') }));
@@ -651,6 +657,12 @@ function tabEdit(host) {
       if (!l.src) f.append(num(l, 'length', T('f_length'), { min: 1 }), num(l, 'tail', T('f_tail'), { min: 0 }),
         num(l, 'width', T('f_width'), { min: 0.5, step: 0.5 }), colour(l, 'color', T('f_color')));
       f.append(optional(l, 'glow', T('f_glow'), { color: '#aaffffff', radius: 6 }, glowFields(l, 'glow')));
+      break;
+    case 'screen':
+      f.append(num(l, 'x', T('f_x')), num(l, 'y', T('f_y')), num(l, 'w', T('f_w'), { min: DP.MIN_SCREEN }), num(l, 'h', T('f_h'), { min: DP.MIN_SCREEN }),
+        choice(l, 'fit', T('f_fit'), [['contain', T('fit_contain')], ['cover', T('fit_cover')]], { def: 'contain' }),
+        colour(l, 'color', T('f_color'), { wide: true }));
+      host.append(el('p', { class: 'hint', text: T('screen_hint') }));
       break;
     case 'ticks': {
       f.append(choice(l, 'scale', T('f_bind'), [['speed', T('scale_speed')], ['rpm', T('scale_rpm')]], { wide: true, after: () => { if (l.scale === 'rpm') l.div = 1000; else delete l.div; } }),

@@ -18,7 +18,8 @@ const DP = {
     'barlow-bold-italic': 'barlow_condensed_bold_italic', 'barlow-semibold-italic': 'barlow_condensed_semibold_italic',
     'barlow-medium': 'barlow_condensed_medium',
   },
-  TYPES: ['image', 'text', 'arc', 'bar', 'needle', 'lamps', 'ticks'],
+  TYPES: ['image', 'text', 'arc', 'bar', 'needle', 'lamps', 'ticks', 'screen'],
+  MIN_SCREEN: 60,
   SCALES: ['speed', 'rpm'],
 };
 
@@ -127,6 +128,7 @@ function checkPack(m, pictureNames) {
     const L = v.layers || [];
     if (!L.length) err.push(`${T(variant)}: ${T('err_no_layers')}`);
     if (L.length > DP.MAX_LAYERS) err.push(`${T(variant)}: > ${DP.MAX_LAYERS}`);
+    if (L.filter((l) => l.type === 'screen').length > 1) err.push(`${T(variant)}: ${T('err_one_screen')}`);
     L.forEach((l, i) => {
       const where = `${T(variant)} · ${i + 1} (${T('type_' + l.type) || l.type})`;
       const bad = (what) => err.push(`${where}: ${what}`);
@@ -170,6 +172,12 @@ function checkPack(m, pictureNames) {
           if (!Array.isArray(l.items) || !l.items.length || l.items.length > DP.MAX_LAMPS) bad(`1–${DP.MAX_LAMPS}`);
           (l.items || []).forEach((it) => { img(it.on); if (it.off) img(it.off); });
           break;
+        case 'screen':
+          num('x'); num('y'); posn('w'); posn('h');
+          if (l.w < DP.MIN_SCREEN || l.h < DP.MIN_SCREEN) bad(`≥ ${DP.MIN_SCREEN}`);
+          if (has(l, 'fit') && !['contain', 'cover'].includes(l.fit)) bad('fit');
+          if (has(l, 'color')) col(l.color, 'color');
+          break;
         case 'ticks':
           if (!DP.SCALES.includes(l.scale)) bad('scale');
           num('cx'); num('cy'); posn('r'); num('start'); num('sweep'); posn('size'); col(l.color, 'color');
@@ -191,7 +199,7 @@ function checkPack(m, pictureNames) {
 /** Rough bounds of a layer in pack units (for selection, dragging and the hidden-strip warning). */
 function layerBox(l, measure) {
   switch (l.type) {
-    case 'image': case 'bar': return { x: l.x, y: l.y, w: l.w, h: l.h };
+    case 'image': case 'bar': case 'screen': return { x: l.x, y: l.y, w: l.w, h: l.h };
     case 'text': {
       const w = measure ? measure(l) : (l.size || 20) * 0.6 * ((l.text || '888').length + (l.unit || '').length * 0.5);
       const x = l.align === 'center' ? l.x - w / 2 : l.align === 'right' ? l.x - w : l.x;
