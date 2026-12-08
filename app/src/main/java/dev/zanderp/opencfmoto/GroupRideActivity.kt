@@ -5,8 +5,12 @@ package dev.zanderp.opencfmoto
 import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.GradientDrawable
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -17,12 +21,14 @@ import android.view.MotionEvent
 import android.view.View
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -56,6 +62,8 @@ class GroupRideActivity : AppCompatActivity() {
     private lateinit var joinBtn: MaterialButton
     private lateinit var scanBtn: MaterialButton
     private lateinit var codeView: TextView
+    private lateinit var qrView: ImageView
+    private var qrFor: String? = null
     private lateinit var timeView: TextView
     private lateinit var statusView: TextView
     private lateinit var noteView: TextView
@@ -74,7 +82,10 @@ class GroupRideActivity : AppCompatActivity() {
 
     private val listener: () -> Unit = { refresh() }
 
-    private val permission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { refresh() }
+    private val permission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        GroupRide.syncService()   // the location permission was answered: the group's service can start now
+        refresh()
+    }
 
     private val scanner = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         val raw = r.data?.getStringExtra(QrScanActivity.RESULT_QR) ?: return@registerForActivityResult
@@ -112,6 +123,7 @@ class GroupRideActivity : AppCompatActivity() {
         joinBtn = findViewById(R.id.group_join)
         scanBtn = findViewById(R.id.group_scan)
         codeView = findViewById(R.id.group_code)
+        qrView = findViewById(R.id.group_qr)
         timeView = findViewById(R.id.group_time)
         statusView = findViewById(R.id.group_status)
         noteView = findViewById(R.id.group_note)
@@ -216,9 +228,7 @@ class GroupRideActivity : AppCompatActivity() {
             .setPositiveButton(if (join) R.string.grp_consent_join else R.string.grp_consent_create) { _, _ ->
                 val name = GroupRideLogic.cleanDisplay(nameInput.text.toString())
                 GroupRide.saveName(this, nameInput.text.toString().trim())
-                if (!GroupRide.hasLocationPermission(this)) {
-                    permission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-                }
+                askPermissions()
                 setBusy(if (join) R.string.grp_busy_joining else R.string.grp_busy_creating)
                 val done: (GroupIssue?) -> Unit = { issue ->
                     busy = false
@@ -229,6 +239,37 @@ class GroupRideActivity : AppCompatActivity() {
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
+    }
+
+    /**
+     * Location "while in use" (the group's foreground service is started with the app visible, so "all the time" is not
+     * needed) and, on Android 13+, the notification that service shows.
+     */
+    private fun askPermissions() {
+        val ask = ArrayList<String>()
+        if (!GroupRide.hasLocationPermission(this)) {
+            ask.add(Manifest.permission.ACCESS_FINE_LOCATION)
+            ask.add(Manifest.permission.ACCESS_COARSE_LOCATION)
+        }
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) ask.add(Manifest.permission.POST_NOTIFICATIONS)
+        if (ask.isNotEmpty()) permission.launch(ask.toTypedArray())
+    }
+
+    /** The group's code as a QR: the bare "XXXX-XXXX", black on white with the 4-module quiet zone, sharp pixels. */
+    private fun showQr(code: String) {
+        if (qrFor == code) return
+        qrFor = code
+        val m = QrEncoder.encodeAlphanumeric(code)
+        if (m == null) { qrView.visibility = View.GONE; return }
+        val quiet = 4
+        val side = m.size + 2 * quiet
+        val bmp = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+        bmp.eraseColor(Color.WHITE)
+        for (y in 0 until m.size) for (x in 0 until m.size) if (m[x, y]) bmp.setPixel(x + quiet, y + quiet, Color.BLACK)
+        qrView.setImageDrawable(BitmapDrawable(resources, bmp).apply { isFilterBitmap = false })
+        qrView.visibility = View.VISIBLE
     }
 
     private fun setBusy(messageRes: Int) {
@@ -297,6 +338,7 @@ class GroupRideActivity : AppCompatActivity() {
         outBox.visibility = View.GONE
         inBox.visibility = View.VISIBLE
         codeView.text = GroupRideLogic.displayCode(s.code)
+        showQr(GroupRideLogic.displayCode(s.code))
         endBtn.visibility = if (GroupRide.isCreator()) View.VISIBLE else View.GONE
         refreshTime()
         val issue = GroupRide.issue

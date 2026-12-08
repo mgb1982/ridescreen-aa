@@ -145,6 +145,17 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp" />
 
+            <!-- The code as a QR (the bare XXXX-XXXX, as the iPhone app makes it) for another rider to scan. -->
+            <ImageView
+                android:id="@+id/group_qr"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:contentDescription="@string/grp_code_label"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/group_share"
                 style="@style/Widget.OpenCfMoto.Segment"

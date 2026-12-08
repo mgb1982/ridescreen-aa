@@ -57,8 +57,16 @@
     <string name="grp_code_hint">Group code · XXXX-XXXX</string>
     <string name="grp_dash_text">Group: %1$d · last one at %2$s</string>
     <string name="grp_dash_text_n">Group: %1$d</string>
-    <string name="grp_paused_note">Your position is sent while RideScreen is open on screen or the bike is connected. With the screen off and no bike connected, sending pauses and the others will see you with no signal.</string>
+    <string name="grp_paused_note">Your position keeps being sent with the screen off while the group is active: RideScreen shows a fixed notification meanwhile. If you close the app completely or restart the phone, open it again to resume.</string>
+    <string name="grp_notif_title">Riding as a group</string>
     <string name="grp_loc_denied">RideScreen has no location permission: the others will not see your position. Turn it on in Android settings.</string>
     <string name="grp_qr_invalid">That QR is not from a RideScreen group.</string>
     <string name="grp_scan_hint">Point at the group\'s QR</string>
+    <string name="grp_evt_lost">%1$s: no signal</string>
+    <string name="grp_evt_behind">%1$s is falling behind</string>
+    <string name="grp_evt_behind_at">%1$s is %2$s behind</string>
+    <string name="grp_evt_stopped">%1$s has stopped</string>
+    <string name="grp_evt_joined">%1$s joined</string>
+    <string name="grp_evt_left">%1$s left</string>
+    <string name="grp_evt_more">+%1$d more</string>
 </resources>

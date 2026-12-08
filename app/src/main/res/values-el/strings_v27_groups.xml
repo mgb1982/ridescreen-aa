@@ -56,8 +56,16 @@
     <string name="grp_code_hint">Κωδικός ομάδας · XXXX-XXXX</string>
     <string name="grp_dash_text">Ομάδα: %1$d · ο τελευταίος σε %2$s</string>
     <string name="grp_dash_text_n">Ομάδα: %1$d</string>
-    <string name="grp_paused_note">Η θέση σου στέλνεται όσο το RideScreen είναι ανοιχτό στην οθόνη ή η μοτοσικλέτα είναι συνδεδεμένη. Με σβηστή οθόνη και χωρίς συνδεδεμένη μοτοσικλέτα, η αποστολή σταματά προσωρινά και οι άλλοι σε βλέπουν χωρίς σήμα.</string>
+    <string name="grp_paused_note">Η θέση σου συνεχίζει να αποστέλλεται με σβηστή οθόνη όσο η ομάδα είναι ενεργή: το RideScreen εμφανίζει μόνιμη ειδοποίηση εν τω μεταξύ. Αν κλείσεις εντελώς την εφαρμογή ή κάνεις επανεκκίνηση το κινητό, άνοιξέ την ξανά για να συνεχίσει.</string>
     <string name="grp_loc_denied">Το RideScreen δεν έχει άδεια τοποθεσίας: οι άλλοι δεν θα βλέπουν τη θέση σου. Ενεργοποίησέ την στις ρυθμίσεις του Android.</string>
     <string name="grp_qr_invalid">Αυτός ο κωδικός QR δεν ανήκει σε ομάδα RideScreen.</string>
     <string name="grp_scan_hint">Στόχευσε τον κωδικό QR της ομάδας</string>
+    <string name="grp_notif_title">Βόλτα σε ομάδα</string>
+    <string name="grp_evt_lost">%1$s: χωρίς σήμα</string>
+    <string name="grp_evt_behind">%1$s μένει πίσω</string>
+    <string name="grp_evt_behind_at">%1$s μένει πίσω, σε απόσταση %2$s</string>
+    <string name="grp_evt_stopped">%1$s σταμάτησε</string>
+    <string name="grp_evt_joined">%1$s συνδέθηκε</string>
+    <string name="grp_evt_left">%1$s αποχώρησε</string>
+    <string name="grp_evt_more">και %1$d ακόμη</string>
 </resources>

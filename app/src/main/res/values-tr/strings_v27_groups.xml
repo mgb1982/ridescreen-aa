@@ -56,8 +56,16 @@
     <string name="grp_code_hint">Grup kodu · XXXX-XXXX</string>
     <string name="grp_dash_text">Grup: %1$d · son kişi %2$s uzakta</string>
     <string name="grp_dash_text_n">Grup: %1$d</string>
-    <string name="grp_paused_note">RideScreen ekranda açıkken veya motosiklet bağlıyken konumun gönderilir. Ekran kapalıyken ve motosiklet bağlı değilken gönderim durur, diğerleri seni sinyalsiz görür.</string>
+    <string name="grp_paused_note">Grup etkin olduğu sürece konumun ekran kapalıyken de gönderilmeye devam eder: bu sırada RideScreen sabit bir bildirim gösterir. Uygulamayı tamamen kapatırsan veya telefonu yeniden başlatırsan, devam etmek için tekrar aç.</string>
     <string name="grp_loc_denied">RideScreen\'in konum izni yok: diğerleri konumunu görmeyecek. Android ayarlarından aç.</string>
     <string name="grp_qr_invalid">Bu QR kodu bir RideScreen grubuna ait değil.</string>
     <string name="grp_scan_hint">Kamerayı grubun QR koduna doğrult</string>
+    <string name="grp_notif_title">Grupla sürüş</string>
+    <string name="grp_evt_lost">%1$s: sinyal yok</string>
+    <string name="grp_evt_behind">%1$s geride kaldı</string>
+    <string name="grp_evt_behind_at">%1$s geride kaldı, %2$s</string>
+    <string name="grp_evt_stopped">%1$s durdu</string>
+    <string name="grp_evt_joined">%1$s katıldı</string>
+    <string name="grp_evt_left">%1$s ayrıldı</string>
+    <string name="grp_evt_more">ve %1$d kişi daha</string>
 </resources>

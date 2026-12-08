@@ -1086,6 +1086,7 @@ class MainActivity : AppCompatActivity() {
         try { BackgroundLocationAsk.maybeAsk(this) } catch (_: Exception) {}
         renderQuickDestinations()
         renderDashCard(redrawPreview = true)
+        renderGroupCard()
         // Back from the app's permission page / Bluetooth / Wi‑Fi settings: carry on with Connect.
         if (pendingAaQr != null && dev.zanderp.opencfmoto.aa.AaSelfMode.canAttemptHur(this) &&
             WifiGate.isWifiEnabled(this)
@@ -1619,8 +1620,22 @@ class MainActivity : AppCompatActivity() {
         card.visibility = View.VISIBLE
     }
 
+    /**
+     * 2.7 · group rides on Home: for somebody who installed the app to join a friend's group and has no bike linked (the
+     * other entry is in the Trips tab), and for everybody while a group is active.
+     */
+    private fun renderGroupCard() {
+        val card = findViewById<View?>(R.id.group_home_card) ?: return
+        val on = GroupRide.active
+        if (!GroupRide.available || (BikeMemory.hasSaved(this) && !on)) { card.visibility = View.GONE; return }
+        findViewById<TextView>(R.id.group_home_sub).setText(if (on) R.string.grp_entry_on else R.string.grp_entry_sub)
+        card.setOnClickListener { GroupRideActivity.start(this) }
+        card.visibility = View.VISIBLE
+    }
+
     private fun renderHomeMode(phase: Phase) {
         renderDashCard()
+        renderGroupCard()
         val live = sessionAlive(phase)
         findViewById<View?>(R.id.live_section)?.visibility = if (live) View.VISIBLE else View.GONE
         findViewById<View?>(R.id.hero_card)?.let { hero ->

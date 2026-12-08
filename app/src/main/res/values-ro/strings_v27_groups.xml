@@ -56,8 +56,16 @@
     <string name="grp_code_hint">Codul grupului · XXXX-XXXX</string>
     <string name="grp_dash_text">Grup: %1$d · ultimul la %2$s</string>
     <string name="grp_dash_text_n">Grup: %1$d</string>
-    <string name="grp_paused_note">Poziția ta este trimisă cât timp RideScreen este deschisă pe ecran sau moto este conectată. Cu ecranul stins și fără moto conectată, trimiterea se întrerupe, iar ceilalți te văd fără semnal.</string>
+    <string name="grp_paused_note">Poziția ta continuă să fie trimisă cu ecranul stins cât timp grupul este activ: RideScreen afișează între timp o notificare fixă. Dacă închizi complet aplicația sau repornești telefonul, deschide-o din nou ca să reiei.</string>
     <string name="grp_loc_denied">RideScreen nu are permisiunea de localizare: ceilalți nu îți vor vedea poziția. Activeaz-o în setările Android.</string>
     <string name="grp_qr_invalid">Codul QR nu este al unui grup RideScreen.</string>
     <string name="grp_scan_hint">Îndreaptă camera spre QR-ul grupului</string>
+    <string name="grp_notif_title">Mers în grup</string>
+    <string name="grp_evt_lost">%1$s: fără semnal</string>
+    <string name="grp_evt_behind">%1$s rămâne în urmă</string>
+    <string name="grp_evt_behind_at">%1$s rămâne în urmă, la %2$s</string>
+    <string name="grp_evt_stopped">%1$s s-a oprit</string>
+    <string name="grp_evt_joined">%1$s s-a alăturat</string>
+    <string name="grp_evt_left">%1$s a plecat</string>
+    <string name="grp_evt_more">și încă %1$d</string>
 </resources>

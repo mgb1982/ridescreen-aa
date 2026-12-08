@@ -56,8 +56,16 @@
     <string name="grp_code_hint">รหัสกลุ่ม · XXXX-XXXX</string>
     <string name="grp_dash_text">กลุ่ม: %1$d · คนสุดท้ายห่าง %2$s</string>
     <string name="grp_dash_text_n">กลุ่ม: %1$d</string>
-    <string name="grp_paused_note">ตำแหน่งของคุณจะถูกส่งขณะที่ RideScreen เปิดอยู่บนหน้าจอหรือเชื่อมต่อกับมอเตอร์ไซค์ เมื่อปิดหน้าจอและไม่ได้เชื่อมต่อมอเตอร์ไซค์ การส่งจะหยุดชั่วคราว และคนอื่นจะเห็นคุณว่าไม่มีสัญญาณ</string>
+    <string name="grp_paused_note">ตำแหน่งของคุณยังคงถูกส่งขณะปิดหน้าจอตราบใดที่กลุ่มยังทำงานอยู่ RideScreen จะแสดงการแจ้งเตือนถาวรไว้ระหว่างนั้น หากปิดแอปโดยสมบูรณ์หรือรีสตาร์ทโทรศัพท์ ให้เปิดแอปอีกครั้งเพื่อดำเนินการต่อ</string>
     <string name="grp_loc_denied">RideScreen ไม่มีสิทธิ์เข้าถึงตำแหน่ง คนอื่นจะไม่เห็นตำแหน่งของคุณ เปิดสิทธิ์ได้ในการตั้งค่า Android</string>
     <string name="grp_qr_invalid">QR นี้ไม่ใช่ของกลุ่ม RideScreen</string>
     <string name="grp_scan_hint">ส่องไปที่ QR ของกลุ่ม</string>
+    <string name="grp_notif_title">ขับเป็นกลุ่มอยู่</string>
+    <string name="grp_evt_lost">%1$s: ไม่มีสัญญาณ</string>
+    <string name="grp_evt_behind">%1$s ตามหลัง</string>
+    <string name="grp_evt_behind_at">%1$s ตามหลัง ห่าง %2$s</string>
+    <string name="grp_evt_stopped">%1$s หยุดแล้ว</string>
+    <string name="grp_evt_joined">%1$s เข้าร่วมแล้ว</string>
+    <string name="grp_evt_left">%1$s ออกไปแล้ว</string>
+    <string name="grp_evt_more">และอีก %1$d คน</string>
 </resources>

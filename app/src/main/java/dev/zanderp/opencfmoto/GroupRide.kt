@@ -28,9 +28,10 @@ import java.util.concurrent.Executors
  * One request both sends my position and brings everybody's back ("pos"), every 10 s while moving and every 30 s when
  * stopped, with a back-off without coverage. Only the latest fix is sent, never an old one.
  *
- * It posts while the app is in the foreground or while the bike session is alive (the foreground service of the
- * session keeps the process and the GPS going with the screen off). Outside those two cases the loop pauses and
- * picks up where it left off; the others see the rider as "no signal" meanwhile. Nothing is sent before the rider
+ * It posts while something keeps the process and the GPS alive: the app on screen, the bike session, or the group's own
+ * foreground service ([GroupRideService], started with the app visible when a group begins; see [GroupKeepAlive]). With
+ * none of the three (a group resumed after a restart, app not opened yet) the loop pauses and picks up where it left
+ * off; the others see the rider as "no signal" meanwhile. Nothing is sent before the rider
  * accepted the consent text of that group (the callers pass [consent]).
  *
  * The token lives in the app's private storage (group_ride.xml, excluded from backups and device transfer), never in
@@ -41,10 +42,9 @@ object GroupRide {
     private const val KEY_SESSION = "session"
     private const val UI_PREFS = "group_ride_ui"
     private const val KEY_NAME = "name"
-    private const val GPS_EVERY_MS = 5_000L
     private const val PAUSED_CHECK_MS = 15_000L
-    private const val AA_CARD_EVERY_MS = 90_000L
     private const val AA_CARD_SHOW_MS = 4_000L
+    private const val AA_CARD_NAMED = 2             // events named on one card; the rest are counted
 
     private val main = Handler(Looper.getMainLooper())
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "group-ride").apply { isDaemon = true } }
@@ -82,8 +82,10 @@ object GroupRide {
     @Volatile private var moving = false
     @Volatile private var bikeSession = false
     @Volatile private var fix: Location? = null
-    @Volatile private var lastCardAt = 0L
+    private var events = GroupEventState()          // main thread only
     private var gpsOn = false
+    private var gpsEveryMs = 0L
+    private var stillSince = 0L                     // elapsedRealtime when the rider was last seen moving (0: not yet)
     private var lifecycleHooked = false
 
     val available: Boolean get() = BuildConfig.TELEMETRY_URL.isNotBlank()
@@ -113,7 +115,7 @@ object GroupRide {
             lifecycleHooked = true
             app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
                 override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-                override fun onActivityStarted(activity: Activity) { kick() }
+                override fun onActivityStarted(activity: Activity) { kick(); syncService() }
                 override fun onActivityResumed(activity: Activity) {}
                 override fun onActivityPaused(activity: Activity) {}
                 override fun onActivityStopped(activity: Activity) {}
@@ -146,8 +148,29 @@ object GroupRide {
         return p == Phase.STREAMING || p == Phase.MIRRORING
     }
 
-    /** Whether the loop may post now: app in the foreground, or the bike session (and its service) alive. */
-    fun mayPost(): Boolean = AppVisibility.inForeground || sessionAlive()
+    /** Whether the loop may post now: the app on screen, the bike session, or the group's own service keeps it alive. */
+    fun mayPost(): Boolean = GroupKeepAlive.mayPost(AppVisibility.inForeground, sessionAlive(), GroupRideService.running)
+
+    /**
+     * Starts the group's foreground service when a group is active and the app is visible, and stops it when the group
+     * is over. Called when a group begins or ends, when a screen opens and when the location permission is answered.
+     */
+    fun syncService() {
+        val ctx = appCtx ?: return
+        main.post {
+            val action = GroupKeepAlive.serviceAction(
+                session != null, GroupRideService.running, AppVisibility.inForeground, hasLocationPermission(ctx),
+            )
+            when (action) {
+                GroupKeepAlive.ServiceAction.START -> GroupRideService.start(ctx)
+                GroupKeepAlive.ServiceAction.STOP -> GroupRideService.stop(ctx)
+                GroupKeepAlive.ServiceAction.NONE -> Unit
+            }
+        }
+    }
+
+    /** Riders in the group now (those who left are not counted). */
+    fun activeCount(): Int = GroupRideLogic.activeCount(members)
 
     /** Posts soon (a screen opened or the session started), without breaking the 3 s minimum gap. */
     fun kick() {
@@ -221,6 +244,7 @@ object GroupRide {
 
     private fun begin(app: Context, s: GroupSession) {
         resetLoop()
+        events = GroupEventState()
         session = s
         you = s.riderId
         members = emptyList()
@@ -228,6 +252,7 @@ object GroupRide {
         persist(app, s)
         LogBus.log("[GROUP] joined")
         changed()
+        syncService()
         schedule(0L)
     }
 
@@ -274,7 +299,11 @@ object GroupRide {
         connected = false
         paused = false
         issue = why
+        // The group ended for everybody (its creator ended it, or it expired): one last card over Android Auto.
+        if (why == GroupIssue.ENDED) showEvents(GroupEvents.ended(events, SystemClock.elapsedRealtime()).second)
+        events = GroupEventState()
         if (app != null) clearStored()
+        syncService()
         changed()
     }
 
@@ -289,6 +318,7 @@ object GroupRide {
         resynced = false
         inFlight = false
         moving = false
+        stillSince = 0L
         connected = false
         main.removeCallbacks(tick)
     }
@@ -309,16 +339,20 @@ object GroupRide {
             return
         }
         if (!mayPost()) {
-            // Background without a bike session: nothing is sent and the GPS is released until the app is seen again.
+            // Background with neither a bike session nor the group service: nothing is sent and the GPS is released
+            // until the app is seen again.
             if (!paused) { paused = true; changed() }
             stopGps()
             schedule(PAUSED_CHECK_MS)
             return
         }
         if (paused) { paused = false; changed() }
-        startGps(ctx)
         val loc = freshFix(ctx, now)
         moving = loc != null && GroupRideLogic.isMoving(GroupRideLogic.speedKmh(loc.speed.toDouble()))
+        // Still for a while: the GPS is asked less often (a stopped rider still posts a fresh position every 30 s).
+        val nowE = SystemClock.elapsedRealtime()
+        if (moving || stillSince == 0L) stillSince = nowE
+        startGps(ctx, GroupKeepAlive.gpsIntervalMs(moving, nowE - stillSince))
         val body = GroupRideLogic.positionBody(
             lat = loc?.latitude, lon = loc?.longitude, speedMps = loc?.takeIf { it.hasSpeed() }?.speed?.toDouble() ?: 0.0,
             courseDegrees = loc?.takeIf { it.hasBearing() }?.bearing?.toDouble(), fixMs = loc?.time ?: now, skewMs = skewMs,
@@ -357,7 +391,9 @@ object GroupRide {
                         session = updated
                         appCtx?.let { persist(it, updated) }
                     }
-                    maybeCard()
+                    val (next, notices) = GroupEvents.step(events, infos(), moving, SystemClock.elapsedRealtime())
+                    events = next
+                    showEvents(notices)
                 }
             }
             is GroupOutcome.Resync -> {
@@ -385,10 +421,13 @@ object GroupRide {
     private val gps = LocationListener { l -> fix = l }
 
     @SuppressLint("MissingPermission")
-    private fun startGps(ctx: Context) {
-        if (gpsOn || !hasLocationPermission(ctx)) return
+    private fun startGps(ctx: Context, everyMs: Long) {
+        if (!hasLocationPermission(ctx)) return
+        if (gpsOn && gpsEveryMs == everyMs) return
+        if (gpsOn) LocationHub.unsubscribe(this)   // another interval: swap the subscription
+        gpsEveryMs = everyMs
         gpsOn = LocationHub.subscribe(
-            ctx, this, listOf(LocationFanout.Spec(LocationManager.GPS_PROVIDER, GPS_EVERY_MS, 0f)), gps, Looper.getMainLooper(),
+            ctx, this, listOf(LocationFanout.Spec(LocationManager.GPS_PROVIDER, everyMs, 0f)), gps, Looper.getMainLooper(),
         )
     }
 
@@ -460,18 +499,35 @@ object GroupRide {
     }
 
     /**
-     * Android Auto on the dash: Google draws that map and no marker can be added, so the group shows as a short text card
-     * now and then (the dashboard design has its own banner, see [GroupDashOverlay]).
+     * Android Auto on the dash: Google draws that map and no marker can be added, so the group speaks up with a short
+     * text card only when something happens (see [GroupEvents]: a rider without signal, left behind or stopped, somebody
+     * joined or left, the group ended). The dashboard design has its own banner, see [GroupDashOverlay]. The card
+     * switch of the dash is respected by [DashCards.groupCard].
      */
-    private fun maybeCard() {
+    private fun showEvents(notices: List<GroupEvent>) {
+        if (notices.isEmpty()) return
         val app = appCtx ?: return
         if (ConnectionState.phase != Phase.STREAMING || DashboardMode.wanted) return
-        val nowE = SystemClock.elapsedRealtime()
-        if (nowE - lastCardAt < AA_CARD_EVERY_MS) return
-        if (infos().none { !it.isYou && it.member.hasPosition }) return
-        val text = dashText(app) ?: return
-        lastCardAt = nowE
-        DashCards.groupCard(app, text, AA_CARD_SHOW_MS)
+        val summary = GroupEvents.summary(notices, AA_CARD_NAMED)
+        val parts = summary.shown.map { eventText(app, it) }.toMutableList()
+        if (summary.extra > 0) parts.add(app.getString(R.string.grp_evt_more, summary.extra))
+        DashCards.groupCard(app, parts.joinToString(" · "), AA_CARD_SHOW_MS)
+    }
+
+    private fun eventText(ctx: Context, e: GroupEvent): String {
+        val name = e.name.orEmpty()
+        return when (e.kind) {
+            GroupEventKind.LOST -> ctx.getString(R.string.grp_evt_lost, name)
+            GroupEventKind.BEHIND -> {
+                val d = e.distanceMeters
+                if (d == null) ctx.getString(R.string.grp_evt_behind, name)
+                else ctx.getString(R.string.grp_evt_behind_at, name, GroupRideLogic.distanceText(d, Fmt.imperial(ctx), Locale.getDefault()))
+            }
+            GroupEventKind.STOPPED -> ctx.getString(R.string.grp_evt_stopped, name)
+            GroupEventKind.JOINED -> ctx.getString(R.string.grp_evt_joined, name)
+            GroupEventKind.LEFT -> ctx.getString(R.string.grp_evt_left, name)
+            GroupEventKind.ENDED -> ctx.getString(R.string.grp_issue_ended)
+        }
     }
 
     // ---------------------------------------------------------------- storage

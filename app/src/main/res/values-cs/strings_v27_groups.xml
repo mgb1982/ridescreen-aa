@@ -56,8 +56,16 @@
     <string name="grp_code_hint">Kód skupiny · XXXX-XXXX</string>
     <string name="grp_dash_text">Skupina: %1$d · poslední ve vzdálenosti %2$s</string>
     <string name="grp_dash_text_n">Skupina: %1$d</string>
-    <string name="grp_paused_note">Tvoje poloha se odesílá, dokud je RideScreen otevřená na obrazovce nebo je motorka připojená. S vypnutou obrazovkou a bez připojené motorky se odesílání pozastaví a ostatní tě uvidí bez signálu.</string>
+    <string name="grp_paused_note">Tvoje poloha se dál odesílá s vypnutou obrazovkou, dokud je skupina aktivní: RideScreen mezitím zobrazuje stálé upozornění. Pokud aplikaci úplně zavřeš nebo restartuješ telefon, otevři ji znovu, aby pokračovala.</string>
     <string name="grp_loc_denied">RideScreen nemá oprávnění k poloze: ostatní neuvidí tvoji polohu. Zapni ho v nastavení Androidu.</string>
     <string name="grp_qr_invalid">Tento QR kód není ze skupiny RideScreen.</string>
     <string name="grp_scan_hint">Zamiř na QR kód skupiny</string>
+    <string name="grp_notif_title">Jízda ve skupině</string>
+    <string name="grp_evt_lost">%1$s: bez signálu</string>
+    <string name="grp_evt_behind">%1$s zaostává</string>
+    <string name="grp_evt_behind_at">%1$s zaostává ve vzdálenosti %2$s</string>
+    <string name="grp_evt_stopped">%1$s zastavil</string>
+    <string name="grp_evt_joined">%1$s se připojil</string>
+    <string name="grp_evt_left">%1$s odešel</string>
+    <string name="grp_evt_more">a %1$d dalších</string>
 </resources>

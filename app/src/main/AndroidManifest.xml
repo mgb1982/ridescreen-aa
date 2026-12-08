@@ -281,6 +281,11 @@
         <activity
             android:name=".GroupRideActivity"
             android:exported="false" />
+        <!-- Group rides with the screen off and no bike connected: keeps the posting loop and the GPS alive. Started only with the app visible. -->
+        <service
+            android:name=".GroupRideService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
         <service
             android:name=".WearListenerService"
             android:exported="true">

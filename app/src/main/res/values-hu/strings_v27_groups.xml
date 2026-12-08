@@ -56,8 +56,16 @@
     <string name="grp_code_hint">A csoport kódja · XXXX-XXXX</string>
     <string name="grp_dash_text">Csoport: %1$d · az utolsó %2$s-re</string>
     <string name="grp_dash_text_n">Csoport: %1$d</string>
-    <string name="grp_paused_note">A pozíciód addig küldődik, amíg a RideScreen nyitva van a képernyőn, vagy a motor csatlakoztatva van. Kikapcsolt képernyővel és csatlakoztatott motor nélkül a küldés szünetel, a többiek jel nélkülinek látnak.</string>
+    <string name="grp_paused_note">A pozíciód a képernyő kikapcsolt állapotában is küldődik, amíg a csoport aktív: a RideScreen addig állandó értesítést mutat. Ha teljesen bezárod az appot vagy újraindítod a telefont, nyisd meg újra a folytatáshoz.</string>
     <string name="grp_loc_denied">A RideScreennek nincs helymeghatározási engedélye: a többiek nem látják a pozíciódat. Kapcsold be az Android beállításaiban.</string>
     <string name="grp_qr_invalid">Ez a QR-kód nem egy RideScreen-csoporté.</string>
     <string name="grp_scan_hint">Irányítsd a kamerát a csoport QR-kódjára</string>
+    <string name="grp_notif_title">Közös motorozás</string>
+    <string name="grp_evt_lost">%1$s: nincs jel</string>
+    <string name="grp_evt_behind">%1$s lemarad</string>
+    <string name="grp_evt_behind_at">%1$s lemarad, %2$s távolságra</string>
+    <string name="grp_evt_stopped">%1$s megállt</string>
+    <string name="grp_evt_joined">%1$s csatlakozott</string>
+    <string name="grp_evt_left">%1$s kilépett</string>
+    <string name="grp_evt_more">és %1$d további</string>
 </resources>

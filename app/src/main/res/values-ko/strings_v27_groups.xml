@@ -56,8 +56,16 @@
     <string name="grp_code_hint">그룹 코드 · XXXX-XXXX</string>
     <string name="grp_dash_text">그룹: %1$d명 · 맨 뒤 %2$s</string>
     <string name="grp_dash_text_n">그룹: %1$d명</string>
-    <string name="grp_paused_note">RideScreen이 화면에 열려 있거나 바이크가 연결되어 있는 동안 위치가 전송됩니다. 화면이 꺼져 있고 바이크도 연결되어 있지 않으면 전송이 일시 중지되고, 다른 사람에게는 신호 없음으로 표시됩니다.</string>
+    <string name="grp_paused_note">그룹이 활성화된 동안에는 화면이 꺼져 있어도 위치가 계속 전송됩니다. 이 동안 RideScreen이 고정 알림을 표시합니다. 앱을 완전히 종료하거나 휴대폰을 재시작했다면 다시 열어 재개하세요.</string>
     <string name="grp_loc_denied">RideScreen에 위치 권한이 없어서 다른 사람에게 내 위치가 보이지 않습니다. Android 설정에서 켜 주세요.</string>
     <string name="grp_qr_invalid">이 QR은 RideScreen 그룹의 것이 아닙니다.</string>
     <string name="grp_scan_hint">그룹의 QR을 비춰 주세요</string>
+    <string name="grp_notif_title">그룹 라이딩 중</string>
+    <string name="grp_evt_lost">%1$s: 신호 없음</string>
+    <string name="grp_evt_behind">%1$s 뒤처짐</string>
+    <string name="grp_evt_behind_at">%1$s 뒤처짐, %2$s 거리</string>
+    <string name="grp_evt_stopped">%1$s 정지</string>
+    <string name="grp_evt_joined">%1$s 참가</string>
+    <string name="grp_evt_left">%1$s 나감</string>
+    <string name="grp_evt_more">외 %1$d명</string>
 </resources>

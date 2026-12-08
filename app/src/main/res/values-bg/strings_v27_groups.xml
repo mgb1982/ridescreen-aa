@@ -56,8 +56,16 @@
     <string name="grp_code_hint">Код на групата · XXXX-XXXX</string>
     <string name="grp_dash_text">Група: %1$d · последният на %2$s</string>
     <string name="grp_dash_text_n">Група: %1$d</string>
-    <string name="grp_paused_note">Позицията ти се изпраща, докато RideScreen е отворено на екрана или мотоциклетът е свързан. При изгасен екран и без свързан мотоциклет изпращането се прекъсва и останалите те виждат без сигнал.</string>
+    <string name="grp_paused_note">Позицията ти продължава да се изпраща с изгасен екран, докато групата е активна: RideScreen показва постоянно известие през това време. Ако затвориш приложението напълно или рестартираш телефона, отвори го отново, за да продължиш.</string>
     <string name="grp_loc_denied">RideScreen няма разрешение за местоположение: останалите няма да виждат позицията ти. Включи го в настройките на Android.</string>
     <string name="grp_qr_invalid">Този QR код не е на група в RideScreen.</string>
     <string name="grp_scan_hint">Насочи камерата към QR кода на групата</string>
+    <string name="grp_notif_title">Каране в група</string>
+    <string name="grp_evt_lost">%1$s: няма сигнал</string>
+    <string name="grp_evt_behind">%1$s изостава</string>
+    <string name="grp_evt_behind_at">%1$s изостава, на %2$s</string>
+    <string name="grp_evt_stopped">%1$s спря</string>
+    <string name="grp_evt_joined">%1$s се присъедини</string>
+    <string name="grp_evt_left">%1$s напусна</string>
+    <string name="grp_evt_more">и още %1$d</string>
 </resources>

@@ -56,8 +56,16 @@
     <string name="grp_code_hint">Groepscode · XXXX-XXXX</string>
     <string name="grp_dash_text">Groep: %1$d · laatste op %2$s</string>
     <string name="grp_dash_text_n">Groep: %1$d</string>
-    <string name="grp_paused_note">Je positie wordt verstuurd zolang RideScreen open is op het scherm of de motor verbonden is. Bij een uitgeschakeld scherm en zonder verbonden motor pauzeert het versturen en zien de anderen je zonder signaal.</string>
+    <string name="grp_paused_note">Je positie blijft met een uitgeschakeld scherm worden verstuurd zolang de groep actief is: RideScreen toont in tussentijd een vaste melding. Als je de app helemaal afsluit of de telefoon herstart, open hem dan opnieuw om verder te gaan.</string>
     <string name="grp_loc_denied">RideScreen heeft geen locatietoestemming: de anderen zien je positie niet. Zet dit aan in de Android-instellingen.</string>
     <string name="grp_qr_invalid">Die QR-code hoort niet bij een RideScreen-groep.</string>
     <string name="grp_scan_hint">Richt op de QR-code van de groep</string>
+    <string name="grp_notif_title">Samen onderweg</string>
+    <string name="grp_evt_lost">%1$s: geen signaal</string>
+    <string name="grp_evt_behind">%1$s blijft achter</string>
+    <string name="grp_evt_behind_at">%1$s blijft achter, op %2$s</string>
+    <string name="grp_evt_stopped">%1$s is gestopt</string>
+    <string name="grp_evt_joined">%1$s is erbij</string>
+    <string name="grp_evt_left">%1$s is weg</string>
+    <string name="grp_evt_more">en %1$d meer</string>
 </resources>
