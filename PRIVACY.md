@@ -116,6 +116,13 @@ When **Anonymous usage & crash reports** is on (Setup → Privacy):
 | Occasional “still installed” heartbeat | GPS trip routes or destinations |
 | Redacted crash stack / short error text | Dash video, camera frames, contacts |
 
+> **Proposed addition (not published; for the owner to review).** The same optional report would also carry
+> three coarse facts about the dash, to build a list of which dash models work: the **model number of the dash**
+> as its pairing code states it (a number shared by thousands of bikes), the **screen size** of the dash, and whether
+> the **picture reached the dash** (worked / did not / not tried), plus whether the app is the Android or the iPhone
+> one. The Wi‑Fi name and password, the MAC address, serial numbers, the bike's name and the rest of the pairing
+> code are never sent.
+
 If the phone has no internet (or is only on the bike SoftAP), events stay in a
 small local queue and upload later over cellular/home Wi‑Fi. Turning the toggle
 **Off** stops uploads and clears the outbound queue.
