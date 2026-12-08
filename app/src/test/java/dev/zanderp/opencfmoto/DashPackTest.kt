@@ -62,6 +62,27 @@ class DashPackTest {
         bad("not json", "JSON")
     }
 
+    @Test fun screenLayerSaysWhereAndroidAutoGoes() {
+        val bg = """{"type":"image","src":"bg.png","x":0,"y":0,"w":800,"h":416}"""
+        val p = DashPack.parse(pack("""[$bg, {"type":"screen","x":22,"y":120,"w":260,"h":170,"fit":"cover","color":"#101418"}]"""))
+        val s = p.screen(day = false)!!
+        assertEquals(22f, s.x); assertEquals(120f, s.y); assertEquals(260f, s.w); assertEquals(170f, s.h)
+        assertTrue(s.cover)
+        assertEquals(0xFF101418.toInt(), s.color)
+        assertFalse(s.live)
+        assertEquals(s, p.screen(day = true))   // no day variant: night is used by day too
+        // defaults: fitted, black ground; a design without the layer has none
+        val d = DashPack.parse(pack("""[$bg, {"type":"screen","x":0,"y":0,"w":300,"h":200}]""")).screen(false)!!
+        assertFalse(d.cover); assertEquals(0xFF000000.toInt(), d.color)
+        assertNull(DashPack.parse(pack()).screen(false))
+        fun bad(layers: String, part: String) {
+            try { DashPack.parse(pack(layers)); fail("accepted: $layers") } catch (e: DashPack.Invalid) { assertTrue(e.message, e.message!!.contains(part)) }
+        }
+        bad("""[$bg, {"type":"screen","x":0,"y":0,"w":300,"h":200}, {"type":"screen","x":400,"y":0,"w":300,"h":200}]""", "only one")
+        bad("""[$bg, {"type":"screen","x":0,"y":0,"w":40,"h":200}]""", "at least")
+        bad("""[$bg, {"type":"screen","x":0,"y":0,"w":300,"h":200,"fit":"stretch"}]""", "fit")
+    }
+
     @Test fun manyLayersAreRefusedNotTrimmed() {
         val one = """{"type":"text","text":"x","x":0,"y":10,"size":10,"color":"#ffffff"}"""
         val json = pack(night = "[" + List(DashPack.MAX_LAYERS + 1) { one }.joinToString(",") + "]")

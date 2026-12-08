@@ -457,7 +457,7 @@ class AaCompositor(private val log: (String) -> Unit) {
         if (liveBuild != null && cardUntil <= android.os.SystemClock.uptimeMillis()) {
             // Custom dashboard on the dash: only a touch inside the Android Auto window goes to Android Auto.
             if (!windowOn() || canvasW <= 0 || canvasH <= 0) return null
-            val place = windowPlacement(AaWindowLayout.window(canvasW, canvasH))
+            val place = windowPlacement(AaWindowLayout.active(canvasW, canvasH))
             return AaWindowLayout.windowToSource(place, srcW, srcH, cx, cy)
         }
         val rx = cx - vpX
@@ -760,13 +760,15 @@ class AaCompositor(private val log: (String) -> Unit) {
     private fun windowPlacement(win: AaWindowLayout.Box): AaWindowLayout.Placement {
         val contentW = if (bufW > 0) (bufW * cropU).toInt() else win.w
         val contentH = if (bufH > 0) (bufH * cropV).toInt() else win.h
-        return AaWindowLayout.placeZoomed(win, contentW, contentH, AaWindowLayout.bottomCropPct)
+        // An imported design may ask to fill its rectangle; the built-in window always fits.
+        return if (AaWindowLayout.packScreen?.cover == true) AaWindowLayout.placeCover(win, contentW, contentH, AaWindowLayout.bottomCropPct)
+        else AaWindowLayout.placeZoomed(win, contentW, contentH, AaWindowLayout.bottomCropPct)
     }
 
     /** The latched Android Auto frame, aspect-fit into the dashboard's window (GL thread, target current). */
     private fun drawAaWindow(rx: Int, ry: Int, rw: Int, rh: Int) {
         if (canvasW <= 0 || canvasH <= 0) return
-        val place = windowPlacement(AaWindowLayout.window(canvasW, canvasH))
+        val place = windowPlacement(AaWindowLayout.active(canvasW, canvasH))
         val clip = place.clip
         val f = place.draw
         // layout is top-left origin, GL viewports bottom-left; the rect is the canvas (or its scaled mirror)

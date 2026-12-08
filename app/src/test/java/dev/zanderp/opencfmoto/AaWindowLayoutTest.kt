@@ -17,6 +17,48 @@ class AaWindowLayoutTest {
         }
     }
 
+    @Test fun designRectangleLandsWhereTheDesignIsDrawn() {
+        val s = AaWindowLayout.PackScreen(22f, 120f, 260f, 170f, cover = true)
+        // 800x416: the design space itself
+        AaWindowLayout.fromDesign(s, 800, 416).let { assertEquals(22, it.x); assertEquals(120, it.y); assertEquals(260, it.w); assertEquals(170, it.h) }
+        // 1024x464 (125X): scale 464/416, centred sideways
+        val k = 464 / 416f; val dx = (1024 - 800 * k) / 2f
+        AaWindowLayout.fromDesign(s, 1024, 464).let {
+            assertEquals(Math.round(dx + 22 * k), it.x); assertEquals(Math.round(120 * k), it.y)
+            assertEquals(Math.round(dx + 282 * k) - it.x, it.w); assertEquals(Math.round(290 * k) - it.y, it.h)
+        }
+        // a rectangle past the canvas is clamped, never empty
+        AaWindowLayout.fromDesign(AaWindowLayout.PackScreen(700f, 380f, 400f, 200f, false), 800, 416).let {
+            assertTrue(it.w >= 1 && it.h >= 1 && it.x + it.w <= 800 && it.y + it.h <= 416)
+        }
+    }
+
+    @Test fun activeIsThePackRectangleWhileADesignAsksForIt() {
+        try {
+            AaWindowLayout.packScreen = null
+            AaWindowLayout.active(1024, 464).let { a -> val w = AaWindowLayout.window(1024, 464); assertEquals(w.x, a.x); assertEquals(w.w, a.w) }
+            AaWindowLayout.packScreen = AaWindowLayout.PackScreen(22f, 120f, 260f, 170f, true)
+            assertEquals(260, AaWindowLayout.active(800, 416).w)
+        } finally { AaWindowLayout.packScreen = null }
+    }
+
+    @Test fun coverFillsTheBoxAndTouchesMapBack() {
+        val win = AaWindowLayout.Box(100, 50, 300, 200)
+        for ((fw, fh) in listOf(800 to 480, 1280 to 400, 480 to 800)) for (crop in listOf(0, 25)) {
+            val p = AaWindowLayout.placeCover(win, fw, fh, crop)
+            assertEquals(win.x, p.clip.x); assertEquals(win.w, p.clip.w); assertEquals(win.h, p.clip.h)
+            // the picture covers the whole box
+            assertTrue(p.draw.x <= win.x && p.draw.x + p.draw.w >= win.x + win.w)
+            assertTrue(p.draw.y <= win.y && p.draw.y + p.draw.h >= win.y + win.h)
+            // same scale both ways (nothing stretched)
+            assertEquals(p.draw.w.toDouble() / fw, p.draw.h.toDouble() / fh, 0.01)
+            // a touch in the middle of the box lands inside the picture; outside the box it is not Android Auto's
+            val mid = AaWindowLayout.windowToSource(p, fw, fh, win.x + win.w / 2, win.y + win.h / 2)!!
+            assertTrue(mid.first in 0 until fw && mid.second in 0 until fh)
+            assertEquals(null, AaWindowLayout.windowToSource(p, fw, fh, win.x - 1, win.y + 10))
+        }
+    }
+
     @Test fun fitLetterboxesWithoutCropping() {
         val box = AaWindowLayout.Box(10, 10, 600, 400)
         val f = AaWindowLayout.fit(box, 800, 480)   // 5:3 into 3:2 → full width, bars top/bottom

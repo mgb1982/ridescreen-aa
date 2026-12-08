@@ -53,6 +53,8 @@ internal object DashPackRenderer {
                     is DashPack.Layer.Needle -> if (!still) needle(c, inst, layer, d)
                     is DashPack.Layer.Lamps -> lamps(c, inst, layer, d, still)
                     is DashPack.Layer.Ticks -> if (still) ticks(ctx, c, layer)
+                    // The picture itself is put there by the compositor (AaWindowLayout.packScreen); here only its ground.
+                    is DashPack.Layer.Screen -> if (still) { reset(); paint.color = layer.color; c.drawRect(layer.x, layer.y, layer.x + layer.w, layer.y + layer.h, paint) }
                 }
             } catch (_: Exception) {
                 // One bad layer (a picture that went missing…) must not take the whole dash down.

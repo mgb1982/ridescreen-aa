@@ -34,6 +34,8 @@ object DashPack {
     const val MAX_LAYERS = 200
     const val MAX_LAMPS = 64
     const val MAX_TEXT = 40
+    /** Smallest side of a "screen" layer, in design units: below this Android Auto can't be read or touched. */
+    const val MIN_SCREEN = 60
 
     private val ID = Regex("^[a-z0-9][a-z0-9-]{0,39}$")
     private val IMAGE_NAME = Regex("^[a-z0-9_-]{1,48}(/[a-z0-9_-]{1,48})?\\.(png|webp|jpg|jpeg)$")
@@ -165,6 +167,16 @@ object DashPack {
             override val live get() = false
         }
 
+        /**
+         * Where the projected screen goes (Android Auto on Android): a rectangle of the design the app fills with the live
+         * picture, on top of everything else of the pack that falls inside it. At most one per variant. [cover] fills
+         * the whole rectangle (the picture is cut where it does not fit); otherwise the picture is fitted like in the
+         * built-in window design. [color] is what shows while there is no picture, and in the bars of a fitted one.
+         */
+        data class Screen(val x: Float, val y: Float, val w: Float, val h: Float, val cover: Boolean, val color: Int) : Layer() {
+            override val live get() = false
+        }
+
         /** A radial mark from [r1] to [r2]. */
         data class Mark(val r1: Float, val r2: Float, val width: Float, val color: Int)
 
@@ -180,6 +192,8 @@ object DashPack {
         val window: Window?, val night: List<Layer>, val day: List<Layer>?, val images: Set<String>,
     ) {
         fun layers(day: Boolean): List<Layer> = if (day) this.day ?: night else night
+        /** The projected-screen rectangle of this variant, if the design has one. */
+        fun screen(day: Boolean): Layer.Screen? = layers(day).firstNotNullOfOrNull { it as? Layer.Screen }
         fun displayName(lang: String): String = names[lang] ?: name
         fun availableOn(month: Int, dayOfMonth: Int): Boolean = window?.contains(month, dayOfMonth) ?: true
     }
@@ -252,7 +266,7 @@ object DashPack {
         return (0 until arr.length()).map { i ->
             val l = arr.optJSONObject(i) ?: throw Invalid("layer $i is not an object")
             try { layer(l, images) } catch (e: Invalid) { throw Invalid("layer $i (${l.optString("type")}): ${e.message}") }
-        }
+        }.also { layers -> if (layers.count { it is Layer.Screen } > 1) throw Invalid("only one \"screen\" layer per variant") }
     }
 
     private fun layer(l: JSONObject, images: MutableSet<String>): Layer {
@@ -361,6 +375,15 @@ object DashPack {
                     l.optDouble("div", 1.0).takeIf { it != 0.0 && !it.isNaN() } ?: 1.0,
                     pos(l, "size").coerceAtMost(200f), font, color(l.optString("color")), glow(l.optJSONObject("glow")),
                     mark(l.optJSONObject("tick")), mark(l.optJSONObject("minor")), l.optInt("minorPer", 0).coerceIn(0, 9),
+                )
+            }
+            "screen" -> {
+                val w = pos(l, "w"); val h = pos(l, "h")
+                if (w < MIN_SCREEN || h < MIN_SCREEN) throw Invalid("a screen is at least $MIN_SCREEN units each way")
+                Layer.Screen(
+                    num(l, "x"), num(l, "y"), w, h,
+                    when (l.optString("fit", "contain")) { "contain" -> false; "cover" -> true; else -> throw Invalid("fit must be contain or cover") },
+                    if (l.has("color")) color(l.optString("color")) else 0xFF000000.toInt(),
                 )
             }
             else -> throw Invalid("unknown type \"$type\"")
