@@ -193,7 +193,7 @@ object DashboardMode {
     /** 2.5 · the dashboard shows Android Auto in a window ([AaWindowLayout]). */
     fun aaWindow(ctx: Context): Boolean {
         val pack = activePack(ctx)
-        // 2.7 · an imported design with a "screen" layer shows Android Auto in its own rectangle (day and night may differ).
+        // 2.6.1 · an imported design with a "screen" layer shows Android Auto in its own rectangle (day and night may differ).
         val screen = pack?.pack?.screen(isLight(ctx))
         AaWindowLayout.packScreen = screen?.let { AaWindowLayout.PackScreen(it.x, it.y, it.w, it.h, it.cover) }
         return if (pack != null) screen != null else design(ctx) == Design.WINDOW

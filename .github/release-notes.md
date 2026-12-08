@@ -6,6 +6,18 @@ Basada en [OpenCfMoto](https://github.com/zanderp/open-cfmoto) de Alexandru (zan
 >
 > 📱 [Guía del móvil](https://ridescreen.app/guia/) · ⌚ [Guía del reloj](https://ridescreen.app/reloj/)
 
+### Novedades de la v2.6.1
+
+**🪟 Diseños con ventana de Android Auto**
+- Un diseño **.rsdash** puede reservar un rectángulo donde se ve **Android Auto** (mapa, música…) rodeado de tus datos. En el editor es la capa **«Android Auto»**: colócala, dale tamaño y elige si la imagen se ajusta o rellena.
+- La ventana puede ser distinta de día y de noche. Mínimo 60 unidades por lado, para que Android Auto se pueda leer.
+
+**🩹 Arreglos** (aún sin confirmar en ruta: cuéntanos cómo te va)
+- **Cortes de música con el ahorro del dashboard**: la app ya no da Android Auto por caído cuando solo está en silencio, así que no lo relanza cada pocos segundos.
+- **Memoria**: la app suelta las cachés de imágenes cuando el sistema avisa y apunta en el registro la memoria usada mientras proyecta.
+- **Cierre al mostrar el aviso de actualización o el del punto de acceso** si la pantalla ya no estaba: arreglado.
+- **Pantalla de espera**: ahora dice «Esperando a Android Auto… N s», con una pista si tarda más de 30 s.
+
 ### Novedades de la v2.6
 
 **🎨 Diseña tu propio cuadro**

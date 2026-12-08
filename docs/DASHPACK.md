@@ -97,7 +97,7 @@ first N `on` pictures light up (N = share of the value). Bulbs, shift lights, LE
 round step giving at most 7 numbers), `tick` `{r1, r2, width, color}` at each number, `minor` (same) `minorPer` times
 between two numbers.
 
-**screen** (app 2.7 or later; older versions refuse the pack): `x`, `y`, `w`, `h` (at least 60 each way), `fit`
+**screen** (app 2.6.1 or later; older versions refuse the pack): `x`, `y`, `w`, `h` (at least 60 each way), `fit`
 (`contain`, the default: the whole picture fitted like in the built-in window design, or `cover`: the rectangle is
 filled and the picture cut where it does not fit), `color` (what shows while there is no picture and in the bars of a
 fitted one; black by default). The app lays the projected screen (Android Auto: the map) over this rectangle, on top

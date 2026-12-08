@@ -55,7 +55,7 @@ object AaWindowLayout {
     }
 
     /**
-     * 2.7 · an imported design ([DashPack.Layer.Screen]) says where Android Auto goes, in the 800x416 design space.
+     * 2.6.1 · an imported design ([DashPack.Layer.Screen]) says where Android Auto goes, in the 800x416 design space.
      * Set by [DashboardMode.aaWindow] while such a design is in use; null = the built-in window ([window]).
      */
     class PackScreen(val x: Float, val y: Float, val w: Float, val h: Float, val cover: Boolean)
