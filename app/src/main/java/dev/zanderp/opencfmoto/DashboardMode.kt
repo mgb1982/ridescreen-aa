@@ -191,7 +191,13 @@ object DashboardMode {
     }
 
     /** 2.5 · the dashboard shows Android Auto in a window ([AaWindowLayout]). */
-    fun aaWindow(ctx: Context): Boolean = design(ctx) == Design.WINDOW && activePack(ctx) == null
+    fun aaWindow(ctx: Context): Boolean {
+        val pack = activePack(ctx)
+        // 2.7 · an imported design with a "screen" layer shows Android Auto in its own rectangle (day and night may differ).
+        val screen = pack?.pack?.screen(isLight(ctx))
+        AaWindowLayout.packScreen = screen?.let { AaWindowLayout.PackScreen(it.x, it.y, it.w, it.h, it.cover) }
+        return if (pack != null) screen != null else design(ctx) == Design.WINDOW
+    }
 
     /** Sample snapshot for the style picker; copied because the renderer reuses its live bitmap. */
     /** The style sheet's sample sliders (speed, rpm, coolant, volts), like the iPhone app's. */

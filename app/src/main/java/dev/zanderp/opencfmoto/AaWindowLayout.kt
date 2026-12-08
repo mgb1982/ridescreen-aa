@@ -54,6 +54,28 @@ object AaWindowLayout {
         return Box(m, m, maxOf(1, w - m), maxOf(1, visibleBottom(canvasW, canvasH) - 2 * m))
     }
 
+    /**
+     * 2.7 · an imported design ([DashPack.Layer.Screen]) says where Android Auto goes, in the 800x416 design space.
+     * Set by [DashboardMode.aaWindow] while such a design is in use; null = the built-in window ([window]).
+     */
+    class PackScreen(val x: Float, val y: Float, val w: Float, val h: Float, val cover: Boolean)
+    @Volatile var packScreen: PackScreen? = null
+
+    /** A rectangle of the design space on the real canvas: scaled and centred exactly like the design itself. */
+    fun fromDesign(s: PackScreen, canvasW: Int, canvasH: Int): Box {
+        val k = scale(canvasW, canvasH)
+        val dx = (canvasW - DESIGN_W * k) / 2f
+        val dy = (canvasH - DESIGN_H * k) / 2f
+        val x0 = Math.round(dx + s.x * k).coerceIn(0, maxOf(0, canvasW - 1))
+        val y0 = Math.round(dy + s.y * k).coerceIn(0, maxOf(0, canvasH - 1))
+        val x1 = Math.round(dx + (s.x + s.w) * k).coerceIn(x0 + 1, maxOf(x0 + 1, canvasW))
+        val y1 = Math.round(dy + (s.y + s.h) * k).coerceIn(y0 + 1, maxOf(y0 + 1, canvasH))
+        return Box(x0, y0, x1 - x0, y1 - y0)
+    }
+
+    /** Where Android Auto goes right now: the imported design's rectangle, else the built-in window. */
+    fun active(canvasW: Int, canvasH: Int): Box = packScreen?.let { fromDesign(it, canvasW, canvasH) } ?: window(canvasW, canvasH)
+
     /** The data column to the right of the window; its lower edge clears the strip's raised part too. */
     fun column(canvasW: Int, canvasH: Int): Box {
         val m = margin(canvasH)
@@ -113,6 +135,22 @@ object AaWindowLayout {
         val clip = Box(win.x + (win.w - clipW) / 2, win.y + (win.h - clipH) / 2, clipW, clipH)
         // centred sideways, top-aligned: the cut is at the bottom
         return Placement(clip, Box(clip.x + (clipW - drawW) / 2, clip.y, drawW, drawH))
+    }
+
+    /**
+     * Fill [win] completely with the [frameW]x[frameH] picture (minus the bottom [cropPct]%): what does not fit is cut,
+     * evenly on both sides or top and bottom of the kept part. For a small rectangle in an imported design, where the
+     * fitted picture would be too small to read.
+     */
+    fun placeCover(win: Box, frameW: Int, frameH: Int, cropPct: Int): Placement {
+        if (frameW <= 0 || frameH <= 0) return Placement(win, win)
+        val c = cropPct.coerceIn(0, MAX_BOTTOM_CROP_PCT)
+        val keepH = frameH * (100 - c) / 100.0
+        val s = maxOf(win.w / frameW.toDouble(), win.h / keepH)
+        val drawW = maxOf(1, Math.round(frameW * s).toInt())
+        val drawH = maxOf(1, Math.round(frameH * s).toInt())
+        val keptH = maxOf(1, Math.round(keepH * s).toInt())
+        return Placement(win, Box(win.x + (win.w - drawW) / 2, win.y - (keptH - win.h) / 2, drawW, drawH))
     }
 
     /** A touch at ([x],[y]) on the canvas to a pixel of the [srcW]x[srcH] source; null outside the visible clip. */
