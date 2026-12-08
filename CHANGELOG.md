@@ -2,6 +2,10 @@
 
 Changes for the RideScreen AA fork. Version 2.4 is currently a preview line, not a stable release.
 
+## Unreleased
+
+- **Group rides (not released yet, needs the Worker's `/v2/grp` routes deployed):** create a group or join one with a code (`XXXX-XXXX`, typed, pasted or scanned from a QR), see the riders on a map and in a list (state, speed, distance, ahead or behind, "no signal for X"), share the code, leave, and end it for everybody when you created it. Free. Nothing is sent until you accept the consent text, every time. Your position is sent while the app is open or the bike is connected; with the screen off and no bike it pauses. On the dash: a marker per rider on the app's own map (nearest 6, then "+N"), a text line on the dashboard design and a short text card over Android Auto. iPhone and Android riders see each other (same protocol, same rider colours). The texts are machine translations in all 18 languages.
+
 ## 2.4.1
 
 - **Keyless box Bluetooth password (optional):** some bikes only accept lock, unlock, seat and fuel-cap commands when the key includes the 6-digit Bluetooth password set when the bike was bound in the official Zontes app. A new optional field under the McuID takes it. Left empty, nothing changes. The password is never written to the log, and it is stored with the McuID (so it is included in the full backup).
