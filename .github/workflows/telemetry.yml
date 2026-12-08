@@ -31,7 +31,7 @@ jobs:
       TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
       EXPORT_TOKEN: ${{ secrets.EXPORT_TOKEN }}
-      DB_NAME: ridescreen-telemetry
+      DB_NAME: ridescreen-telemetry-test
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,7 +80,7 @@ jobs:
           echo "URL=$URL" >> "$GITHUB_ENV"
 
       - name: Telegram secrets + webhook
-        if: steps.check.outputs.skip != '1' && env.TG_TOKEN != '' && env.TG_CHAT != ''
+        if: false   # test deployment: never touch the Telegram webhook of the real Worker
         run: |
           # Secrets pasted from a phone often carry a stray space/newline.
           TG_TOKEN="$(printf '%s' "$TG_TOKEN" | tr -d '[:space:]')"
@@ -104,7 +104,7 @@ jobs:
           echo "Telegram webhook set"
 
       - name: Export secret (private reports repo)
-        if: steps.check.outputs.skip != '1' && env.EXPORT_TOKEN != ''
+        if: false   # test deployment: no export secret
         run: |
           EXPORT_TOKEN="$(printf '%s' "$EXPORT_TOKEN" | tr -d '[:space:]')"
           [ ${#EXPORT_TOKEN} -ge 32 ] || echo "::warning::EXPORT_TOKEN is short (${#EXPORT_TOKEN} chars) — use 40+"
