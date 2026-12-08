@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Cameras and speed limit" section of the phone map options. Wired by MapSafetySettings. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/map_safety_settings_title"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/map_safety_enabled"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/map_safety_enabled"
+        android:textColor="@color/text_primary" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/map_safety_voice_cameras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/map_safety_voice_cameras"
+        android:textColor="@color/text_primary" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/map_safety_voice_slow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/map_safety_voice_slow"
+        android:textColor="@color/text_primary" />
+
+    <TextView
+        android:id="@+id/map_safety_tolerance_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp" />
+
+    <com.google.android.material.slider.Slider
+        android:id="@+id/map_safety_tolerance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/map_safety_tolerance"
+        android:stepSize="1"
+        android:valueFrom="0"
+        android:valueTo="15" />
+
+    <TextView
+        android:id="@+id/map_safety_minimum_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp" />
+
+    <com.google.android.material.slider.Slider
+        android:id="@+id/map_safety_minimum"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/map_safety_minimum"
+        android:stepSize="1"
+        android:valueFrom="0"
+        android:valueTo="10" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/map_safety_source"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+</LinearLayout>

@@ -54,6 +54,7 @@ class GpxDashUi(
     private val main = Handler(Looper.getMainLooper())
     private var dash: DashMapEngine? = null
     private var voice: GpxVoice? = null
+    private var mapSafety: MapSafety? = null
     /** Display cutout / system bar insets — applied to chrome margins, not the map (edge-to-edge). */
     private var insetL = 0
     private var insetT = 0
@@ -94,6 +95,8 @@ class GpxDashUi(
         var voiceOn = MapPrefs.voicePrompts(context)
         var autoFinish = MapPrefs.autoFinishOnArrive(context)
         var buildings3d = MapPrefs.buildings3d(context)
+        val safety = MapSafety(context, projected, speak = { if (voiceOn) voiceLocal.speak(it) }, units = { units })
+            .also { mapSafety = it; it.start() }
         var destArrivedSpoken = false
         var liveMode = mode
         var liveNav = track?.let { GpxNav(it) }
@@ -403,6 +406,7 @@ class GpxDashUi(
         val chipSpeed = root.findViewById<TextView>(R.id.gpx_chip_speed)
         val chipSpeedUnit = root.findViewById<TextView>(R.id.gpx_chip_speed_unit)
         val chipLimit = root.findViewById<TextView>(R.id.gpx_chip_limit)
+        val chipSafety = root.findViewById<TextView>(R.id.gpx_chip_safety)
         chipSpeedUnit?.text = GpxNav.speedUnitLabel(units)
         val previewCard = root.findViewById<View>(R.id.gpx_preview_card)
         val previewName = root.findViewById<TextView>(R.id.gpx_preview_name)
@@ -2322,7 +2326,20 @@ class GpxDashUi(
                     requestOsrm(loc, "start")
                 }
                 val now = System.currentTimeMillis()
-                if (now - lastSpeedFetchMs > 12_000L) {
+                // Radares, tramos and the road limit from the safety data; off: the Overpass fallback below.
+                val sui = safety.onFix(loc, safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() })
+                chipSpeed.setTextColor(if (sui.over) 0xFFFF5252.toInt() else 0xFFFFFFFF.toInt())
+                chipSafety?.let { c ->
+                    c.text = sui.card.orEmpty()
+                    c.visibility = if (sui.card != null) View.VISIBLE else View.GONE
+                }
+                sui.pins?.let { dashLocal.setCameras(it) }
+                if (sui.active) {
+                    wLimit.text = sui.limitText ?: "—"
+                    chipLimit.text = sui.limitText.orEmpty()
+                    chipLimit.visibility = if (sui.limitText != null) View.VISIBLE else View.GONE
+                }
+                if (!sui.active && now - lastSpeedFetchMs > 12_000L) {
                     lastSpeedFetchMs = now
                     OverpassClient.maxspeedAsync(loc.latitude, loc.longitude) { lim ->
                         main.post {
@@ -2769,6 +2786,27 @@ class GpxDashUi(
                 }
             }
         }
+        // Camera / section card: landscape top-right (left of the FAB lane), portrait under the banner,
+        // left of the speed gauge — clear of the maneuver card and the limit sign.
+        root.findViewById<TextView>(R.id.gpx_chip_safety)?.let { sc ->
+            lpOf(sc).apply {
+                if (land) {
+                    gravity = Gravity.TOP or Gravity.END
+                    marginEnd = fabLane + insetR
+                    topMargin = edge + insetT
+                    marginStart = 0
+                } else {
+                    gravity = Gravity.TOP or Gravity.START
+                    marginStart = (12 * d).toInt() + insetL
+                    topMargin = insetT + (104 * d).toInt()
+                    marginEnd = 0
+                }
+                leftMargin = marginStart
+                rightMargin = marginEnd
+            }
+            sc.maxWidth = if (land) (320 * d).toInt()
+            else (root.resources.displayMetrics.widthPixels - (190 * d).toInt() - insetL).coerceAtLeast((140 * d).toInt())
+        }
         hud.requestLayout()
         bottom.requestLayout()
         fabs.requestLayout()
@@ -2789,6 +2827,8 @@ class GpxDashUi(
         }
         compassListener = null
         sensorManager = null
+        try { mapSafety?.stop() } catch (_: Exception) {}
+        mapSafety = null
         try { voice?.shutdown() } catch (_: Exception) {}
         voice = null
         try {

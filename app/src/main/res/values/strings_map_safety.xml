@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Warning card on the map (the dash and the phone preview) -->
+    <string name="map_safety_radar">Speed camera</string>
+    <string name="map_safety_section_radar">Section camera</string>
+    <string name="map_safety_red_light">Red-light camera</string>
+    <string name="map_safety_section">Section</string>
+    <string name="map_safety_average">avg</string>
+
+    <!-- Voice -->
+    <string name="map_safety_voice_radar">Speed camera in %1$s</string>
+    <string name="map_safety_voice_section_radar">Section camera in %1$s</string>
+    <string name="map_safety_voice_red_light">Red-light camera in %1$s</string>
+    <string name="map_safety_voice_metres">%1$d meters</string>
+    <string name="map_safety_voice_feet">%1$d feet</string>
+    <string name="map_safety_voice_slow_down">Slow down</string>
+    <string name="map_safety_voice_limit_exceeded">Speed limit exceeded</string>
+
+    <!-- Settings (phone map options) -->
+    <string name="map_safety_settings_title">Cameras and speed limit</string>
+    <string name="map_safety_enabled">Cameras, sections and speed limit</string>
+    <string name="map_safety_voice_cameras">Voice: camera announcements</string>
+    <string name="map_safety_voice_slow">Voice: \"Slow down\" and limit exceeded</string>
+    <string name="map_safety_tolerance">Tolerance over the limit: %1$d%%</string>
+    <string name="map_safety_minimum">Minimum margin: %1$d km/h</string>
+    <string name="map_safety_source">© OpenStreetMap contributors (ODbL)</string>
+</resources>

@@ -626,6 +626,8 @@
                     android:layout_height="0dp"
                     android:visibility="gone" />
 
+                <include layout="@layout/include_map_safety_settings" />
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
