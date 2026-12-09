@@ -223,8 +223,8 @@ class VideoPipeline(
             // the dash could take (stalls every minute on the bike, see MapVideoTuning). Now it gets less than
             // Android Auto, the normal keyframe interval, and no more pictures than the dash pulls (below).
             val ownMap = GpxSession.active
-            val baseBitrate = VideoPrefs.bitrateFor(context, profile)
-            val bitrate = if (ownMap) MapVideoTuning.bitrate(baseBitrate) else baseBitrate
+            val chosenBitrate = VideoPrefs.bitrateFor(context, profile)
+            val bitrate = if (ownMap) MapVideoTuning.bitrate(chosenBitrate) else chosenBitrate
             val iframeSec = profile.videoIFrameIntervalSec
             // Ride MO: color 0x7F000789 (= COLOR_FormatSurface) + bitrate-mode=2 (CBR).
             val colorFmt = MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface
