@@ -24,6 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # No workflow pushes to the repository: the token is not left in .git/config for later steps to read.
+          persist-credentials: false
       - name: Fuel prices → tiles
         run: |
           cp -r site /tmp/site

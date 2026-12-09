@@ -15,14 +15,23 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.ref_type == 'branch' && !startsWith(github.ref, 'refs/heads/release/') }}
 
+# The build (Gradle, its plugins and every dependency) only reads the repository. Publishing a release needs to write,
+# and that is a separate job (publish) that runs none of that code: it only takes the finished APKs.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      rel_tag: ${{ steps.rel.outputs.tag }}
+      pre_tag: ${{ steps.pre.outputs.tag }}
+      pre_name: ${{ steps.pre.outputs.name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # No workflow pushes to the repository: the token is not left in .git/config for later steps to read.
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -122,17 +131,16 @@ jobs:
           # Optional Wear OS companion (install on the watch, not the phone).
           W="$(find wear/build/outputs/apk/github/release -name '*.apk' | head -1)"
           [ -n "$W" ] && cp "$W" "dist/RideScreen-AA-$TAG-WearOS-reloj.apk"
-      - name: Create release
+          # The notes travel with the APKs: the publish job has no checkout.
+          cp .github/release-notes.md dist/release-notes.md
+      - name: Hand the release files to the publish job
         if: steps.rel.outputs.tag != ''
-        uses: softprops/action-gh-release@v2
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ steps.rel.outputs.tag }}
-          target_commitish: ${{ github.sha }}
-          name: RideScreen AA ${{ steps.rel.outputs.tag }}
-          body_path: .github/release-notes.md
-          files: dist/*.apk
-          prerelease: false
-          make_latest: true
+          name: release-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
       # Pushing a branch prerelease/<name> publishes a GitHub *pre-release* with a direct APK link for
       # testers without a GitHub account. The in-app updater only reads releases/latest, which skips
       # pre-releases, and a "-dev" build is never nagged to update — so nobody else is offered it.
@@ -150,21 +158,14 @@ jobs:
           # Watch APK too (the pre-release page is the only place a tester without a GitHub login can get it).
           W="$(find wear/build/outputs/apk/github/release -name '*.apk' | head -1)"
           [ -n "$W" ] && cp "$W" "predist/RideScreen-AA-${TAG}-WearOS-reloj.apk"
-      - name: Create test pre-release
+      - name: Hand the test files to the publish job
         if: steps.pre.outputs.tag != ''
-        uses: softprops/action-gh-release@v2
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ steps.pre.outputs.tag }}
-          target_commitish: ${{ github.sha }}
-          name: "Prueba ${{ steps.pre.outputs.name }} (build ${{ github.run_number }}, no estable)"
-          body: |
-            Versión de **prueba** para ayudar a probar motos nuevas. No es la versión estable: si tu moto ya funciona, usa la última versión normal.
-            Test build to help bring up new bikes. Not the stable version.
-
-            Instala el archivo `.apk` de abajo encima de la app que ya tengas (se mantienen los ajustes). Después de probar, envía el registro desde ❓ Ayuda → Compartir registros.
-          files: predist/*.apk
-          prerelease: true
-          make_latest: false
+          name: prerelease-dist
+          path: predist/
+          if-no-files-found: error
+          retention-days: 3
       # Test APKs get the build number in the file name: all of them used to be
       # "app-github-release.apk", and an older copy with the same name got sent/installed instead.
       - name: Name test APK
@@ -193,3 +194,51 @@ jobs:
           path: |
             app/build/outputs/bundle/playRelease/*.aab
             wear/build/outputs/bundle/playRelease/*.aab
+
+  # The only job with a token that can write: it downloads the APKs the build job made and publishes them. It checks
+  # nothing out and runs no project code.
+  publish:
+    needs: build
+    if: needs.build.outputs.rel_tag != '' || needs.build.outputs.pre_tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch the release files
+        if: needs.build.outputs.rel_tag != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: release-dist
+          path: dist
+      - name: Create release
+        if: needs.build.outputs.rel_tag != ''
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          tag_name: ${{ needs.build.outputs.rel_tag }}
+          target_commitish: ${{ github.sha }}
+          name: RideScreen AA ${{ needs.build.outputs.rel_tag }}
+          body_path: dist/release-notes.md
+          files: dist/*.apk
+          prerelease: false
+          make_latest: true
+      - name: Fetch the test files
+        if: needs.build.outputs.pre_tag != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: prerelease-dist
+          path: predist
+      - name: Create test pre-release
+        if: needs.build.outputs.pre_tag != ''
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          tag_name: ${{ needs.build.outputs.pre_tag }}
+          target_commitish: ${{ github.sha }}
+          name: "Prueba ${{ needs.build.outputs.pre_name }} (build ${{ github.run_number }}, no estable)"
+          body: |
+            Versión de **prueba** para ayudar a probar motos nuevas. No es la versión estable: si tu moto ya funciona, usa la última versión normal.
+            Test build to help bring up new bikes. Not the stable version.
+
+            Instala el archivo `.apk` de abajo encima de la app que ya tengas (se mantienen los ajustes). Después de probar, envía el registro desde ❓ Ayuda → Compartir registros.
+          files: predist/*.apk
+          prerelease: true
+          make_latest: false
