@@ -5,7 +5,6 @@ package dev.zanderp.opencfmoto
 import org.json.JSONObject
 import java.text.Normalizer
 import java.util.Locale
-import java.util.regex.Pattern
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -254,12 +253,46 @@ object GroupRideLogic {
     // The server's STRIP: controls, lone surrogates, private use, soft hyphen, Arabic letter mark, Mongolian vowel separator,
     // zero-width space, bidi marks and isolates, line/paragraph separators, word joiner and invisible operators, BOM,
     // interlinear annotation and the tag block. U+200C and U+200D (joiners) are NOT in it: emoji sequences need them.
-    private val STRIP: Pattern = Pattern.compile(
-        "[\\p{Cc}\\p{Cs}\\p{Co}\\u00AD\\u061C\\u180E\\u200B\\u200E\\u200F\\u2028\\u2029\\u202A-\\u202E\\u2060-\\u2069" +
-            "\\uFEFF\\uFFF9-\\uFFFB\\x{E0000}-\\x{E007F}]",
-    )
-    private val MARKUP: Pattern = Pattern.compile("[<>&\"'`\\\\]")
-    private val SPACES: Pattern = Pattern.compile("\\s+", Pattern.UNICODE_CHARACTER_CLASS)
+    //
+    // Done by hand on code points, not with regular expressions: java.util.regex is another engine on Android (ICU), where
+    // the Unicode character class flag throws, and this object is loaded when the app starts (the JVM tests never saw it).
+    private fun isStripped(cp: Int): Boolean =
+        cp <= 0x1F || cp in 0x7F..0x9F ||                                                    // controls (Cc)
+            cp in 0xD800..0xDFFF ||                                                          // lone surrogates (Cs)
+            cp in 0xE000..0xF8FF || cp in 0xF0000..0xFFFFD || cp in 0x100000..0x10FFFD ||    // private use (Co)
+            cp == 0x00AD || cp == 0x061C || cp == 0x180E || cp == 0x200B || cp == 0x200E || cp == 0x200F ||
+            cp == 0x2028 || cp == 0x2029 || cp in 0x202A..0x202E || cp in 0x2060..0x2069 ||
+            cp == 0xFEFF || cp in 0xFFF9..0xFFFB || cp in 0xE0000..0xE007F
+
+    /** The markup characters the server removes: < > & " ' ` and the backslash. */
+    private fun isMarkup(cp: Int): Boolean =
+        cp == 0x3C || cp == 0x3E || cp == 0x26 || cp == 0x22 || cp == 0x27 || cp == 0x60 || cp == 0x5C
+
+    /** Unicode White_Space, which is what the server's white space class matches. */
+    private fun isSpace(cp: Int): Boolean =
+        cp in 0x09..0x0D || cp == 0x20 || cp == 0x85 || cp == 0xA0 || cp == 0x1680 || cp in 0x2000..0x200A ||
+            cp == 0x2028 || cp == 0x2029 || cp == 0x202F || cp == 0x205F || cp == 0x3000
+
+    /** Stripped characters count as a space, markup characters go, and every run of white space becomes one space. */
+    private fun stripAndCollapse(text: String): String {
+        val out = StringBuilder(text.length)
+        var pendingSpace = false
+        var i = 0
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            i += Character.charCount(cp)
+            when {
+                isStripped(cp) || isSpace(cp) -> pendingSpace = true
+                isMarkup(cp) -> Unit
+                else -> {
+                    if (pendingSpace && out.isNotEmpty()) out.append(' ')
+                    pendingSpace = false
+                    out.appendCodePoint(cp)
+                }
+            }
+        }
+        return out.toString()
+    }
 
     private fun isMark(cp: Int): Boolean {
         val t = Character.getType(cp)
@@ -306,9 +339,7 @@ object GroupRideLogic {
     fun cleanDisplay(raw: String?): String {
         var t = (raw ?: "").let { if (it.length > 200) it.substring(0, 200) else it }
         t = try { Normalizer.normalize(t, Normalizer.Form.NFC) } catch (_: Exception) { t }
-        t = STRIP.matcher(t).replaceAll(" ")
-        t = MARKUP.matcher(t).replaceAll("")
-        t = SPACES.matcher(t).replaceAll(" ").trim()
+        t = stripAndCollapse(t).trim()
         val capped = clusters(t).take(GroupRideConfig.MAX_NAME_CHARS).joinToString("") { g ->
             if (g.codePointCount(0, g.length) > GroupRideConfig.MAX_CODE_POINTS_PER_CLUSTER) {
                 g.substring(0, g.offsetByCodePoints(0, GroupRideConfig.MAX_CODE_POINTS_PER_CLUSTER))
