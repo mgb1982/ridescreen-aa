@@ -134,7 +134,7 @@
     },
     {
       "id": "original",
-      "version": 6,
+      "version": 7,
       "name": {
         "es": "Original",
         "en": "Stock"
@@ -144,8 +144,8 @@
       },
       "author": "Pablo",
       "file": "original.rsdash",
-      "size": 534213,
-      "sha256": "47f78268e484103f4e7dbff13275f6ac390d20bf58f44e04e48237b4585a4198",
+      "size": 521404,
+      "sha256": "6fc0e1f0cf7ffa07fb6c2a31078240ec9f86886f5809b1dad61d6bd4f461166a",
       "preview": "original-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -154,7 +154,7 @@
     },
     {
       "id": "costa-sunset-mapa",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Costa Sunset · Mapa",
         "ca": "Costa Sunset · Mapa"
@@ -164,8 +164,8 @@
       },
       "author": "RideScreen",
       "file": "costa-sunset-mapa.rsdash",
-      "size": 4404068,
-      "sha256": "f7b024ff8b149048e2389e93ed30eb776ec5cc5df414d04f64cd1075008ca04a",
+      "size": 4402126,
+      "sha256": "b7ba25ff3727fb49ded41d06aadb77ac6e0a3dd4e66bbb6c259fd05ed28f1ab3",
       "preview": "costa-sunset-mapa-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -217,7 +217,7 @@
     },
     {
       "id": "cartel",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Cartel",
         "en": "Poster",
@@ -228,8 +228,8 @@
       },
       "author": "RideScreen",
       "file": "cartel.rsdash",
-      "size": 2417166,
-      "sha256": "185c793c1b320e443cc6b15e1000d1c4485ec3a9bf3a9979ec9c4b9cc662dbc3",
+      "size": 2477808,
+      "sha256": "d1b9cd281df258e14dbfa3a8267d46c14c8b9954c5a5e26ff4ba53e7eaa62d2e",
       "preview": "cartel-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -363,7 +363,7 @@
     },
     {
       "id": "salidas",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Salidas",
         "en": "Departures",
@@ -374,8 +374,8 @@
       },
       "author": "RideScreen",
       "file": "salidas.rsdash",
-      "size": 2965003,
-      "sha256": "6ab72baf8a6b58733e9988b88ee00dbfbe9af787faa8c9ea8780f23bb805a255",
+      "size": 3021581,
+      "sha256": "6406985c67aa38e675117a9877f6b7a291ff3cf4d2247513b1a8d4a7913366c7",
       "preview": "salidas-noche.jpg",
       "hasMap": false,
       "platforms": [
