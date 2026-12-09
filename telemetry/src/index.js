@@ -2,8 +2,10 @@
 // RideScreen AA — anonymous usage & crash-report receiver (Cloudflare Worker + D1).
 //
 //   POST /v1/ping        what the app sends (AnonymousTelemetry.kt): {uuid,type,version,versionCode,
-//                        androidSdk,locale,payload?}; type = ping | crash | error
+//                        androidSdk,locale,device?,ramMb?,platform?,dash?,dashRes?,link?,payload?};
+//                        type = ping | crash | error (platform/dash/dashRes/link: telemetry/README.md)
 //   POST /tg/<secret>    Telegram webhook (bot commands, only from TELEGRAM_CHAT_ID)
+//   POST /v2/grp...      group rides (src/grp/, docs/GROUP-RIDES.md)
 //   GET  /               health check
 //   cron                 weekly summary to Telegram + 180-day retention cleanup
 //
@@ -12,6 +14,12 @@
 
 import { handleLive, cleanupLive } from "./live.js";
 import { handleExport } from "./export.js";
+import { handleGrp } from "./grp/router.js";
+import { readDashFields, mergeDash, dashRows, groupDashes } from "./dashes.js";
+
+// Durable Object classes (group rides) must be exported from the entry module.
+export { GroupRoom } from "./grp/room.js";
+export { RateGuard } from "./grp/guard.js";
 
 const TYPES = new Set(["ping", "crash", "error"]);
 const MAX_BODY = 64 * 1024;
@@ -31,6 +39,7 @@ export default {
       if (request.method === "POST" && url.pathname.startsWith("/tg/")) return await telegramWebhook(request, env, url);
       if (request.method === "GET" && url.pathname === "/") return text("RideScreen AA telemetry: ok");
       if (request.method === "GET" && url.pathname === "/v1/export") return await handleExport(request, env, url);
+      if (url.pathname === "/v2/grp" || url.pathname.startsWith("/v2/grp/")) return await handleGrp(request, env, url);
       if (url.pathname.startsWith("/v1/live") || url.pathname.startsWith("/l/")) {
         const r = await handleLive(request, env, url);
         if (r) return r;
@@ -81,8 +90,12 @@ async function ingest(request, env, ctx) {
   const versionCode = toInt(b.versionCode);
   const sdk = toInt(b.androidSdk);
   const locale = clip(b.locale, 20);
+  // null when an older build doesn't send them: keep what we already know about this install.
+  const device = b.device ? clip(b.device, 60) : null;
+  const ramMb = b.ramMb != null && toInt(b.ramMb) > 0 ? toInt(b.ramMb) : null;
   // null when an older build doesn't send it: keep what we already know about this install.
   const store = ["github", "play"].includes(b.store) ? b.store : null;
+  const dashIn = readDashFields(b); // validated; anything odd becomes null
   const payload = type === "ping" ? "" : clip(b.payload, MAX_PAYLOAD);
   const now = Date.now();
 
@@ -93,14 +106,18 @@ async function ingest(request, env, ctx) {
   ).bind("u:" + uuid, bucket).first();
   if (r && r.n > MAX_EVENTS_PER_UUID_HOUR) return text("slow down", 429);
 
-  const isNew = !(await env.DB.prepare("SELECT 1 FROM installs WHERE uuid = ?").bind(uuid).first());
+  const old = await env.DB.prepare("SELECT dash, dash_res, link FROM installs WHERE uuid = ?").bind(uuid).first();
+  const isNew = !old;
+  const dm = mergeDash(old || {}, dashIn);
   const stmts = [
     env.DB.prepare(
-      `INSERT INTO installs (uuid, first_seen, last_seen, version, version_code, sdk, locale, store)
-       VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6, COALESCE(?7, 'github'))
+      `INSERT INTO installs (uuid, first_seen, last_seen, version, version_code, sdk, locale, store, device, ram_mb,
+                             platform, dash, dash_res, link)
+       VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6, COALESCE(?7, 'github'), ?8, ?9, ?10, ?11, ?12, ?13)
        ON CONFLICT(uuid) DO UPDATE SET last_seen = ?2, version = ?3, version_code = ?4, sdk = ?5, locale = ?6,
-         store = COALESCE(?7, store)`
-    ).bind(uuid, now, version, versionCode, sdk, locale, store),
+         store = COALESCE(?7, store), device = COALESCE(?8, device), ram_mb = COALESCE(?9, ram_mb),
+         platform = COALESCE(?10, platform), dash = ?11, dash_res = ?12, link = ?13`
+    ).bind(uuid, now, version, versionCode, sdk, locale, store, device, ramMb, dashIn.platform, dm.dash, dm.dashRes, dm.link),
   ];
 
   let fp = null;
@@ -205,6 +222,8 @@ async function telegramWebhook(request, env, url) {
     reply = `📊 <b>Últimos ${days} días</b>\n\n` + (await summary(env, days));
   } else if (cmd === "/fallos") {
     reply = await topFailures(env, Math.min(Math.max(toInt(args[0]) || 30, 1), 180));
+  } else if (cmd === "/cuadros") {
+    reply = await dashList(env, Math.min(Math.max(toInt(args[0]) || 30, 1), 180));
   } else if (cmd === "/versiones") {
     reply = await versions(env);
   } else if (cmd === "/ver" || cmd.startsWith("/ver_")) {
@@ -213,7 +232,7 @@ async function telegramWebhook(request, env, url) {
   } else {
     reply =
       "Comandos:\n/resumen [días] — usuarios, versiones y fallos\n/fallos [días] — fallos agrupados\n" +
-      "/ver_&lt;id&gt; — texto completo de un fallo\n/versiones — instalaciones por versión";
+      "/ver_&lt;id&gt; — texto completo de un fallo\n/versiones — instalaciones por versión\n/cuadros [días] — modelos de cuadro: conectan o no";
   }
   await tgSend(env, reply);
   return text("ok");
@@ -251,6 +270,18 @@ async function summary(env, days) {
   ).bind(now - 30 * 86_400_000).all();
   if (stores.results.some((r) => r.store === "play")) {
     s += "\nOrigen (30 d): " + stores.results.map((r) => `${r.store === "play" ? "Play Store" : "GitHub"} ${r.n}`).join(" · ");
+  }
+  return s;
+}
+
+// Which dash models connect: per model, installs whose picture reached the dash / paired but never did / never tried.
+async function dashList(env, days) {
+  const list = groupDashes(await dashRows(env, Date.now() - days * 86_400_000));
+  if (!list.length) return `Cuadros (${days} d): sin datos todavía (hace falta una versión de la app que los envíe).`;
+  let s = `<b>Cuadros en ${days} días</b> (instalaciones: ✅ con imagen · ❌ sin imagen · ⏳ sin intentar)`;
+  for (const d of list.slice(0, 25)) {
+    s += `\n<code>${esc(d.dash)}</code> ✅${d.ok} ❌${d.fail} ⏳${d.none}`;
+    if (d.android || d.ios) s += ` · Android ${d.android} · iOS ${d.ios}`;
   }
   return s;
 }

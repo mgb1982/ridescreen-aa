@@ -18,3 +18,17 @@ migrations_dir = "migrations"
 
 [observability]
 enabled = true
+
+# Group rides (src/grp/): one Durable Object per group + an in-memory abuse counter.
+# SQLite-backed classes: the only kind the Workers Free plan allows.
+[[durable_objects.bindings]]
+name = "GROUPS"
+class_name = "GroupRoom"
+
+[[durable_objects.bindings]]
+name = "RATEGUARD"
+class_name = "RateGuard"
+
+[[migrations]]
+tag = "v1-group-rides"
+new_sqlite_classes = ["GroupRoom", "RateGuard"]

@@ -1,0 +1,651 @@
+// Group-rides tests: pure modules + the full Worker fetch handler against in-page mocks.
+// Runs in Chromium via run_playwright.py (no Node on the dev PC); uses only standard APIs, so it also runs in Node 20+.
+import worker from "../src/index.js";
+import { GroupRoom } from "../src/grp/room.js";
+import { RateGuard } from "../src/grp/guard.js";
+import * as core from "../src/grp/core.js";
+import { FakeNamespace, fakeDb, fakeInstallsDb } from "./mock.js";
+import * as dashes from "../src/dashes.js";
+import { webhookSecret } from "../src/index.js";
+
+const T0 = Date.UTC(2026, 11, 7, 10, 0, 0);
+const BASE = "https://t.example";
+
+function mk() {
+  const clock = { t: T0 };
+  const env = { __now: () => clock.t };
+  env.GROUPS = new FakeNamespace(GroupRoom, env);
+  env.RATEGUARD = new FakeNamespace(RateGuard, env);
+  env.DB = fakeDb();
+  const seen = []; // every response body text, to look for leaked tokens
+  async function call(path, { method = "POST", token, body, proto, ip = "1.1.1.1", raw } = {}) {
+    const headers = { "cf-connecting-ip": ip };
+    if (token) headers.authorization = "Bearer " + token;
+    if (proto !== undefined) headers["x-rs-proto"] = String(proto);
+    const init = { method, headers };
+    if (raw !== undefined) init.body = raw; else if (body !== undefined) init.body = JSON.stringify(body);
+    const res = await worker.fetch(new Request(BASE + path, init), env, { waitUntil() {} });
+    const text = await res.text();
+    seen.push({ path, text });
+    let json = null;
+    try { json = JSON.parse(text); } catch { /* not json */ }
+    return { status: res.status, json, text, headers: res.headers };
+  }
+  const create = (display = "Manel", opts = {}) => call("/v2/grp", { body: { display }, ...opts });
+  const norm = (c) => core.normalizeCode(c);
+  return { clock, env, call, create, seen, norm };
+}
+
+const tests = [];
+const test = (name, fn) => tests.push([name, fn]);
+function eq(a, b, msg) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${msg || "eq"}: got ${JSON.stringify(a)} expected ${JSON.stringify(b)}`); }
+function ok(c, msg) { if (!c) throw new Error("not ok: " + (msg || "")); }
+const ride = async (w, n = 3) => { // create + (n-1) joins
+  const c = await w.create("Ana");
+  ok(c.status === 200, "create " + c.text);
+  const code = c.json.code;
+  const riders = [{ id: c.json.riderId, token: c.json.token }];
+  for (let i = 1; i < n; i++) {
+    const j = await w.call(`/v2/grp/${code}/join`, { body: { display: "R" + i } });
+    ok(j.status === 200, "join " + j.text);
+    riders.push({ id: j.json.riderId, token: j.json.token });
+  }
+  return { code, riders };
+};
+const pos = (w, code, r, body = {}) => w.call(`/v2/grp/${code}/pos`, { token: r.token, body });
+
+// ------------------------------------------------------------------ pure logic
+test("code: alphabet, format, normalisation", () => {
+  ok(core.CODE_ALPHABET.length === 31 && !/[01ILO]/.test(core.CODE_ALPHABET), "alphabet");
+  const c = core.generateCode();
+  ok(/^[A-Z2-9]{8}$/.test(c) && !/[ILO]/.test(c), c);
+  eq(core.formatCode("ABCDEFGH"), "ABCD-EFGH");
+  eq(core.normalizeCode("abcd-efgh"), "ABCDEFGH");
+  eq(core.normalizeCode(" abcd efgh "), "ABCDEFGH");
+  eq(core.normalizeCode("ABCDEFG"), null);
+  eq(core.normalizeCode("ABCD-EFG0"), null);
+  eq(core.normalizeCode("ABCD-EFGI"), null);
+  eq(core.normalizeCode(null), null);
+  const seen = new Set(); for (let i = 0; i < 2000; i++) seen.add(core.generateCode());
+  ok(seen.size === 2000, "unique");
+});
+test("display names", () => {
+  eq(core.cleanDisplay("  Manel  "), "Manel");
+  eq(core.cleanDisplay("A\u0000B\u0007C\tD\nE"), "A B C D E".replace(/ /g, " "));
+  eq(core.cleanDisplay("<b>Pep</b> & \"co\""), "bPep/b co");
+  eq(core.cleanDisplay("abc\u202Edef"), "abc def");
+  eq(core.cleanDisplay("x\u200By"), "x y");
+  eq(core.cleanDisplay("0123456789ABCDEFG"), "0123456789AB");
+  eq(core.cleanDisplay("🏍️".repeat(20)), "🏍️".repeat(12));
+  eq(core.cleanDisplay("👨‍👩‍👧x"), "👨‍👩‍👧x");
+  eq(core.cleanDisplay("   "), "Rider");
+  eq(core.cleanDisplay(42), "Rider");
+  eq(core.cleanDisplay("<>"), "Rider");
+});
+test("validatePos", () => {
+  const n = T0;
+  eq(core.validatePos({}, n), { none: true });
+  eq(core.validatePos({ lat: 41.123456789, lon: 2.987654321, spd: 55.6, hdg: 370, ts: n }, n).pos,
+    { lat: 41.12346, lon: 2.98765, spd: 56, hdg: 10, ts: n });
+  eq(core.validatePos({ lat: 91, lon: 0 }, n).error, "bad_pos");
+  eq(core.validatePos({ lat: 0, lon: 181 }, n).error, "bad_pos");
+  eq(core.validatePos({ lat: 1 }, n).error, "bad_pos");
+  eq(core.validatePos({ lat: "1", lon: "2" }, n).error, "bad_pos");
+  eq(core.validatePos({ lat: NaN, lon: 2 }, n).error, "bad_pos");
+  eq(core.validatePos({ lat: 1, lon: 2, ts: n + 10 * 60_000 }, n).error, "bad_ts");
+  eq(core.validatePos({ lat: 1, lon: 2, ts: n - 10 * 60_000 }, n).error, "bad_ts");
+  eq(core.validatePos({ lat: 1, lon: 2, spd: 999 }, n).pos.spd, 400);
+  eq(core.validatePos({ lat: 1, lon: 2, spd: -5 }, n).pos.spd, 0);
+  eq(core.validatePos({ lat: 1, lon: 2, hdg: -90 }, n).pos.hdg, 270);
+  eq(core.validatePos({ lat: 1, lon: 2 }, n).pos.hdg, null);
+});
+test("status machine with a fake clock", () => {
+  let r = core.applyPos(null, { lat: 1, lon: 1, spd: 50, hdg: 0, ts: 0 }, 0);
+  eq(core.statusOf(r, 1000), "moving");
+  eq(core.statusOf(r, 45_000), "moving");
+  eq(core.statusOf(r, 45_001), "lost");
+  eq(core.statusOf(null, 0), "lost");
+  r = core.applyPos(r, { lat: 1, lon: 1, spd: 0, hdg: 0, ts: 0 }, 10_000);
+  eq(core.statusOf(r, 40_000), "moving");
+  r = core.applyPos(r, { lat: 1, lon: 1, spd: 1, hdg: 0, ts: 0 }, 40_000);
+  eq(core.statusOf(r, 70_000), "moving"); // exactly 60 s is not yet "over 60 s"
+  eq(core.statusOf(r, 70_001), "stopped");
+  eq(core.statusOf(r, 85_001), "lost");
+  r = core.applyPos(r, { lat: 1, lon: 1, spd: 30, hdg: 0, ts: 0 }, 71_000);
+  eq(core.statusOf(r, 72_000), "moving");
+  ok(core.isThrottled(r, 73_000) && !core.isThrottled(r, 74_000), "throttle edge");
+});
+test("proto check and wipe time", () => {
+  eq(core.checkProto(null), null);
+  eq(core.checkProto("1"), null);
+  eq(core.checkProto("2").status, 426);
+  eq(core.checkProto("0").status, 426);
+  eq(core.checkProto("x").status, 400);
+  const m = { expiresAt: 1000, endedAt: null, emptySince: null };
+  eq(core.wipeAt(m), 1000);
+  eq(core.wipeAt({ ...m, expiresAt: 10 ** 9, endedAt: 0 }), core.END_GRACE_MS);
+  eq(core.wipeAt({ ...m, expiresAt: 10 ** 9, emptySince: 5 }), 5 + core.EMPTY_GRACE_MS);
+});
+
+// ------------------------------------------------------------------ whole handler
+test("happy path with 3 riders", async () => {
+  const w = mk();
+  const c = await w.create("Manel");
+  eq(c.status, 200);
+  ok(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(c.json.code), c.json.code);
+  eq(c.json.limits.riders, 12); eq(c.json.limits.maxHours, 12); eq(c.json.limits.codeLength, 8);
+  eq(c.json.expiresAt, T0 + 12 * 3_600_000); eq(c.json.proto, 1);
+  eq(c.headers.get("x-rs-proto"), "1");
+  eq(c.headers.get("access-control-allow-origin"), "*");
+  ok(core.TOKEN_RE.test(c.json.token));
+  const code = c.json.code.toLowerCase().replace("-", ""); // any case, no dash
+  const a = { id: c.json.riderId, token: c.json.token };
+  const b = (await w.call(`/v2/grp/${code}/join`, { body: { display: "Berta" } })).json;
+  const d = (await w.call(`/v2/grp/${c.json.code}/join`, { body: { display: "Dani" } })).json;
+  ok(b.riderId && d.riderId && b.riderId !== d.riderId);
+  eq(b.expiresAt, c.json.expiresAt);
+  // positions
+  let r = await pos(w, code, a, { lat: 41.38879, lon: 2.15899, spd: 80, hdg: 90, ts: w.clock.t });
+  eq(r.status, 200); eq(r.json.you, a.id); eq(r.json.serverTs, w.clock.t);
+  eq(r.json.members.length, 3);
+  const me = r.json.members.find((m) => m.id === a.id);
+  eq([me.n, me.lat, me.lon, me.spd, me.hdg, me.st], ["Manel", 41.38879, 2.15899, 80, 90, "moving"]);
+  const other = r.json.members.find((m) => m.id === b.riderId);
+  eq([other.n, other.lat, other.st], ["Berta", null, "lost"]); // no position yet
+  w.clock.t += 5000;
+  await pos(w, code, b, { lat: 41.4, lon: 2.16, spd: 70, hdg: 80, ts: w.clock.t });
+  r = await pos(w, code, d, {}); // no fix: just give me the others
+  eq(r.status, 200);
+  const seenB = r.json.members.find((m) => m.id === b.riderId);
+  eq([seenB.lat, seenB.st], [41.4, "moving"]);
+  eq(r.json.members.find((m) => m.id === d.riderId).lat, null);
+  // leave
+  eq((await w.call(`/v2/grp/${code}/leave`, { token: b.token })).json.ok, true);
+  r = await pos(w, code, a, { lat: 41.3888, lon: 2.1591, spd: 80, ts: w.clock.t + 4000 });
+  eq(r.json.members.length, 3);
+  eq(r.json.members.find((m) => m.id === b.riderId).st, "left");
+  eq(r.json.members.find((m) => m.id === b.riderId).lat, null);
+  ok(!(await w.env.GROUPS.storage("g:" + w.norm(code)).get("m:" + b.riderId)), "entry removed at once");
+  w.clock.t += 61_000;
+  r = await pos(w, code, a, {});
+  eq(r.json.members.length, 2);
+  eq((await pos(w, code, b, {})).status, 401); // its token is gone with it
+  // end: creator only
+  eq((await w.call(`/v2/grp/${code}/end`, { token: d.token })).status, 403);
+  eq((await w.call(`/v2/grp/${code}/end`, { token: a.token })).json.ok, true);
+  eq((await pos(w, code, d, {})).status, 410);
+  eq((await w.call(`/v2/grp/${code}/join`, { body: {} })).status, 404);
+  w.clock.t += core.END_GRACE_MS + 1;
+  await w.env.GROUPS.fireAlarms(w.clock.t);
+  eq(w.env.GROUPS.storage("g:" + w.norm(code)).map.size, 0, "storage wiped after end");
+  eq((await pos(w, code, d, {})).status, 404);
+});
+test("13th rider refused, place frees up after a leave", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 12);
+  const j = await w.call(`/v2/grp/${code}/join`, { body: { display: "Late" } });
+  eq([j.status, j.json.error], [409, "full"]);
+  await w.call(`/v2/grp/${code}/leave`, { token: riders[5].token });
+  eq((await w.call(`/v2/grp/${code}/join`, { body: { display: "Late" } })).status, 200);
+});
+test("concurrent joins cannot exceed 12", async () => {
+  const w = mk();
+  const { code } = await ride(w, 10);
+  const rs = await Promise.all([1, 2, 3, 4, 5].map((i) => w.call(`/v2/grp/${code}/join`, { body: { display: "C" + i } })));
+  eq(rs.filter((r) => r.status === 200).length, 2);
+  eq(rs.filter((r) => r.status === 409).length, 3);
+});
+test("wrong and malformed codes; unknown code persists nothing", async () => {
+  const w = mk();
+  for (const bad of ["ABC", "ABCD-EFG0", "ABCD-EFGI", "ÄBCD-EFGH", "ABCDEFGHJ"]) {
+    const r = await w.call(`/v2/grp/${bad}/join`, { body: { display: "x" } });
+    eq([bad, r.status, r.json.error], [bad, 400, "bad_code"]);
+  }
+  const rp = await w.call("/v2/grp/ABC/pos", { token: "a".repeat(32), body: {} });
+  eq(rp.status, 400);
+  const before = w.env.GROUPS.requests;
+  const ghost = await w.call("/v2/grp/ABCD-EFGH/join", { body: { display: "x" } });
+  eq([ghost.status, ghost.json.error], [404, "unknown_group"]);
+  const gp = await w.call("/v2/grp/ABCD-EFGH/pos", { token: "a".repeat(32), body: { lat: 1, lon: 1 } });
+  eq(gp.status, 404);
+  const st = w.env.GROUPS.storages.get("g:ABCDEFGH");
+  ok(!st || (st.writes === 0 && st.map.size === 0 && st.alarm === null), "no state written for an unknown code");
+  ok(w.env.GROUPS.requests - before === 2);
+  eq((await w.call("/v2/grp/ABCD-EFGH/pos", { body: {} })).status, 401);
+  eq(w.env.GROUPS.requests - before, 2, "no token => no Durable Object woken");
+  eq((await w.call("/v2/grp/ABCD-EFGH/pos", { token: "short", body: {} })).status, 401);
+});
+test("token of another group is refused", async () => {
+  const w = mk();
+  const A = await ride(w, 2), B = await ride(w, 2);
+  const r = await pos(w, B.code, A.riders[0], {});
+  eq([r.status, r.json.error], [401, "bad_token"]);
+  eq((await w.call(`/v2/grp/${B.code}/leave`, { token: A.riders[1].token })).status, 401);
+  eq((await w.call(`/v2/grp/${B.code}/end`, { token: A.riders[0].token })).status, 401);
+  eq((await pos(w, B.code, B.riders[0], {})).status, 200);
+});
+test("throttling: one position write per 3 s, answer still has the members", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 2);
+  const [a, b] = riders;
+  let r = await pos(w, code, a, { lat: 10, lon: 10, spd: 50, ts: w.clock.t });
+  ok(!r.json.throttled);
+  w.clock.t += 1000;
+  r = await pos(w, code, a, { lat: 11, lon: 11, spd: 50, ts: w.clock.t });
+  eq([r.status, r.json.throttled, r.json.members.length], [200, true, 2]);
+  eq(r.json.members.find((m) => m.id === a.id).lat, 10);
+  w.clock.t += 2100;
+  r = await pos(w, code, a, { lat: 12, lon: 12, spd: 50, ts: w.clock.t });
+  ok(!r.json.throttled);
+  eq(r.json.members.find((m) => m.id === a.id).lat, 12);
+  eq((await pos(w, code, b, {})).json.throttled, undefined);
+});
+test("stopped and lost transitions", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 2);
+  const [a, b] = riders;
+  const st = async () => (await pos(w, code, b, {})).json.members.find((m) => m.id === a.id).st;
+  await pos(w, code, a, { lat: 1, lon: 1, spd: 0, ts: w.clock.t });
+  eq(await st(), "moving");
+  for (let i = 0; i < 5; i++) { w.clock.t += 10_000; await pos(w, code, a, { lat: 1, lon: 1, spd: 0, ts: w.clock.t }); }
+  eq(await st(), "moving"); // 50 s still
+  w.clock.t += 11_000; await pos(w, code, a, { lat: 1, lon: 1, spd: 0, ts: w.clock.t });
+  eq(await st(), "stopped"); // 61 s
+  w.clock.t += 30_000; await pos(w, code, a, { lat: 1, lon: 1, spd: 0, ts: w.clock.t });
+  eq(await st(), "stopped"); // posting every 30 s keeps it fresh
+  w.clock.t += 46_000;
+  eq(await st(), "lost");
+  w.clock.t += 5000; await pos(w, code, a, { lat: 2, lon: 2, spd: 60, ts: w.clock.t });
+  eq(await st(), "moving");
+  // a no-fix post does not make a rider "fresh"
+  w.clock.t += 46_000; await pos(w, code, a, {});
+  eq(await st(), "lost");
+});
+test("expiry alarm wipes storage; eviction keeps members", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 3);
+  const name = "g:" + w.norm(code);
+  const store = w.env.GROUPS.storage(name);
+  eq(store.alarm, T0 + 12 * 3_600_000);
+  ok(store.map.size === 4, "meta + 3 members: " + store.map.size);
+  // never any token or position in storage
+  ok(![...store.map.values()].some((v) => JSON.stringify(v).includes(riders[0].token)), "token stored");
+  const hash = (await store.get("m:" + riders[0].id)).th;
+  eq(hash, await core.sha(riders[0].token));
+  await pos(w, code, riders[0], { lat: 5, lon: 5, spd: 40, ts: w.clock.t });
+  w.env.GROUPS.evict(name); // memory lost, storage kept
+  w.clock.t += 5000;
+  const r = await pos(w, code, riders[1], {});
+  eq(r.status, 200); eq(r.json.members.length, 3);
+  const m0 = r.json.members.find((m) => m.id === riders[0].id);
+  eq([m0.lat, m0.st, m0.n], [null, "lost", "Ana"]);
+  await pos(w, code, riders[0], { lat: 6, lon: 6, spd: 40, ts: w.clock.t });
+  eq((await pos(w, code, riders[1], {})).json.members.find((m) => m.id === riders[0].id).lat, 6);
+  // an alarm too early reschedules, does not wipe
+  w.clock.t += 3_600_000; store.alarm = w.clock.t - 1; await w.env.GROUPS.fireAlarms(w.clock.t);
+  eq(store.alarm, T0 + 12 * 3_600_000); ok(store.map.size === 4);
+  // expiry
+  w.clock.t = T0 + 12 * 3_600_000 + 1;
+  eq((await pos(w, code, riders[1], {})).status, 410);
+  eq((await w.call(`/v2/grp/${code}/join`, { body: {} })).status, 404);
+  w.env.GROUPS.evict(name);
+  await w.env.GROUPS.fireAlarms(w.clock.t);
+  eq(store.map.size, 0, "everything deleted");
+  eq((await pos(w, code, riders[1], {})).status, 404);
+});
+test("last member leaving: wipe after the grace period; a join cancels it; creator is handed on", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 2);
+  const store = w.env.GROUPS.storage("g:" + w.norm(code));
+  await w.call(`/v2/grp/${code}/leave`, { token: riders[0].token }); // creator leaves
+  eq((await w.call(`/v2/grp/${code}/end`, { token: riders[1].token })).status, 200, "creator handed to the next rider");
+  // (that ended it; start over for the rest)
+  const w2 = mk();
+  const g = await ride(w2, 1);
+  const s2 = w2.env.GROUPS.storage("g:" + w2.norm(g.code));
+  await w2.call(`/v2/grp/${g.code}/leave`, { token: g.riders[0].token });
+  eq(s2.alarm, T0 + core.EMPTY_GRACE_MS);
+  w2.clock.t += 5 * 60_000;
+  const j = await w2.call(`/v2/grp/${g.code}/join`, { body: { display: "Back" } });
+  eq(j.status, 200);
+  eq(s2.alarm, T0 + 12 * 3_600_000, "alarm back to expiry");
+  await w2.call(`/v2/grp/${g.code}/leave`, { token: j.json.token });
+  w2.clock.t += core.EMPTY_GRACE_MS + 1;
+  await w2.env.GROUPS.fireAlarms(w2.clock.t);
+  eq(s2.map.size, 0);
+  ok(store.map.size >= 0);
+});
+test("versioning: 426, bad header, proto in every answer", async () => {
+  const w = mk();
+  let r = await w.call("/v2/grp", { body: { display: "x" }, proto: 2 });
+  eq([r.status, r.json.error, r.json.min, r.json.max, r.json.proto], [426, "upgrade_required", 1, 1, 1]);
+  r = await w.call("/v2/grp/ABCD-EFGH/pos", { token: "a".repeat(32), body: {}, proto: 0 });
+  eq(r.status, 426);
+  eq((await w.call("/v2/grp", { body: {}, proto: "abc" })).status, 400);
+  eq((await w.call("/v2/grp", { body: { display: "x" }, proto: 1 })).status, 200);
+  for (const s of w.seen) { const j = JSON.parse(s.text); eq(j.proto, 1, s.path); }
+  // unknown fields are ignored
+  const c = await w.call("/v2/grp", { body: { display: "x", future: { a: 1 } } });
+  eq(c.status, 200);
+  const p = await w.call(`/v2/grp/${c.json.code}/pos`, { token: c.json.token, body: { lat: 1, lon: 2, flavour: "x", ts: w.clock.t } });
+  eq(p.status, 200);
+});
+test("body size, bad json, method, CORS preflight, errors are small JSON", async () => {
+  const w = mk();
+  let r = await w.call("/v2/grp", { raw: JSON.stringify({ display: "x".repeat(5000) }) });
+  eq([r.status, r.json.error], [413, "too_large"]);
+  r = await w.call("/v2/grp", { raw: "{nope" });
+  eq([r.status, r.json.error], [400, "bad_json"]);
+  r = await w.call("/v2/grp", { raw: "[1]" });
+  eq(r.status, 400);
+  r = await w.call("/v2/grp", { method: "GET" });
+  eq([r.status, r.json.error], [405, "method"]);
+  r = await w.call("/v2/grp", { method: "OPTIONS" });
+  eq(r.status, 204);
+  ok(/authorization/.test(r.headers.get("access-control-allow-headers")) && /x-rs-proto/.test(r.headers.get("access-control-allow-headers")));
+  r = await w.call("/v2/grp/ABCD-EFGH/nothing", { body: {} });
+  eq(r.status, 404);
+  eq((await w.create("ok", { raw: "" })).status, 200, "empty body = default name");
+  ok(w.seen.every((s) => s.text.length < 600), "responses stay small");
+  eq((await pos(w, "ABCDEFGH", { token: "a".repeat(32) }, { lat: 1, lon: 1 })).status, 404);
+});
+test("display names through the API", async () => {
+  const w = mk();
+  const c = await w.create("  \u0001Man\u202Eel<script>🏍️🏍️🏍️🏍️🏍️🏍️🏍️🏍️  ");
+  const p = await pos(w, c.json.code, c.json, {});
+  const n = p.json.members[0].n;
+  ok([...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(n)].length <= 12, n);
+  ok(!/[<>\u0001\u202E]/.test(n), n);
+  eq((await w.create(12345)).status, 200);
+});
+test("bad positions over the API", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 1);
+  let r = await pos(w, code, riders[0], { lat: 95, lon: 0 });
+  eq([r.status, r.json.error], [400, "bad_pos"]);
+  r = await pos(w, code, riders[0], { lat: 1, lon: 1, ts: w.clock.t + 3_600_000 });
+  eq([r.status, r.json.error, r.json.serverTs], [400, "bad_ts", w.clock.t]);
+  r = await pos(w, code, riders[0], { lat: 41.123456789, lon: 2.987654321, spd: 12.4, hdg: 361, ts: w.clock.t });
+  eq(r.json.members[0].lat, 41.12346); eq(r.json.members[0].hdg, 1);
+});
+test("abuse: failed-join limiter keyed per client, create caps", async () => {
+  const w = mk();
+  for (let i = 0; i < 8; i++) eq((await w.call("/v2/grp/ABCD-EFGH/join", { body: {}, ip: "9.9.9.9" })).status, 404);
+  let r = await w.call("/v2/grp/ABCD-EFGH/join", { body: {}, ip: "9.9.9.9" });
+  eq([r.status, r.json.error], [429, "too_many_attempts"]);
+  ok(r.json.retryMs > 0);
+  const real = await ride(w, 1); // other client (default ip) still fine, and a valid code from the blocked one is also refused:
+  eq((await w.call(`/v2/grp/${real.code}/join`, { body: {}, ip: "9.9.9.9" })).status, 429);
+  eq((await w.call(`/v2/grp/${real.code}/join`, { body: {}, ip: "8.8.8.8" })).status, 200);
+  w.clock.t += 10 * 60_000 + 1;
+  eq((await w.call(`/v2/grp/${real.code}/join`, { body: {}, ip: "9.9.9.9" })).status, 200);
+  // the counters live in memory only: names are salted hashes, no storage written
+  for (const st of w.env.RATEGUARD.storages.values()) eq(st.writes, 0);
+  ok(![...w.env.RATEGUARD.storages.keys()].some((k) => k.includes("9.9.9.9")), "no ip in object names");
+  // per-client create cap
+  const w2 = mk();
+  for (let i = 0; i < 6; i++) eq((await w2.create("x", { ip: "7.7.7.7" })).status, 200);
+  eq((await w2.create("x", { ip: "7.7.7.7" })).json.error, "rate_limited");
+  // global cap per hour
+  const w3 = mk();
+  let busy = -1;
+  for (let i = 1; i <= 102; i++) { const c = await w3.create("x", { ip: "10.0." + i + ".1" }); if (c.status === 429) { busy = i; break; } }
+  eq(busy, 101);
+  w3.clock.t += 3_600_000;
+  eq((await w3.create("x", { ip: "10.9.9.9" })).status, 200);
+});
+test("no response ever contains another member's token (or any token hash)", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 4);
+  for (let i = 0; i < 3; i++) for (const r of riders) { await pos(w, code, r, { lat: 1 + i, lon: 1, spd: 30, ts: w.clock.t }); w.clock.t += 4000; }
+  await w.call(`/v2/grp/${code}/leave`, { token: riders[3].token });
+  await pos(w, code, riders[0], {});
+  const hashes = await Promise.all(riders.map((r) => core.sha(r.token)));
+  for (const s of w.seen) {
+    riders.forEach((r, i) => {
+      const own = /\/join$|^\/v2\/grp$/.test(s.path) && JSON.parse(s.text).token === r.token;
+      if (s.text.includes(r.token) && !own) throw new Error("token leaked in " + s.path);
+      if (s.text.includes(hashes[i])) throw new Error("hash leaked in " + s.path);
+    });
+  }
+  // and the issuing response carries exactly one token
+  const withTok = w.seen.filter((s) => /"token"/.test(s.text));
+  eq(withTok.length, 4);
+});
+test("second review: code spellings, hidden characters in names", () => {
+  eq(core.normalizeCode("ABCDEFß"), null); // would fold to ABCDEFSS
+  eq(core.normalizeCode("ABCDEFſS"), null);
+  eq(core.normalizeCode("ABCD\u00A0EFGH"), null);
+  eq(core.normalizeCode("abcd\tefgh"), "ABCDEFGH");
+  eq(core.cleanDisplay("a\u00ADb\u061Cc"), "a b c");
+  eq(core.cleanDisplay("x\u{E0041}\u{E0042}y"), "x y");
+  const zalgo = "e" + "\u0301".repeat(150);
+  ok([...core.cleanDisplay(zalgo)].length <= 12, "combining marks capped");
+});
+test("probing codes with a fake token shares the failed-join budget and then tells nothing", async () => {
+  const w = mk();
+  const real = await ride(w, 1);
+  const fake = "a".repeat(32);
+  for (let i = 0; i < 8; i++) eq((await w.call("/v2/grp/ABCD-EFGH/pos", { token: fake, body: {}, ip: "5.5.5.5" })).status, 404);
+  let r = await w.call("/v2/grp/ABCD-EFGH/pos", { token: fake, body: {}, ip: "5.5.5.5" });
+  eq([r.status, r.json.error], [429, "too_many_attempts"]);
+  // an existing group now answers the same: no way to tell existing from unknown
+  r = await w.call(`/v2/grp/${real.code}/pos`, { token: fake, body: {}, ip: "5.5.5.5" });
+  eq([r.status, r.json.error], [429, "too_many_attempts"]);
+  r = await w.call(`/v2/grp/${real.code}/end`, { token: fake, body: {}, ip: "5.5.5.5" });
+  eq(r.status, 429);
+  // a real member of that client is not hurt
+  eq((await w.call(`/v2/grp/${real.code}/pos`, { token: real.riders[0].token, body: {}, ip: "5.5.5.5" })).status, 200);
+});
+test("a stranger learns nothing from an ended group; members still get 410", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 2);
+  await w.call(`/v2/grp/${code}/end`, { token: riders[0].token });
+  const stranger = await pos(w, code, { token: "b".repeat(32) }, {});
+  eq([stranger.status, stranger.json.error], [401, "bad_token"]);
+  eq((await pos(w, code, riders[1], {})).status, 410);
+});
+test("group left empty: the rider who comes back becomes the creator", async () => {
+  const w = mk();
+  const g = await ride(w, 1);
+  await w.call(`/v2/grp/${g.code}/leave`, { token: g.riders[0].token });
+  w.clock.t += 60_000;
+  const j = await w.call(`/v2/grp/${g.code}/join`, { body: { display: "Back" } });
+  eq(j.status, 200);
+  eq((await w.call(`/v2/grp/${g.code}/end`, { token: j.json.token })).status, 200, "the returning rider can end it");
+});
+test("join/leave churn is bounded: 60 joins per group, at most 12 'left' entries", async () => {
+  const w = mk();
+  const g = await ride(w, 1);
+  let last = null;
+  for (let i = 0; i < 70; i++) {
+    const j = await w.call(`/v2/grp/${g.code}/join`, { body: { display: "C" + i } });
+    if (j.status !== 200) { last = [i, j.status, j.json.error]; break; }
+    await w.call(`/v2/grp/${g.code}/leave`, { token: j.json.token });
+  }
+  eq(last, [59, 409, "full"]);
+  const r = await pos(w, g.code, g.riders[0], {});
+  ok(r.json.members.length <= 13, "left entries capped: " + r.json.members.length);
+  ok(JSON.stringify(r.json).length < 2000);
+});
+test("only known fields are forwarded; objects in numeric fields are refused", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 1);
+  let r = await pos(w, code, riders[0], { lat: { a: 1 }, lon: [1], extra: { deep: [[[[1]]]] } });
+  eq([r.status, r.json.error], [400, "bad_pos"]);
+  r = await pos(w, code, riders[0], { lat: 1, lon: 1e999 });
+  eq(r.json.error, "bad_pos");
+  r = await w.call("/v2/grp", { body: { display: { x: 1 } } });
+  eq(r.status, 200);
+  eq((await pos(w, r.json.code, r.json, {})).json.members[0].n, "Rider");
+});
+test("a pending timer keeps the object from hibernating between posts, and wipe cancels it", async () => {
+  const w = mk();
+  const set = globalThis.setTimeout, clr = globalThis.clearTimeout;
+  const live = new Set(); let id = 0;
+  globalThis.setTimeout = (fn, ms) => { live.add(++id); return id; };
+  globalThis.clearTimeout = (h) => { live.delete(h); };
+  try {
+    const { code, riders } = await ride(w, 2);
+    await pos(w, code, riders[0], { lat: 1, lon: 1, ts: w.clock.t });
+    await pos(w, code, riders[1], {});
+    eq(live.size, 1, "exactly one keep-alive timer at a time");
+    await w.call(`/v2/grp/${code}/end`, { token: riders[0].token });
+    w.clock.t += core.END_GRACE_MS + 1;
+    await w.env.GROUPS.fireAlarms(w.clock.t);
+    eq(live.size, 0, "wipe clears it");
+  } finally { globalThis.setTimeout = set; globalThis.clearTimeout = clr; }
+});
+test("a new group on an expired, not yet wiped object keeps no old member", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 2);
+  const name = "g:" + w.norm(code);
+  w.clock.t += 12 * 3_600_000 + 1;
+  const res = await w.env.GROUPS.get({ name }).fetch("https://grp.internal/init", {
+    method: "POST", headers: { "x-grp-code": w.norm(code) }, body: JSON.stringify({ display: "New" }),
+  });
+  eq(res.status, 200);
+  w.env.GROUPS.evict(name);
+  eq((await pos(w, code, riders[1], {})).status, 401, "old token is gone after a reload from storage");
+  eq(w.env.GROUPS.storage(name).map.size, 2, "meta + the new creator only");
+});
+
+test("creator is reported on create, join and every pos, and follows hand-over", async () => {
+  const w = mk();
+  const c = await w.create("A");
+  eq(c.json.creator, c.json.riderId);
+  const code = c.json.code;
+  const b = await w.call(`/v2/grp/${code}/join`, { body: { display: "B" } });
+  eq(b.json.creator, c.json.riderId);
+  eq((await pos(w, code, b.json, {})).json.creator, c.json.riderId);
+  await w.call(`/v2/grp/${code}/leave`, { token: c.json.token });
+  eq((await pos(w, code, b.json, {})).json.creator, b.json.riderId, "oldest remaining rider");
+  // empty group, rider comes back
+  await w.call(`/v2/grp/${code}/leave`, { token: b.json.token });
+  w.clock.t += 30_000;
+  const d = await w.call(`/v2/grp/${code}/join`, { body: { display: "D" } });
+  eq(d.json.creator, d.json.riderId);
+  const r = await pos(w, code, d.json, {});
+  eq([r.json.creator, r.json.you], [d.json.riderId, d.json.riderId]);
+  ok(r.json.members.every((m) => m.id !== undefined));
+});
+
+test("standing still: stopped after 60 s even with a no-fix post and a long gap (real-deployment sequence)", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 2);
+  const [a, b] = riders;
+  const P = { lat: 41.389, lon: 2.159, spd: 0, hdg: 90 };
+  await pos(w, code, a, { ...P, ts: w.clock.t });
+  w.clock.t += 500; await pos(w, code, b, { ...P, ts: w.clock.t });
+  w.clock.t += 34_500; await pos(w, code, a, {}); // t=35 s, no fix
+  w.clock.t += 40_000; // t=75 s
+  const r = await pos(w, code, a, { ...P, ts: w.clock.t });
+  const me = r.json.members.find((m) => m.id === a.id), ob = r.json.members.find((m) => m.id === b.id);
+  eq([me.st, ob.st, ob.lat], ["stopped", "lost", 41.389]);
+  // but a rider who moved away during the gap starts counting again
+  w.clock.t += 80_000;
+  const r2 = await pos(w, code, a, { lat: 41.4, lon: 2.17, spd: 0, ts: w.clock.t });
+  eq(r2.json.members.find((m) => m.id === a.id).st, "moving");
+});
+
+// ------------------------------------------------------------------ dash model in the ping
+const UUID = "3b1f6c3e-8a2d-4f0e-9c11-0a1b2c3d4e5f";
+const ping = (env, extra = {}, uuid = UUID) => worker.fetch(new Request(BASE + "/v1/ping", {
+  method: "POST", body: JSON.stringify({ uuid, type: "ping", version: "2.6", versionCode: 84, androidSdk: 34, locale: "es-ES", ...extra }),
+}), env, { waitUntil() {} });
+const mkEnv = () => ({ DB: fakeInstallsDb() });
+
+test("dash fields: accepted values", () => {
+  eq(dashes.cleanDash("37426"), "37426");
+  eq(dashes.cleanDash("66660703"), "66660703");
+  eq(dashes.cleanDash("  Zontes 350E  "), "Zontes 350E");
+  eq(dashes.cleanDash("CLC450"), "CLC450");
+  eq(dashes.cleanDash("CFDL16 / MotoPlay (66660742)"), "CFDL16 / MotoPlay (66660742)");
+  eq(dashes.cleanRes("1024x464"), "1024x464");
+  eq([dashes.cleanLink("ok"), dashes.cleanLink("fail"), dashes.cleanLink("none")], ["ok", "fail", "none"]);
+  eq([dashes.cleanPlatform("android"), dashes.cleanPlatform("ios")], ["android", "ios"]);
+});
+test("dash fields: every rejection case becomes null", () => {
+  for (const bad of ["aa:bb:cc:dd:ee:ff", "AA-BB-CC-DD-EE-FF", "aabbccddeeff", "ZT_aabbccddeeff", "CFMOTO-1A2B3C", "SN1234567890AB",
+    "123456789012", "x".repeat(41), "mod<b>el", "ssid=Casa", "模型", "", "   ", null, 42, { a: 1 }, ["37426"]]) {
+    eq([JSON.stringify(bad), dashes.cleanDash(bad)], [JSON.stringify(bad), null]);
+  }
+  for (const bad of ["800*480", "800x", "0x480", "99x480", "100000x480", "9000x480", "800x480x2", " 800 x 480", 800, null]) eq([String(bad), dashes.cleanRes(bad)], [String(bad), null]);
+  for (const bad of ["OK", "success", "", 1, null, "ok "]) eq(dashes.cleanLink(bad), null);
+  for (const bad of ["Android", "windows", null]) eq(dashes.cleanPlatform(bad), null);
+});
+test("dash merge: best outcome for the same dash, restart for another", () => {
+  const f = (o, i) => dashes.mergeDash(o, { dash: null, dashRes: null, link: null, ...i });
+  eq(f({}, { dash: "37426", link: "none" }), { dash: "37426", dashRes: null, link: "none" });
+  eq(f({ dash: "37426", link: "none" }, { dash: "37426", link: "fail" }).link, "fail");
+  eq(f({ dash: "37426", link: "ok" }, { dash: "37426", link: "fail" }).link, "ok");
+  eq(f({ dash: "37426", link: "ok" }, { link: "none" }).dash, "37426", "a ping without a dash keeps it");
+  eq(f({ dash: "37426", dash_res: "800x951", link: "ok" }, { dash: "21340", link: "fail" }), { dash: "21340", dashRes: null, link: "fail" });
+  eq(f({ dash: "37426", dash_res: "800x951", link: "ok" }, { dashRes: "1024x464" }).dashRes, "1024x464");
+});
+test("ping: valid dash fields are stored; bad ones are dropped, the rest of the ping still works", async () => {
+  const env = mkEnv();
+  let r = await ping(env, { platform: "android", dash: "37426", dashRes: "800x951", link: "ok" });
+  eq(r.status, 200);
+  let row = env.DB.installs.get(UUID);
+  eq([row.platform, row.dash, row.dash_res, row.link], ["android", "37426", "800x951", "ok"]);
+  const env2 = mkEnv();
+  r = await ping(env2, { platform: "symbian", dash: "aa:bb:cc:dd:ee:ff", dashRes: "big", link: "maybe", device: "samsung SM-X1" });
+  eq(r.status, 200);
+  row = env2.DB.installs.get(UUID);
+  eq([row.platform, row.dash, row.dash_res, row.link, row.device], [null, null, null, null, "samsung SM-X1"]);
+  const env3 = mkEnv(); // old app: no new fields at all
+  eq((await ping(env3)).status, 200);
+  eq([env3.DB.installs.get(UUID).dash, env3.DB.installs.get(UUID).link], [null, null]);
+  // a later ping from the same old app does not wipe what a new one reported
+  await ping(env, {});
+  eq(env.DB.installs.get(UUID).dash, "37426");
+  eq(env.DB.installs.get(UUID).link, "ok");
+});
+test("dash summary: grouping by model, outcome and platform; /cuadros and /v1/export", async () => {
+  const env = { ...mkEnv(), TELEGRAM_BOT_TOKEN: "123:TEST", TELEGRAM_CHAT_ID: "42", EXPORT_TOKEN: "t".repeat(40) };
+  const u = (n) => "00000000-0000-4000-8000-" + String(n).padStart(12, "0");
+  await ping(env, { platform: "android", dash: "37426", link: "ok" }, u(1));
+  await ping(env, { platform: "android", dash: "37426", link: "fail" }, u(2));
+  await ping(env, { platform: "ios", dash: "37426", link: "ok" }, u(3));
+  await ping(env, { platform: "ios", dash: "21340", link: "none" }, u(4));
+  await ping(env, {}, u(5)); // no dash: not listed
+  const g = dashes.groupDashes(await dashes.dashRows(env, 0));
+  eq(g, [
+    { dash: "37426", installs: 3, ok: 2, fail: 1, none: 0, android: 2, ios: 1 },
+    { dash: "21340", installs: 1, ok: 0, fail: 0, none: 1, android: 0, ios: 1 },
+  ]);
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { sent.push(JSON.parse(init.body)); return new Response("{}"); };
+  try {
+    const secret = await webhookSecret(env.TELEGRAM_BOT_TOKEN);
+    const res = await worker.fetch(new Request(BASE + "/tg/" + secret, { method: "POST", body: JSON.stringify({ message: { text: "/cuadros", chat: { id: 42 } } }) }), env, { waitUntil() {} });
+    eq(res.status, 200);
+  } finally { globalThis.fetch = realFetch; }
+  ok(sent.length === 1 && /37426<\/code> ✅2 ❌1 ⏳0 · Android 2 · iOS 1/.test(sent[0].text) && /21340<\/code> ✅0 ❌0 ⏳1/.test(sent[0].text), sent[0] && sent[0].text);
+  const ex = await worker.fetch(new Request(BASE + "/v1/export", { headers: { authorization: "Bearer " + env.EXPORT_TOKEN } }), env, {});
+  eq(ex.status, 200);
+  eq((await ex.json()).installs.byDash[0], { dash: "37426", installs: 3, ok: 2, fail: 1, none: 0, android: 2, ios: 1 });
+});
+
+test("existing routes unchanged", async () => {
+  const w = mk();
+  const r = await worker.fetch(new Request(BASE + "/"), w.env, {});
+  eq([r.status, await r.text()], [200, "RideScreen AA telemetry: ok"]);
+  const n = await worker.fetch(new Request(BASE + "/v2/grpx", { method: "POST" }), w.env, {});
+  eq([n.status, await n.text()], [404, "not found"]);
+  const l = await worker.fetch(new Request(BASE + "/v1/live/ABCDEFGHJKLM/pos"), w.env, {});
+  eq(l.status, 404);
+  const o = await worker.fetch(new Request(BASE + "/v1/live", { method: "OPTIONS" }), w.env, {});
+  eq(o.status, 404);
+});
+
+export async function runAll() {
+  const failures = [];
+  let passed = 0;
+  for (const [name, fn] of tests) {
+    try { await fn(); passed++; } catch (e) { failures.push(name + " -> " + (e && e.message)); }
+  }
+  return { passed, failed: failures.length, total: tests.length, failures };
+}
