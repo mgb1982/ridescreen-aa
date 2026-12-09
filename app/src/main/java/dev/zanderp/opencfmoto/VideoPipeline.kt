@@ -219,16 +219,13 @@ class VideoPipeline(
     private fun createEncoder(w: Int, h: Int): Boolean {
         try {
             val profile = BikeProfileHolder.active
-            // Map / GPX Presentation changes every pan/GPS tick — give H.264 more bits + shorter GOP
-            // so motion doesn't smear into block artifacts on the bike (phone preview skips encode).
-            // Skip FREE_RIDE 1.35× boost when the profile already targets a low OEM rate (e.g. Morini 10 fps / 2 Mbit).
-            val mapBoost = GpxSession.active && profile.videoFrameRate >= 30
-            val bitrate = (VideoPrefs.bitrateFor(context, profile) * if (mapBoost) 1.35f else 1f).toInt()
-            val iframeSec = if (mapBoost) {
-                maxOf(1, profile.videoIFrameIntervalSec / 2)
-            } else {
-                profile.videoIFrameIntervalSec
-            }
+            // Map / GPX Presentation: it used to get 1.35x the bitrate and twice the keyframes, and that was more than
+            // the dash could take (stalls every minute on the bike, see MapVideoTuning). Now it gets less than
+            // Android Auto, the normal keyframe interval, and no more pictures than the dash pulls (below).
+            val ownMap = GpxSession.active
+            val baseBitrate = VideoPrefs.bitrateFor(context, profile)
+            val bitrate = if (ownMap) MapVideoTuning.bitrate(baseBitrate) else baseBitrate
+            val iframeSec = profile.videoIFrameIntervalSec
             // Ride MO: color 0x7F000789 (= COLOR_FormatSurface) + bitrate-mode=2 (CBR).
             val colorFmt = MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface
             // v2.5 option 2: how often a still picture is repeated; option 4 (lab): intra-refresh, set below
@@ -251,6 +248,11 @@ class VideoPipeline(
                 }
                 setInteger(MediaFormat.KEY_FRAME_RATE, profile.videoFrameRate)
                 setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, iframeSec)
+                // The Presentation draws up to 30 pictures a second and the dash pulls about 13: what it cannot take
+                // piled up in the queue until it overflowed. Android Auto has its own cap in the compositor.
+                if (ownMap) {
+                    try { setFloat(MediaFormat.KEY_MAX_FPS_TO_ENCODER, MapVideoTuning.MAX_FPS) } catch (_: Exception) {}
+                }
                 // Surface-input encoders only emit on new buffers; a STATIC screen (e.g. mirror of
                 // an idle app) then produces zero frames and the bike times out. Repeat the last
                 // frame if nothing new arrives so output is continuous even when the screen is still.
