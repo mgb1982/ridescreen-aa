@@ -254,6 +254,7 @@ class AndroidAutoService : Service() {
                 prober.msSinceLastFrame() > STALL_MS &&
                 now - lastRecoveryAt > ACTION_COOLDOWN_MS -> {
                 LogBus.log("[watchdog] streaming stalled (${prober.msSinceLastFrame()}ms, no frames) — recovering")
+                BikeWifi.logLinkNow("watchdog")
                 lastRecoveryAt = now
                 prober.forceReconnect()
             }

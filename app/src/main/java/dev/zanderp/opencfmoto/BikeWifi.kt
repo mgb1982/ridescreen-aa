@@ -298,6 +298,31 @@ object BikeWifi {
         }
     }
 
+    /**
+     * Logs the state of the bike's link right now ([LinkSnapshot]): asked when the video stalls or a probe fails, to
+     * tell a dead radio from a frozen dash. Never throws.
+     */
+    fun logLinkNow(reason: String) {
+        try {
+            val cm = this.cm
+            val net = currentNetwork
+            val caps = if (cm != null && net != null) cm.getNetworkCapabilities(net) else null
+            val info = caps?.transportInfo as? android.net.wifi.WifiInfo
+            LogBus.log(
+                LinkSnapshot.line(
+                    reason,
+                    hasNetwork = caps != null,
+                    rssiDbm = info?.rssi?.let { LinkSnapshot.known(it) },
+                    txMbps = info?.txLinkSpeedMbps,
+                    rxMbps = info?.rxLinkSpeedMbps,
+                    mhz = info?.frequency,
+                    validated = caps?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED),
+                ),
+            )
+        } catch (_: Exception) {
+        }
+    }
+
     private fun scheduleRejoin() {
         if (!active) return
         val down = downSince
