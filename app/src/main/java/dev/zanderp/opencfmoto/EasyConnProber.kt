@@ -630,6 +630,7 @@ class EasyConnProber(
                 }
             } catch (e: Exception) {
                 log("[PROBE] failed: ${e.javaClass.simpleName}: ${e.message}")
+                BikeWifi.logLinkNow("probe failed")
             }
             try { Thread.sleep(750L * attempt) } catch (_: InterruptedException) { return }
         }

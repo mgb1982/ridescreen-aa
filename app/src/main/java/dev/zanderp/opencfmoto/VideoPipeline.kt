@@ -136,6 +136,7 @@ class VideoPipeline(
         frameQueue.clear()
         aaCompositor?.setLinkIdle(true)
         log("[VIDEO] dash stopped pulling for ${(now - lastPullMs) / 1000} s — encoder paused (frames discarded, adaptive frozen) until it's back")
+        BikeWifi.logLinkNow("dash stopped pulling")
     }
 
     private fun resumeAfterIdleLink(why: String) {
@@ -149,6 +150,7 @@ class VideoPipeline(
             codec?.setParameters(android.os.Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) })
         } catch (_: Exception) {}
         log("[VIDEO] dash pulling again ($why) — encoder resumed at ${baseBitrate / 1000}kbps, keyframe requested")
+        BikeWifi.logLinkNow("dash pulling again")
     }
 
     /** Latest Annex-B SPS/PPS from the encoder (null until [BUFFER_FLAG_CODEC_CONFIG]). */
