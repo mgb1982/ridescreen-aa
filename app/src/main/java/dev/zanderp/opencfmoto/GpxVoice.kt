@@ -123,6 +123,8 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
     fun speak(text: String) {
         if (!ready) return
         val id = "gpx-${System.currentTimeMillis()}"
+        // What was said and when: "too many prompts" could not be judged from a log that did not have them.
+        LogBus.log("[VOICE] ${text.take(80)}")
         try {
             if (focus.begin(id)) audio?.requestAudioFocus(focusRequest)
             if (tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) ended(id)
