@@ -8,7 +8,7 @@ enum class NavTab { HOME, TRIPS, BIKE, SETTINGS }
 /** Everything the Trips and Bike hubs can list. Pure ids: titles, icons and actions live in the activities. */
 enum class HubItem {
     // Trips
-    TRIPS_LIST, TRIP_NOW, MAP, TRAFFIC_LIGHTS, YEAR, TROPHIES, LIVE, PASSENGER, DASHCAM, HEART_RATE, CALIBRATE_LEAN,
+    TRIPS_LIST, TRIP_NOW, MAP, TRAFFIC_LIGHTS, YEAR, TROPHIES, LIVE, GROUP, PASSENGER, DASHCAM, HEART_RATE, CALIBRATE_LEAN,
     // Bike
     GARAGE, PKE_BATTERY, PKE_LOCK, OBD, OBD_THROTTLE, CHRONO, MAINTENANCE, FUEL, CRASH,
 }
@@ -17,7 +17,7 @@ data class HubSlot(val item: HubItem, val enabled: Boolean = true)
 
 /** Which entries each hub shows, and in which order. No Android types, so it is unit tested. */
 object HubEntries {
-    /** [liveAvailable]: LiveShare has a server configured (BuildConfig.TELEMETRY_URL). Otherwise the row stays but dimmed. */
+    /** [liveAvailable]: the Worker is configured (BuildConfig.TELEMETRY_URL), which live share and group rides need. Otherwise the rows stay but dimmed. */
     fun trips(liveAvailable: Boolean): List<HubSlot> = listOf(
         HubSlot(HubItem.TRIPS_LIST),
         HubSlot(HubItem.TRIP_NOW),
@@ -26,6 +26,7 @@ object HubEntries {
         HubSlot(HubItem.YEAR),
         HubSlot(HubItem.TROPHIES),
         HubSlot(HubItem.LIVE, enabled = liveAvailable),
+        HubSlot(HubItem.GROUP, enabled = liveAvailable),
         HubSlot(HubItem.PASSENGER),
         HubSlot(HubItem.DASHCAM),
         HubSlot(HubItem.HEART_RATE),

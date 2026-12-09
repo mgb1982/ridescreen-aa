@@ -22,6 +22,10 @@ class TripsHubActivity : HubActivity() {
             R.drawable.ic_line_live, 0xFF5FD07A.toInt(), getString(R.string.home_tile_live),
             getString(if (LiveShare.active) R.string.home_tile_live_on else R.string.live_title),
         )
+        HubItem.GROUP -> HubRow(
+            R.drawable.ic_line_people, 0xFF4FB6A6.toInt(), getString(R.string.grp_entry),
+            getString(if (GroupRide.active) R.string.grp_entry_on else R.string.grp_entry_sub),
+        )
         HubItem.PASSENGER -> HubRow(R.drawable.ic_line_people, 0xFFA98BE0.toInt(), clean(R.string.pax_entry))
         HubItem.DASHCAM -> HubRow(R.drawable.ic_line_camera, 0xFFD1A955.toInt(), clean(R.string.dashcam_entry))
         HubItem.HEART_RATE -> HubRow(R.drawable.ic_line_heart, 0xFFE05A5A.toInt(), clean(R.string.help_heart_rate))
@@ -55,6 +59,7 @@ class TripsHubActivity : HubActivity() {
                     render()
                 } else LiveShare.begin(this)
             }
+            HubItem.GROUP -> GroupRideActivity.start(this)
             HubItem.PASSENGER -> CompanionActivity.start(this)
             HubItem.DASHCAM -> {
                 val stop = HubHooks.stopEverything

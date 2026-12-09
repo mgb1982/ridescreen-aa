@@ -69,6 +69,9 @@ class MapLibreDashController(
     private var dest: LatLng? = null
     private var pins: List<Pair<String, LatLng>> = emptyList()
     private var cameraPins: List<MapCameraPin> = emptyList()
+    private class GroupPin(val ll: LatLng, val key: String, val bmp: Bitmap)
+    private var groupPins: List<GroupPin> = emptyList()
+    private val groupImages = HashSet<String>()
     private var onLongPress: ((Double, Double) -> Unit)? = null
 
     fun setOnLongPress(cb: (Double, Double) -> Unit) {
@@ -207,6 +210,47 @@ class MapLibreDashController(
             .filter { !(it.lat == 0.0 && it.lon == 0.0) }
             .map { it.name to LatLng(it.lat, it.lon) }
         pushPins()
+    }
+
+    /** Group ride: one icon per rider (circle, initials, distance); [more] riders are only counted ("+N" on the last icon). */
+    fun setGroup(marks: List<GroupMark>, more: Int) {
+        groupPins = marks.mapIndexed { i, g ->
+            val label = GroupMarkIcon.label(context, g, more, isLast = i == marks.lastIndex)
+            GroupPin(LatLng(g.latitude, g.longitude), GroupMarkIcon.key(g, label), GroupMarkIcon.bitmap(context, g, label))
+        }
+        pushGroup()
+    }
+
+    private fun pushGroup() {
+        val style = map?.style ?: return
+        if (!styleReady) return
+        val wanted = HashSet<String>()
+        val features = groupPins.map { p ->
+            wanted.add(p.key)
+            if (p.key !in groupImages) { style.addImage(p.key, p.bmp); groupImages.add(p.key) }
+            Feature.fromGeometry(Point.fromLngLat(p.ll.longitude, p.ll.latitude)).also { it.addStringProperty("img", p.key) }
+        }
+        (style.getSource(SRC_GROUP) as? GeoJsonSource)?.setGeoJson(FeatureCollection.fromFeatures(features))
+        // Drop the pictures nobody uses any more (the distance text changes every update).
+        val stale = groupImages.filter { it !in wanted }
+        for (k in stale) { runCatching { style.removeImage(k) }; groupImages.remove(k) }
+    }
+
+    /** Camera that keeps all [points] in view (at least 400 m wide so one rider does not zoom to the street). */
+    fun fitPoints(points: List<Pair<Double, Double>>) {
+        val m = map ?: return
+        if (points.isEmpty()) return
+        if (points.size == 1) { setCenter(points[0].first, points[0].second, 15.0); return }
+        val b = LatLngBounds.Builder()
+        points.forEach { b.include(LatLng(it.first, it.second)) }
+        val bounds = try { b.build() } catch (_: Exception) { return }
+        val d = mapView.resources.displayMetrics.density
+        val pad = (56 * d).toInt()
+        try {
+            m.easeCamera(CameraUpdateFactory.newLatLngBounds(bounds, pad, pad, pad, pad), 400)
+        } catch (_: Exception) {
+            setCenter(points[0].first, points[0].second, 14.0)
+        }
     }
 
     fun follow(
@@ -371,6 +415,8 @@ class MapLibreDashController(
             pushMe()
             pushCameras()
             pushPins()
+            groupImages.clear()
+            pushGroup()
             applyCameraExtras()
             LogBus.log("[MAP] MapLibre style ready: $uri")
         }
@@ -427,6 +473,7 @@ class MapLibreDashController(
         style.addSource(GeoJsonSource(SRC_PINS))
         style.addSource(GeoJsonSource(SRC_CAMERAS))
         style.addSource(GeoJsonSource(SRC_DEST))
+        style.addSource(GeoJsonSource(SRC_GROUP))
         // Alternative routes: greyed, drawn under the selected route.
         style.addLayer(
             LineLayer(LAYER_ALTS, SRC_ALTS).withProperties(
@@ -491,6 +538,15 @@ class MapLibreDashController(
                 iconImage(IMG_DEST),
                 iconSize(0.85f),
                 iconAnchor(Property.ICON_ANCHOR_BOTTOM),
+                iconAllowOverlap(true),
+                iconIgnorePlacement(true),
+            ),
+        )
+        // Group ride: the picture of each rider (see GroupMarkIcon), under my own arrow.
+        style.addLayer(
+            SymbolLayer(LAYER_GROUP, SRC_GROUP).withProperties(
+                iconImage(Expression.get("img")),
+                iconAnchor(Property.ICON_ANCHOR_CENTER),
                 iconAllowOverlap(true),
                 iconIgnorePlacement(true),
             ),
@@ -619,6 +675,7 @@ class MapLibreDashController(
         private const val SRC_PINS = "ocm-pins"
         private const val SRC_DEST = "ocm-dest"
         private const val SRC_CAMERAS = "ocm-cameras"
+        private const val SRC_GROUP = "ocm-group"
         private const val LAYER_REMAIN = "ocm-remain-l"
         private const val LAYER_DONE = "ocm-done-l"
         private const val LAYER_ALTS = "ocm-alts-l"
@@ -628,6 +685,7 @@ class MapLibreDashController(
         private const val LAYER_PINS = "ocm-pins-l"
         private const val LAYER_DEST = "ocm-dest-l"
         private const val LAYER_CAMERAS = "ocm-cameras-l"
+        private const val LAYER_GROUP = "ocm-group-l"
         private const val LAYER_BUILDINGS = "ocm-buildings-3d"
         private const val IMG_ME = "ocm-me-arrow"
         private const val IMG_DEST = "ocm-dest-pin"

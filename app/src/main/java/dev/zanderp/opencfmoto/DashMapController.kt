@@ -106,6 +106,7 @@ class DashMapController(
     private val cameraMarkers = ArrayList<Marker>()
     private val cameraDot: Drawable by lazy { dotDrawable(Color.parseColor("#E53935")) }
     private val cameraDotSection: Drawable by lazy { dotDrawable(Color.parseColor("#FB8C00")) }
+    private val groupMarkers = ArrayList<Marker>()
     private var buildings3d = true
     private var lastBearing = 0f
     private var onLongPress: ((Double, Double) -> Unit)? = null
@@ -319,6 +320,28 @@ class DashMapController(
         paint.color = fill
         c.drawCircle(r, r, r - dp(2.5f), paint)
         return BitmapDrawable(context.resources, bmp)
+    }
+
+    /** Group ride: a coloured circle with initials and the distance per rider (nearest first, [more] = riders not drawn). */
+    fun setGroup(marks: List<GroupMark>, more: Int) {
+        for (m in groupMarkers) map.overlays.remove(m)
+        groupMarkers.clear()
+        marks.forEachIndexed { i, g ->
+            val label = GroupMarkIcon.label(context, g, more, isLast = i == marks.lastIndex)
+            val mk = Marker(map).apply {
+                position = GeoPoint(g.latitude, g.longitude)
+                title = g.initials
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                icon = BitmapDrawable(context.resources, GroupMarkIcon.bitmap(context, g, label))
+                setInfoWindow(null)
+            }
+            groupMarkers.add(mk)
+            map.overlays.add(mk)
+        }
+        // Keep rider + dest on top.
+        map.overlays.remove(me)
+        map.overlays.add(me)
+        map.invalidate()
     }
 
     /**

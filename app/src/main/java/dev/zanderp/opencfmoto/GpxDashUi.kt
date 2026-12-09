@@ -211,14 +211,26 @@ class GpxDashUi(
             return out.distinctBy { "${"%.5f".format(it.lat)},${"%.5f".format(it.lon)}|${it.name}" }
         }
         var seenPlacesRev = MapPlaces.revision
+        // Group ride: a marker per rider (coloured circle, initials, distance); nothing without a group.
+        var seenGroupRev = -1
+        var groupShown = false
+        fun refreshGroup() {
+            seenGroupRev = GroupRide.revision
+            val g = GroupRide.dashMarks()
+            if (g.marks.isEmpty() && !groupShown) return
+            groupShown = g.marks.isNotEmpty()
+            dashLocal.setGroup(g.marks, g.more)
+        }
         fun refreshPins() {
             seenPlacesRev = MapPlaces.revision
             dashLocal.setPins(collectPins())
             dashLocal.setDestination(liveDest)
+            refreshGroup()
         }
         // Reassigned after showIdle exists so hub Clear/Delete updates the open map live.
         var syncPlacesIfChanged: () -> Unit = {
             if (MapPlaces.revision != seenPlacesRev) refreshPins()
+            else if (GroupRide.revision != seenGroupRev) refreshGroup()
         }
         /** Closer chase on the bike HUD (Waze-like); phone keeps the standard ladder. */
         fun followZoom(speedKmh: Float): Double {
@@ -1020,7 +1032,7 @@ class GpxDashUi(
             if (MapPlaces.revision != seenPlacesRev) {
                 refreshPins()
                 if (searchInput.text.isNullOrBlank()) showIdle()
-            }
+            } else if (GroupRide.revision != seenGroupRev) refreshGroup()
         }
         fun runDashSearch(query: String) {
             val q = query.trim()

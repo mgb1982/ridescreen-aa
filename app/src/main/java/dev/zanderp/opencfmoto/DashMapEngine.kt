@@ -152,6 +152,17 @@ class DashMapEngine(
         osm?.setCameras(pins)
     }
 
+    /** Group ride marks (circle, initials, distance) on whichever map is in use. */
+    fun setGroup(marks: List<GroupMark>, more: Int) {
+        libre?.setGroup(marks, more)
+        osm?.setGroup(marks, more)
+    }
+
+    /** Frames all the points (phone map only): the group screen keeps everybody in view. */
+    fun fitPoints(points: List<Pair<Double, Double>>) {
+        libre?.fitPoints(points)
+    }
+
     fun follow(
         lat: Double,
         lon: Double,

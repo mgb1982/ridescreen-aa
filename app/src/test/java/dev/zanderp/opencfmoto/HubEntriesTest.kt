@@ -11,9 +11,9 @@ class HubEntriesTest {
         assertEquals(listOf(NavTab.HOME, NavTab.TRIPS, NavTab.BIKE, NavTab.SETTINGS), NavTab.values().toList())
     }
 
-    @Test fun tripsHubHasElevenEntriesWithoutDuplicates() {
+    @Test fun tripsHubHasTwelveEntriesWithoutDuplicates() {
         val items = HubEntries.trips(true).map { it.item }
-        assertEquals(11, items.size)
+        assertEquals(12, items.size)
         assertEquals(items.size, items.toSet().size)
         assertEquals(HubItem.TRIPS_LIST, items.first())
         assertEquals(HubItem.CALIBRATE_LEAN, items.last())
@@ -22,7 +22,14 @@ class HubEntriesTest {
     @Test fun liveShareIsDimmedOnlyWithoutServer() {
         assertTrue(HubEntries.trips(true).single { it.item == HubItem.LIVE }.enabled)
         assertFalse(HubEntries.trips(false).single { it.item == HubItem.LIVE }.enabled)
-        assertTrue(HubEntries.trips(false).filter { it.item != HubItem.LIVE }.all { it.enabled })
+        assertTrue(HubEntries.trips(false).filter { it.item != HubItem.LIVE && it.item != HubItem.GROUP }.all { it.enabled })
+    }
+
+    @Test fun groupRideFollowsLiveShareAndSitsNextToIt() {
+        val items = HubEntries.trips(true).map { it.item }
+        assertEquals(items.indexOf(HubItem.LIVE) + 1, items.indexOf(HubItem.GROUP))
+        assertTrue(HubEntries.trips(true).single { it.item == HubItem.GROUP }.enabled)
+        assertFalse(HubEntries.trips(false).single { it.item == HubItem.GROUP }.enabled)
     }
 
     @Test fun bikeHubHasNineEntriesAndKeyRowsStayTogether() {

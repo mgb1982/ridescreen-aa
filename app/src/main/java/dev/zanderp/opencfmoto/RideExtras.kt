@@ -37,6 +37,7 @@ object RideExtras {
     fun onSession(ctx: Context, active: Boolean) {
         val app = ctx.applicationContext
         LiveShare.onSession(active)
+        try { GroupRide.onSession(active) } catch (_: Exception) {}
         try { CrashDetector.onSession(app, active) } catch (_: Exception) {}
         try { PaxLink.onSession(app, active) } catch (_: Exception) {}
         if (active) {
