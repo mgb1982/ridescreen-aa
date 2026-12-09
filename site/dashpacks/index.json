@@ -160,7 +160,7 @@
         "ca": "Costa Sunset · Mapa"
       },
       "description": {
-        "es": "Costa Sunset con el mapa real de la app dentro del diseño: tu posición y la ruta en movimiento, tres barras, estrellas que se encienden con las revoluciones y contador verde. De día y de noche."
+        "es": "Costa Sunset con el mapa dentro del diseño y las cifras de revoluciones, temperatura y voltaje en grande. De día y de noche."
       },
       "author": "RideScreen",
       "file": "costa-sunset-mapa.rsdash",
@@ -182,7 +182,7 @@
         "ca": "Cabina"
       },
       "description": {
-        "es": "Cabina de avión: pantalla central para Android Auto o el mapa, columnas de velocidad y revoluciones, datos del motor en verde y rumbo, altitud y hora a la derecha. De día y de noche."
+        "es": "Cabina de avión: el mapa en la pantalla central, columnas de velocidad y revoluciones, datos del motor en verde y rumbo, altitud y hora a la derecha. De día y de noche."
       },
       "author": "RideScreen",
       "file": "cabina.rsdash",
@@ -191,7 +191,8 @@
       "preview": "cabina-noche.jpg",
       "hasMap": true,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -203,7 +204,7 @@
         "ca": "Carboni GT"
       },
       "description": {
-        "es": "Fibra de carbono y rojo anodizado: cuentarrevoluciones en arco, luces de cambio, velocidad en grande y una ventana central para Android Auto o el mapa. De día, titanio cepillado."
+        "es": "Fibra de carbono y rojo anodizado: cuentarrevoluciones en arco, luces de cambio, velocidad en grande y el mapa en una ventana central. De día, titanio cepillado."
       },
       "author": "RideScreen",
       "file": "carbono-gt.rsdash",
@@ -212,7 +213,8 @@
       "preview": "carbono-gt-noche.jpg",
       "hasMap": true,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -287,7 +289,7 @@
         "ca": "Cronògraf"
       },
       "description": {
-        "es": "Dos esferas de cronógrafo en acero con guilloché, subesferas para temperatura, voltaje, acelerador y carga, y una ventana central para Android Auto o el mapa. De día, esferas plateadas."
+        "es": "Dos esferas de cronógrafo en acero con guilloché, subesferas para temperatura, voltaje, acelerador y carga, y el mapa en una ventana central. De día, esferas plateadas."
       },
       "author": "RideScreen",
       "file": "cronografo.rsdash",
@@ -296,7 +298,8 @@
       "preview": "cronografo-noche.jpg",
       "hasMap": true,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {

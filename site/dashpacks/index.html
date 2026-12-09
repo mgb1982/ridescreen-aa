@@ -3,91 +3,504 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diseños para RideScreen AA</title>
-<meta name="description" content="Diseños de cuadro (.rsdash) para importar en RideScreen AA 2.6 y en RideScreen 1.3 para iPhone: Corona navideña, Vice Neon, Costa Sunset, Escuela de Magia, Mundo de Bloques, Casita Gatuna y Original. Crea el tuyo con el editor.">
+<title>Diseños para tu cuadro · RideScreen</title>
+<meta name="description" content="Diseños de cuadro (.rsdash) para RideScreen AA en Android y RideScreen en iPhone. Mira cada uno de noche y de día, envíalo a la app o descárgalo. Crea el tuyo con el editor.">
 <link rel="canonical" href="https://ridescreen.app/dashpacks/">
+<meta name="theme-color" content="#161D18">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
 <style>
-:root{--bg:#121814;--surface:#1c2520;--text:#f1f4ec;--text2:#aebaa9;--accent:#f08a24;--gold:#d1a955}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
-main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:30px;margin:8px 0}p{color:var(--text2)}a{color:var(--gold)}
-.card{background:var(--surface);border-radius:16px;overflow:hidden;margin:20px 0}
-.card img{display:block;width:100%;height:auto}
-.card div{padding:14px 16px}.card h2{margin:0 0 4px;font-size:20px}
-.btn{display:inline-block;background:var(--accent);color:#1b1005;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;margin-top:8px}
-ol{color:var(--text2);padding-left:20px}
+/* Same palette and type as the rest of the site (the app's own): forest green surfaces, brass accent. */
+:root {
+  --bg: #161D18; --surface: #212B24; --surface-2: #2A362E; --fg: #EEF2EA; --muted: #A9B5A6;
+  --accent: #D1A955; --accent-ink: #18211A; --line: #34423A; --shadow: 0 18px 40px -22px rgba(0,0,0,.75);
+  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
+    --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; --shadow: 0 18px 40px -24px rgba(40,34,18,.45); color-scheme: light;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 18px; }
+.top { display: flex; align-items: center; gap: 14px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 700; font-size: 18px; }
+.brand img { width: 34px; height: 34px; border-radius: 50%; }
+.top nav { margin-left: auto; display: flex; gap: 18px; }
+.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+.top nav a:hover { color: var(--fg); }
+.hero { padding-block: 26px 8px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6vw, 58px); line-height: 1.02; letter-spacing: -.01em; margin: 8px 0 12px; text-wrap: balance; }
+h1 span { color: var(--accent); }
+.lead { color: var(--muted); max-width: 62ch; margin: 0; }
+.howto { margin-top: 16px; } .howto summary { cursor: pointer; font-weight: 700; color: var(--accent); width: fit-content; }
+.how { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 12px; }
+.how div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 15px; color: var(--muted); }
+.how b { color: var(--fg); }
+.how .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; margin-right: 8px; }
+
+.filters { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-block: 12px; margin-top: 22px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.chip { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.count { margin-left: auto; color: var(--muted); font-size: 14px; }
+
+.grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); padding-block: 8px 30px; }
+.pack { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.pack[hidden] { display: none; }
+.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.pack h2 { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.1; margin: 0; }
+.pack p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge { font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.badge.map { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.btn { font: inherit; font-size: 15px; font-weight: 700; border-radius: 12px; padding: 10px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); flex: 1; justify-content: center; }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.size { color: var(--muted); font-weight: 500; }
+
+/* night / day comparison: the day picture is laid over the night one and cut at --p */
+.cmp { position: relative; aspect-ratio: 800 / 416; background: #000; overflow: hidden; --p: 0%; touch-action: pan-y; cursor: zoom-in; }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.cmp .d { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.cmp .bar { position: absolute; top: 0; bottom: 0; left: clamp(0px, var(--p), 100%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; }
+.cmp .knob { position: absolute; top: 50%; left: clamp(20px, var(--p), calc(100% - 20px)); width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; color: #18211A;
+  display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.45); pointer-events: none; }
+.cmp .knob svg { width: 20px; height: 20px; }
+.cmp .tag { position: absolute; top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; pointer-events: none; }
+.cmp .tn { right: 10px; } .cmp .td { left: 10px; opacity: 0; transition: opacity .15s; }
+.cmp.day .td { opacity: 1; } .cmp.full .tn { opacity: 0; }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.cmp:focus-within .knob { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; pointer-events: none; white-space: nowrap; }
+
+dialog { border: 0; padding: 0; background: var(--surface); color: var(--fg); border-radius: 18px; width: min(1100px, 96vw); max-height: 94vh; overflow: auto; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+dialog::backdrop { background: rgba(6,10,8,.82); backdrop-filter: blur(4px); }
+dialog .cmp { cursor: default; }
+dialog .body { padding: 16px 18px 18px; }
+dialog .cmp .tn { right: 60px; }
+dialog h2 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.1; margin: 0; }
+dialog p { margin: 0; color: var(--muted); }
+.close { position: absolute; top: 10px; right: 10px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 12px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; max-width: min(92vw, 560px); box-shadow: 0 12px 30px rgba(0,0,0,.4); z-index: 20; }
+.toast[hidden] { display: none; }
+.foot { border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) { .pack { transition: transform .18s ease, border-color .18s ease; } .pack:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } }
 </style>
 </head>
 <body>
-<main>
-<p><a href="../">← RideScreen AA</a></p>
-<h1>Diseños para tu cuadro</h1>
-<p>Archivos <b>.rsdash</b> para RideScreen AA 2.6 o posterior. Descárgalo en el móvil y en la app ve a Ajustes → Dashboard → Estilo del dashboard → <b>Importar…</b> (o ábrelo desde WhatsApp, Telegram o Archivos con RideScreen AA).</p>
-<p><b>En iPhone</b> (RideScreen 1.3 o posterior): descarga el archivo y ábrelo con RideScreen desde Archivos o desde el menú Compartir, o ve a Ajustes → Estilo del cuadro → Diseños importados → <b>Importar…</b></p>
-<div class="card"><img src="corona-noche.jpg" alt="Corona navideña" width="800" height="416"><div>
-<h2>Corona navideña</h2><p>Corona de abeto, guirnalda de bombillas que se encienden con las revoluciones y bolas de cristal. De día y de noche. Se puede elegir del 1 de diciembre al 6 de enero.</p>
-<a class="btn" href="corona.rsdash" download>Descargar corona.rsdash</a></div></div>
-<div class="card"><img src="vice-neon-noche.jpg" alt="Vice Neon" width="800" height="416"><div>
-<h2>Vice Neon</h2><p>Ciudad art déco con neones, atardecer sobre el agua y velocidad cromada. De día y de noche.</p>
-<a class="btn" href="vice-neon.rsdash" download>Descargar vice-neon.rsdash</a></div></div>
-<div class="card"><img src="costa-sunset-noche.jpg" alt="Costa Sunset" width="800" height="416" loading="lazy"><div>
-<h2>Costa Sunset</h2><p>Ciudad costera al atardecer con palmeras y flamencos, minimapa con sus tres barras, estrellas que se encienden con las revoluciones y contador verde. De día y de noche.</p>
-<a class="btn" href="costa-sunset.rsdash" download>Descargar costa-sunset.rsdash</a></div></div>
-<div class="card"><img src="costa-sunset-mapa-noche.jpg" alt="Costa Sunset · Mapa" width="800" height="416" loading="lazy"><div>
-<h2>Costa Sunset · Mapa</h2><p>Costa Sunset con el mapa dentro del diseño: Android Auto en Android y el mapa de la app en iPhone, con las cifras de revoluciones, temperatura y voltaje en grande. De día y de noche. <b>Necesita una versión de la app que muestre el mapa dentro del diseño.</b></p>
-<a class="btn" href="costa-sunset-mapa.rsdash" download>Descargar costa-sunset-mapa.rsdash</a></div></div>
-<div class="card"><img src="escuela-magia-noche.jpg" alt="Escuela de Magia" width="800" height="416" loading="lazy"><div>
-<h2>Escuela de Magia</h2><p>Castillo de piedra bajo la luna, astrolabio de latón donde una varita marca las revoluciones, velas flotantes para el acelerador y frascos de poción. De día, un mapa de pergamino.</p>
-<a class="btn" href="escuela-magia.rsdash" download>Descargar escuela-magia.rsdash</a></div></div>
-<div class="card"><img src="mundo-bloques-noche.jpg" alt="Mundo de Bloques" width="800" height="416" loading="lazy"><div>
-<h2>Mundo de Bloques</h2><p>Mundo de bloques en pixel art: corazones para el acelerador, barra de experiencia para las revoluciones e inventario que se llena con la velocidad. De día y de noche.</p>
-<a class="btn" href="mundo-bloques.rsdash" download>Descargar mundo-bloques.rsdash</a></div></div>
-<div class="card"><img src="casita-gatuna-noche.jpg" alt="Casita Gatuna" width="800" height="416" loading="lazy"><div>
-<h2>Casita Gatuna</h2><p>Para los peques: un arcoíris que dibuja la cabeza de un gato marca las revoluciones, con huellitas y estrellas que se encienden. De día y de noche.</p>
-<a class="btn" href="casita-gatuna.rsdash" download>Descargar casita-gatuna.rsdash</a></div></div>
-<div class="card"><img src="original-noche.jpg" alt="Original" width="800" height="416" loading="lazy"><div>
-<h2>Original</h2><p>De Pablo: banda de revoluciones curva que se pone en rojo a partir de 9.000 rpm, velocidad grande y franja de datos, también sin OBD. Escala fija de 0 a 10.000 rpm. De día y de noche.</p>
-<a class="btn" href="original.rsdash" download>Descargar original.rsdash</a></div></div>
-<div class="card"><img src="cronografo-noche.jpg" alt="Cronógrafo" width="800" height="416" loading="lazy"><div>
-<h2>Cronógrafo</h2><p>Dos esferas de cronógrafo en acero con guilloché, subesferas para temperatura, voltaje, acelerador y carga, y una ventana central para Android Auto o el mapa. De día, esferas plateadas. <b>Necesita una versión de la app que muestre Android Auto dentro del diseño.</b></p>
-<a class="btn" href="cronografo.rsdash" download>Descargar cronografo.rsdash</a></div></div>
-<div class="card"><img src="carbono-gt-noche.jpg" alt="Carbono GT" width="800" height="416" loading="lazy"><div>
-<h2>Carbono GT</h2><p>Fibra de carbono y rojo anodizado: cuentarrevoluciones en arco, luces de cambio, velocidad en grande y una ventana central para Android Auto o el mapa. De día, titanio cepillado. <b>Necesita una versión de la app que muestre Android Auto dentro del diseño.</b></p>
-<a class="btn" href="carbono-gt.rsdash" download>Descargar carbono-gt.rsdash</a></div></div>
-<div class="card"><img src="cabina-noche.jpg" alt="Cabina" width="800" height="416" loading="lazy"><div>
-<h2>Cabina</h2><p>Cabina de avión: pantalla central para Android Auto o el mapa, columnas de velocidad y revoluciones, datos del motor en verde y rumbo, altitud y hora a la derecha. De día y de noche. <b>Necesita una versión de la app que muestre Android Auto dentro del diseño.</b></p>
-<a class="btn" href="cabina.rsdash" download>Descargar cabina.rsdash</a></div></div>
-<div class="card"><img src="vatios-noche.jpg" alt="Vatios" width="800" height="416" loading="lazy"><div>
-<h2>Vatios</h2><p>Frontal de amplificador de los 70: dos vúmetros de aguja para revoluciones y acelerador, velocidad en un visor verde, aluminio cepillado y nogal. De día y de noche.</p>
-<a class="btn" href="vatios.rsdash" download>Descargar vatios.rsdash</a></div></div>
-<div class="card"><img src="tinta-noche.jpg" alt="Tinta" width="800" height="416" loading="lazy"><div>
-<h2>Tinta</h2><p>Pintura a la aguada: montañas entre la niebla, sol rojo y las revoluciones en una pincelada que crece alrededor de la velocidad. De noche, tinta clara sobre papel añil.</p>
-<a class="btn" href="tinta.rsdash" download>Descargar tinta.rsdash</a></div></div>
-<div class="card"><img src="rally-raid-noche.jpg" alt="Rally Raid" width="800" height="416" loading="lazy"><div>
-<h2>Rally Raid</h2><p>Torre de navegación en las dunas: libro de ruta con parcial, media y máxima, velocidad en grande y seis casillas de tripmaster. Casi todo sale del móvil, así que luce también sin OBD.</p>
-<a class="btn" href="rally-raid.rsdash" download>Descargar rally-raid.rsdash</a></div></div>
-<div class="card"><img src="cartel-noche.jpg" alt="Cartel" width="800" height="416" loading="lazy"><div>
-<h2>Cartel</h2><p>Un cartel tipográfico: la velocidad ocupa toda la pantalla en negro, con una columna roja para revoluciones, temperatura, voltaje y acelerador. De noche, en negativo.</p>
-<a class="btn" href="cartel.rsdash" download>Descargar cartel.rsdash</a></div></div>
-<div class="card"><img src="pulso-noche.jpg" alt="Pulso" width="800" height="416" loading="lazy"><div>
-<h2>Pulso</h2><p>El motor en un monitor: una onda que late más rápido y más fuerte según suben las revoluciones, y se pone roja cerca del corte. De día, papel milimetrado de registro.</p>
-<a class="btn" href="pulso.rsdash" download>Descargar pulso.rsdash</a></div></div>
-<div class="card"><img src="orbita-noche.jpg" alt="Órbita" width="800" height="416" loading="lazy"><div>
-<h2>Órbita</h2><p>Un sistema solar: la velocidad es el sol, las revoluciones un cometa que recorre su órbita y cada dato un planeta. De día, un atlas de estrellas a tinta y oro.</p>
-<a class="btn" href="orbita.rsdash" download>Descargar orbita.rsdash</a></div></div>
-<div class="card"><img src="vitral-noche.jpg" alt="Vitral" width="800" height="416" loading="lazy"><div>
-<h2>Vitral</h2><p>Una vidriera: los cristales del rosetón se encienden uno a uno con las revoluciones, del azul al rojo, con cuatro ventanas ojivales para los datos. De día y de noche.</p>
-<a class="btn" href="vitral.rsdash" download>Descargar vitral.rsdash</a></div></div>
-<div class="card"><img src="salidas-noche.jpg" alt="Salidas" width="800" height="416" loading="lazy"><div>
-<h2>Salidas</h2><p>El panel de palas de una estación: la velocidad en tres palas grandes y una fila para cada dato, con cabecera amarilla. De día, panel blanco con cifras negras.</p>
-<a class="btn" href="salidas.rsdash" download>Descargar salidas.rsdash</a></div></div>
-<div class="card"><img src="ciudad-noche.jpg" alt="Ciudad" width="800" height="416" loading="lazy"><div>
-<h2>Ciudad</h2><p>Una ciudad isométrica que es un cuentarrevoluciones: catorce torres cuyas ventanas se encienden una tras otra, las tres últimas en rojo. De día y de noche.</p>
-<a class="btn" href="ciudad.rsdash" download>Descargar ciudad.rsdash</a></div></div>
-<div class="card"><img src="comic-noche.jpg" alt="Cómic" width="800" height="416" loading="lazy"><div>
-<h2>Cómic</h2><p>Página de cómic: la velocidad estalla en un bocadillo sobre rayos y trama de puntos, con cuatro cartelas inclinadas para los datos. De día en amarillo, de noche en azul y magenta.</p>
-<a class="btn" href="comic.rsdash" download>Descargar comic.rsdash</a></div></div>
-<p>Todos siguen la escala de revoluciones de tu moto, salvo Original, que es fija. ¿Quieres el tuyo? Créalo con el <a href="../editor/">editor de diseños</a>.</p>
-</main>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../"><img src="../favicon.png" alt="" width="34" height="34">RideScreen</a>
+    <nav><a href="../editor/">Editor</a><a href="../ios/">iPhone</a><a href="../guia/">Guía</a></nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Diseños de cuadro</div>
+    <h1>Cambia la cara de <span>tu cuadro</span></h1>
+    <p class="lead">Diseños listos para RideScreen AA (Android, 2.6 o posterior) y RideScreen (iPhone, 1.3 o posterior). Desliza sobre cada imagen para verlo de día, tócala para verla en grande y envíalo a la app con un toque.</p>
+    <details class="howto"><summary>Cómo se importa</summary>
+    <div class="how">
+      <div><span class="n">1</span><b>Enviar a RideScreen</b> abre el menú de compartir del móvil: elige RideScreen y el diseño queda importado.</div>
+      <div><span class="n">2</span>Si tu navegador no deja compartir archivos, se <b>descarga</b>: ábrelo desde la descarga con RideScreen.</div>
+      <div><span class="n">3</span>También desde la app: en Android, Ajustes → Dashboard → Estilo → <b>Importar…</b>; en iPhone, Ajustes → Estilo del cuadro → Diseños importados.</div>
+    </div></details>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filtrar diseños">
+    <button class="chip" data-filter="all" aria-pressed="true">Todos</button>
+    <button class="chip" data-filter="map" aria-pressed="false">Con mapa</button>
+    <button class="chip" data-filter="ios" aria-pressed="false">Para iPhone</button>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+
+  <main class="grid" id="grid">
+<!-- packs:start (written by make_index.py; do not edit by hand) -->
+<article class="pack" data-map="0" data-ios="1">
+<div class="cmp">
+<img class="n" src="corona-noche.jpg" alt="Corona navideña, de noche" width="800" height="416">
+<img class="d" src="corona-dia.jpg" alt="Corona navideña, de día" width="800" height="416">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Corona navideña: deslizar para ver el modo día">
+<span class="hint">Desliza para verlo de día</span>
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Corona navideña</h2>
+<p>Corona de abeto, guirnalda de bombillas que se encienden con las revoluciones y bolas de cristal. De día y de noche. Se puede elegir del 1 de diciembre al 6 de enero.</p>
+<div class="actions"><button class="btn primary send" data-file="corona.rsdash" data-name="Corona navideña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="corona.rsdash" download>Descargar <span class="size">3,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1">
+<div class="cmp">
+<img class="n" src="vice-neon-noche.jpg" alt="Vice Neon, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="vice-neon-dia.jpg" alt="Vice Neon, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Vice Neon: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Vice Neon</h2>
+<p>Ciudad art déco con neones, atardecer sobre el agua y velocidad cromada. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="vice-neon.rsdash" data-name="Vice Neon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="vice-neon.rsdash" download>Descargar <span class="size">4,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1">
+<div class="cmp">
+<img class="n" src="costa-sunset-noche.jpg" alt="Costa Sunset, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="costa-sunset-dia.jpg" alt="Costa Sunset, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Costa Sunset: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Costa Sunset</h2>
+<p>Ciudad costera al atardecer con palmeras y flamencos, minimapa con sus tres barras, estrellas que se encienden con las revoluciones y contador verde. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="costa-sunset.rsdash" data-name="Costa Sunset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="costa-sunset.rsdash" download>Descargar <span class="size">4,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1">
+<div class="cmp">
+<img class="n" src="escuela-magia-noche.jpg" alt="Escuela de Magia, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="escuela-magia-dia.jpg" alt="Escuela de Magia, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Escuela de Magia: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Escuela de Magia</h2>
+<p>Castillo de piedra bajo la luna, astrolabio de latón donde una varita marca las revoluciones, velas flotantes para el acelerador y frascos de poción. De día, un mapa de pergamino.</p>
+<div class="actions"><button class="btn primary send" data-file="escuela-magia.rsdash" data-name="Escuela de Magia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="escuela-magia.rsdash" download>Descargar <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1">
+<div class="cmp">
+<img class="n" src="mundo-bloques-noche.jpg" alt="Mundo de Bloques, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="mundo-bloques-dia.jpg" alt="Mundo de Bloques, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Mundo de Bloques: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Mundo de Bloques</h2>
+<p>Mundo de bloques en pixel art: corazones para el acelerador, barra de experiencia para las revoluciones e inventario que se llena con la velocidad. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="mundo-bloques.rsdash" data-name="Mundo de Bloques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="mundo-bloques.rsdash" download>Descargar <span class="size">0,7 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1">
+<div class="cmp">
+<img class="n" src="casita-gatuna-noche.jpg" alt="Casita Gatuna, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="casita-gatuna-dia.jpg" alt="Casita Gatuna, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Casita Gatuna: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Casita Gatuna</h2>
+<p>Para los peques: un arcoíris que dibuja la cabeza de un gato marca las revoluciones, con huellitas y estrellas que se encienden. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="casita-gatuna.rsdash" data-name="Casita Gatuna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="casita-gatuna.rsdash" download>Descargar <span class="size">2,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="original-noche.jpg" alt="Original, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="original-dia.jpg" alt="Original, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Original: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span><span class="badge">de Pablo</span></div>
+<h2>Original</h2>
+<p>De Pablo: banda de revoluciones curva que se pone en rojo a partir de 9.000 rpm, velocidad grande y franja de datos, también sin OBD. Escala fija de 0 a 10.000 rpm. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="original.rsdash" data-name="Original"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="original.rsdash" download>Descargar <span class="size">0,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1">
+<div class="cmp">
+<img class="n" src="costa-sunset-mapa-noche.jpg" alt="Costa Sunset · Mapa, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="costa-sunset-mapa-dia.jpg" alt="Costa Sunset · Mapa, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Costa Sunset · Mapa: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mapa</span></div>
+<h2>Costa Sunset · Mapa</h2>
+<p>Costa Sunset con el mapa dentro del diseño y las cifras de revoluciones, temperatura y voltaje en grande. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="costa-sunset-mapa.rsdash" data-name="Costa Sunset · Mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="costa-sunset-mapa.rsdash" download>Descargar <span class="size">4,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1">
+<div class="cmp">
+<img class="n" src="cabina-noche.jpg" alt="Cabina, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="cabina-dia.jpg" alt="Cabina, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Cabina: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mapa</span></div>
+<h2>Cabina</h2>
+<p>Cabina de avión: el mapa en la pantalla central, columnas de velocidad y revoluciones, datos del motor en verde y rumbo, altitud y hora a la derecha. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="cabina.rsdash" data-name="Cabina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="cabina.rsdash" download>Descargar <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1">
+<div class="cmp">
+<img class="n" src="carbono-gt-noche.jpg" alt="Carbono GT, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="carbono-gt-dia.jpg" alt="Carbono GT, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Carbono GT: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mapa</span></div>
+<h2>Carbono GT</h2>
+<p>Fibra de carbono y rojo anodizado: cuentarrevoluciones en arco, luces de cambio, velocidad en grande y el mapa en una ventana central. De día, titanio cepillado.</p>
+<div class="actions"><button class="btn primary send" data-file="carbono-gt.rsdash" data-name="Carbono GT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="carbono-gt.rsdash" download>Descargar <span class="size">3,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="cartel-noche.jpg" alt="Cartel, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="cartel-dia.jpg" alt="Cartel, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Cartel: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Cartel</h2>
+<p>Un cartel tipográfico: la velocidad ocupa toda la pantalla en negro, con una columna roja para revoluciones, temperatura, voltaje y acelerador. De noche, en negativo.</p>
+<div class="actions"><button class="btn primary send" data-file="cartel.rsdash" data-name="Cartel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="cartel.rsdash" download>Descargar <span class="size">2,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="ciudad-noche.jpg" alt="Ciudad, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="ciudad-dia.jpg" alt="Ciudad, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Ciudad: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Ciudad</h2>
+<p>Una ciudad isométrica que es un cuentarrevoluciones: catorce torres cuyas ventanas se encienden una tras otra, las tres últimas en rojo. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="ciudad.rsdash" data-name="Ciudad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="ciudad.rsdash" download>Descargar <span class="size">3,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="comic-noche.jpg" alt="Cómic, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="comic-dia.jpg" alt="Cómic, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Cómic: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Cómic</h2>
+<p>Página de cómic: la velocidad estalla en un bocadillo sobre rayos y trama de puntos, con cuatro cartelas inclinadas para los datos. De día en amarillo, de noche en azul y magenta.</p>
+<div class="actions"><button class="btn primary send" data-file="comic.rsdash" data-name="Cómic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="comic.rsdash" download>Descargar <span class="size">4,8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1">
+<div class="cmp">
+<img class="n" src="cronografo-noche.jpg" alt="Cronógrafo, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="cronografo-dia.jpg" alt="Cronógrafo, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Cronógrafo: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mapa</span></div>
+<h2>Cronógrafo</h2>
+<p>Dos esferas de cronógrafo en acero con guilloché, subesferas para temperatura, voltaje, acelerador y carga, y el mapa en una ventana central. De día, esferas plateadas.</p>
+<div class="actions"><button class="btn primary send" data-file="cronografo.rsdash" data-name="Cronógrafo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="cronografo.rsdash" download>Descargar <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="orbita-noche.jpg" alt="Órbita, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="orbita-dia.jpg" alt="Órbita, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Órbita: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Órbita</h2>
+<p>Un sistema solar: la velocidad es el sol, las revoluciones un cometa que recorre su órbita y cada dato un planeta. De día, un atlas de estrellas a tinta y oro.</p>
+<div class="actions"><button class="btn primary send" data-file="orbita.rsdash" data-name="Órbita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="orbita.rsdash" download>Descargar <span class="size">4,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="pulso-noche.jpg" alt="Pulso, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="pulso-dia.jpg" alt="Pulso, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Pulso: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Pulso</h2>
+<p>El motor en un monitor: una onda que late más rápido y más fuerte según suben las revoluciones, y se pone roja cerca del corte. De día, papel milimetrado de registro.</p>
+<div class="actions"><button class="btn primary send" data-file="pulso.rsdash" data-name="Pulso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="pulso.rsdash" download>Descargar <span class="size">7,8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="rally-raid-noche.jpg" alt="Rally Raid, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="rally-raid-dia.jpg" alt="Rally Raid, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Rally Raid: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Rally Raid</h2>
+<p>Torre de navegación en las dunas: libro de ruta con parcial, media y máxima, velocidad en grande y seis casillas de tripmaster. Casi todo sale del móvil, así que luce también sin OBD.</p>
+<div class="actions"><button class="btn primary send" data-file="rally-raid.rsdash" data-name="Rally Raid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="rally-raid.rsdash" download>Descargar <span class="size">3,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="salidas-noche.jpg" alt="Salidas, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="salidas-dia.jpg" alt="Salidas, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Salidas: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Salidas</h2>
+<p>El panel de palas de una estación: la velocidad en tres palas grandes y una fila para cada dato, con cabecera amarilla. De día, panel blanco con cifras negras.</p>
+<div class="actions"><button class="btn primary send" data-file="salidas.rsdash" data-name="Salidas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="salidas.rsdash" download>Descargar <span class="size">3,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="tinta-noche.jpg" alt="Tinta, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="tinta-dia.jpg" alt="Tinta, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Tinta: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Tinta</h2>
+<p>Pintura a la aguada: montañas entre la niebla, sol rojo y las revoluciones en una pincelada que crece alrededor de la velocidad. De noche, tinta clara sobre papel añil.</p>
+<div class="actions"><button class="btn primary send" data-file="tinta.rsdash" data-name="Tinta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="tinta.rsdash" download>Descargar <span class="size">2,7 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="vatios-noche.jpg" alt="Vatios, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="vatios-dia.jpg" alt="Vatios, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Vatios: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Vatios</h2>
+<p>Frontal de amplificador de los 70: dos vúmetros de aguja para revoluciones y acelerador, velocidad en un visor verde, aluminio cepillado y nogal. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="vatios.rsdash" data-name="Vatios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="vatios.rsdash" download>Descargar <span class="size">3,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="0">
+<div class="cmp">
+<img class="n" src="vitral-noche.jpg" alt="Vitral, de noche" width="800" height="416" loading="lazy">
+<img class="d" src="vitral-dia.jpg" alt="Vitral, de día" width="800" height="416" loading="lazy">
+<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Vitral: deslizar para ver el modo día">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android</span></div>
+<h2>Vitral</h2>
+<p>Una vidriera: los cristales del rosetón se encienden uno a uno con las revoluciones, del azul al rojo, con cuatro ventanas ojivales para los datos. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="vitral.rsdash" data-name="Vitral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="vitral.rsdash" download>Descargar <span class="size">4,2 MB</span></a></div>
+</div></article>
+<!-- packs:end -->
+  </main>
+
+  <footer class="foot">
+    Los diseños con esfera siguen la escala de velocidad y revoluciones de tu moto, salvo Original, que es fija. Los que llevan <b>mapa</b> lo muestran dentro del diseño: Android Auto en Android y el mapa de la app en iPhone.
+    ¿Quieres el tuyo? Créalo con el <a href="../editor/">editor de diseños</a>.
+  </footer>
+</div>
+
+<dialog id="big" aria-label="Vista ampliada">
+  <button class="close" aria-label="Cerrar">×</button>
+  <div id="bigcmp"></div>
+  <div class="body" id="bigbody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const toast = (text) => { const t = $('#toast'); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 6000); };
+
+  // ── night/day comparison ──
+  function wire(cmp) {
+    const input = $('input', cmp);
+    const set = (v) => { cmp.style.setProperty('--p', v + '%'); cmp.classList.toggle('day', v > 12); cmp.classList.toggle('full', v > 88); };
+    input.addEventListener('input', () => { set(+input.value); $('.hint', cmp)?.remove(); });
+    // a tap (no drag) opens the big view; a drag moves the divider
+    let down = null;
+    cmp.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, v: +input.value, t: Date.now() }; });
+    cmp.addEventListener('pointerup', (e) => {
+      if (!down || cmp.closest('dialog')) { down = null; return; }
+      const still = Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7 && Date.now() - down.t < 500;
+      if (still) { input.value = down.v; set(down.v); open(cmp.closest('.pack')); }
+      down = null;
+    });
+    set(+input.value);
+  }
+  $$('.cmp').forEach(wire);
+
+  // ── big view ──
+  const dlg = $('#big');
+  function open(card) {
+    const c = $('.cmp', card).cloneNode(true);
+    $('.hint', c)?.remove(); $$('img', c).forEach((i) => i.removeAttribute('loading'));
+    $('input', c).value = 0; c.style.setProperty('--p', '0%'); c.className = 'cmp';
+    for (const i of $$('img', c)) {                                 // the sharp picture, once it has arrived
+      const big = new Image(); big.onload = () => (i.src = big.src); big.src = i.getAttribute('src').replace('.jpg', '-2x.jpg');
+    }
+    $('#bigcmp').replaceChildren(c); wire(c);
+    const b = $('.body', card).cloneNode(true); $('#bigbody').replaceChildren(...b.childNodes);
+    $$('#bigbody .send').forEach(bindSend);
+    dlg.showModal();
+  }
+  $('.close', dlg).addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  // ── send to the app: the system share sheet with the file, else a plain download ──
+  const cache = new Map();
+  const load = (file) => { if (!cache.has(file)) cache.set(file, fetch(file).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })); return cache.get(file); };
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), android = /Android/.test(navigator.userAgent);
+  function download(file) { const a = document.createElement('a'); a.href = file; a.download = file; document.body.append(a); a.click(); a.remove(); }
+  async function send(btn) {
+    const file = btn.dataset.file, name = btn.dataset.name;
+    btn.disabled = true;
+    try {
+      const blob = await load(file);
+      const f = new File([blob], file, { type: 'application/octet-stream' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], title: name });
+        toast('Elige RideScreen en el menú de compartir para importar «' + name + '».');
+        return;
+      }
+      throw new Error('no-share');
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;                 // the rider closed the share sheet
+      download(file);
+      toast(android ? 'Descargado. Ábrelo desde la notificación de descarga con RideScreen AA.'
+        : ios ? 'Descargado. Ábrelo en Archivos y elige RideScreen en Compartir.'
+        : 'Descargado. Pásalo al móvil y ábrelo con RideScreen.');
+    } finally { btn.disabled = false; }
+  }
+  function bindSend(btn) {
+    btn.addEventListener('pointerdown', () => load(btn.dataset.file).catch(() => {}), { once: true });   // start fetching before the click lands
+    btn.addEventListener('click', () => send(btn));
+  }
+  $$('.send').forEach(bindSend);
+
+  // ── filters ──
+  const cards = $$('.pack');
+  function filter(kind) {
+    let n = 0;
+    for (const c of cards) { const ok = kind === 'all' || (kind === 'map' && c.dataset.map === '1') || (kind === 'ios' && c.dataset.ios === '1'); c.hidden = !ok; if (ok) n++; }
+    $('#count').textContent = n + (n === 1 ? ' diseño' : ' diseños');
+    $$('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === kind)));
+  }
+  $$('.chip').forEach((b) => b.addEventListener('click', () => filter(b.dataset.filter)));
+  filter('all');
+})();
+</script>
 </body>
 </html>

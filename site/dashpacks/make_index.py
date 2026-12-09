@@ -9,9 +9,13 @@ index.json and never overwritten: description, platforms, and any extra language
 time gets the texts in SEED below when it has them, else no description and platforms ["android"] (a pack is only
 offered on iOS after somebody has checked it by hand). Running it twice changes nothing ("updated" only moves when
 something else changed).
+
+It also writes the cards of index.html, between its two "packs" comments, from the same catalogue: the night picture,
+<id>-dia.jpg over it when the file is there (the page's night/day slider), the Spanish texts and the buttons.
 """
 import datetime
 import hashlib
+import html
 import json
 import os
 import sys
@@ -153,11 +157,67 @@ def build():
     return doc
 
 
+PAGE = os.path.join(HERE, "index.html")
+START, END = "<!-- packs:start", "<!-- packs:end -->"
+ARROWS = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
+          'stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>')
+SEND = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+        'stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>')
+
+
+def card(p, first):
+    """One pack of the page: night picture with the day one over it (the slider cuts it), texts and the two buttons."""
+    esc = html.escape
+    pid, name = p["id"], p["name"]["es"]
+    day = pid + "-dia.jpg"
+    has_day = os.path.exists(os.path.join(HERE, day))
+    lazy = "" if first else ' loading="lazy"'
+    out = ['<article class="pack" data-map="%d" data-ios="%d">' % (p["hasMap"], "ios" in p["platforms"])]
+    out.append('<div class="cmp">')
+    out.append('<img class="n" src="%s" alt="%s, de noche" width="800" height="416"%s>' % (p["preview"], esc(name), lazy))
+    if has_day:
+        out.append('<img class="d" src="%s" alt="%s, de día" width="800" height="416"%s>' % (day, esc(name), lazy))
+        out.append('<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span>'
+                   '<span class="knob">%s</span>' % ARROWS)
+        out.append('<input type="range" min="0" max="100" value="0" aria-label="%s: deslizar para ver el modo día">' % esc(name))
+        if first:
+            out.append('<span class="hint">Desliza para verlo de día</span>')
+    out.append('</div>')
+    out.append('<div class="body">')
+    badges = ['<span class="badge">%s</span>' % ("Android · iPhone" if "ios" in p["platforms"] else "Android")]
+    if p["hasMap"]:
+        badges.append('<span class="badge map">Con mapa</span>')
+    if p.get("author") and p["author"] != "RideScreen":
+        badges.append('<span class="badge">de %s</span>' % esc(p["author"]))
+    out.append('<div class="badges">%s</div>' % "".join(badges))
+    out.append('<h2>%s</h2>' % esc(name))
+    out.append('<p>%s</p>' % esc(p["description"].get("es", "")))
+    mb = ("%.1f MB" % (p["size"] / 1e6)).replace(".", ",")
+    out.append('<div class="actions"><button class="btn primary send" data-file="%s" data-name="%s">%sEnviar a RideScreen</button>'
+               '<a class="btn ghost" href="%s" download>Descargar <span class="size">%s</span></a></div>'
+               % (p["file"], esc(name), SEND, p["file"], mb))
+    out.append('</div></article>')
+    return "\n".join(out)
+
+
+def write_page(doc):
+    with open(PAGE, encoding="utf-8", newline="") as f:
+        page = f.read().replace("\r\n", "\n")
+    a = page.index(START)
+    a = page.index("\n", a) + 1
+    b = page.index(END)
+    cards = "\n".join(card(p, i == 0) for i, p in enumerate(doc["packs"]))
+    with open(PAGE, "w", encoding="utf-8", newline="\n") as f:
+        f.write(page[:a] + cards + "\n" + page[b:])
+
+
 def main():
-    text = json.dumps(build(), ensure_ascii=False, indent=2) + "\n"
+    doc = build()
+    text = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
     with open(INDEX, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-    print("wrote index.json")
+    write_page(doc)
+    print("wrote index.json and the cards of index.html")
 
 
 if __name__ == "__main__":
