@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "packs": [
     {
       "id": "corona",
@@ -171,6 +171,278 @@
       "platforms": [
         "android",
         "ios"
+      ]
+    },
+    {
+      "id": "cabina",
+      "version": 1,
+      "name": {
+        "es": "Cabina",
+        "en": "Cockpit",
+        "ca": "Cabina"
+      },
+      "description": {
+        "es": "Cabina de avión: pantalla central para Android Auto o el mapa, columnas de velocidad y revoluciones, datos del motor en verde y rumbo, altitud y hora a la derecha. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "cabina.rsdash",
+      "size": 4170511,
+      "sha256": "7dfbb8c80de3ce5e8643103841c6e68e4078e2de6a9e0ec7abb7299fa333af23",
+      "preview": "cabina-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "carbono-gt",
+      "version": 1,
+      "name": {
+        "es": "Carbono GT",
+        "en": "Carbon GT",
+        "ca": "Carboni GT"
+      },
+      "description": {
+        "es": "Fibra de carbono y rojo anodizado: cuentarrevoluciones en arco, luces de cambio, velocidad en grande y una ventana central para Android Auto o el mapa. De día, titanio cepillado."
+      },
+      "author": "RideScreen",
+      "file": "carbono-gt.rsdash",
+      "size": 3393756,
+      "sha256": "15a6f505657567d502ba21e0fbd9a2d496b4fb57c65a7ae3ee680e8e568318f0",
+      "preview": "carbono-gt-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "cartel",
+      "version": 1,
+      "name": {
+        "es": "Cartel",
+        "en": "Poster",
+        "ca": "Cartell"
+      },
+      "description": {
+        "es": "Un cartel tipográfico: la velocidad ocupa toda la pantalla en negro, con una columna roja para revoluciones, temperatura, voltaje y acelerador. De noche, en negativo."
+      },
+      "author": "RideScreen",
+      "file": "cartel.rsdash",
+      "size": 2417166,
+      "sha256": "185c793c1b320e443cc6b15e1000d1c4485ec3a9bf3a9979ec9c4b9cc662dbc3",
+      "preview": "cartel-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "ciudad",
+      "version": 1,
+      "name": {
+        "es": "Ciudad",
+        "en": "City",
+        "ca": "Ciutat"
+      },
+      "description": {
+        "es": "Una ciudad isométrica que es un cuentarrevoluciones: catorce torres cuyas ventanas se encienden una tras otra, las tres últimas en rojo. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "ciudad.rsdash",
+      "size": 3203388,
+      "sha256": "61c189572437d4bdf0495bc1bba854f99069ab256536dfe79abbcacb82e816d3",
+      "preview": "ciudad-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "comic",
+      "version": 1,
+      "name": {
+        "es": "Cómic",
+        "en": "Comic",
+        "ca": "Còmic"
+      },
+      "description": {
+        "es": "Página de cómic: la velocidad estalla en un bocadillo sobre rayos y trama de puntos, con cuatro cartelas inclinadas para los datos. De día en amarillo, de noche en azul y magenta."
+      },
+      "author": "RideScreen",
+      "file": "comic.rsdash",
+      "size": 4783969,
+      "sha256": "51b9b400ed3c5d8980c2d13f458138ff744adaadc35f11da687baedbb8dc8b86",
+      "preview": "comic-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "cronografo",
+      "version": 1,
+      "name": {
+        "es": "Cronógrafo",
+        "en": "Chronograph",
+        "ca": "Cronògraf"
+      },
+      "description": {
+        "es": "Dos esferas de cronógrafo en acero con guilloché, subesferas para temperatura, voltaje, acelerador y carga, y una ventana central para Android Auto o el mapa. De día, esferas plateadas."
+      },
+      "author": "RideScreen",
+      "file": "cronografo.rsdash",
+      "size": 4247218,
+      "sha256": "0902fa3c9f3b4a592e02d5eb3ea18614eec923947848276b50f86411879bc774",
+      "preview": "cronografo-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "orbita",
+      "version": 1,
+      "name": {
+        "es": "Órbita",
+        "en": "Orbit",
+        "ca": "Òrbita"
+      },
+      "description": {
+        "es": "Un sistema solar: la velocidad es el sol, las revoluciones un cometa que recorre su órbita y cada dato un planeta. De día, un atlas de estrellas a tinta y oro."
+      },
+      "author": "RideScreen",
+      "file": "orbita.rsdash",
+      "size": 4100940,
+      "sha256": "1020720ebae35ead6f680b8e59e8655cfb80e081da556c3259f1890e06894d41",
+      "preview": "orbita-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "pulso",
+      "version": 1,
+      "name": {
+        "es": "Pulso",
+        "en": "Pulse",
+        "ca": "Pols"
+      },
+      "description": {
+        "es": "El motor en un monitor: una onda que late más rápido y más fuerte según suben las revoluciones, y se pone roja cerca del corte. De día, papel milimetrado de registro."
+      },
+      "author": "RideScreen",
+      "file": "pulso.rsdash",
+      "size": 7757710,
+      "sha256": "570449cd4cb2260e7aecfd115b5c4b17ee051404362690c918d7f74495abf639",
+      "preview": "pulso-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "rally-raid",
+      "version": 1,
+      "name": {
+        "es": "Rally Raid",
+        "ca": "Rally Raid"
+      },
+      "description": {
+        "es": "Torre de navegación en las dunas: libro de ruta con parcial, media y máxima, velocidad en grande y seis casillas de tripmaster. Casi todo sale del móvil, así que luce también sin OBD."
+      },
+      "author": "RideScreen",
+      "file": "rally-raid.rsdash",
+      "size": 3086109,
+      "sha256": "7225046b50c71b3c7034f1fb0a116595ed1a1db4b4a4ef0c40879dae5f110cb2",
+      "preview": "rally-raid-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "salidas",
+      "version": 1,
+      "name": {
+        "es": "Salidas",
+        "en": "Departures",
+        "ca": "Sortides"
+      },
+      "description": {
+        "es": "El panel de palas de una estación: la velocidad en tres palas grandes y una fila para cada dato, con cabecera amarilla. De día, panel blanco con cifras negras."
+      },
+      "author": "RideScreen",
+      "file": "salidas.rsdash",
+      "size": 2965003,
+      "sha256": "6ab72baf8a6b58733e9988b88ee00dbfbe9af787faa8c9ea8780f23bb805a255",
+      "preview": "salidas-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "tinta",
+      "version": 1,
+      "name": {
+        "es": "Tinta",
+        "en": "Ink",
+        "ca": "Tinta"
+      },
+      "description": {
+        "es": "Pintura a la aguada: montañas entre la niebla, sol rojo y las revoluciones en una pincelada que crece alrededor de la velocidad. De noche, tinta clara sobre papel añil."
+      },
+      "author": "RideScreen",
+      "file": "tinta.rsdash",
+      "size": 2665490,
+      "sha256": "6c901e089c4822fcf17be34b5a07b1724d9990575ab3191c3cdbbe1a4d1349cd",
+      "preview": "tinta-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "vatios",
+      "version": 1,
+      "name": {
+        "es": "Vatios",
+        "en": "Watts",
+        "ca": "Watts"
+      },
+      "description": {
+        "es": "Frontal de amplificador de los 70: dos vúmetros de aguja para revoluciones y acelerador, velocidad en un visor verde, aluminio cepillado y nogal. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "vatios.rsdash",
+      "size": 3510005,
+      "sha256": "513bce25e380ffe98bfc419edc7dcd1fdfbfe8e767ee2d7d2c2fede0c9bfcff4",
+      "preview": "vatios-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "vitral",
+      "version": 1,
+      "name": {
+        "es": "Vitral",
+        "en": "Stained Glass",
+        "ca": "Vitrall"
+      },
+      "description": {
+        "es": "Una vidriera: los cristales del rosetón se encienden uno a uno con las revoluciones, del azul al rojo, con cuatro ventanas ojivales para los datos. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "vitral.rsdash",
+      "size": 4187947,
+      "sha256": "7bd7965cc554b57ee8af30acf5ad6f4cc0ce6d02c520278e1a2350f7240e3d9d",
+      "preview": "vitral-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
       ]
     }
   ]
