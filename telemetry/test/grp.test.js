@@ -629,6 +629,71 @@ test("dash summary: grouping by model, outcome and platform; /cuadros and /v1/ex
   eq((await ex.json()).installs.byDash[0], { dash: "37426", installs: 3, ok: 2, fail: 1, none: 0, android: 2, ios: 1 });
 });
 
+// ------------------------------------------------------------------ country and App Store notifications (combined worker)
+const pingFrom = (env, country, extra = {}, uuid = UUID) => {
+  const req = new Request(BASE + "/v1/ping", { method: "POST", body: JSON.stringify({ uuid, type: "ping", version: "2.6", versionCode: 84, androidSdk: 34, locale: "es-ES", ...extra }) });
+  if (country !== undefined) Object.defineProperty(req, "cf", { value: { country } });
+  return worker.fetch(req, env, { waitUntil() {} });
+};
+test("ping stores the country together with the dash fields; unknown or odd countries become null", async () => {
+  const env = mkEnv();
+  eq((await pingFrom(env, "es", { platform: "ios", dash: "37426", dashRes: "800x951", link: "ok", device: "iPhone15,2" })).status, 200);
+  let row = env.DB.installs.get(UUID);
+  eq([row.country, row.platform, row.dash, row.dash_res, row.link, row.device], ["ES", "ios", "37426", "800x951", "ok", "iPhone15,2"]);
+  await pingFrom(env, "XX"); // unknown: keeps what is known
+  eq(env.DB.installs.get(UUID).country, "ES");
+  await pingFrom(env, undefined);
+  eq(env.DB.installs.get(UUID).country, "ES");
+  const env2 = mkEnv();
+  for (const bad of ["T1", "ESP", "1A", "", undefined]) { await pingFrom(env2, bad); eq([String(bad), env2.DB.installs.get(UUID).country], [String(bad), null]); }
+  await pingFrom(env, "TH");
+  eq(env.DB.installs.get(UUID).country, "TH");
+});
+test("export lists installs by country", async () => {
+  const env = { ...mkEnv(), EXPORT_TOKEN: "t".repeat(40) };
+  await pingFrom(env, "ES", {}, "00000000-0000-4000-8000-000000000001");
+  await pingFrom(env, "TH", {}, "00000000-0000-4000-8000-000000000002");
+  await pingFrom(env, "ES", {}, "00000000-0000-4000-8000-000000000003");
+  const ex = await worker.fetch(new Request(BASE + "/v1/export", { headers: { authorization: "Bearer " + env.EXPORT_TOKEN } }), env, {});
+  eq(ex.status, 200);
+  const j = await ex.json();
+  eq(j.installs.byCountry.find((r) => r.country === "ES").n, 2);
+  ok(Array.isArray(j.installs.byDash), "dash list still there");
+});
+const b64u = (o) => btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const fakeJws = (payload) => b64u({ alg: "ES256", x5c: ["AAAA", "BBBB"] }) + "." + b64u(payload) + "." + "c2ln"; // made-up, not signed by anyone
+test("/v1/apple: never 404; empty or malformed body is 400; a well-formed but unsigned notice alerts as unverified, once", async () => {
+  const env = { ...mkEnv(), TELEGRAM_BOT_TOKEN: "123:TEST", TELEGRAM_CHAT_ID: "42" };
+  const post = (body) => worker.fetch(new Request(BASE + "/v1/apple", { method: "POST", body }), env, { waitUntil() {} });
+  eq((await post("")).status, 400);
+  eq((await post("{}")).status, 400);
+  eq((await post("not json")).status, 400);
+  eq((await post(JSON.stringify({ signedPayload: "a.b" }))).status, 400);
+  eq((await post(JSON.stringify({ signedPayload: 7 }))).status, 400);
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { sent.push(JSON.parse(init.body)); return new Response("{}"); };
+  try {
+    const body = JSON.stringify({ signedPayload: fakeJws({ notificationType: "TEST", notificationUUID: "11111111-2222-4333-8444-555555555555", data: { environment: "Sandbox" } }) });
+    eq((await post(body)).status, 200);
+    eq((await post(body)).status, 200); // Apple retry: ignored
+    eq(sent.length, 1, "one Telegram message");
+    ok(/firma sin verificar/.test(sent[0].text) && /Aviso de prueba/.test(sent[0].text), sent[0].text);
+    // another app of the account is ignored without an alert
+    const other = JSON.stringify({ signedPayload: fakeJws({ notificationType: "ONE_TIME_CHARGE", notificationUUID: "11111111-2222-4333-8444-666666666666", data: { bundleId: "com.example.other" } }) });
+    eq((await post(other)).status, 200);
+    eq(sent.length, 1);
+  } finally { globalThis.fetch = realFetch; }
+  eq((await worker.fetch(new Request(BASE + "/v1/apple", { method: "GET" }), env, {})).status, 404, "only POST is routed");
+});
+test("combined worker: ping, apple, live and groups routes all answer", async () => {
+  const env = { ...mkEnv(), GROUPS: undefined };
+  eq((await pingFrom(env, "ES")).status, 200);
+  eq((await worker.fetch(new Request(BASE + "/v1/apple", { method: "POST", body: "" }), env, {})).status, 400);
+  eq((await worker.fetch(new Request(BASE + "/v2/grp", { method: "POST", body: "{}" }), env, {})).status, 503, "groups: not configured here");
+  eq((await worker.fetch(new Request(BASE + "/"), env, {})).status, 200);
+});
+
 test("existing routes unchanged", async () => {
   const w = mk();
   const r = await worker.fetch(new Request(BASE + "/"), w.env, {});

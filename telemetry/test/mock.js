@@ -71,9 +71,9 @@ export function fakeInstallsDb() {
     if (/INSERT INTO rate/.test(sql)) { const k = a[0] + "|" + a[1]; rate.set(k, (rate.get(k) || 0) + 1); return { n: rate.get(k) }; }
     if (/SELECT dash, dash_res, link FROM installs/.test(sql)) { const r = installs.get(a[0]); return r ? { dash: r.dash, dash_res: r.dash_res, link: r.link } : null; }
     if (/INSERT INTO installs/.test(sql)) {
-      const [uuid, now, version, , , , , device, , platform, dash, dash_res, link] = a;
+      const [uuid, now, version, , , , , device, , platform, dash, dash_res, link, country] = a;
       const o = installs.get(uuid) || {};
-      installs.set(uuid, { ...o, uuid, last_seen: now, version, device: device ?? o.device ?? null, platform: platform ?? o.platform ?? null, dash, dash_res, link });
+      installs.set(uuid, { ...o, uuid, last_seen: now, version, device: device ?? o.device ?? null, platform: platform ?? o.platform ?? null, dash, dash_res, link, country: country ?? o.country ?? null });
       return null;
     }
     if (/FROM installs\s+WHERE dash IS NOT NULL/.test(sql)) {
@@ -84,6 +84,11 @@ export function fakeInstallsDb() {
         g.set(k, { dash: r.dash, platform: r.platform ?? null, link: r.link ?? null, n: (g.get(k)?.n || 0) + 1 });
       }
       return { results: [...g.values()] };
+    }
+    if (/SELECT country, COUNT\(\*\)/.test(sql)) {
+      const g = new Map();
+      for (const r of installs.values()) g.set(r.country ?? null, (g.get(r.country ?? null) || 0) + 1);
+      return { results: [...g].map(([country, n]) => ({ country, n })) };
     }
     if (/COUNT\(\*\)|SELECT 1/.test(sql)) return { n: installs.size };
     return null;
