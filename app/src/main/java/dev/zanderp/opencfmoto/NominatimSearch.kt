@@ -39,28 +39,52 @@ object NominatimSearch {
         onResult: (List<MapPlace>) -> Unit,
         onError: (String) -> Unit,
     ) {
+        // Typing fires one search per pause; each took seconds and they queued one behind the other, so the list
+        // showed the answer to what had been typed three letters ago (rc5 ride, 9 Dec). Only the last one counts.
+        val ticket = latest.next()
         thread(name = "place-search") {
             try {
-                onResult(search(query, nearLat, nearLon))
+                val found = search(query, nearLat, nearLon) { latest.isLatest(ticket) }
+                if (latest.isLatest(ticket)) onResult(found)
             } catch (e: Exception) {
-                onError(e.message ?: "Search failed")
+                if (latest.isLatest(ticket)) onError(e.message ?: "Search failed")
             }
         }
     }
 
-    fun search(query: String, nearLat: Double? = null, nearLon: Double? = null): List<MapPlace> {
+    private val latest = LatestOnly()
+    private const val PHOTON_TIMEOUT_MS = 5_000
+
+    fun search(
+        query: String, nearLat: Double? = null, nearLon: Double? = null, wanted: () -> Boolean = { true },
+    ): List<MapPlace> {
         val q = query.trim()
         if (q.isEmpty()) return emptyList()
 
         val cacheKey = cacheKey(q, nearLat, nearLon)
         cacheGet(cacheKey)?.let { return it }
+        if (!wanted()) return emptyList()
 
+        val number = PlaceSearchLogic.houseNumber(q)
         val result = if (nearLat != null && nearLon != null) {
-            val photon = runCatching { searchPhotonBiased(q, nearLat, nearLon) }.getOrElse { err ->
+            val t0 = System.currentTimeMillis()
+            var photon = runCatching { searchPhotonBiased(q, nearLat, nearLon) }.getOrElse { err ->
                 LogBus.log("[search] Photon failed: $err")
                 emptyList()
             }
-            if (photon.isNotEmpty()) photon
+            if (!wanted()) return emptyList()
+            // A street with its number: Photon often answers with the street alone. Nominatim knows the door
+            // when it is mapped, so its answer goes first.
+            var doors = 0
+            if (number != null && photon.none { PlaceSearchLogic.sameNumber(it.houseNumber, number) }) {
+                val exact = runCatching { searchNominatim(q, nearLat, nearLon) }.getOrDefault(emptyList())
+                    .filter { PlaceSearchLogic.sameNumber(it.houseNumber, number) }
+                doors = exact.size
+                photon = exact + photon
+            }
+            LogBus.log("[search] ${q.length} letters${if (number != null) ", house number ($doors doors from Nominatim)" else ""}: " +
+                "${photon.size} results in ${System.currentTimeMillis() - t0} ms")
+            if (photon.isNotEmpty()) rankScored(photon, q, nearLat, nearLon)
             else rankScored(searchNominatim(q, nearLat, nearLon), q, nearLat, nearLon)
         } else {
             rankScored(searchNominatim(q, nearLat, nearLon), q, nearLat, nearLon)
@@ -89,10 +113,16 @@ object NominatimSearch {
      * 1) general autocomplete (POIs / streets / everything near you)
      * 2) settlements only (city/town/municipality) so "Cons" → Constanța, not a metro stop
      */
-    private fun searchPhotonBiased(query: String, nearLat: Double, nearLon: Double): List<MapPlace> {
+    private fun searchPhotonBiased(query: String, nearLat: Double, nearLon: Double): List<ScoredPlace> {
+        // Both at once: one after the other doubled the wait for every suggestion.
+        var settlements: List<ScoredPlace> = emptyList()
+        val side = thread(name = "place-search-towns") {
+            settlements = runCatching { fetchPhoton(query, nearLat, nearLon, limit = 10, settlementsOnly = true) }
+                .getOrDefault(emptyList())
+        }
         val general = fetchPhoton(query, nearLat, nearLon, limit = 12, settlementsOnly = false)
-        val settlements = fetchPhoton(query, nearLat, nearLon, limit = 10, settlementsOnly = true)
-        return rankScored(general + settlements, query, nearLat, nearLon)
+        side.join(PHOTON_TIMEOUT_MS.toLong())
+        return general + settlements
     }
 
     private fun fetchPhoton(
@@ -110,9 +140,8 @@ object NominatimSearch {
         if (settlementsOnly) {
             url += "&osm_tag=place:city&osm_tag=place:town&osm_tag=place:municipality"
         }
-        AppHttp.throttle("photon.komoot.io", 300)
         run {
-            val root = JSONObject(AppHttp.getText(url))
+            val root = JSONObject(AppHttp.getText(url, connectTimeoutMs = PHOTON_TIMEOUT_MS, readTimeoutMs = PHOTON_TIMEOUT_MS))
             val features = root.optJSONArray("features") ?: JSONArray()
             return buildList {
                 for (i in 0 until features.length()) {
@@ -122,9 +151,8 @@ object NominatimSearch {
                     val lon = coords.getDouble(0)
                     val lat = coords.getDouble(1)
                     val p = f.getJSONObject("properties")
-                    val name = p.optString("name").ifBlank {
-                        p.optString("street").ifBlank { "Place" }
-                    }
+                    val door = p.optString("housenumber")
+                    val name = PlaceSearchLogic.displayName(p.optString("name"), p.optString("street"), door)
                     val type = p.optString("osm_value").ifBlank { p.optString("type") }
                     add(
                         ScoredPlace(
@@ -138,6 +166,7 @@ object NominatimSearch {
                             type = type,
                             importance = extentImportance(p) + p.optDouble("importance", 0.0),
                             nameMatch = name,
+                            houseNumber = door,
                         ),
                     )
                 }
@@ -166,8 +195,13 @@ object NominatimSearch {
                 for (i in 0 until arr.length()) {
                     val o = arr.getJSONObject(i)
                     val display = o.optString("display_name")
-                    val name = o.optString("name").ifBlank {
-                        display.substringBefore(',').ifBlank { "Place" }
+                    val address = o.optJSONObject("address")
+                    val door = address?.optString("house_number").orEmpty()
+                    val road = address?.optString("road").orEmpty()
+                    val name = if (door.isNotBlank() && road.isNotBlank()) {
+                        PlaceSearchLogic.displayName(o.optString("name"), road, door)
+                    } else {
+                        o.optString("name").ifBlank { display.substringBefore(',').ifBlank { "Place" } }
                     }
                     val type = o.optString("type").ifBlank { o.optString("addresstype") }
                     add(
@@ -182,6 +216,7 @@ object NominatimSearch {
                             type = type,
                             importance = o.optDouble("importance", 0.0),
                             nameMatch = name,
+                            houseNumber = door,
                         ),
                     )
                 }
@@ -196,7 +231,11 @@ object NominatimSearch {
         nearLon: Double?,
     ): List<MapPlace> {
         val q = query.trim().lowercase()
-        return items
+        val number = PlaceSearchLogic.houseNumber(query)
+        val km = { s: ScoredPlace ->
+            if (nearLat != null && nearLon != null) haversineKm(nearLat, nearLon, s.place.lat, s.place.lon) else 0.0
+        }
+        return PlaceSearchLogic.dropFarAway(items, km)
             .map { s ->
                 val distKm = if (nearLat != null && nearLon != null) {
                     haversineKm(nearLat, nearLon, s.place.lat, s.place.lon)
@@ -220,7 +259,9 @@ object NominatimSearch {
                     distKm < 2000 -> 233.0 + (distKm - 500) * 0.35
                     else -> 758.0 + distKm * 0.15
                 }
-                val score = typeW * 12.0 + s.importance * 90.0 + nameBonus - distPenalty
+                // The door that was asked for comes before its street and before anything else with that name.
+                val doorBonus = if (PlaceSearchLogic.sameNumber(s.houseNumber, number)) 2_000.0 else 0.0
+                val score = typeW * 12.0 + s.importance * 90.0 + nameBonus + doorBonus - distPenalty
                 s.place to score
             }
             .sortedByDescending { it.second }
@@ -284,5 +325,6 @@ object NominatimSearch {
         val type: String,
         val importance: Double,
         val nameMatch: String,
+        val houseNumber: String = "",
     )
 }

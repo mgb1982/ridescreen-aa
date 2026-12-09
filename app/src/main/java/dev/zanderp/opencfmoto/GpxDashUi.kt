@@ -2228,7 +2228,10 @@ class GpxDashUi(
                         cueDist.text = GpxNav.formatDistance(prog.offTrackM, units)
                         cueView.text = GpxNav.joinRouteWord(dir)
                         laneView.visibility = View.GONE
-                        if (voiceOn) voiceLocal.onJoinRoute(dir, prog.offTrackM, units)
+                        // To a destination the route is recalculated from where the rider is, so "turn towards the
+                        // route, 41 m" only adds noise (heard as "route 41", "route 54": rc5 ride, 9 Dec). On a GPX
+                        // track there is no recalculation and the spoken way back is the guidance.
+                        if (voiceOn && liveMode != GpxSession.Mode.NAV_TO) voiceLocal.onJoinRoute(dir, prog.offTrackM, units)
                     }
                     turn != null -> {
                         cueIcon.setImageResource(GpxNav.iconResFor(turn.dir))
