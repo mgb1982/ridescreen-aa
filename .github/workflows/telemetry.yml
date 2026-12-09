@@ -14,6 +14,10 @@ on:
 
 concurrency: telemetry-deploy
 
+# Deploys with the Cloudflare token; it only reads this repository.
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -30,6 +34,9 @@ jobs:
       DB_NAME: ridescreen-telemetry
     steps:
       - uses: actions/checkout@v4
+        with:
+          # No workflow pushes to the repository: the token is not left in .git/config for later steps to read.
+          persist-credentials: false
       - name: Check secrets
         id: check
         run: |

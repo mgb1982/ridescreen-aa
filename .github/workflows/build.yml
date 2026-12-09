@@ -6,6 +6,8 @@ on:
     # tagged zontes-N with the APK attached; the tag is created GitHub-side.
     branches: [main, 'test/**', 'feature/**', 'release/**', 'prerelease/**']
     tags: ['v*']
+    # Text-only and website pushes build nothing (root *.md = CHANGELOG, PRIVACY, README; site/ is published by pages.yml).
+    paths-ignore: ['*.md', 'docs/**', 'site/**']
 
 permissions:
   contents: write
@@ -15,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # No workflow pushes to the repository: the token is not left in .git/config for later steps to read.
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -110,7 +115,7 @@ jobs:
           [ -n "$W" ] && cp "$W" "dist/RideScreen-AA-$TAG-WearOS-reloj.apk"
       - name: Create release
         if: steps.rel.outputs.tag != ''
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           tag_name: ${{ steps.rel.outputs.tag }}
           target_commitish: ${{ github.sha }}
@@ -138,7 +143,7 @@ jobs:
           [ -n "$W" ] && cp "$W" "predist/RideScreen-AA-${TAG}-WearOS-reloj.apk"
       - name: Create test pre-release
         if: steps.pre.outputs.tag != ''
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           tag_name: ${{ steps.pre.outputs.tag }}
           target_commitish: ${{ github.sha }}
