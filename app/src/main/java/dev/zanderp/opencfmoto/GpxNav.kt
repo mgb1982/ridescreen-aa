@@ -262,6 +262,8 @@ class GpxNav(
         for (s in steps.indices) {
             val type = steps[s].maneuverType
             if (type == "depart") continue
+            // Not a decision for the rider (the street changes its name, "continue straight"...): no banner, no voice.
+            if (!isDecision(type, steps[s].modifier)) continue
             val idx = stepIndex[s]
             // Allow a small tolerance so a maneuver just behind the snapped point still shows.
             if (idx < fromIndex - 1) continue
@@ -395,6 +397,21 @@ class GpxNav(
         const val OFF_ROUTE_GUIDE_M = 40.0
 
         /** Map an OSRM maneuver type+modifier to our turn direction (for icon + arrow). */
+        /**
+         * Whether a routing step asks the rider to do something. The router also lists steps where there is nothing to
+         * do: the street changes its name, a note, a lane hint, "continue straight", and leaving a roundabout (its
+         * entry already says which exit). Announcing those made a 5 km city route talk all the time (9 Dec 2026).
+         */
+        fun isDecision(type: String, modifier: String?): Boolean {
+            val m = modifier?.lowercase().orEmpty()
+            val straight = m.isEmpty() || m == "straight"
+            return when (type.lowercase()) {
+                "new name", "notification", "use lane", "exit roundabout", "exit rotary" -> false
+                "continue", "turn" -> !straight
+                else -> true
+            }
+        }
+
         fun dirFor(type: String, modifier: String?): TurnDir {
             val m = modifier?.lowercase()
             return when (type.lowercase()) {
