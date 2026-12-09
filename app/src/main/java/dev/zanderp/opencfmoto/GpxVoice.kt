@@ -16,6 +16,8 @@ import android.speech.tts.UtteranceProgressListener
 class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var ready = false
+    /** True while another map does the talking (the phone's preview while the dash map is alive). */
+    var muted: () -> Boolean = { false }
 
     // The prompts are navigation guidance: while one is spoken the rider's music is asked to duck
     // (transient focus), and gets its volume back when the last queued prompt ends.
@@ -121,7 +123,7 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
     }
 
     fun speak(text: String) {
-        if (!ready) return
+        if (!ready || muted()) return
         val id = "gpx-${System.currentTimeMillis()}"
         // What was said and when: "too many prompts" could not be judged from a log that did not have them.
         LogBus.log("[VOICE] ${text.take(80)}")
