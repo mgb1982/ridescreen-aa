@@ -4,6 +4,8 @@
 package dev.zanderp.opencfmoto
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.view.InputDevice
 import android.view.KeyEvent
 
@@ -18,6 +20,21 @@ object RemotePad {
     private const val KEY_MAP = "remote_pad_map"
 
     @Volatile var teachListener: ((KeyEvent) -> Boolean)? = null
+
+    /**
+     * A key that stands for Select (Enter, OK, BUTTON_A…) tells a tap from a hold, like the OK button on
+     * the handlebar: a tap is Select (sent on release), a hold of [HOLD_MS] is "Select (hold)" — Home by
+     * default — so a keyboard or a 5-key remote can always get back to Android Auto's app list.
+     */
+    private const val HOLD_MS = 600L
+    private val main = Handler(Looper.getMainLooper())
+    private var holdKey = 0
+    private var holdFired = false
+    private val holdRunnable = Runnable {
+        holdFired = true
+        LogBus.log("[PAD] ${KeyEvent.keyCodeToString(holdKey)} held → ${ButtonGesture.SELECT_LONG.label}")
+        MediaButtonBridge.injectGesture(ButtonGesture.SELECT_LONG)
+    }
 
     fun enabled(ctx: Context): Boolean =
         prefs(ctx).getBoolean(KEY_ON, true)
@@ -40,6 +57,23 @@ object RemotePad {
         val action = if (custom == null) keyboardAction(event) ?: dpadAction(event.keyCode) else null
         val gesture = custom ?: if (action == null) defaultGesture(event.keyCode) else null
         if (action == null && gesture == null) return false
+        if (gesture == ButtonGesture.SELECT_PRESS) {
+            if (down) {
+                main.removeCallbacks(holdRunnable)
+                holdKey = event.keyCode
+                holdFired = false
+                main.postDelayed(holdRunnable, HOLD_MS)
+            } else if (event.action == KeyEvent.ACTION_UP && event.keyCode == holdKey) {
+                main.removeCallbacks(holdRunnable)
+                holdKey = 0
+                if (!holdFired) {
+                    LogBus.log("[PAD] ${KeyEvent.keyCodeToString(event.keyCode)} → ${gesture.label}" +
+                        if (MediaButtonBridge.instance == null) " (but the button bridge is not running!)" else "")
+                    MediaButtonBridge.injectGesture(gesture)
+                }
+            }
+            return true
+        }
         if (down) {
             LogBus.log("[PAD] ${KeyEvent.keyCodeToString(event.keyCode)} → ${action?.label ?: gesture?.label}" +
                 if (MediaButtonBridge.instance == null) " (but the button bridge is not running!)" else "")
