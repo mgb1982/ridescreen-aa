@@ -125,11 +125,33 @@ class SpeedSectionTracker {
          * The cameras to warn about: inside a section, the average cameras on the way are part of it (not new
          * sections), so only the one at its end is left, with every other kind of camera.
          */
-        fun warnable(cameras: List<SpeedCamera>, inside: Long?, sections: List<SpeedSection>): List<SpeedCamera> {
-            val section = inside?.let { id -> sections.firstOrNull { it.id == id } } ?: return cameras
+        fun warnable(
+            cameras: List<SpeedCamera>, inside: Long?, sections: List<SpeedSection>, finished: SpeedSection? = null,
+        ): List<SpeedCamera> {
+            val section = inside?.let { id -> sections.firstOrNull { it.id == id } }
+                ?: return outside(cameras, sections, finished)
             return cameras.filter {
                 it.kind != SpeedCamera.Kind.AVERAGE ||
                     PlanarGeo.distance(it.coordinate, section.end) <= endCameraMeters
+            }
+        }
+
+        /** Two sections with their ends this close are entries of the same camera (m). */
+        const val sameEndMeters = 30.0
+
+        /**
+         * Outside a section every camera is warned about, except, for a while after coming out of one, the cameras
+         * of that same section: the one at its end and those at its other entries. One section mapped with three
+         * entries was announced as radar after radar once it was over (Ronda del Mig, 9 Dec 2026).
+         */
+        private fun outside(cameras: List<SpeedCamera>, sections: List<SpeedSection>, finished: SpeedSection?): List<SpeedCamera> {
+            if (finished == null) return cameras
+            val same = sections.filter { PlanarGeo.distance(it.end, finished.end) <= sameEndMeters } + finished
+            return cameras.filter { cam ->
+                cam.kind != SpeedCamera.Kind.AVERAGE || same.none {
+                    PlanarGeo.distance(cam.coordinate, it.start) <= endCameraMeters ||
+                        PlanarGeo.distance(cam.coordinate, it.end) <= endCameraMeters
+                }
             }
         }
     }

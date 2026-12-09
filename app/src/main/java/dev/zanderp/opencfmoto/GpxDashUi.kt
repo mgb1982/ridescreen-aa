@@ -2332,7 +2332,7 @@ class GpxDashUi(
 
         val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         locationManager = lm
-        val listener = object : LocationListener {
+        val realListener = object : LocationListener {
             override fun onLocationChanged(loc: Location) {
                 if (!isAlive() || released) return
                 lastLoc = loc
@@ -2467,6 +2467,57 @@ class GpxDashUi(
             override fun onProviderEnabled(provider: String) {}
             override fun onProviderDisabled(provider: String) {}
         }
+        // Without GPS (a tunnel) and with an OBD adapter, the position goes on with the OBD speed, as on iOS:
+        // the map, the camera warnings and the average of a speed section do not stop at the tunnel mouth.
+        val reckoning = DeadReckoning()
+        val where = if (projected) "dash" else "phone"
+        fun obdSpeedMs(): Double? = ObdLive.latest?.let {
+            DeadReckoning.obdSpeedMs(it.speed, (System.currentTimeMillis() - it.wallTimeMs) / 1000.0)
+        }
+        val listener = object : LocationListener {
+            override fun onLocationChanged(loc: Location) {
+                val now = SafetyClock.nowSeconds()
+                val age = (android.os.SystemClock.elapsedRealtimeNanos() - loc.elapsedRealtimeNanos) / 1e9
+                if (DeadReckoning.isGood(if (loc.hasAccuracy()) loc.accuracy.toDouble() else null, age)) {
+                    if (reckoning.isEstimating) log("[POS] GPS back after ${reckoning.meters.toInt()} m estimated with the OBD speed ($where)")
+                    val course = if (loc.hasBearing() && loc.hasSpeed() && loc.speed > 1.5f) loc.bearing.toDouble() else null
+                    reckoning.trust(SafetyPoint(loc.latitude, loc.longitude), course, now)
+                } else if (obdSpeedMs() != null && reckoning.canEstimate(now)) {
+                    return   // a bad fix (tunnel: ±40…2000 m) would throw the map around; the estimate takes over
+                }
+                realListener.onLocationChanged(loc)
+            }
+            @Deprecated("Deprecated in Java")
+            override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+            override fun onProviderEnabled(provider: String) {}
+            override fun onProviderDisabled(provider: String) {}
+        }
+        val reckonTick = object : Runnable {
+            override fun run() {
+                if (released) return
+                main.postDelayed(this, 1_000L)
+                if (!isAlive()) return
+                val was = reckoning.isEstimating
+                val nav = liveNav
+                val route = safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() }
+                val e = reckoning.step(obdSpeedMs(), SafetyClock.nowSeconds()) { p, c, m -> RoadFollow.advance(p, c, m, route) }
+                if (e == null) {
+                    if (was) log("[POS] estimate stopped after ${reckoning.meters.toInt()} m (no OBD speed, or too long without GPS) ($where)")
+                    return
+                }
+                if (!was) log("[POS] no GPS: position estimated with the OBD speed ($where)")
+                realListener.onLocationChanged(Location("obd").apply {
+                    latitude = e.position.latitude
+                    longitude = e.position.longitude
+                    accuracy = e.accuracyMeters.toFloat()
+                    bearing = e.courseDegrees.toFloat()
+                    speed = e.speedMs.toFloat()
+                    time = System.currentTimeMillis()
+                    elapsedRealtimeNanos = android.os.SystemClock.elapsedRealtimeNanos()
+                })
+            }
+        }
+        main.postDelayed(reckonTick, 1_000L)
         locationListener = listener
         try {
             val ok = ContextCompat.checkSelfPermission(
