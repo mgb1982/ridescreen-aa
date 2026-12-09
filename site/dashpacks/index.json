@@ -149,7 +149,8 @@
       "preview": "original-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -235,7 +236,8 @@
       "preview": "cartel-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -256,7 +258,8 @@
       "preview": "ciudad-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -277,7 +280,8 @@
       "preview": "comic-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -320,7 +324,8 @@
       "preview": "orbita-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -341,7 +346,8 @@
       "preview": "pulso-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -361,7 +367,8 @@
       "preview": "rally-raid-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -382,7 +389,8 @@
       "preview": "salidas-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -403,7 +411,8 @@
       "preview": "tinta-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -424,7 +433,8 @@
       "preview": "vatios-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     },
     {
@@ -445,7 +455,8 @@
       "preview": "vitral-noche.jpg",
       "hasMap": false,
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ]
     }
   ]

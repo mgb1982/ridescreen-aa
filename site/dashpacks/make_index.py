@@ -46,46 +46,46 @@ SEED = {
         "platforms": ["android", "ios"]},
     "original": {
         "es": "De Pablo: banda de revoluciones curva que se pone en rojo a partir de 9.000 rpm, velocidad grande y franja de datos, también sin OBD. Escala fija de 0 a 10.000 rpm. De día y de noche.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "cronografo": {
         "es": "Dos esferas de cronógrafo en acero con guilloché, subesferas para temperatura, voltaje, acelerador y carga, y una ventana central para Android Auto o el mapa. De día, esferas plateadas.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "carbono-gt": {
         "es": "Fibra de carbono y rojo anodizado: cuentarrevoluciones en arco, luces de cambio, velocidad en grande y una ventana central para Android Auto o el mapa. De día, titanio cepillado.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "cabina": {
         "es": "Cabina de avión: pantalla central para Android Auto o el mapa, columnas de velocidad y revoluciones, datos del motor en verde y rumbo, altitud y hora a la derecha. De día y de noche.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "vatios": {
         "es": "Frontal de amplificador de los 70: dos vúmetros de aguja para revoluciones y acelerador, velocidad en un visor verde, aluminio cepillado y nogal. De día y de noche.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "tinta": {
         "es": "Pintura a la aguada: montañas entre la niebla, sol rojo y las revoluciones en una pincelada que crece alrededor de la velocidad. De noche, tinta clara sobre papel añil.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "rally-raid": {
         "es": "Torre de navegación en las dunas: libro de ruta con parcial, media y máxima, velocidad en grande y seis casillas de tripmaster. Casi todo sale del móvil, así que luce también sin OBD.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "cartel": {
         "es": "Un cartel tipográfico: la velocidad ocupa toda la pantalla en negro, con una columna roja para revoluciones, temperatura, voltaje y acelerador. De noche, en negativo.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "pulso": {
         "es": "El motor en un monitor: una onda que late más rápido y más fuerte según suben las revoluciones, y se pone roja cerca del corte. De día, papel milimetrado de registro.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "orbita": {
         "es": "Un sistema solar: la velocidad es el sol, las revoluciones un cometa que recorre su órbita y cada dato un planeta. De día, un atlas de estrellas a tinta y oro.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "vitral": {
         "es": "Una vidriera: los cristales del rosetón se encienden uno a uno con las revoluciones, del azul al rojo, con cuatro ventanas ojivales para los datos. De día y de noche.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "salidas": {
         "es": "El panel de palas de una estación: la velocidad en tres palas grandes y una fila para cada dato, con cabecera amarilla. De día, panel blanco con cifras negras.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "ciudad": {
         "es": "Una ciudad isométrica que es un cuentarrevoluciones: catorce torres cuyas ventanas se encienden una tras otra, las tres últimas en rojo. De día y de noche.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
     "comic": {
         "es": "Página de cómic: la velocidad estalla en un bocadillo sobre rayos y trama de puntos, con cuatro cartelas inclinadas para los datos. De día en amarillo, de noche en azul y magenta.",
-        "platforms": ["android"]},
+        "platforms": ["android", "ios"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 
