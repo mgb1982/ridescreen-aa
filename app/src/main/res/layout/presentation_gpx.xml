@@ -476,6 +476,24 @@
             android:visibility="gone" />
     </LinearLayout>
 
+    <!-- Camera / section warning card; position set in code (adaptChromeLayout). -->
+    <TextView
+        android:id="@+id/gpx_chip_safety"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:background="@drawable/bg_nav_card"
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:includeFontPadding="false"
+        android:maxLines="2"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <!-- Route preview card (PORTRAIT): full-width bottom sheet; buttons on their own row so
          nothing clips on a narrow phone. The landscape/bike variant lives in layout-land/. -->
     <LinearLayout

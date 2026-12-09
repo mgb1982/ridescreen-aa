@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_safety_radar">Radar</string>
+    <string name="map_safety_section_radar">Radar de tramo</string>
+    <string name="map_safety_red_light">Semáforo con cámara</string>
+    <string name="map_safety_section">Tramo</string>
+    <string name="map_safety_average">media</string>
+
+    <string name="map_safety_voice_radar">Radar en %1$s</string>
+    <string name="map_safety_voice_section_radar">Radar de tramo en %1$s</string>
+    <string name="map_safety_voice_red_light">Semáforo con cámara en %1$s</string>
+    <string name="map_safety_voice_metres">%1$d metros</string>
+    <string name="map_safety_voice_feet">%1$d pies</string>
+    <string name="map_safety_voice_slow_down">Reduce la velocidad</string>
+    <string name="map_safety_voice_limit_exceeded">Límite superado</string>
+
+    <string name="map_safety_settings_title">Radares y límite</string>
+    <string name="map_safety_enabled">Radares, tramos y límite de velocidad</string>
+    <string name="map_safety_voice_cameras">Voz: aviso de radares</string>
+    <string name="map_safety_voice_slow">Voz: \"Reduce la velocidad\" y límite superado</string>
+    <string name="map_safety_tolerance">Tolerancia sobre el límite: %1$d%%</string>
+    <string name="map_safety_minimum">Margen mínimo: %1$d km/h</string>
+    <string name="map_safety_source">© colaboradores de OpenStreetMap (ODbL)</string>
+</resources>

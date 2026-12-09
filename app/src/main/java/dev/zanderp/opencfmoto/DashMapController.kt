@@ -103,6 +103,9 @@ class DashMapController(
 
     private var destMarker: Marker? = null
     private val pinMarkers = ArrayList<Marker>()
+    private val cameraMarkers = ArrayList<Marker>()
+    private val cameraDot: Drawable by lazy { dotDrawable(Color.parseColor("#E53935")) }
+    private val cameraDotSection: Drawable by lazy { dotDrawable(Color.parseColor("#FB8C00")) }
     private var buildings3d = true
     private var lastBearing = 0f
     private var onLongPress: ((Double, Double) -> Unit)? = null
@@ -279,6 +282,43 @@ class DashMapController(
             map.overlays.add(it)
         }
         map.invalidate()
+    }
+
+    /** Speed-camera markers: a small dot, red (orange for average-speed cameras) with a white ring. */
+    fun setCameras(pins: List<MapCameraPin>) {
+        for (m in cameraMarkers) map.overlays.remove(m)
+        cameraMarkers.clear()
+        for (p in pins) {
+            val mk = Marker(map).apply {
+                position = GeoPoint(p.lat, p.lon)
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                icon = if (p.section) cameraDotSection else cameraDot
+                // Nothing to open on a tap.
+                setOnMarkerClickListener { _, _ -> true }
+            }
+            cameraMarkers.add(mk)
+            map.overlays.add(mk)
+        }
+        map.overlays.remove(me)
+        map.overlays.add(me)
+        destMarker?.let {
+            map.overlays.remove(it)
+            map.overlays.add(it)
+        }
+        map.invalidate()
+    }
+
+    private fun dotDrawable(fill: Int): Drawable {
+        val size = dp(18f).toInt().coerceAtLeast(8)
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        val r = size / 2f
+        paint.color = Color.WHITE
+        c.drawCircle(r, r, r, paint)
+        paint.color = fill
+        c.drawCircle(r, r, r - dp(2.5f), paint)
+        return BitmapDrawable(context.resources, bmp)
     }
 
     /**

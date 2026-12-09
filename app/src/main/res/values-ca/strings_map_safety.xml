@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_safety_radar">Radar</string>
+    <string name="map_safety_section_radar">Radar de tram</string>
+    <string name="map_safety_red_light">Semàfor amb càmera</string>
+    <string name="map_safety_section">Tram</string>
+    <string name="map_safety_average">mitjana</string>
+
+    <string name="map_safety_voice_radar">Radar a %1$s</string>
+    <string name="map_safety_voice_section_radar">Radar de tram a %1$s</string>
+    <string name="map_safety_voice_red_light">Semàfor amb càmera a %1$s</string>
+    <string name="map_safety_voice_metres">%1$d metres</string>
+    <string name="map_safety_voice_feet">%1$d peus</string>
+    <string name="map_safety_voice_slow_down">Redueix la velocitat</string>
+    <string name="map_safety_voice_limit_exceeded">Límit superat</string>
+
+    <string name="map_safety_settings_title">Radars i límit</string>
+    <string name="map_safety_enabled">Radars, trams i límit de velocitat</string>
+    <string name="map_safety_voice_cameras">Veu: avís de radars</string>
+    <string name="map_safety_voice_slow">Veu: \"Redueix la velocitat\" i límit superat</string>
+    <string name="map_safety_tolerance">Tolerància sobre el límit: %1$d%%</string>
+    <string name="map_safety_minimum">Marge mínim: %1$d km/h</string>
+    <string name="map_safety_source">© col·laboradors d\'OpenStreetMap (ODbL)</string>
+</resources>

@@ -68,6 +68,7 @@ class MapLibreDashController(
     private var meBearing = 0f
     private var dest: LatLng? = null
     private var pins: List<Pair<String, LatLng>> = emptyList()
+    private var cameraPins: List<MapCameraPin> = emptyList()
     private var onLongPress: ((Double, Double) -> Unit)? = null
 
     fun setOnLongPress(cb: (Double, Double) -> Unit) {
@@ -194,6 +195,11 @@ class MapLibreDashController(
             LatLng(place.lat, place.lon)
         }
         pushPins()
+    }
+
+    fun setCameras(pins: List<MapCameraPin>) {
+        cameraPins = pins
+        pushCameras()
     }
 
     fun setPins(places: List<MapPlace>) {
@@ -363,6 +369,7 @@ class MapLibreDashController(
             styleReady = true
             pushLines()
             pushMe()
+            pushCameras()
             pushPins()
             applyCameraExtras()
             LogBus.log("[MAP] MapLibre style ready: $uri")
@@ -418,6 +425,7 @@ class MapLibreDashController(
         style.addSource(GeoJsonSource(SRC_TODEST))
         style.addSource(GeoJsonSource(SRC_ME))
         style.addSource(GeoJsonSource(SRC_PINS))
+        style.addSource(GeoJsonSource(SRC_CAMERAS))
         style.addSource(GeoJsonSource(SRC_DEST))
         // Alternative routes: greyed, drawn under the selected route.
         style.addLayer(
@@ -466,6 +474,15 @@ class MapLibreDashController(
                 circleRadius(6f),
                 circleStrokeColor(Color.BLACK),
                 circleStrokeWidth(1.2f),
+            ),
+        )
+        // Speed cameras: red dot (orange for average-speed) with a white ring.
+        style.addLayer(
+            CircleLayer(LAYER_CAMERAS, SRC_CAMERAS).withProperties(
+                circleColor(Expression.toColor(Expression.get("color"))),
+                circleRadius(6.5f),
+                circleStrokeColor(Color.WHITE),
+                circleStrokeWidth(2f),
             ),
         )
         // Destination: teardrop pin anchored at its point.
@@ -533,6 +550,18 @@ class MapLibreDashController(
         (style.getSource(SRC_ME) as? GeoJsonSource)?.setGeoJson(fc)
     }
 
+    private fun pushCameras() {
+        val style = map?.style ?: return
+        if (!styleReady) return
+        val features = cameraPins.map { p ->
+            Feature.fromGeometry(Point.fromLngLat(p.lon, p.lat)).also {
+                it.addStringProperty("color", if (p.section) "#FB8C00" else "#E53935")
+            }
+        }
+        (style.getSource(SRC_CAMERAS) as? GeoJsonSource)
+            ?.setGeoJson(FeatureCollection.fromFeatures(features))
+    }
+
     private fun pushPins() {
         val style = map?.style ?: return
         if (!styleReady) return
@@ -589,6 +618,7 @@ class MapLibreDashController(
         private const val SRC_ME = "ocm-me"
         private const val SRC_PINS = "ocm-pins"
         private const val SRC_DEST = "ocm-dest"
+        private const val SRC_CAMERAS = "ocm-cameras"
         private const val LAYER_REMAIN = "ocm-remain-l"
         private const val LAYER_DONE = "ocm-done-l"
         private const val LAYER_ALTS = "ocm-alts-l"
@@ -597,6 +627,7 @@ class MapLibreDashController(
         private const val LAYER_ME = "ocm-me-l"
         private const val LAYER_PINS = "ocm-pins-l"
         private const val LAYER_DEST = "ocm-dest-l"
+        private const val LAYER_CAMERAS = "ocm-cameras-l"
         private const val LAYER_BUILDINGS = "ocm-buildings-3d"
         private const val IMG_ME = "ocm-me-arrow"
         private const val IMG_DEST = "ocm-dest-pin"

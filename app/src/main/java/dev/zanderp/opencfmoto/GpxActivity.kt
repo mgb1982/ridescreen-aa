@@ -207,6 +207,7 @@ class GpxActivity : AppCompatActivity() {
             } else false
         }
         wireSettingsSegments()
+        MapSafetySettings.bind(this)
         findViewById<MaterialButton>(R.id.gpx_park_here).setOnClickListener { markParkingHere() }
         goParkedBtn.setOnClickListener {
             // Walking back to the bike → navigate on the phone, not the (parked) bike screen.

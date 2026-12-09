@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Part of RideScreen AA (fork of OpenCfMoto). Free software under the GNU AGPL v3 or later.
+package dev.zanderp.opencfmoto
+
+/** Where the rider stands inside an average-speed ("tramo") section. */
+data class SectionProgress(
+    val sectionID: Long,
+    val limitKmh: Double?,
+    /** Average speed since the section start; null in the first seconds (too noisy to show). */
+    val averageKmh: Double?,
+    val distanceMeters: Double,
+    val elapsedSeconds: Double,
+) {
+    /** The average is above the section's limit: what the camera at the end would fine. */
+    val overLimit: Boolean
+        get() {
+            val avg = averageKmh ?: return false
+            val limit = limitKmh ?: return false
+            return avg > limit
+        }
+}
+
+/**
+ * Follows the rider through an average-speed section: starts when passing the start gate in the section's
+ * direction, adds up the distance between fixes, and stops at the end gate or when the rider leaves the corridor.
+ * Times are seconds (see [SafetyClock]).
+ */
+class SpeedSectionTracker {
+    private class Active(
+        val section: SpeedSection,
+        val startedAt: Double,
+        var distance: Double,
+        var last: SafetyPoint,
+        var lastAt: Double,
+    )
+
+    private var active: Active? = null
+
+    val isActive: Boolean get() = active != null
+
+    fun reset() {
+        active = null
+    }
+
+    /** Call on every GPS fix. Returns the progress while inside a section, null outside. */
+    fun update(
+        position: SafetyPoint,
+        headingDegrees: Double?,
+        speedKmh: Double?,
+        sections: List<SpeedSection>,
+        now: Double,
+    ): SectionProgress? {
+        val current = active
+        if (current != null) {
+            // The section went away with a new area, or took too long: forget it.
+            if (sections.none { it.id == current.section.id } ||
+                now - current.startedAt > maxDurationSeconds ||
+                now - current.lastAt > maxPauseSeconds
+            ) {
+                active = null
+                return null
+            }
+            val step = PlanarGeo.distance(current.last, position)
+            val gap = now - current.lastAt
+            // A long jump after a gap is the road ridden without fixes (a tunnel): count it in a straight line
+            // rather than lose it, which made the average far too low after one.
+            val plausible = step < maxStepMeters || (gap > 0 && step / gap <= maxGapSpeedMs)
+            if (plausible && (speedKmh ?: 0.0) >= 1) current.distance += step
+            current.last = position
+            current.lastAt = now
+            val straight = PlanarGeo.distance(current.section.start, current.section.end)
+            if (PlanarGeo.distance(position, current.section.end) <= gateMeters && current.distance > straight * 0.3) {
+                active = null      // reached the end: the camera there has measured it
+                return null
+            }
+            val corridor = PlanarGeo.nearest(listOf(current.section.start, current.section.end), position)?.distance
+                ?: 0.0
+            if (corridor > corridorMeters) {
+                active = null
+                return null
+            }
+            active = current
+            return progress(current, now)
+        }
+        if (headingDegrees == null || (speedKmh ?: 0.0) < minStartSpeedKmh) return null
+        for (section in sections) {
+            if (PlanarGeo.distance(position, section.start) > gateMeters) continue
+            val bearing = SpeedCameraLogic.bearingDegrees(section.start, section.end)
+            if (PlanarGeo.angleDifference(bearing, headingDegrees) > directionToleranceDegrees) continue
+            val started = Active(section, now, 0.0, position, now)
+            active = started
+            return progress(started, now)
+        }
+        return null
+    }
+
+    private fun progress(a: Active, now: Double): SectionProgress {
+        val elapsed = now - a.startedAt
+        val average = if (elapsed >= minElapsedSeconds) a.distance / elapsed * 3.6 else null
+        return SectionProgress(a.section.id, a.section.limitKmh, average, a.distance, elapsed)
+    }
+
+    companion object {
+        /** Passing within this of the start / end point counts as passing the camera (m). */
+        const val gateMeters = 60.0
+        /** The section only starts when going faster than this (km/h): someone parked near the camera is not in it. */
+        const val minStartSpeedKmh = 15.0
+        /** Direction of the section and of the rider may differ by this much (degrees). */
+        const val directionToleranceDegrees = 60.0
+        /** The rider is out of the section when this far (m) from the straight line between its ends. */
+        const val corridorMeters = 1_500.0
+        const val maxDurationSeconds = 3_600.0
+        /** After this long without a position (a long stop with the dash link down) the section is forgotten. */
+        const val maxPauseSeconds = 600.0
+        /** An average camera this close to the section's end is the one that closes it (m). */
+        const val endCameraMeters = 150.0
+        /** Averages are only shown after this many seconds. */
+        const val minElapsedSeconds = 8.0
+        /** A jump between two fixes counts when it is shorter than this (m)... */
+        const val maxStepMeters = 300.0
+        /** ...or, after a gap (tunnel without GPS nor OBD estimate), when it needs no more than this speed (m/s). */
+        const val maxGapSpeedMs = 70.0
+
+        /**
+         * The cameras to warn about: inside a section, the average cameras on the way are part of it (not new
+         * sections), so only the one at its end is left, with every other kind of camera.
+         */
+        fun warnable(cameras: List<SpeedCamera>, inside: Long?, sections: List<SpeedSection>): List<SpeedCamera> {
+            val section = inside?.let { id -> sections.firstOrNull { it.id == id } } ?: return cameras
+            return cameras.filter {
+                it.kind != SpeedCamera.Kind.AVERAGE ||
+                    PlanarGeo.distance(it.coordinate, section.end) <= endCameraMeters
+            }
+        }
+    }
+}
