@@ -39,8 +39,16 @@
     <string name="parked_retake_photo">📸 Retake photo</string>
     <string name="parked_delete">🗑️ Forget this spot</string>
     <string name="whats_new_title_25">What\'s new in v2.5</string>
-    <string name="whats_new_title">What\'s new in v2.6</string>
-    <string name="whats_new_body">🎨 Design your own dashboard: editor in the app (Settings → Dashboard → Dashboard style → Create…) and at ridescreen.app/editor.\n\n📥 Import and share designs (.rsdash files) through WhatsApp or Telegram. The first two: Christmas wreath (until 6 January) and Vice Neon, at ridescreen.app/dashpacks.\n\n👆 New style picker: swipe the preview to change design, with sample values to try it.\n\n📏 Imported designs follow your bike\'s speed and RPM scale.</string>
+    <string name="whats_new_title">What\'s new in v2.6.1</string>
+    <string name="whats_new_body">🪟 Designs with an Android Auto window: a .rsdash design can keep a rectangle where Android Auto shows, with your data around it. In the editor it is the “Android Auto” layer.
+
+🎵 Music cuts with the dashboard saver: Android Auto is no longer relaunched while it is only silent. (in testing)
+
+🧠 Memory: picture caches are released when the system asks. (in testing)
+
+🩹 Fixed a crash when the update or hotspot notice appeared on a screen that was gone.
+
+⏳ Waiting screen: “Waiting for Android Auto… N s”, with a hint after 30 s.</string>
     <string name="whats_new_ok">Got it</string>
     <string name="whats_new_body_25">📊 Your dashboard, your way: 9 new designs, an accent colour, your own background photo and split screen with Android Auto + data.\n\n⏱️ 0–60 and 0–100 km/h timer with a countdown on the dash.\n\n🏍️ Your ride is recorded even with the phone in your pocket. Lean angle, G-forces and heart rate in dashboards and videos, plus a new HUD video style.\n\n⌚ Lock the bike from your watch, and update the watch app from your phone.\n\n🔌 OBD: your bike\'s mileage, and the throttle rescaled to reach 100 %.\n\n🏠 New menus: Home, Trips, Bike and Settings (Help now lives in Settings).\n\n☕ RideScreen AA is free, ad-free and made by one person with your help. If it rides with you, you can support it below.</string>
     <string name="park_photo_need_camera">Allow the camera to take the parking photo</string>

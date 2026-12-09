@@ -39,8 +39,16 @@
     <string name="parked_retake_photo">📸 Repetir foto</string>
     <string name="parked_delete">🗑️ Olvidar este sitio</string>
     <string name="whats_new_title_25">Novedades de la v2.5</string>
-    <string name="whats_new_title">Novedades de la v2.6</string>
-    <string name="whats_new_body">🎨 Crea tu propio diseño de cuadro: editor en la app (Ajustes → Dashboard → Estilo del dashboard → Crear…) y en ridescreen.app/editor.\n\n📥 Importa y comparte diseños (archivos .rsdash) por WhatsApp o Telegram. Los dos primeros: Corona navideña (hasta el 6 de enero) y Vice Neon, en ridescreen.app/dashpacks.\n\n👆 Nuevo selector de estilo: desliza la vista previa para cambiar de diseño, con valores de ejemplo para probarlo.\n\n📏 Los diseños importados siguen la escala de velocidad y RPM de tu moto.</string>
+    <string name="whats_new_title">Novedades de la v2.6.1</string>
+    <string name="whats_new_body">🪟 Diseños con ventana de Android Auto: un diseño .rsdash puede reservar un rectángulo donde se ve Android Auto, con tus datos alrededor. En el editor es la capa «Android Auto».
+
+🎵 Cortes de música con el ahorro del dashboard: Android Auto ya no se relanza cuando solo está en silencio. (en pruebas)
+
+🧠 Memoria: la app suelta las cachés de imágenes cuando el sistema lo pide. (en pruebas)
+
+🩹 Arreglado un cierre al salir el aviso de actualización o del punto de acceso con la pantalla ya cerrada.
+
+⏳ Pantalla de espera: «Esperando a Android Auto… N s», con una pista a los 30 s.</string>
     <string name="whats_new_ok">Entendido</string>
     <string name="whats_new_body_25">📊 Tu cuadro, a tu manera: 9 diseños nuevos, color de acento, tu foto de fondo y pantalla partida Android Auto + datos.\n\n⏱️ Cronómetro 0–60 y 0–100 km/h con cuenta atrás en el cuadro.\n\n🏍️ El viaje se graba aunque lleves el móvil en el bolsillo. Inclinación, fuerzas G y pulso en dashboards y vídeos, y un nuevo estilo de vídeo HUD.\n\n⌚ Bloquea la moto desde el reloj y actualiza la app del reloj desde el móvil.\n\n🔌 OBD: el kilometraje de la moto y el acelerador reescalado para llegar al 100 %.\n\n🏠 Menús nuevos: Inicio, Viajes, Moto y Ajustes (la Ayuda ahora está en Ajustes).\n\n☕ RideScreen AA es gratis, sin anuncios y lo hace una sola persona con vuestra ayuda. Si te acompaña, puedes apoyarlo aquí abajo.</string>
     <string name="park_photo_need_camera">Permite la cámara para hacer la foto del aparcamiento</string>
