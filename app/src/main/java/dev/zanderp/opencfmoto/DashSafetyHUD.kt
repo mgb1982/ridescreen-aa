@@ -13,10 +13,12 @@ data class SafetyMapState(
     val sections: List<SpeedSection> = emptyList(),
     /** The average-speed section the rider is inside (running average so far). */
     val section: SectionProgress? = null,
+    /** The section the rider came out of a moment ago: its other entries are the same camera, not new ones. */
+    val finished: SpeedSection? = null,
 ) {
     /** Cameras to warn about now (see [SpeedSectionTracker.warnable]); the map still draws them all. */
     val warnableCameras: List<SpeedCamera>
-        get() = SpeedSectionTracker.warnable(cameras, section?.sectionID, sections)
+        get() = SpeedSectionTracker.warnable(cameras, section?.sectionID, sections, finished)
 }
 
 /**

@@ -168,6 +168,9 @@ class MapSafety(
     private var lastEnabled: Boolean? = null
     private var cachedNav: Any? = null
     private var cachedRoute: RoutePath? = null
+    private var insideSection: SpeedSection? = null
+    private var finishedSection: SpeedSection? = null
+    private var finishedAt = 0.0
 
     /** The other map, the projected one, does the talking. */
     private val quiet: Boolean get() = !projected && projectedUsers > 0
@@ -245,8 +248,13 @@ class MapSafety(
         }
 
         // Cameras ahead: voice, card.
+        val nowInside = result.section?.let { p -> sections.firstOrNull { it.id == p.sectionID } }
+        if (nowInside == null && insideSection != null) { finishedSection = insideSection; finishedAt = now }
+        insideSection = nowInside
+        if (finishedSection != null && now - finishedAt > finishedQuietSeconds) finishedSection = null
         val state = SafetyMapState(
             cameras = cameras, routePath = route, sections = sections, section = result.section,
+            finished = finishedSection,
         )
         val warnable = state.warnableCameras
         cameraAlert.nextWarning(here, heading, speedKmh, route, warnable, now, tol)?.takeIf { talk }?.let { w ->
@@ -289,6 +297,8 @@ class MapSafety(
     }
 
     companion object {
+        /** After a section ends, its other entries are not announced for this long (s). */
+        const val finishedQuietSeconds = 600.0
         // One service for every map alive (main thread only). The service has a single camera callback, so the
         // cameras are kept here and each map notices a new set by [sharedVersion].
         private var shared: SafetyDataService? = null

@@ -837,6 +837,10 @@ class VideoPipeline(
     fun kickIdleFrame() {
         val c = aaCompositor ?: mirrorScaler
         if (c != null) { c.redrawNow(); return }
+        // Own map: the encoder only gets a picture when the Presentation draws one. A still map draws nothing,
+        // and asking for a keyframe alone produced none (rc5 ride log, 9 Dec: five requests left unanswered).
+        val pres = presentation
+        if (pres != null) main.post { try { pres.window?.decorView?.invalidate() } catch (_: Exception) {} }
         try {
             codec?.setParameters(android.os.Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) })
         } catch (_: Exception) {}

@@ -55,6 +55,8 @@ class GpxDashUi(
     private var dash: DashMapEngine? = null
     private var voice: GpxVoice? = null
     private var mapSafety: MapSafety? = null
+    /** This map in [GpxNavSync], so the phone's and the dash's follow the same navigation. */
+    private var navPeer: NavSync.Peer<MapPlace, OsrmRouter.Route>? = null
     /** Display cutout / system bar insets — applied to chrome margins, not the map (edge-to-edge). */
     private var insetL = 0
     private var insetT = 0
@@ -110,6 +112,9 @@ class GpxDashUi(
         }
         var lastLoc: Location? = null
         var osrmRequested = false
+        /** Taking a navigation another map started: do not tell it back. */
+        var adopting = false
+        voiceLocal.muted = { navPeer?.let { GpxNavSync.passive(it) } == true }
         var lastSpeedFetchMs = 0L
         var offRouteSinceMs = 0L
         var lastAutoRerouteMs = 0L
@@ -276,6 +281,7 @@ class GpxDashUi(
                     main.post {
                         if (!isAlive() || released) return@post
                         applyRoadRoute(route, dest.name)
+                        navPeer?.let { GpxNavSync.routed(it, route) }
                         statusView.text =
                             context.getString(R.string.map_dash_route_dist, GpxNav.formatDistance(route.distanceM, units))
                         // Don't announce a "ready" trip that's basically already the pin.
@@ -316,6 +322,7 @@ class GpxDashUi(
             if (liveMode == GpxSession.Mode.FREE_RIDE && !offerParking) return
             val arrivedName = liveDest?.name
             GpxSession.finishToFreeRide()
+            if (!adopting) navPeer?.let { GpxNavSync.finished(it) }
             liveMode = GpxSession.Mode.FREE_RIDE
             liveNav = null
             liveDest = null
@@ -652,8 +659,8 @@ class GpxDashUi(
             dashLocal.setDestination(liveDest)
             refreshChrome()
         }
-        fun startNavigationTo(place: MapPlace) {
-            val cached = pendingRoute
+        fun startNavigationTo(place: MapPlace, adopted: OsrmRouter.Route? = null) {
+            val cached = adopted ?: pendingRoute
             inPreview = false
             pinSetupOnly = false
             pendingPlace = null
@@ -662,7 +669,7 @@ class GpxDashUi(
             selectedRouteIdx = 0
             previewAlts.removeAllViews()
             previewAlts.visibility = View.GONE
-            MapPlaces.pushHistory(context, place)
+            if (!adopting) MapPlaces.pushHistory(context, place)
             GpxSession.prepareNavTo(place, GpxSession.overlayPlaces)
             liveMode = GpxSession.Mode.NAV_TO
             liveDest = place
@@ -698,7 +705,11 @@ class GpxDashUi(
                 dashLocal.clearPreviewRoute()
                 dashLocal.clearRoutes()
                 val loc = lastLoc
-                if (loc != null) {
+                if (adopting) {
+                    // The map that started it is fetching the route and will pass it on.
+                    osrmRequested = true
+                    statusView.text = context.getString(R.string.map_dash_routing)
+                } else if (loc != null) {
                     requestOsrm(loc, "start")
                 } else {
                     statusView.text = context.getString(R.string.map_dash_gps_navigate_to, place.name)
@@ -709,8 +720,30 @@ class GpxDashUi(
             refreshChrome()
             onChromeFocus?.invoke("end")
             if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_navigating_to, place.name))
-            log("[GPX] Go → ${place.name} (cached=${cached != null})")
+            log("[GPX] Go → ${place.name} (cached=${cached != null}${if (adopting) ", from the other map" else ""}, ${if (projected) "dash" else "phone"})")
+            if (!adopting) navPeer?.let { GpxNavSync.started(it, place, cached) }
         }
+        navPeer = object : NavSync.Peer<MapPlace, OsrmRouter.Route> {
+            override val projected: Boolean get() = this@GpxDashUi.projected
+            private inline fun adopt(block: () -> Unit) {
+                if (released || !isAlive()) return
+                adopting = true
+                try { block() } finally { adopting = false }
+            }
+            override fun adoptStart(place: MapPlace, route: OsrmRouter.Route?) = adopt { startNavigationTo(place, route) }
+            override fun adoptRoute(route: OsrmRouter.Route) = adopt {
+                val dest = liveDest
+                if (liveMode == GpxSession.Mode.NAV_TO && dest != null) {
+                    applyRoadRoute(route, dest.name)
+                    statusView.text =
+                        context.getString(R.string.map_dash_route_dist, GpxNav.formatDistance(route.distanceM, units))
+                    log("[GPX] route from the other map ${route.points.size} pts ${route.distanceM.toInt()}m (${if (projected) "dash" else "phone"})")
+                }
+            }
+            override fun adoptFinish() = adopt {
+                finishToFreeRideUi(context.getString(R.string.map_dash_navigation_finished), offerParking = false)
+            }
+        }.also { GpxNavSync.join(it) }
         // Pick which route option is shown highlighted; redraw + refresh the summary/chips.
         fun selectRoute(index: Int, loc: android.location.Location, place: MapPlace) {
             val routes = pendingRoutes
@@ -2299,7 +2332,7 @@ class GpxDashUi(
 
         val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         locationManager = lm
-        val listener = object : LocationListener {
+        val realListener = object : LocationListener {
             override fun onLocationChanged(loc: Location) {
                 if (!isAlive() || released) return
                 lastLoc = loc
@@ -2390,7 +2423,8 @@ class GpxDashUi(
                         if (offRouteSinceMs == 0L) offRouteSinceMs = now
                         val offForMs = now - offRouteSinceMs
                         val cooledDown = now - lastAutoRerouteMs > 15_000L
-                        if (offForMs > 8_000L && cooledDown && loc.hasAccuracy() && loc.accuracy < 60f) {
+                        if (offForMs > 8_000L && cooledDown && loc.hasAccuracy() && loc.accuracy < 60f &&
+                            navPeer?.let { GpxNavSync.passive(it) } != true) {
                             lastAutoRerouteMs = now
                             offRouteSinceMs = 0L
                             log("[GPX] auto-reroute (off ${prog.offTrackM.toInt()}m for ${offForMs / 1000}s)")
@@ -2433,6 +2467,57 @@ class GpxDashUi(
             override fun onProviderEnabled(provider: String) {}
             override fun onProviderDisabled(provider: String) {}
         }
+        // Without GPS (a tunnel) and with an OBD adapter, the position goes on with the OBD speed, as on iOS:
+        // the map, the camera warnings and the average of a speed section do not stop at the tunnel mouth.
+        val reckoning = DeadReckoning()
+        val where = if (projected) "dash" else "phone"
+        fun obdSpeedMs(): Double? = ObdLive.latest?.let {
+            DeadReckoning.obdSpeedMs(it.speed, (System.currentTimeMillis() - it.wallTimeMs) / 1000.0)
+        }
+        val listener = object : LocationListener {
+            override fun onLocationChanged(loc: Location) {
+                val now = SafetyClock.nowSeconds()
+                val age = (android.os.SystemClock.elapsedRealtimeNanos() - loc.elapsedRealtimeNanos) / 1e9
+                if (DeadReckoning.isGood(if (loc.hasAccuracy()) loc.accuracy.toDouble() else null, age)) {
+                    if (reckoning.isEstimating) log("[POS] GPS back after ${reckoning.meters.toInt()} m estimated with the OBD speed ($where)")
+                    val course = if (loc.hasBearing() && loc.hasSpeed() && loc.speed > 1.5f) loc.bearing.toDouble() else null
+                    reckoning.trust(SafetyPoint(loc.latitude, loc.longitude), course, now)
+                } else if (obdSpeedMs() != null && reckoning.canEstimate(now)) {
+                    return   // a bad fix (tunnel: ±40…2000 m) would throw the map around; the estimate takes over
+                }
+                realListener.onLocationChanged(loc)
+            }
+            @Deprecated("Deprecated in Java")
+            override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+            override fun onProviderEnabled(provider: String) {}
+            override fun onProviderDisabled(provider: String) {}
+        }
+        val reckonTick = object : Runnable {
+            override fun run() {
+                if (released) return
+                main.postDelayed(this, 1_000L)
+                if (!isAlive()) return
+                val was = reckoning.isEstimating
+                val nav = liveNav
+                val route = safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() }
+                val e = reckoning.step(obdSpeedMs(), SafetyClock.nowSeconds()) { p, c, m -> RoadFollow.advance(p, c, m, route) }
+                if (e == null) {
+                    if (was) log("[POS] estimate stopped after ${reckoning.meters.toInt()} m (no OBD speed, or too long without GPS) ($where)")
+                    return
+                }
+                if (!was) log("[POS] no GPS: position estimated with the OBD speed ($where)")
+                realListener.onLocationChanged(Location("obd").apply {
+                    latitude = e.position.latitude
+                    longitude = e.position.longitude
+                    accuracy = e.accuracyMeters.toFloat()
+                    bearing = e.courseDegrees.toFloat()
+                    speed = e.speedMs.toFloat()
+                    time = System.currentTimeMillis()
+                    elapsedRealtimeNanos = android.os.SystemClock.elapsedRealtimeNanos()
+                })
+            }
+        }
+        main.postDelayed(reckonTick, 1_000L)
         locationListener = listener
         try {
             val ok = ContextCompat.checkSelfPermission(
@@ -2831,6 +2916,8 @@ class GpxDashUi(
     fun release() {
         if (released) return
         released = true
+        navPeer?.let { GpxNavSync.leave(it) }
+        navPeer = null
         lapTimer.stop()
         MapInputBridge.clear()
         DashRemote.setHandler(null)

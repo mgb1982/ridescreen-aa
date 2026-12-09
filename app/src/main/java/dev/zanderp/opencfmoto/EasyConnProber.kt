@@ -996,6 +996,18 @@ class EasyConnProber(
                             log("[$tag] REQ_RV_DATA_NEXT(114): nothing queued — re-sent the last picture (${idleKicks}× so far)")
                     }
                 }
+                // Still nothing: the dash does not ask again after a request left unanswered; it waits about 9 s
+                // and drops the link (rc5 ride log, 9 Dec: every cut began with one "no frame ready"). Keep the
+                // request open and keep asking for a picture; a late answer is a hiccup, no answer is a cut.
+                if (frame == null && vp != null) {
+                    log("[$tag] REQ_RV_DATA_NEXT(114): no picture in 1.5 s — holding the request · main thread: ${PullWait.mainThreadNow()}")
+                    val t0 = System.currentTimeMillis()
+                    while (frame == null && PullWait.keepWaiting(System.currentTimeMillis() - t0)) {
+                        vp.kickIdleFrame()
+                        frame = vp.pollFrame(PullWait.STEP_MS)
+                    }
+                    if (frame != null) log("[$tag] REQ_RV_DATA_NEXT(114): answered ${System.currentTimeMillis() - t0 + 1500} ms late")
+                }
                 if (frame == null) pullEmpty++ else pullSent++
                 reportPull()
                 if (frame == null) {
