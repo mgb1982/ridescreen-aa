@@ -2512,6 +2512,12 @@ class GpxDashUi(
      *   FABs parked bottom-right so they never sit under the bars.
      */
     private fun adaptChromeLayout(navigating: Boolean = false) {
+        // Projected: the bike's dash lays its own strip over the bottom of the picture (higher on the right, under its
+        // speed readout), so everything anchored to the bottom goes above it. 9 Dec 2026, on the bike: the speed gauge
+        // and the bottom figures were under that strip.
+        val pictureH = root.height.takeIf { it > 0 } ?: root.resources.displayMetrics.heightPixels
+        val insetBRight = this.insetB + if (projected) MapCover.bottomRightPx(pictureH) else 0
+        val insetB = this.insetB + if (projected) MapCover.bottomPx(pictureH) else 0
         val hud = root.findViewById<LinearLayout>(R.id.gpx_hud) ?: return
         val bottom = root.findViewById<LinearLayout>(R.id.gpx_hud_bottom) ?: return
         val fabs = root.findViewById<LinearLayout>(R.id.gpx_quick_bar) ?: return
@@ -2677,10 +2683,10 @@ class GpxDashUi(
             speedChip?.let {
                 lpOf(it).apply {
                     gravity = Gravity.BOTTOM or Gravity.END
-                    // Clear the FAB column on the right; sit on the same baseline as the metrics card.
+                    // Clear the FAB column on the right; sits in the corner where the dash's strip is higher.
                     marginEnd = fabLane + insetR
                     rightMargin = marginEnd
-                    bottomMargin = edge + insetB
+                    bottomMargin = edge + insetBRight
                     topMargin = 0
                     marginStart = 0
                     leftMargin = 0

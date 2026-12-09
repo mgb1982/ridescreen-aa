@@ -54,10 +54,19 @@ class DashMapController(
         m.setBackgroundColor(0xFF101418.toInt())
     }
 
-    /** Remaining route — bright Google-blue. */
+    /**
+     * Remaining route: a wide line over a contrasting casing, so it stands out from the roads of the map at a glance
+     * (9 Dec 2026, on the bike: the 7 dp blue line could not be told from the map). The colours depend on the theme
+     * ([applyNight]): at night the tiles are colour-inverted and their main roads turn blue, so blue is no good there.
+     */
+    private val remainCasing = Polyline(map).apply {
+        outlinePaint.strokeWidth = dp(ROUTE_CASING_DP)
+        outlinePaint.strokeCap = Paint.Cap.ROUND
+        outlinePaint.strokeJoin = Paint.Join.ROUND
+        outlinePaint.isAntiAlias = true
+    }
     private val remainLine = Polyline(map).apply {
-        outlinePaint.color = Color.parseColor("#1A73E8")
-        outlinePaint.strokeWidth = dp(7f)
+        outlinePaint.strokeWidth = dp(ROUTE_LINE_DP)
         outlinePaint.strokeCap = Paint.Cap.ROUND
         outlinePaint.strokeJoin = Paint.Join.ROUND
         outlinePaint.isAntiAlias = true
@@ -127,6 +136,7 @@ class DashMapController(
         )
         map.overlays.add(doneLine)
         map.overlays.add(previewLine)
+        map.overlays.add(remainCasing)
         map.overlays.add(remainLine)
         map.overlays.add(toDestLine)
         map.overlays.add(me)
@@ -153,12 +163,15 @@ class DashMapController(
         map.overlayManager.tilesOverlay.setColorFilter(
             if (night) TilesOverlay.INVERT_COLORS else null,
         )
+        remainLine.outlinePaint.color = if (night) ROUTE_NIGHT else ROUTE_DAY
+        remainCasing.outlinePaint.color = if (night) ROUTE_NIGHT_CASING else ROUTE_DAY_CASING
         map.invalidate()
     }
 
     fun setRouteRemain(points: List<Pair<Double, Double>>) {
         previewLine.setPoints(emptyList())
         remainLine.setPoints(points.map { GeoPoint(it.first, it.second) })
+        remainCasing.setPoints(remainLine.actualPoints)
         map.invalidate()
     }
 
@@ -169,6 +182,7 @@ class DashMapController(
 
     fun setPreviewRoute(points: List<Pair<Double, Double>>) {
         remainLine.setPoints(emptyList())
+        remainCasing.setPoints(emptyList())
         doneLine.setPoints(emptyList())
         clearAltPreviews()
         previewLine.setPoints(points.map { GeoPoint(it.first, it.second) })
@@ -181,6 +195,7 @@ class DashMapController(
         alternatives: List<List<Pair<Double, Double>>>,
     ) {
         remainLine.setPoints(emptyList())
+        remainCasing.setPoints(emptyList())
         doneLine.setPoints(emptyList())
         clearAltPreviews()
         val selIdx = map.overlays.indexOf(previewLine).coerceAtLeast(0)
@@ -227,6 +242,7 @@ class DashMapController(
 
     fun clearRoutes() {
         remainLine.setPoints(emptyList())
+        remainCasing.setPoints(emptyList())
         doneLine.setPoints(emptyList())
         clearAltPreviews()
         previewLine.setPoints(emptyList())
@@ -457,6 +473,17 @@ class DashMapController(
         src.setBounds(0, 0, w, h)
         src.draw(canvas)
         return BitmapDrawable(context.resources, bmp)
+    }
+
+    private companion object {
+        const val ROUTE_LINE_DP = 9f
+        const val ROUTE_CASING_DP = 14f
+        /** Day: blue on a white casing. */
+        val ROUTE_DAY = Color.parseColor("#1565E0")
+        val ROUTE_DAY_CASING = Color.WHITE
+        /** Night (inverted tiles, bluish roads): amber on a black casing. */
+        val ROUTE_NIGHT = Color.parseColor("#FFD600")
+        val ROUTE_NIGHT_CASING = Color.BLACK
     }
 
     private fun dp(v: Float): Float =
