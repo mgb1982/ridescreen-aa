@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// One Durable Object per group (name = the normalized code). Persisted: meta + members (name, token hash).
+// One Durable Object per group (name = the normalized code). Persisted: meta + members (name, token hash) and each
+// member's optional photo (key "a:<id>"; the member record carries only its short revision).
 // In memory only: positions. After an eviction the members are still there and positions come back with
 // each rider's next post (until then a member shows st "lost" with null coordinates).
 // Nothing is logged, no IP ever reaches this class.
 
 import {
-  LIMITS, MAX_RIDERS, MAX_LIFE_MS, MAX_JOINS, KEEP_ALIVE_MS, LEFT_VISIBLE_MS, formatCode, cleanDisplay, generateRiderId, generateToken,
+  LIMITS, CAPS, ME_MIN_GAP_MS, validateAvatar, MAX_RIDERS, MAX_LIFE_MS, MAX_JOINS, KEEP_ALIVE_MS, LEFT_VISIBLE_MS, formatCode, cleanDisplay, generateRiderId, generateToken,
   sha, ctEq, bearer, validatePos, applyPos, isThrottled, statusOf, wipeAt, isAlive,
 } from "./core.js";
 import { gjson } from "./http.js";
@@ -45,6 +46,8 @@ export class GroupRoom {
       case "pos": return this.pos(request, b, now);
       case "leave": return this.leave(request, now);
       case "end": return this.end(request, now);
+      case "me": return this.me(request, b, now);
+      case "av": return this.av(request, b, now);
       default: return gjson({ error: "not_found" }, 404);
     }
   }
@@ -128,13 +131,13 @@ export class GroupRoom {
     const list = [...this.members.values()].sort((a, b) => a.joinedAt - b.joinedAt).map((m) => {
       const r = this.live.get(m.id);
       return {
-        id: m.id, n: m.n,
+        id: m.id, n: m.n, av: m.av || null,
         lat: r ? r.lat : null, lon: r ? r.lon : null, spd: r ? r.spd : null, hdg: r ? r.hdg : null, ts: r ? r.ts : null,
         st: statusOf(r, now),
       };
     });
     for (const [id, l] of this.left) {
-      list.push({ id, n: l.n, lat: null, lon: null, spd: null, hdg: null, ts: null, st: "left" });
+      list.push({ id, n: l.n, av: null, lat: null, lon: null, spd: null, hdg: null, ts: null, st: "left" });
     }
     return list;
   }
@@ -153,7 +156,7 @@ export class GroupRoom {
       else this.live.set(me.id, applyPos(prev, v.pos, now));
     }
     this.keepAlive();
-    const out = { members: this.view(now), you: me.id, creator: this.meta.creator, expiresAt: this.meta.expiresAt, serverTs: now };
+    const out = { members: this.view(now), you: me.id, creator: this.meta.creator, expiresAt: this.meta.expiresAt, serverTs: now, caps: CAPS };
     if (throttled) out.throttled = true;
     return gjson(out);
   }
@@ -172,10 +175,49 @@ export class GroupRoom {
       const next = [...this.members.values()].sort((a, b) => a.joinedAt - b.joinedAt)[0];
       this.meta = { ...this.meta, creator: next.id }; // the oldest remaining rider becomes the creator
     }
-    await this.state.storage.delete("m:" + me.id);
+    await this.state.storage.delete(["m:" + me.id, "a:" + me.id]);
     await this.state.storage.put("meta", this.meta);
     await this.state.storage.setAlarm(wipeAt(this.meta));
     return gjson({ ok: true });
+  }
+
+  /** The caller changes its own nickname and/or photo. Nobody can change another rider's. */
+  async me(request, b, now) {
+    if (!this.meta) return gjson({ error: "unknown_group" }, 404);
+    const me = await this.who(request);
+    if (!me) return gjson({ error: "bad_token" }, 401);
+    if (!isAlive(this.meta, now)) return gjson({ error: "ended" }, 410);
+    if (me.meAt != null && now - me.meAt < ME_MIN_GAP_MS) return gjson({ error: "slow_down", retryMs: ME_MIN_GAP_MS - (now - me.meAt) }, 429);
+    const next = { ...me, meAt: now };
+    const puts = {};
+    let drop = null;
+    if (typeof b.display === "string") next.n = cleanDisplay(b.display);
+    if (b.av !== undefined) {
+      const v = validateAvatar(b.av);
+      if (v.error) return gjson({ error: v.error }, 400);
+      if (v.av === "") { next.av = null; drop = "a:" + me.id; }
+      else { next.av = (await sha(v.av)).slice(0, 8); puts["a:" + me.id] = v.av; }
+    }
+    if (!this.members.has(me.id)) return gjson({ error: "bad_token" }, 401); // left while the hash was computed
+    this.members.set(me.id, next);
+    puts["m:" + me.id] = next;
+    await this.state.storage.put(puts);
+    if (drop) await this.state.storage.delete(drop);
+    this.keepAlive();
+    return gjson({ id: me.id, n: next.n, av: next.av || null });
+  }
+
+  /** One member's photo, for a member. `rev` lets the app keep it until it changes. */
+  async av(request, b, now) {
+    if (!this.meta) return gjson({ error: "unknown_group" }, 404);
+    const me = await this.who(request);
+    if (!me) return gjson({ error: "bad_token" }, 401);
+    if (!isAlive(this.meta, now)) return gjson({ error: "ended" }, 410);
+    const of = typeof b.id === "string" ? this.members.get(b.id) : null;
+    const data = of && of.av ? await this.state.storage.get("a:" + of.id) : null;
+    this.keepAlive();
+    // "no photo" is a normal answer, not a 404: a 404 here would count against the caller as a failed attempt
+    return gjson({ id: typeof b.id === "string" ? b.id.slice(0, 40) : null, rev: data ? of.av : null, av: data || null });
   }
 
   async end(request, now) {

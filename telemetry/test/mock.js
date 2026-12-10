@@ -8,7 +8,7 @@ export class FakeStorage {
     if (typeof a === "string") { this.map.set(a, structuredClone(b)); this.writes++; return; }
     for (const [k, v] of Object.entries(a)) { this.map.set(k, structuredClone(v)); this.writes++; }
   }
-  async delete(k) { this.writes++; return this.map.delete(k); }
+  async delete(k) { this.writes++; if (Array.isArray(k)) { let n = 0; for (const x of k) if (this.map.delete(x)) n++; return n; } return this.map.delete(k); }
   async list({ prefix = "" } = {}) {
     const out = new Map();
     for (const k of [...this.map.keys()].sort()) if (k.startsWith(prefix)) out.set(k, structuredClone(this.map.get(k)));

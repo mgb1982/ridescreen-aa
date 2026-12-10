@@ -706,6 +706,59 @@ test("existing routes unchanged", async () => {
   eq(o.status, 404);
 });
 
+const JPG = "/9j/" + "A".repeat(60); // looks like a tiny JPEG in base64
+
+test("profile: a rider changes its own nickname and photo; the others see the revision and can fetch it", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  const first = await pos(w, code, a);
+  eq(first.json.caps, ["me", "av"], "the server says what it can do");
+  eq(first.json.members.map((m) => m.av), [null, null]);
+  const me = await w.call(`/v2/grp/${code}/me`, { token: b.token, body: { display: "  Berta<b> ", av: JPG } });
+  eq([me.status, me.json.n, typeof me.json.av, me.json.av.length], [200, "Bertab", "string", 8]);
+  const seen = (await pos(w, code, a)).json.members.find((m) => m.id === b.id);
+  eq([seen.n, seen.av], ["Bertab", me.json.av]);
+  const got = await w.call(`/v2/grp/${code}/av`, { token: a.token, body: { id: b.id } });
+  eq([got.status, got.json.rev, got.json.av], [200, me.json.av, JPG]);
+  // no photo is a normal answer (a 404 would count as a failed attempt)
+  const none = await w.call(`/v2/grp/${code}/av`, { token: b.token, body: { id: a.id } });
+  eq([none.status, none.json.av, none.json.rev], [200, null, null]);
+  eq((await w.call(`/v2/grp/${code}/av`, { token: b.token, body: { id: "nobody" } })).json.av, null);
+  // the photo survives an eviction (it is stored), and goes with the rider
+  w.env.GROUPS.evict("g:" + w.norm(code));
+  eq((await w.call(`/v2/grp/${code}/av`, { token: a.token, body: { id: b.id } })).json.av, JPG);
+  await w.call(`/v2/grp/${code}/leave`, { token: b.token });
+  eq((await w.call(`/v2/grp/${code}/av`, { token: a.token, body: { id: b.id } })).json.av, null);
+});
+
+test("profile: limits, bad photos, removal, strangers", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  eq((await w.call(`/v2/grp/${code}/me`, { body: { display: "x" } })).status, 401, "no token");
+  eq((await w.call(`/v2/grp/${code}/av`, { token: "nope", body: { id: a.id } })).status, 401, "a stranger gets no photo");
+  for (const bad of ["hello", "AAAA" + "A".repeat(60), "/9j/" + "A".repeat(core.AV_MAX_B64), "/9j/<svg>AAAAAAAAAAAAAAAA", 7]) {
+    const r = await w.call(`/v2/grp/${code}/me`, { token: a.token, body: { av: bad } });
+    eq([r.status, r.json.error], [400, "bad_av"], "bad photo " + String(bad).slice(0, 12));
+  }
+  eq((await w.call(`/v2/grp/${code}/me`, { token: a.token, raw: "x".repeat(core.MAX_BODY_ME + 1) })).status, 413);
+  // a photo of the largest size fits in the body allowed for /me, and in no other route
+  const big = "/9j/" + "A".repeat(core.AV_MAX_B64 - 4);
+  eq((await w.call(`/v2/grp/${code}/me`, { token: a.token, body: { av: big } })).status, 200);
+  eq((await w.call(`/v2/grp/${code}/pos`, { token: a.token, body: { av: big } })).status, 413);
+  // not too often: each change is a storage write
+  const soon = await w.call(`/v2/grp/${code}/me`, { token: a.token, body: { display: "Ana2" } });
+  eq([soon.status, soon.json.error], [429, "slow_down"]);
+  w.clock.t += core.ME_MIN_GAP_MS;
+  const off = await w.call(`/v2/grp/${code}/me`, { token: a.token, body: { av: "" } });
+  eq([off.status, off.json.av], [200, null]);
+  eq((await w.call(`/v2/grp/${code}/av`, { token: b.token, body: { id: a.id } })).json.av, null);
+  // a rename alone keeps the photo; nobody can touch another rider's profile (there is no field for it)
+  const m = await w.call(`/v2/grp/${code}/me`, { token: b.token, body: { av: JPG } });
+  w.clock.t += core.ME_MIN_GAP_MS;
+  const r = await w.call(`/v2/grp/${code}/me`, { token: b.token, body: { display: "Be", id: a.id } });
+  eq([r.json.id, r.json.n, r.json.av], [b.id, "Be", m.json.av]);
+});
+
 export async function runAll() {
   const failures = [];
   let passed = 0;

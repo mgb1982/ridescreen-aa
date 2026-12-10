@@ -6,8 +6,10 @@
 //   POST /v2/grp/<code>/pos      Bearer; {lat,lon,spd,hdg,ts}  -> {members, you, expiresAt, serverTs}
 //   POST /v2/grp/<code>/leave    Bearer
 //   POST /v2/grp/<code>/end      Bearer, creator only
+//   POST /v2/grp/<code>/me       Bearer; {display?, av?}       -> {id, n, av}      (own nickname / photo)
+//   POST /v2/grp/<code>/av       Bearer; {id}                  -> {id, rev, av}    (a member's photo)
 
-import { MAX_BODY, checkProto, normalizeCode, generateCode, bearer, sha } from "./core.js";
+import { MAX_BODY, MAX_BODY_ME, checkProto, normalizeCode, generateCode, bearer, sha } from "./core.js";
 import { gjson, CORS } from "./http.js";
 
 export async function handleGrp(request, env, url) {
@@ -32,10 +34,10 @@ async function route(request, env, url) {
   if (request.method !== "POST") return gjson({ error: "method" }, 405);
   if (!env.GROUPS) return gjson({ error: "unavailable" }, 503);
 
-  const kind = codeIn === undefined ? "create" : ["join", "pos", "leave", "end"].includes(op) ? op : null;
+  const kind = codeIn === undefined ? "create" : ["join", "pos", "leave", "end", "me", "av"].includes(op) ? op : null;
   if (!kind) return gjson({ error: "not_found" }, 404);
 
-  const text = await readCapped(request, MAX_BODY);
+  const text = await readCapped(request, kind === "me" ? MAX_BODY_ME : MAX_BODY);
   if (text === null) return gjson({ error: "too_large" }, 413);
   let body = {};
   if (text.trim()) {
@@ -60,7 +62,7 @@ async function route(request, env, url) {
   return res;
 }
 
-const FIELDS = ["display", "lat", "lon", "spd", "hdg", "ts"];
+const FIELDS = ["display", "lat", "lon", "spd", "hdg", "ts", "av", "id"];
 function pick(b) {
   const o = {};
   for (const k of FIELDS) {
