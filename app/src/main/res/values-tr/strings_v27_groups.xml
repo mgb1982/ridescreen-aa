@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Fotoğraf yok</string>
     <string name="grp_profile_note">Takma adın ve fotoğrafın bu grubun üyelerine gönderilir ve sürüş bitince silinir.</string>
     <string name="grp_profile_later">Bu telefona kaydedildi. Sunucu izin verir vermez diğerleri de görecek.</string>
+    <string name="grp_consent_profile">Takma adın ve seçersen fotoğrafın grubun diğer üyelerine gönderilir. Sürüş bittiğinde veya gruptan ayrıldığında silinir.</string>
 </resources>

@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Sense foto</string>
     <string name="grp_profile_note">El teu sobrenom i la teva foto s’envien als membres d’aquest grup i s’esborren en acabar la sortida.</string>
     <string name="grp_profile_later">Desat en aquest mòbil. Els altres ho veuran quan el servidor ho permeti.</string>
+    <string name="grp_consent_profile">El teu sobrenom i, si la tries, la teva foto s’envien als altres membres del grup. S’esborren quan acaba la sortida o quan surts del grup.</string>
 </resources>

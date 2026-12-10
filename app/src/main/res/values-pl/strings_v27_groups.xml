@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Bez zdjęcia</string>
     <string name="grp_profile_note">Twój pseudonim i zdjęcie są wysyłane do członków tej grupy i usuwane po zakończeniu wyjazdu.</string>
     <string name="grp_profile_later">Zapisano na tym telefonie. Pozostali zobaczą to, gdy tylko serwer na to pozwoli.</string>
+    <string name="grp_consent_profile">Twój pseudonim i, jeśli je wybierzesz, twoje zdjęcie są wysyłane do pozostałych członków grupy. Są usuwane po zakończeniu wyjazdu lub gdy opuścisz grupę.</string>
 </resources>

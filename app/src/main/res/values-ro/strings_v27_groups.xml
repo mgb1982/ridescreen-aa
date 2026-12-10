@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Fără fotografie</string>
     <string name="grp_profile_note">Porecla și fotografia ta sunt trimise membrilor acestui grup și șterse la sfârșitul ieșirii.</string>
     <string name="grp_profile_later">Salvat pe acest telefon. Ceilalți vor vedea imediat ce serverul permite.</string>
+    <string name="grp_consent_profile">Porecla ta și, dacă alegi una, fotografia ta sunt trimise celorlalți membri ai grupului. Sunt șterse când se termină ieșirea sau când părăsești grupul.</string>
 </resources>

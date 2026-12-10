@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Kein Foto</string>
     <string name="grp_profile_note">Dein Spitzname und dein Foto werden an die Mitglieder dieser Gruppe gesendet und nach der Ausfahrt gelöscht.</string>
     <string name="grp_profile_later">Auf diesem Handy gespeichert. Die anderen sehen es, sobald der Server es erlaubt.</string>
+    <string name="grp_consent_profile">Dein Spitzname und, falls du eines auswählst, dein Foto werden an die anderen Mitglieder der Gruppe gesendet. Sie werden gelöscht, wenn die Ausfahrt endet oder du die Gruppe verlässt.</string>
 </resources>

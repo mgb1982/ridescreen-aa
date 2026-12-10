@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">ไม่ใช้รูป</string>
     <string name="grp_profile_note">ชื่อเล่นและรูปของคุณจะถูกส่งให้สมาชิกในกลุ่มนี้และถูกลบเมื่อทริปจบ</string>
     <string name="grp_profile_later">บันทึกในโทรศัพท์เครื่องนี้แล้ว คนอื่นจะเห็นเมื่อเซิร์ฟเวอร์รองรับ</string>
+    <string name="grp_consent_profile">ชื่อเล่นของคุณ และรูปของคุณหากคุณเลือกไว้ จะถูกส่งให้สมาชิกคนอื่นในกลุ่ม และจะถูกลบเมื่อทริปจบหรือเมื่อคุณออกจากกลุ่ม</string>
 </resources>

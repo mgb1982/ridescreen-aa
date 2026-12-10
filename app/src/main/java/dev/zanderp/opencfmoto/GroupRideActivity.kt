@@ -224,7 +224,7 @@ class GroupRideActivity : AppCompatActivity() {
         if (busy) return
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.grp_consent_title)
-            .setMessage(R.string.grp_consent_body)
+            .setMessage(getString(R.string.grp_consent_body) + "\n\n" + getString(R.string.grp_consent_profile))
             .setPositiveButton(if (join) R.string.grp_consent_join else R.string.grp_consent_create) { _, _ ->
                 val name = GroupRideLogic.cleanDisplay(nameInput.text.toString())
                 GroupRide.saveName(this, nameInput.text.toString().trim())
@@ -405,7 +405,7 @@ class GroupRideActivity : AppCompatActivity() {
     private fun editProfile() {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(8), dp(24), 0) }
         box.addView(TextView(this).apply {
-            setText(R.string.grp_profile_note); textSize = 13f; setTextColor(getColor(R.color.text_secondary)); setPadding(0, 0, 0, dp(8))
+            setText(R.string.grp_consent_profile); textSize = 13f; setTextColor(getColor(R.color.text_secondary)); setPadding(0, 0, 0, dp(8))
         })
         val dialog = MaterialAlertDialogBuilder(this).setTitle(R.string.grp_profile_title).setView(box)
             .setNegativeButton(android.R.string.cancel, null).create()
@@ -422,7 +422,8 @@ class GroupRideActivity : AppCompatActivity() {
             GroupProfile.setSource(this, GroupPhotoSource.BIKE); profileDone(null)
         }
         option(R.string.grp_profile_photo_pick, source == GroupPhotoSource.CUSTOM) { photoPicker.launch("image/*") }
-        option(R.string.grp_profile_photo_none, source == GroupPhotoSource.NONE || (source == GroupPhotoSource.BIKE && !bike)) {
+        option(R.string.grp_profile_photo_none, source == GroupPhotoSource.NONE || (source == GroupPhotoSource.BIKE && !bike) ||
+            (source == GroupPhotoSource.CUSTOM && GroupProfile.ownBitmap(this) == null)) {
             GroupProfile.setSource(this, GroupPhotoSource.NONE); profileDone(null)
         }
         dialog.show()

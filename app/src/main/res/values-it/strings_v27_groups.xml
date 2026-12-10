@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Nessuna foto</string>
     <string name="grp_profile_note">Il tuo soprannome e la tua foto vengono inviati ai membri di questo gruppo e cancellati alla fine dell’uscita.</string>
     <string name="grp_profile_later">Salvato su questo telefono. Gli altri lo vedranno appena il server lo consentirà.</string>
+    <string name="grp_consent_profile">Il tuo soprannome e, se la scegli, la tua foto vengono inviati agli altri membri del gruppo. Vengono cancellati quando l’uscita finisce o quando lasci il gruppo.</string>
 </resources>

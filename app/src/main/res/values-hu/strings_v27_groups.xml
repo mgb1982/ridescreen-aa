@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Nincs fotó</string>
     <string name="grp_profile_note">A beceneved és a fotód a csoport tagjaihoz kerül, és a túra végén törlődik.</string>
     <string name="grp_profile_later">Elmentve ezen a telefonon. A többiek akkor látják, amint a szerver engedi.</string>
+    <string name="grp_consent_profile">A beceneved és, ha választasz, a fotód a csoport többi tagjához kerül. Törlődnek, amikor a túra véget ér, vagy amikor kilépsz a csoportból.</string>
 </resources>

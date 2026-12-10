@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Sin foto</string>
     <string name="grp_profile_note">Tu apodo y tu foto se envían a los miembros de este grupo y se borran al terminar la salida.</string>
     <string name="grp_profile_later">Guardado en este móvil. Los demás lo verán en cuanto el servidor lo permita.</string>
+    <string name="grp_consent_profile">Tu apodo y, si la eliges, tu foto se envían a los demás miembros del grupo. Se borran cuando termina la salida o cuando sales del grupo.</string>
 </resources>
