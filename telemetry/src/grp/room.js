@@ -6,7 +6,7 @@
 // Nothing is logged, no IP ever reaches this class.
 
 import {
-  LIMITS, CAPS, ME_MIN_GAP_MS, validateAvatar, MAX_RIDERS, MAX_LIFE_MS, MAX_JOINS, KEEP_ALIVE_MS, LEFT_VISIBLE_MS, formatCode, cleanDisplay, generateRiderId, generateToken,
+  LIMITS, CAPS, ME_MIN_GAP_MS, ME_MAX_PER_GROUP, validateAvatar, MAX_RIDERS, MAX_LIFE_MS, MAX_JOINS, KEEP_ALIVE_MS, LEFT_VISIBLE_MS, formatCode, cleanDisplay, generateRiderId, generateToken,
   sha, ctEq, bearer, validatePos, applyPos, isThrottled, statusOf, wipeAt, isAlive,
 } from "./core.js";
 import { gjson } from "./http.js";
@@ -187,22 +187,34 @@ export class GroupRoom {
     const me = await this.who(request);
     if (!me) return gjson({ error: "bad_token" }, 401);
     if (!isAlive(this.meta, now)) return gjson({ error: "ended" }, 410);
-    if (me.meAt != null && now - me.meAt < ME_MIN_GAP_MS) return gjson({ error: "slow_down", retryMs: ME_MIN_GAP_MS - (now - me.meAt) }, 429);
-    const next = { ...me, meAt: now };
-    const puts = {};
-    let drop = null;
-    if (typeof b.display === "string") next.n = cleanDisplay(b.display);
+    const wantName = typeof b.display === "string";
+    if (!wantName && b.av === undefined) return gjson({ id: me.id, n: me.n, av: me.av || null }); // nothing asked: no write
+    let v = null;
     if (b.av !== undefined) {
-      const v = validateAvatar(b.av);
+      v = validateAvatar(b.av);
       if (v.error) return gjson({ error: v.error }, 400);
-      if (v.av === "") { next.av = null; drop = "a:" + me.id; }
-      else { next.av = (await sha(v.av)).slice(0, 8); puts["a:" + me.id] = v.av; }
     }
-    if (!this.members.has(me.id)) return gjson({ error: "bad_token" }, 401); // left while the hash was computed
+    const name = wantName ? cleanDisplay(b.display) : me.n;
+    if (name === me.n && (v === null || (v.av === "" ? !me.av : false))) return gjson({ id: me.id, n: me.n, av: me.av || null });
+    if (me.meAt != null && now - me.meAt < ME_MIN_GAP_MS) return gjson({ error: "slow_down", retryMs: ME_MIN_GAP_MS - (now - me.meAt) }, 429);
+    if ((this.meta.profiles || 0) >= ME_MAX_PER_GROUP) return gjson({ error: "profile_limit" }, 429);
+    // claim the slot before the first await, so two requests of the same rider cannot both pass the checks
+    this.members.set(me.id, { ...me, meAt: now });
+    let rev = me.av || null, photo = null;
+    if (v) {
+      if (v.av === "") rev = null;
+      else { rev = (await sha(v.av)).slice(0, 8); photo = v.av; }
+    }
+    const cur = this.members.get(me.id);
+    if (!cur) return gjson({ error: "bad_token" }, 401); // left while the hash was computed
+    if (rev === (me.av || null) && name === me.n) return gjson({ id: me.id, n: me.n, av: rev }); // same photo again: no write
+    const next = { ...cur, n: name, av: rev };
     this.members.set(me.id, next);
-    puts["m:" + me.id] = next;
+    this.meta = { ...this.meta, profiles: (this.meta.profiles || 0) + 1 };
+    const puts = { ["m:" + me.id]: next, meta: this.meta };
+    if (photo) puts["a:" + me.id] = photo;
     await this.state.storage.put(puts);
-    if (drop) await this.state.storage.delete(drop);
+    if (v && v.av === "") await this.state.storage.delete("a:" + me.id);
     this.keepAlive();
     return gjson({ id: me.id, n: next.n, av: next.av || null });
   }

@@ -24,6 +24,7 @@ export const MAX_BODY = 2048;
 export const AV_MAX_B64 = 8000; // about 6 KB of JPEG: a 96 px face
 export const MAX_BODY_ME = AV_MAX_B64 + 512;
 export const ME_MIN_GAP_MS = 5_000; // at most one profile change per rider in this time (each one is a storage write)
+export const ME_MAX_PER_GROUP = 100; // profile changes in a group's whole life (each is 3 rows written)
 export const CAPS = ["me", "av"]; // sent with every /pos answer: what this server can do beyond phase 1
 export const MAX_JOINS = 60; // joins per group in its whole life (join/leave loops would burn the free write quota)
 export const KEEP_ALIVE_MS = 60_000; // keep the object out of hibernation this long after the last request (positions live in memory)
@@ -42,13 +43,20 @@ export const LIMITS = {
 
 /**
  * A rider's photo as sent with /me: "" removes it; otherwise base64 (standard alphabet) of a JPEG, at most AV_MAX_B64
- * characters. Returns {av: string} or {error}. Only the JPEG signature is checked: the apps draw it, the server never does.
+ * characters. Returns {av: string} or {error}. Only the JPEG frame (FF D8 FF ... FF D9) and the base64 form are checked: the apps draw it, the server never does.
  */
 export function validateAvatar(v) {
   if (typeof v !== "string") return { error: "bad_av" };
   if (v === "") return { av: "" };
   if (v.length > AV_MAX_B64 || v.length < 16 || v.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(v)) return { error: "bad_av" };
-  if (!v.startsWith("/9j/")) return { error: "bad_av" }; // FF D8 FF
+  let bin;
+  try { bin = atob(v); } catch { return { error: "bad_av" }; }
+  if (btoa(bin) !== v) return { error: "bad_av" }; // canonical base64 only (no stray bits after the padding)
+  // Frame of a JPEG: starts FF D8 FF, ends FF D9. That is all that is checked: the server does not decode the image.
+  const c = (i) => bin.charCodeAt(i);
+  if (bin.length < 12 || c(0) !== 0xff || c(1) !== 0xd8 || c(2) !== 0xff || c(bin.length - 2) !== 0xff || c(bin.length - 1) !== 0xd9) {
+    return { error: "bad_av" };
+  }
   return { av: v };
 }
 

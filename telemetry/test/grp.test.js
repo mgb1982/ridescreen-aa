@@ -706,7 +706,9 @@ test("existing routes unchanged", async () => {
   eq(o.status, 404);
 });
 
-const JPG = "/9j/" + "A".repeat(60); // looks like a tiny JPEG in base64
+// A made-up "JPEG": the frame the server checks (FF D8 FF ... FF D9) around n filler bytes, as standard padded base64.
+const jpgB64 = (n = 120, fill = 0x41) => { const b = new Uint8Array(n).fill(fill); b[0] = 0xff; b[1] = 0xd8; b[2] = 0xff; b[n - 2] = 0xff; b[n - 1] = 0xd9; return btoa(String.fromCharCode(...b)); };
+const JPG = jpgB64(120);
 
 test("profile: a rider changes its own nickname and photo; the others see the revision and can fetch it", async () => {
   const w = mk();
@@ -736,13 +738,19 @@ test("profile: limits, bad photos, removal, strangers", async () => {
   const { code, riders: [a, b] } = await ride(w, 2);
   eq((await w.call(`/v2/grp/${code}/me`, { body: { display: "x" } })).status, 401, "no token");
   eq((await w.call(`/v2/grp/${code}/av`, { token: "nope", body: { id: a.id } })).status, 401, "a stranger gets no photo");
-  for (const bad of ["hello", "AAAA" + "A".repeat(60), "/9j/" + "A".repeat(core.AV_MAX_B64), "/9j/<svg>AAAAAAAAAAAAAAAA", 7]) {
+  for (const bad of ["hello", "AAAA" + "A".repeat(60), "/9j/" + "A".repeat(core.AV_MAX_B64), "/9j/<svg>AAAAAAAAAAAAAAAA", 7,
+    "/9j/" + "A".repeat(60), // right start, no end marker
+    JPG.replace(/.$/, "").replace(/=*$/, "") + "=", // wrong padding
+    JPG.slice(0, 20) + "\n" + JPG.slice(20), // line break inside
+    JPG.replace(/\+/g, "-").replace(/\//g, "_") + "!", // not the standard alphabet
+    btoa("<svg xmlns='http://www.w3.org/2000/svg'><script>1</script></svg>".padEnd(120, " ")), // not a JPEG
+    null, {}, [JPG]]) {
     const r = await w.call(`/v2/grp/${code}/me`, { token: a.token, body: { av: bad } });
     eq([r.status, r.json.error], [400, "bad_av"], "bad photo " + String(bad).slice(0, 12));
   }
   eq((await w.call(`/v2/grp/${code}/me`, { token: a.token, raw: "x".repeat(core.MAX_BODY_ME + 1) })).status, 413);
   // a photo of the largest size fits in the body allowed for /me, and in no other route
-  const big = "/9j/" + "A".repeat(core.AV_MAX_B64 - 4);
+  const big = jpgB64(6000); // exactly 8000 characters
   eq((await w.call(`/v2/grp/${code}/me`, { token: a.token, body: { av: big } })).status, 200);
   eq((await w.call(`/v2/grp/${code}/pos`, { token: a.token, body: { av: big } })).status, 413);
   // not too often: each change is a storage write
@@ -757,6 +765,146 @@ test("profile: limits, bad photos, removal, strangers", async () => {
   w.clock.t += core.ME_MIN_GAP_MS;
   const r = await w.call(`/v2/grp/${code}/me`, { token: b.token, body: { display: "Be", id: a.id } });
   eq([r.json.id, r.json.n, r.json.av], [b.id, "Be", m.json.av]);
+});
+
+// ------------------------------------------------------------------ profile: review additions
+const me = (w, code, r, body) => w.call(`/v2/grp/${code}/me`, { token: r.token, body });
+const av = (w, code, r, id) => w.call(`/v2/grp/${code}/av`, { token: r.token, body: { id } });
+test("profile: no-op requests and repeated photos write nothing and do not use the 5 s slot", async () => {
+  const w = mk();
+  const { code, riders: [a] } = await ride(w, 1);
+  const st = w.env.GROUPS.storage("g:" + w.norm(code));
+  let before = st.writes;
+  eq((await me(w, code, a, {})).status, 200);
+  eq((await me(w, code, a, { display: "Ana" })).status, 200); // same name as at creation
+  eq((await me(w, code, a, { av: "" })).json.av, null); // removing a photo that is not there
+  eq(st.writes, before, "nothing written");
+  eq((await me(w, code, a, { av: JPG })).status, 200);
+  before = st.writes;
+  w.clock.t += core.ME_MIN_GAP_MS;
+  eq((await me(w, code, a, { av: JPG })).status, 200, "same photo again");
+  eq(st.writes, before, "no write for the same photo");
+});
+test("profile: photo is stored under a:<id>, three rows per change, and leaves with the rider", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  const st = w.env.GROUPS.storage("g:" + w.norm(code));
+  const before = st.writes;
+  await me(w, code, b, { av: JPG, display: "Bea" });
+  eq(st.writes - before, 3, "member + meta + photo");
+  ok(st.map.has("a:" + b.id) && !st.map.has("a:" + a.id));
+  ok(!JSON.stringify(st.map.get("m:" + b.id)).includes(JPG), "the member record keeps only the revision");
+  await w.call(`/v2/grp/${code}/leave`, { token: b.token });
+  ok(!st.map.has("a:" + b.id) && !st.map.has("m:" + b.id), "photo and member gone at once");
+  const j = await w.call(`/v2/grp/${code}/join`, { body: { display: "New" } });
+  eq((await av(w, code, a, j.json.riderId)).json.av, null, "a new rider never inherits a photo");
+  eq((await av(w, code, a, b.id)).json.av, null);
+  // end and expiry: nothing is served and everything is deleted by the alarm
+  await me(w, code, a, { av: jpgB64(300) });
+  await w.call(`/v2/grp/${code}/end`, { token: a.token });
+  eq((await av(w, code, a, a.id)).status, 410);
+  eq((await me(w, code, a, { display: "x" })).status, 410);
+  w.clock.t += core.END_GRACE_MS + 1;
+  await w.env.GROUPS.fireAlarms(w.clock.t);
+  eq(st.map.size, 0, "photos wiped with the group");
+});
+test("profile: last member leaving, then the wipe, removes the photo", async () => {
+  const w = mk();
+  const { code, riders: [a] } = await ride(w, 1);
+  const st = w.env.GROUPS.storage("g:" + w.norm(code));
+  await me(w, code, a, { av: JPG });
+  await w.call(`/v2/grp/${code}/leave`, { token: a.token });
+  w.clock.t += core.EMPTY_GRACE_MS + 1;
+  await w.env.GROUPS.fireAlarms(w.clock.t);
+  eq(st.map.size, 0);
+});
+test("profile: strangers get nothing and are counted like failed pos calls; the answers have one shape", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  await me(w, code, b, { av: JPG });
+  for (let i = 0; i < 8; i++) eq((await w.call(`/v2/grp/${code}/av`, { token: "z".repeat(32), body: { id: b.id }, ip: "6.6.6.6" })).status, 401);
+  const r = await w.call(`/v2/grp/${code}/av`, { token: "z".repeat(32), body: { id: b.id }, ip: "6.6.6.6" });
+  eq([r.status, r.json.error], [429, "too_many_attempts"]);
+  eq((await w.call(`/v2/grp/ABCD-EFGH/me`, { token: "z".repeat(32), body: { display: "x" }, ip: "6.6.6.6" })).status, 429);
+  ok(!JSON.stringify(w.seen.filter((s) => s.path.endsWith("/av") && /"error"/.test(s.text)).map((s) => s.text)).includes(JPG.slice(0, 20)), "no photo in any error");
+  // same shape for: member with a photo gone, member without photo, unknown id, junk id
+  const shapes = [];
+  for (const id of ["nobody", a.id, "x".repeat(500), 12, null]) shapes.push(Object.keys((await av(w, code, a, id)).json).sort().join());
+  ok(new Set(shapes).size === 1, shapes.join(" | "));
+  eq((await w.call(`/v2/grp/${code}/av`, { token: a.token, body: {}, ip: "7.7.7.7" })).status, 200);
+});
+test("profile: /me cannot touch another rider and takes no id", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  await me(w, code, b, { av: JPG });
+  await me(w, code, a, { id: b.id, rider: b.id, av: "", display: "Mine" });
+  const seen = (await pos(w, code, b)).json.members;
+  eq(seen.find((m) => m.id === a.id).n, "Mine");
+  ok(seen.find((m) => m.id === b.id).av, "b keeps its photo");
+});
+test("profile: two changes at once from one rider: one wins, the other waits", async () => {
+  const w = mk();
+  const { code, riders: [a] } = await ride(w, 1);
+  const rs = await Promise.all([me(w, code, a, { av: JPG }), me(w, code, a, { av: jpgB64(300) })]);
+  eq(rs.map((r) => r.status).sort(), [200, 429]);
+});
+test("profile: at most 100 changes in the life of a group", async () => {
+  const w = mk();
+  const { code, riders: [a] } = await ride(w, 1);
+  let last = null;
+  for (let i = 0; i < 105; i++) {
+    w.clock.t += core.ME_MIN_GAP_MS;
+    const r = await me(w, code, a, { display: "N" + i });
+    if (r.status !== 200) { last = [i, r.status, r.json.error]; break; }
+  }
+  eq(last, [core.ME_MAX_PER_GROUP, 429, "profile_limit"]);
+});
+test("profile: /pos stays small with 12 photos (revisions only) and old fields are unchanged", async () => {
+  const w = mk();
+  const { code, riders } = await ride(w, 12);
+  for (const r of riders) { await me(w, code, r, { av: jpgB64(6000, 0x42) }); }
+  const p = await pos(w, code, riders[0], { lat: 1, lon: 1, ts: w.clock.t });
+  ok(p.text.length < 2600, "answer size " + p.text.length);
+  ok(!/\/9j\//.test(p.text), "no image in /pos");
+  const m = p.json.members[0];
+  for (const k of ["id", "n", "lat", "lon", "spd", "hdg", "ts", "st"]) ok(k in m, k);
+  eq(p.json.proto, 1);
+  ok(riders.length === 12 && p.json.members.every((x) => /^[0-9a-f]{8}$/.test(x.av)));
+});
+test("profile: a rider can remove the photo; the revision changes with the picture", async () => {
+  const w = mk();
+  const { code, riders: [a] } = await ride(w, 1);
+  const r1 = (await me(w, code, a, { av: JPG })).json.av;
+  w.clock.t += core.ME_MIN_GAP_MS;
+  const r2 = (await me(w, code, a, { av: jpgB64(121) })).json.av;
+  ok(r1 !== r2 && /^[0-9a-f]{8}$/.test(r2));
+  w.clock.t += core.ME_MIN_GAP_MS;
+  eq((await me(w, code, a, { av: "" })).json.av, null);
+  eq((await av(w, code, a, a.id)).json.av, null);
+});
+test("every route of the combined worker still answers (a vanished route would be a bare 404)", async () => {
+  const env = { ...mkEnv(), TELEGRAM_BOT_TOKEN: "123:TEST", TELEGRAM_CHAT_ID: "42", EXPORT_TOKEN: "t".repeat(40) };
+  const call = (path, init) => worker.fetch(new Request(BASE + path, init), env, { waitUntil() {} });
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("{}");
+  try {
+    eq((await call("/")).status, 200);
+    eq((await call("/v1/ping", { method: "POST", body: JSON.stringify({ uuid: UUID, type: "ping", version: "2.6" }) })).status, 200);
+    eq((await call("/v1/ping", { method: "POST", body: "nope" })).status, 400);
+    eq((await call("/v1/apple", { method: "POST", body: "" })).status, 400);
+    eq((await call("/v1/export", { headers: { authorization: "Bearer " + "t".repeat(40) } })).status, 200);
+    eq((await call("/v1/export")).status, 401);
+    const secret = await webhookSecret(env.TELEGRAM_BOT_TOKEN);
+    eq((await call("/tg/" + secret, { method: "POST", body: JSON.stringify({ message: { text: "/cuadros", chat: { id: 42 } } }) })).status, 200);
+    eq((await call("/tg/wrong", { method: "POST", body: "{}" })).status, 404);
+    const live = await call("/v1/live", { method: "POST", body: "{}" });
+    eq(live.status, 200); ok((await live.json()).id);
+    ok((await (await call("/v1/live/ABCDEFGHJKLM/pos")).text()) !== "not found", "live pos route is handled by live.js");
+    const page = await call("/l/ABCDEFGHJKLM");
+    eq(page.status, 200); ok(/html/.test(page.headers.get("content-type")));
+    const g = await call("/v2/grp", { method: "POST", body: "{}" });
+    eq([g.status, (await g.json()).error], [503, "unavailable"], "groups route present (no Durable Object bound in this env)");
+  } finally { globalThis.fetch = realFetch; }
 });
 
 export async function runAll() {

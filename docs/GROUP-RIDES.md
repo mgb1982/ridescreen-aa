@@ -38,7 +38,7 @@ The code only lets you join; reading positions always needs a member token.
 
 ### `POST /v2/grp/<code>/pos`  `Authorization: Bearer <token>`  body `{lat, lon, spd, hdg, ts}`
 All body fields are optional. **A body without `lat`/`lon` (e.g. `{}`) is allowed: "I have no fix, just give me the others".**
-`200 {members:[{id, n, lat, lon, spd, hdg, ts, st}], you, creator, expiresAt, serverTs}` plus `"throttled": true` when applicable.
+`200 {members:[{id, n, av, lat, lon, spd, hdg, ts, st}], you, creator, expiresAt, serverTs, caps}` plus `"throttled": true` when applicable.
 - `creator` (string): the `id` of the group's current creator, the only rider who may call `end`. It can change when the creator leaves or
   a rider rejoins an empty group; when `creator` equals your own id (`you`), show "end for everyone". Read it from every answer.
 - `members` includes the caller (`you` is the caller's `id`). `n` is the display name. `lat, lon, spd, hdg, ts` are `null`
@@ -99,7 +99,7 @@ if there is no request for longer, or Cloudflare restarts it (deploys, about onc
 
 Always a small JSON `{error:"<code>", proto:1, ...}`. Stable codes:
 `bad_proto` 400, `bad_json` 400, `bad_code` 400, `bad_pos` 400, `bad_ts` 400 (+`serverTs`), `bad_token` 401,
-`not_creator` 403, `not_found` 404, `unknown_group` 404, `method` 405, `full` 409, `ended` 410, `too_large` 413,
+`not_creator` 403, `bad_av` 400, `slow_down` 429 (+`retryMs`), `profile_limit` 429, `not_found` 404, `unknown_group` 404, `method` 405, `full` 409, `ended` 410, `too_large` 413,
 (`exists` 409 is internal and never reaches an app: the server draws another code),
 `upgrade_required` 426 (+`min`,`max`), `rate_limited` 429, `too_many_attempts` 429 (+`retryMs`), `busy` 429, `server` 500,
 `unavailable` 503 (server not configured for groups).
@@ -132,34 +132,65 @@ POST /v2/grp/K7QM-3WXD/end        Bearer <Manel's token>      -> 200 {"ok":true,
 POST /v2/grp/K7QM-3WXD/pos        Bearer <Manel's token>      -> 410 {"error":"ended","proto":1}
 ```
 
-## Nickname and photo (proposal, not deployed)
+## Nickname and photo (capability `me` / `av`)
 
-Optional, and invisible to an app that does not know it (unknown fields are ignored). A server that has it says so in
-every `/pos` answer with `"caps":["me","av"]`; **an app calls the two routes below only after seeing that**, because on a
-server without them they answer `404`, and 404s count against the caller as failed attempts.
+Optional and additive: a server that has it announces it in **every `/pos` answer** with `"caps":["me","av"]`, and every
+member then carries `av`. **An app calls `/me` and `/av` only after it has seen `"me"` / `"av"` in `caps`** (on a server without
+them these routes answer `404`, which counts against the caller as a failed attempt). Apps that do not know it ignore `caps` and
+`av` and keep working; the protocol number stays `1` (nothing existing changes), the capability list is the version switch.
 
-- Every member in `members` carries `av`: `null`, or the 8-character revision of that rider's photo.
+- `members[].av`: `null` (no photo) or the photo's **revision**, 8 lowercase hex characters (start of the SHA-256 of the base64
+  text). A `left` entry has `av: null`. The image itself is **never** in a `/pos` answer.
+- A rider changes **only its own** profile (the rider is the one of the token; there is no field to name another).
+- The new nickname is visible to everybody in `n` at their next `/pos` (up to 10 s later).
 
 ### `POST /v2/grp/<code>/me`  Bearer  body `{display?, av?}`
-The caller changes **its own** nickname and/or photo for this ride (there is no way to change another rider's).
-`200 {id, n, av}` with the cleaned name and the photo's revision (or `null`).
-- `display`: same rule as on create/join. Absent = unchanged.
-- `av`: base64 (standard alphabet, padded) of a **JPEG**, at most 8000 characters (about 6 KB: a 96 px square at
-  quality ~70). `""` removes the photo. Absent = unchanged. Anything else: `400 bad_av`. Only the JPEG signature is
-  checked; the server never decodes or draws the picture.
-- The body of this route may be up to 8512 bytes; every other route keeps 2048.
-- At most one change every 5 s per rider: `429 slow_down {retryMs}`.
-- `401 bad_token`, `404 unknown_group`, `410 ended` as for `/pos`.
+`200 {id, n, av}`: the caller's cleaned name and the revision of its photo (`null` = none), after the change.
+- `display` (string): same cleaning as on create/join (12 visible characters; empty becomes `Rider`). Absent or not a string = unchanged.
+- `av` (string): standard base64 **with padding** of a JPEG, at most **8000 characters** (6000 bytes). `""` removes the photo.
+  Absent = unchanged. `null`, a number, an object, wrong alphabet (URL-safe `-_`), line breaks, wrong padding, anything that is not
+  FF D8 FF ... FF D9 once decoded: `400 bad_av` (nothing is changed).
+  **The server checks only that frame, not that the bytes are a valid image.** Every client must treat the bytes it receives from
+  other riders as untrusted: decode defensively (size and dimension limits, no animated or exotic formats, catch decoder failures).
+- Recommended picture: **96 x 96, centre-cropped square JPEG**; the Android client tries quality 75, 60, 45, 30 until the base64 fits in 8000 characters.
+- Body limit on this route: 8512 bytes (all other routes: 2048; larger gives `413 too_large`).
+- A request that changes nothing (empty body, same name, same photo, removing no photo) answers `200` and writes nothing.
+- Limits: one change per rider every **5 s**, else `429 slow_down {retryMs}` (wait, then retry once with the latest values);
+  at most **100 changes per group** in its life, then `429 profile_limit` (no `retryMs`: keep what you have, stop sending changes).
+- `401 bad_token`, `404 unknown_group`, `410 ended`, `429 too_many_attempts`: as for `/pos` (client action: same as there).
+- `400 bad_json`, `413 too_large`, `426 upgrade_required`, `5xx`: as everywhere (see Errors).
 
 ### `POST /v2/grp/<code>/av`  Bearer  body `{id}`
-`200 {id, rev, av}`: that member's photo (base64) and its revision, or `rev: null, av: null` when it has none, left, or
-the id is unknown (never 404 for that). Fetch it once per `(id, rev)` and keep it for the life of the group.
+`200 {id, rev, av}`: the photo (base64, as sent) and its revision for the member `id`; `rev: null, av: null` when that member has no
+photo, has left, or the id is unknown: always `200` and the same shape (so it cannot be used to probe ids). Errors as for `/me`.
 
-Privacy: the photo is stored with the member (it survives the object's eviction), is given only to members holding a
-valid token, and is deleted when the rider leaves and with everything else when the group is wiped. The apps must send
-only what the rider chose and say so in the consent text; a photo is personal data.
+### What the client does
+1. See `caps` in a `/pos` answer. Show the profile screen only then.
+2. On each `/pos`, compare every member's `av` with the cache `(id -> rev, picture)`. Different (or new): call `/av` for that id **once**
+   per revision; until it arrives (and when `av` is null or the fetch failed) show the initial of `n` on a plain circle. Never block
+   the map on it. If a fetch fails, retry with the next `/pos` (not faster than every 10 s), at most 3 times per revision.
+3. Keep pictures in memory for the life of the group; forget them on leave, end, `404`, `410`.
+4. After `/me` succeeds, put the new photo in your own cache under the returned `av` revision.
+5. Cost to keep in mind: 12 riders changing photos at once means up to 132 `/av` calls; apps do not poll `/av`.
 
-Cost: one photo = 1 storage write on change and 1 Worker + 1 Durable Object request per member that fetches it (once).
+Privacy: the photo is stored with the member (survives the object's eviction), given only to members with a valid token of that
+group, deleted when the rider leaves, when the creator ends the group (two minutes later) and at expiry, and never logged.
+A photo is personal data: the apps must say so before sending it (consent text proposed in PRIVACY.md).
+
+Worked example:
+```
+POST /v2/grp/K7QM-3WXD/pos        Bearer <A>   {}
+-> 200 {"members":[{"id":"HT4N2R","n":"Manel","av":null,...},{"id":"P9CE5A","n":"Berta","av":null,...}],"you":"HT4N2R","caps":["me","av"],...}
+POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"display":"Bea","av":"/9j/4AAQSkZJRg...(8000 characters at most)...Z/9k="}
+-> 200 {"id":"P9CE5A","n":"Bea","av":"3fa9c01b","proto":1}
+POST /v2/grp/K7QM-3WXD/pos        Bearer <A>   {}
+-> 200 {"members":[...,{"id":"P9CE5A","n":"Bea","av":"3fa9c01b",...}],...}      (cache miss for 3fa9c01b)
+POST /v2/grp/K7QM-3WXD/av         Bearer <A>   {"id":"P9CE5A"}
+-> 200 {"id":"P9CE5A","rev":"3fa9c01b","av":"/9j/4AAQSkZJRg...","proto":1}
+POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"display":"Bea 2"}      (3 s later)
+-> 429 {"error":"slow_down","retryMs":2000,"proto":1}
+POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"av":""}               -> 200 {"id":"P9CE5A","n":"Bea","av":null,"proto":1}
+```
 
 ## Display name
 
