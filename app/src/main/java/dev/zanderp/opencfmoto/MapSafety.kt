@@ -175,6 +175,9 @@ class MapSafety(
     /** The other map, the projected one, does the talking. */
     private val quiet: Boolean get() = !projected && projectedUsers > 0
 
+    /** The mapped roads around the rider (from the safety data), for following the road without GPS. */
+    fun ways(): List<RoadWay> = service.tile?.ways ?: emptyList()
+
     /** The general switch ("dash.safety.enabled"), read live. */
     fun isEnabled(): Boolean = service.isEnabled()
 

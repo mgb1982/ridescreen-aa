@@ -87,6 +87,79 @@ class DeadReckoningTest {
     }
 }
 
+class RoadFollowTest {
+    private val start = SafetyPoint(41.37, 2.13)
+    private fun way(id: Long, vararg pts: SafetyPoint, oneway: Boolean = false) =
+        RoadWay.make(id, pts.toList(), if (oneway) mapOf("highway" to "primary", "oneway" to "yes") else mapOf("highway" to "primary"))!!
+
+    // A road north for 300 m that then bends east (a tunnel that curves), continued by a second way.
+    private val bend = RoadFollow.straight(start, 0.0, 300.0)
+    private val joint = RoadFollow.straight(bend, 90.0, 300.0)
+    private val far = RoadFollow.straight(joint, 90.0, 400.0)
+    private val roads = listOf(way(1, start, bend, joint), way(2, joint, far))
+
+    @Test fun followsTheRoadRoundTheBendAndOntoTheOneThatContinuesIt() {
+        val (p, course) = RoadFollow.advance(RoadFollow.straight(start, 0.0, 200.0), 0.0, 250.0, null, roads)
+        assertEquals(150.0, PlanarGeo.distance(bend, p), 2.0)
+        assertEquals(90.0, course, 1.5)
+        val (q, _) = RoadFollow.advance(RoadFollow.straight(start, 0.0, 200.0), 0.0, 600.0, null, roads)
+        assertEquals(200.0, PlanarGeo.distance(joint, q), 3.0)
+        assertTrue(q.longitude > joint.longitude)
+    }
+
+    @Test fun ridesTheRoadBackwardsButNotAOneWay() {
+        val (p, course) = RoadFollow.advance(bend, 180.0, 100.0, null, roads)
+        assertEquals(200.0, PlanarGeo.distance(start, p), 2.0)
+        assertEquals(180.0, course, 1.5)
+        val oneWay = listOf(way(1, start, bend, oneway = true))
+        assertNull(RoadFollow.alongRoads(bend, 180.0, 100.0, oneWay))
+    }
+
+    @Test fun goesStraightWhenNoRoadIsNearOrTheRoadEnds() {
+        val off = RoadFollow.straight(start, 90.0, 200.0)
+        assertNull(RoadFollow.alongRoads(off, 0.0, 50.0, roads))
+        val (p, course) = RoadFollow.advance(RoadFollow.straight(joint, 90.0, 350.0), 90.0, 150.0, null, roads)
+        assertEquals(100.0, PlanarGeo.distance(far, p), 2.0)
+        assertEquals(90.0, course, 1.5)
+    }
+}
+
+class SectionExitTest {
+    private val start = SafetyPoint(41.36, 2.13)
+    private val end = RoadFollow.straight(start, 0.0, 2600.0)
+    private val section = SpeedSection(1, 60.0, start.latitude, start.longitude, end.latitude, end.longitude)
+
+    private fun ride(points: List<SafetyPoint>): Pair<SpeedSectionTracker, SectionProgress?> {
+        val t = SpeedSectionTracker()
+        var p: SectionProgress? = t.update(start, 0.0, 54.0, listOf(section), 0.0)
+        points.forEachIndexed { i, pt -> p = t.update(pt, 0.0, 54.0, listOf(section), (i + 1) * 5.0) }
+        return t to p
+    }
+
+    @Test fun endsWhenPassingTheEndOffToOneSide() {
+        // Straight up the road, but 120 m to the east at the end (a fix coming out of a tunnel): no gate touched.
+        val pts = (1..28).map { RoadFollow.straight(RoadFollow.straight(start, 0.0, it * 100.0), 90.0, 120.0) }
+        val (t, p) = ride(pts)
+        assertNull(p)
+        assertFalse(t.isActive)
+    }
+
+    @Test fun endsWhenLeavingByASideExitBeforeTheEnd() {
+        // 1500 m in, then west away from the road.
+        val inside = (1..15).map { RoadFollow.straight(start, 0.0, it * 100.0) }
+        val exit = RoadFollow.straight(start, 0.0, 1500.0)
+        val away = (1..12).map { RoadFollow.straight(RoadFollow.straight(exit, 270.0, it * 100.0), 180.0, it * 60.0) }
+        val (t, _) = ride(inside + away)
+        assertFalse(t.isActive)
+    }
+
+    @Test fun staysInsideOnTheWayToTheEnd() {
+        val (t, p) = ride((1..20).map { RoadFollow.straight(start, 0.0, it * 100.0) })
+        assertTrue(t.isActive)
+        assertNotNull(p)
+    }
+}
+
 class SectionEntriesTest {
     private fun at(north: Double) = RoadFollow.straight(SafetyPoint(41.36, 2.13), 0.0, north)
     private fun cam(p: SafetyPoint, kind: SpeedCamera.Kind = SpeedCamera.Kind.AVERAGE) =

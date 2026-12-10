@@ -32,6 +32,8 @@ class SpeedSectionTracker {
         var distance: Double,
         var last: SafetyPoint,
         var lastAt: Double,
+        /** The closest the rider has been to the section's end (m). */
+        var nearestEnd: Double = Double.MAX_VALUE,
     )
 
     private var active: Active? = null
@@ -69,8 +71,20 @@ class SpeedSectionTracker {
             current.last = position
             current.lastAt = now
             val straight = PlanarGeo.distance(current.section.start, current.section.end)
-            if (PlanarGeo.distance(position, current.section.end) <= gateMeters && current.distance > straight * 0.3) {
+            val toEnd = PlanarGeo.distance(position, current.section.end)
+            if (toEnd <= gateMeters && current.distance > straight * 0.3) {
                 active = null      // reached the end: the camera there has measured it
+                return null
+            }
+            // Past the end without touching its 60 m gate (a fix off to one side coming out of a tunnel), or off
+            // by a side exit before it: the average went on for half an hour after the section (rc7 rides, 10 Dec).
+            if (current.distance > straight * 0.3 && passedEnd(current.section, position, straight)) {
+                active = null
+                return null
+            }
+            current.nearestEnd = minOf(current.nearestEnd, toEnd)
+            if (toEnd > current.nearestEnd + leavingMeters) {
+                active = null      // riding away from the end: left by another road
                 return null
             }
             val corridor = PlanarGeo.nearest(listOf(current.section.start, current.section.end), position)?.distance
@@ -94,6 +108,17 @@ class SpeedSectionTracker {
         return null
     }
 
+    /** Beyond the line across the road at the section's end, and still near that road. */
+    private fun passedEnd(section: SpeedSection, position: SafetyPoint, straight: Double): Boolean {
+        if (straight <= 0) return false
+        val axis = SpeedCameraLogic.bearingDegrees(section.start, section.end)
+        val fromStart = PlanarGeo.distance(section.start, position)
+        val angle = Math.toRadians(PlanarGeo.angleDifference(axis, SpeedCameraLogic.bearingDegrees(section.start, position)))
+        val along = fromStart * Math.cos(angle)
+        val aside = Math.abs(fromStart * Math.sin(angle))
+        return along >= straight && aside <= passedAsideMeters
+    }
+
     private fun progress(a: Active, now: Double): SectionProgress {
         val elapsed = now - a.startedAt
         val average = if (elapsed >= minElapsedSeconds) a.distance / elapsed * 3.6 else null
@@ -112,6 +137,10 @@ class SpeedSectionTracker {
         const val maxDurationSeconds = 3_600.0
         /** After this long without a position (a long stop with the dash link down) the section is forgotten. */
         const val maxPauseSeconds = 600.0
+        /** Riding this much farther from the end than the closest the rider got to it: out by another road (m). */
+        const val leavingMeters = 400.0
+        /** Past the end's line counts within this distance to either side of the section's axis (m). */
+        const val passedAsideMeters = 400.0
         /** An average camera this close to the section's end is the one that closes it (m). */
         const val endCameraMeters = 150.0
         /** Averages are only shown after this many seconds. */

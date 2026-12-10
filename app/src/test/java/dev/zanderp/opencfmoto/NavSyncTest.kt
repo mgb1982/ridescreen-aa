@@ -11,6 +11,7 @@ class NavSyncTest {
         override fun adoptStart(place: String, route: Int?) { seen += "start $place $route" }
         override fun adoptRoute(route: Int) { seen += "route $route" }
         override fun adoptFinish() { seen += "finish" }
+        override fun startOwn(place: String) { seen += "own $place" }
     }
 
     @Test fun destinationPickedOnThePhoneReachesTheDash() {
@@ -58,10 +59,21 @@ class NavSyncTest {
             override fun adoptStart(place: String, route: Int?) = throw IllegalStateException()
             override fun adoptRoute(route: Int) = throw IllegalStateException()
             override fun adoptFinish() = throw IllegalStateException()
+            override fun startOwn(place: String) = throw IllegalStateException()
         }
         val phone = Map(false); val other = Map(true)
         sync.join(broken); sync.join(other)
         sync.started(phone, "x", 1)
         assertEquals(listOf("start x 1"), other.seen)
+    }
+
+    @Test fun aDestinationFromTheHomeScreenGoesToTheDashMap() {
+        val sync = NavSync<String, Int>()
+        assertFalse(sync.request("x"))
+        val phone = Map(false); val dash = Map(true)
+        sync.join(phone); sync.join(dash)
+        assertTrue(sync.request("Camp Nou"))
+        assertEquals(listOf("own Camp Nou"), dash.seen)
+        assertTrue(phone.seen.isEmpty())
     }
 }

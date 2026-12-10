@@ -67,6 +67,104 @@ class HudViewActivity : AppCompatActivity() {
     private var gpxPreview = false
     private var gpxUi: GpxDashUi? = null
     private var boundSessionKey: String? = null
+
+    // The real dash view: with the own map on the bike, a copy of the picture the dash is getting (not a second map).
+    private var mirrorOn = false
+    private var mirrorImage: ImageView? = null
+    private var mirrorFront: android.graphics.Bitmap? = null
+    private var mirrorBack: android.graphics.Bitmap? = null
+    private var mirrorBusy = false
+    private val mirrorTick = object : Runnable {
+        override fun run() {
+            if (!mirrorOn || isFinishing) return
+            val live = VideoPipeline.liveMap
+            if (live == null) { refreshMode(false); return }   // the map left the dash: back to the preview
+            val target = mirrorBack
+            if (target != null && !mirrorBusy) {
+                mirrorBusy = true
+                live.snapshotDash(target) { ok ->
+                    mirrorBusy = false
+                    if (ok && mirrorOn) {
+                        mirrorImage?.setImageBitmap(target)
+                        mirrorBack = mirrorFront
+                        mirrorFront = target
+                    }
+                }
+            }
+            gpxHost.postDelayed(this, 250L)
+        }
+    }
+
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    private fun startDashMirror() {
+        val live = VideoPipeline.liveMap ?: return
+        if (mirrorOn) return
+        stopGpxPreview()
+        mirrorOn = true
+        val w = live.pictureWidth.coerceAtLeast(2)
+        val h = live.pictureHeight.coerceAtLeast(2)
+        mirrorFront = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+        mirrorBack = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+        val d = resources.displayMetrics.density
+        val column = android.widget.LinearLayout(this).apply { orientation = android.widget.LinearLayout.VERTICAL }
+        val field = android.widget.EditText(this).apply {
+            setHint(R.string.main_type_place)
+            setSingleLine()
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+            setOnEditorActionListener { v, actionId, _ ->
+                if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) {
+                    val q = v.text?.toString().orEmpty()
+                    (getSystemService(INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)?.hideSoftInputFromWindow(v.windowToken, 0)
+                    v.text = ""
+                    DashDestination.pick(this@HudViewActivity, q)
+                    true
+                } else false
+            }
+        }
+        column.addView(field, android.widget.LinearLayout.LayoutParams(-1, -2).apply { setMargins((12 * d).toInt(), (4 * d).toInt(), (12 * d).toInt(), (8 * d).toInt()) })
+        val image = ImageView(this).apply {
+            adjustViewBounds = true
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setBackgroundColor(android.graphics.Color.BLACK)
+            // A touch on the copy is a touch on the dash map, at the same place of the picture.
+            setOnTouchListener { v, e ->
+                val action = when (e.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> 0
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> 1
+                    MotionEvent.ACTION_MOVE -> 2
+                    else -> -1
+                }
+                if (action >= 0 && v.width > 0 && v.height > 0) {
+                    GpxSession.dispatchTouch(action, (e.x / v.width * w).toInt().coerceIn(0, w - 1), (e.y / v.height * h).toInt().coerceIn(0, h - 1))
+                }
+                true
+            }
+        }
+        mirrorImage = image
+        column.addView(image, android.widget.LinearLayout.LayoutParams(-1, -2))
+        gpxHost.removeAllViews()
+        gpxHost.addView(column, FrameLayout.LayoutParams(-1, -2))
+        surface.visibility = View.GONE
+        gpxHost.visibility = View.VISIBLE
+        hint.visibility = View.GONE
+        showOfflinePreview(false)
+        controlsPanel.visibility = View.GONE
+        findViewById<View>(R.id.hud_topbar).visibility = if (fullscreen) View.GONE else View.VISIBLE
+        titleView.setText(R.string.cuadro_title)
+        LogBus.log("[HUD] dash view: copy of the picture on the dash (${w}x$h)")
+        gpxHost.post(mirrorTick)
+    }
+
+    private fun stopDashMirror() {
+        if (!mirrorOn) return
+        mirrorOn = false
+        gpxHost.removeCallbacks(mirrorTick)
+        mirrorImage = null
+        mirrorFront = null
+        mirrorBack = null
+        gpxHost.removeAllViews()
+        gpxHost.visibility = View.GONE
+    }
     private lateinit var insetsController: WindowInsetsControllerCompat
     /** Key of the offline preview being drawn or shown; a result for another key is stale and dropped. */
     private var offlineKey: String? = null
@@ -254,6 +352,7 @@ class HudViewActivity : AppCompatActivity() {
     }
 
     override fun onPause() {
+        stopDashMirror()
         if (isFinishing) stopGpxPreview()
         super.onPause()
     }
@@ -279,8 +378,14 @@ class HudViewActivity : AppCompatActivity() {
                 key != boundSessionKey
             intent.removeExtra(EXTRA_FORCE_RELOAD)
             showOfflinePreview(false)
-            startGpxPreview(reload = needReload)
+            if (VideoPipeline.liveMap != null) {
+                startDashMirror()   // the map is on the dash: show that very picture
+            } else {
+                stopDashMirror()
+                startGpxPreview(reload = needReload)
+            }
         } else {
+            stopDashMirror()
             stopGpxPreview()
             val live = AaVideoBridge.pipeline != null
             val offline = CuadroLogic.showOfflinePreview(live, mapPreviewActive = false)

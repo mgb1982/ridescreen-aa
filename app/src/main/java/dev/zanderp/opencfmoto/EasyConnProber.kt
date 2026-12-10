@@ -1001,6 +1001,7 @@ class EasyConnProber(
                 // request open and keep asking for a picture; a late answer is a hiccup, no answer is a cut.
                 if (frame == null && vp != null) {
                     log("[$tag] REQ_RV_DATA_NEXT(114): no picture in 1.5 s — holding the request · main thread: ${PullWait.mainThreadNow()}")
+                    if (GpxSession.active) AndroidAutoService.mapPictureMissing()
                     val t0 = System.currentTimeMillis()
                     while (frame == null && PullWait.keepWaiting(System.currentTimeMillis() - t0)) {
                         vp.kickIdleFrame()

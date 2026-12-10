@@ -608,6 +608,7 @@ class VideoPipeline(
             }
             pres.show()
             presentation = pres
+            liveMap = this
             // Screen + FGS wake so phone sleep / background doesn't stall VirtualDisplay.
             AppHttp.ensureCellularUplink()
             AndroidAutoService.setGpxScreenWake(context, true)
@@ -846,6 +847,25 @@ class VideoPipeline(
         } catch (_: Exception) {}
     }
 
+    /** Size of the picture sent to the dash. */
+    val pictureWidth: Int get() = width
+    val pictureHeight: Int get() = height
+
+    /**
+     * Copies what the dash is being shown right now into [into] (the phone's "dash view"). The window's own pixels
+     * first; when the system will not give them, the views drawn again. Main thread; [done] too.
+     */
+    fun snapshotDash(into: android.graphics.Bitmap, done: (Boolean) -> Unit) {
+        val window = presentation?.window
+        if (window == null) { done(false); return }
+        fun redraw() = try { window.decorView.draw(android.graphics.Canvas(into)); done(true) } catch (_: Throwable) { done(false) }
+        try {
+            android.view.PixelCopy.request(window, into, { r -> if (r == android.view.PixelCopy.SUCCESS) done(true) else redraw() }, main)
+        } catch (_: Throwable) {
+            redraw()
+        }
+    }
+
     /** Called by the data socket on each REQ_RV_DATA_NEXT(114). Returns one access unit. */
     fun pollFrame(timeoutMs: Long): ByteArray? {
         lastPullMs = System.currentTimeMillis()
@@ -972,6 +992,7 @@ class VideoPipeline(
             gpxDashUi = null
             try { presentation?.dismiss() } catch (_: Exception) {}
             presentation = null
+            if (liveMap === this) liveMap = null
             try { virtualDisplay?.release() } catch (_: Exception) {}
             virtualDisplay = null
         }
@@ -985,6 +1006,9 @@ class VideoPipeline(
     }
 
     companion object {
+        /** The pipeline whose own map is on the dash now, for the phone's dash view; null with none. */
+        @Volatile var liveMap: VideoPipeline? = null
+            private set
         /**
          * Logical width (dp) we render the own-content dash at, regardless of the bike's pixel
          * resolution. Smaller = bigger chrome. 900dp keeps HUD controls readable without the FAB /
