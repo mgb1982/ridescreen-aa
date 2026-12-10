@@ -3,31 +3,41 @@
     <!-- Visual test "verde mate" (matte green + gold, Archivo). Was: a dark "cockpit" theme with a CFMoto-orange accent. Dark is intentional: this runs on a
          bike in daylight/handlebar context and mirrors a commercial head-unit look. -->
     <style name="Base.Theme.OpenCfMoto" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/brand_orange</item>
-        <item name="colorOnPrimary">@color/on_brand</item>
-        <item name="colorPrimaryContainer">@color/brand_orange_dark</item>
-        <item name="colorOnPrimaryContainer">@color/on_brand</item>
+        <!-- The standard pair (matte green + gold): what a screen gets when no overlay of themes_ride.xml is applied. -->
+        <item name="rsGround">@color/bg</item>
+        <item name="rsSurface">@color/surface</item>
+        <item name="rsSurfaceHigh">@color/surface_high</item>
+        <item name="rsOutline">@color/outline</item>
+        <item name="rsGlow">#FF2A3A30</item>
+        <item name="rsAccent">@color/brand_orange</item>
+        <item name="rsAccentDark">@color/brand_orange_dark</item>
+        <item name="rsOnAccent">@color/on_brand</item>
+        <item name="rsDanger">@color/status_error</item>
+        <item name="colorPrimary">?attr/rsAccent</item>
+        <item name="colorOnPrimary">?attr/rsOnAccent</item>
+        <item name="colorPrimaryContainer">?attr/rsAccentDark</item>
+        <item name="colorOnPrimaryContainer">?attr/rsOnAccent</item>
 
-        <item name="android:colorBackground">@color/bg</item>
-        <item name="colorSurface">@color/surface</item>
-        <item name="colorSurfaceVariant">@color/surface_high</item>
+        <item name="android:colorBackground">?attr/rsGround</item>
+        <item name="colorSurface">?attr/rsSurface</item>
+        <item name="colorSurfaceVariant">?attr/rsSurfaceHigh</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="colorOutline">@color/outline</item>
-        <item name="colorOutlineVariant">@color/outline</item>
-        <item name="colorSecondary">@color/brand_gold</item>
-        <item name="colorOnSecondary">@color/on_brand</item>
-        <item name="colorSecondaryContainer">@color/surface_high</item>
+        <item name="colorOutline">?attr/rsOutline</item>
+        <item name="colorOutlineVariant">?attr/rsOutline</item>
+        <item name="colorSecondary">?attr/rsAccent</item>
+        <item name="colorOnSecondary">?attr/rsOnAccent</item>
+        <item name="colorSecondaryContainer">?attr/rsSurfaceHigh</item>
         <item name="colorOnSecondaryContainer">@color/text_primary</item>
-        <item name="colorTertiary">@color/brand_gold</item>
-        <item name="colorOnTertiary">@color/on_brand</item>
-        <item name="colorTertiaryContainer">@color/surface_high</item>
+        <item name="colorTertiary">?attr/rsAccent</item>
+        <item name="colorOnTertiary">?attr/rsOnAccent</item>
+        <item name="colorTertiaryContainer">?attr/rsSurfaceHigh</item>
         <item name="colorOnTertiaryContainer">@color/text_primary</item>
-        <item name="colorSurfaceContainerLowest">@color/bg</item>
-        <item name="colorSurfaceContainerLow">@color/surface</item>
-        <item name="colorSurfaceContainer">@color/surface</item>
-        <item name="colorSurfaceContainerHigh">@color/surface_high</item>
-        <item name="colorSurfaceContainerHighest">@color/surface_high</item>
+        <item name="colorSurfaceContainerLowest">?attr/rsGround</item>
+        <item name="colorSurfaceContainerLow">?attr/rsSurface</item>
+        <item name="colorSurfaceContainer">?attr/rsSurface</item>
+        <item name="colorSurfaceContainerHigh">?attr/rsSurfaceHigh</item>
+        <item name="colorSurfaceContainerHighest">?attr/rsSurfaceHigh</item>
         <item name="elevationOverlayEnabled">false</item>
 
         <!-- Archivo everywhere; Archivo Black for headline numbers and titles (TextAppearance.Ocm.Display). -->
@@ -48,8 +58,8 @@
         <item name="textAppearanceLabelMedium">@style/TextAppearance.Ocm.LabelMedium</item>
         <item name="textAppearanceLabelSmall">@style/TextAppearance.Ocm.LabelSmall</item>
 
-        <item name="android:statusBarColor">@color/bg</item>
-        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:statusBarColor">?attr/rsGround</item>
+        <item name="android:navigationBarColor">?attr/rsGround</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
@@ -221,7 +231,7 @@
         <item name="autoSizeMinTextSize">11sp</item>
         <item name="autoSizeMaxTextSize">15sp</item>
         <item name="autoSizeStepGranularity">1sp</item>
-        <item name="backgroundTint">@color/surface</item>
+        <item name="backgroundTint">?attr/rsSurface</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="iconGravity">textStart</item>
         <item name="iconTint">@color/text_primary</item>
@@ -252,9 +262,9 @@
 
     <style name="Card.OpenCfMoto" parent="Widget.Material3.CardView.Elevated">
         <item name="cardCornerRadius">22dp</item>
-        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardBackgroundColor">?attr/rsSurface</item>
         <item name="cardElevation">0dp</item>
-        <item name="strokeColor">@color/outline</item>
+        <item name="strokeColor">?attr/rsOutline</item>
         <item name="strokeWidth">1dp</item>
         <item name="contentPadding">20dp</item>
     </style>

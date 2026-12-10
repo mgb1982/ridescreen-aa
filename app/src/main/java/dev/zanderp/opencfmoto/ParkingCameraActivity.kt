@@ -50,7 +50,7 @@ class ParkingCameraActivity : AppCompatActivity() {
             background = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.OVAL
                 setColor(Color.WHITE)
-                setStroke((5 * dp).toInt(), ContextCompat.getColor(this@ParkingCameraActivity, R.color.brand_gold))
+                setStroke((5 * dp).toInt(), RideColors.of(this@ParkingCameraActivity, R.color.brand_gold))
             }
             setOnClickListener { shoot() }
         }

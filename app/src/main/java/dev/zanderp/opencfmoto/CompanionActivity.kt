@@ -208,7 +208,7 @@ class CompanionActivity : AppCompatActivity() {
 
     // ── tiny view helpers (same look as the other programmatic screens)
 
-    private fun color(id: Int) = ContextCompat.getColor(this, id)
+    private fun color(id: Int) = RideColors.of(this, id)
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun toast(s: String) = android.widget.Toast.makeText(this, s, android.widget.Toast.LENGTH_SHORT).show()
     private fun title(s: String) = TextView(this).apply { text = s; textSize = 24f; setTextColor(color(R.color.text_primary)); typeface = android.graphics.Typeface.DEFAULT_BOLD }

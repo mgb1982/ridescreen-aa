@@ -58,7 +58,7 @@ abstract class HubActivity : AppCompatActivity() {
         enableEdgeToEdge()
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(ContextCompat.getColor(this@HubActivity, R.color.bg))
+            setBackgroundColor(RideColors.of(this@HubActivity, R.color.bg))
         }
         val scroll = ScrollView(this).apply { isFillViewport = false }
         list = LinearLayout(this).apply {
@@ -145,6 +145,6 @@ abstract class HubActivity : AppCompatActivity() {
     }
 
     protected fun clean(resId: Int) = HubEntries.cleanTitle(getString(resId))
-    private fun color(id: Int) = ContextCompat.getColor(this, id)
+    private fun color(id: Int) = RideColors.of(this, id)
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 }

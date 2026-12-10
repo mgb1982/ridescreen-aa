@@ -282,7 +282,7 @@ class GroupRideActivity : AppCompatActivity() {
 
     private fun showOutIssue(issue: GroupIssue) {
         busyView.setText(issueText(issue))
-        busyView.setTextColor(getColor(R.color.status_error))
+        busyView.setTextColor(RideColors.of(this, R.color.status_error))
         busyView.visibility = View.VISIBLE
         for (b in listOf(createBtn, joinBtn, scanBtn)) b.isEnabled = true
     }
@@ -411,7 +411,7 @@ class GroupRideActivity : AppCompatActivity() {
             .setNegativeButton(android.R.string.cancel, null).create()
         fun option(text: Int, chosen: Boolean, action: () -> Unit) = box.addView(TextView(this).apply {
             setText(text); textSize = 16f; setPadding(0, dp(14), 0, dp(14))
-            setTextColor(getColor(if (chosen) R.color.brand_gold else R.color.text_primary))
+            setTextColor(RideColors.of(this@GroupRideActivity, if (chosen) R.color.brand_gold else R.color.text_primary))
             isClickable = true
             setOnClickListener { dialog.dismiss(); action() }
         })

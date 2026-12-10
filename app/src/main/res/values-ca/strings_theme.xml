@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Colors</string>
+    <string name="theme_entry">Colors de l’app</string>
+    <string name="theme_preview">Així es veurà</string>
+    <string name="theme_preview_ready">A punt per connectar</string>
+    <string name="theme_preview_connect">Connecta</string>
+    <string name="theme_presets">Combinacions</string>
+    <string name="theme_custom">Els colors de la meva moto</string>
+    <string name="theme_body">Carrosseria</string>
+    <string name="theme_accent">Detalls</string>
+    <string name="theme_apply">Aplica</string>
+    <string name="theme_body_green">Verd mat</string>
+    <string name="theme_body_black">Negre</string>
+    <string name="theme_body_blue">Blau nit</string>
+    <string name="theme_body_grey">Gris ciment</string>
+    <string name="theme_body_burgundy">Bordeus</string>
+    <string name="theme_accent_gold">Or</string>
+    <string name="theme_accent_red">Vermell</string>
+    <string name="theme_accent_orange">Taronja</string>
+    <string name="theme_accent_lime">Llima</string>
+    <string name="theme_accent_silver">Plata</string>
+</resources>

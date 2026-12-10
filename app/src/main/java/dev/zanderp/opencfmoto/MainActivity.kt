@@ -1379,7 +1379,7 @@ class MainActivity : AppCompatActivity() {
             val split = t.lastIndexOf(' ').takeIf { it > 0 } ?: t.length
             text = android.text.SpannableString(t).apply {
                 setSpan(
-                    android.text.style.ForegroundColorSpan(ContextCompat.getColor(this@MainActivity, R.color.brand_gold)),
+                    android.text.style.ForegroundColorSpan(RideColors.of(this@MainActivity, R.color.brand_gold)),
                     split, t.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
                 )
             }
@@ -1550,7 +1550,7 @@ class MainActivity : AppCompatActivity() {
         buildTile(R.id.btn_traffic_lights, R.drawable.ic_line_traffic, 0xFFE05A5A.toInt(), getString(R.string.home_tile_tl))
         buildTile(R.id.btn_live, R.drawable.ic_line_live, 0xFF5FD07A.toInt(), getString(R.string.home_tile_live))
         buildTile(R.id.btn_help, R.drawable.ic_line_help, 0xFFA98BE0.toInt(), getString(R.string.home_tile_help), getString(R.string.home_tile_help_sub))
-        buildTile(R.id.btn_park_photo, R.drawable.ic_line_camera, 0xFFD1A955.toInt(), getString(R.string.home_big_park), getString(R.string.home_big_park_sub), big = true)
+        buildTile(R.id.btn_park_photo, R.drawable.ic_line_camera, RideColors.of(this, R.color.brand_gold), getString(R.string.home_big_park), getString(R.string.home_big_park_sub), big = true)
         buildTile(R.id.btn_controls, R.drawable.ic_line_pad, 0xFF5B8DEF.toInt(), getString(R.string.home_big_pad), getString(R.string.home_big_controls_sub), big = true)
         buildTile(R.id.btn_hud_view, R.drawable.ic_line_dash, 0xFF4FB6A6.toInt(), getString(R.string.cuadro_title), getString(R.string.home_big_hud_sub), big = true)
         buildTile(R.id.btn_trip, R.drawable.ic_line_watch, 0xFF5FD07A.toInt(), getString(R.string.home_big_trip), getString(R.string.home_big_trip_sub), big = true)
@@ -2044,7 +2044,7 @@ class MainActivity : AppCompatActivity() {
         }
         val color = when (phase) {
             Phase.STREAMING, Phase.MIRRORING -> ContextCompat.getColor(this, R.color.status_live)
-            Phase.ERROR -> ContextCompat.getColor(this, R.color.status_error)
+            Phase.ERROR -> RideColors.of(this, R.color.status_error)
             else -> if (phase.busy) ContextCompat.getColor(this, R.color.status_busy)
                     else ContextCompat.getColor(this, R.color.status_idle)
         }

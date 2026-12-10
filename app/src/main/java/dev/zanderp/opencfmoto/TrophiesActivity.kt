@@ -32,7 +32,7 @@ class TrophiesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val scroll = ScrollView(this).apply { setBackgroundColor(ContextCompat.getColor(context, R.color.bg)) }
+        val scroll = ScrollView(this).apply { setBackgroundColor(RideColors.of(context, R.color.bg)) }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(12), dp(20), dp(24))
@@ -89,12 +89,12 @@ class TrophiesActivity : AppCompatActivity() {
     }
 
     private fun card(t: Trophies.Trophy): MaterialCardView {
-        val gold = ContextCompat.getColor(this, R.color.brand_gold)
+        val gold = RideColors.of(this, R.color.brand_gold)
         val card = MaterialCardView(this).apply {
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                 .apply { topMargin = dp(10) }
             radius = dp(18).toFloat()
-            setCardBackgroundColor(ContextCompat.getColor(context, R.color.surface))
+            setCardBackgroundColor(RideColors.of(context, R.color.surface))
             setContentPadding(dp(14), dp(12), dp(14), dp(12))
             if (t.unlocked) {
                 strokeColor = gold

@@ -101,7 +101,7 @@ object DashPackUi {
                 setPadding(dp(12), dp(4), dp(12), dp(4))
                 background = GradientDrawable().apply {
                     cornerRadius = dp(12).toFloat()
-                    setColor(ContextCompat.getColor(ctx, if (selected) R.color.surface_high else R.color.surface))
+                    setColor(RideColors.of(ctx, if (selected) R.color.surface_high else R.color.surface))
                 }
                 isClickable = true
                 setOnClickListener {
@@ -114,7 +114,7 @@ object DashPackUi {
                 }
             }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
         }
-        val offColor = ContextCompat.getColor(ctx, R.color.surface_high)
+        val offColor = RideColors.of(ctx, R.color.surface_high)
         fun button(label: Int, click: () -> Unit) = MaterialButton(ctx).apply {
             setText(label); isAllCaps = false
             backgroundTintList = ColorStateList.valueOf(offColor)

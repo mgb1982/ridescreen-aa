@@ -23,7 +23,7 @@ object BottomNav {
             NavTab.BIKE to Triple(R.id.nav_bike, R.id.nav_bike_icon, R.id.nav_bike_label),
             NavTab.SETTINGS to Triple(R.id.nav_settings, R.id.nav_settings_icon, R.id.nav_settings_label),
         )
-        val on = ContextCompat.getColor(activity, R.color.brand_gold)
+        val on = RideColors.of(activity, R.color.brand_gold)
         val off = ContextCompat.getColor(activity, R.color.text_secondary)
         for ((tab, v) in ids) {
             val box = activity.findViewById<android.view.View?>(v.first) ?: continue

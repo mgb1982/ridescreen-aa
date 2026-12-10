@@ -227,10 +227,10 @@ class TripsListActivity : AppCompatActivity() {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
             ).apply { topMargin = dp(10) }
             radius = dp(18).toFloat()
-            setCardBackgroundColor(ContextCompat.getColor(this@TripsListActivity, R.color.surface))
+            setCardBackgroundColor(RideColors.of(this@TripsListActivity, R.color.surface))
             if (trip.id in selectedForMerge) {
                 strokeWidth = dp(2)
-                strokeColor = ContextCompat.getColor(this@TripsListActivity, R.color.brand_orange)
+                strokeColor = RideColors.of(this@TripsListActivity, R.color.brand_orange)
             }
             setContentPadding(dp(16), dp(14), dp(16), dp(14))
             isClickable = true
@@ -261,7 +261,7 @@ class TripsListActivity : AppCompatActivity() {
                         outline.setRoundRect(0, 0, view.width, view.height, dp(12).toFloat())
                     }
                 }
-                setBackgroundColor(ContextCompat.getColor(this@TripsListActivity, R.color.surface_high))
+                setBackgroundColor(RideColors.of(this@TripsListActivity, R.color.surface_high))
             }
             preview.post {
                 val w = preview.width.coerceAtLeast(dp(240))
@@ -270,10 +270,10 @@ class TripsListActivity : AppCompatActivity() {
                         trip = trip,
                         widthPx = w,
                         heightPx = thumbH,
-                        strokeColor = ContextCompat.getColor(this, R.color.brand_orange),
-                        bgColor = ContextCompat.getColor(this, R.color.surface_high),
+                        strokeColor = RideColors.of(this, R.color.brand_orange),
+                        bgColor = RideColors.of(this, R.color.surface_high),
                         startColor = ContextCompat.getColor(this, R.color.status_live),
-                        endColor = ContextCompat.getColor(this, R.color.status_error),
+                        endColor = RideColors.of(this, R.color.status_error),
                     ),
                 )
             }
@@ -283,7 +283,7 @@ class TripsListActivity : AppCompatActivity() {
         TripNames.cached(this, trip)?.let { name ->
             col.addView(TextView(this).apply {
                 text = name
-                setTextColor(ContextCompat.getColor(this@TripsListActivity, R.color.brand_orange))
+                setTextColor(RideColors.of(this@TripsListActivity, R.color.brand_orange))
                 textSize = 13f
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
@@ -373,15 +373,15 @@ class TripsListActivity : AppCompatActivity() {
                     }, parent.indexOfChild(videoBtn), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(140)).apply { topMargin = dp(6) })
                 }
                 videoBtn.text = getString(R.string.tv_button_made, made)
-                videoBtn.strokeColor = android.content.res.ColorStateList.valueOf(ContextCompat.getColor(this, R.color.brand_gold))
-                videoBtn.setTextColor(ContextCompat.getColor(this, R.color.brand_gold))
+                videoBtn.strokeColor = android.content.res.ColorStateList.valueOf(RideColors.of(this, R.color.brand_gold))
+                videoBtn.setTextColor(RideColors.of(this, R.color.brand_gold))
             }
             else if (TripVideo.hasVideoAccess(this)) {
                 val n = TripVideo.quickClipCount(this, trip)
                 if (n > 0) runOnUiThread {
                     videoBtn.text = resources.getQuantityString(R.plurals.tv_button_clips, n, n)
-                    videoBtn.strokeColor = android.content.res.ColorStateList.valueOf(ContextCompat.getColor(this, R.color.brand_gold))
-                    videoBtn.setTextColor(ContextCompat.getColor(this, R.color.brand_gold))
+                    videoBtn.strokeColor = android.content.res.ColorStateList.valueOf(RideColors.of(this, R.color.brand_gold))
+                    videoBtn.setTextColor(RideColors.of(this, R.color.brand_gold))
                 }
             }
         }

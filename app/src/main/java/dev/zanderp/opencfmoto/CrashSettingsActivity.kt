@@ -294,7 +294,7 @@ class CrashSettingsActivity : AppCompatActivity() {
             setOnClickListener { onClick() }
         }
 
-    private fun color(id: Int) = ContextCompat.getColor(this, id)
+    private fun color(id: Int) = RideColors.of(this, id)
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     companion object {

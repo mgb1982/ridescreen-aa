@@ -373,7 +373,7 @@ class MaintenanceActivity : AppCompatActivity() {
 
     private fun lp() = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
-    private fun color(id: Int) = ContextCompat.getColor(this, id)
+    private fun color(id: Int) = RideColors.of(this, id)
 
     companion object {
         fun start(ctx: Context) = ctx.startActivity(Intent(ctx, MaintenanceActivity::class.java))

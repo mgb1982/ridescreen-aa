@@ -4,7 +4,7 @@
     android:id="@+id/trips_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="?attr/rsGround"
     android:orientation="vertical">
 
     <LinearLayout
@@ -21,7 +21,7 @@
             android:layout_height="26dp"
             android:contentDescription="@string/trips_trips"
             android:src="@drawable/ic_speed"
-            android:tint="@color/brand_orange" />
+            android:tint="?attr/rsAccent" />
 
         <TextView
             android:layout_width="0dp"
@@ -231,9 +231,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:text="@string/trips_today"
-        android:textColor="@color/brand_orange"
+        android:textColor="?attr/rsAccent"
         android:visibility="gone"
-        app:rippleColor="@color/brand_orange" />
+        app:rippleColor="?attr/rsAccent" />
 
     <TextView
         android:id="@+id/trips_empty"

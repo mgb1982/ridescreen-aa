@@ -49,7 +49,7 @@ class DashEditorActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         web = WebView(this).apply {
-            setBackgroundColor(ContextCompat.getColor(context, R.color.bg))
+            setBackgroundColor(RideColors.of(context, R.color.bg))
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.allowFileAccess = false

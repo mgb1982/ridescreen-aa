@@ -426,9 +426,9 @@ class GpxActivity : AppCompatActivity() {
 
     /** Paint the segment matching [selected] in brand orange; the rest stay neutral. */
     private fun <T> highlight(selected: T, vararg pairs: Pair<Int, T>) {
-        val onColor = ContextCompat.getColor(this, R.color.brand_orange)
-        val onText = ContextCompat.getColor(this, R.color.on_brand)
-        val offColor = ContextCompat.getColor(this, R.color.surface_high)
+        val onColor = RideColors.of(this, R.color.brand_orange)
+        val onText = RideColors.of(this, R.color.on_brand)
+        val offColor = RideColors.of(this, R.color.surface_high)
         val offText = ContextCompat.getColor(this, R.color.text_primary)
         for ((id, value) in pairs) {
             val btn = findViewById<MaterialButton>(id)
@@ -1073,7 +1073,7 @@ class GpxActivity : AppCompatActivity() {
         row.background = android.graphics.drawable.GradientDrawable().apply {
             cornerRadius = 10 * d
             setColor(0x33D1A955)
-            setStroke((2 * d).toInt(), ContextCompat.getColor(this@GpxActivity, R.color.brand_gold))
+            setStroke((2 * d).toInt(), RideColors.of(this@GpxActivity, R.color.brand_gold))
         }
         selectedResultRow = row
     }

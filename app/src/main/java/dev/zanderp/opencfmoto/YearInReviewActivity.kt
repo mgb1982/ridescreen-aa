@@ -112,7 +112,7 @@ class YearInReviewActivity : AppCompatActivity() {
         progress.removeAllViews()
         for (i in cards.indices) {
             progress.addView(View(this).apply {
-                setBackgroundColor(if (i <= index) ContextCompat.getColor(this@YearInReviewActivity, R.color.brand_orange)
+                setBackgroundColor(if (i <= index) RideColors.of(this@YearInReviewActivity, R.color.brand_orange)
                     else Color.parseColor("#3A463E"))
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { marginEnd = dp(3) })
         }
@@ -134,7 +134,7 @@ class YearInReviewActivity : AppCompatActivity() {
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(300)).apply { topMargin = dp(16) })
         } else {
             col.addView(text(c.emoji, 64f, Color.WHITE).apply { (layoutParams as LinearLayout.LayoutParams).topMargin = dp(24) })
-            if (c.big.isNotBlank()) col.addView(text(c.big, 54f, ContextCompat.getColor(this, R.color.brand_orange), R.font.archivo_black))
+            if (c.big.isNotBlank()) col.addView(text(c.big, 54f, RideColors.of(this, R.color.brand_orange), R.font.archivo_black))
         }
         col.addView(text(c.label.uppercase(Locale.getDefault()), 15f, Color.parseColor("#F1F4EC")).apply { letterSpacing = 0.1f })
         if (c.sub.isNotBlank()) col.addView(text(c.sub, 15f, Color.parseColor("#AEBAAA")))

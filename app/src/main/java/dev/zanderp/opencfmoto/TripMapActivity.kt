@@ -204,7 +204,7 @@ class TripMapActivity : AppCompatActivity() {
         val marker = playbackMarker ?: Marker(map).also {
             it.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
             it.title = getString(R.string.trip_replay_marker)
-            it.icon?.setTint(ContextCompat.getColor(this, R.color.brand_gold))
+            it.icon?.setTint(RideColors.of(this, R.color.brand_gold))
             playbackMarker = it
             map.overlays.add(it)
         }
@@ -428,7 +428,7 @@ class TripMapActivity : AppCompatActivity() {
     /** Routes of the "all rides" map. With no selection this draws exactly as before. */
     private fun drawRoutes() {
         map.overlays.clear()
-        val gold = ContextCompat.getColor(this, R.color.brand_orange)
+        val gold = RideColors.of(this, R.color.brand_orange)
         val sel = selectedRoute
         if (sel < 0) {
             routeLines.forEach { map.overlays.add(casing(it)) } // all casings first so lines sit on top
@@ -503,7 +503,7 @@ class TripMapActivity : AppCompatActivity() {
             setPadding((16 * d).toInt(), (10 * d).toInt(), (10 * d).toInt(), (10 * d).toInt())
             background = android.graphics.drawable.GradientDrawable().apply {
                 cornerRadius = 24 * d
-                setColor(ContextCompat.getColor(this@TripMapActivity, R.color.surface))
+                setColor(RideColors.of(this@TripMapActivity, R.color.surface))
             }
             elevation = 6 * d
             visibility = View.GONE
