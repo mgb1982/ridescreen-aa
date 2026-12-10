@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Sem foto</string>
     <string name="grp_profile_note">A tua alcunha e a tua foto são enviadas aos membros deste grupo e apagadas quando a saída termina.</string>
     <string name="grp_profile_later">Guardado neste telemóvel. Os outros vão ver assim que o servidor o permitir.</string>
+    <string name="grp_consent_profile">A tua alcunha e, se a escolheres, a tua foto são enviadas aos outros membros do grupo. São apagadas quando a saída termina ou quando sais do grupo.</string>
 </resources>

@@ -76,4 +76,5 @@
     <string name="grp_profile_photo_none">No photo</string>
     <string name="grp_profile_note">Your nickname and photo are sent to the members of this group and deleted when the ride ends.</string>
     <string name="grp_profile_later">Saved on this phone. The others will see it as soon as the server allows it.</string>
+    <string name="grp_consent_profile">Your nickname and, if you choose one, your photo are sent to the other members of the group. They are deleted when the ride ends or when you leave the group.</string>
 </resources>

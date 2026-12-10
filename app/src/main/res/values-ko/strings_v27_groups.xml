@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">사진 없음</string>
     <string name="grp_profile_note">닉네임과 사진은 이 그룹 멤버에게 전송되며 라이딩이 끝나면 삭제됩니다.</string>
     <string name="grp_profile_later">이 휴대폰에 저장되었습니다. 서버가 허용하는 즉시 다른 사람에게 표시됩니다.</string>
+    <string name="grp_consent_profile">닉네임과, 선택한 경우 사진이 그룹의 다른 멤버에게 전송됩니다. 라이딩이 끝나거나 그룹에서 나가면 삭제됩니다.</string>
 </resources>

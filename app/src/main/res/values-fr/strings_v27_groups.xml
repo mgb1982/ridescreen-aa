@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Sans photo</string>
     <string name="grp_profile_note">Ton pseudo et ta photo sont envoyés aux membres de ce groupe et supprimés à la fin de la sortie.</string>
     <string name="grp_profile_later">Enregistré sur ce téléphone. Les autres le verront dès que le serveur le permettra.</string>
+    <string name="grp_consent_profile">Ton pseudo et, si tu en choisis une, ta photo sont envoyés aux autres membres du groupe. Ils sont supprimés à la fin de la sortie ou quand tu quittes le groupe.</string>
 </resources>

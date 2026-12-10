@@ -94,8 +94,12 @@ object GroupProfile {
     private const val KEY_SOURCE = "photo_source"
     private const val FILE = "group_avatar.jpg"
 
+    /**
+     * No photo until the rider picks one: the privacy text says the photo is sent "only if you choose it". The choice
+     * is remembered for the next rides.
+     */
     fun source(ctx: Context): GroupPhotoSource =
-        runCatching { GroupPhotoSource.valueOf(prefs(ctx).getString(KEY_SOURCE, null) ?: "BIKE") }.getOrDefault(GroupPhotoSource.BIKE)
+        runCatching { GroupPhotoSource.valueOf(prefs(ctx).getString(KEY_SOURCE, null) ?: "NONE") }.getOrDefault(GroupPhotoSource.NONE)
 
     fun setSource(ctx: Context, s: GroupPhotoSource) = prefs(ctx).edit().putString(KEY_SOURCE, s.name).apply()
 

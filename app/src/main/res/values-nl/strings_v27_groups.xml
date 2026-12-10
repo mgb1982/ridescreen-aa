@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Geen foto</string>
     <string name="grp_profile_note">Je bijnaam en foto worden naar de leden van deze groep gestuurd en na de rit verwijderd.</string>
     <string name="grp_profile_later">Opgeslagen op deze telefoon. De anderen zien het zodra de server het toelaat.</string>
+    <string name="grp_consent_profile">Je bijnaam en, als je er een kiest, je foto worden naar de andere leden van de groep gestuurd. Ze worden verwijderd wanneer de rit eindigt of wanneer je de groep verlaat.</string>
 </resources>

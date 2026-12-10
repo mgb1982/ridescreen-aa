@@ -75,4 +75,5 @@
     <string name="grp_profile_photo_none">Bez fotky</string>
     <string name="grp_profile_note">Tvoje přezdívka a fotka se odešlou členům této skupiny a po skončení vyjížďky se smažou.</string>
     <string name="grp_profile_later">Uloženo v tomto telefonu. Ostatní to uvidí, jakmile to server umožní.</string>
+    <string name="grp_consent_profile">Tvoje přezdívka a, pokud si ji vybereš, tvoje fotka se odešlou ostatním členům skupiny. Smažou se, když vyjížďka skončí nebo když skupinu opustíš.</string>
 </resources>
