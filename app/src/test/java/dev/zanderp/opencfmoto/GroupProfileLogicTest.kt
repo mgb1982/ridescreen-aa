@@ -64,4 +64,19 @@ class GroupProfileLogicTest {
         assertTrue(GroupKeepAlive.takesFix(newIsGps = false, oldIsGps = true, oldAgeMs = 25_000))
         assertTrue(GroupKeepAlive.takesFix(newIsGps = false, oldIsGps = false, oldAgeMs = 1_000))
     }
+
+    @Test fun stopsWhenTheGroupHasNoProfileChangesLeft() {
+        assertEquals(GroupProfileLogic.MeNext.DONE, GroupProfileLogic.afterMe(200, null))
+        assertEquals(GroupProfileLogic.MeNext.DONE, GroupProfileLogic.afterMe(400, "bad_av"))
+        assertEquals(GroupProfileLogic.MeNext.DONE, GroupProfileLogic.afterMe(413, "too_large"))
+        assertEquals(GroupProfileLogic.MeNext.STOP, GroupProfileLogic.afterMe(429, "profile_limit"))
+        assertEquals(GroupProfileLogic.MeNext.RETRY, GroupProfileLogic.afterMe(429, "slow_down"))
+        assertEquals(GroupProfileLogic.MeNext.RETRY, GroupProfileLogic.afterMe(0, null))
+    }
+
+    @Test fun onlyASmallPictureIsDecoded() {
+        assertTrue(GroupProfileLogic.isSmallPicture(96, 96))
+        assertFalse(GroupProfileLogic.isSmallPicture(20000, 20000))
+        assertFalse(GroupProfileLogic.isSmallPicture(-1, -1))
+    }
 }
