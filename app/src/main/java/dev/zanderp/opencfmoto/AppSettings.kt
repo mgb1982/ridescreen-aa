@@ -41,6 +41,14 @@ object AppSettings {
     private const val KEY_BT_TRIGGER_MAC = "bt_trigger_mac"
     private const val KEY_BT_TRIGGER_NAME = "bt_trigger_name"
 
+    /**
+     * The own map needs the phone's screen on to keep drawing. False until a ride shows it: on the phones seen so
+     * far the map goes on with the screen locked, and holding it on under a black cover got in the way of the
+     * phone's own lock (rc7 rides, 10 Dec 2026). Set when the picture stops with the screen off.
+     */
+    fun mapNeedsScreen(ctx: Context): Boolean = prefs(ctx).getBoolean("map_needs_screen", false)
+    fun setMapNeedsScreen(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("map_needs_screen", on).apply()
+
     private fun prefs(ctx: Context) =
         ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 

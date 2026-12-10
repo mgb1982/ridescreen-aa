@@ -2743,9 +2743,11 @@ class MainActivity : AppCompatActivity() {
         val ourMapOnBike = GpxSession.active && DashRemote.isAvailable
 
         // 1) Our own map is on the bike — never send AA intents (would crash/steal Maps).
-        if (ourMapOnBike && DashRemote.submit(dest)) {
+        //    The results are chosen here, on the phone: on the dash they were a list the rider could not touch
+        //    (rc7 ride, 10 Dec). The place picked goes straight to the map on the dash, with its route.
+        if (ourMapOnBike) {
             field.setText("")
-            Toast.makeText(this, getString(R.string.main_searching_dash, dest), Toast.LENGTH_SHORT).show()
+            pickDestinationForDash(dest)
             return
         }
         // 2) Android Auto is live — resolve place then navigate (free-text google.navigation often
@@ -2765,6 +2767,8 @@ class MainActivity : AppCompatActivity() {
         // 3) Nothing projected → Map hub on the phone.
         GpxActivity.startSearch(this, dest)
     }
+
+    private fun pickDestinationForDash(dest: String) = DashDestination.pick(this, dest) { GpxActivity.startSearch(this, dest) }
 
     /**
      * Look up [dest] (location-biased when possible), then fire Google Maps navigation with

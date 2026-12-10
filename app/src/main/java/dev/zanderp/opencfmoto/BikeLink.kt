@@ -150,7 +150,10 @@ object BikeLink {
         // dash now gives it a black screen, it hangs up after ~10 s and we loop. Keep the fresh network
         // and let the normal gate ([markAaVideoSteady]) start the dash once AA really has frames.
         // Only for the AA flow: Map / Mirror never go through the gate (networkReady stays false there).
-        if (networkReady && !aaVideoSteady) {
+        // The own map has no Android Auto video to wait for: a 3-minute stop ended in "Android Auto isn't sending
+        // video" and the map never came back (rc7 ride, 10 Dec).
+        if (GpxSession.active) AndroidAutoService.mapBikeBack()
+        if (networkReady && !aaVideoSteady && !GpxSession.active) {
             LogBus.log("→ Wi-Fi back but Android Auto has no video yet — holding the dash link until it does")
             try { p.stop() } catch (_: Exception) {}
             bikeNetwork = network

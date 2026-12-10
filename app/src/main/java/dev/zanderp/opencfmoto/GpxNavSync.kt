@@ -21,6 +21,8 @@ class NavSync<P, R> {
         fun adoptStart(place: P, route: R?)
         fun adoptRoute(route: R)
         fun adoptFinish()
+        /** Start a navigation of its own to [place], as if the rider had picked it on this map. */
+        fun startOwn(place: P)
     }
 
     private val peers = CopyOnWriteArrayList<Peer<P, R>>()
@@ -34,6 +36,15 @@ class NavSync<P, R> {
     fun started(from: Peer<P, R>, place: P, route: R?) = others(from) { it.adoptStart(place, route) }
     fun routed(from: Peer<P, R>, route: R) = others(from) { it.adoptRoute(route) }
     fun finished(from: Peer<P, R>) = others(from) { it.adoptFinish() }
+
+    /**
+     * A destination picked outside any map (the search bar of the home screen): the dash map takes it, else the
+     * phone's one. False when no map is alive.
+     */
+    fun request(place: P): Boolean {
+        val peer = peers.firstOrNull { it.projected } ?: peers.firstOrNull() ?: return false
+        return try { peer.startOwn(place); true } catch (e: Exception) { false }
+    }
 
     private inline fun others(from: Peer<P, R>, tell: (Peer<P, R>) -> Unit) {
         for (p in peers) if (p !== from) try { tell(p) } catch (e: Exception) { /* one map must not break the other */ }

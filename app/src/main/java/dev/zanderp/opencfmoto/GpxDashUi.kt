@@ -740,6 +740,7 @@ class GpxDashUi(
                     log("[GPX] route from the other map ${route.points.size} pts ${route.distanceM.toInt()}m (${if (projected) "dash" else "phone"})")
                 }
             }
+            override fun startOwn(place: MapPlace) { if (!released && isAlive()) startNavigationTo(place) }
             override fun adoptFinish() = adopt {
                 finishToFreeRideUi(context.getString(R.string.map_dash_navigation_finished), offerParking = false)
             }
@@ -2503,7 +2504,7 @@ class GpxDashUi(
                 val was = reckoning.isEstimating
                 val nav = liveNav
                 val route = safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() }
-                val e = reckoning.step(obdSpeedMs(), SafetyClock.nowSeconds()) { p, c, m -> RoadFollow.advance(p, c, m, route) }
+                val e = reckoning.step(obdSpeedMs(), SafetyClock.nowSeconds()) { p, c, m -> RoadFollow.advance(p, c, m, route, safety.ways()) }
                 if (e == null) {
                     if (was) log("[POS] estimate stopped after ${reckoning.meters.toInt()} m (no OBD speed, or too long without GPS) ($where)")
                     return

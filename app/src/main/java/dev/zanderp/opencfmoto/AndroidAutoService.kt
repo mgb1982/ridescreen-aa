@@ -62,6 +62,8 @@ class AndroidAutoService : Service() {
 
     // Hybrid reconnect supervisor state (see tickReconnectSupervisor / parkAa / doResume).
     @Volatile private var aaParked = false          // AA torn down to save battery while bike is gone
+    private var saidScreenMaySleep = false
+    @Volatile private var mapParked = false         // own map: the bike is gone, the screen is let go until it is back
     @Volatile private var sawStream = false         // we reached STREAMING at least once this session
     @Volatile private var resumeSteadyReached = false
     private var wifiDownSince = 0L
@@ -282,8 +284,22 @@ class AndroidAutoService : Service() {
         // Never tear down while the Map / GPX Presentation is live — backgrounding or a brief
         // Wi‑Fi blip must not kill the dash map (wake lock + VirtualDisplay stay up).
         if (GpxSession.active) {
-            wifiDownSince = 0L
-            if (screenWakeLock?.isHeld != true) applyGpxScreenWake(true)
+            // ...but with the bike gone for good (switched off, the rider walked away) the map was holding the
+            // screen on under the pocket cover for as long as the rider did not stop it by hand: the phone could
+            // not lock, and the session never ended (rc7 rides, 10 Dec: 20 minutes after arriving). Past the same
+            // grace as Android Auto the screen is let go; the destination stays and the map is back with the bike.
+            val up = bikeTransportConnected(
+                BikeWifi.currentNetwork != null, BikeWifiP2p.isConnected,
+                BikeLink.prober?.let { it.isRunning && it.msSinceLastFrame() < LIVE_LINK_MS } == true,
+            )
+            val now = System.currentTimeMillis()
+            when (MapPark.next(mapParked, up, wifiDownSince, now, ParkPolicy.graceMs(sawStream))) {
+                MapPark.Step.PARK -> parkMap()
+                MapPark.Step.RESUME -> { wifiDownSince = 0L; unparkMap("the bike is back") }
+                MapPark.Step.START_GRACE -> { wifiDownSince = now; LogBus.log("[GPX] bike transport unavailable — starting grace") }
+                MapPark.Step.UP -> { wifiDownSince = 0L; if (screenWakeLock?.isHeld != true) applyGpxScreenWake(true) }
+                MapPark.Step.WAIT -> Unit
+            }
             return
         }
         // Only park for a real Wi-Fi outage — a dash-only drop with Wi-Fi still up is the prober's job.
@@ -348,6 +364,24 @@ class AndroidAutoService : Service() {
             try { ObdLive.stop() } catch (_: Exception) {}   // no classic-BT searching for an unpowered adapter; restarted on resume
             LogBus.log("[OBD] live reader paused while parked")
         }
+    }
+
+    private fun parkMap() {
+        if (mapParked) return
+        mapParked = true
+        LogBus.log("[GPX] bike gone > ${ParkPolicy.graceMs(sawStream) / 1000}s — letting the screen go; the map resumes when the bike is back")
+        releaseScreenWake()
+        PocketCover.hide("map parked")
+        try { BikeLink.prober?.stop() } catch (_: Exception) {}
+        ConnectionState.set(Phase.WAITING_FOR_BIKE, getString(R.string.status_resume_when_bike_back))
+        updateNotification("Waiting for bike", "Map paused — resumes when the bike is back")
+    }
+
+    private fun unparkMap(why: String) {
+        if (!mapParked) return
+        mapParked = false
+        LogBus.log("[GPX] map resumes ($why)")
+        if (GpxSession.active) applyGpxScreenWake(true)
     }
 
     private fun parkAa() {
@@ -440,7 +474,7 @@ class AndroidAutoService : Service() {
             LogBus.log("[AA] CPU wake lock expired (4 h ceiling) — taking it again")
             reacquireLocks()
         }
-        if (GpxSession.active && LockRenewal.due(true, screenWakeLock?.isHeld == true, now, lastScreenRenewAt)) {
+        if (GpxSession.active && !mapParked && AppSettings.mapNeedsScreen(this) && LockRenewal.due(true, screenWakeLock?.isHeld == true, now, lastScreenRenewAt)) {
             lastScreenRenewAt = now
             LogBus.log("[GPX] screen wake lock expired (4 h ceiling) — taking it again")
             applyGpxScreenWake(true)
@@ -451,7 +485,7 @@ class AndroidAutoService : Service() {
     private fun tickPocketDim() {
         val canDraw = android.provider.Settings.canDrawOverlays(this)
         val enabled = AppSettings.pocketDim(this)
-        val gpx = GpxSession.active
+        val gpx = GpxSession.active && !mapParked && AppSettings.mapNeedsScreen(this)
         val bg = AppVisibility.backgroundForMs()
         if (PocketCover.covering) {
             if (PocketDim.shouldUncover(enabled, gpx, canDraw, AppVisibility.inForeground, true)) {
@@ -487,6 +521,10 @@ class AndroidAutoService : Service() {
             if (on) {
                 reacquireLocks() // CPU + Wi‑Fi locks — screen-off must not stall the map pipeline
                 if (screenWakeLock?.isHeld == true) return
+                if (!AppSettings.mapNeedsScreen(this)) {
+                    if (!saidScreenMaySleep) { saidScreenMaySleep = true; LogBus.log("[GPX] the screen may lock: the map draws with it off (held on only if the picture stops)") }
+                    return
+                }
                 val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
                 @Suppress("DEPRECATION")
                 // SCREEN_BRIGHT keeps the VirtualDisplay painting when the rider pockets the phone;
@@ -951,6 +989,28 @@ class AndroidAutoService : Service() {
             (ConnectionState.phase == Phase.IDLE || ConnectionState.phase == Phase.STOPPED)
 
         /** Ask a parked service to rebuild AA and reconnect (called by [BikeWifi] on AP re-acquire). */
+        /**
+         * The dash asked for a picture and the map had none. With the phone's screen off, this phone is one that
+         * stops drawing the map when it locks: from now on the screen is held on (under the pocket cover), as before.
+         */
+        fun mapPictureMissing() {
+            val svc = active ?: return
+            svc.watchdogHandler.post {
+                if (!GpxSession.active || svc.mapParked || AppSettings.mapNeedsScreen(svc)) return@post
+                val pm = svc.getSystemService(Context.POWER_SERVICE) as PowerManager
+                if (pm.isInteractive) return@post   // the screen was on: not the cause
+                AppSettings.setMapNeedsScreen(svc, true)
+                LogBus.log("[GPX] the picture stopped with the screen off — holding the screen on from now on (this phone needs it)")
+                svc.applyGpxScreenWake(true)
+            }
+        }
+
+        /** The bike's Wi-Fi is back while the map was parked: take the screen again before the link restarts. */
+        fun mapBikeBack() {
+            val svc = active ?: return
+            svc.watchdogHandler.post { svc.wifiDownSince = 0L; svc.unparkMap("bike Wi-Fi back") }
+        }
+
         fun requestResume() {
             val svc = active ?: return
             svc.watchdogHandler.post { svc.doResume() }
