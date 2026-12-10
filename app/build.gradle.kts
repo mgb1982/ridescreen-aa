@@ -19,14 +19,14 @@ android {
         applicationId = "dev.zanderp.opencfmoto"
         minSdk = 29
         targetSdk = 36
-        versionCode = 93
+        versionCode = 94
         // Fork builds: CI passes -PversionSuffix (e.g. "-zontes2" for a release, "-dev" otherwise) so
         // the About screen and the log's [BUILD] line tell which fork build is installed.
         // RideScreen AA: CI passes -PappVersion (from the release tag, e.g. "1", "1.1") and
         // -PversionSuffix ("" for a release, "-dev" otherwise). Shown as "v<versionName>".
         // 2.7 pre-release: hardcoded because the CI only versions release/v* and tags (prerelease/* normally gets
         // "1-dev.<run>"). Restore the -P versioning (see release/v2.6.1) for the final 2.7.
-        versionName = "2.7-rc7"
+        versionName = "2.7-rc8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
