@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s присоединился</string>
     <string name="grp_evt_left">%1$s вышел</string>
     <string name="grp_evt_more">и ещё %1$d</string>
+    <string name="grp_profile_title">Твой профиль в этой поездке</string>
+    <string name="grp_profile_nick">Сменить ник</string>
+    <string name="grp_profile_photo_bike">Использовать фото моего мотоцикла</string>
+    <string name="grp_profile_photo_pick">Выбрать фото</string>
+    <string name="grp_profile_photo_none">Без фото</string>
+    <string name="grp_profile_note">Твой ник и фото отправляются участникам этой группы и удаляются по окончании поездки.</string>
+    <string name="grp_profile_later">Сохранено на этом телефоне. Остальные увидят, как только сервер это позволит.</string>
 </resources>

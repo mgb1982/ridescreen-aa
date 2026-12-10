@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s συνδέθηκε</string>
     <string name="grp_evt_left">%1$s αποχώρησε</string>
     <string name="grp_evt_more">και %1$d ακόμη</string>
+    <string name="grp_profile_title">Το προφίλ σου σε αυτή τη βόλτα</string>
+    <string name="grp_profile_nick">Αλλαγή ψευδωνύμου</string>
+    <string name="grp_profile_photo_bike">Χρήση της φωτογραφίας της μηχανής μου</string>
+    <string name="grp_profile_photo_pick">Επιλογή φωτογραφίας</string>
+    <string name="grp_profile_photo_none">Χωρίς φωτογραφία</string>
+    <string name="grp_profile_note">Το ψευδώνυμο και η φωτογραφία σου στέλνονται στα μέλη αυτής της ομάδας και διαγράφονται όταν τελειώσει η βόλτα.</string>
+    <string name="grp_profile_later">Αποθηκεύτηκε σε αυτό το κινητό. Οι άλλοι θα το δουν μόλις το επιτρέψει ο διακομιστής.</string>
 </resources>

@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s เข้าร่วมแล้ว</string>
     <string name="grp_evt_left">%1$s ออกไปแล้ว</string>
     <string name="grp_evt_more">และอีก %1$d คน</string>
+    <string name="grp_profile_title">โปรไฟล์ของคุณในทริปนี้</string>
+    <string name="grp_profile_nick">เปลี่ยนชื่อเล่น</string>
+    <string name="grp_profile_photo_bike">ใช้รูปมอเตอร์ไซค์ของฉัน</string>
+    <string name="grp_profile_photo_pick">เลือกรูป</string>
+    <string name="grp_profile_photo_none">ไม่ใช้รูป</string>
+    <string name="grp_profile_note">ชื่อเล่นและรูปของคุณจะถูกส่งให้สมาชิกในกลุ่มนี้และถูกลบเมื่อทริปจบ</string>
+    <string name="grp_profile_later">บันทึกในโทรศัพท์เครื่องนี้แล้ว คนอื่นจะเห็นเมื่อเซิร์ฟเวอร์รองรับ</string>
 </resources>

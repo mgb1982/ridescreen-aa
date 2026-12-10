@@ -88,6 +88,82 @@ object GroupRide {
     private var stillSince = 0L                     // elapsedRealtime when the rider was last seen moving (0: not yet)
     private var lifecycleHooked = false
 
+    // Nickname and photo (GroupProfileLogic). Main thread only.
+    /** What the server said it can do; empty until an answer says it, so nothing extra is ever sent to an old server. */
+    private var caps: Set<String> = emptySet()
+    private var profileInFlight = false
+    private var profileSent: String? = null          // signature of my profile as the server has it
+    private var lastMeAt = 0L
+    private val avatarRevs = HashMap<String, String>()
+    private val avatars = HashMap<String, android.graphics.Bitmap>()
+    private val avatarFailed = HashSet<String>()
+
+    /** True when this server lets a rider change nickname and photo during the ride. */
+    val profileSupported: Boolean get() = GroupProfileLogic.CAP_ME in caps
+    /** A member's photo, when the server has given one. */
+    fun avatarOf(id: String): android.graphics.Bitmap? = avatars[id]
+
+    /** The rider changed nickname or photo: kept on this phone, and sent with the next answer if the server can. */
+    fun profileChanged(ctx: Context, newName: String? = null) {
+        if (newName != null) {
+            val clean = GroupRideLogic.cleanDisplay(newName)
+            saveName(ctx, clean)
+            session?.let { s -> val u = s.copy(display = clean); session = u; persist(ctx, u) }
+        }
+        changed()
+        syncProfile()
+    }
+
+    /** One request at a time: first my own profile if it changed, then one photo of the others that is missing. */
+    private fun syncProfile() {
+        val s = session ?: return
+        val ctx = appCtx ?: return
+        if (profileInFlight) return
+        val gen = generation
+        val nowE = SystemClock.elapsedRealtime()
+        if (GroupProfileLogic.CAP_ME in caps) {
+            val source = GroupProfile.source(ctx)
+            val sig = GroupProfileLogic.signature(s.display, source, GroupProfile.stamp(ctx))
+            if (sig != profileSent && nowE - lastMeAt >= GroupProfileLogic.ME_GAP_MS) {
+                val url = GroupRideLogic.url(base(), GroupCall.ME, s.code) ?: return
+                profileInFlight = true
+                lastMeAt = nowE
+                io.execute {
+                    val body = GroupProfileLogic.meBody(s.display, GroupProfile.ownBase64(ctx)).toString()
+                    val res = request(url, body, s.token)
+                    main.post {
+                        if (gen != generation) return@post
+                        profileInFlight = false
+                        // Anything but "done" is tried again later, except a photo the server refuses: not again.
+                        if (res.status in 200..299 || res.status == 400) profileSent = sig
+                        if (res.status !in 200..299) LogBus.log("[GROUP] profile answer ${res.status}")
+                    }
+                }
+                return
+            }
+        }
+        if (GroupProfileLogic.CAP_AV in caps) {
+            for (gone in avatarRevs.keys.filter { id -> members.none { it.id == id && it.avatarRev == avatarRevs[id] } }) {
+                avatarRevs.remove(gone); avatars.remove(gone)
+            }
+            val m = GroupProfileLogic.nextToFetch(members, you, avatarRevs, avatarFailed) ?: return
+            val rev = m.avatarRev ?: return
+            val url = GroupRideLogic.url(base(), GroupCall.AV, s.code) ?: return
+            profileInFlight = true
+            io.execute {
+                val res = request(url, GroupProfileLogic.avBody(m.id).toString(), s.token)
+                val got = if (res.status in 200..299) GroupProfileLogic.parseAv(res.body) else null
+                val bmp = got?.second?.let { GroupProfile.decode(it) }
+                main.post {
+                    if (gen != generation) return@post
+                    profileInFlight = false
+                    if (bmp != null && got != null) { avatarRevs[m.id] = got.first; avatars[m.id] = bmp; changed() }
+                    else avatarFailed.add("${m.id}|$rev")
+                }
+            }
+        }
+    }
+
     val available: Boolean get() = BuildConfig.TELEMETRY_URL.isNotBlank()
     val active: Boolean get() = session != null
 
@@ -302,6 +378,8 @@ object GroupRide {
         // The group ended for everybody (its creator ended it, or it expired): one last card over Android Auto.
         if (why == GroupIssue.ENDED) showEvents(GroupEvents.ended(events, SystemClock.elapsedRealtime()).second)
         events = GroupEventState()
+        caps = emptySet(); profileInFlight = false; profileSent = null; lastMeAt = 0L
+        avatarRevs.clear(); avatars.clear(); avatarFailed.clear()
         if (app != null) clearStored()
         syncService()
         changed()
@@ -384,6 +462,8 @@ object GroupRide {
                     pos.serverTsMs?.let { skewMs = GroupRideLogic.skewMs(it, midMs) }
                     members = pos.members
                     you = pos.you
+                    caps = pos.caps
+                    syncProfile()
                     val creator = pos.creator
                     val expires = pos.expiresAtMs ?: s.expiresAtMs
                     if (creator != s.creator || expires != s.expiresAtMs) {
@@ -418,7 +498,15 @@ object GroupRide {
 
     // ---------------------------------------------------------------- location
 
-    private val gps = LocationListener { l -> fix = l }
+    private val gps = LocationListener { l ->
+        val old = fix
+        val takes = old == null || GroupKeepAlive.takesFix(
+            newIsGps = l.provider == LocationManager.GPS_PROVIDER,
+            oldIsGps = old.provider == LocationManager.GPS_PROVIDER,
+            oldAgeMs = (l.elapsedRealtimeNanos - old.elapsedRealtimeNanos) / 1_000_000L,
+        )
+        if (takes) fix = l
+    }
 
     @SuppressLint("MissingPermission")
     private fun startGps(ctx: Context, everyMs: Long) {
@@ -427,7 +515,14 @@ object GroupRide {
         if (gpsOn) LocationHub.unsubscribe(this)   // another interval: swap the subscription
         gpsEveryMs = everyMs
         gpsOn = LocationHub.subscribe(
-            ctx, this, listOf(LocationFanout.Spec(LocationManager.GPS_PROVIDER, everyMs, 0f)), gps, Looper.getMainLooper(),
+            ctx, this,
+            // The network position too: indoors, in a garage or with the phone in a bag there is no GPS, and a rider
+            // with no fresh position is shown to the others as "no signal" (mixed test with an iPhone, 10 Dec 2026).
+            listOf(
+                LocationFanout.Spec(LocationManager.GPS_PROVIDER, everyMs, 0f),
+                LocationFanout.Spec(LocationManager.NETWORK_PROVIDER, maxOf(everyMs, 10_000L), 0f),
+            ),
+            gps, Looper.getMainLooper(),
         )
     }
 

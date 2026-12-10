@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s is erbij</string>
     <string name="grp_evt_left">%1$s is weg</string>
     <string name="grp_evt_more">en %1$d meer</string>
+    <string name="grp_profile_title">Je profiel in deze rit</string>
+    <string name="grp_profile_nick">Bijnaam wijzigen</string>
+    <string name="grp_profile_photo_bike">Foto van mijn motor gebruiken</string>
+    <string name="grp_profile_photo_pick">Foto kiezen</string>
+    <string name="grp_profile_photo_none">Geen foto</string>
+    <string name="grp_profile_note">Je bijnaam en foto worden naar de leden van deze groep gestuurd en na de rit verwijderd.</string>
+    <string name="grp_profile_later">Opgeslagen op deze telefoon. De anderen zien het zodra de server het toelaat.</string>
 </resources>

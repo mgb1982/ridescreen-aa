@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s ist beigetreten</string>
     <string name="grp_evt_left">%1$s hat die Gruppe verlassen</string>
     <string name="grp_evt_more">und %1$d weitere</string>
+    <string name="grp_profile_title">Dein Profil in dieser Ausfahrt</string>
+    <string name="grp_profile_nick">Spitznamen ändern</string>
+    <string name="grp_profile_photo_bike">Foto meines Motorrads verwenden</string>
+    <string name="grp_profile_photo_pick">Foto auswählen</string>
+    <string name="grp_profile_photo_none">Kein Foto</string>
+    <string name="grp_profile_note">Dein Spitzname und dein Foto werden an die Mitglieder dieser Gruppe gesendet und nach der Ausfahrt gelöscht.</string>
+    <string name="grp_profile_later">Auf diesem Handy gespeichert. Die anderen sehen es, sobald der Server es erlaubt.</string>
 </resources>

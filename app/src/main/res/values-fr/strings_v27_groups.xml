@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s a rejoint</string>
     <string name="grp_evt_left">%1$s a quitté</string>
     <string name="grp_evt_more">et %1$d de plus</string>
+    <string name="grp_profile_title">Ton profil pour cette sortie</string>
+    <string name="grp_profile_nick">Changer de pseudo</string>
+    <string name="grp_profile_photo_bike">Utiliser la photo de ma moto</string>
+    <string name="grp_profile_photo_pick">Choisir une photo</string>
+    <string name="grp_profile_photo_none">Sans photo</string>
+    <string name="grp_profile_note">Ton pseudo et ta photo sont envoyés aux membres de ce groupe et supprimés à la fin de la sortie.</string>
+    <string name="grp_profile_later">Enregistré sur ce téléphone. Les autres le verront dès que le serveur le permettra.</string>
 </resources>

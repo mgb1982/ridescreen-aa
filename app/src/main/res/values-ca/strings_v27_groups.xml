@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s s\'ha unit</string>
     <string name="grp_evt_left">%1$s ha marxat</string>
     <string name="grp_evt_more">i %1$d més</string>
+    <string name="grp_profile_title">El teu perfil a la sortida</string>
+    <string name="grp_profile_nick">Canvia el sobrenom</string>
+    <string name="grp_profile_photo_bike">Fes servir la foto de la meva moto</string>
+    <string name="grp_profile_photo_pick">Tria una foto</string>
+    <string name="grp_profile_photo_none">Sense foto</string>
+    <string name="grp_profile_note">El teu sobrenom i la teva foto s’envien als membres d’aquest grup i s’esborren en acabar la sortida.</string>
+    <string name="grp_profile_later">Desat en aquest mòbil. Els altres ho veuran quan el servidor ho permeti.</string>
 </resources>

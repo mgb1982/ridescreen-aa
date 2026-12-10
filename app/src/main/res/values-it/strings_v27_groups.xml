@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s si è unito</string>
     <string name="grp_evt_left">%1$s è uscito</string>
     <string name="grp_evt_more">e altri %1$d</string>
+    <string name="grp_profile_title">Il tuo profilo in questa uscita</string>
+    <string name="grp_profile_nick">Cambia soprannome</string>
+    <string name="grp_profile_photo_bike">Usa la foto della mia moto</string>
+    <string name="grp_profile_photo_pick">Scegli una foto</string>
+    <string name="grp_profile_photo_none">Nessuna foto</string>
+    <string name="grp_profile_note">Il tuo soprannome e la tua foto vengono inviati ai membri di questo gruppo e cancellati alla fine dell’uscita.</string>
+    <string name="grp_profile_later">Salvato su questo telefono. Gli altri lo vedranno appena il server lo consentirà.</string>
 </resources>
