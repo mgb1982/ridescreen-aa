@@ -94,6 +94,7 @@ object GroupRide {
     private var profileInFlight = false
     private var profileSent: String? = null          // signature of my profile as the server has it
     private var lastMeAt = 0L
+    private var profileStopped = false               // the group has no profile changes left: nothing more is sent
     private val avatarRevs = HashMap<String, String>()
     private val avatars = HashMap<String, android.graphics.Bitmap>()
     private val avatarFailed = HashSet<String>()
@@ -121,7 +122,7 @@ object GroupRide {
         if (profileInFlight) return
         val gen = generation
         val nowE = SystemClock.elapsedRealtime()
-        if (GroupProfileLogic.CAP_ME in caps) {
+        if (GroupProfileLogic.CAP_ME in caps && !profileStopped) {
             val source = GroupProfile.source(ctx)
             val sig = GroupProfileLogic.signature(s.display, source, GroupProfile.stamp(ctx))
             if (sig != profileSent && nowE - lastMeAt >= GroupProfileLogic.ME_GAP_MS) {
@@ -135,7 +136,11 @@ object GroupRide {
                         if (gen != generation) return@post
                         profileInFlight = false
                         // Anything but "done" is tried again later, except a photo the server refuses: not again.
-                        if (res.status in 200..299 || res.status == 400) profileSent = sig
+                        when (GroupProfileLogic.afterMe(res.status, GroupRideLogic.parseError(res.body).code)) {
+                            GroupProfileLogic.MeNext.DONE -> profileSent = sig
+                            GroupProfileLogic.MeNext.STOP -> profileStopped = true
+                            GroupProfileLogic.MeNext.RETRY -> Unit
+                        }
                         if (res.status !in 200..299) LogBus.log("[GROUP] profile answer ${res.status}")
                     }
                 }
@@ -378,7 +383,7 @@ object GroupRide {
         // The group ended for everybody (its creator ended it, or it expired): one last card over Android Auto.
         if (why == GroupIssue.ENDED) showEvents(GroupEvents.ended(events, SystemClock.elapsedRealtime()).second)
         events = GroupEventState()
-        caps = emptySet(); profileInFlight = false; profileSent = null; lastMeAt = 0L
+        caps = emptySet(); profileInFlight = false; profileSent = null; lastMeAt = 0L; profileStopped = false
         avatarRevs.clear(); avatars.clear(); avatarFailed.clear()
         if (app != null) clearStored()
         syncService()

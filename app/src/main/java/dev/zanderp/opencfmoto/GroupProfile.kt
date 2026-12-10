@@ -66,6 +66,24 @@ object GroupProfileLogic {
             m.id != you && m.state != GroupMemberState.LEFT && rev != null && held[m.id] != rev && "${m.id}|$rev" !in failed
         }
 
+    /** The largest side a photo from another rider may claim (px): ours are 96. */
+    const val AV_MAX_SIDE = 512
+
+    fun isSmallPicture(width: Int, height: Int): Boolean = width in 1..AV_MAX_SIDE && height in 1..AV_MAX_SIDE
+
+    enum class MeNext { DONE, RETRY, STOP }
+
+    /**
+     * What to do after /me. A photo the server refuses or that does not fit is not sent again (DONE: until the rider
+     * changes something); a group that has used up its profile changes gets no more (STOP); anything else is tried
+     * again later.
+     */
+    fun afterMe(status: Int, error: String?): MeNext = when {
+        status in 200..299 || status == 400 || status == 413 -> MeNext.DONE
+        status == 429 && error == "profile_limit" -> MeNext.STOP
+        else -> MeNext.RETRY
+    }
+
     /** JPEG quality steps tried until the photo fits. */
     val QUALITIES = listOf(75, 60, 45, 30)
 }
@@ -149,8 +167,12 @@ object GroupProfile {
     }
 
     fun decode(b64: String): Bitmap? = try {
+        // Bytes from another rider through the server, which only checks how they begin and end: look at the size
+        // the picture claims before decoding it, and decode nothing that is not a small one.
         val bytes = Base64.decode(b64, Base64.DEFAULT)
-        BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        if (GroupProfileLogic.isSmallPicture(bounds.outWidth, bounds.outHeight)) BitmapFactory.decodeByteArray(bytes, 0, bytes.size) else null
     } catch (_: Exception) { null }
 
     /** Centre square of [src] scaled to [side], turned by [degrees]. */
