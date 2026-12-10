@@ -132,6 +132,35 @@ POST /v2/grp/K7QM-3WXD/end        Bearer <Manel's token>      -> 200 {"ok":true,
 POST /v2/grp/K7QM-3WXD/pos        Bearer <Manel's token>      -> 410 {"error":"ended","proto":1}
 ```
 
+## Nickname and photo (proposal, not deployed)
+
+Optional, and invisible to an app that does not know it (unknown fields are ignored). A server that has it says so in
+every `/pos` answer with `"caps":["me","av"]`; **an app calls the two routes below only after seeing that**, because on a
+server without them they answer `404`, and 404s count against the caller as failed attempts.
+
+- Every member in `members` carries `av`: `null`, or the 8-character revision of that rider's photo.
+
+### `POST /v2/grp/<code>/me`  Bearer  body `{display?, av?}`
+The caller changes **its own** nickname and/or photo for this ride (there is no way to change another rider's).
+`200 {id, n, av}` with the cleaned name and the photo's revision (or `null`).
+- `display`: same rule as on create/join. Absent = unchanged.
+- `av`: base64 (standard alphabet, padded) of a **JPEG**, at most 8000 characters (about 6 KB: a 96 px square at
+  quality ~70). `""` removes the photo. Absent = unchanged. Anything else: `400 bad_av`. Only the JPEG signature is
+  checked; the server never decodes or draws the picture.
+- The body of this route may be up to 8512 bytes; every other route keeps 2048.
+- At most one change every 5 s per rider: `429 slow_down {retryMs}`.
+- `401 bad_token`, `404 unknown_group`, `410 ended` as for `/pos`.
+
+### `POST /v2/grp/<code>/av`  Bearer  body `{id}`
+`200 {id, rev, av}`: that member's photo (base64) and its revision, or `rev: null, av: null` when it has none, left, or
+the id is unknown (never 404 for that). Fetch it once per `(id, rev)` and keep it for the life of the group.
+
+Privacy: the photo is stored with the member (it survives the object's eviction), is given only to members holding a
+valid token, and is deleted when the rider leaves and with everything else when the group is wiped. The apps must send
+only what the rider chose and say so in the consent text; a photo is personal data.
+
+Cost: one photo = 1 storage write on change and 1 Worker + 1 Durable Object request per member that fetches it (once).
+
 ## Display name
 
 At most 12 visible characters (grapheme clusters), trimmed; control, bidi, zero-width, soft-hyphen and tag characters and the markup characters

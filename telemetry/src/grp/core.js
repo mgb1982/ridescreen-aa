@@ -20,6 +20,11 @@ export const STILL_KMH = 2;
 export const EMPTY_GRACE_MS = 10 * 60_000; // wipe this long after the last member left
 export const END_GRACE_MS = 2 * 60_000; // wipe this long after the creator ended it (others learn "ended")
 export const MAX_BODY = 2048;
+// Profile (docs/GROUP-RIDES.md, "Nickname and photo"): a small JPEG as base64, sent with /me only.
+export const AV_MAX_B64 = 8000; // about 6 KB of JPEG: a 96 px face
+export const MAX_BODY_ME = AV_MAX_B64 + 512;
+export const ME_MIN_GAP_MS = 5_000; // at most one profile change per rider in this time (each one is a storage write)
+export const CAPS = ["me", "av"]; // sent with every /pos answer: what this server can do beyond phase 1
 export const MAX_JOINS = 60; // joins per group in its whole life (join/leave loops would burn the free write quota)
 export const KEEP_ALIVE_MS = 60_000; // keep the object out of hibernation this long after the last request (positions live in memory)
 
@@ -32,6 +37,20 @@ export const LIMITS = {
   stoppedAfterMs: STOP_AFTER_MS,
   lostAfterMs: LOST_AFTER_MS,
 };
+
+// ---------------------------------------------------------------- profile photo
+
+/**
+ * A rider's photo as sent with /me: "" removes it; otherwise base64 (standard alphabet) of a JPEG, at most AV_MAX_B64
+ * characters. Returns {av: string} or {error}. Only the JPEG signature is checked: the apps draw it, the server never does.
+ */
+export function validateAvatar(v) {
+  if (typeof v !== "string") return { error: "bad_av" };
+  if (v === "") return { av: "" };
+  if (v.length > AV_MAX_B64 || v.length < 16 || v.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(v)) return { error: "bad_av" };
+  if (!v.startsWith("/9j/")) return { error: "bad_av" }; // FF D8 FF
+  return { av: v };
+}
 
 // ---------------------------------------------------------------- versioning
 
