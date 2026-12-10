@@ -103,6 +103,8 @@ data class GroupMember(
     val heading: Int?,
     val tsMs: Long?,
     val state: GroupMemberState,
+    /** Revision of the rider's photo on the server, or null without one (or on a server without photos). */
+    val avatarRev: String? = null,
 ) {
     val hasPosition: Boolean get() = lat != null && lon != null
 }
@@ -115,12 +117,14 @@ data class GroupPosResponse(
     val throttled: Boolean,
     /** Id of the group's current creator (null from a server that does not send it). */
     val creator: String?,
+    /** What the server can do beyond the first protocol ("me", "av"); empty on one that says nothing. */
+    val caps: Set<String> = emptySet(),
 )
 
 /** The `{error, retryMs, serverTs}` of an error answer. */
 data class GroupErrorInfo(val code: String? = null, val retryMs: Long? = null, val serverTsMs: Long? = null)
 
-enum class GroupCall { CREATE, JOIN, POS, LEAVE, END }
+enum class GroupCall { CREATE, JOIN, POS, LEAVE, END, ME, AV }
 
 /** What the client does after an answer (contract, "What to do per answer"). */
 sealed class GroupOutcome {
@@ -408,6 +412,8 @@ object GroupRideLogic {
             GroupCall.POS -> "/pos"
             GroupCall.LEAVE -> "/leave"
             GroupCall.END -> "/end"
+            GroupCall.ME -> "/me"
+            GroupCall.AV -> "/av"
             GroupCall.CREATE -> ""
         }
         return "$b/v2/grp/$clean$tail"
@@ -530,12 +536,14 @@ object GroupRideLogic {
                     speedKmh = number(m, "spd")?.let { it.roundToInt().coerceIn(0, 400) },
                     heading = number(m, "hdg")?.let { normalizeDegrees(it).roundToInt() % 360 },
                     tsMs = long(m, "ts"), state = stateOf(m.opt("st") as? String),
+                    avatarRev = (m.opt("av") as? String)?.takeIf { it.length in 1..16 },
                 ),
             )
         }
         return GroupPosResponse(
             members = members, you = you, expiresAtMs = long(o, "expiresAt"), serverTsMs = long(o, "serverTs"),
             throttled = o.opt("throttled") == true, creator = string(o, "creator"),
+            caps = o.optJSONArray("caps")?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? String }.toSet() } ?: emptySet(),
         )
     }
 

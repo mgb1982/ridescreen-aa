@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s 참가</string>
     <string name="grp_evt_left">%1$s 나감</string>
     <string name="grp_evt_more">외 %1$d명</string>
+    <string name="grp_profile_title">이번 라이딩의 내 프로필</string>
+    <string name="grp_profile_nick">닉네임 변경</string>
+    <string name="grp_profile_photo_bike">내 바이크 사진 사용</string>
+    <string name="grp_profile_photo_pick">사진 선택</string>
+    <string name="grp_profile_photo_none">사진 없음</string>
+    <string name="grp_profile_note">닉네임과 사진은 이 그룹 멤버에게 전송되며 라이딩이 끝나면 삭제됩니다.</string>
+    <string name="grp_profile_later">이 휴대폰에 저장되었습니다. 서버가 허용하는 즉시 다른 사람에게 표시됩니다.</string>
 </resources>

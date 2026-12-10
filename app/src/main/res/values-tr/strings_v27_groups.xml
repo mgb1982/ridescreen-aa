@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s katıldı</string>
     <string name="grp_evt_left">%1$s ayrıldı</string>
     <string name="grp_evt_more">ve %1$d kişi daha</string>
+    <string name="grp_profile_title">Bu sürüşteki profilin</string>
+    <string name="grp_profile_nick">Takma adı değiştir</string>
+    <string name="grp_profile_photo_bike">Motorumun fotoğrafını kullan</string>
+    <string name="grp_profile_photo_pick">Fotoğraf seç</string>
+    <string name="grp_profile_photo_none">Fotoğraf yok</string>
+    <string name="grp_profile_note">Takma adın ve fotoğrafın bu grubun üyelerine gönderilir ve sürüş bitince silinir.</string>
+    <string name="grp_profile_later">Bu telefona kaydedildi. Sunucu izin verir vermez diğerleri de görecek.</string>
 </resources>

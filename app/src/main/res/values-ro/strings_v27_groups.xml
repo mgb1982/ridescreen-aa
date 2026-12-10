@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s s-a alăturat</string>
     <string name="grp_evt_left">%1$s a plecat</string>
     <string name="grp_evt_more">și încă %1$d</string>
+    <string name="grp_profile_title">Profilul tău în această ieșire</string>
+    <string name="grp_profile_nick">Schimbă porecla</string>
+    <string name="grp_profile_photo_bike">Folosește fotografia motocicletei mele</string>
+    <string name="grp_profile_photo_pick">Alege o fotografie</string>
+    <string name="grp_profile_photo_none">Fără fotografie</string>
+    <string name="grp_profile_note">Porecla și fotografia ta sunt trimise membrilor acestui grup și șterse la sfârșitul ieșirii.</string>
+    <string name="grp_profile_later">Salvat pe acest telefon. Ceilalți vor vedea imediat ce serverul permite.</string>
 </resources>

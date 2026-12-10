@@ -337,6 +337,11 @@ class GroupRideActivity : AppCompatActivity() {
         }
         outBox.visibility = View.GONE
         inBox.visibility = View.VISIBLE
+        // The keyboard of the name / code field stayed open over the map after creating or joining (10 Dec 2026).
+        currentFocus?.let { f ->
+            (getSystemService(INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)?.hideSoftInputFromWindow(f.windowToken, 0)
+            f.clearFocus()
+        }
         codeView.text = GroupRideLogic.displayCode(s.code)
         showQr(GroupRideLogic.displayCode(s.code))
         endBtn.visibility = if (GroupRide.isCreator()) View.VISIBLE else View.GONE
@@ -374,6 +379,67 @@ class GroupRideActivity : AppCompatActivity() {
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
+    // ---------------------------------------------------------------- my nickname and photo
+
+    private var ownPhotoKey: String? = null
+    private var ownPhotoBmp: android.graphics.Bitmap? = null
+
+    /** My photo as chosen on this phone (decoded once per choice). */
+    private fun ownPhoto(): android.graphics.Bitmap? {
+        val key = "${GroupProfile.source(this)}|${GroupProfile.stamp(this)}"
+        if (key != ownPhotoKey) { ownPhotoKey = key; ownPhotoBmp = GroupProfile.ownBitmap(this) }
+        return ownPhotoBmp
+    }
+
+    private val photoPicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null && GroupProfile.importCustom(this, uri)) profileDone(null)
+    }
+
+    private fun profileDone(newName: String?) {
+        GroupRide.profileChanged(this, newName)
+        if (!GroupRide.profileSupported) android.widget.Toast.makeText(this, R.string.grp_profile_later, android.widget.Toast.LENGTH_LONG).show()
+        renderMembers()
+    }
+
+    /** Tapping my own row: change the nickname or where my photo comes from. */
+    private fun editProfile() {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(8), dp(24), 0) }
+        box.addView(TextView(this).apply {
+            setText(R.string.grp_profile_note); textSize = 13f; setTextColor(getColor(R.color.text_secondary)); setPadding(0, 0, 0, dp(8))
+        })
+        val dialog = MaterialAlertDialogBuilder(this).setTitle(R.string.grp_profile_title).setView(box)
+            .setNegativeButton(android.R.string.cancel, null).create()
+        fun option(text: Int, chosen: Boolean, action: () -> Unit) = box.addView(TextView(this).apply {
+            setText(text); textSize = 16f; setPadding(0, dp(14), 0, dp(14))
+            setTextColor(getColor(if (chosen) R.color.brand_gold else R.color.text_primary))
+            isClickable = true
+            setOnClickListener { dialog.dismiss(); action() }
+        })
+        val source = GroupProfile.source(this)
+        val bike = GroupProfile.bikePhotoPath(this) != null
+        option(R.string.grp_profile_nick, false) { editNick() }
+        if (bike) option(R.string.grp_profile_photo_bike, source == GroupPhotoSource.BIKE) {
+            GroupProfile.setSource(this, GroupPhotoSource.BIKE); profileDone(null)
+        }
+        option(R.string.grp_profile_photo_pick, source == GroupPhotoSource.CUSTOM) { photoPicker.launch("image/*") }
+        option(R.string.grp_profile_photo_none, source == GroupPhotoSource.NONE || (source == GroupPhotoSource.BIKE && !bike)) {
+            GroupProfile.setSource(this, GroupPhotoSource.NONE); profileDone(null)
+        }
+        dialog.show()
+    }
+
+    private fun editNick() {
+        val input = android.widget.EditText(this).apply {
+            setText(GroupRide.session?.display ?: GroupRide.savedName(this@GroupRideActivity))
+            setSingleLine(); setSelection(text.length)
+            filters = arrayOf(android.text.InputFilter.LengthFilter(24))
+        }
+        val wrap = android.widget.FrameLayout(this).apply { setPadding(dp(24), dp(8), dp(24), 0); addView(input) }
+        MaterialAlertDialogBuilder(this).setTitle(R.string.grp_profile_nick).setView(wrap)
+            .setPositiveButton(android.R.string.ok) { _, _ -> profileDone(input.text.toString()) }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
     private fun row(i: GroupMemberInfo): View {
         val lost = i.member.state == GroupMemberState.LOST
         val line = LinearLayout(this).apply {
@@ -381,24 +447,38 @@ class GroupRideActivity : AppCompatActivity() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(8), 0, dp(8))
         }
-        line.addView(
+        // The rider's photo inside a ring of their colour; the initials when there is none.
+        val ring = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(if (lost) GroupMarkIcon.LOST_GREY else GroupMark.colourOf(i.colourIndex))
+        }
+        val photo = if (i.isYou) ownPhoto() else GroupRide.avatarOf(i.member.id)
+        val face: View = if (photo != null) {
+            android.widget.ImageView(this).apply {
+                setImageBitmap(GroupProfile.circle(photo, dp(38)))
+                setPadding(dp(2), dp(2), dp(2), dp(2))
+                background = ring
+                if (lost) alpha = 0.55f
+            }
+        } else {
             TextView(this).apply {
                 text = i.initials
                 setTextColor(Color.WHITE)
                 textSize = 15f
                 typeface = android.graphics.Typeface.DEFAULT_BOLD
                 gravity = Gravity.CENTER
-                background = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setColor(if (lost) GroupMarkIcon.LOST_GREY else GroupMark.colourOf(i.colourIndex))
-                }
-            },
-            LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(12) },
-        )
+                background = ring
+            }
+        }
+        line.addView(face, LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(12) })
+        if (i.isYou) {
+            line.isClickable = true
+            line.setOnClickListener { editProfile() }
+        }
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.addView(
             TextView(this).apply {
-                text = if (i.isYou) "${i.member.name} ${getString(R.string.grp_you)}" else i.member.name
+                text = if (i.isYou) "${i.member.name} ${getString(R.string.grp_you)}  ✎" else i.member.name
                 setTextColor(getColor(R.color.text_primary))
                 textSize = 16f
                 typeface = android.graphics.Typeface.DEFAULT_BOLD

@@ -68,4 +68,11 @@
     <string name="grp_evt_joined">%1$s се присъедини</string>
     <string name="grp_evt_left">%1$s напусна</string>
     <string name="grp_evt_more">и още %1$d</string>
+    <string name="grp_profile_title">Твоят профил в това каране</string>
+    <string name="grp_profile_nick">Смяна на прякора</string>
+    <string name="grp_profile_photo_bike">Използвай снимката на мотора ми</string>
+    <string name="grp_profile_photo_pick">Избери снимка</string>
+    <string name="grp_profile_photo_none">Без снимка</string>
+    <string name="grp_profile_note">Прякорът и снимката ти се изпращат на членовете на тази група и се изтриват в края на карането.</string>
+    <string name="grp_profile_later">Запазено на този телефон. Останалите ще го видят, щом сървърът го позволи.</string>
 </resources>

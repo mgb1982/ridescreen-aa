@@ -69,4 +69,11 @@
     <string name="grp_evt_joined">%1$s joined</string>
     <string name="grp_evt_left">%1$s left</string>
     <string name="grp_evt_more">+%1$d more</string>
+    <string name="grp_profile_title">Your profile in this ride</string>
+    <string name="grp_profile_nick">Change nickname</string>
+    <string name="grp_profile_photo_bike">Use my bike\'s photo</string>
+    <string name="grp_profile_photo_pick">Choose a photo</string>
+    <string name="grp_profile_photo_none">No photo</string>
+    <string name="grp_profile_note">Your nickname and photo are sent to the members of this group and deleted when the ride ends.</string>
+    <string name="grp_profile_later">Saved on this phone. The others will see it as soon as the server allows it.</string>
 </resources>

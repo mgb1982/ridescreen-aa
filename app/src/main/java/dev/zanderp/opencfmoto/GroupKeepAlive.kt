@@ -40,4 +40,14 @@ object GroupKeepAlive {
     /** How often to ask the GPS: [stillForMs] is how long the rider has not been moving (0 while moving). */
     fun gpsIntervalMs(moving: Boolean, stillForMs: Long): Long =
         if (moving || stillForMs < RELAX_AFTER_MS) GPS_MOVING_MS else GPS_STILL_MS
+
+    /** A GPS fix this recent is not replaced by a network one (ms). */
+    const val GPS_KEEPS_MS = 20_000L
+
+    /**
+     * Whether a new fix replaces the one held. The GPS is the good one; the network position (Wi-Fi, cell towers) is
+     * the fallback for when the GPS has gone quiet: indoors, a garage, the phone in a bag.
+     */
+    fun takesFix(newIsGps: Boolean, oldIsGps: Boolean, oldAgeMs: Long): Boolean =
+        newIsGps || !oldIsGps || oldAgeMs > GPS_KEEPS_MS
 }
