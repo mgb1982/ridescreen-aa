@@ -1,6 +1,6 @@
 # OpenCfMoto — Privacy & Permissions
 
-_Last updated: 2026-12-02 (telemetry now stores the country of the connection)_
+_Last updated: 2026-12-10 (group rides; dash model in the optional report)_
 
 > **RideScreen AA** is a fork of OpenCfMoto maintained by Manel (GitHub: mgb1982). Everything
 > below applies to it; the only difference is **who receives the anonymous reports** — since
@@ -114,6 +114,7 @@ When **Anonymous usage & crash reports** is on (Setup → Privacy):
 | App version / Android API level / UI locale | Bike SSID, Wi‑Fi password, QR secrets |
 | Phone model (e.g. “samsung SM-S918B”) and installed RAM, rounded | Serial numbers, IMEI, advertising ID |
 | Occasional “still installed” heartbeat | GPS trip routes or destinations |
+| The bike's dash **model number** from its pairing code (a number shared by many bikes), the dash's **screen size** (Android only) and whether the picture **reached the dash** (worked / did not / not tried) | The bike's Wi‑Fi name, MAC address, serial numbers, name or any other identifier of the bike |
 | Redacted crash stack / short error text | Dash video, camera frames, contacts |
 
 If the phone has no internet (or is only on the bike SoftAP), events stay in a
@@ -123,9 +124,11 @@ small local queue and upload later over cellular/home Wi‑Fi. Turning the toggl
 The ingest service is a Cloudflare Worker + D1 database run by the RideScreen AA
 maintainer; its full source is in this repository under [`telemetry/`](telemetry/).
 It stores only what the app sends (the random UUID, version info, Android API
-level, UI language, the phone model and RAM, and the redacted crash/error text), plus the country your
+level, UI language, the phone model and RAM, whether the app is the Android or the iPhone one, the dash model
+number, its screen size and whether the connection to the dash worked, and the redacted crash/error text), plus the country your
 connection comes from (a two-letter code such as ES or TH, as Cloudflare resolves it; since 27 Nov 2026). It does
-**not** store your IP address, city or any request headers. Records are deleted automatically
+**not** store your IP address, city or any request headers (Cloudflare, as the host, keeps its own request logs for a few days:
+see [Group rides](#group-rides)). Records are deleted automatically
 after 180 days without activity. New crashes and errors trigger a private
 Telegram notification to the maintainer so they can be fixed quickly; the data is
 not shared with anyone else and is used for maintenance only.
@@ -218,6 +221,36 @@ project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-
 - **Trip video fields.** The data fields you choose for a trip video are saved on the phone. The video is
   made and stored on the phone, and shared only when you tap Share.
 
+## Group rides
+
+An optional feature: you create a group, or join one with an 8-character code, and the riders of the group see each
+other on a map. It needs no account and nothing is sent unless you create or join a group.
+
+- **What is sent.** While you are in a group, the app sends to the RideScreen server (the same Cloudflare Worker as the
+  anonymous reports; code in [`telemetry/src/grp/`](telemetry/src/grp/)) your **position, speed, heading and the nickname
+  you type** (at most 12 characters), about every 10 seconds (every 30 seconds when you are stopped), and receives the same
+  data from the other riders. During the ride you can change your nickname and, if you want, set a **small photo of you**
+  (a square picture of 96 × 96 pixels, about 6 KB); the photo is sent only when you choose one.
+- **Who sees it.** Only the other riders of that group, on their phones. Anyone who has the group's code can join, so share
+  it only with people you ride with. Your phone holds a secret that proves to the server that you are a member; the server
+  keeps only a hash of it. There is no public page, search or export for groups.
+- **How long it is kept.** Positions are held only in the server's memory (no track history is written). The member list
+  (nicknames, the hash of each secret) and the photos are stored while the group lives and are **deleted when you leave
+  (your entry and your photo at once), two minutes after the creator ends the ride, ten minutes after the last rider has
+  left, and in any case 12 hours after the group was created**. Nothing about a group is kept after that. The other riders'
+  phones keep your photo only while the group lasts.
+- **How to leave.** Tap *Leave group*: your entry is removed and the app stops sending. If you only close the app or lose
+  coverage, the others see you as "lost" and your entry stays until the group is deleted as described above.
+- **What is not stored.** No account, no phone number and no IP address in the group data, and no per-rider log written by
+  RideScreen's code. To limit abuse the server keeps, in memory and for minutes, a counter per client under a name derived
+  from a salted hash of the connection that changes every day (not the address itself), and a number with the count of
+  groups created per hour.
+- **Host.** The service runs on Cloudflare, which as the host sees every request to the server, including the connection
+  address. Cloudflare's own Worker logs are switched on for this service and may record the web address of each request
+  (for groups it contains the group's code), request headers and connection details, for about 3 days on the plan in use.
+  RideScreen's code writes no positions, nicknames or photos to them. This applies to every request to this server,
+  including the anonymous reports above.
+
 ## Android backups
 
 RideScreen AA allows Android's own backup. These are **excluded** from cloud backups and phone-to-phone
@@ -236,6 +269,8 @@ Google's terms, not on any server of this project. After a restore you scan the 
 - **Android Auto:** Navigation and media run inside Google's Android Auto app;
   OpenCfMoto only receives and relays its video/audio to the dash. Anything
   Android Auto or its apps send is governed by Google's and those apps' terms.
+- **Group rides:** nickname, position and optional photo go to the other riders of your group through the RideScreen server;
+  see [Group rides](#group-rides).
 - The **bike's Wi-Fi** is a local display transport and may have no internet.
   The app keeps it separate from your normal connectivity where Android allows.
 
