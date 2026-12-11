@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">Trasa GPX</string>
+    <string name="gpx_my_routes">Moje trasy</string>
+    <string name="gpx_reverse">Odwróć kierunek</string>
+    <string name="gpx_reverse_on">Kierunek odwrócony · dotknij, aby wrócić do oryginału</string>
+    <string name="gpx_delete_route">Usuń trasę</string>
+    <string name="gpx_stops_count">Postoje: %1$d</string>
+    <string name="gpx_stops_left_out">Pominięte postoje: %1$d (maksymalnie %2$d)</string>
+    <string name="gpx_has_jumps">Przeskoki między odcinkami śladu: %1$d</string>
+</resources>

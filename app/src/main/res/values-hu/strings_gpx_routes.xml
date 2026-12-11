@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">GPX útvonal</string>
+    <string name="gpx_my_routes">Útvonalaim</string>
+    <string name="gpx_reverse">Irány megfordítása</string>
+    <string name="gpx_reverse_on">Megfordítva · koppints az eredetihez</string>
+    <string name="gpx_delete_route">Útvonal törlése</string>
+    <string name="gpx_stops_count">%1$d megálló</string>
+    <string name="gpx_stops_left_out">%1$d megálló kimaradt (legfeljebb %2$d)</string>
+    <string name="gpx_has_jumps">%1$d ugrás a nyomvonal szakaszai között</string>
+</resources>

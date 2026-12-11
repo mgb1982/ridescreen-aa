@@ -58,6 +58,10 @@ class GpxActivity : AppCompatActivity() {
     private lateinit var offlineList: LinearLayout
     private lateinit var offlineClearRasterBtn: MaterialButton
     private var cachedFile: File? = null
+    /** The route of "My routes" in use, and whether the rider wants it the other way round. */
+    private var currentEntry: GpxLibrary.Entry? = null
+    private var reversed = false
+    private var routesBox: android.widget.LinearLayout? = null
     private var displayName: String = ""
     private var parsed: GpxTrack? = null
     private var offlineReady = false
@@ -75,6 +79,11 @@ class GpxActivity : AppCompatActivity() {
                 uri, Intent.FLAG_GRANT_READ_URI_PERMISSION,
             )
         } catch (_: Exception) { }
+        importGpx(uri)
+    }
+
+    /** A GPX picked here or opened from another app: copied in, read, and kept in "My routes". */
+    private fun importGpx(uri: Uri) {
         val name = queryDisplayName(uri) ?: "track.gpx"
         progressBar.isVisible = true
         progressLabel.text = "Loading GPX…"
@@ -113,19 +122,47 @@ class GpxActivity : AppCompatActivity() {
                 }
                 return@thread
             }
+            if (track.points.size < 2) {
+                dest.delete()
+                runOnUiThread {
+                    progressBar.isVisible = false
+                    Toast.makeText(this, "GPX has no track points or waypoints", Toast.LENGTH_LONG).show()
+                }
+                return@thread
+            }
             val nav = GpxNav(track)
+            // Kept in the app's own files: the copy in the cache could be emptied by the system at any time.
+            val entry = runCatching { GpxLibrary.add(this, dest, track, nav) }.getOrNull()
+            val kept = entry?.let { GpxLibrary.file(this, it) }?.takeIf { it.exists() }
+            if (kept != null) dest.delete()
             runOnUiThread {
-                cachedFile = dest
+                showRoute(kept ?: dest, track, nav, entry, name)
+            }
+        }
+    }
+
+    /** The route chosen (just imported, or picked from "My routes") becomes the one the buttons act on. */
+    private fun showRoute(file: File, track: GpxTrack, nav: GpxNav, entry: GpxLibrary.Entry?, fallbackName: String) {
+        run {
+            run {
+                cachedFile = file
                 parsed = track
-                displayName = track.name.ifBlank { name }
+                currentEntry = entry
+                reversed = entry?.reversed ?: false
+                displayName = track.name.ifBlank { fallbackName }
                 offlineReady = false
                 fileLabel.text = buildString {
                     append(displayName)
-                    append("  ·  ${track.points.size} pts · ${track.waypoints.size} wpt")
+                    append("  ·  ${track.points.size} pts · ")
+                    append(getString(R.string.gpx_stops_count, nav.stops.size))
                     if (nav.totalM > 0) {
                         append(" · ").append(GpxNav.formatDistance(nav.totalM, MapPrefs.units(this@GpxActivity)))
                     }
+                    val out = entry?.stopsLeftOut ?: 0
+                    if (out > 0) append('\n').append(getString(R.string.gpx_stops_left_out, out, GpxStops.MAX_STOPS))
+                    if (track.gaps.isNotEmpty()) append('\n').append(getString(R.string.gpx_has_jumps, track.gaps.size))
                 }
+                renderRoutes()
                 projectBtn.isEnabled = true
                 findViewById<MaterialButton>(R.id.gpx_open_map).isEnabled = true
                 offlineBtn.isEnabled = track.points.isNotEmpty()
@@ -198,6 +235,14 @@ class GpxActivity : AppCompatActivity() {
             pickLauncher.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "*/*"))
         }
         offlineBtn.setOnClickListener { downloadOffline() }
+        // "My routes" and "Reverse", under the file line.
+        (fileLabel.parent as? android.widget.LinearLayout)?.let { parent ->
+            val box = android.widget.LinearLayout(this).apply { orientation = android.widget.LinearLayout.VERTICAL }
+            parent.addView(box, parent.indexOfChild(fileLabel) + 1)
+            routesBox = box
+        }
+        renderRoutes()
+        handleOpenIntent(intent)
         findViewById<MaterialButton>(R.id.gpx_open_map).setOnClickListener { openGpxOnPhoneMap() }
         projectBtn.setOnClickListener { startGpxProjection() }
         findViewById<MaterialButton>(R.id.gpx_search_btn).setOnClickListener { runSearch() }
@@ -653,7 +698,7 @@ class GpxActivity : AppCompatActivity() {
         ensureLocationPermission()
         ProjectionHolder.projection?.let { try { it.stop() } catch (_: Exception) {} }
         ProjectionHolder.projection = null
-        GpxSession.prepareGpx(file, displayName, overlays())
+        GpxSession.prepareGpx(file, displayName, overlays(), reversed)
         launchSession(toBike = false)
     }
 
@@ -674,7 +719,7 @@ class GpxActivity : AppCompatActivity() {
         }
         ProjectionHolder.projection?.let { try { it.stop() } catch (_: Exception) {} }
         ProjectionHolder.projection = null
-        GpxSession.prepareGpx(file, displayName, overlays())
+        GpxSession.prepareGpx(file, displayName, overlays(), reversed)
         launchSession(toBike = true)
     }
 
@@ -1091,6 +1136,94 @@ class GpxActivity : AppCompatActivity() {
             text = getString(R.string.ux_retry)
             setOnClickListener { retry() }
         })
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleOpenIntent(intent)
+    }
+
+    /** A .gpx opened with RideScreen from Files, mail or a chat. */
+    private fun handleOpenIntent(intent: Intent?) {
+        val uri: Uri? = when (intent?.action) {
+            Intent.ACTION_VIEW -> intent.data
+            Intent.ACTION_SEND -> @Suppress("DEPRECATION") (intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri)
+            else -> null
+        }
+        if (uri == null) return
+        intent?.action = null   // once: a rotation must not import it again
+        LogBus.log("[GPX] opened from another app")
+        importGpx(uri)
+    }
+
+    private fun renderRoutes() {
+        val box = routesBox ?: return
+        box.removeAllViews()
+        val d = resources.displayMetrics.density
+        if (cachedFile != null) {
+            box.addView(MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+                setText(if (reversed) R.string.gpx_reverse_on else R.string.gpx_reverse)
+                setOnClickListener {
+                    reversed = !reversed
+                    currentEntry?.let { e -> GpxLibrary.setReversed(this@GpxActivity, e.id, reversed); currentEntry = e.copy(reversed = reversed) }
+                    renderRoutes()
+                }
+            })
+        }
+        val routes = GpxLibrary.list(this)
+        if (routes.isEmpty()) return
+        box.addView(TextView(this).apply {
+            setText(R.string.gpx_my_routes)
+            setTextColor(ContextCompat.getColor(this@GpxActivity, R.color.text_primary))
+            textSize = 15f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setPadding(0, (12 * d).toInt(), 0, (4 * d).toInt())
+        })
+        for (e in routes) {
+            val chosen = e.id == currentEntry?.id
+            box.addView(TextView(this).apply {
+                text = buildString {
+                    append(e.name).append('\n')
+                    append(GpxNav.formatDistance(e.lengthM, MapPrefs.units(this@GpxActivity))).append(" · ")
+                    append(getString(R.string.gpx_stops_count, e.stops))
+                }
+                setTextColor(ContextCompat.getColor(this@GpxActivity, if (chosen) R.color.brand_gold else R.color.text_secondary))
+                textSize = 14f
+                setPadding(0, (8 * d).toInt(), 0, (8 * d).toInt())
+                isClickable = true
+                setOnClickListener { openSaved(e) }
+                setOnLongClickListener {
+                    com.google.android.material.dialog.MaterialAlertDialogBuilder(this@GpxActivity)
+                        .setTitle(e.name)
+                        .setPositiveButton(R.string.gpx_delete_route) { _, _ ->
+                            GpxLibrary.delete(this@GpxActivity, e.id)
+                            if (currentEntry?.id == e.id) currentEntry = null
+                            renderRoutes()
+                        }
+                        .setNegativeButton(android.R.string.cancel, null).show()
+                    true
+                }
+            })
+        }
+    }
+
+    /** A route of "My routes": read again off the main thread, then it is the one in use. */
+    private fun openSaved(e: GpxLibrary.Entry) {
+        val file = GpxLibrary.file(this, e)
+        progressBar.isVisible = true
+        kotlin.concurrent.thread(name = "gpx-open", isDaemon = true) {
+            val track = runCatching { GpxParser.parse(file) }.getOrNull()
+            val nav = track?.takeIf { it.points.size >= 2 }?.let { GpxNav(it) }
+            runOnUiThread {
+                progressBar.isVisible = false
+                if (track == null || nav == null) {
+                    Toast.makeText(this, "Invalid GPX", Toast.LENGTH_LONG).show()
+                } else {
+                    showRoute(file, track, nav, e, e.name)
+                }
+            }
+        }
     }
 
     private fun refreshLists() {

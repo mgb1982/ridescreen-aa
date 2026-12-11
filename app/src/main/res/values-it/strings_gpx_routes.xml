@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">Percorso GPX</string>
+    <string name="gpx_my_routes">I miei percorsi</string>
+    <string name="gpx_reverse">Inverti il senso</string>
+    <string name="gpx_reverse_on">Senso invertito · tocca per tornare all’originale</string>
+    <string name="gpx_delete_route">Elimina percorso</string>
+    <string name="gpx_stops_count">%1$d soste</string>
+    <string name="gpx_stops_left_out">%1$d soste escluse (al massimo %2$d)</string>
+    <string name="gpx_has_jumps">%1$d salti tra tratti della traccia</string>
+</resources>

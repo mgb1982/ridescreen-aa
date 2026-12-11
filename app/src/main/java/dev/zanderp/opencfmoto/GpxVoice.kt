@@ -97,7 +97,8 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
         }
         val wpt = p.nextWaypoint
         val wptM = p.nextWaypointM
-        if (wpt != null && wptM != null && wptM <= 120) {
+        // The road covered in about 8 s, between 120 and 400 m: at speed, 120 m is already too late to slow down.
+        if (wpt != null && wptM != null && wptM <= (speedMps * 8f).coerceIn(120f, 400f)) {
             val key = "${wpt.lat},${wpt.lon}"
             if (key != lastWptKey) {
                 lastWptKey = key

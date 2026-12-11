@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">Маршрут GPX</string>
+    <string name="gpx_my_routes">Мои маршруты</string>
+    <string name="gpx_reverse">Развернуть направление</string>
+    <string name="gpx_reverse_on">Развёрнут · нажми, чтобы вернуть исходное</string>
+    <string name="gpx_delete_route">Удалить маршрут</string>
+    <string name="gpx_stops_count">Остановок: %1$d</string>
+    <string name="gpx_stops_left_out">Остановок пропущено: %1$d (не более %2$d)</string>
+    <string name="gpx_has_jumps">Разрывов между участками трека: %1$d</string>
+</resources>

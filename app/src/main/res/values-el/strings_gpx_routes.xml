@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">Διαδρομή GPX</string>
+    <string name="gpx_my_routes">Οι διαδρομές μου</string>
+    <string name="gpx_reverse">Αντιστροφή φοράς</string>
+    <string name="gpx_reverse_on">Αντεστραμμένη · πάτησε για την αρχική</string>
+    <string name="gpx_delete_route">Διαγραφή διαδρομής</string>
+    <string name="gpx_stops_count">Στάσεις: %1$d</string>
+    <string name="gpx_stops_left_out">Στάσεις που έμειναν εκτός: %1$d (το πολύ %2$d)</string>
+    <string name="gpx_has_jumps">Άλματα ανάμεσα σε τμήματα του ίχνους: %1$d</string>
+</resources>

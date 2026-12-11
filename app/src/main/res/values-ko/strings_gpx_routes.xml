@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">GPX 경로</string>
+    <string name="gpx_my_routes">내 경로</string>
+    <string name="gpx_reverse">방향 뒤집기</string>
+    <string name="gpx_reverse_on">뒤집힘 · 원래 방향으로 돌리려면 탭</string>
+    <string name="gpx_delete_route">경로 삭제</string>
+    <string name="gpx_stops_count">정차 지점 %1$d곳</string>
+    <string name="gpx_stops_left_out">정차 지점 %1$d곳 제외됨 (최대 %2$d곳)</string>
+    <string name="gpx_has_jumps">트랙 구간 사이 건너뜀 %1$d곳</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">GPX-Route</string>
+    <string name="gpx_my_routes">Meine Routen</string>
+    <string name="gpx_reverse">Richtung umkehren</string>
+    <string name="gpx_reverse_on">Umgekehrt · tippen für die Originalrichtung</string>
+    <string name="gpx_delete_route">Route löschen</string>
+    <string name="gpx_stops_count">%1$d Stopps</string>
+    <string name="gpx_stops_left_out">%1$d Stopps ausgelassen (höchstens %2$d)</string>
+    <string name="gpx_has_jumps">%1$d Sprünge zwischen Abschnitten der Strecke</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">GPX маршрут</string>
+    <string name="gpx_my_routes">Моите маршрути</string>
+    <string name="gpx_reverse">Обърни посоката</string>
+    <string name="gpx_reverse_on">Обърната посока · докосни за оригиналната</string>
+    <string name="gpx_delete_route">Изтрий маршрута</string>
+    <string name="gpx_stops_count">Спирки: %1$d</string>
+    <string name="gpx_stops_left_out">Пропуснати спирки: %1$d (най-много %2$d)</string>
+    <string name="gpx_has_jumps">Скокове между участъци на следата: %1$d</string>
+</resources>

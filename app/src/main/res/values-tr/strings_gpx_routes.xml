@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">GPX rotası</string>
+    <string name="gpx_my_routes">Rotalarım</string>
+    <string name="gpx_reverse">Yönü ters çevir</string>
+    <string name="gpx_reverse_on">Ters çevrildi · asıl yön için dokun</string>
+    <string name="gpx_delete_route">Rotayı sil</string>
+    <string name="gpx_stops_count">%1$d durak</string>
+    <string name="gpx_stops_left_out">%1$d durak dışarıda kaldı (en fazla %2$d)</string>
+    <string name="gpx_has_jumps">İz bölümleri arasında %1$d atlama</string>
+</resources>

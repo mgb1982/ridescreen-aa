@@ -84,7 +84,7 @@ class GpxDashUi(
             runCatching { GpxParser.parse(f) }.getOrElse { err ->
                 log("[GPX] parse failed: $err"); null
             }
-        }
+        }?.let { if (GpxSession.gpxReversed) it.reversed() else it }
         if (mode == GpxSession.Mode.GPX && track == null) {
             log("[GPX] no track")
             return false
@@ -112,6 +112,8 @@ class GpxDashUi(
         }
         var lastLoc: Location? = null
         var osrmRequested = false
+        var stopNotice: String? = null
+        var stopNoticeUntil = 0L
         /** Taking a navigation another map started: do not tell it back. */
         var adopting = false
         voiceLocal.muted = { navPeer?.let { GpxNavSync.passive(it) } == true }
@@ -2357,18 +2359,8 @@ class GpxDashUi(
                 paintLapHud()
                 val alt = if (loc.hasAltitude()) loc.altitude else null
                 val dest = liveDest
-                if (liveMode == GpxSession.Mode.GPX && !gpxOriented && track != null) {
-                    gpxOriented = true
-                    val heading = if (loc.hasBearing() && loc.speed > 1.0f) loc.bearing else null
-                    val (oriented, flipped) = track!!.orientedForRider(loc.latitude, loc.longitude, heading)
-                    if (flipped) {
-                        track = oriented
-                        liveNav = GpxNav(oriented)
-                        log("[GPX] reversed track to match rider heading")
-                        if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_track_reversed))
-                        refreshTitle()
-                    }
-                }
+                // The way round is the rider's choice in the preview ("Reverse"). It used to be guessed here at the
+                // first fix and the track flipped without asking; riding against the chosen way is "off the route".
                 val nav = liveNav
                 if (liveMode == GpxSession.Mode.NAV_TO && dest != null && nav == null && !osrmRequested) {
                     osrmRequested = true
@@ -2407,7 +2399,24 @@ class GpxDashUi(
                 }
                 val prog = nav?.progress(loc.latitude, loc.longitude, loc.speed, alt, units)
                 val speedKmh = loc.speed * 3.6f
+                // Stops: a notice at each one (and at one off the route when its point is passed); the route goes on.
+                nav?.takeStopEvents()?.forEach { e ->
+                    val ph = MapPhrases.current()
+                    val text = when (e) {
+                        is GpxStops.Event.Reached -> ph.stopReached(e.stop.name)
+                        is GpxStops.Event.Passed ->
+                            if (e.stop.onRoute) null else ph.stopOffRoute(e.stop.name, GpxNav.formatDistance(e.stop.offsetM, units))
+                    }
+                    log("[GPX] stop ${e.stop.id} ${if (e is GpxStops.Event.Reached) "reached" else "passed"}${if (e.stop.onRoute) "" else " (off route ${e.stop.offsetM.toInt()} m)"}")
+                    if (text != null) {
+                        stopNotice = text
+                        stopNoticeUntil = android.os.SystemClock.elapsedRealtime() + 10_000L
+                        if (voiceOn) voiceLocal.speak(text)
+                    }
+                }
+                val noticeNow = stopNotice?.takeIf { android.os.SystemClock.elapsedRealtime() < stopNoticeUntil }
                 statusView.text = when {
+                    noticeNow != null -> noticeNow
                     nav != null -> GpxNav.formatHud(
                         speedKmh, rideStats.avgKmh(), prog, nav.totalM, units, showNextStop,
                     )

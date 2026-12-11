@@ -21,6 +21,21 @@ class GpxNav(
     private val stepIndex: IntArray
     /** Last snapped index — stay on the forward leg instead of hopping to a return loop. */
     private var cursor = 0
+    private var lastRescanNs = 0L
+    private var lastLat = Double.NaN
+    private var lastLon = Double.NaN
+    /** The stops of the route in the order the rider meets them (empty for a calculated route). */
+    val stops: List<GpxStop>
+    private val follow: GpxStops.Follow
+    private val stopEvents = ArrayList<GpxStops.Event>()
+
+    /** What happened to the stops since the last call (reached, or left behind): each is given once. */
+    fun takeStopEvents(): List<GpxStops.Event> {
+        if (stopEvents.isEmpty()) return emptyList()
+        val out = ArrayList(stopEvents)
+        stopEvents.clear()
+        return out
+    }
 
     init {
         val n = track.points.size
@@ -44,6 +59,8 @@ class GpxNav(
             cumAscentM[i] = asc
         }
         totalM = acc
+        stops = GpxStops.build(track.points, cumDistM, track.waypoints)
+        follow = GpxStops.Follow(stops)
         hasElevation = elevCount >= (n / 2).coerceAtLeast(2)
         totalAscentM = asc
         // Snap each OSRM maneuver to the nearest track point so cues can be ordered along the ride.
@@ -93,6 +110,7 @@ class GpxNav(
         val snapLat: Double,
         val snapLon: Double,
         val nextWaypoint: GpxPoint?,
+        /** To the next stop: the road left to its point on the track plus the way off the track to it. */
         val nextWaypointM: Double?,
         val trackBearingDeg: Float,
         val upcomingTurn: TurnCue?,
@@ -104,6 +122,8 @@ class GpxNav(
         val gradePct: Double?,
         /** ETA seconds at [speedMps] (null if too slow). */
         val etaSec: Long?,
+        /** The next stop of the route, in route order; null when none is left. */
+        val nextStop: GpxStop? = null,
     )
 
     fun progress(
@@ -118,22 +138,61 @@ class GpxNav(
         val searchFrom = (cursor - 8).coerceAtLeast(0)
         var bestI = cursor.coerceIn(0, n - 1)
         var bestD = Double.MAX_VALUE
-        for (i in searchFrom until n) {
+        // Only the road just ahead: looking to the end of the file let the way back of an out-and-back route win
+        // (it runs along the same road), and cost a walk of the whole track at every fix.
+        val aheadLimit = cumDistM[bestI] + SEARCH_AHEAD_M
+        // First, no farther than the rider can have gone since the fix before: what cannot have happened is to be
+        // farther along than the distance moved. Any fixed reach lets a jump of that size through near the turn of
+        // an out-and-back route. (Agreed with the iPhone app.)
+        val moved = if (lastLat.isNaN()) -1.0 else haversineM(lastLat, lastLon, lat, lon)
+        if (moved < 0 || moved >= 1.0) { lastLat = lat; lastLon = lon }
+        var foundNear = false
+        if (moved >= 0) {
+            val reach = cumDistM[bestI] + moved + MOVED_MARGIN_M
+            var k = searchFrom
+            while (k < n && (k <= cursor + 1 || cumDistM[k] <= reach)) {
+                val p = track.points[k]
+                val d = haversineM(lat, lon, p.lat, p.lon)
+                if (d < bestD) { bestD = d; bestI = k }
+                k++
+            }
+            foundNear = bestD <= ON_TRACK_M
+        }
+        var i = if (foundNear) n else searchFrom
+        while (i < n && (i <= bestI + SEARCH_MIN_POINTS || cumDistM[i] <= aheadLimit)) {
             val p = track.points[i]
             val d = haversineM(lat, lon, p.lat, p.lon)
             if (d < bestD) {
                 bestD = d
                 bestI = i
             }
+            // On the road and already well past the nearest point: stop here. Near the turn of an out-and-back
+            // route the way back is inside the window too, a few metres to one side, and must not win.
+            if (bestD <= ON_TRACK_M && cumDistM[i] - cumDistM[bestI] > PAST_NEAREST_M) break
+            i++
         }
-        if (bestD > 80.0) {
-            for (i in track.points.indices) {
-                val p = track.points[i]
+        val nowNs = System.nanoTime()
+        if (bestD > 80.0 && (lastRescanNs == 0L || nowNs - lastRescanNs > RESCAN_EVERY_NS)) {
+            // Far from the road just ahead (a detour, or the ride starts half way): look at the whole track, at
+            // most every few seconds, and prefer what lies ahead over a nearer point of a leg already ridden.
+            lastRescanNs = nowNs
+            var allD = Double.MAX_VALUE; var allI = bestI
+            var aheadD = Double.MAX_VALUE
+            for (k in track.points.indices) {
+                val p = track.points[k]
                 val d = haversineM(lat, lon, p.lat, p.lon)
-                if (d < bestD) {
-                    bestD = d
-                    bestI = i
+                if (d < allD) { allD = d; allI = k }
+                if (k >= searchFrom && d < aheadD) aheadD = d
+            }
+            if (aheadD <= allD + RESCAN_PREFER_AHEAD_M) {
+                // The first point ahead that is about as near as the nearest one ahead: the next pass, not a later one.
+                for (k in searchFrom until n) {
+                    val p = track.points[k]
+                    val d = haversineM(lat, lon, p.lat, p.lon)
+                    if (d <= aheadD + 30.0) { bestI = k; bestD = d; break }
                 }
+            } else {
+                bestI = allI; bestD = allD
             }
         } else if (bestI < cursor) {
             val backM = cumDistM[cursor] - cumDistM[bestI]
@@ -147,7 +206,8 @@ class GpxNav(
         val done = (cumDistM[bestI] + snap.along).coerceIn(0.0, totalM)
         val remain = (totalM - done).coerceAtLeast(0.0)
         val bearing = bearingAt(bestI)
-        val nextWpt = nextWaypointAhead(bestI, lat, lon)
+        if (stops.isNotEmpty()) stopEvents.addAll(follow.update(done) { s -> haversineM(lat, lon, s.lat, s.lon) })
+        val nextStop = follow.next
         val turn = upcomingTurn(bestI, units = units)
         val alt = gpsAltitudeM ?: track.points[bestI].ele
         val remainAsc = if (hasElevation) (totalAscentM - cumAscentM[bestI]).coerceAtLeast(0.0) else null
@@ -156,8 +216,9 @@ class GpxNav(
         return Progress(
             bestI, done, remain, offTrack,
             snap.lat, snap.lon,
-            nextWpt?.first, nextWpt?.second, bearing, turn,
+            nextStop?.let { GpxPoint(it.lat, it.lon, null, it.name) }, follow.distanceToNext(done), bearing, turn,
             alt, remainAsc, grade, eta,
+            nextStop = nextStop,
         )
     }
 
@@ -310,29 +371,6 @@ class GpxNav(
         return ((e1 - e0) / dist) * 100.0
     }
 
-    private fun nextWaypointAhead(fromIndex: Int, lat: Double, lon: Double): Pair<GpxPoint, Double>? {
-        if (track.waypoints.isEmpty()) return null
-        val aheadFrom = cumDistM.getOrElse(fromIndex) { 0.0 }
-        var best: Pair<GpxPoint, Double>? = null
-        for (w in track.waypoints) {
-            var nearestTrackI = 0
-            var nearestD = Double.MAX_VALUE
-            for (i in track.points.indices) {
-                val p = track.points[i]
-                val d = haversineM(w.lat, w.lon, p.lat, p.lon)
-                if (d < nearestD) {
-                    nearestD = d
-                    nearestTrackI = i
-                }
-            }
-            if (cumDistM[nearestTrackI] + 30 < aheadFrom) continue
-            val dRide = haversineM(lat, lon, w.lat, w.lon)
-            if (best == null || dRide < best.second) best = w to dRide
-        }
-        return best ?: track.waypoints.minByOrNull { haversineM(lat, lon, it.lat, it.lon) }
-            ?.let { it to haversineM(lat, lon, it.lat, it.lon) }
-    }
-
     private fun bearingAt(index: Int): Float {
         val i = index.coerceIn(0, (track.points.size - 2).coerceAtLeast(0))
         if (track.points.size < 2) return 0f
@@ -395,6 +433,18 @@ class GpxNav(
 
         /** Off-route distance above which we guide by compass toward the snap point. */
         const val OFF_ROUTE_GUIDE_M = 40.0
+        /** How far ahead of the last position the track is searched at each fix (m), and at least this many points. */
+        const val SEARCH_AHEAD_M = 800.0
+        const val SEARCH_MIN_POINTS = 30
+        /** Within this of the track the rider is on it (m); this far past the nearest point, the search ends (m). */
+        const val ON_TRACK_M = 60.0
+        const val PAST_NEAREST_M = 200.0
+        /** Added to the distance moved since the last fix when looking for the place on the track (m). */
+        const val MOVED_MARGIN_M = 20.0
+        /** Far from the road ahead, the whole track is searched at most this often. */
+        const val RESCAN_EVERY_NS = 3_000_000_000L
+        /** A point ahead wins over a nearer one behind unless it is this much farther (m). */
+        const val RESCAN_PREFER_AHEAD_M = 150.0
 
         /** Map an OSRM maneuver type+modifier to our turn direction (for icon + arrow). */
         /**
@@ -602,7 +652,8 @@ class GpxNav(
                 p.nextWaypoint?.let { w ->
                     val n = w.name?.takeIf { it.isNotBlank() } ?: ph.waypointShort
                     val d = p.nextWaypointM?.let { formatDistance(it, units) } ?: ""
-                    "→ $n $d"
+                    // "Next stop: name · distance", the distance by the road (and the way off it for one apart).
+                    "${ph.nextStop}: $n · $d"
                 } ?: ""
             } else ""
             return listOfNotNull(
