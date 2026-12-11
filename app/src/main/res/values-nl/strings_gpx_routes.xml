@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">GPX-route</string>
+    <string name="gpx_my_routes">Mijn routes</string>
+    <string name="gpx_reverse">Richting omkeren</string>
+    <string name="gpx_reverse_on">Omgekeerd · tik voor de oorspronkelijke richting</string>
+    <string name="gpx_delete_route">Route verwijderen</string>
+    <string name="gpx_stops_count">%1$d stops</string>
+    <string name="gpx_stops_left_out">%1$d stops weggelaten (hoogstens %2$d)</string>
+    <string name="gpx_has_jumps">%1$d sprongen tussen stukken van de track</string>
+</resources>

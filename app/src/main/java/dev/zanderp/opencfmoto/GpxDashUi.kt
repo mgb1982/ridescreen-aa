@@ -84,7 +84,7 @@ class GpxDashUi(
             runCatching { GpxParser.parse(f) }.getOrElse { err ->
                 log("[GPX] parse failed: $err"); null
             }
-        }
+        }?.let { if (GpxSession.gpxReversed) it.reversed() else it }
         if (mode == GpxSession.Mode.GPX && track == null) {
             log("[GPX] no track")
             return false
@@ -2359,18 +2359,8 @@ class GpxDashUi(
                 paintLapHud()
                 val alt = if (loc.hasAltitude()) loc.altitude else null
                 val dest = liveDest
-                if (liveMode == GpxSession.Mode.GPX && !gpxOriented && track != null) {
-                    gpxOriented = true
-                    val heading = if (loc.hasBearing() && loc.speed > 1.0f) loc.bearing else null
-                    val (oriented, flipped) = track!!.orientedForRider(loc.latitude, loc.longitude, heading)
-                    if (flipped) {
-                        track = oriented
-                        liveNav = GpxNav(oriented)
-                        log("[GPX] reversed track to match rider heading")
-                        if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_track_reversed))
-                        refreshTitle()
-                    }
-                }
+                // The way round is the rider's choice in the preview ("Reverse"). It used to be guessed here at the
+                // first fix and the track flipped without asking; riding against the chosen way is "off the route".
                 val nav = liveNav
                 if (liveMode == GpxSession.Mode.NAV_TO && dest != null && nav == null && !osrmRequested) {
                     osrmRequested = true

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">Rota GPX</string>
+    <string name="gpx_my_routes">As minhas rotas</string>
+    <string name="gpx_reverse">Inverter o sentido</string>
+    <string name="gpx_reverse_on">Sentido invertido · toca para voltar ao original</string>
+    <string name="gpx_delete_route">Apagar rota</string>
+    <string name="gpx_stops_count">%1$d paragens</string>
+    <string name="gpx_stops_left_out">%1$d paragens ficam de fora (máximo %2$d)</string>
+    <string name="gpx_has_jumps">%1$d saltos entre troços do percurso</string>
+</resources>

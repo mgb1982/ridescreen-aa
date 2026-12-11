@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">Traseu GPX</string>
+    <string name="gpx_my_routes">Traseele mele</string>
+    <string name="gpx_reverse">Inversează sensul</string>
+    <string name="gpx_reverse_on">Sens inversat · atinge pentru cel original</string>
+    <string name="gpx_delete_route">Șterge traseul</string>
+    <string name="gpx_stops_count">%1$d opriri</string>
+    <string name="gpx_stops_left_out">%1$d opriri lăsate deoparte (cel mult %2$d)</string>
+    <string name="gpx_has_jumps">%1$d salturi între porțiuni ale traseului</string>
+</resources>

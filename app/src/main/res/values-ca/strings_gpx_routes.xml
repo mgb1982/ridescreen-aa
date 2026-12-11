@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">Ruta GPX</string>
+    <string name="gpx_my_routes">Les meves rutes</string>
+    <string name="gpx_reverse">Inverteix el sentit</string>
+    <string name="gpx_reverse_on">Sentit invertit · toca per tornar a l’original</string>
+    <string name="gpx_delete_route">Esborra la ruta</string>
+    <string name="gpx_stops_count">%1$d parades</string>
+    <string name="gpx_stops_left_out">%1$d parades queden fora (màxim %2$d)</string>
+    <string name="gpx_has_jumps">%1$d salts entre trams de la traça</string>
+</resources>

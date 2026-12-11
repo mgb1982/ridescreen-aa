@@ -15,6 +15,10 @@ data class GpxTrack(
     /** Indices of [points] that begin a stretch more than 1 km from the end of the one before: a jump, not road. */
     val gaps: Set<Int> = emptySet(),
 ) {
+    /** The same route ridden the other way round: the rider's choice ("Reverse"), never a guess. */
+    fun reversed(): GpxTrack =
+        copy(points = points.asReversed().toList(), gaps = gaps.map { points.size - it }.toSet())
+
     /**
      * Flip the file order when the rider is clearly going the other way.
      * Organic Maps / OsmAnd do this; we used to always follow the GPX as recorded.

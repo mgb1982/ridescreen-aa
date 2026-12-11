@@ -24,6 +24,10 @@ object GpxSession {
     @Volatile var trackFile: File? = null
         private set
 
+    /** The rider asked to ride the GPX the other way round. */
+    @Volatile var gpxReversed: Boolean = false
+        private set
+
     @Volatile var trackName: String = ""
         private set
 
@@ -54,7 +58,8 @@ object GpxSession {
         active = true
     }
 
-    fun prepareGpx(file: File, displayName: String, overlays: List<MapPlace> = emptyList()) {
+    fun prepareGpx(file: File, displayName: String, overlays: List<MapPlace> = emptyList(), reversed: Boolean = false) {
+        gpxReversed = reversed
         mode = Mode.GPX
         trackFile = file
         trackName = displayName

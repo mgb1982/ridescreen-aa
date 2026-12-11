@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">เส้นทาง GPX</string>
+    <string name="gpx_my_routes">เส้นทางของฉัน</string>
+    <string name="gpx_reverse">กลับทิศทาง</string>
+    <string name="gpx_reverse_on">กลับทิศแล้ว · แตะเพื่อใช้ทิศเดิม</string>
+    <string name="gpx_delete_route">ลบเส้นทาง</string>
+    <string name="gpx_stops_count">จุดแวะ %1$d จุด</string>
+    <string name="gpx_stops_left_out">จุดแวะ %1$d จุดไม่ถูกรวม (สูงสุด %2$d จุด)</string>
+    <string name="gpx_has_jumps">ช่วงขาดระหว่างส่วนของเส้นทาง %1$d ช่วง</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">GPX route</string>
+    <string name="gpx_my_routes">My routes</string>
+    <string name="gpx_reverse">Reverse the route</string>
+    <string name="gpx_reverse_on">Reversed · tap to ride it as recorded</string>
+    <string name="gpx_delete_route">Delete route</string>
+    <string name="gpx_stops_count">%1$d stops</string>
+    <string name="gpx_stops_left_out">%1$d stops left out (at most %2$d)</string>
+    <string name="gpx_has_jumps">%1$d jumps between stretches of the track</string>
+</resources>

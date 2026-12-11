@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">Trasa GPX</string>
+    <string name="gpx_my_routes">Moje trasy</string>
+    <string name="gpx_reverse">Otočit směr</string>
+    <string name="gpx_reverse_on">Směr otočen · klepni pro původní</string>
+    <string name="gpx_delete_route">Smazat trasu</string>
+    <string name="gpx_stops_count">Zastávky: %1$d</string>
+    <string name="gpx_stops_left_out">Vynechané zastávky: %1$d (nejvýše %2$d)</string>
+    <string name="gpx_has_jumps">Skoky mezi úseky trasy: %1$d</string>
+</resources>
