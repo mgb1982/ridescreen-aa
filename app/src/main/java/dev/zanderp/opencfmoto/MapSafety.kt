@@ -175,6 +175,17 @@ class MapSafety(
     /** The other map, the projected one, does the talking. */
     private val quiet: Boolean get() = !projected && projectedUsers > 0
 
+    /** With the rider on the route: whether the route still goes by a point ahead. Null off the route or without one. */
+    private fun routeReaches(route: RoutePath?, here: SafetyPoint): ((SafetyPoint) -> Boolean)? {
+        val r = route ?: return null
+        val me = r.project(here)
+        if (me.offsetMeters > SpeedCameraLogic.onRouteMeters) return null
+        return { p ->
+            val q = r.project(p)
+            q.offsetMeters <= SpeedSectionTracker.routeReachMeters && q.alongMeters >= me.alongMeters - 50
+        }
+    }
+
     /** The mapped roads around the rider (from the safety data), for following the road without GPS. */
     fun ways(): List<RoadWay> = service.tile?.ways ?: emptyList()
 
@@ -229,6 +240,7 @@ class MapSafety(
             speedKmh,
             if (loc.hasAccuracy()) loc.accuracy.toDouble() else null,
             now,
+            routeReaches(route, here),
         )
         val tol = service.tolerance()
         val u = units()

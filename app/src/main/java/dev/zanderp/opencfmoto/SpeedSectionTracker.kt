@@ -51,6 +51,8 @@ class SpeedSectionTracker {
         speedKmh: Double?,
         sections: List<SpeedSection>,
         now: Double,
+        /** With a route in use and the rider on it: whether the route still goes by a point. Null without one. */
+        routeReaches: ((SafetyPoint) -> Boolean)? = null,
     ): SectionProgress? {
         val current = active
         if (current != null) {
@@ -82,6 +84,15 @@ class SpeedSectionTracker {
                 active = null
                 return null
             }
+            // The route in use turns off before the end camera and the rider is off the section's line: out by
+            // that exit. Without this the average went on to the destination, 600 m to one side and never 400 m
+            // farther from the end than the closest point (rc8 ride, 11 Dec 2026: the exit to the stadium).
+            if (routeReaches != null && !routeReaches(current.section.end) &&
+                asideOf(current.section, position, straight) > leftByRouteMeters
+            ) {
+                active = null
+                return null
+            }
             current.nearestEnd = minOf(current.nearestEnd, toEnd)
             if (toEnd > current.nearestEnd + leavingMeters) {
                 active = null      // riding away from the end: left by another road
@@ -106,6 +117,15 @@ class SpeedSectionTracker {
             return progress(started, now)
         }
         return null
+    }
+
+    /** Metres to one side of the straight line from the section's start to its end. */
+    private fun asideOf(section: SpeedSection, position: SafetyPoint, straight: Double): Double {
+        if (straight <= 0) return 0.0
+        val axis = SpeedCameraLogic.bearingDegrees(section.start, section.end)
+        val fromStart = PlanarGeo.distance(section.start, position)
+        val angle = Math.toRadians(PlanarGeo.angleDifference(axis, SpeedCameraLogic.bearingDegrees(section.start, position)))
+        return Math.abs(fromStart * Math.sin(angle))
     }
 
     /** Beyond the line across the road at the section's end, and still near that road. */
@@ -141,6 +161,10 @@ class SpeedSectionTracker {
         const val leavingMeters = 400.0
         /** Past the end's line counts within this distance to either side of the section's axis (m). */
         const val passedAsideMeters = 400.0
+        /** With a route that does not go by the end camera: this far to one side of the section's line, the rider is out (m). */
+        const val leftByRouteMeters = 150.0
+        /** A route goes by a point when it passes this close to it, ahead of the rider (m). */
+        const val routeReachMeters = 150.0
         /** An average camera this close to the section's end is the one that closes it (m). */
         const val endCameraMeters = 150.0
         /** Averages are only shown after this many seconds. */

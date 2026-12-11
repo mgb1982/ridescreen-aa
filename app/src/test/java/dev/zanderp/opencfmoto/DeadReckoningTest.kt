@@ -153,6 +153,42 @@ class SectionExitTest {
         assertFalse(t.isActive)
     }
 
+    /**
+     * The exit to the stadium (rc8 ride, 11 Dec 2026): 1,900 m into a 2,600 m section the rider turns off to a place
+     * 600 m to one side and about as far from the end camera as the exit itself. No rule of distance closes it.
+     */
+    @Test fun endsAtAnExitWhenTheRouteInUseDoesNotGoByTheEndCamera() {
+        val t = SpeedSectionTracker()
+        val inside = (1..19).map { RoadFollow.straight(start, 0.0, it * 100.0) }
+        val exit = inside.last()
+        // West, and a little north so that the distance to the end camera hardly changes.
+        val away = (1..6).map { RoadFollow.straight(RoadFollow.straight(exit, 270.0, it * 100.0), 0.0, it * 20.0) }
+        val routeEnd = away.last()
+        val reaches: (SafetyPoint) -> Boolean = { p -> PlanarGeo.distance(p, routeEnd) < 150 }
+        var time = 0.0
+        t.update(start, 0.0, 54.0, listOf(section), time, reaches)
+        for (p in inside) { time += 5; assertNotNull("inside at $time", t.update(p, 0.0, 54.0, listOf(section), time, reaches)) }
+        // Still on the section's line at the exit: the route alone does not end it.
+        assertTrue(t.isActive)
+        var closedAt = -1
+        away.forEachIndexed { i, p ->
+            time += 5
+            if (t.update(p, 270.0, 54.0, listOf(section), time, reaches) == null && closedAt < 0) closedAt = i
+        }
+        // 200 m to one side of the line: out.
+        assertEquals(1, closedAt)
+        assertFalse(t.isActive)
+
+        // The same ride with a route that does go by the end camera (or with none) stays in the section.
+        for (r in listOf<((SafetyPoint) -> Boolean)?>({ _ -> true }, null)) {
+            val u = SpeedSectionTracker()
+            var at = 0.0
+            u.update(start, 0.0, 54.0, listOf(section), at, r)
+            for (p in inside + away.take(3)) { at += 5; u.update(p, 0.0, 54.0, listOf(section), at, r) }
+            assertTrue(u.isActive)
+        }
+    }
+
     @Test fun staysInsideOnTheWayToTheEnd() {
         val (t, p) = ride((1..20).map { RoadFollow.straight(start, 0.0, it * 100.0) })
         assertTrue(t.isActive)
