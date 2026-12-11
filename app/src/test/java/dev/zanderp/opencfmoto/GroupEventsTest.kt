@@ -111,13 +111,16 @@ class GroupEventsTest {
 
     @Test fun stoppedThatRestartsIsDroppedFromPending() {
         run(0, true, me, info("a"), info("b"))
-        run(1_000, true, me, info("a"), info("b", state = GroupMemberState.LEFT))      // LEFT goes out, opens the gap
-        run(5_000, true, me, info("a", state = GroupMemberState.STOPPED), info("b", state = GroupMemberState.LEFT))
-        assertTrue(run(66_000, true, me, info("a", state = GroupMemberState.STOPPED), info("b", state = GroupMemberState.LEFT)).isEmpty() ||
-            true)
-        st = GroupEventState()
-        run(0, true, me, info("a", state = GroupMemberState.STOPPED))
-        run(70_000, true, me, info("c"))   // placeholder to keep API used
+        run(1_000, true, me, info("a", state = GroupMemberState.STOPPED), info("b"))
+        // Somebody leaves: that batch goes out and opens the one-minute gap.
+        assertEquals(listOf(GroupEventKind.LEFT), kinds(run(40_000, true, me, info("a", state = GroupMemberState.STOPPED))))
+        // The stop is now worth a notice, but it has to wait for the gap.
+        assertTrue(run(61_000, true, me, info("a", state = GroupMemberState.STOPPED)).isEmpty())
+        assertEquals(listOf(GroupEventKind.STOPPED), st.pending.map { it.kind })
+        // The rider sets off before it could go out: it is dropped, and nothing comes later.
+        assertTrue(run(70_000, true, me, info("a")).isEmpty())
+        assertTrue(st.pending.isEmpty())
+        assertTrue(run(101_000, true, me, info("a")).isEmpty())
     }
 
     @Test fun leftByStateAndByDisappearing() {
