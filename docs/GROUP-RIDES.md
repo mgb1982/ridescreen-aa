@@ -330,11 +330,18 @@ A server without the capability does not list `"rt"`; an app that does not find 
    (`off` of 500 m or less means "on route", which the apps use only to draw and to choose what to highlight.)
 6. The line and `m` come from the same full-resolution track: simplify (Douglas-Peucker, 20 m), keep the cumulative distance of each surviving vertex as `m`.
 
-Each app is checked against the three common fixtures kept by the developers, `comun-01.gpx`, `comun-02.gpx` and `comun-03.gpx` (awkward names), and their reference outputs (not reproduced here).
+Each app is checked against the three common fixtures kept by the developers, `comun-01.gpx`, `comun-02.gpx` and `comun-03.gpx` (awkward names), and their reference outputs (not reproduced here),
+and against the shared codec vectors in **`vectores.txt`** next to them: the polyline rounding `floor(v * 1e5 + 0.5)` on each coordinate, then differences between the integers, and the `m` series (whole metres, differences, first value 0).
+
+**Reversing a route (creator only).** The creator who reverses sends the route **already reversed**; the server and the receivers never reverse anything. Order of operations: reverse the track; re-project the stops on the reversed
+track with the common rule; apply the same 2,000 m cut, cap of 200 and sort; compute the ids (the id does not depend on `along`, so a stop keeps its id). `along` is always measured on the track **as sent, in its direction**:
+it is not `len - along` of the other direction (the projection can pick a different segment on a track that passes the same place twice).
 
 ### Informative: what the apps can then compute without the server
 Project each rider's position on the line (local plane) and read `along` from `m`: **distance ahead or behind along the route** between riders; the **next common stop** (the first stop with `along` greater than the rearmost
 rider's) and each rider's distance to it; **regroup at a stop**. The server computes none of this.
+- **Common next stop of the group**: the first stop whose `along` is greater than the `along` of the rider furthest back **among the members with a fresh position** (state neither `lost` nor `left`). Computed by each app from the `/pos` answer.
+- **A rider who joins mid-ride**: the stops behind his position count as passed, silently, **for him only** (nothing is sent, nothing changes for the others).
 
 ### Worked example
 ```
