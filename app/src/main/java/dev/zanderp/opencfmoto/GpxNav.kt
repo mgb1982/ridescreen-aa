@@ -22,6 +22,8 @@ class GpxNav(
     /** Last snapped index — stay on the forward leg instead of hopping to a return loop. */
     private var cursor = 0
     private var lastRescanNs = 0L
+    private var lastLat = Double.NaN
+    private var lastLon = Double.NaN
     /** The stops of the route in the order the rider meets them (empty for a calculated route). */
     val stops: List<GpxStop>
     private val follow: GpxStops.Follow
@@ -139,7 +141,24 @@ class GpxNav(
         // Only the road just ahead: looking to the end of the file let the way back of an out-and-back route win
         // (it runs along the same road), and cost a walk of the whole track at every fix.
         val aheadLimit = cumDistM[bestI] + SEARCH_AHEAD_M
-        var i = searchFrom
+        // First, no farther than the rider can have gone since the fix before: what cannot have happened is to be
+        // farther along than the distance moved. Any fixed reach lets a jump of that size through near the turn of
+        // an out-and-back route. (Agreed with the iPhone app.)
+        val moved = if (lastLat.isNaN()) -1.0 else haversineM(lastLat, lastLon, lat, lon)
+        if (moved < 0 || moved >= 1.0) { lastLat = lat; lastLon = lon }
+        var foundNear = false
+        if (moved >= 0) {
+            val reach = cumDistM[bestI] + moved + MOVED_MARGIN_M
+            var k = searchFrom
+            while (k < n && (k <= cursor + 1 || cumDistM[k] <= reach)) {
+                val p = track.points[k]
+                val d = haversineM(lat, lon, p.lat, p.lon)
+                if (d < bestD) { bestD = d; bestI = k }
+                k++
+            }
+            foundNear = bestD <= ON_TRACK_M
+        }
+        var i = if (foundNear) n else searchFrom
         while (i < n && (i <= bestI + SEARCH_MIN_POINTS || cumDistM[i] <= aheadLimit)) {
             val p = track.points[i]
             val d = haversineM(lat, lon, p.lat, p.lon)
@@ -420,6 +439,8 @@ class GpxNav(
         /** Within this of the track the rider is on it (m); this far past the nearest point, the search ends (m). */
         const val ON_TRACK_M = 60.0
         const val PAST_NEAREST_M = 200.0
+        /** Added to the distance moved since the last fix when looking for the place on the track (m). */
+        const val MOVED_MARGIN_M = 20.0
         /** Far from the road ahead, the whole track is searched at most this often. */
         const val RESCAN_EVERY_NS = 3_000_000_000L
         /** A point ahead wins over a nearer one behind unless it is this much farther (m). */

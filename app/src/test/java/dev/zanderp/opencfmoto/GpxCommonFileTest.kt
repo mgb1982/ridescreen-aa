@@ -105,6 +105,29 @@ class GpxCommonFileTest {
             "# id\talong_m\tdesvio_m\ten_ruta\tcadena",
         )
         File(dir, "android.txt").writeText((head + lines(file.readText())).joinToString("\n") + "\n")
+        val second = File(dir, "comun-02.gpx")
+        if (second.exists()) File(dir, "android-02.txt").writeText((listOf(head[1]) + lines(second.readText())).joinToString("\n") + "\n")
+    }
+
+    /** Stops off to one side of the middle of a long straight ridden both ways: at the foot of the perpendicular, on the way out. */
+    @Test fun theSecondCommonFileGivesTheAgreedStops() {
+        val xml = """<gpx version="1.1"><metadata><name>Prueba común 02</name></metadata>
+            <wpt lat="0.00270" lon="0.11000"><name>Area de descanso</name></wpt>
+            <wpt lat="-0.01080" lon="0.11000"><name>Pueblo</name></wpt>
+            <wpt lat="0.00270" lon="0.13000"><name>Fuente del collado</name></wpt>
+            <trk><name>Recta larga, ida y vuelta</name><trkseg>
+            <trkpt lat="0.00000" lon="0.10000"/><trkpt lat="0.00000" lon="0.12000"/><trkpt lat="0.00000" lon="0.14000"/>
+            <trkpt lat="0.00000" lon="0.12000"/><trkpt lat="0.00000" lon="0.10000"/>
+            </trkseg></trk></gpx>"""
+        assertEquals(8896.0, GpxNav(GpxParser.parse(xml, "x")).totalM, 1.0)
+        assertEquals(
+            listOf(
+                "7daed66e\t1112\t301\tsi\tArea de descanso|0.00270|0.11000",
+                "3bc2fece\t1112\t1202\tno\tPueblo|-0.01080|0.11000",
+                "2399f8c8\t3336\t301\tsi\tFuente del collado|0.00270|0.13000",
+            ),
+            lines(xml),
+        )
     }
 
     @Test fun moreThanFiftyNamedRoutePointsAreNotStopsAndFarStretchesAreAJump() {
