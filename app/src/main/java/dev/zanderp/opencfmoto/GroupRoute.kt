@@ -160,6 +160,30 @@ object GroupRouteLogic {
         return SharedRoute(name, line, m, stops)
     }
 
+    /** Wait before asking for a route again after a failed fetch: 10, 20, 40, then 60 s. */
+    fun retryMs(tries: Int): Long = when {
+        tries <= 1 -> 10_000L
+        tries == 2 -> 20_000L
+        tries == 3 -> 40_000L
+        else -> 60_000L
+    }
+
+    /** What an answer to "share" or "stop sharing" means for the creator. */
+    fun sent(status: Int, error: String?, retryMs: Long?, hasResult: Boolean): GroupRide.RouteSent = when {
+        status in 200..299 && hasResult -> GroupRide.RouteSent.Done
+        status == 429 && error == "slow_down" -> GroupRide.RouteSent.Wait((retryMs ?: 30_000L).coerceIn(1_000L, 60_000L))
+        status == 429 && error == "route_limit" -> GroupRide.RouteSent.NoMoreChanges
+        status == 403 -> GroupRide.RouteSent.NotCreator
+        else -> GroupRide.RouteSent.Failed
+    }
+
+    /** The line as a track to draw and follow; its stops ride along as waypoints, for the pins of the map. */
+    fun toTrack(r: SharedRoute, fallbackName: String): GpxTrack = GpxTrack(
+        r.name ?: fallbackName,
+        r.line.map { GpxPoint(it.first / 1e5, it.second / 1e5) },
+        r.stops.map { GpxPoint(it.lat, it.lon, null, it.name.takeIf { n -> n.isNotEmpty() }) },
+    )
+
     /** Where a rider at [lat], [lon] is along the full track (m), from the line and [SharedRoute.m]; null with no line. */
     fun alongOf(r: SharedRoute, lat: Double, lon: Double): Double? {
         if (r.line.size < 2) return null

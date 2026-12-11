@@ -50,6 +50,44 @@ class GroupRouteLogicTest {
         assertEquals(onTrack, GroupRouteLogic.alongOf(r, q.lat, q.lon)!!, 15.0)
     }
 
+    @Test fun aReceivedRouteIsFollowedWithTheCreatorsStopsAndDistances() {
+        val track = mixed()
+        val own = GpxNav(track)
+        val r = GroupRouteLogic.parse(GroupRouteLogic.toJson(GroupRouteLogic.build(track, own)!!).toString())!!
+        val nav = GpxNav(GroupRouteLogic.toTrack(r, "x"), null, r)
+        // The stops are the creator's, not projected again on the shorter line.
+        assertEquals(own.stops.map { Triple(it.id, it.alongM, it.offsetM) }, nav.stops.map { Triple(it.id, it.alongM, it.offsetM) })
+        assertEquals(own.totalM, nav.totalM, 1.0)
+        // And the rider is measured in the creator's metres: the same place on both phones.
+        for (north in listOf(1000.0, 3000.0, 4550.0, 5900.0)) {
+            val p = at(north, if (north > 3000 && ((north / 100).toInt() % 2 == 1)) 60.0 else 0.0)
+            val mine = own.progress(p.lat, p.lon)!!
+            val theirs = nav.progress(p.lat, p.lon)!!
+            assertEquals("at $north", mine.doneM, theirs.doneM, 25.0)
+            assertEquals(mine.nextStop?.id, theirs.nextStop?.id)
+        }
+        assertEquals(10_000L, GroupRouteLogic.retryMs(1))
+        assertEquals(60_000L, GroupRouteLogic.retryMs(9))
+        assertEquals(GroupRide.RouteSent.Wait(18_000L), GroupRouteLogic.sent(429, "slow_down", 18_000L, false))
+        assertEquals(GroupRide.RouteSent.NoMoreChanges, GroupRouteLogic.sent(429, "route_limit", null, false))
+        assertEquals(GroupRide.RouteSent.NotCreator, GroupRouteLogic.sent(403, "not_creator", null, false))
+        assertEquals(GroupRide.RouteSent.Done, GroupRouteLogic.sent(200, null, null, true))
+        assertEquals(GroupRide.RouteSent.Failed, GroupRouteLogic.sent(0, null, null, false))
+    }
+
+    @Test fun thePosAnswerSaysWhetherTheGroupHasARoute() {
+        val none = GroupRideLogic.parsePos("""{"you":"a","members":[],"caps":["me","av","rt"],"rt":null}""")!!
+        assertTrue(none.rtPresent)
+        assertNull(none.rt)
+        val some = GroupRideLogic.parsePos("""{"you":"a","members":[],"caps":["rt"],"rt":"efd71837"}""")!!
+        assertEquals("efd71837", some.rt)
+        // An old server says nothing: that is not "the route is gone".
+        val old = GroupRideLogic.parsePos("""{"you":"a","members":[]}""")!!
+        assertTrue(!old.rtPresent)
+        assertEquals("efd71837", GroupRideLogic.parseRt("""{"rt":"efd71837","points":22}"""))
+        assertNull(GroupRideLogic.parseRt("""{"rt":null}"""))
+    }
+
     @Test fun whatIsSentComesBackTheSame() {
         val track = mixed()
         val r = GroupRouteLogic.build(track, GpxNav(track))!!

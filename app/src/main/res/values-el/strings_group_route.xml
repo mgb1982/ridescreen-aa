@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Διαδρομή της ομάδας</string>
+    <string name="grp_route_follow">Ακολούθησε αυτή τη διαδρομή</string>
+    <string name="grp_route_share">Κοινοποίηση διαδρομής</string>
+    <string name="grp_route_stop">Διακοπή κοινοποίησης</string>
+    <string name="grp_route_newer">Υπάρχει νεότερη διαδρομή</string>
+    <string name="grp_route_consent">Τη διαδρομή και τις στάσεις που κοινοποιείς τις βλέπουν τα υπόλοιπα μέλη της ομάδας και διαγράφονται όταν τελειώσει η βόλτα.</string>
+    <string name="grp_route_none_saved">Άνοιξε πρώτα ένα GPX στον Χάρτη για να βρίσκεται στις «Διαδρομές μου».</string>
+    <string name="grp_route_wait">Περίμενε %1$d δ. πριν αλλάξεις ξανά τη διαδρομή.</string>
+    <string name="grp_route_failed">Δεν ήταν δυνατή η κοινοποίηση της διαδρομής.</string>
+    <string name="grp_route_sent">Η διαδρομή κοινοποιήθηκε στην ομάδα.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Group route</string>
+    <string name="grp_route_follow">Follow this route</string>
+    <string name="grp_route_share">Share a route</string>
+    <string name="grp_route_stop">Stop sharing</string>
+    <string name="grp_route_newer">There is a newer route</string>
+    <string name="grp_route_consent">The route and the stops you share are seen by the other members of the group and are deleted when the ride ends.</string>
+    <string name="grp_route_none_saved">Open a GPX in Map first, so that it is in \"My routes\".</string>
+    <string name="grp_route_wait">Wait %1$d s before changing the route again.</string>
+    <string name="grp_route_failed">The route could not be shared.</string>
+    <string name="grp_route_sent">Route shared with the group.</string>
+</resources>

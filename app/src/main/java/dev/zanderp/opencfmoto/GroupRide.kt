@@ -369,8 +369,117 @@ object GroupRide {
     }
 
     /** Forgets the group on this phone (left, ended, expired, removed, or the server says it is over). */
+    // ---------------------------------------------------------------- the route the group shares
+
+    /** What the creator's "share" ended in. */
+    sealed class RouteSent {
+        object Done : RouteSent()
+        /** One change every 30 s: wait [ms] and press again (nothing is sent by itself). */
+        data class Wait(val ms: Long) : RouteSent()
+        /** The group has used up its changes of route: the one it has stays. */
+        object NoMoreChanges : RouteSent()
+        object NotCreator : RouteSent()
+        object Failed : RouteSent()
+    }
+
+    /** The route of the group as it was received (or sent, on the creator's phone); null when it has none. */
+    @Volatile var sharedRoute: SharedRoute? = null
+        private set
+    /** The revision of [sharedRoute]. */
+    @Volatile var sharedRev: String? = null
+        private set
+    /** True when this server can share a route in the group. */
+    val routeSupported: Boolean get() = CAP_ROUTE in caps
+    private const val CAP_ROUTE = "rt"
+    private var routeInFlight = false
+    private var routeBadRev: String? = null      // a revision that could not be read: not asked for again
+    private var routeTries = 0
+    private var routeRetryAtE = 0L
+    private val routeConsent = HashSet<String>() // groups where the creator has read what is sent
+
+    fun routeConsentGiven(): Boolean = session?.code?.let { it in routeConsent } == true
+    fun giveRouteConsent() { session?.code?.let { routeConsent.add(it) } }
+
+    /**
+     * After every answer: a route the group has and this phone has not is fetched, once per revision. A missing
+     * "rt" says nothing (an old server); only an explicit null takes the route away. It is never started by itself.
+     */
+    private fun syncRoute(pos: GroupPosResponse) {
+        if (!routeSupported || !pos.rtPresent) return
+        val rev = pos.rt
+        if (rev == null) {
+            if (sharedRoute != null) { sharedRoute = null; sharedRev = null; LogBus.log("[GROUP] the group has no route any more"); changed() }
+            return
+        }
+        val nowE = SystemClock.elapsedRealtime()
+        if (rev == sharedRev || rev == routeBadRev || routeInFlight || nowE < routeRetryAtE) return
+        val s = session ?: return
+        val url = GroupRideLogic.url(base(), GroupCall.ROUTE_GET, s.code) ?: return
+        val gen = generation
+        routeInFlight = true
+        io.execute {
+            val res = request(url, "{}", s.token, maxBytes = GroupRouteLogic.MAX_BODY_BYTES + 4096)
+            val route = if (res.status in 200..299) GroupRouteLogic.parse(res.body) else null
+            val got = if (res.status in 200..299) GroupRideLogic.parseRt(res.body) else null
+            main.post {
+                if (gen != generation) return@post
+                routeInFlight = false
+                when {
+                    route != null && got != null -> {
+                        sharedRoute = route; sharedRev = got; routeTries = 0
+                        LogBus.log("[GROUP] route $got: ${route.line.size} points, ${route.stops.size} stops, ${route.lenM} m")
+                        changed()
+                    }
+                    res.status in 200..299 -> { routeBadRev = rev; LogBus.log("[GROUP] route $rev could not be read: left") }
+                    else -> {
+                        routeTries++
+                        routeRetryAtE = SystemClock.elapsedRealtime() + GroupRouteLogic.retryMs(routeTries)
+                    }
+                }
+            }
+        }
+    }
+
+    /** The creator shares [route] with the group, replacing the one it had. */
+    fun shareRoute(route: SharedRoute, done: (RouteSent) -> Unit) {
+        val s = session ?: return done(RouteSent.Failed)
+        val url = GroupRideLogic.url(base(), GroupCall.ROUTE, s.code) ?: return done(RouteSent.Failed)
+        val body = GroupRouteLogic.toJson(route).toString()
+        val gen = generation
+        io.execute {
+            val res = request(url, body, s.token)
+            val rev = if (res.status in 200..299) GroupRideLogic.parseRt(res.body) else null
+            val err = GroupRideLogic.parseError(res.body)
+            main.post {
+                if (gen != generation) return@post
+                val out = GroupRouteLogic.sent(res.status, err.code, err.retryMs, rev != null)
+                if (out == RouteSent.Done) { sharedRoute = route; sharedRev = rev; changed() }
+                LogBus.log("[GROUP] route sent: ${res.status}${if (rev != null) " $rev" else ""} (${body.length} chars)")
+                done(out)
+            }
+        }
+    }
+
+    /** The creator stops sharing. The riders who follow the route go on with the copy they have. */
+    fun clearRoute(done: (RouteSent) -> Unit) {
+        val s = session ?: return done(RouteSent.Failed)
+        val url = GroupRideLogic.url(base(), GroupCall.ROUTE_CLEAR, s.code) ?: return done(RouteSent.Failed)
+        val gen = generation
+        io.execute {
+            val res = request(url, "{}", s.token)
+            val err = GroupRideLogic.parseError(res.body)
+            main.post {
+                if (gen != generation) return@post
+                val out = GroupRouteLogic.sent(res.status, err.code, err.retryMs, res.status in 200..299)
+                if (out == RouteSent.Done) { sharedRoute = null; sharedRev = null; changed() }
+                done(out)
+            }
+        }
+    }
+
     private fun finishLocal(why: GroupIssue?) {
         generation++
+        sharedRoute = null; sharedRev = null; routeInFlight = false; routeBadRev = null; routeTries = 0; routeRetryAtE = 0L
         main.removeCallbacks(tick)
         stopGps()
         val app = appCtx
@@ -469,6 +578,7 @@ object GroupRide {
                     you = pos.you
                     caps = pos.caps
                     syncProfile()
+                    syncRoute(pos)
                     val creator = pos.creator
                     val expires = pos.expiresAtMs ?: s.expiresAtMs
                     if (creator != s.creator || expires != s.expiresAtMs) {
@@ -647,7 +757,7 @@ object GroupRide {
     private fun base() = BuildConfig.TELEMETRY_URL.trim().trimEnd('/')
 
     /** One POST. Status 0 = no answer (no network, timeout). Never throws; never logs the token or the body. */
-    private fun request(url: String, body: String, bearer: String?): HttpResult {
+    private fun request(url: String, body: String, bearer: String?, maxBytes: Int = 0): HttpResult {
         return try {
             val conn = AppHttp.openUrl(url)
             conn.connectTimeout = 10_000
@@ -664,7 +774,7 @@ object GroupRide {
             val status = conn.responseCode
             // Read to the end so the connection can be reused for the next post instead of a new TLS handshake.
             val text = runCatching {
-                (if (status in 200..299) conn.inputStream else conn.errorStream)?.use { s -> readCapped(s) }
+                (if (status in 200..299) conn.inputStream else conn.errorStream)?.use { s -> if (maxBytes > 0) readCapped(s, maxBytes) else readCapped(s) }
             }.getOrNull()
             HttpResult(status, text)
         } catch (_: Exception) {
@@ -674,10 +784,10 @@ object GroupRide {
 
     private const val MAX_ANSWER_BYTES = 128 * 1024
 
-    private fun readCapped(s: java.io.InputStream): String {
+    private fun readCapped(s: java.io.InputStream, max: Int = MAX_ANSWER_BYTES): String {
         val out = java.io.ByteArrayOutputStream()
         val buf = ByteArray(4096)
-        while (out.size() < MAX_ANSWER_BYTES) {
+        while (out.size() < max) {
             val n = s.read(buf)
             if (n < 0) break
             out.write(buf, 0, n)

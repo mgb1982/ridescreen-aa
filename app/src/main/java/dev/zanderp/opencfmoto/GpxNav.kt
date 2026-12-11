@@ -10,6 +10,11 @@ class GpxNav(
     private val track: GpxTrack,
     /** OSRM guidance steps for road routes; null/empty falls back to geometry turn inference. */
     private val steps: List<OsrmRouter.RouteStep>? = null,
+    /**
+     * A route received from the group: its distances are those of the creator's full track ([SharedRoute.m]), and
+     * its stops are used as they came. Without it, distances are measured on [track] and stops projected here.
+     */
+    private val shared: SharedRoute? = null,
 ) {
     val cumDistM: DoubleArray
     val totalM: Double
@@ -22,6 +27,8 @@ class GpxNav(
     /** Last snapped index — stay on the forward leg instead of hopping to a return loop. */
     private var cursor = 0
     private var lastRescanNs = 0L
+    /** Metres of the creator's track per metre of the line, segment by segment; null for a track of one's own. */
+    private val segScale: DoubleArray?
     private var lastLat = Double.NaN
     private var lastLon = Double.NaN
     /** The stops of the route in the order the rider meets them (empty for a calculated route). */
@@ -58,8 +65,20 @@ class GpxNav(
             cumDistM[i] = acc
             cumAscentM[i] = asc
         }
-        totalM = acc
-        stops = GpxStops.build(track.points, cumDistM, track.waypoints)
+        if (shared != null && shared.m.size == n) {
+            // The line is shorter than the track it was simplified from: every point carries its own metres.
+            segScale = DoubleArray((n - 1).coerceAtLeast(0)) { i ->
+                val onLine = cumDistM[i + 1] - cumDistM[i]
+                if (onLine > 0.5) (shared.m[i + 1] - shared.m[i]) / onLine else 1.0
+            }
+            for (i in 0 until n) cumDistM[i] = shared.m[i].toDouble()
+            totalM = shared.lenM.toDouble()
+            stops = shared.stops.map { GpxStop(it.id, it.name.takeIf { s -> s.isNotEmpty() }, it.lat, it.lon, it.alongM.toDouble(), it.offM.toDouble()) }
+        } else {
+            segScale = null
+            totalM = acc
+            stops = GpxStops.build(track.points, cumDistM, track.waypoints)
+        }
         follow = GpxStops.Follow(stops)
         hasElevation = elevCount >= (n / 2).coerceAtLeast(2)
         totalAscentM = asc
@@ -203,7 +222,9 @@ class GpxNav(
         // between sparse points, no phantom "ahead/behind" jumps).
         val snap = snapToRoute(lat, lon, bestI)
         val offTrack = snap.dist
-        val done = (cumDistM[bestI] + snap.along).coerceIn(0.0, totalM)
+        // On a received route the metres between two points of the line are those of the creator's track.
+        val scale = segScale?.let { sc -> sc.getOrNull(if (snap.along >= 0) bestI else bestI - 1) } ?: 1.0
+        val done = (cumDistM[bestI] + snap.along * scale).coerceIn(0.0, totalM)
         val remain = (totalM - done).coerceAtLeast(0.0)
         val bearing = bearingAt(bestI)
         if (stops.isNotEmpty()) stopEvents.addAll(follow.update(done) { s -> haversineM(lat, lon, s.lat, s.lon) })

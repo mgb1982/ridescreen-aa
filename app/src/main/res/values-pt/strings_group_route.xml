@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Rota do grupo</string>
+    <string name="grp_route_follow">Seguir esta rota</string>
+    <string name="grp_route_share">Partilhar uma rota</string>
+    <string name="grp_route_stop">Deixar de partilhar</string>
+    <string name="grp_route_newer">Há uma rota mais recente</string>
+    <string name="grp_route_consent">A rota e as paragens que partilhares são vistas pelos outros membros do grupo e apagadas quando a saída termina.</string>
+    <string name="grp_route_none_saved">Abre primeiro um GPX em Mapa para o teres em «As minhas rotas».</string>
+    <string name="grp_route_wait">Espera %1$d s para voltar a mudar a rota.</string>
+    <string name="grp_route_failed">Não foi possível partilhar a rota.</string>
+    <string name="grp_route_sent">Rota partilhada com o grupo.</string>
+</resources>

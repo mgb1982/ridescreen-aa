@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">เส้นทางของกลุ่ม</string>
+    <string name="grp_route_follow">ตามเส้นทางนี้</string>
+    <string name="grp_route_share">แชร์เส้นทาง</string>
+    <string name="grp_route_stop">หยุดแชร์</string>
+    <string name="grp_route_newer">มีเส้นทางที่ใหม่กว่า</string>
+    <string name="grp_route_consent">เส้นทางและจุดแวะที่คุณแชร์ สมาชิกคนอื่นในกลุ่มจะเห็น และจะถูกลบเมื่อทริปจบ</string>
+    <string name="grp_route_none_saved">เปิดไฟล์ GPX ในแผนที่ก่อน เพื่อให้อยู่ใน “เส้นทางของฉัน”</string>
+    <string name="grp_route_wait">รอ %1$d วินาทีก่อนเปลี่ยนเส้นทางอีกครั้ง</string>
+    <string name="grp_route_failed">ไม่สามารถแชร์เส้นทางได้</string>
+    <string name="grp_route_sent">แชร์เส้นทางกับกลุ่มแล้ว</string>
+</resources>

@@ -119,12 +119,16 @@ data class GroupPosResponse(
     val creator: String?,
     /** What the server can do beyond the first protocol ("me", "av"); empty on one that says nothing. */
     val caps: Set<String> = emptySet(),
+    /** The answer carried "rt": false from a server without shared routes, and then [rt] says nothing. */
+    val rtPresent: Boolean = false,
+    /** Revision of the group's shared route; null (with [rtPresent]) when the group has none. */
+    val rt: String? = null,
 )
 
 /** The `{error, retryMs, serverTs}` of an error answer. */
 data class GroupErrorInfo(val code: String? = null, val retryMs: Long? = null, val serverTsMs: Long? = null)
 
-enum class GroupCall { CREATE, JOIN, POS, LEAVE, END, ME, AV }
+enum class GroupCall { CREATE, JOIN, POS, LEAVE, END, ME, AV, ROUTE, ROUTE_CLEAR, ROUTE_GET }
 
 /** What the client does after an answer (contract, "What to do per answer"). */
 sealed class GroupOutcome {
@@ -414,6 +418,9 @@ object GroupRideLogic {
             GroupCall.END -> "/end"
             GroupCall.ME -> "/me"
             GroupCall.AV -> "/av"
+            GroupCall.ROUTE -> "/route"
+            GroupCall.ROUTE_CLEAR -> "/route-clear"
+            GroupCall.ROUTE_GET -> "/route-get"
             GroupCall.CREATE -> ""
         }
         return "$b/v2/grp/$clean$tail"
@@ -544,8 +551,13 @@ object GroupRideLogic {
             members = members, you = you, expiresAtMs = long(o, "expiresAt"), serverTsMs = long(o, "serverTs"),
             throttled = o.opt("throttled") == true, creator = string(o, "creator"),
             caps = o.optJSONArray("caps")?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? String }.toSet() } ?: emptySet(),
+            rtPresent = o.has("rt"),
+            rt = (o.opt("rt") as? String)?.takeIf { it.length in 1..16 },
         )
     }
+
+    /** The revision in the answer of route and route-get; null when there is none. */
+    fun parseRt(text: String?): String? = (parseObject(text)?.opt("rt") as? String)?.takeIf { it.length in 1..16 }
 
     fun parseError(text: String?): GroupErrorInfo {
         val o = parseObject(text) ?: return GroupErrorInfo()
