@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">สี</string>
+    <string name="theme_entry">สีของแอป</string>
+    <string name="theme_preview">จะออกมาเป็นแบบนี้</string>
+    <string name="theme_preview_ready">พร้อมเชื่อมต่อ</string>
+    <string name="theme_preview_connect">เชื่อมต่อ</string>
+    <string name="theme_presets">ชุดสี</string>
+    <string name="theme_custom">สีของรถฉัน</string>
+    <string name="theme_body">ตัวถัง</string>
+    <string name="theme_accent">รายละเอียด</string>
+    <string name="theme_apply">ใช้</string>
+    <string name="theme_body_green">เขียวด้าน</string>
+    <string name="theme_body_black">ดำ</string>
+    <string name="theme_body_blue">น้ำเงินเข้ม</string>
+    <string name="theme_body_grey">เทาซีเมนต์</string>
+    <string name="theme_body_burgundy">แดงเบอร์กันดี</string>
+    <string name="theme_accent_gold">ทอง</string>
+    <string name="theme_accent_red">แดง</string>
+    <string name="theme_accent_orange">ส้ม</string>
+    <string name="theme_accent_lime">เขียวมะนาว</string>
+    <string name="theme_accent_silver">เงิน</string>
+</resources>

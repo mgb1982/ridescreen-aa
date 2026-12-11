@@ -145,7 +145,7 @@ class BlackBoxActivity : AppCompatActivity() {
         return "${dirs[((b + 22.5f) / 45f).toInt().mod(8)]} (${b.toInt()}°)"
     }
 
-    private fun color(id: Int) = ContextCompat.getColor(this, id)
+    private fun color(id: Int) = RideColors.of(this, id)
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun title(s: String) = TextView(this).apply { text = s; textSize = 24f; setTextColor(color(R.color.text_primary)); typeface = android.graphics.Typeface.DEFAULT_BOLD }
     private fun header(s: String) = TextView(this).apply { text = s; textSize = 16f; setTextColor(color(R.color.text_primary)); typeface = android.graphics.Typeface.DEFAULT_BOLD; setPadding(0, dp(18), 0, dp(4)) }
@@ -160,10 +160,10 @@ class BlackBoxActivity : AppCompatActivity() {
 
     /** Speed (gold line, km/h) and g-force (bars) from −60 s to +30 s, impact marked in red. */
     private class ChartView(ctx: Context, private val s: BlackBox.Summary) : View(ctx) {
-        private val gold = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ContextCompat.getColor(ctx, R.color.brand_gold); strokeWidth = 5f; style = Paint.Style.STROKE }
+        private val gold = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = RideColors.of(ctx, R.color.brand_gold); strokeWidth = 5f; style = Paint.Style.STROKE }
         private val bar = Paint().apply { color = 0x66AEBAAA }
         private val grid = Paint().apply { color = 0x333D4F42; strokeWidth = 2f }
-        private val red = Paint().apply { color = ContextCompat.getColor(ctx, R.color.status_error); strokeWidth = 4f }
+        private val red = Paint().apply { color = RideColors.of(ctx, R.color.status_error); strokeWidth = 4f }
         private val txt = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ContextCompat.getColor(ctx, R.color.text_secondary); textSize = 28f }
 
         override fun onDraw(c: Canvas) {

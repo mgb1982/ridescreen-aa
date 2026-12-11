@@ -205,7 +205,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
                 setPadding(dp(12), dp(4), dp(12), dp(4))
                 background = GradientDrawable().apply {
                     cornerRadius = dp(12).toFloat()
-                    setColor(ContextCompat.getColor(ctx, if (row.selected) R.color.surface_high else R.color.surface))
+                    setColor(RideColors.of(ctx, if (row.selected) R.color.surface_high else R.color.surface))
                 }
                 isClickable = true
                 isFocusable = true
@@ -261,9 +261,9 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         }
 
         // Palette buttons
-        val onColor = ContextCompat.getColor(ctx, R.color.brand_orange)
-        val onText = ContextCompat.getColor(ctx, R.color.on_brand)
-        val offColor = ContextCompat.getColor(ctx, R.color.surface_high)
+        val onColor = RideColors.of(ctx, R.color.brand_orange)
+        val onText = RideColors.of(ctx, R.color.on_brand)
+        val offColor = RideColors.of(ctx, R.color.surface_high)
         val offText = ContextCompat.getColor(ctx, R.color.text_primary)
         val theme = DashboardMode.theme(ctx)
         for ((id, t) in listOf(
@@ -286,9 +286,9 @@ class DashStyleSheet : BottomSheetDialogFragment() {
     private fun renderBackground(ctx: Context, dp: (Int) -> Int) {
         bgView.removeAllViews()
         val ink = ContextCompat.getColor(ctx, R.color.text_secondary)
-        val onColor = ContextCompat.getColor(ctx, R.color.brand_orange)
-        val onText = ContextCompat.getColor(ctx, R.color.on_brand)
-        val offColor = ContextCompat.getColor(ctx, R.color.surface_high)
+        val onColor = RideColors.of(ctx, R.color.brand_orange)
+        val onText = RideColors.of(ctx, R.color.on_brand)
+        val offColor = RideColors.of(ctx, R.color.surface_high)
         val offText = ContextCompat.getColor(ctx, R.color.text_primary)
         val image = DashboardMode.bgMode(ctx) == DashBackground.Mode.IMAGE
         fun button(label: Int, on: Boolean, click: () -> Unit) = MaterialButton(ctx).apply {

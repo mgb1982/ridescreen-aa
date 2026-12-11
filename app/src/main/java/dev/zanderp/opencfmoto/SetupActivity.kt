@@ -107,6 +107,8 @@ class SetupActivity : AppCompatActivity() {
         resDesc = findViewById(R.id.res_desc)
         dpiDesc = findViewById(R.id.dpi_desc)
         themeDesc = findViewById(R.id.theme_desc)
+        // App colours: first row of the display card (the picker is ThemeActivity).
+        ((findViewById<android.view.ViewGroup>(R.id.card_theme).getChildAt(0)) as? android.widget.LinearLayout)?.addView(ThemeActivity.entry(this), 0)
         nonTouchDesc = findViewById(R.id.nontouch_desc)
         forceTouchDesc = findViewById(R.id.forcetouch_desc)
         profileDesc = findViewById(R.id.profile_desc)
@@ -793,9 +795,9 @@ class SetupActivity : AppCompatActivity() {
 
     /** Paint the segment matching [selected] in brand color; the rest stay neutral tonal. */
     private fun <T> highlight(selected: T, vararg pairs: Pair<Int, T>) {
-        val onColor = ContextCompat.getColor(this, R.color.brand_orange)
-        val onText = ContextCompat.getColor(this, R.color.on_brand)
-        val offColor = ContextCompat.getColor(this, R.color.surface_high)
+        val onColor = RideColors.of(this, R.color.brand_orange)
+        val onText = RideColors.of(this, R.color.on_brand)
+        val offColor = RideColors.of(this, R.color.surface_high)
         val offText = ContextCompat.getColor(this, R.color.text_primary)
         for ((id, value) in pairs) {
             val btn = findViewById<MaterialButton>(id)

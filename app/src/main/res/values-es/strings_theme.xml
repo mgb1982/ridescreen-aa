@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Colores</string>
+    <string name="theme_entry">Colores de la app</string>
+    <string name="theme_preview">Así se verá</string>
+    <string name="theme_preview_ready">Lista para conectar</string>
+    <string name="theme_preview_connect">Conectar</string>
+    <string name="theme_presets">Combinaciones</string>
+    <string name="theme_custom">Los colores de mi moto</string>
+    <string name="theme_body">Carrocería</string>
+    <string name="theme_accent">Detalles</string>
+    <string name="theme_apply">Aplicar</string>
+    <string name="theme_body_green">Verde mate</string>
+    <string name="theme_body_black">Negro</string>
+    <string name="theme_body_blue">Azul noche</string>
+    <string name="theme_body_grey">Gris cemento</string>
+    <string name="theme_body_burgundy">Burdeos</string>
+    <string name="theme_accent_gold">Oro</string>
+    <string name="theme_accent_red">Rojo</string>
+    <string name="theme_accent_orange">Naranja</string>
+    <string name="theme_accent_lime">Lima</string>
+    <string name="theme_accent_silver">Plata</string>
+</resources>

@@ -3,7 +3,7 @@
     android:id="@+id/controls_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg">
+    android:background="?attr/rsGround">
 
     <ScrollView
         android:id="@+id/controls_scroll"
@@ -536,7 +536,7 @@
                         android:minWidth="0dp"
                         android:paddingHorizontal="8dp"
                         android:text="@string/controls_fullscreen"
-                        android:textColor="@color/brand_orange"
+                        android:textColor="?attr/rsAccent"
                         android:textSize="13sp" />
                 </LinearLayout>
 

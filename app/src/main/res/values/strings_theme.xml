@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Colours</string>
+    <string name="theme_entry">App colours</string>
+    <string name="theme_preview">This is how it will look</string>
+    <string name="theme_preview_ready">Ready to connect</string>
+    <string name="theme_preview_connect">Connect</string>
+    <string name="theme_presets">Combinations</string>
+    <string name="theme_custom">My bike\'s colours</string>
+    <string name="theme_body">Bodywork</string>
+    <string name="theme_accent">Details</string>
+    <string name="theme_apply">Apply</string>
+    <string name="theme_body_green">Matte green</string>
+    <string name="theme_body_black">Black</string>
+    <string name="theme_body_blue">Night blue</string>
+    <string name="theme_body_grey">Cement grey</string>
+    <string name="theme_body_burgundy">Burgundy</string>
+    <string name="theme_accent_gold">Gold</string>
+    <string name="theme_accent_red">Red</string>
+    <string name="theme_accent_orange">Orange</string>
+    <string name="theme_accent_lime">Lime</string>
+    <string name="theme_accent_silver">Silver</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Renkler</string>
+    <string name="theme_entry">Uygulama renkleri</string>
+    <string name="theme_preview">Böyle görünecek</string>
+    <string name="theme_preview_ready">Bağlanmaya hazır</string>
+    <string name="theme_preview_connect">Bağlan</string>
+    <string name="theme_presets">Kombinasyonlar</string>
+    <string name="theme_custom">Motosikletimin renkleri</string>
+    <string name="theme_body">Grenaj</string>
+    <string name="theme_accent">Detaylar</string>
+    <string name="theme_apply">Uygula</string>
+    <string name="theme_body_green">Mat yeşil</string>
+    <string name="theme_body_black">Siyah</string>
+    <string name="theme_body_blue">Gece mavisi</string>
+    <string name="theme_body_grey">Çimento grisi</string>
+    <string name="theme_body_burgundy">Bordo</string>
+    <string name="theme_accent_gold">Altın</string>
+    <string name="theme_accent_red">Kırmızı</string>
+    <string name="theme_accent_orange">Turuncu</string>
+    <string name="theme_accent_lime">Misket limonu</string>
+    <string name="theme_accent_silver">Gümüş</string>
+</resources>

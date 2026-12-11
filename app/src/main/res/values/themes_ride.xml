@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colours of the app that follow the rider's bike (RideTheme.kt): one overlay per body paint and one per detail colour,
+     applied over Theme.OpenCfMoto before each screen is created. Same values as the iPhone app. -->
+<resources>
+    <attr name="rsGround" format="color" />
+    <attr name="rsSurface" format="color" />
+    <attr name="rsSurfaceHigh" format="color" />
+    <attr name="rsOutline" format="color" />
+    <attr name="rsGlow" format="color" />
+    <attr name="rsAccent" format="color" />
+    <attr name="rsAccentDark" format="color" />
+    <attr name="rsOnAccent" format="color" />
+    <attr name="rsDanger" format="color" />
+    <style name="ThemeOverlay.Rs.Body.Green" parent="">
+        <item name="rsGround">#FF1A231D</item>
+        <item name="rsSurface">#FF243028</item>
+        <item name="rsSurfaceHigh">#FF2D3B31</item>
+        <item name="rsOutline">#FF3D4F42</item>
+        <item name="rsGlow">#FF2A3A30</item>
+    </style>
+    <style name="ThemeOverlay.Rs.Body.Black" parent="">
+        <item name="rsGround">#FF141414</item>
+        <item name="rsSurface">#FF1F1F1F</item>
+        <item name="rsSurfaceHigh">#FF2A2A2A</item>
+        <item name="rsOutline">#FF3A3A3A</item>
+        <item name="rsGlow">#FF262626</item>
+    </style>
+    <style name="ThemeOverlay.Rs.Body.Blue" parent="">
+        <item name="rsGround">#FF111A24</item>
+        <item name="rsSurface">#FF1A2633</item>
+        <item name="rsSurfaceHigh">#FF223141</item>
+        <item name="rsOutline">#FF33475C</item>
+        <item name="rsGlow">#FF1E2D3D</item>
+    </style>
+    <style name="ThemeOverlay.Rs.Body.Grey" parent="">
+        <item name="rsGround">#FF1C1D1F</item>
+        <item name="rsSurface">#FF27292C</item>
+        <item name="rsSurfaceHigh">#FF313437</item>
+        <item name="rsOutline">#FF44484D</item>
+        <item name="rsGlow">#FF2D3033</item>
+    </style>
+    <style name="ThemeOverlay.Rs.Body.Burgundy" parent="">
+        <item name="rsGround">#FF221518</item>
+        <item name="rsSurface">#FF2E1D21</item>
+        <item name="rsSurfaceHigh">#FF3A262B</item>
+        <item name="rsOutline">#FF523840</item>
+        <item name="rsGlow">#FF372228</item>
+    </style>
+    <style name="ThemeOverlay.Rs.Accent.Gold" parent="">
+        <item name="rsAccent">#FFD1A955</item>
+        <item name="rsAccentDark">#FFA9873E</item>
+        <item name="rsOnAccent">#FF18211A</item>
+        <item name="rsDanger">#FFFF6B5E</item>
+    </style>
+    <style name="ThemeOverlay.Rs.Accent.Red" parent="">
+        <item name="rsAccent">#FFFF6257</item>
+        <item name="rsAccentDark">#FFCC4E45</item>
+        <item name="rsOnAccent">#FF1A0A08</item>
+        <item name="rsDanger">#FFFFB020</item>
+    </style>
+    <style name="ThemeOverlay.Rs.Accent.Orange" parent="">
+        <item name="rsAccent">#FFFF8A3D</item>
+        <item name="rsAccentDark">#FFCC6C2E</item>
+        <item name="rsOnAccent">#FF1E1206</item>
+        <item name="rsDanger">#FFFF6B5E</item>
+    </style>
+    <style name="ThemeOverlay.Rs.Accent.Lime" parent="">
+        <item name="rsAccent">#FFB6E04C</item>
+        <item name="rsAccentDark">#FF8FB23A</item>
+        <item name="rsOnAccent">#FF141A08</item>
+        <item name="rsDanger">#FFFF6B5E</item>
+    </style>
+    <style name="ThemeOverlay.Rs.Accent.Silver" parent="">
+        <item name="rsAccent">#FFC9D3DC</item>
+        <item name="rsAccentDark">#FF9FA9B2</item>
+        <item name="rsOnAccent">#FF111A24</item>
+        <item name="rsDanger">#FFFF6B5E</item>
+    </style>
+</resources>

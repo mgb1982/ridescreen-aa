@@ -134,9 +134,9 @@ class CustomResolutionActivity : AppCompatActivity() {
     }
 
     private fun <T> highlight(selected: T, vararg pairs: Pair<Int, T>) {
-        val onColor = ContextCompat.getColor(this, R.color.brand_orange)
-        val onText = ContextCompat.getColor(this, R.color.on_brand)
-        val offColor = ContextCompat.getColor(this, R.color.surface_high)
+        val onColor = RideColors.of(this, R.color.brand_orange)
+        val onText = RideColors.of(this, R.color.on_brand)
+        val offColor = RideColors.of(this, R.color.surface_high)
         val offText = ContextCompat.getColor(this, R.color.text_primary)
         for ((id, value) in pairs) {
             val btn = findViewById<MaterialButton>(id)

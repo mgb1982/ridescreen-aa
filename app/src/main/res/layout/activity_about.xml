@@ -4,7 +4,7 @@
     android:id="@+id/about_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="?attr/rsGround"
     android:fillViewport="true">
 
     <LinearLayout
@@ -77,7 +77,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:strokeColor="@color/brand_orange">
+            app:strokeColor="?attr/rsAccent">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -90,7 +90,7 @@
                     android:letterSpacing="0.08"
                     android:text="@string/rs_thanks_title"
                     android:textAllCaps="true"
-                    android:textColor="@color/brand_orange"
+                    android:textColor="?attr/rsAccent"
                     android:textSize="12sp" />
 
                 <TextView

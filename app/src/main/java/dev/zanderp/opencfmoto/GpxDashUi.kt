@@ -493,9 +493,9 @@ class GpxDashUi(
             adaptChromeLayout(navigating)
         }
         fun <T> highlight(selected: T, vararg pairs: Pair<Int, T>) {
-            val onColor = ContextCompat.getColor(context, R.color.brand_orange)
-            val onText = ContextCompat.getColor(context, R.color.on_brand)
-            val offColor = ContextCompat.getColor(context, R.color.surface_high)
+            val onColor = RideColors.of(context, R.color.brand_orange)
+            val onText = RideColors.of(context, R.color.on_brand)
+            val offColor = RideColors.of(context, R.color.surface_high)
             val offText = ContextCompat.getColor(context, R.color.text_primary)
             for ((id, value) in pairs) {
                 val btn = root.findViewById<MaterialButton>(id) ?: continue

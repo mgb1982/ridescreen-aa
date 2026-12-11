@@ -4,7 +4,7 @@
     android:id="@+id/setup_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="?attr/rsGround"
     android:fillViewport="true">
 
     <LinearLayout
@@ -1437,7 +1437,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/setup_clock_lab"
                     android:textAllCaps="true"
-                    android:textColor="@color/brand_orange"
+                    android:textColor="?attr/rsAccent"
                     android:textSize="12sp"
                     android:letterSpacing="0.08" />
 
@@ -2390,7 +2390,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="@string/rs_bikes_tested_title"
-                    android:textColor="@color/brand_orange"
+                    android:textColor="?attr/rsAccent"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 

@@ -304,6 +304,9 @@
             android:exported="false" />
         <!-- Group rides: create or join a group with a code and see the riders (Worker /v2/grp). -->
         <activity
+            android:name=".ThemeActivity"
+            android:exported="false" />
+        <activity
             android:name=".GroupRideActivity"
             android:exported="false" />
         <!-- Group rides with the screen off and no bike connected: keeps the posting loop and the GPS alive. Started only with the app visible. -->

@@ -127,12 +127,12 @@ class GarageActivity : AppCompatActivity() {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { topMargin = dp(10) }
             radius = dp(18).toFloat()
-            setCardBackgroundColor(ContextCompat.getColor(this@GarageActivity, R.color.surface))
+            setCardBackgroundColor(RideColors.of(this@GarageActivity, R.color.surface))
             setContentPadding(dp(14), dp(12), dp(14), dp(12))
             isClickable = true
             if (isActive) {
                 strokeWidth = dp(2)
-                strokeColor = ContextCompat.getColor(this@GarageActivity, R.color.brand_orange)
+                strokeColor = RideColors.of(this@GarageActivity, R.color.brand_orange)
             }
             setOnClickListener { showActions(bike, isActive) }
         }
@@ -150,7 +150,7 @@ class GarageActivity : AppCompatActivity() {
                 setImageBitmap(bmp)
             } else {
                 setImageResource(R.drawable.ic_ride)
-                setColorFilter(ContextCompat.getColor(this@GarageActivity, R.color.brand_orange))
+                setColorFilter(RideColors.of(this@GarageActivity, R.color.brand_orange))
                 setPadding(dp(10), dp(10), dp(10), dp(10))
             }
         })
@@ -170,7 +170,7 @@ class GarageActivity : AppCompatActivity() {
             text = if (isActive) getString(R.string.garage_active_subtitle)
             else (bike.qr?.ssid ?: getString(R.string.garage_tap_to_select))
             setTextColor(
-                ContextCompat.getColor(
+                RideColors.of(
                     this@GarageActivity,
                     if (isActive) R.color.brand_orange else R.color.text_secondary
                 )

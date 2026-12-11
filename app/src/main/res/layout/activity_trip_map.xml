@@ -3,7 +3,7 @@
     android:id="@+id/trip_map_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="?attr/rsGround"
     android:orientation="vertical">
 
     <!-- v2.3: title and stats full width, buttons on their own row underneath (a longer

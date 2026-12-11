@@ -3,7 +3,7 @@
     android:id="@+id/group_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="?attr/rsGround"
     android:fillViewport="true">
 
     <LinearLayout
@@ -133,7 +133,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.08"
-                android:textColor="@color/brand_gold"
+                android:textColor="?attr/rsAccent"
                 android:textIsSelectable="true"
                 android:textSize="40sp"
                 android:textStyle="bold" />
@@ -178,7 +178,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="280dp"
                 android:layout_marginTop="12dp"
-                android:background="@color/surface" />
+                android:background="?attr/rsSurface" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/group_fit"

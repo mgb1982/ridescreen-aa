@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Kleuren</string>
+    <string name="theme_entry">Kleuren van de app</string>
+    <string name="theme_preview">Zo ziet het eruit</string>
+    <string name="theme_preview_ready">Klaar om te verbinden</string>
+    <string name="theme_preview_connect">Verbinden</string>
+    <string name="theme_presets">Combinaties</string>
+    <string name="theme_custom">De kleuren van mijn motor</string>
+    <string name="theme_body">Kuip</string>
+    <string name="theme_accent">Details</string>
+    <string name="theme_apply">Toepassen</string>
+    <string name="theme_body_green">Matgroen</string>
+    <string name="theme_body_black">Zwart</string>
+    <string name="theme_body_blue">Nachtblauw</string>
+    <string name="theme_body_grey">Cementgrijs</string>
+    <string name="theme_body_burgundy">Bordeauxrood</string>
+    <string name="theme_accent_gold">Goud</string>
+    <string name="theme_accent_red">Rood</string>
+    <string name="theme_accent_orange">Oranje</string>
+    <string name="theme_accent_lime">Limoen</string>
+    <string name="theme_accent_silver">Zilver</string>
+</resources>

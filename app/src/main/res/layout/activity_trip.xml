@@ -4,7 +4,7 @@
     android:id="@+id/trip_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="?attr/rsGround"
     android:orientation="vertical"
     tools:context=".TripActivity">
 
@@ -23,7 +23,7 @@
             android:layout_height="26dp"
             android:contentDescription="@string/main_trip"
             android:src="@drawable/ic_speed"
-            android:tint="@color/brand_orange" />
+            android:tint="?attr/rsAccent" />
 
         <TextView
             android:layout_width="0dp"

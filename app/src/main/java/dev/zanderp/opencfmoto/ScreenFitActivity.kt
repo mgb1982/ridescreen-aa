@@ -337,7 +337,7 @@ class ScreenFitActivity : AppCompatActivity() {
         setTextColor(color(R.color.text_primary))
     }
 
-    private fun color(id: Int) = ContextCompat.getColor(this, id)
+    private fun color(id: Int) = RideColors.of(this, id)
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     /** Phone-side sketch of the dash: grey canvas, yellow frame = where Android Auto is drawn. */

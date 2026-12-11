@@ -402,7 +402,7 @@ class TrafficLightsActivity : AppCompatActivity() {
         setPadding(0, dp(6), 0, 0)
     }
 
-    private fun color(id: Int) = ContextCompat.getColor(this, id)
+    private fun color(id: Int) = RideColors.of(this, id)
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     companion object {

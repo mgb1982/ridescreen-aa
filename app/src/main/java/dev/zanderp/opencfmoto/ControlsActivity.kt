@@ -279,9 +279,9 @@ class ControlsActivity : AppCompatActivity() {
     }
 
     private fun <T> highlightSegments(selected: T, vararg pairs: Pair<Int, T>) {
-        val onColor = ContextCompat.getColor(this, R.color.brand_orange)
-        val onText = ContextCompat.getColor(this, R.color.on_brand)
-        val offColor = ContextCompat.getColor(this, R.color.surface_high)
+        val onColor = RideColors.of(this, R.color.brand_orange)
+        val onText = RideColors.of(this, R.color.on_brand)
+        val offColor = RideColors.of(this, R.color.surface_high)
         val offText = ContextCompat.getColor(this, R.color.text_primary)
         for ((id, value) in pairs) {
             val btn = findViewById<MaterialButton>(id)
@@ -373,9 +373,9 @@ class ControlsActivity : AppCompatActivity() {
 
     private fun highlightSpeedVolume() {
         val selected = SpeedVolumePrefs.level(this)
-        val onColor = ContextCompat.getColor(this, R.color.brand_orange)
-        val onText = ContextCompat.getColor(this, R.color.on_brand)
-        val offColor = ContextCompat.getColor(this, R.color.surface_high)
+        val onColor = RideColors.of(this, R.color.brand_orange)
+        val onText = RideColors.of(this, R.color.on_brand)
+        val offColor = RideColors.of(this, R.color.surface_high)
         val offText = ContextCompat.getColor(this, R.color.text_primary)
         val pairs = listOf(
             R.id.spdvol_off to SpeedVolumeLevel.OFF,
@@ -564,9 +564,9 @@ class ControlsActivity : AppCompatActivity() {
     private fun syncDashboardUi() {
         findViewById<MaterialButton>(R.id.btn_dash_toggle)
             .setText(if (DashboardMode.wanted) R.string.controls_dash_hide else R.string.controls_dash_show)
-        val onColor = ContextCompat.getColor(this, R.color.brand_orange)
-        val onText = ContextCompat.getColor(this, R.color.on_brand)
-        val offColor = ContextCompat.getColor(this, R.color.surface_high)
+        val onColor = RideColors.of(this, R.color.brand_orange)
+        val onText = RideColors.of(this, R.color.on_brand)
+        val offColor = RideColors.of(this, R.color.surface_high)
         val offText = ContextCompat.getColor(this, R.color.text_primary)
         val current = DashboardMode.theme(this)
         for ((id, t) in listOf(

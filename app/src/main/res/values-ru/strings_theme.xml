@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Цвета</string>
+    <string name="theme_entry">Цвета приложения</string>
+    <string name="theme_preview">Так это будет выглядеть</string>
+    <string name="theme_preview_ready">Готово к подключению</string>
+    <string name="theme_preview_connect">Подключить</string>
+    <string name="theme_presets">Сочетания</string>
+    <string name="theme_custom">Цвета моего мотоцикла</string>
+    <string name="theme_body">Обтекатель</string>
+    <string name="theme_accent">Детали</string>
+    <string name="theme_apply">Применить</string>
+    <string name="theme_body_green">Матовый зелёный</string>
+    <string name="theme_body_black">Чёрный</string>
+    <string name="theme_body_blue">Ночной синий</string>
+    <string name="theme_body_grey">Цементно-серый</string>
+    <string name="theme_body_burgundy">Бордовый</string>
+    <string name="theme_accent_gold">Золотой</string>
+    <string name="theme_accent_red">Красный</string>
+    <string name="theme_accent_orange">Оранжевый</string>
+    <string name="theme_accent_lime">Лайм</string>
+    <string name="theme_accent_silver">Серебристый</string>
+</resources>

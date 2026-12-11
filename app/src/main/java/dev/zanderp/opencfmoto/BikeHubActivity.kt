@@ -12,7 +12,7 @@ class BikeHubActivity : HubActivity() {
     override fun describe(item: HubItem): HubRow = when (item) {
         HubItem.GARAGE -> HubRow(R.drawable.ic_line_seat, 0xFF5B8DEF.toInt(), getString(R.string.garage_garage), getString(R.string.hub_sub_garage))
         HubItem.PKE_BATTERY -> HubRow(R.drawable.ic_line_power, 0xFF5FD07A.toInt(), clean(R.string.pke_entry), getString(R.string.hub_key_sub))
-        HubItem.PKE_LOCK -> HubRow(R.drawable.ic_line_lock, 0xFFD1A955.toInt(), clean(R.string.pke_unlock_entry), getString(R.string.hub_key_sub))
+        HubItem.PKE_LOCK -> HubRow(R.drawable.ic_line_lock, RideColors.of(this, R.color.brand_gold), clean(R.string.pke_unlock_entry), getString(R.string.hub_key_sub))
         HubItem.OBD -> HubRow(R.drawable.ic_line_dash, 0xFF4FB6A6.toInt(), clean(R.string.obd_entry), getString(R.string.hub_sub_obd))
         HubItem.OBD_THROTTLE -> HubRow(R.drawable.ic_line_gauge, 0xFF4FB6A6.toInt(), getString(R.string.obd_throttle_reset_title),
             getString(R.string.obd_throttle_reset_sub, ThrottleScale.capText(ObdLive.throttleCapNow(this))))
