@@ -112,6 +112,8 @@ class GpxDashUi(
         }
         var lastLoc: Location? = null
         var osrmRequested = false
+        var stopNotice: String? = null
+        var stopNoticeUntil = 0L
         /** Taking a navigation another map started: do not tell it back. */
         var adopting = false
         voiceLocal.muted = { navPeer?.let { GpxNavSync.passive(it) } == true }
@@ -2407,7 +2409,24 @@ class GpxDashUi(
                 }
                 val prog = nav?.progress(loc.latitude, loc.longitude, loc.speed, alt, units)
                 val speedKmh = loc.speed * 3.6f
+                // Stops: a notice at each one (and at one off the route when its point is passed); the route goes on.
+                nav?.takeStopEvents()?.forEach { e ->
+                    val ph = MapPhrases.current()
+                    val text = when (e) {
+                        is GpxStops.Event.Reached -> ph.stopReached(e.stop.name)
+                        is GpxStops.Event.Passed ->
+                            if (e.stop.onRoute) null else ph.stopOffRoute(e.stop.name, GpxNav.formatDistance(e.stop.offsetM, units))
+                    }
+                    log("[GPX] stop ${e.stop.id} ${if (e is GpxStops.Event.Reached) "reached" else "passed"}${if (e.stop.onRoute) "" else " (off route ${e.stop.offsetM.toInt()} m)"}")
+                    if (text != null) {
+                        stopNotice = text
+                        stopNoticeUntil = android.os.SystemClock.elapsedRealtime() + 10_000L
+                        if (voiceOn) voiceLocal.speak(text)
+                    }
+                }
+                val noticeNow = stopNotice?.takeIf { android.os.SystemClock.elapsedRealtime() < stopNoticeUntil }
                 statusView.text = when {
+                    noticeNow != null -> noticeNow
                     nav != null -> GpxNav.formatHud(
                         speedKmh, rideStats.avgKmh(), prog, nav.totalM, units, showNextStop,
                     )

@@ -39,6 +39,12 @@ abstract class MapPhrases(val language: String) {
     abstract val off: String
     abstract val avg: String
     abstract val waypointShort: String
+    /** "Next stop" before its name and distance on the dash. */
+    abstract val nextStop: String
+    /** Said and shown at a stop: the route goes on by itself. */
+    abstract fun stopReached(name: String?): String
+    /** Passing the point of a stop that is off the route: "Mirador, 800 m from the route". */
+    abstract fun stopOffRoute(name: String?, distance: String): String
     abstract val route: String
 
     protected fun decimal(v: Double): String = String.format(speechLocale, "%.1f", v)
@@ -170,6 +176,9 @@ abstract class MapPhrases(val language: String) {
         override val off = "OFF"
         override val avg = "avg"
         override val waypointShort = "wpt"
+        override val nextStop = "Next stop"
+        override fun stopReached(name: String?) = "Stop: ${name ?: "waypoint"}"
+        override fun stopOffRoute(name: String?, distance: String) = "${name ?: "Stop"}, $distance from the route"
         override val route = "Route"
     }
 
@@ -286,6 +295,9 @@ abstract class MapPhrases(val language: String) {
         override val off = "FUERA"
         override val avg = "media"
         override val waypointShort = "punto"
+        override val nextStop = "Siguiente parada"
+        override fun stopReached(name: String?) = "Parada: ${name ?: "punto de paso"}"
+        override fun stopOffRoute(name: String?, distance: String) = "${name ?: "Parada"}, a $distance de la ruta"
         override val route = "Ruta"
     }
 
@@ -401,6 +413,9 @@ abstract class MapPhrases(val language: String) {
         override val off = "FORA"
         override val avg = "mitjana"
         override val waypointShort = "punt"
+        override val nextStop = "Següent parada"
+        override fun stopReached(name: String?) = "Parada: ${name ?: "punt de pas"}"
+        override fun stopOffRoute(name: String?, distance: String) = "${name ?: "Parada"}, a $distance de la ruta"
         override val route = "Ruta"
     }
 }
