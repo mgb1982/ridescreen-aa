@@ -192,10 +192,10 @@ POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"display":"Bea 2"}      (3 s lat
 POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"av":""}               -> 200 {"id":"P9CE5A","n":"Bea","av":null,"proto":1}
 ```
 
-## Shared route (proposal, not deployed)
+## Shared route (capability `rt`; implemented in `telemetry/src/grp/route.js`, not deployed yet)
 
-**Status: proposal for review by the Android and iPhone developers. Nothing below exists on the server yet.** The rules in the first
-list were decided by the owner and the two app developers; the rest are server-side details I propose, with the reason. Like the
+**Status: agreed by the owner and both app developers and implemented in the code of this branch; not deployed yet** (until then no server announces `"rt"`, and apps must not call these routes). The rules in the first
+list were decided by the owner and the two app developers; the rest are server-side details, with the reason. Like the
 photo (whose capabilities `me` and `av` are already announced in production), it is additive: the protocol number stays `1`.
 
 ### Rules (decided)
@@ -224,7 +224,7 @@ Applied in this order, to code points (never splitting a surrogate pair):
 
 `& < > " '` and backslash are **allowed** (they are escaped in JSON as usual). Truncation counts **code points on purpose**: the tables of grapheme clusters
 differ between platforms and OS versions, code points do not. **How the server checks a name:** it applies (a) to (d) to the string it received and answers `400 bad_route` if the result differs from what was sent: more than 40 code points ->
-`why: "name_long"`; any other difference, or text with an unpaired surrogate -> `why: "name"`. So the server code needs exactly the list of (a) and the categories of (b); JavaScript's `\s` and
+`why: "name_long"`; any other difference, or text with an unpaired surrogate -> `why: "name"`. So the server code needs exactly the list of (a) and the categories of (b) (the server tests Cc and Cf with the Unicode property tables of its runtime, so a character assigned to Cf only in a very recent Unicode version could differ between platforms; the apps' fixtures catch the common ones); JavaScript's `\s` and
 `String.prototype.trim` use a different set (they include U+FEFF, which is Cf and must be removed) and **must not be used for this**. A name may be empty (a stop with no name; for the route, empty means no name). The route name has the same rule and the same limit of 40 code points.
 
 ### Data model (the stored and transmitted route)
@@ -264,14 +264,15 @@ differ between platforms and OS versions, code points do not. **How the server c
 Status codes and the client action:
 - `200` done. After `route`, store the route in your cache under the returned `rt` (the server computes it; nobody else recomputes it).
 - `400 bad_route {why, index?}`: nothing changed; a bug in the app. `why` is one of `line` (not decodable, not canonical, fewer than 2 or more than 6,000 points, a point out of range,
-  over 40,000 characters), `m` (wrong count, first value not 0, decreasing, over 24,000 characters, last value different from `len`, a step shorter than 0.95 times the great-circle length of its segment),
+  over 40,000 characters), `m` (not decodable or not canonical, wrong count, first value not 0, decreasing, over 24,000 characters, last value different from `len`, a step shorter than 0.95 times the great-circle length of its segment),
   `len`, `stops` (not a list, more than 200, bad item), `id` (shape or duplicate), `name` (not in clean form), `name_long` (over 40 code points), `lat`/`lon` (not integers, out of range),
   `along` (decreasing, or above `len`), `off`; `index` is the stop number when it applies. Show a generic error, do not loop.
 - `401 bad_token`, `404 unknown_group`, `410 ended`, `429 too_many_attempts`: exactly as for `/pos`. `403 not_creator`: refresh `creator` from `/pos`, hide the editor.
 - `413 too_large`: the body is over **112 KiB** (114,688 bytes): simplify harder or send fewer stops.
 - `429 slow_down {retryMs}`: one change (set or clear) per group every **30 s**; wait and send the latest version once.
   `429 route_limit`: at most **20 changes per group** in its life (set and clear both count); keep the route you have.
-- The same route again changes nothing, writes nothing and does not use the 30 s slot; it answers `200` with the same `rt`.
+- The same route again changes nothing, writes nothing and does not use the 30 s slot; it answers `200` with the same `rt` (also inside the 30 s window and after the ceiling of 20 changes).
+- `stops` may be absent (no stops); `name` may be absent, `null` or `""` (no name).
 - `route-clear` with no route: `200 {rt:null}`, writes nothing. `route-get` never answers 404 for "no route". `426`, `5xx`, network errors: as everywhere.
 
 ### Validation (server)
@@ -295,8 +296,9 @@ as a string and never compute it.
 - `/pos` carries only `rt` (about 15 bytes); the route is never in a `/pos` answer, so that answer keeps its size.
 - Requests per revision with 12 riders: 1 set (1 Worker + 1 Durable Object request) + 11 fetches (11 + 11) = **12 + 12**; at the ceiling of 20 revisions, 240 + 240 for the whole ride.
   A fetch answer is at most about 105 KB. Nothing is polled: apps fetch only when `rt` changes.
-- CPU: parsing at most 112 KiB of JSON, decoding at most 64,000 characters, about 6,000 haversine terms twice (line and `m` check), one SHA-256 of about 105 KB: estimated at 2 to 4 ms, below the 10 ms of the
-  free plan, **not measured**: measure on the first test deployment (Worker CPU time p99 on `route`).
+- CPU, measured in the test suite on the largest legitimate route (6,000 points, 200 stops, 59 KB) in Chromium with the mocks, so only indicative: `JSON.parse` 0.2 ms (done in the Worker and again in the group object), validation 7.5 ms (cold),
+  SHA-256 0.8 ms. The Worker invocation only reads the body and parses it (well under the 10 ms of the free plan); the validation runs in the group's Durable Object, whose limit is 30 s of CPU per request
+  on every plan (https://developers.cloudflare.com/durable-objects/platform/limits/). Real workerd numbers are **not measured**: look at the CPU time of the Worker and of the Durable Object on `route` in the first test deployment.
 - Nothing about the route is logged by the server code (names, coordinates, lines). Cloudflare's own request logs hold only the URL (the group code), not the body.
 
 ### Size arithmetic (why 112 KiB, 6,000 points, 200 stops)
@@ -375,7 +377,7 @@ The revision `d6f8dd83` is only an illustration of the format: the real value is
 7. **One route per group, no history, no alternatives.** Recommendation: keep it simple; a second route replaces the first.
 8. **A route set by a creator who then leaves stays for the new creator.** Recommendation: yes (decided); the server does not store who set it.
 9. **Stops beyond 200 by `off`.** The cap keeps the closest to the track. Recommendation: keep; the app tells the creator that some stops were left out.
-10. **CPU on the free plan is an estimate (2 to 4 ms).** Recommendation: measure on the first deployment; if close to 10 ms, move the `m` and haversine checks to a cheaper test or raise to the paid plan.
+10. **CPU in real workerd is not measured** (validation about 7.5 ms cold in Chromium, in the Durable Object, limit 30 s). Recommendation: look at the CPU time of both invocations on the first deployment; nothing to change unless the Worker's share (parse only) approaches 10 ms.
 
 ## Display name
 

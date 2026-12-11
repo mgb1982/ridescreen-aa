@@ -36,5 +36,7 @@ with sync_playwright() as p:
 srv.shutdown()
 for f in r["failures"]:
     print("FAIL:", f)
+for n in r.get("notes", []):
+    print("NOTE:", n)
 print(f"SUMMARY: {r['passed']} passed, {r['failed']} failed, {r['total']} total")
 sys.exit(1 if r["failed"] else 0)
