@@ -264,7 +264,7 @@ differ between platforms and OS versions, code points do not. **How the server c
 Status codes and the client action:
 - `200` done. After `route`, store the route in your cache under the returned `rt` (the server computes it; nobody else recomputes it).
 - `400 bad_route {why, index?}`: nothing changed; a bug in the app. `why` is one of `line` (not decodable, not canonical, fewer than 2 or more than 6,000 points, a point out of range,
-  over 40,000 characters), `m` (not decodable or not canonical, wrong count, first value not 0, decreasing, over 24,000 characters, last value different from `len`, a step shorter than 0.95 times the great-circle length of its segment),
+  over 40,000 characters), `m` (not decodable or not canonical, wrong count, first value not 0, decreasing, over 24,000 characters, last value different from `len`, a step too short for its segment: `step + 3 < 0.95 x` the great-circle length of the segment),
   `len`, `stops` (not a list, more than 200, bad item), `id` (shape or duplicate), `name` (not in clean form), `name_long` (over 40 code points), `lat`/`lon` (not integers, out of range),
   `along` (decreasing, or above `len`), `off`; `index` is the stop number when it applies. Show a generic error, do not loop.
 - `401 bad_token`, `404 unknown_group`, `410 ended`, `429 too_many_attempts`: exactly as for `/pos`. `403 not_creator`: refresh `creator` from `/pos`, hide the editor.
@@ -277,7 +277,7 @@ Status codes and the client action:
 
 ### Validation (server)
 - `line`: strict decoding (characters 63 to 126, complete values, even count), 2 to 6,000 points inside lat +-90 / lon +-180, re-encoding gives the same string (canonical).
-- `m`: decodes to exactly as many values as points; first value 0; non-decreasing; last value = `len`; every step at least **0.95 x the great-circle length** (haversine, radius 6,371,000 m) of
+- `m`: decodes to exactly as many values as points; first value 0; non-decreasing; last value = `len`; every step satisfies **`step + 3 >= 0.95 x` the great-circle length** (haversine, radius 6,371,000 m) of
   its segment (the full track between two kept vertices cannot be shorter than the chord; the 5 % is slack for rounding).
 - `stops`: each field of the right type and range; `along` non-decreasing in list order and not above `len`; ids well-formed and unique; names in clean form (above).
 - **Only the fields named above are read and stored**; anything else in the body is dropped. The body is read in chunks and capped at 112 KiB **for `route` only** (2,048 bytes elsewhere, 8,512 for `/me`) before any parsing.
@@ -371,7 +371,7 @@ The revision `d6f8dd83` is only an illustration of the format: the real value is
 1. **Route by fetch, not inside `/pos`.** Recommendation: fetch (keeps `/pos` small); cost: one extra round trip when a member joins or the creator changes the route.
 2. **Rate 30 s and 20 changes per group.** A creator who drags points in an editor would hit it. Recommendation: the app sends only when the creator confirms; keep the numbers and raise the ceiling only if testing shows it hurts.
 3. **The server does not verify the id hash.** Recommendation: shape and uniqueness only; the three shared fixtures are the real guard between the two apps.
-4. **The 0.95 check on `m`.** It assumes the full track between two kept vertices is at least the chord. Recommendation: keep; if a real track fails it, relax to 0.9 rather than drop the check.
+4. **The check on `m`.** It assumes the full track between two kept vertices is at least the chord, and allows 3 m absolute for rounding. Recommendation: keep; if a real track fails it, relax the 0.95 to 0.9 rather than drop the check.
 5. **Caps `m` 24,000 and `line` 40,000 characters, 6,000 points.** The real route length at 20 m simplification is about 6,000 points per 300 km on winding roads. Recommendation: confirm with a long real route (a 400 km GPX) that it fits, else raise the point cap together with the body cap.
 6. **Unpaired surrogates in names** are refused with `name`. Recommendation: keep (JSON from the apps never has them).
 7. **One route per group, no history, no alternatives.** Recommendation: keep it simple; a second route replaces the first.
