@@ -160,9 +160,7 @@ class DashMapController(
     fun applyTheme(night: Boolean) = applyNight(night)
 
     private fun applyNight(night: Boolean) {
-        map.overlayManager.tilesOverlay.setColorFilter(
-            if (night) TilesOverlay.INVERT_COLORS else null,
-        )
+        map.overlayManager.tilesOverlay.setColorFilter(if (night) NIGHT_TILES else null)
         remainLine.outlinePaint.color = if (night) ROUTE_NIGHT else ROUTE_DAY
         remainCasing.outlinePaint.color = if (night) ROUTE_NIGHT_CASING else ROUTE_DAY_CASING
         map.invalidate()
@@ -250,7 +248,26 @@ class DashMapController(
         map.invalidate()
     }
 
+    private var meSizedFor = 0
+
+    /**
+     * The rider's arrow takes a sixth of the picture's height. In dp it came out a few pixels tall on the dash: with no
+     * route line under it, the rider could not find himself on the map (rc8 ride, 11 Dec 2026).
+     */
+    private fun sizeMe() {
+        val h = map.height
+        if (h <= 0 || h == meSizedFor) return
+        meSizedFor = h
+        val px = (h / 6).coerceIn(40, 160)
+        val src = ContextCompat.getDrawable(context, R.drawable.ic_nav_arrow)!!.mutate()
+        val bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888)
+        src.setBounds(0, 0, px, px)
+        src.draw(Canvas(bmp))
+        me.icon = BitmapDrawable(context.resources, bmp).apply { setTargetDensity(bmp.density) }
+    }
+
     fun setMe(lat: Double, lon: Double, bearingDeg: Float = lastBearing) {
+        sizeMe()
         lastBearing = bearingDeg
         me.position = GeoPoint(lat, lon)
         // Flat marker: rotation is relative to map north → arrow points along travel.
@@ -372,6 +389,7 @@ class DashMapController(
         headingUp: Boolean = true,
         moving: Boolean = true,
     ) {
+        sizeMe()
         lastBearing = bearingDeg
         me.position = GeoPoint(lat, lon)
         if (headingUp) {
@@ -484,6 +502,24 @@ class DashMapController(
         /** Night (inverted tiles, bluish roads): amber on a black casing. */
         val ROUTE_NIGHT = Color.parseColor("#FFD600")
         val ROUTE_NIGHT_CASING = Color.BLACK
+    }
+
+    /**
+     * The map by night: light and dark swapped but each colour keeping its hue, and a little dimmer. The plain
+     * negative turned parks purple and water orange, hard to read at a glance.
+     * It is "2 x luminance - colour" (a half turn of hue) and then the negative: out = 255 - (2L - c) per channel.
+     */
+    private val NIGHT_TILES: android.graphics.ColorFilter = run {
+        val r = 0.213f; val g = 0.715f; val b = 0.072f
+        val k = 0.88f   // dimmer, so that the white of the labels does not glare
+        android.graphics.ColorMatrixColorFilter(
+            floatArrayOf(
+                -(2 * r - 1) * k, -2 * g * k, -2 * b * k, 0f, 255f * k,
+                -2 * r * k, -(2 * g - 1) * k, -2 * b * k, 0f, 255f * k,
+                -2 * r * k, -2 * g * k, -(2 * b - 1) * k, 0f, 255f * k,
+                0f, 0f, 0f, 1f, 0f,
+            ),
+        )
     }
 
     private fun dp(v: Float): Float =

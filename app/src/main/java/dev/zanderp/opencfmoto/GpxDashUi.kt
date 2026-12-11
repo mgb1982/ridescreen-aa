@@ -63,6 +63,8 @@ class GpxDashUi(
     private var insetR = 0
     private var insetB = 0
     private var lastNavigating = false
+    /** The closest the map goes on the dash. */
+    private val DASH_MAX_ZOOM = 16.6
     private var locationListener: LocationListener? = null
     private var locationManager: LocationManager? = null
     private var sensorManager: SensorManager? = null
@@ -242,7 +244,9 @@ class GpxDashUi(
         /** Closer chase on the bike HUD (Waze-like); phone keeps the standard ladder. */
         fun followZoom(speedKmh: Float): Double {
             val z = GpxNav.zoomForSpeedKmh(speedKmh)
-            return if (projected) (z + 1.1).coerceAtMost(18.6) else z
+            // On the dash the closest zoom stops short of the level at which the tiles fill with traffic lights,
+            // shop and bus-stop icons and house numbers: a rider needs the streets, not the furniture.
+            return if (projected) z.coerceAtMost(DASH_MAX_ZOOM) else z
         }
         applyUnitLabels()
         refreshTitle()
@@ -1182,6 +1186,32 @@ class GpxDashUi(
 
         root.findViewById<View>(R.id.gpx_open_menu).setOnClickListener { showMenu() }
         searchPill.setOnClickListener { showSearch() }
+        if (projected) {
+            // On the dash nobody types: the bar is only the way in from the phone's dash view. A magnifier is enough.
+            root.findViewById<View>(R.id.gpx_search_pill_text)?.visibility = View.GONE
+            root.findViewById<View>(R.id.gpx_pill_circuit)?.visibility = View.GONE
+            root.findViewById<View>(R.id.gpx_pill_lap)?.visibility = View.GONE
+            // Circuit and Lap are one touch further away: in the head of the search panel that the magnifier opens
+            // (from the phone's dash view).
+            (root.findViewById<View>(R.id.gpx_search_close)?.parent as? LinearLayout)?.let { head ->
+                for ((label, pill) in listOf(R.string.gpx_circuit to R.id.gpx_pill_circuit, R.string.gpx_lap to R.id.gpx_pill_lap)) {
+                    head.addView(TextView(context).apply {
+                        setText(label)
+                        setTextColor(0xFFE65100.toInt())
+                        textSize = 15f
+                        setTypeface(typeface, android.graphics.Typeface.BOLD)
+                        gravity = android.view.Gravity.CENTER
+                        val pad = (10 * resources.displayMetrics.density).toInt()
+                        setPadding(pad, pad, pad, pad)
+                        isClickable = true
+                        setOnClickListener {
+                            searchPanel.visibility = View.GONE
+                            root.findViewById<View>(pill)?.performClick()
+                        }
+                    })
+                }
+            }
+        }
         val quickMute = root.findViewById<View>(R.id.gpx_btn_mute)
         val quickNorth = root.findViewById<View>(R.id.gpx_btn_north)
         fun syncQuickLabels() {
@@ -1263,7 +1293,7 @@ class GpxDashUi(
                             if (follow && !inPreview && loc != null) {
                                 dashLocal.follow(
                                     loc.latitude, loc.longitude, az,
-                                    if (speedZoom) followZoom(0f) else if (projected) 17.2 else 16.0,
+                                    if (speedZoom) followZoom(0f) else if (projected) DASH_MAX_ZOOM else 16.0,
                                     headingUp = true,
                                     moving = false,
                                 )
@@ -1290,8 +1320,8 @@ class GpxDashUi(
             // Activity from the Presentation's display context crashes. Hide them entirely.
             closePill.visibility = View.GONE
             hubPill.visibility = View.GONE
-            // Circuit stays — riders need a one-tap return loop on the bike.
-            circuitPill?.visibility = View.VISIBLE
+            // Only the magnifier is left of the bar on the dash (rc8 ride, 11 Dec 2026): it took a third of the map.
+            circuitPill?.visibility = View.GONE
         } else {
             // On the phone map the back arrow already returns to the hub, so the separate Hub
             // button is redundant — keep just the back arrow + Circuit.
@@ -2075,7 +2105,7 @@ class GpxDashUi(
                         if (hudBottom.visibility == View.VISIBLE) add(endBar)
                         if (searchPill.visibility == View.VISIBLE) {
                             add(searchPill)
-                            add(circuitPill)
+                            if (circuitPill?.visibility == View.VISIBLE) add(circuitPill)
                         }
                         add(root.findViewById(R.id.gpx_btn_recenter))
                         add(root.findViewById(R.id.gpx_btn_overview))
@@ -2465,7 +2495,7 @@ class GpxDashUi(
                 val meLon = if (onRoute) prog!!.snapLon else loc.longitude
                 dashLocal.setMe(meLat, meLon, brng)
                 if (follow && !inPreview) {
-                    val z = if (speedZoom) followZoom(speedKmh) else if (projected) 17.2 else 16.0
+                    val z = if (speedZoom) followZoom(speedKmh) else if (projected) DASH_MAX_ZOOM else 16.0
                     dashLocal.follow(
                         meLat, meLon, brng, z,
                         headingUp = headingUp,
@@ -2614,7 +2644,9 @@ class GpxDashUi(
         // speed readout), so everything anchored to the bottom goes above it. 9 Dec 2026, on the bike: the speed gauge
         // and the bottom figures were under that strip.
         val pictureH = root.height.takeIf { it > 0 } ?: root.resources.displayMetrics.heightPixels
-        val insetBRight = this.insetB + if (projected) MapCover.bottomRightPx(pictureH) else 0
+        // Speed and limit sit just above the strip. The taller reserve of the far right corner left them in the
+        // middle of the map (rc8 ride, 11 Dec 2026).
+        val insetBRight = this.insetB + if (projected) MapCover.bottomPx(pictureH) else 0
         val insetB = this.insetB + if (projected) MapCover.bottomPx(pictureH) else 0
         val hud = root.findViewById<LinearLayout>(R.id.gpx_hud) ?: return
         val bottom = root.findViewById<LinearLayout>(R.id.gpx_hud_bottom) ?: return

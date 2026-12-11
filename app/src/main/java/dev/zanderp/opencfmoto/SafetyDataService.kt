@@ -199,6 +199,7 @@ class SafetyDataService(
         speedKmh: Double?,
         accuracyMeters: Double? = null,
         now: Double = clock(),
+        routeReaches: ((SafetyPoint) -> Boolean)? = null,
     ): SafetyFixResult {
         if (!active) return SafetyFixResult()
         if (!applySwitch()) return SafetyFixResult()
@@ -211,7 +212,7 @@ class SafetyDataService(
         val limit = matcher.match(position, heading, speed, accuracy, now)
         refreshCatalogIfNeeded(now)
         recenterCatalog(position)
-        val section = sectionTracker.update(position, heading, speed, if (camerasAllowed) shownSections else emptyList(), now)
+        val section = sectionTracker.update(position, heading, speed, if (camerasAllowed) shownSections else emptyList(), now, routeReaches)
         logSection(section)
         startRefreshIfNeeded(position, heading, speed, now)
         return SafetyFixResult(limit, section)
