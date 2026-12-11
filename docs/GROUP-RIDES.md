@@ -194,161 +194,178 @@ POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"av":""}               -> 200 {"
 
 ## Shared route (proposal, not deployed)
 
-**Status: proposal for review by the Android and iPhone developers. Nothing below exists on the server yet.** The decisions
-marked "rule" were taken by the owner and the app developers; the rest are server-side details I propose, with the reason.
-Like the photo, it is additive: the protocol number stays `1`.
+**Status: proposal for review by the Android and iPhone developers. Nothing below exists on the server yet.** The rules in the first
+list were decided by the owner and the two app developers; the rest are server-side details I propose, with the reason. Like the
+photo (whose capabilities `me` and `av` are already announced in production), it is additive: the protocol number stays `1`.
 
 ### Rules (decided)
 1. The creator's app draws a route; **every app follows it exactly as drawn and never recalculates it**.
 2. **Only the creator** of the group sets, replaces or removes it (`403 not_creator` for anyone else). "Creator" is the one in
-   `/pos` → `creator`, with the same hand-over as today (leave, rejoin of an empty group). **The route stays when the creator
+   `/pos` -> `creator`, with the same hand-over as today (leave, rejoin of an empty group). **The route stays when the creator
    leaves**; the new creator may replace or remove it.
 3. The line travels as a **Google encoded polyline, precision 1e5**, in a JSON string, made by the creator's app after Douglas-Peucker
    simplification with a **20 m** tolerance. Receivers draw exactly that line.
-4. **Stops travel already computed** and receivers use them as they arrive (no re-projection, no re-capping, no new ids). Sorted by
-   `along` (ties in the creator's file order), at most **200**; the server rejects more.
-5. Announced like the photo: `"rt"` in `caps`, and a top-level `rt` in every `/pos` answer (`null` or the 8-hex revision). An app calls the
+4. **Stops travel already computed** and receivers use them as they arrive (no re-projection, no re-capping, no new ids). The apps send
+   every stop they show, i.e. those with `off` up to **2,000 m**; "on route" (`off` 500 m or less) is only a display matter for the apps.
+   Sorted by `along` (ties in the creator's file order), at most **200**; the server rejects more.
+5. **The server never rewrites a name.** A stop name and the route name must already be in the common clean form below, otherwise
+   `400 bad_route`. The apps apply the same form before computing the stop id, also outside groups.
+6. Announced like the photo: `"rt"` in `caps`, and a top-level `rt` in every `/pos` answer (`null` or an 8-hex revision). An app calls the
    route endpoints only after it has seen `"rt"` in `caps`, and fetches the route **once per revision**.
+
+### The common clean form of a name (stops and route)
+Applied in this order, to code points (never splitting a surrogate pair):
+- (a) every Unicode white-space character (`White_Space` property: space, tab, line breaks, NEL, no-break and other Unicode spaces) becomes a space (U+0020);
+- (b) every character of general category **Cc** or **Cf** is removed, **except U+200C and U+200D** (they are needed in Persian and in emoji sequences);
+- (c) runs of spaces collapse to one space and the result is trimmed;
+- (d) at most **40 Unicode code points**; after cutting, any trailing space, U+200C or U+200D is removed (repeat until none is left).
+
+`& < > " '` and backslash are **allowed** (they are escaped in JSON as usual). Truncation counts **code points on purpose**: the tables of grapheme clusters
+differ between platforms and OS versions, code points do not. The server checks: more than 40 code points -> `why: "name_long"`; not equal to its own clean form,
+or text with an unpaired surrogate -> `why: "name"`. A name may be empty (a stop with no name; for the route, empty means no name). The route name has the same rule and the same limit of 40 code points.
 
 ### Data model (the stored and transmitted route)
 ```
-{ "name": string|null, "len": int, "line": string, "stops": [ {id, n, lat, lon, along, off}, ... ] }
+{ "name": string|null, "len": int, "line": string, "m": string, "stops": [ {id, n, lat, lon, along, off}, ... ] }
 ```
-- `name`: optional route name, cleaned like the display name, at most 40 visible characters; empty or absent = `null`.
-- `len` (**addition I propose, see open question 1**): length in whole metres of the **full-resolution** track the `along` values refer to
-  (haversine, radius 6,371,000 m), 1 to 3,000,000. It lets receivers scale `along` onto the simplified line and lets the server check `along`.
-- `line`: the encoded polyline, 2 to 6,000 points, at most 40,000 characters.
-- Stop `id`: string, 8 lowercase hex characters, with an optional suffix `-2`..`-999` only for a true hash collision. `n`: name, at most
-  40 visible characters and 120 UTF-8 bytes (graphemes are dropped from the end to fit), cleaned with the display-name rule (the apps
-  clean **before** computing the id, so name and id agree; the cleaning is idempotent). May be empty. `lat`, `lon`: degrees, 5 decimals.
-  `along`: whole metres along the full-resolution track, 0 to `len`. `off`: whole metres from the track, 0 to 2,000 (the apps send only
-  stops with `off` of 500 or less, see below).
-- **Stop id**: FNV-1a 32-bit (offset basis `0x811C9DC5`, prime `0x01000193`) over the UTF-8 of
-  `<cleaned name>|<lat with exactly 5 decimals>|<lon with exactly 5 decimals>`; the cleaned name is trimmed with every run of Unicode white
-  space collapsed to one space (empty if none); decimal point, rounded to nearest, never `-0.00000` (write `0.00000`); printed as 8 lowercase hex
-  digits. A second stop with the same hash gets `-2`, a third `-3`. **The server checks only the shape** (`^[0-9a-f]{8}(-[2-9]|-[1-9][0-9]{1,2})?$`)
-  and uniqueness, never the hash.
+1. `name`: optional route name (clean form, at most 40 code points), `null` or absent for none.
+2. `line`: Google encoded polyline, 2 to 6,000 points, at most 40,000 characters.
+3. `m`: **cumulative distance along the full-resolution track at each vertex of `line`**, whole metres, encoded like the polyline (zigzag signed varints of the **differences**,
+   5-bit chunks plus 63): one value per point, **the first value is 0**. At most 24,000 characters.
+4. `len`: whole metres, 1 to 3,000,000; **equal to the last value of `m`**.
+5. `stops`: list of at most 200 objects, see 6 to 11.
+6. `id`: 8 lowercase hex characters, with an optional suffix `-2` to `-999` only for a true hash collision.
+7. `n`: the stop name in clean form (may be empty).
+8. `lat`, `lon`: **signed integers, degrees x 1e5** (`4139130` is 41.39130), |lat| up to 9,000,000 and |lon| up to 18,000,000. No rounding question exists on the wire.
+9. `along`: integer metres along the full-resolution track, in the same scale as `m`, 0 to `len`.
+10. `off`: integer metres from the track, 0 to 2,000.
+
+- **Stop id**: FNV-1a 32-bit (offset basis `0x811C9DC5`, prime `0x01000193`) over the UTF-8 of `<clean name>|<lat>|<lon>` where lat and lon are the **same integers** printed with
+  exactly 5 decimals: sign `-` only if negative, integer part `abs(v) div 100000`, a point, then `abs(v) mod 100000` padded with zeros to 5 digits (so `-0.00000` cannot occur); the id is the hash as
+  8 lowercase hex digits. A second stop with the same hash gets `-2`, a third `-3`. **The server checks only the shape**
+  (`^[0-9a-f]{8}(-[2-9]|-[1-9][0-9]{1,2})?$`) and uniqueness, never the hash.
+- **Why `m` and not one scale factor.** The simplification shortens curvy stretches and leaves straight ones alone, so `len / (length of the line)` is wrong in the middle of a route. Example: 150 km of
+  motorway followed by 150 km of mountain road; the mountain part simplifies to 142.5 km, the motorway stays 150 km. Full track 300 km, simplified line 292.5 km, factor 1.0256.
+  A rider at the junction (150 km on the line) would be placed at 153.85 km: **almost 4 km of error**, while his true place is 150 km. With `m`, a receiver projects the rider on segment `i` of the line and
+  gets `along = m[i] + t * (m[i+1] - m[i])` (`t` from 0 to 1 on that segment): exact at every vertex, and in the same scale as the stops' `along`.
 
 ### Endpoints (all `POST`, Bearer, JSON, same errors and limiter rules as `/pos`)
 | route | who | body | answer |
 |---|---|---|---|
 | `/v2/grp/<code>/route` | creator | the route (data model above) | `200 {rt, points, stops}` |
 | `/v2/grp/<code>/route-clear` | creator | `{}` | `200 {rt: null}` |
-| `/v2/grp/<code>/route-get` | any member | `{}` | `200 {rt, name, len, line, stops}`; no route: `200` with `rt: null, name: null, len: null, line: null, stops: []` |
+| `/v2/grp/<code>/route-get` | any member | `{}` | `200 {rt, name, len, line, m, stops}`; no route: `200` with `rt`, `name`, `len`, `line`, `m` all `null` and `stops: []` |
 
-(Path names are single segments so the existing router works unchanged.) The set route is the whole route every time: the server keeps one
-route per group and never merges.
+(Path names are single segments so the existing router works unchanged.) The route is always sent whole: the server keeps one route per group and never merges.
 
 Status codes and the client action:
-- `200` done. After `route`, put the route in your own cache under the returned `rt`.
-- `400 bad_route {why, index?}`: nothing changed; a bug in the app. `why` is one of `line` (not decodable, not canonical, fewer than 2 or more than 6,000
-  points, a point out of range, more than 40,000 characters), `len`, `stops` (not a list, more than 200, bad item), `id` (shape or duplicate),
-  `along` (decreasing, or above `len`), `off`, `lat`/`lon`, `name`; `index` is the stop number when it applies. Show a generic error, do not loop.
+- `200` done. After `route`, store the route in your cache under the returned `rt` (the server computes it; nobody else recomputes it).
+- `400 bad_route {why, index?}`: nothing changed; a bug in the app. `why` is one of `line` (not decodable, not canonical, fewer than 2 or more than 6,000 points, a point out of range,
+  over 40,000 characters), `m` (wrong count, first value not 0, decreasing, over 24,000 characters, last value different from `len`, a step shorter than 0.95 times the great-circle length of its segment),
+  `len`, `stops` (not a list, more than 200, bad item), `id` (shape or duplicate), `name` (not in clean form), `name_long` (over 40 code points), `lat`/`lon` (not integers, out of range),
+  `along` (decreasing, or above `len`), `off`; `index` is the stop number when it applies. Show a generic error, do not loop.
 - `401 bad_token`, `404 unknown_group`, `410 ended`, `429 too_many_attempts`: exactly as for `/pos`. `403 not_creator`: refresh `creator` from `/pos`, hide the editor.
-- `413 too_large`: the body is over **96 KiB** (98,304 bytes): the app must simplify harder or send fewer stops.
+- `413 too_large`: the body is over **112 KiB** (114,688 bytes): simplify harder or send fewer stops.
 - `429 slow_down {retryMs}`: one change (set or clear) per group every **30 s**; wait and send the latest version once.
   `429 route_limit`: at most **20 changes per group** in its life (set and clear both count); keep the route you have.
-- Same route again (same revision) changes nothing, writes nothing and does not use the 30 s slot; it answers `200` with the same `rt`.
-- `route-clear` with no route: `200 {rt:null}`, writes nothing.
-- `route-get` never answers 404 for "no route". `426`, `5xx`, network errors: as everywhere.
+- The same route again changes nothing, writes nothing and does not use the 30 s slot; it answers `200` with the same `rt`.
+- `route-clear` with no route: `200 {rt:null}`, writes nothing. `route-get` never answers 404 for "no route". `426`, `5xx`, network errors: as everywhere.
 
 ### Validation (server)
-Decode the polyline strictly (characters 63 to 126, complete values, even count), require 2 to 6,000 points inside lat ±90 / lon ±180, and that
-re-encoding gives the same string (canonical). Compute the length `L` of the decoded line (haversine) and require `len` between `0.95 x L` and
-`1.5 x L + 1,000 m` (Douglas-Peucker only shortens; this only catches absurd values). Stops: a list of at most 200 objects; each field of the right
-type; lat/lon in range and rounded to 5 decimals; `along` and `off` integers in range; `along` non-decreasing in list order; ids well-formed and unique.
-**Only the fields named above are read and stored**; anything else in the body is dropped. The body must be valid JSON of at most 96 KiB, read in
-chunks before parsing, as on every route; the larger cap applies to `route` only. Names are cleaned, never rejected.
+- `line`: strict decoding (characters 63 to 126, complete values, even count), 2 to 6,000 points inside lat +-90 / lon +-180, re-encoding gives the same string (canonical).
+- `m`: decodes to exactly as many values as points; first value 0; non-decreasing; last value = `len`; every step at least **0.95 x the great-circle length** (haversine, radius 6,371,000 m) of
+  its segment (the full track between two kept vertices cannot be shorter than the chord; the 5 % is slack for rounding).
+- `stops`: each field of the right type and range; `along` non-decreasing in list order and not above `len`; ids well-formed and unique; names in clean form (above).
+- **Only the fields named above are read and stored**; anything else in the body is dropped. The body is read in chunks and capped at 112 KiB **for `route` only** (2,048 bytes elsewhere, 8,512 for `/me`) before any parsing.
 
 ### Revision
-`rt` = the first 8 hex characters of the SHA-256 of the **stored route JSON**: compact `JSON.stringify` of
-`{name, len, line, stops}` in this key order and, in each stop, `{id, n, lat, lon, along, off}` in this key order (numbers printed as JavaScript
-prints them, so `2.166`, not `2.16600`). The creator's app can compute the same value to recognise its own change.
+`rt` is 8 hex characters that the **server** derives from the stored route (the first 8 hex of a SHA-256 of it). It changes when the stored route changes and not otherwise. Apps compare it
+as a string and never compute it.
 
 ### Storage, deletion, cost
-- One key `r` in the group's Durable Object storage holds the stored route JSON (at most about 87 KB, see below); `meta` carries the current revision,
-  the time of the last change and the change counter. The value limit for SQLite-backed objects is 8 MB for key and value together
-  (https://developers.cloudflare.com/durable-objects/platform/limits/, checked earlier for photos), so the size is not a constraint.
+- One key `r` in the group's Durable Object storage holds the stored route (at most about 105 KB, see below); `meta` carries the current revision, the time of the last change and the change counter.
+  The value limit for SQLite-backed objects is 8 MB for key and value together (https://developers.cloudflare.com/durable-objects/platform/limits/), so size is not a constraint.
 - **Rows written per change: 2** (`r` and `meta`; a clear is a delete of `r` plus `meta`). At most 20 changes: 40 rows per group, against the 100,000 per day of the free plan
   (https://developers.cloudflare.com/durable-objects/platform/pricing/).
-- Deleted with everything else when the group is wiped (creator ends it + 2 minutes, last member leaves + 10 minutes, 12 hours at most: `deleteAll`),
-  and by `route-clear`. It is **not** deleted when a rider leaves, so it survives a hand-over. It survives eviction (stored, like members and photos).
-- `/pos` carries only `rt` (about 15 bytes in the whole answer); the route is never in a `/pos` answer, so that answer keeps its size.
-- Requests per revision with 12 riders: 1 set (1 Worker + 1 Durable Object request) + 11 fetches (11 + 11) = **12 + 12**; at the ceiling of 20 revisions, 240 + 240
-  for the whole ride. A fetch answer is at most about 87 KB. Nothing is polled; apps fetch only when `rt` changes.
-- CPU: parsing at most 96 KiB of JSON, decoding at most 40,000 characters, 6,000 haversine terms, one SHA-256 of at most about 87 KB: estimated at 1 to 3 ms,
-  below the 10 ms of the free plan, **not measured**: measure on the first test deployment (Worker CPU time p99 on `route`).
+- Deleted with everything else when the group is wiped (creator ends it + 2 minutes, last member leaves + 10 minutes, 12 hours at most: `deleteAll`) and by `route-clear`. **Not** deleted when a rider leaves,
+  so it survives a hand-over. It survives eviction (stored, like members and photos).
+- `/pos` carries only `rt` (about 15 bytes); the route is never in a `/pos` answer, so that answer keeps its size.
+- Requests per revision with 12 riders: 1 set (1 Worker + 1 Durable Object request) + 11 fetches (11 + 11) = **12 + 12**; at the ceiling of 20 revisions, 240 + 240 for the whole ride.
+  A fetch answer is at most about 105 KB. Nothing is polled: apps fetch only when `rt` changes.
+- CPU: parsing at most 112 KiB of JSON, decoding at most 64,000 characters, about 6,000 haversine terms twice (line and `m` check), one SHA-256 of about 105 KB: estimated at 2 to 4 ms, below the 10 ms of the
+  free plan, **not measured**: measure on the first test deployment (Worker CPU time p99 on `route`).
 - Nothing about the route is logged by the server code (names, coordinates, lines). Cloudflare's own request logs hold only the URL (the group code), not the body.
 
-### Size arithmetic (why 96 KiB, 6,000 points, 200 stops)
-- Polyline: each coordinate delta is `ceil(bits(zigzag(delta)) / 5)` characters. After a 20 m simplification, points are 20 m to about 500 m apart: a delta of at most
-  about 450 units of 1e-5 degree, zigzag 900, 10 bits, **2 characters per value, 4 per point**: 6,000 points = **24,000 characters** typical. At 3 km spacing (zigzag 5,400,
-  13 bits) it is 3 characters per value, 6 per point = **36,000**; so the cap on `line` is **40,000 characters** (the first point is absolute, up to 14 characters). The
-  character `\` (code 92) is escaped in JSON (`\\`): about 1 in 64 characters, so about 1.6 % more.
-- Stops: per stop, keys and punctuation about 70 bytes + id up to 12 + name (typical 20, at most 120 bytes) + lat 9 + lon 10 + along 7 + off 4. **Typical about 125 bytes, worst
-  about 232**: 200 stops = about **25 KB** typical, **46.4 KB** worst.
-- Whole body: typical about 24 KB + 25 KB = **49 KB**; legitimate worst about 40,000 + 46,400 + 500 = **87 KB**. A cap of 64 KiB would already be tight for a typical full
-  route (the stops are bigger than the 80 bytes first estimated), so the cap is **96 KiB = 98,304 bytes**. An attacker's worst body (40,000 backslashes) is refused by the cap.
+### Size arithmetic (why 112 KiB, 6,000 points, 200 stops)
+- `line`: each coordinate delta is `ceil(bits(zigzag(delta)) / 5)` characters. After a 20 m simplification points are 20 m to about 500 m apart: delta at most about 450 units of 1e-5 degree, zigzag 900,
+  10 bits, **2 characters per value, 4 per point**: 6,000 points = **24,000 characters** typical; at 3 km spacing 3 characters per value, **36,000**. Cap: **40,000 characters**.
+- `m`: one value per point, a delta of 20 to 500 m (zigzag 40 to 1,000, 6 to 10 bits) is **2 characters**, 3 km spacing (zigzag 6,000, 13 bits) is **3 characters**: **12,000 to 18,000 characters** at 6,000 points. Cap: **24,000**.
+  The character `\` (code 92) is escaped in JSON (`\\`), about 1 in 64 characters: about 1.6 % more on `line` and `m`.
+- Stops (integer coordinates are shorter than decimals): per stop keys and punctuation about 70 bytes + id up to 12 + name + lat up to 8 + lon up to 9 + along up to 7 + off up to 4. A typical name is 20 bytes:
+  **about 125 bytes**; a legitimate worst name (40 code points of 3 bytes, such as CJK, 120 bytes): **about 230 bytes**. 200 stops = **25 KB** typical, **46 KB** worst.
+- Whole body: typical 24,000 + 15,000 + 25,000 = **about 64 KB**. Legitimate worst: 36,000 + 18,000 + 46,000 + 500 + escapes (about 900) = **about 101 KB**, below **112 KiB = 114,688 bytes**. Only a body of
+  200 stops with 40 four-byte characters each (about 54 KB of stops) could pass 112 KiB; it is refused with `413`, and is not a real route. A body of backslashes is refused by the same cap.
+- The 64 KiB first suggested would not hold a full route with `m` and long names; 112 KiB does with about 12 % to spare.
 
 ### Privacy
-A route can reveal where somebody lives or works if it starts or ends there. It is sent only by the creator, only members of the group with a valid token can read
-it (`route-get` answers anyone else `401`/`404`, counted by the failed-attempt limiter), it is stored only while the group lives and is deleted with it, and it is never logged.
-Apps should offer the creator to trim the start and end before sharing. Consent text to add before a route is shared (Spanish source, for the owner):
-"La ruta y las paradas que compartas las ven los demás miembros del grupo y se borran cuando termina la salida."
+A route can reveal where somebody lives or works if it starts or ends there. It is sent only by the creator, only members of the group with a valid token can read it (`route-get` answers anyone else `401`/`404`,
+counted by the failed-attempt limiter), it is stored only while the group lives and is deleted with it, and it is never logged. Apps should offer the creator to trim the start and end before sharing.
+Consent text to add before a route is shared (Spanish source, for the owner): "La ruta y las paradas que compartas las ven los demás miembros del grupo y se borran cuando termina la salida."
 `PRIVACY.md` (Group rides section) would need one bullet saying the same: what is sent (line and stops, no more), who sees it, how long it is kept.
 
 ### Compatibility
-Old apps ignore `caps` entries they do not know and the `rt` field; nothing they send or read changes; the creator rule, limits, `/pos` fields, the photo capability and
-the protocol number (`1`) are untouched. A server without the capability does not list `"rt"`; an app that does not find it hides the feature.
+Old apps ignore `caps` entries they do not know and the `rt` field; nothing they send or read changes; the creator rule, limits, `/pos` fields, the photo capability and the protocol number (`1`) are untouched.
+A server without the capability does not list `"rt"`; an app that does not find it hides the feature.
 
 ### Informative: how the apps build the stop list from a file (not done by the server)
 1. Decide which points are stops: every `wpt`; the named `rtept` unless there are more than 50 named ones.
-2. Drop identical name strings (keep the first).
-3. Project each on the full-resolution track: local plane per stop (111,320 m per degree of latitude, longitude scaled by the cosine of the stop's latitude); cumulative
-   distances with haversine, radius 6,371,000 m; choose the first segment within 30 m of the global minimum distance, then advance while the next segment is strictly closer.
-4. Round `along` and `off` to whole metres with `floor(x + 0.5)`; drop stops whose `off` is over 2,000 m; a stop is **on route** when `off` is 500 m or less.
-5. If more than 200: keep the 200 with the smallest `off` (ties: smaller `along`, then file order); then sort by `along` (ties: file order); then compute ids.
+2. Clean every name with the common clean form; drop identical strings (keep the first).
+3. Project each on the full-resolution track: local plane per stop (111,320 m per degree of latitude, longitude scaled by the cosine of the stop's latitude); cumulative distances with haversine, radius 6,371,000 m;
+   choose the first segment within 30 m of the global minimum distance, then advance while the next segment is strictly closer.
+4. Round `along` and `off` to whole metres with `floor(x + 0.5)`; drop stops whose `off` is over 2,000 m.
+5. If more than 200 remain: keep the 200 with the smallest `off` (ties: smaller `along`, then file order); sort by `along` (ties: file order); convert lat and lon to integers x 1e5; compute the ids.
+   (`off` of 500 m or less means "on route", which the apps use only to draw and to choose what to highlight.)
+6. The line and `m` come from the same full-resolution track: simplify (Douglas-Peucker, 20 m), keep the cumulative distance of each surviving vertex as `m`.
 
-Both apps are checked against the two common fixtures kept by the developers, `comun-01.gpx` and `comun-02.gpx`, and their reference outputs (not reproduced here).
+Each app is checked against the three common fixtures kept by the developers, `comun-01.gpx`, `comun-02.gpx` and `comun-03.gpx` (awkward names), and their reference outputs (not reproduced here).
 
 ### Informative: what the apps can then compute without the server
-Project each rider's position on the line (local plane) and scale to the full track with `len / L`: **distance ahead or behind along the route** between riders; the **next
-common stop** (the first stop with `along` greater than the rearmost rider's) and each rider's distance to it; **regroup at a stop** (all riders within a few hundred metres
-or past it). The server computes none of this.
+Project each rider's position on the line (local plane) and read `along` from `m`: **distance ahead or behind along the route** between riders; the **next common stop** (the first stop with `along` greater than the rearmost
+rider's) and each rider's distance to it; **regroup at a stop**. The server computes none of this.
 
 ### Worked example
 ```
 POST /v2/grp/K7QM-3WXD/route      Bearer <creator>
-{"name":"Costa y Carmel","len":3476,"line":"}vr{FutdLaNag@oZ{h@gm@kp@wj@gw@",
- "stops":[{"id":"b78e7d0d","n":"Bar Can Pep","lat":41.3913,"lon":2.166,"along":643,"off":25},
-          {"id":"53904b0e","n":"Mirador del Carmel","lat":41.3998,"lon":2.1764,"along":1930,"off":12},
-          {"id":"d801ebc6","n":"Gasolinera Nord","lat":41.4095,"lon":2.1885,"along":3407,"off":9}]}
--> 200 {"rt":"a60a1d5c","points":5,"stops":3,"proto":1}
+{"name":"Costa y Carmel","len":3529,"line":"}vr{FutdLaNag@oZ{h@gm@kp@wj@gw@","m":"?yd@sm@}bAecA",
+ "stops":[{"id":"b78e7d0d","n":"Bar Can Pep","lat":4139130,"lon":216600,"along":650,"off":25},
+          {"id":"692ce952","n":"Cal Pep & Fills","lat":4139980,"lon":217640,"along":1958,"off":12},
+          {"id":"d801ebc6","n":"Gasolinera Nord","lat":4140950,"lon":218850,"along":3459,"off":9}]}
+-> 200 {"rt":"d6f8dd83","points":5,"stops":3,"proto":1}
 
 POST /v2/grp/K7QM-3WXD/pos        Bearer <another member>   {}
--> 200 {"members":[...],"you":"P9CE5A","creator":"HT4N2R","caps":["me","av","rt"],"rt":"a60a1d5c",...}
+-> 200 {"members":[...],"you":"P9CE5A","creator":"HT4N2R","caps":["me","av","rt"],"rt":"d6f8dd83",...}
 POST /v2/grp/K7QM-3WXD/route-get  Bearer <another member>   {}
--> 200 {"rt":"a60a1d5c","name":"Costa y Carmel","len":3476,"line":"}vr{FutdLaNag@oZ{h@gm@kp@wj@gw@","stops":[...as sent...],"proto":1}
+-> 200 {"rt":"d6f8dd83","name":"Costa y Carmel","len":3529,"line":"...","m":"...","stops":[...as sent...],"proto":1}
 POST /v2/grp/K7QM-3WXD/route      Bearer <not the creator>  {...}   -> 403 {"error":"not_creator","proto":1}
 POST /v2/grp/K7QM-3WXD/route      Bearer <creator> (12 s later)     -> 429 {"error":"slow_down","retryMs":18000,"proto":1}
 POST /v2/grp/K7QM-3WXD/route      Bearer <creator> (stops out of order) -> 400 {"error":"bad_route","why":"along","index":2,"proto":1}
+POST /v2/grp/K7QM-3WXD/route      Bearer <creator> (a stop named " Bar  Can Pep") -> 400 {"error":"bad_route","why":"name","index":0,"proto":1}
 POST /v2/grp/K7QM-3WXD/route-clear Bearer <creator> {}              -> 200 {"rt":null,"proto":1}
 ```
-The line decodes to the five points (41.38879, 2.15899), (41.39120, 2.16540), (41.39560, 2.17210), (41.40300, 2.18000), (41.41000, 2.18900).
+The line decodes to the points (41.38879, 2.15899), (41.39120, 2.16540), (41.39560, 2.17210), (41.40300, 2.18000), (41.41000, 2.18900); `m` decodes to 0, 605, 1351, 2438, 3529 metres (the full track is a little longer than the chords).
+The revision `d6f8dd83` is only an illustration of the format: the real value is whatever the server derives.
 
 ### Open questions (with my recommendation)
-1. **`len` in the body.** Not in the owner's field list. Without it the server can only check `along` against a tolerance and receivers cannot scale `along` onto the simplified line.
-   Recommendation: keep `len` (one integer).
-2. **Stop name limit 40 visible characters and 120 bytes** (display names keep 12). Recommendation: 40, so "Mirador del Carmel" fits; confirm with real GPX names.
-3. **Route by fetch, not inside `/pos`.** Recommendation: fetch (keeps `/pos` small); the cost is one extra round trip when a member joins or the creator changes the route.
-4. **Rate: 30 s and 20 revisions per group.** A creator who drags points in an editor would hit it; the app should send only when he confirms. Recommendation: keep; raise the ceiling only if testing shows it hurts.
-5. **Server accepts `off` up to 2,000 though the apps send at most 500.** Recommendation: keep the wider bound so a future app rule change needs no server change.
-6. **Server does not verify the id hash.** Recommendation: shape and uniqueness only; two apps with different hashes would otherwise reject each other's routes. A shared reference test (the two fixtures) is the real guard.
-7. **Name cleaning on the server removes `& < > " ' \` and backslash** (the display-name rule): a GPX name "Bar & Co" becomes "Bar Co". The app must clean before hashing. Recommendation: accept; say so in the apps' import code.
-8. **One route per group, no history, no alternatives.** Recommendation: keep it simple; a second route would replace the first.
-9. **A route set by a creator who then leaves stays for the new creator.** Recommendation: yes (decided); the UI of the new creator should say who it was set by only if needed (the server does not store that).
-10. **No per-rider progress on the server.** Recommendation: compute locally from the positions already shared; no extra field.
-11. **`rt` revision equals the SHA-256 of the stored JSON, so number formatting must match JavaScript's.** Recommendation: apps do not recompute it, they only compare strings returned by the server.
+1. **Route by fetch, not inside `/pos`.** Recommendation: fetch (keeps `/pos` small); cost: one extra round trip when a member joins or the creator changes the route.
+2. **Rate 30 s and 20 changes per group.** A creator who drags points in an editor would hit it. Recommendation: the app sends only when the creator confirms; keep the numbers and raise the ceiling only if testing shows it hurts.
+3. **The server does not verify the id hash.** Recommendation: shape and uniqueness only; the three shared fixtures are the real guard between the two apps.
+4. **The 0.95 check on `m`.** It assumes the full track between two kept vertices is at least the chord. Recommendation: keep; if a real track fails it, relax to 0.9 rather than drop the check.
+5. **Caps `m` 24,000 and `line` 40,000 characters, 6,000 points.** The real route length at 20 m simplification is about 6,000 points per 300 km on winding roads. Recommendation: confirm with a long real route (a 400 km GPX) that it fits, else raise the point cap together with the body cap.
+6. **Unpaired surrogates in names** are refused with `name`. Recommendation: keep (JSON from the apps never has them).
+7. **One route per group, no history, no alternatives.** Recommendation: keep it simple; a second route replaces the first.
+8. **A route set by a creator who then leaves stays for the new creator.** Recommendation: yes (decided); the server does not store who set it.
+9. **Stops beyond 200 by `off`.** The cap keeps the closest to the track. Recommendation: keep; the app tells the creator that some stops were left out.
+10. **CPU on the free plan is an estimate (2 to 4 ms).** Recommendation: measure on the first deployment; if close to 10 ms, move the `m` and haversine checks to a cheaper test or raise to the paid plan.
 
 ## Display name
 
