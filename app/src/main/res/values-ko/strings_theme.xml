@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">색상</string>
+    <string name="theme_entry">앱 색상</string>
+    <string name="theme_preview">이렇게 보입니다</string>
+    <string name="theme_preview_ready">연결 준비 완료</string>
+    <string name="theme_preview_connect">연결</string>
+    <string name="theme_presets">조합</string>
+    <string name="theme_custom">내 바이크 색상</string>
+    <string name="theme_body">차체</string>
+    <string name="theme_accent">포인트</string>
+    <string name="theme_apply">적용</string>
+    <string name="theme_body_green">무광 그린</string>
+    <string name="theme_body_black">블랙</string>
+    <string name="theme_body_blue">나이트 블루</string>
+    <string name="theme_body_grey">시멘트 그레이</string>
+    <string name="theme_body_burgundy">버건디</string>
+    <string name="theme_accent_gold">골드</string>
+    <string name="theme_accent_red">레드</string>
+    <string name="theme_accent_orange">오렌지</string>
+    <string name="theme_accent_lime">라임</string>
+    <string name="theme_accent_silver">실버</string>
+</resources>

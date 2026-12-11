@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Színek</string>
+    <string name="theme_entry">Az alkalmazás színei</string>
+    <string name="theme_preview">Így fog kinézni</string>
+    <string name="theme_preview_ready">Csatlakozásra kész</string>
+    <string name="theme_preview_connect">Csatlakozás</string>
+    <string name="theme_presets">Kombinációk</string>
+    <string name="theme_custom">A motorom színei</string>
+    <string name="theme_body">Idom</string>
+    <string name="theme_accent">Részletek</string>
+    <string name="theme_apply">Alkalmaz</string>
+    <string name="theme_body_green">Matt zöld</string>
+    <string name="theme_body_black">Fekete</string>
+    <string name="theme_body_blue">Éjkék</string>
+    <string name="theme_body_grey">Cementszürke</string>
+    <string name="theme_body_burgundy">Burgundi</string>
+    <string name="theme_accent_gold">Arany</string>
+    <string name="theme_accent_red">Piros</string>
+    <string name="theme_accent_orange">Narancs</string>
+    <string name="theme_accent_lime">Lime</string>
+    <string name="theme_accent_silver">Ezüst</string>
+</resources>

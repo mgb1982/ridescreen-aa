@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Χρώματα</string>
+    <string name="theme_entry">Χρώματα της εφαρμογής</string>
+    <string name="theme_preview">Έτσι θα φαίνεται</string>
+    <string name="theme_preview_ready">Έτοιμο για σύνδεση</string>
+    <string name="theme_preview_connect">Σύνδεση</string>
+    <string name="theme_presets">Συνδυασμοί</string>
+    <string name="theme_custom">Τα χρώματα της μηχανής μου</string>
+    <string name="theme_body">Φέρινγκ</string>
+    <string name="theme_accent">Λεπτομέρειες</string>
+    <string name="theme_apply">Εφαρμογή</string>
+    <string name="theme_body_green">Ματ πράσινο</string>
+    <string name="theme_body_black">Μαύρο</string>
+    <string name="theme_body_blue">Μπλε νυκτός</string>
+    <string name="theme_body_grey">Γκρι τσιμέντου</string>
+    <string name="theme_body_burgundy">Μπορντό</string>
+    <string name="theme_accent_gold">Χρυσό</string>
+    <string name="theme_accent_red">Κόκκινο</string>
+    <string name="theme_accent_orange">Πορτοκαλί</string>
+    <string name="theme_accent_lime">Λάιμ</string>
+    <string name="theme_accent_silver">Ασημί</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Culori</string>
+    <string name="theme_entry">Culorile aplicației</string>
+    <string name="theme_preview">Așa va arăta</string>
+    <string name="theme_preview_ready">Gata de conectare</string>
+    <string name="theme_preview_connect">Conectează</string>
+    <string name="theme_presets">Combinații</string>
+    <string name="theme_custom">Culorile motocicletei mele</string>
+    <string name="theme_body">Carenă</string>
+    <string name="theme_accent">Detalii</string>
+    <string name="theme_apply">Aplică</string>
+    <string name="theme_body_green">Verde mat</string>
+    <string name="theme_body_black">Negru</string>
+    <string name="theme_body_blue">Albastru de noapte</string>
+    <string name="theme_body_grey">Gri ciment</string>
+    <string name="theme_body_burgundy">Vișiniu</string>
+    <string name="theme_accent_gold">Auriu</string>
+    <string name="theme_accent_red">Roșu</string>
+    <string name="theme_accent_orange">Portocaliu</string>
+    <string name="theme_accent_lime">Lime</string>
+    <string name="theme_accent_silver">Argintiu</string>
+</resources>

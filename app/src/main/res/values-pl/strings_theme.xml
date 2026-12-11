@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Kolory</string>
+    <string name="theme_entry">Kolory aplikacji</string>
+    <string name="theme_preview">Tak to będzie wyglądać</string>
+    <string name="theme_preview_ready">Gotowe do połączenia</string>
+    <string name="theme_preview_connect">Połącz</string>
+    <string name="theme_presets">Zestawy</string>
+    <string name="theme_custom">Kolory mojego motocykla</string>
+    <string name="theme_body">Owiewki</string>
+    <string name="theme_accent">Detale</string>
+    <string name="theme_apply">Zastosuj</string>
+    <string name="theme_body_green">Matowa zieleń</string>
+    <string name="theme_body_black">Czarny</string>
+    <string name="theme_body_blue">Nocny błękit</string>
+    <string name="theme_body_grey">Szary cement</string>
+    <string name="theme_body_burgundy">Burgund</string>
+    <string name="theme_accent_gold">Złoty</string>
+    <string name="theme_accent_red">Czerwony</string>
+    <string name="theme_accent_orange">Pomarańczowy</string>
+    <string name="theme_accent_lime">Limonka</string>
+    <string name="theme_accent_silver">Srebrny</string>
+</resources>

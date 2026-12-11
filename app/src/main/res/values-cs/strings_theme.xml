@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Barvy</string>
+    <string name="theme_entry">Barvy aplikace</string>
+    <string name="theme_preview">Takhle to bude vypadat</string>
+    <string name="theme_preview_ready">Připraveno k připojení</string>
+    <string name="theme_preview_connect">Připojit</string>
+    <string name="theme_presets">Kombinace</string>
+    <string name="theme_custom">Barvy mé motorky</string>
+    <string name="theme_body">Kapotáž</string>
+    <string name="theme_accent">Detaily</string>
+    <string name="theme_apply">Použít</string>
+    <string name="theme_body_green">Matná zelená</string>
+    <string name="theme_body_black">Černá</string>
+    <string name="theme_body_blue">Noční modrá</string>
+    <string name="theme_body_grey">Cementová šedá</string>
+    <string name="theme_body_burgundy">Vínová</string>
+    <string name="theme_accent_gold">Zlatá</string>
+    <string name="theme_accent_red">Červená</string>
+    <string name="theme_accent_orange">Oranžová</string>
+    <string name="theme_accent_lime">Limetková</string>
+    <string name="theme_accent_silver">Stříbrná</string>
+</resources>

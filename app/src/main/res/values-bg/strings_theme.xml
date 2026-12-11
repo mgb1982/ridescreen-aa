@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Цветове</string>
+    <string name="theme_entry">Цветове на приложението</string>
+    <string name="theme_preview">Така ще изглежда</string>
+    <string name="theme_preview_ready">Готово за свързване</string>
+    <string name="theme_preview_connect">Свързване</string>
+    <string name="theme_presets">Комбинации</string>
+    <string name="theme_custom">Цветовете на моя мотор</string>
+    <string name="theme_body">Каросерия</string>
+    <string name="theme_accent">Детайли</string>
+    <string name="theme_apply">Приложи</string>
+    <string name="theme_body_green">Матово зелено</string>
+    <string name="theme_body_black">Черно</string>
+    <string name="theme_body_blue">Нощно синьо</string>
+    <string name="theme_body_grey">Циментово сиво</string>
+    <string name="theme_body_burgundy">Бордо</string>
+    <string name="theme_accent_gold">Златно</string>
+    <string name="theme_accent_red">Червено</string>
+    <string name="theme_accent_orange">Оранжево</string>
+    <string name="theme_accent_lime">Лайм</string>
+    <string name="theme_accent_silver">Сребърно</string>
+</resources>

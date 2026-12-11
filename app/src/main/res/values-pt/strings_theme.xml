@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Cores</string>
+    <string name="theme_entry">Cores da app</string>
+    <string name="theme_preview">Vai ficar assim</string>
+    <string name="theme_preview_ready">Pronta para ligar</string>
+    <string name="theme_preview_connect">Ligar</string>
+    <string name="theme_presets">Combinações</string>
+    <string name="theme_custom">As cores da minha mota</string>
+    <string name="theme_body">Carenagem</string>
+    <string name="theme_accent">Detalhes</string>
+    <string name="theme_apply">Aplicar</string>
+    <string name="theme_body_green">Verde mate</string>
+    <string name="theme_body_black">Preto</string>
+    <string name="theme_body_blue">Azul noite</string>
+    <string name="theme_body_grey">Cinzento cimento</string>
+    <string name="theme_body_burgundy">Bordô</string>
+    <string name="theme_accent_gold">Ouro</string>
+    <string name="theme_accent_red">Vermelho</string>
+    <string name="theme_accent_orange">Laranja</string>
+    <string name="theme_accent_lime">Lima</string>
+    <string name="theme_accent_silver">Prata</string>
+</resources>
