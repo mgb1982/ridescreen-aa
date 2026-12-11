@@ -1,0 +1,102 @@
+package dev.zanderp.opencfmoto
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class GroupRouteLogicTest {
+    private val origin = SafetyPoint(41.40, 2.10)
+    private fun at(north: Double, east: Double = 0.0, name: String? = null): GpxPoint {
+        val p = RoadFollow.straight(RoadFollow.straight(origin, 0.0, north), 90.0, east)
+        return GpxPoint(p.latitude, p.longitude, null, name)
+    }
+
+    /** 3 km of straight road north, then 3 km that zigzag 60 m to each side every 100 m (a mountain road). */
+    private fun mixed(): GpxTrack {
+        val straight = (0..30).map { at(it * 100.0) }
+        val winding = (1..30).map { at(3000.0 + it * 100.0, if (it % 2 == 0) 0.0 else 60.0) }
+        return GpxTrack("Costa  y\tpuerto", straight + winding, listOf(at(1500.0, 10.0, "Bar"), at(4500.0, 30.0, "Mirador"), at(5990.0, 0.0, "Fin")))
+    }
+
+    @Test fun theLineIsTheTrackSimplifiedAndEveryPointCarriesItsMetresOnTheFullTrack() {
+        val track = mixed()
+        val nav = GpxNav(track)
+        val r = GroupRouteLogic.build(track, nav)!!
+        assertEquals("Costa y puerto", r.name)
+        // The straight half needs two points; the winding half keeps its corners.
+        assertTrue("points: ${r.line.size}", r.line.size in 25..40)
+        assertEquals(r.line.size, r.m.size)
+        assertEquals(0, r.m.first())
+        assertEquals(Math.floor(nav.totalM + 0.5).toInt(), r.lenM)
+        assertTrue(r.m.zipWithNext().all { (a, b) -> b >= a })
+        // The second point of the line is the end of the straight: 3,000 m of track, not a scaled guess.
+        assertEquals(3000.0, r.m[1].toDouble(), 2.0)
+        assertEquals(listOf("Bar", "Mirador", "Fin"), r.stops.map { it.name })
+        assertEquals(nav.stops.map { it.id }, r.stops.map { it.id })
+    }
+
+    @Test fun aRiderIsPlacedInTheScaleOfTheStopsNotOfTheShorterLine() {
+        val track = mixed()
+        val nav = GpxNav(track)
+        val r = GroupRouteLogic.build(track, nav)!!
+        // At the end of the straight the rider is at 3,000 m, whatever the winding half does to the total.
+        val p = at(3000.0)
+        assertEquals(3000.0, GroupRouteLogic.alongOf(r, p.lat, p.lon)!!, 5.0)
+        // On the winding half the line is the track itself here (corners kept), so the place is the track's.
+        val q = at(4500.0, 60.0)
+        val onTrack = nav.progress(q.lat, q.lon)!!.doneM
+        assertEquals(onTrack, GroupRouteLogic.alongOf(r, q.lat, q.lon)!!, 15.0)
+    }
+
+    @Test fun whatIsSentComesBackTheSame() {
+        val track = mixed()
+        val r = GroupRouteLogic.build(track, GpxNav(track))!!
+        val json = GroupRouteLogic.toJson(r).toString()
+        assertTrue(json.toByteArray().size < GroupRouteLogic.MAX_BODY_BYTES)
+        val back = GroupRouteLogic.parse(json)!!
+        assertEquals(r, back)
+        // Kept and sent again: the very same texts.
+        assertEquals(json, GroupRouteLogic.toJson(back).toString())
+    }
+
+    @Test fun aRouteThatIsNotWholeOrCoherentIsRefused() {
+        val track = mixed()
+        val good = GroupRouteLogic.toJson(GroupRouteLogic.build(track, GpxNav(track))!!)
+        fun changed(edit: (org.json.JSONObject) -> Unit) = org.json.JSONObject(good.toString()).also(edit).toString()
+        assertNotNull(GroupRouteLogic.parse(good.toString()))
+        assertNull(GroupRouteLogic.parse(null))
+        assertNull(GroupRouteLogic.parse("{}"))
+        assertNull("len is not the last of m", GroupRouteLogic.parse(changed { it.put("len", it.getInt("len") + 1) }))
+        assertNull("m with another count than the line", GroupRouteLogic.parse(changed { it.put("m", "?") }))
+        assertNull("a line cut short", GroupRouteLogic.parse(changed { it.put("line", it.getString("line").dropLast(1) + "_") }))
+        assertNull("a stop beyond the end", GroupRouteLogic.parse(changed { it.getJSONArray("stops").getJSONObject(2).put("along", 99_999_999) }))
+        assertNull("stops out of order", GroupRouteLogic.parse(changed { it.getJSONArray("stops").getJSONObject(1).put("along", 1) }))
+        assertNull("an id that is not one", GroupRouteLogic.parse(changed { it.getJSONArray("stops").getJSONObject(0).put("id", "../../etc") }))
+        assertNull("a name not in the clean form", GroupRouteLogic.parse(changed { it.getJSONArray("stops").getJSONObject(0).put("n", " Bar‮ ") }))
+        assertNull("a coordinate as text", GroupRouteLogic.parse(changed { it.getJSONArray("stops").getJSONObject(0).put("lat", "41.4") }))
+        // A route with no stops and no name is a route.
+        assertNotNull(GroupRouteLogic.parse(changed { it.remove("stops"); it.put("name", org.json.JSONObject.NULL) }))
+    }
+
+    @Test fun aVeryLongRouteStillFitsInTheLimits() {
+        // 20,000 points zigzagging: more corners than the line may carry.
+        val pts = (0 until 20_000).map { at(it * 60.0, if (it % 2 == 0) 0.0 else 80.0) }
+        val track = GpxTrack("larga", pts, emptyList())
+        val r = GroupRouteLogic.build(track, GpxNav(track))!!
+        assertTrue(r.line.size <= GroupRouteLogic.MAX_POINTS)
+        val json = GroupRouteLogic.toJson(r)
+        assertTrue(json.getString("line").length <= GroupRouteLogic.MAX_LINE_CHARS)
+        assertTrue(json.getString("m").length <= GroupRouteLogic.MAX_M_CHARS)
+        assertNotNull(GroupRouteLogic.parse(json.toString()))
+    }
+
+    @Test fun coordinatesArePrintedFromTheirWholeNumbers() {
+        assertEquals("0.00000", RouteCodec.fixed5(0))
+        assertEquals("-0.00001", RouteCodec.fixed5(-1))
+        assertEquals("41.39130", RouteCodec.fixed5(4139130))
+        assertEquals("-1.50000", RouteCodec.fixed5(-150000))
+        assertEquals("Cero|0.00000|0.00000", GpxStops.key("Cero", -0.000002, 0.000003))
+    }
+}

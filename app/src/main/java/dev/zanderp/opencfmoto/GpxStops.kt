@@ -100,7 +100,7 @@ object GpxStops {
             cp == 0x2028 || cp == 0x2029 || cp == 0x202F || cp == 0x205F || cp == 0x3000
 
     /** Five decimals with a point whatever the phone's language; a value that rounds to zero is never "-0.00000". */
-    private fun fixed5(v: Double) = String.format(java.util.Locale.ROOT, "%.5f", v).let { if (it == "-0.00000") "0.00000" else it }
+    private fun fixed5(v: Double) = RouteCodec.fixed5(RouteCodec.e5(v))
 
     /**
      * Projects every waypoint on the track once (when the route is loaded) and returns the stops in route order.

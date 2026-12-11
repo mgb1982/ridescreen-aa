@@ -13,19 +13,42 @@ object RouteCodec {
     fun e5(v: Double): Int = Math.floor(v * 1e5 + 0.5).toInt()
 
     /** The line: each coordinate rounded first, then the differences between the rounded numbers. */
-    fun encodeLine(points: List<Pair<Double, Double>>): String {
+    fun encodeLine(points: List<Pair<Double, Double>>): String = encodeE5(points.map { e5(it.first) to e5(it.second) })
+
+    /** The line from coordinates already as whole numbers (degrees x 1e5). */
+    fun encodeE5(points: List<Pair<Int, Int>>): String {
         val out = StringBuilder()
         var lastLat = 0
         var lastLon = 0
-        for ((lat, lon) in points) {
-            val la = e5(lat)
-            val lo = e5(lon)
+        for ((la, lo) in points) {
             append(out, la - lastLat)
             append(out, lo - lastLon)
             lastLat = la
             lastLon = lo
         }
         return out.toString()
+    }
+
+    /** The points of a line as whole numbers (degrees x 1e5); null when malformed. */
+    fun decodeE5(text: String): List<Pair<Int, Int>>? {
+        val deltas = decodeDeltas(text) ?: return null
+        if (deltas.size % 2 != 0) return null
+        val out = ArrayList<Pair<Int, Int>>(deltas.size / 2)
+        var lat = 0
+        var lon = 0
+        var i = 0
+        while (i < deltas.size) {
+            lat += deltas[i]; lon += deltas[i + 1]
+            out.add(lat to lon)
+            i += 2
+        }
+        return out
+    }
+
+    /** A coordinate with exactly five decimals from its whole number: "-0.00000" cannot come out. */
+    fun fixed5(e5: Int): String {
+        val a = Math.abs(e5.toLong())
+        return (if (e5 < 0) "-" else "") + (a / 100_000) + "." + (a % 100_000).toString().padStart(5, '0')
     }
 
     /** One series of whole numbers: each as the difference from the one before (the first from zero). */
