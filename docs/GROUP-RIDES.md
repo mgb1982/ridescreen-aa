@@ -192,9 +192,9 @@ POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"display":"Bea 2"}      (3 s lat
 POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"av":""}               -> 200 {"id":"P9CE5A","n":"Bea","av":null,"proto":1}
 ```
 
-## Shared route (capability `rt`; implemented in `telemetry/src/grp/route.js`, not deployed yet)
+## Shared route (capability `rt`; deployed on the test Worker only, not in production)
 
-**Status: agreed by the owner and both app developers and implemented in the code of this branch; not deployed yet** (until then no server announces `"rt"`, and apps must not call these routes). The rules in the first
+**Status: agreed by the owner and both app developers and implemented in the code of this branch; deployed on the test Worker only, not in production** (a server that does not announce `"rt"` in `caps` does not have these routes, and apps must not call them). The rules in the first
 list were decided by the owner and the two app developers; the rest are server-side details, with the reason. Like the
 photo (whose capabilities `me` and `av` are already announced in production), it is additive: the protocol number stays `1`.
 
@@ -344,6 +344,32 @@ Project each rider's position on the line (local plane) and read `along` from `m
 rider's) and each rider's distance to it; **regroup at a stop**. The server computes none of this.
 - **Common next stop of the group**: the first stop whose `along` is greater than the `along` of the rider furthest back **among the members with a fresh position** (state neither `lost` nor `left`). Computed by each app from the `/pos` answer.
 - **A rider who joins mid-ride**: the stops behind his position count as passed, silently, **for him only** (nothing is sent, nothing changes for the others).
+
+### Informative: agreed app behaviour (both apps)
+**Receiving and holding a route**
+- `rt` **absent** in a `/pos` answer means an old server or no change: keep what you hold. Only an explicit **`null`** withdraws the held route.
+- On receive an app **checks shape and limits again**: count of `m` equals the number of points, first value 0, non-decreasing, last value = `len`; stops with non-decreasing `along` within 0 to `len`; id shape and uniqueness;
+  names in clean form. (`m` is **not** re-checked against the chords.) A route that fails is treated as **undecodable**: dropped once and **not requested again until the revision changes**.
+- Fetch retries after a failure: **10, 20, 40, 60 s**, or the wait the server asks for (`retryMs`).
+- A received route is **offered, never started**, also for a rider who joins mid-ride. "Follow" starts from the nearest point of the line.
+- If the route **changes while the rider follows one**: a notice; the app switches only if the rider accepts. Declining keeps the previous route locally and is remembered for that revision; the card keeps offering the newer one.
+  The creator gets the same offer for his own new revision.
+- When the creator **stops sharing**, receivers lose the card but **keep following what they have**.
+- A received route is kept for the life of the group unless the rider saves it. A saved route holds only name, line, `m`, `len` and stops, **with no sender and no group**. It may be shared again exactly as received
+  (decoded and re-encoded gives identical text) and cannot be reversed or have its stops edited.
+
+**Sending**
+- The creator sees a sentence about who will see the route **before the first share in each group**.
+- After `slow_down` there is **no automatic resend**. A resend with the same body is not sent.
+- Wire simplification is the creator's choice: 20 m to start, coarser only if the body would not fit. `m` is always the honest value.
+
+**Common next stop (computed by each app)**
+- A rider's distance to the line is the distance to the **nearest point of the received line**, on a local plane per rider: 111,320 m per degree of latitude, longitude times the cosine of the rider's latitude. The rider's `along` is
+  `m[i] + t * (m[i+1] - m[i])` on the segment `i` of that nearest point (`t` from 0 to 1).
+- On an **out-and-back** (the line passes the same place twice) the candidate passes are those whose nearest point is **no more than 30 m farther than the minimum**; the one nearest the rider's **previous `along`** wins, and the first
+  one when there is no previous value.
+- A rider **counts** when fresh (state not `lost` and not `left`) and **closer than 2,000 m** to the line; he stops counting beyond **2,500 m** (hysteresis, per rider).
+- The common next stop is the first stop with `along` greater than that of the **counting rider furthest back**. If nobody counts there is **none**: never fall back to the first stop.
 
 ### Worked example
 ```
