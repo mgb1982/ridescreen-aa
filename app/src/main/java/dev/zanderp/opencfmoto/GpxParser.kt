@@ -66,15 +66,45 @@ object GpxParser {
     private val latAttr = Regex("""\blat\s*=\s*["']([^"']+)["']""", RegexOption.IGNORE_CASE)
     private val lonAttr = Regex("""\blon\s*=\s*["']([^"']+)["']""", RegexOption.IGNORE_CASE)
     private val eleTag = Regex("""<ele[^>]*>\s*([^<]+)\s*</ele>""", RegexOption.IGNORE_CASE)
-    private val nameTag = Regex("""<name[^>]*>\s*([^<]+)\s*</name>""", RegexOption.IGNORE_CASE)
+    // The text of a name may hold a CDATA section (with "<" inside) and entities: taken whole, then decoded.
+    private val nameTag = Regex("""<name[^>]*>([\s\S]*?)</name>""", RegexOption.IGNORE_CASE)
     private val trkName = Regex(
-        """<trk\b[^>]*>[\s\S]*?<name[^>]*>\s*([^<]+)\s*</name>""",
+        """<trk\b[^>]*>[\s\S]*?<name[^>]*>([\s\S]*?)</name>""",
         RegexOption.IGNORE_CASE,
     )
     private val rteName = Regex(
-        """<rte\b[^>]*>[\s\S]*?<name[^>]*>\s*([^<]+)\s*</name>""",
+        """<rte\b[^>]*>[\s\S]*?<name[^>]*>([\s\S]*?)</name>""",
         RegexOption.IGNORE_CASE,
     )
+    private val cdata = Regex("""<!\[CDATA\[([\s\S]*?)]]>""")
+    private val entity = Regex("""&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|amp|lt|gt|quot|apos);""")
+
+    /**
+     * The text of an element as an XML reader gives it: CDATA sections as they are, entities decoded (the five
+     * named ones and numeric ones). A waypoint called "Bar &amp; Co" is "Bar & Co"; left encoded, its name and its
+     * id would not be the ones another reader of the same file gets.
+     */
+    fun xmlText(raw: String): String {
+        val out = StringBuilder()
+        var from = 0
+        for (m in cdata.findAll(raw)) {
+            out.append(decodeEntities(raw.substring(from, m.range.first)))
+            out.append(m.groupValues[1])
+            from = m.range.last + 1
+        }
+        out.append(decodeEntities(raw.substring(from)))
+        return out.toString()
+    }
+
+    private fun decodeEntities(s: String): String = if ('&' !in s) s else entity.replace(s) { m ->
+        when (val e = m.groupValues[1]) {
+            "amp" -> "&"; "lt" -> "<"; "gt" -> ">"; "quot" -> "\""; "apos" -> "'"
+            else -> {
+                val cp = if (e[1] == 'x' || e[1] == 'X') e.substring(2).toIntOrNull(16) else e.substring(1).toIntOrNull()
+                if (cp != null && Character.isValidCodePoint(cp) && cp != 0) String(Character.toChars(cp)) else m.value
+            }
+        }
+    }
 
     /** A file beyond these is not read: it would not fit in memory, or would make every fix slow. */
     const val MAX_BYTES = 25L * 1024 * 1024
@@ -113,7 +143,7 @@ object GpxParser {
             val lon = lonAttr.find(attrs)?.groupValues?.get(1)?.toDoubleOrNull() ?: continue
             if (lat < -90 || lat > 90 || lon < -180 || lon > 180) continue
             val ele = eleTag.find(body)?.groupValues?.get(1)?.toDoubleOrNull()
-            val name = nameTag.find(body)?.groupValues?.get(1)?.trim()?.takeIf { it.isNotEmpty() }
+            val name = nameTag.find(body)?.groupValues?.get(1)?.let { xmlText(it).trim() }?.takeIf { it.isNotEmpty() }
             val pt = GpxPoint(lat, lon, ele, name)
             when (m.groupValues[1].lowercase()) {
                 "trkpt" -> {
@@ -133,8 +163,8 @@ object GpxParser {
             }
         }
 
-        val name = trkName.find(xml)?.groupValues?.get(1)?.trim()
-            ?: rteName.find(xml)?.groupValues?.get(1)?.trim()
+        val name = trkName.find(xml)?.groupValues?.get(1)?.let { xmlText(it).trim() }?.takeIf { it.isNotEmpty() }
+            ?: rteName.find(xml)?.groupValues?.get(1)?.let { xmlText(it).trim() }?.takeIf { it.isNotEmpty() }
             ?: fallbackName
 
         val points = when {

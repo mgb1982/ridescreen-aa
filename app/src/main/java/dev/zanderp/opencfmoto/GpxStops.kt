@@ -57,15 +57,47 @@ object GpxStops {
         return if (n == 1) base else "$base-$n"
     }
 
-    /** Trimmed, with runs of white space inside made one space; empty without a name. Agreed with the iPhone app. */
+    /** A stop's name keeps at most this many Unicode code points (not "visible characters": those differ by platform). */
+    const val NAME_MAX_CODE_POINTS = 40
+
+    /**
+     * The name of a stop as it is shown, hashed and sent, the same on every phone. In this order:
+     * a) every white space of the closed list below becomes a space; b) control and format characters (Unicode
+     * categories Cc and Cf: bidi marks, invisible ones, soft hyphen, tags) are dropped, except U+200C and U+200D,
+     * which join letters and emoji; c) runs of spaces become one and the ends are trimmed; d) at most
+     * [NAME_MAX_CODE_POINTS] code points, then no space or joiner left hanging at the end. Empty without a name.
+     *
+     * The white space is a fixed list (Unicode White_Space) and not the language's own test, which differs between
+     * Kotlin, Swift and Python on U+0085 and U+001C..U+001F: one would turn it into a space, another drop it.
+     */
     fun cleanName(name: String?): String {
+        val text = name.orEmpty()
         val out = StringBuilder()
-        var space = false
-        for (ch in name.orEmpty()) {
-            if (ch.isWhitespace()) { space = out.isNotEmpty() } else { if (space) out.append(' '); space = false; out.append(ch) }
+        var pendingSpace = false
+        var count = 0
+        var i = 0
+        while (i < text.length && count < NAME_MAX_CODE_POINTS) {
+            val cp = text.codePointAt(i)
+            i += Character.charCount(cp)
+            if (isWhiteSpace(cp)) { pendingSpace = out.isNotEmpty(); continue }
+            val type = Character.getType(cp)
+            val dropped = (type == Character.CONTROL.toInt() || type == Character.FORMAT.toInt()) && cp != 0x200C && cp != 0x200D
+            if (dropped) continue
+            if (pendingSpace) {
+                out.append(' '); count++; pendingSpace = false
+                if (count >= NAME_MAX_CODE_POINTS) break
+            }
+            out.appendCodePoint(cp); count++
         }
-        return out.toString()
+        var end = out.length
+        while (end > 0 && (out[end - 1] == ' ' || out[end - 1] == '‌' || out[end - 1] == '‍')) end--
+        return out.substring(0, end)
     }
+
+    /** Unicode White_Space, written out. */
+    fun isWhiteSpace(cp: Int): Boolean =
+        cp in 0x0009..0x000D || cp == 0x0020 || cp == 0x0085 || cp == 0x00A0 || cp == 0x1680 || cp in 0x2000..0x200A ||
+            cp == 0x2028 || cp == 0x2029 || cp == 0x202F || cp == 0x205F || cp == 0x3000
 
     /** Five decimals with a point whatever the phone's language; a value that rounds to zero is never "-0.00000". */
     private fun fixed5(v: Double) = String.format(java.util.Locale.ROOT, "%.5f", v).let { if (it == "-0.00000") "0.00000" else it }
