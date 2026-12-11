@@ -98,6 +98,12 @@ class SpeedSectionTracker {
                 active = null      // riding away from the end: left by another road
                 return null
             }
+            // Whatever the rules above miss, a section does not go on for ever: nobody rides twice its length and
+            // two kilometres more inside it.
+            if (current.distance > straight * 2 + maxExtraMeters) {
+                active = null
+                return null
+            }
             val corridor = PlanarGeo.nearest(listOf(current.section.start, current.section.end), position)?.distance
                 ?: 0.0
             if (corridor > corridorMeters) {
@@ -163,6 +169,8 @@ class SpeedSectionTracker {
         const val passedAsideMeters = 400.0
         /** With a route that does not go by the end camera: this far to one side of the section's line, the rider is out (m). */
         const val leftByRouteMeters = 150.0
+        /** Ridden beyond twice the section's straight length plus this, the section is over (m). */
+        const val maxExtraMeters = 2_000.0
         /** A route goes by a point when it passes this close to it, ahead of the rider (m). */
         const val routeReachMeters = 150.0
         /** An average camera this close to the section's end is the one that closes it (m). */

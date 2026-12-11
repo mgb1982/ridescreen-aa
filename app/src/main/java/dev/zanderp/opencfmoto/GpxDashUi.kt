@@ -1191,6 +1191,26 @@ class GpxDashUi(
             root.findViewById<View>(R.id.gpx_search_pill_text)?.visibility = View.GONE
             root.findViewById<View>(R.id.gpx_pill_circuit)?.visibility = View.GONE
             root.findViewById<View>(R.id.gpx_pill_lap)?.visibility = View.GONE
+            // Circuit and Lap are one touch further away: in the head of the search panel that the magnifier opens
+            // (from the phone's dash view).
+            (root.findViewById<View>(R.id.gpx_search_close)?.parent as? LinearLayout)?.let { head ->
+                for ((label, pill) in listOf(R.string.gpx_circuit to R.id.gpx_pill_circuit, R.string.gpx_lap to R.id.gpx_pill_lap)) {
+                    head.addView(TextView(context).apply {
+                        setText(label)
+                        setTextColor(0xFFE65100.toInt())
+                        textSize = 15f
+                        setTypeface(typeface, android.graphics.Typeface.BOLD)
+                        gravity = android.view.Gravity.CENTER
+                        val pad = (10 * resources.displayMetrics.density).toInt()
+                        setPadding(pad, pad, pad, pad)
+                        isClickable = true
+                        setOnClickListener {
+                            searchPanel.visibility = View.GONE
+                            root.findViewById<View>(pill)?.performClick()
+                        }
+                    })
+                }
+            }
         }
         val quickMute = root.findViewById<View>(R.id.gpx_btn_mute)
         val quickNorth = root.findViewById<View>(R.id.gpx_btn_north)

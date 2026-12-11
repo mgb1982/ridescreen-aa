@@ -189,6 +189,25 @@ class SectionExitTest {
         }
     }
 
+    @Test fun aSectionDoesNotGoOnForEver() {
+        // Round and round near the middle of the section, never touching a gate nor leaving its line.
+        val t = SpeedSectionTracker()
+        var time = 0.0
+        t.update(start, 0.0, 54.0, listOf(section), time)
+        var ridden = 0.0
+        var last: SectionProgress? = null
+        var i = 0
+        while (ridden < 9000.0) {
+            time += 5; i++
+            val p = RoadFollow.straight(start, 0.0, 1000.0 + (if (i % 2 == 0) 0.0 else 200.0))
+            last = t.update(p, 0.0, 54.0, listOf(section), time)
+            ridden += 200.0
+            if (last == null) break
+        }
+        assertNull(last)
+        assertTrue("ended after about ${ridden.toInt()} m", ridden in 6500.0..8000.0)
+    }
+
     @Test fun staysInsideOnTheWayToTheEnd() {
         val (t, p) = ride((1..20).map { RoadFollow.straight(start, 0.0, it * 100.0) })
         assertTrue(t.isActive)
