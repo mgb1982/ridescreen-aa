@@ -215,14 +215,17 @@ photo (whose capabilities `me` and `av` are already announced in production), it
 
 ### The common clean form of a name (stops and route)
 Applied in this order, to code points (never splitting a surrogate pair):
-- (a) every Unicode white-space character (`White_Space` property: space, tab, line breaks, NEL, no-break and other Unicode spaces) becomes a space (U+0020);
-- (b) every character of general category **Cc** or **Cf** is removed, **except U+200C and U+200D** (they are needed in Persian and in emoji sequences);
+- (a) every character of this **closed list** (the Unicode `White_Space` property) becomes a space (U+0020): U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to U+200A,
+  U+2028, U+2029, U+202F, U+205F, U+3000. The list is spelled out because each language's own "is white space" differs (Python also counts U+001C to U+001F; Swift, Kotlin and JavaScript
+  disagree among themselves and on U+0085): **do not use a library's whitespace test**, compare against this list;
+- (b) every character of general category **Cc** or **Cf** is removed, **except U+200C and U+200D** (they are needed in Persian and in emoji sequences); this includes the Cc characters U+001C to U+001F, which are not in the list of (a);
 - (c) runs of spaces collapse to one space and the result is trimmed;
 - (d) at most **40 Unicode code points**; after cutting, any trailing space, U+200C or U+200D is removed (repeat until none is left).
 
 `& < > " '` and backslash are **allowed** (they are escaped in JSON as usual). Truncation counts **code points on purpose**: the tables of grapheme clusters
-differ between platforms and OS versions, code points do not. The server checks: more than 40 code points -> `why: "name_long"`; not equal to its own clean form,
-or text with an unpaired surrogate -> `why: "name"`. A name may be empty (a stop with no name; for the route, empty means no name). The route name has the same rule and the same limit of 40 code points.
+differ between platforms and OS versions, code points do not. **How the server checks a name:** it applies (a) to (d) to the string it received and answers `400 bad_route` if the result differs from what was sent: more than 40 code points ->
+`why: "name_long"`; any other difference, or text with an unpaired surrogate -> `why: "name"`. So the server code needs exactly the list of (a) and the categories of (b); JavaScript's `\s` and
+`String.prototype.trim` use a different set (they include U+FEFF, which is Cf and must be removed) and **must not be used for this**. A name may be empty (a stop with no name; for the route, empty means no name). The route name has the same rule and the same limit of 40 code points.
 
 ### Data model (the stored and transmitted route)
 ```
@@ -319,7 +322,7 @@ A server without the capability does not list `"rt"`; an app that does not find 
 
 ### Informative: how the apps build the stop list from a file (not done by the server)
 1. Decide which points are stops: every `wpt`; the named `rtept` unless there are more than 50 named ones.
-2. Clean every name with the common clean form; drop identical strings (keep the first).
+2. Take every name from the GPX **already decoded as XML** (named, decimal and hexadecimal character references, and CDATA sections), then clean it with the common clean form; drop identical strings (keep the first).
 3. Project each on the full-resolution track: local plane per stop (111,320 m per degree of latitude, longitude scaled by the cosine of the stop's latitude); cumulative distances with haversine, radius 6,371,000 m;
    choose the first segment within 30 m of the global minimum distance, then advance while the next segment is strictly closer.
 4. Round `along` and `off` to whole metres with `floor(x + 0.5)`; drop stops whose `off` is over 2,000 m.
