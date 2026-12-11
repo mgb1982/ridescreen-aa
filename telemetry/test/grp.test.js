@@ -1193,6 +1193,51 @@ test("route: a rider that ignores the capability sees the same /pos as before pl
   eq([p1.rt, typeof p2.rt], [null, "string"]);
 });
 
+test("route m check: short segments and rounding never refuse a correctly built route; absurd steps still do", () => {
+  const mkLine = (pts, mv) => ({ name: null, len: mv[mv.length - 1], line: rt.encodePolyline(pts), m: rt.encodeSeries(mv), stops: [] });
+  const A = [4138879, 215899], far = [4139879, 215899]; // far: about 1.1 km north
+  const L = Math.round(rt.chord(A, far));
+  eq(rt.validateRoute(mkLine([A, A, far], [0, 0, L])).error, undefined, "duplicate consecutive points, step 0");
+  eq(rt.validateRoute(mkLine([A, [A[0] + 1, A[1]], far], [0, 0, L])).error, undefined, "a 0.6-1.1 m segment with step 0");
+  eq(rt.validateRoute(mkLine([A, [A[0] + 1, A[1] + 1], far], [0, 1, L])).error, undefined, "a 1.4 m segment with step 1");
+  eq(rt.validateRoute(mkLine([A, [A[0] + 2, A[1] + 2], far], [0, 2, L])).error, undefined, "a 2.8 m segment with step 2");
+  // the worst honest case of the derivation: original points 0.93 m apart, step 0, rounded chord 2.5 m
+  const wc = [A, [A[0] + 2, A[1] + 1], far];
+  ok(rt.chord(wc[0], wc[1]) > 2.2 && rt.chord(wc[0], wc[1]) < 2.8, "chord " + rt.chord(wc[0], wc[1]));
+  eq(rt.validateRoute(mkLine(wc, [0, 0, L])).error, undefined, "step 0 on a chord of about 2.5 m");
+  // still refused: a 10 km segment claiming 9 km, a step of 0 on a 100 m segment, a shrinking series
+  const north10 = [A[0] + 8993, A[1]];
+  eq(rt.validateRoute(mkLine([A, north10], [0, 9000])).error, { why: "m" });
+  eq(rt.validateRoute(mkLine([A, north10], [0, 9600])).error, undefined, "9.6 km on 10 km is within the 5 %");
+  eq(rt.validateRoute(mkLine([A, [A[0] + 90, A[1]], far], [0, 0, L])).error, { why: "m" });
+  eq(rt.validateRoute(mkLine([A, far], [0, 3])).error, { why: "m" });
+});
+test("route m check: 300 random honestly built routes (0.3-30 m segments, duplicates, any latitude) are never refused", () => {
+  let seed = 123456789;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const rad = Math.PI / 180, K = 6_371_000 * rad;
+  const hv = (a, b) => { const dp = (b[0] - a[0]) * rad, dl = (b[1] - a[1]) * rad; const h = Math.sin(dp / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dl / 2) ** 2; return 2 * 6_371_000 * Math.asin(Math.sqrt(h)); };
+  let refused = 0, segments = 0, shortest = Infinity;
+  for (let r = 0; r < 300; r++) {
+    let p = [(rnd() * 2 - 1) * 70, (rnd() * 2 - 1) * 170];
+    const orig = [p], cum = [0];
+    const n = 20 + Math.floor(rnd() * 280);
+    for (let i = 1; i < n; i++) {
+      const d = i % 11 === 0 ? 0 : 0.3 + rnd() * 29.7, b = rnd() * 2 * Math.PI;
+      const q = [p[0] + (d * Math.cos(b)) / K, p[1] + (d * Math.sin(b)) / (K * Math.cos(p[0] * rad))];
+      cum.push(cum[i - 1] + hv(p, q)); orig.push(q); p = q;
+    }
+    const ints = orig.map(([a, o]) => [Math.floor(a * 1e5 + 0.5), Math.floor(o * 1e5 + 0.5)]);
+    const mv = cum.map((c) => Math.floor(c + 0.5));
+    if (mv[n - 1] < 1) continue;
+    segments += n - 1;
+    const v = rt.validateRoute({ name: null, len: mv[n - 1], line: rt.encodePolyline(ints), m: rt.encodeSeries(mv), stops: [] });
+    if (v.error) { refused++; NOTES.push("refused random route " + r + ": " + JSON.stringify(v.error)); }
+  }
+  eq(refused, 0);
+  ok(segments > 30000, "segments checked: " + segments);
+});
+
 export async function runAll() {
   const failures = [];
   let passed = 0;

@@ -13,7 +13,16 @@ export const ROUTE_NAME_MAX = 40; // Unicode code points, never grapheme cluster
 export const ROUTE_MIN_GAP_MS = 30_000; // one change (set or clear) per group in this time
 export const ROUTE_MAX_CHANGES = 20; // changes in a group's life
 const LAT_MAX = 9_000_000, LON_MAX = 18_000_000; // degrees x 1e5
-const STEP_SLACK = 0.95; // a step of `m` is at least this fraction of the chord of its segment
+// The check on `m`: a step must satisfy  step + STEP_ABS >= STEP_SLACK * chord.
+// Why an absolute allowance is needed (derivation). Honest build: m_i = floor(C_i + 0.5), C_i = cumulative haversine of the ORIGINAL
+// unrounded points along the full-resolution track, so a step = m_i - m_(i-1) > d - 1 (each rounding is off by at most 0.5 m), where d >= the
+// distance between the two original vertices. The server only sees the vertices rounded to 1e-5 degree: each coordinate is off by at most
+// 0.5e-5 degree = 0.556 m, an endpoint by at most sqrt(2) * 0.556 = 0.786 m, and by the triangle inequality the chord c it computes is at most
+// 2 * 0.786 = 1.573 m longer than d. So step > c - 2.573 and step >= 0. The need is step + A >= 0.95 c for every c: for c <= 2.573 the worst case
+// is step = 0, which needs A >= 0.95 * 2.573 = 2.444; for c >= 2.573 it needs A >= 2.573 - 0.05 c, at most 2.444. The smallest whole number is 3
+// (2 would refuse a correct route: original points 0.93 m apart, step 0, rounded chord 2.5 m). For long segments 0.95 of the chord stays the rule.
+const STEP_SLACK = 0.95;
+const STEP_ABS = 3; // metres
 
 // ---------------------------------------------------------------- codec (zigzag varints, 5-bit chunks, +63)
 
@@ -155,7 +164,7 @@ export function validateRoute(b) {
   if (!mv || mv.length !== pts.length || mv[0] !== 0 || mv[mv.length - 1] !== b.len || encodeSeries(mv) !== m) return bad("m");
   for (let i = 1; i < mv.length; i++) {
     const step = mv[i] - mv[i - 1];
-    if (step < 0 || step < STEP_SLACK * chord(pts[i - 1], pts[i])) return bad("m");
+    if (step < 0 || step + STEP_ABS < STEP_SLACK * chord(pts[i - 1], pts[i])) return bad("m");
   }
   const rawStops = b.stops === undefined ? [] : b.stops;
   if (!Array.isArray(rawStops) || rawStops.length > ROUTE_MAX_STOPS) return bad("stops");
