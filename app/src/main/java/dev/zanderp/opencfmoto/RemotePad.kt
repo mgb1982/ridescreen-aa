@@ -30,6 +30,8 @@ object RemotePad {
     private val main = Handler(Looper.getMainLooper())
     private var holdKey = 0
     private var holdFired = false
+    private const val DOUBLE_TAP_MS = 450L
+    private var lastMediaOkTap = 0L
     private val holdRunnable = Runnable {
         holdFired = true
         LogBus.log("[PAD] ${KeyEvent.keyCodeToString(holdKey)} held → ${ButtonGesture.SELECT_LONG.label}")
@@ -54,8 +56,8 @@ object RemotePad {
         if (event.repeatCount > 0 && event.action == KeyEvent.ACTION_DOWN) return true
         // A taught key wins, even for the arrows; untaught arrows stay plain D-pad moves.
         val custom = loadMap(ctx)[event.keyCode]
-        val action = if (custom == null) keyboardAction(event) ?: dpadAction(event.keyCode) else null
-        val gesture = custom ?: if (action == null) defaultGesture(event.keyCode) else null
+        val action = if (custom == null) keyboardAction(event) ?: dpadAction(event.keyCode) ?: mediaRemoteAction(event) else null
+        val gesture = custom ?: if (action == null) defaultGesture(event.keyCode) ?: mediaRemoteGesture(event) else null
         if (action == null && gesture == null) return false
         if (gesture == ButtonGesture.SELECT_PRESS) {
             if (down) {
@@ -66,7 +68,15 @@ object RemotePad {
             } else if (event.action == KeyEvent.ACTION_UP && event.keyCode == holdKey) {
                 main.removeCallbacks(holdRunnable)
                 holdKey = 0
-                if (!holdFired) {
+                // Media remotes (BT009) send DOWN+UP at once however long the key is held, so a
+                // hold can't reach Home: a quick second tap of their OK key does instead.
+                val doubleTap = custom == null && mediaRemoteGesture(event) != null &&
+                    event.eventTime - lastMediaOkTap < DOUBLE_TAP_MS
+                lastMediaOkTap = if (doubleTap) 0L else event.eventTime
+                if (!holdFired && doubleTap) {
+                    LogBus.log("[PAD] ${KeyEvent.keyCodeToString(event.keyCode)} double tap → ${ButtonGesture.SELECT_LONG.label}")
+                    MediaButtonBridge.injectGesture(ButtonGesture.SELECT_LONG)
+                } else if (!holdFired) {
                     LogBus.log("[PAD] ${KeyEvent.keyCodeToString(event.keyCode)} → ${gesture.label}" +
                         if (MediaButtonBridge.instance == null) " (but the button bridge is not running!)" else "")
                     MediaButtonBridge.injectGesture(gesture)
@@ -109,6 +119,31 @@ object RemotePad {
         return when (event.keyCode) {
             KeyEvent.KEYCODE_DPAD_UP -> ButtonAction.KNOB_BACK
             KeyEvent.KEYCODE_DPAD_DOWN -> ButtonAction.KNOB_FORWARD
+            else -> null
+        }
+    }
+
+    /**
+     * Cheap 5-key handlebar remotes (e.g. "BT009") are HID keyboards that only send media keys:
+     * Vol+ / Next / Vol− / Prev around Play/Pause. During a session Vol± turn the knob (item by item,
+     * like a keyboard's ▲/▼), Prev/Next are D-pad ◀/▶ and Play/Pause is Select (tap) / Home (double tap).
+     */
+    private fun mediaRemoteAction(event: KeyEvent): ButtonAction? {
+        if (isTypingKeyboard(event)) return null
+        return when (event.keyCode) {
+            KeyEvent.KEYCODE_VOLUME_UP -> ButtonAction.KNOB_BACK
+            KeyEvent.KEYCODE_VOLUME_DOWN -> ButtonAction.KNOB_FORWARD
+            KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_MEDIA_REWIND -> ButtonAction.DPAD_LEFT
+            KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> ButtonAction.DPAD_RIGHT
+            else -> null
+        }
+    }
+
+    private fun mediaRemoteGesture(event: KeyEvent): ButtonGesture? {
+        if (isTypingKeyboard(event)) return null
+        return when (event.keyCode) {
+            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE,
+            KeyEvent.KEYCODE_HEADSETHOOK -> ButtonGesture.SELECT_PRESS
             else -> null
         }
     }

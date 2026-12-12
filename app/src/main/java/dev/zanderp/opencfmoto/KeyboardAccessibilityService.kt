@@ -29,6 +29,49 @@ class KeyboardAccessibilityService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
     private var lastReclaim = 0L
 
+    // ── Keep the phone asleep ────────────────────────────────────────────────────────────────────
+    // Android wakes the screen for every external-keyboard key before any app sees the key, and it
+    // can't be stopped without root. In a pocket, a lit screen means stray touches. So: if the screen
+    // was off when a remote key came in, act on the dash as usual, then lock the phone again.
+    // A screen the rider turned on themselves (power button, unlock) is left alone.
+
+    // Screen state comes from the phone display's own state (DisplayListener), not from the
+    // SCREEN_OFF / SCREEN_ON broadcasts: on the Fold those arrive seconds late, often after the
+    // remote key has already woken the screen again.
+
+    /** True from the moment the phone's display goes dark (off / AOD) until the rider wakes it. */
+    private var asleep = false
+    private var lastExternalKey = 0L
+    private var lastDisplayOn: Boolean? = null
+    private val relock = Runnable {
+        if (!asleep || MediaButtonBridge.instance == null) return@Runnable
+        val ok = performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
+        LogBus.log(if (ok) "[PAD] remote key woke the phone — locked it again" else "[PAD] couldn't lock the phone again")
+    }
+
+    private fun phoneDisplayOn(): Boolean =
+        getSystemService(DisplayManager::class.java)?.getDisplay(Display.DEFAULT_DISPLAY)?.state == Display.STATE_ON
+
+    private fun onPhoneDisplayChanged() {
+        val on = phoneDisplayOn()
+        if (on == lastDisplayOn) return
+        lastDisplayOn = on
+        if (MediaButtonBridge.instance != null) LogBus.log("[PAD] phone screen ${if (on) "on" else "off"}")
+        if (!on) {
+            asleep = true
+            handler.removeCallbacks(relock)
+            return
+        }
+        // Lit again. A wake with no external key around it was the rider's own: stop re-locking.
+        val at = SystemClock.elapsedRealtime()
+        handler.postDelayed({
+            if (lastDisplayOn == true && kotlin.math.abs(lastExternalKey - at) > KEY_WAKE_WINDOW_MS) {
+                if (asleep) LogBus.log("[PAD] screen on by the rider — no re-lock")
+                asleep = false
+            }
+        }, KEY_WAKE_WINDOW_MS)
+    }
+
     /**
      * Android Auto opens a new projection display at session start and on every AA app switch, and
      * the display it opens becomes the top-focused one: keys then go there and skip the
@@ -36,7 +79,9 @@ class KeyboardAccessibilityService : AccessibilityService() {
      */
     private val displays = object : DisplayManager.DisplayListener {
         override fun onDisplayAdded(displayId: Int) = maybeReclaim("display $displayId added")
-        override fun onDisplayChanged(displayId: Int) {}
+        override fun onDisplayChanged(displayId: Int) {
+            if (displayId == Display.DEFAULT_DISPLAY) onPhoneDisplayChanged()
+        }
         override fun onDisplayRemoved(displayId: Int) {}
     }
 
@@ -63,7 +108,9 @@ class KeyboardAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         getSystemService(DisplayManager::class.java)?.registerDisplayListener(displays, handler)
-        LogBus.log("[PAD] keyboard accessibility service on")
+        lastDisplayOn = phoneDisplayOn()
+        asleep = lastDisplayOn == false
+        LogBus.log("[PAD] keyboard accessibility service on (screen ${if (asleep) "off" else "on"})")
     }
 
     override fun onDestroy() {
@@ -75,6 +122,12 @@ class KeyboardAccessibilityService : AccessibilityService() {
     override fun onKeyEvent(event: KeyEvent): Boolean {
         if (event.device?.isExternal != true) return false
         if (RemotePad.teachListener == null && MediaButtonBridge.instance == null) return false
+        lastExternalKey = SystemClock.elapsedRealtime()
+        if (asleep && MediaButtonBridge.instance != null) {
+            // Wait for the last key of a burst (and its UP) before locking.
+            handler.removeCallbacks(relock)
+            handler.postDelayed(relock, RELOCK_DELAY_MS)
+        }
         return try {
             RemotePad.consume(this, event)
         } catch (e: Exception) {
@@ -87,6 +140,9 @@ class KeyboardAccessibilityService : AccessibilityService() {
     override fun onInterrupt() {}
 
     companion object {
+        private const val RELOCK_DELAY_MS = 700L
+        private const val KEY_WAKE_WINDOW_MS = 1500L
+
         /** True when this build declares the service (GitHub flavour). */
         fun available(ctx: Context): Boolean =
             ctx.packageManager.queryIntentServices(
