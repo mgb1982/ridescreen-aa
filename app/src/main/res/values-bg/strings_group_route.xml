@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Маршрут на групата</string>
+    <string name="grp_route_follow">Следвай този маршрут</string>
+    <string name="grp_route_share">Сподели маршрут</string>
+    <string name="grp_route_stop">Спри споделянето</string>
+    <string name="grp_route_newer">Има по-нов маршрут</string>
+    <string name="grp_route_consent">Маршрутът и спирките, които споделяш, се виждат от останалите членове на групата и се изтриват, когато карането приключи.</string>
+    <string name="grp_route_none_saved">Първо отвори GPX в Карта, за да е в „Моите маршрути“.</string>
+    <string name="grp_route_wait">Изчакай %1$d с, преди да смениш маршрута отново.</string>
+    <string name="grp_route_failed">Маршрутът не можа да бъде споделен.</string>
+    <string name="grp_route_sent">Маршрутът е споделен с групата.</string>
+</resources>

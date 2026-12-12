@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Grup rotası</string>
+    <string name="grp_route_follow">Bu rotayı izle</string>
+    <string name="grp_route_share">Rota paylaş</string>
+    <string name="grp_route_stop">Paylaşmayı bırak</string>
+    <string name="grp_route_newer">Daha yeni bir rota var</string>
+    <string name="grp_route_consent">Paylaştığın rota ve duraklar grubun diğer üyeleri tarafından görülür ve sürüş bitince silinir.</string>
+    <string name="grp_route_none_saved">Önce Harita’da bir GPX aç; böylece “Rotalarım”da olur.</string>
+    <string name="grp_route_wait">Rotayı yeniden değiştirmeden önce %1$d sn bekle.</string>
+    <string name="grp_route_failed">Rota paylaşılamadı.</string>
+    <string name="grp_route_sent">Rota grupla paylaşıldı.</string>
+</resources>

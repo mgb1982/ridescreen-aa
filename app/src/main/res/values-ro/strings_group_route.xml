@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Traseul grupului</string>
+    <string name="grp_route_follow">Urmează acest traseu</string>
+    <string name="grp_route_share">Partajează un traseu</string>
+    <string name="grp_route_stop">Oprește partajarea</string>
+    <string name="grp_route_newer">Există un traseu mai nou</string>
+    <string name="grp_route_consent">Traseul și opririle pe care le partajezi sunt văzute de ceilalți membri ai grupului și sunt șterse când se termină ieșirea.</string>
+    <string name="grp_route_none_saved">Deschide mai întâi un GPX în Hartă, ca să fie în „Traseele mele”.</string>
+    <string name="grp_route_wait">Așteaptă %1$d s înainte de a schimba din nou traseul.</string>
+    <string name="grp_route_failed">Traseul nu a putut fi partajat.</string>
+    <string name="grp_route_sent">Traseu partajat cu grupul.</string>
+</resources>

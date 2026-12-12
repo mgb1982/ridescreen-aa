@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Groepsroute</string>
+    <string name="grp_route_follow">Deze route volgen</string>
+    <string name="grp_route_share">Een route delen</string>
+    <string name="grp_route_stop">Stoppen met delen</string>
+    <string name="grp_route_newer">Er is een nieuwere route</string>
+    <string name="grp_route_consent">De route en de stops die je deelt, zien de andere leden van de groep; ze worden verwijderd wanneer de rit eindigt.</string>
+    <string name="grp_route_none_saved">Open eerst een GPX in Kaart, zodat die bij ‘Mijn routes’ staat.</string>
+    <string name="grp_route_wait">Wacht %1$d s voordat je de route opnieuw wijzigt.</string>
+    <string name="grp_route_failed">De route kon niet worden gedeeld.</string>
+    <string name="grp_route_sent">Route gedeeld met de groep.</string>
+</resources>

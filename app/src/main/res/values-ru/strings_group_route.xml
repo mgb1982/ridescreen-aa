@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Маршрут группы</string>
+    <string name="grp_route_follow">Ехать по этому маршруту</string>
+    <string name="grp_route_share">Поделиться маршрутом</string>
+    <string name="grp_route_stop">Перестать делиться</string>
+    <string name="grp_route_newer">Есть более новый маршрут</string>
+    <string name="grp_route_consent">Маршрут и остановки, которыми ты делишься, видят остальные участники группы; они удаляются по окончании поездки.</string>
+    <string name="grp_route_none_saved">Сначала открой GPX в Карте, чтобы он появился в «Моих маршрутах».</string>
+    <string name="grp_route_wait">Подожди %1$d с, прежде чем снова менять маршрут.</string>
+    <string name="grp_route_failed">Не удалось поделиться маршрутом.</string>
+    <string name="grp_route_sent">Маршрут отправлен группе.</string>
+</resources>

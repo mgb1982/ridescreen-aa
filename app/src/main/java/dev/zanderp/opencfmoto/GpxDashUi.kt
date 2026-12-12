@@ -87,6 +87,9 @@ class GpxDashUi(
                 log("[GPX] parse failed: $err"); null
             }
         }?.let { if (GpxSession.gpxReversed) it.reversed() else it }
+        // A route received from the group has no file: it is followed as it came.
+        val sharedRoute = GpxSession.sharedRoute?.takeIf { mode == GpxSession.Mode.GPX && track == null }
+        if (sharedRoute != null) track = GroupRouteLogic.toTrack(sharedRoute, GpxSession.trackName)
         if (mode == GpxSession.Mode.GPX && track == null) {
             log("[GPX] no track")
             return false
@@ -103,7 +106,7 @@ class GpxDashUi(
             .also { mapSafety = it; it.start() }
         var destArrivedSpoken = false
         var liveMode = mode
-        var liveNav = track?.let { GpxNav(it) }
+        var liveNav = track?.let { GpxNav(it, null, sharedRoute) }
         var liveDest = GpxSession.destination
         /** Distance to dest when nav first got a GPS fix — blocks fake "Arrived" on reopen. */
         var navStartDistM: Double? = null

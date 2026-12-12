@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">A csoport útvonala</string>
+    <string name="grp_route_follow">Ennek az útvonalnak a követése</string>
+    <string name="grp_route_share">Útvonal megosztása</string>
+    <string name="grp_route_stop">Megosztás leállítása</string>
+    <string name="grp_route_newer">Van újabb útvonal</string>
+    <string name="grp_route_consent">A megosztott útvonalat és megállókat a csoport többi tagja látja, és a túra végén törlődnek.</string>
+    <string name="grp_route_none_saved">Előbb nyiss meg egy GPX-et a Térképben, hogy az „Útvonalaim” között legyen.</string>
+    <string name="grp_route_wait">Várj %1$d mp-et, mielőtt újra módosítod az útvonalat.</string>
+    <string name="grp_route_failed">Az útvonalat nem sikerült megosztani.</string>
+    <string name="grp_route_sent">Útvonal megosztva a csoporttal.</string>
+</resources>

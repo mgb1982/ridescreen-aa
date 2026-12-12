@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Percorso del gruppo</string>
+    <string name="grp_route_follow">Segui questo percorso</string>
+    <string name="grp_route_share">Condividi un percorso</string>
+    <string name="grp_route_stop">Smetti di condividere</string>
+    <string name="grp_route_newer">C’è un percorso più recente</string>
+    <string name="grp_route_consent">Il percorso e le soste che condividi sono visti dagli altri membri del gruppo e vengono cancellati alla fine dell’uscita.</string>
+    <string name="grp_route_none_saved">Apri prima un GPX in Mappa per averlo in «I miei percorsi».</string>
+    <string name="grp_route_wait">Aspetta %1$d s prima di cambiare di nuovo il percorso.</string>
+    <string name="grp_route_failed">Non è stato possibile condividere il percorso.</string>
+    <string name="grp_route_sent">Percorso condiviso con il gruppo.</string>
+</resources>

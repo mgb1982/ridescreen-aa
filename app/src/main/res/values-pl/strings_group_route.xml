@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Trasa grupy</string>
+    <string name="grp_route_follow">Jedź tą trasą</string>
+    <string name="grp_route_share">Udostępnij trasę</string>
+    <string name="grp_route_stop">Przestań udostępniać</string>
+    <string name="grp_route_newer">Jest nowsza trasa</string>
+    <string name="grp_route_consent">Trasę i postoje, które udostępniasz, widzą pozostali członkowie grupy; są usuwane po zakończeniu wyjazdu.</string>
+    <string name="grp_route_none_saved">Najpierw otwórz plik GPX w Mapie, aby był w „Moich trasach”.</string>
+    <string name="grp_route_wait">Poczekaj %1$d s, zanim znów zmienisz trasę.</string>
+    <string name="grp_route_failed">Nie udało się udostępnić trasy.</string>
+    <string name="grp_route_sent">Trasa udostępniona grupie.</string>
+</resources>

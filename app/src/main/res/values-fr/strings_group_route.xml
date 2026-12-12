@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Itinéraire du groupe</string>
+    <string name="grp_route_follow">Suivre cet itinéraire</string>
+    <string name="grp_route_share">Partager un itinéraire</string>
+    <string name="grp_route_stop">Arrêter le partage</string>
+    <string name="grp_route_newer">Il y a un itinéraire plus récent</string>
+    <string name="grp_route_consent">L’itinéraire et les arrêts que tu partages sont vus par les autres membres du groupe et supprimés à la fin de la sortie.</string>
+    <string name="grp_route_none_saved">Ouvre d’abord un GPX dans Carte pour l’avoir dans « Mes itinéraires ».</string>
+    <string name="grp_route_wait">Attends %1$d s avant de changer encore l’itinéraire.</string>
+    <string name="grp_route_failed">L’itinéraire n’a pas pu être partagé.</string>
+    <string name="grp_route_sent">Itinéraire partagé avec le groupe.</string>
+</resources>

@@ -28,6 +28,29 @@ object GpxSession {
     @Volatile var gpxReversed: Boolean = false
         private set
 
+    /**
+     * A route received from the group, followed as it came (its line, its stops, its distances): there is no file
+     * behind it. Null for a GPX of the rider's own.
+     */
+    @Volatile var sharedRoute: SharedRoute? = null
+        private set
+    /** Revision of [sharedRoute] in its group, to tell when the group has a newer one. */
+    @Volatile var sharedRev: String? = null
+        private set
+
+    fun prepareShared(route: SharedRoute, rev: String?, displayName: String, overlays: List<MapPlace> = emptyList()) {
+        gpxReversed = false
+        mode = Mode.GPX
+        trackFile = null
+        sharedRoute = route
+        sharedRev = rev
+        trackName = displayName
+        destination = null
+        overlayPlaces = overlays
+        navStartedAtMs = 0L
+        active = true
+    }
+
     @Volatile var trackName: String = ""
         private set
 
@@ -49,6 +72,7 @@ object GpxSession {
         private set
 
     fun prepareFreeRide(overlays: List<MapPlace> = emptyList()) {
+        sharedRoute = null; sharedRev = null
         mode = Mode.FREE_RIDE
         trackFile = null
         trackName = "Free ride"
@@ -60,6 +84,7 @@ object GpxSession {
 
     fun prepareGpx(file: File, displayName: String, overlays: List<MapPlace> = emptyList(), reversed: Boolean = false) {
         gpxReversed = reversed
+        sharedRoute = null; sharedRev = null
         mode = Mode.GPX
         trackFile = file
         trackName = displayName
@@ -70,6 +95,7 @@ object GpxSession {
     }
 
     fun prepareNavTo(place: MapPlace, overlays: List<MapPlace> = emptyList()) {
+        sharedRoute = null; sharedRev = null
         mode = Mode.NAV_TO
         trackFile = null
         trackName = place.name
@@ -80,6 +106,7 @@ object GpxSession {
     }
 
     fun clear() {
+        sharedRoute = null; sharedRev = null
         active = false
         mode = Mode.FREE_RIDE
         trackFile = null

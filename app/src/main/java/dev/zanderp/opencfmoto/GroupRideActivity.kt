@@ -345,6 +345,7 @@ class GroupRideActivity : AppCompatActivity() {
         codeView.text = GroupRideLogic.displayCode(s.code)
         showQr(GroupRideLogic.displayCode(s.code))
         endBtn.visibility = if (GroupRide.isCreator()) View.VISIBLE else View.GONE
+        renderRoute()
         refreshTime()
         val issue = GroupRide.issue
         statusView.apply {
@@ -378,6 +379,125 @@ class GroupRideActivity : AppCompatActivity() {
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    // ---------------------------------------------------------------- the route the group shares
+
+    private var routeBox: LinearLayout? = null
+
+    private fun routeButton(text: Int, action: () -> Unit) = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+        setText(text)
+        setOnClickListener { action() }
+    }
+
+    /**
+     * The route card. A route received is offered, never started by itself; one that changes while it is followed is
+     * shown as newer, and the rider passes to it only by asking.
+     */
+    private fun renderRoute() {
+        val box = routeBox ?: (membersHeader.parent as? LinearLayout)?.let { parent ->
+            LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }.also {
+                parent.addView(it, parent.indexOfChild(membersHeader))
+                routeBox = it
+            }
+        } ?: return
+        box.removeAllViews()
+        if (GroupRide.session == null || !GroupRide.routeSupported) return
+        val route = GroupRide.sharedRoute
+        val creator = GroupRide.isCreator()
+        if (route == null && !creator) return
+        box.addView(TextView(this).apply {
+            setText(R.string.grp_route_title)
+            setTextColor(getColor(R.color.text_primary))
+            textSize = 18f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setPadding(0, dp(8), 0, dp(4))
+        })
+        if (route != null) {
+            val following = GpxSession.active && GpxSession.sharedRoute != null
+            val newer = following && GpxSession.sharedRev != GroupRide.sharedRev
+            box.addView(TextView(this).apply {
+                text = buildString {
+                    route.name?.let { append(it).append("  ·  ") }
+                    append(Fmt.distance(this@GroupRideActivity, route.lenM.toDouble()))
+                    append("  ·  ").append(getString(R.string.gpx_stops_count, route.stops.size))
+                    if (newer) append('\n').append(getString(R.string.grp_route_newer))
+                }
+                setTextColor(getColor(if (newer) R.color.status_busy else R.color.text_secondary))
+                textSize = 14f
+            })
+            if (!following || newer) box.addView(routeButton(R.string.grp_route_follow) { followRoute(route) })
+        }
+        if (creator) {
+            box.addView(routeButton(R.string.grp_route_share) { pickRouteToShare() })
+            if (route != null) box.addView(routeButton(R.string.grp_route_stop) { GroupRide.clearRoute { routeResult(it, sentText = null) } })
+        }
+    }
+
+    /** From where the rider is, not from the start; to the bike when one is saved, else on the phone. */
+    private fun followRoute(route: SharedRoute) {
+        val name = route.name ?: getString(R.string.grp_route_title)
+        GpxSession.prepareShared(route, GroupRide.sharedRev, name)
+        LogBus.log("[GROUP] following the group's route ${GroupRide.sharedRev}")
+        val live = ConnectionState.phase == Phase.STREAMING || ConnectionState.phase == Phase.MIRRORING
+        if (BikeMemory.lastQr(this) == null && !live) {
+            HudViewActivity.startGpxPreview(this)
+        } else {
+            startActivity(
+                Intent(this, MainActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    putExtra(MainActivity.EXTRA_START_GPX, true)
+                    putExtra(MainActivity.EXTRA_GPX_TO_BIKE, true)
+                },
+            )
+        }
+    }
+
+    /** The creator picks one of "My routes"; before the first one of this group, what is sent is said. */
+    private fun pickRouteToShare() {
+        val routes = GpxLibrary.list(this)
+        if (routes.isEmpty()) {
+            android.widget.Toast.makeText(this, R.string.grp_route_none_saved, android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.grp_route_share)
+            .setItems(routes.map { it.name }.toTypedArray()) { _, i ->
+                val e = routes[i]
+                val send = { buildAndShare(e) }
+                if (GroupRide.routeConsentGiven()) send() else MaterialAlertDialogBuilder(this)
+                    .setTitle(e.name)
+                    .setMessage(R.string.grp_route_consent)
+                    .setPositiveButton(R.string.grp_route_share) { _, _ -> GroupRide.giveRouteConsent(); send() }
+                    .setNegativeButton(android.R.string.cancel, null).show()
+            }
+            .setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    private fun buildAndShare(e: GpxLibrary.Entry) {
+        val file = GpxLibrary.file(this, e)
+        kotlin.concurrent.thread(name = "group-route", isDaemon = true) {
+            val route = runCatching {
+                val track = GpxParser.parse(file).let { if (e.reversed) it.reversed() else it }
+                GroupRouteLogic.build(track, GpxNav(track))
+            }.getOrNull()
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (route == null) routeResult(GroupRide.RouteSent.Failed, null)
+                else GroupRide.shareRoute(route) { routeResult(it, getString(R.string.grp_route_sent)) }
+            }
+        }
+    }
+
+    private fun routeResult(r: GroupRide.RouteSent, sentText: String?) {
+        if (isFinishing || isDestroyed) return
+        val text = when (r) {
+            GroupRide.RouteSent.Done -> sentText
+            is GroupRide.RouteSent.Wait -> getString(R.string.grp_route_wait, ((r.ms + 999) / 1000).toInt())
+            else -> getString(R.string.grp_route_failed)
+        }
+        if (text != null) android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show()
+        renderRoute()
+    }
 
     // ---------------------------------------------------------------- my nickname and photo
 
