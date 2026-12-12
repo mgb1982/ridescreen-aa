@@ -24,6 +24,8 @@ object GpxLibrary {
         val addedAtMs: Long,
         /** The rider chose to ride it the other way round. */
         val reversed: Boolean = false,
+        /** A route received from a group, kept exactly as it came (its line, its scale and its stops), not a GPX. */
+        val shared: Boolean = false,
     )
 
     /** At most this many routes; adding one more drops the oldest. */
@@ -31,7 +33,26 @@ object GpxLibrary {
 
     private fun dir(ctx: Context) = File(ctx.filesDir, "routes").apply { mkdirs() }
     private fun index(ctx: Context) = File(dir(ctx), "routes.json")
-    fun file(ctx: Context, e: Entry) = File(dir(ctx), "${e.id}.gpx")
+    fun file(ctx: Context, e: Entry) = File(dir(ctx), if (e.shared) "${e.id}.rt.json" else "${e.id}.gpx")
+
+    /** Keeps a route received from a group as it came, so it can be followed and sent on unchanged. */
+    fun addShared(ctx: Context, route: SharedRoute, fallbackName: String, nowMs: Long = System.currentTimeMillis()): Entry =
+        synchronized(this) {
+            val text = GroupRouteLogic.toJson(route).toString()
+            val md = java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
+            val id = md.take(8).joinToString("") { String.format(java.util.Locale.ROOT, "%02x", it.toInt() and 0xFF) }
+            val entry = Entry(id, route.name ?: fallbackName, route.line.size, route.stops.size, 0, route.lenM.toDouble(), nowMs, false, true)
+            File(dir(ctx), "$id.rt.json").writeText(text)
+            val old = list(ctx)
+            val merged = merge(old, entry)
+            for (gone in old.filter { o -> merged.none { it.id == o.id } }) runCatching { file(ctx, gone).delete() }
+            index(ctx).writeText(toJson(merged))
+            merged.first()
+        }
+
+    /** A route kept with [addShared], as it came; null when the file is gone or no longer valid. */
+    fun shared(ctx: Context, e: Entry): SharedRoute? =
+        if (!e.shared) null else GroupRouteLogic.parse(runCatching { file(ctx, e).readText() }.getOrNull())
 
     fun list(ctx: Context): List<Entry> = synchronized(this) {
         parse(runCatching { index(ctx).readText() }.getOrNull()).filter { file(ctx, it).exists() }
@@ -72,7 +93,7 @@ object GpxLibrary {
     fun toJson(list: List<Entry>): String = JSONArray().apply {
         for (e in list) put(
             JSONObject().put("id", e.id).put("name", e.name).put("points", e.points).put("stops", e.stops)
-                .put("leftOut", e.stopsLeftOut).put("lengthM", e.lengthM).put("addedAt", e.addedAtMs).put("reversed", e.reversed),
+                .put("leftOut", e.stopsLeftOut).put("lengthM", e.lengthM).put("addedAt", e.addedAtMs).put("reversed", e.reversed).put("shared", e.shared),
         )
     }.toString()
 
@@ -85,7 +106,7 @@ object GpxLibrary {
             out.add(
                 Entry(
                     id, o.optString("name").take(120), o.optInt("points"), o.optInt("stops"), o.optInt("leftOut"),
-                    o.optDouble("lengthM", 0.0), o.optLong("addedAt"), o.optBoolean("reversed"),
+                    o.optDouble("lengthM", 0.0), o.optLong("addedAt"), o.optBoolean("reversed"), o.optBoolean("shared"),
                 ),
             )
         }

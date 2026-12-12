@@ -1210,6 +1210,13 @@ class GpxActivity : AppCompatActivity() {
 
     /** A route of "My routes": read again off the main thread, then it is the one in use. */
     private fun openSaved(e: GpxLibrary.Entry) {
+        if (e.shared) {
+            // A route kept from a group is followed as it came: its own line and stops, from where the rider is.
+            val route = GpxLibrary.shared(this, e)
+            if (route == null) Toast.makeText(this, "Invalid route", Toast.LENGTH_LONG).show()
+            else GroupRideActivity.follow(this, route, null)
+            return
+        }
         val file = GpxLibrary.file(this, e)
         progressBar.isVisible = true
         kotlin.concurrent.thread(name = "gpx-open", isDaemon = true) {

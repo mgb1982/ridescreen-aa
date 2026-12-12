@@ -40,6 +40,54 @@ object GroupRouteLogic {
     const val SIMPLIFY_M = 20.0
     private val ID = Regex("^[0-9a-f]{8}(-[2-9]|-[1-9][0-9]{1,2})?$")
 
+    /** What is cut off each end of a route before it is shared: many start or end at the door of who recorded them. */
+    const val TRIM_M = 300.0
+    /** A track shorter than this is shared whole. */
+    const val TRIM_FROM_M = 2_000.0
+
+    /** The route as it goes out, whether its ends were cut, and the names of the stops that were in them. */
+    class ToShare(val route: SharedRoute, val trimmed: Boolean, val stopsLeftOut: List<String>)
+
+    /** The points of a track between [fromM] and [toM] along it; the two new ends are interpolated in degrees. */
+    fun cut(points: List<GpxPoint>, cumM: DoubleArray, fromM: Double, toM: Double): List<GpxPoint> {
+        fun at(metres: Double): GpxPoint {
+            var i = 0
+            while (i < points.size - 2 && cumM[i + 1] <= metres) i++
+            val span = cumM[i + 1] - cumM[i]
+            val t = if (span <= 0.0) 0.0 else ((metres - cumM[i]) / span).coerceIn(0.0, 1.0)
+            val a = points[i]; val z = points[i + 1]
+            return GpxPoint(a.lat + (z.lat - a.lat) * t, a.lon + (z.lon - a.lon) * t)
+        }
+        val out = ArrayList<GpxPoint>()
+        out += at(fromM)
+        for (i in points.indices) if (cumM[i] > fromM && cumM[i] < toM) out += GpxPoint(points[i].lat, points[i].lon)
+        out += at(toM)
+        return out
+    }
+
+    /**
+     * The route a creator shares from one of his own: without its first and last [TRIM_M], nor the stops that are in
+     * them (a stop there would send the very place the cut is meant to keep). A route received from a group is not
+     * built again: it goes on as it came.
+     */
+    fun toShare(track: GpxTrack, nav: GpxNav): ToShare? {
+        val length = nav.totalM
+        if (track.points.size < 2 || length < TRIM_FROM_M) return build(track, nav)?.let { ToShare(it, false, emptyList()) }
+        val points = cut(track.points, nav.cumDistM, TRIM_M, length - TRIM_M)
+        val cutTrack = GpxTrack(track.name, points, emptyList())
+        val cutNav = GpxNav(cutTrack)
+        val base = build(cutTrack, cutNav) ?: return null
+        val whole = GpxStops.metres(length)
+        val (inside, ends) = nav.stops.partition { it.alongM >= TRIM_M && it.alongM <= whole - TRIM_M }
+        val stops = inside.mapNotNull { s ->
+            val off = GpxStops.metres(GpxStops.project(points, cutNav.cumDistM, GpxPoint(s.lat, s.lon)).second)
+            if (off > GpxStops.SHOWN_M) null
+            else SharedStop(s.id, s.name.orEmpty(), RouteCodec.e5(s.lat), RouteCodec.e5(s.lon),
+                (s.alongM - TRIM_M).toInt().coerceIn(0, base.lenM), off.toInt())
+        }.sortedBy { it.alongM }          // stable: stops that tie keep the order they had
+        return ToShare(base.copy(stops = stops), true, ends.map { it.name.orEmpty() })
+    }
+
     /** The route to send, from a track read on this phone. Null when there is nothing to share. */
     fun build(track: GpxTrack, nav: GpxNav): SharedRoute? {
         val pts = track.points
@@ -183,6 +231,69 @@ object GroupRouteLogic {
         r.line.map { GpxPoint(it.first / 1e5, it.second / 1e5) },
         r.stops.map { GpxPoint(it.lat, it.lon, null, it.name.takeIf { n -> n.isNotEmpty() }) },
     )
+
+    const val COUNTS_WITHIN_M = 2_000.0
+    const val COUNTS_UNTIL_M = 2_500.0
+    const val SAME_PASS_M = 30.0
+
+    /** A rider on the line: metres along the full track and metres to the line. */
+    class Place(val along: Double, val off: Double)
+
+    /**
+     * Nearest point of the line to a rider. Where the line passes the same place twice, the passes no more than
+     * [SAME_PASS_M] farther than the nearest are candidates: the one nearest the rider's [previous] along wins, the
+     * first one without it.
+     */
+    fun placeOf(r: SharedRoute, lat: Double, lon: Double, previous: Double? = null): Place? {
+        if (r.line.size < 2 || r.m.size != r.line.size) return null
+        val mLat = 111_320.0
+        val mLon = 111_320.0 * cos(Math.toRadians(lat))
+        val n = r.line.size - 1
+        val off = DoubleArray(n); val along = DoubleArray(n)
+        for (i in 0 until n) {
+            val a = r.line[i]; val b = r.line[i + 1]
+            val bx = (b.second - a.second) / 1e5 * mLon; val by = (b.first - a.first) / 1e5 * mLat
+            val px = (lon - a.second / 1e5) * mLon; val py = (lat - a.first / 1e5) * mLat
+            val len2 = bx * bx + by * by
+            val t = if (len2 <= 0.0) 0.0 else ((px * bx + py * by) / len2).coerceIn(0.0, 1.0)
+            off[i] = hypot(px - t * bx, py - t * by)
+            along[i] = r.m[i] + t * (r.m[i + 1] - r.m[i])
+        }
+        val min = off.min()
+        var best = -1
+        for (i in 0 until n) {
+            if (off[i] > min + SAME_PASS_M) continue
+            if (best < 0) { best = i; if (previous == null) break; continue }
+            if (kotlin.math.abs(along[i] - previous!!) < kotlin.math.abs(along[best] - previous)) best = i
+        }
+        return Place(along[best], off[best])
+    }
+
+    /** What is remembered between two answers of the group: who counts and where each rider was along the route. */
+    data class CommonState(val counting: Set<String> = emptySet(), val along: Map<String, Double> = emptyMap())
+
+    class Rider(val id: String, val lat: Double, val lon: Double)
+
+    /**
+     * The next stop of the whole group: the first one beyond the rider furthest back among those who count. A rider
+     * counts when fresh (the caller passes only those) and nearer than 2 km to the line, and until 2.5 km once he
+     * does. Nobody counting: no stop, never the first one.
+     */
+    fun commonStop(r: SharedRoute, fresh: List<Rider>, state: CommonState): Pair<SharedStop?, CommonState> {
+        val counting = HashSet<String>(); val alongs = HashMap<String, Double>()
+        var rear: Double? = null
+        for (rider in fresh) {
+            val place = placeOf(r, rider.lat, rider.lon, state.along[rider.id]) ?: continue
+            alongs[rider.id] = place.along
+            val counts = place.off < COUNTS_WITHIN_M || (rider.id in state.counting && place.off <= COUNTS_UNTIL_M)
+            if (!counts) continue
+            counting += rider.id
+            if (rear == null || place.along < rear) rear = place.along
+        }
+        val back = rear
+        val stop = if (back == null) null else r.stops.filter { it.alongM > back }.minByOrNull { it.alongM }
+        return stop to CommonState(counting, alongs)
+    }
 
     /** Where a rider at [lat], [lon] is along the full track (m), from the line and [SharedRoute.m]; null with no line. */
     fun alongOf(r: SharedRoute, lat: Double, lon: Double): Double? {

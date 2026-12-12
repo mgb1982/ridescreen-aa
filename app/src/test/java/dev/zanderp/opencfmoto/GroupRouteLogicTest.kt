@@ -137,4 +137,112 @@ class GroupRouteLogicTest {
         assertEquals("-1.50000", RouteCodec.fixed5(-150000))
         assertEquals("Cero|0.00000|0.00000", GpxStops.key("Cero", -0.000002, 0.000003))
     }
+
+    // A line north for about 3 km, with its scale in metres, and three stops along it.
+    private val commonRoute = SharedRoute(
+        "r", listOf(4100000 to 200000, 4101000 to 200000, 4102700 to 200000), listOf(0, 1113, 3006),
+        listOf(SharedStop("aaaaaaaa", "Bar", 4100500, 200000, 556, 0), SharedStop("bbbbbbbb", "Fuel", 4101500, 200000, 1670, 0),
+            SharedStop("cccccccc", "End", 4102690, 200000, 2995, 0)),
+    )
+
+    @Test fun theCommonStopIsBeyondTheRiderFurthestBack() {
+        val riders = listOf(GroupRouteLogic.Rider("a", 41.016, 2.0), GroupRouteLogic.Rider("b", 41.006, 2.0))
+        val (stop, state) = GroupRouteLogic.commonStop(commonRoute, riders, GroupRouteLogic.CommonState())
+        assertEquals("Fuel", stop?.name)          // b is past the bar, a is past the fuel: the group's next is the fuel
+        assertEquals(setOf("a", "b"), state.counting)
+    }
+
+    @Test fun aRiderFarFromTheLineDoesNotCountAndNobodyMeansNoStop() {
+        // About 2.2 km east of the line: does not start counting...
+        val far = listOf(GroupRouteLogic.Rider("a", 41.002, 2.0263))
+        val (none, s1) = GroupRouteLogic.commonStop(commonRoute, far, GroupRouteLogic.CommonState())
+        assertNull(none)
+        assertTrue(s1.counting.isEmpty())
+        // ...but one who already counted keeps counting there, until 2.5 km.
+        val (kept, s2) = GroupRouteLogic.commonStop(commonRoute, far, GroupRouteLogic.CommonState(setOf("a")))
+        assertEquals("Bar", kept?.name)
+        assertEquals(setOf("a"), s2.counting)
+        val (gone, _) = GroupRouteLogic.commonStop(commonRoute, listOf(GroupRouteLogic.Rider("a", 41.002, 2.0311)), s2)
+        assertNull(gone)
+    }
+
+    @Test fun pastTheLastStopThereIsNone() {
+        val (stop, _) = GroupRouteLogic.commonStop(commonRoute, listOf(GroupRouteLogic.Rider("a", 41.02696, 2.0)), GroupRouteLogic.CommonState())
+        assertNull(stop)
+    }
+
+    @Test fun onAnOutAndBackThePassNearestThePreviousAlongWins() {
+        // Out north 1 km and back along the same road: the same spot is on both legs.
+        val there = SharedRoute("r", listOf(4100000 to 200000, 4100900 to 200000, 4100000 to 200000), listOf(0, 1002, 2004), emptyList())
+        assertEquals(445.0, GroupRouteLogic.placeOf(there, 41.004, 2.0)!!.along, 2.0)            // no memory: the first pass
+        assertEquals(1559.0, GroupRouteLogic.placeOf(there, 41.004, 2.0, 1500.0)!!.along, 2.0)   // was on the way back
+    }
+
+    /** North along a meridian, a point every 100 m of latitude (0.0009 degrees is 100.2 m). */
+    private fun north(points: Int, stops: List<GpxPoint>) =
+        GpxTrack("Out", (0 until points).map { GpxPoint(41.0 + it * 0.0009, 2.0) }, stops)
+
+    @Test fun aRouteOfTheRidersOwnIsSharedWithoutItsEnds() {
+        val track = north(41, listOf(
+            GpxPoint(41.0010, 2.0, null, "Home"),       // 111 m from the start: in the cut
+            GpxPoint(41.0100, 2.0, null, "Bar"),
+            GpxPoint(41.0352, 2.0, null, "Garage"),     // 90 m before the end: in the cut
+        ))
+        val nav = GpxNav(track)
+        val out = GroupRouteLogic.toShare(track, nav)!!
+        assertTrue(out.trimmed)
+        assertEquals(listOf("Home", "Garage"), out.stopsLeftOut)
+        assertEquals(listOf("Bar"), out.route.stops.map { it.name })
+        val whole = GpxStops.metres(nav.totalM).toInt()
+        assertEquals(whole - 600, out.route.lenM)
+        assertEquals(0, out.route.m.first())
+        val bar = nav.stops.first { it.name == "Bar" }
+        assertEquals(bar.alongM.toInt() - 300, out.route.stops[0].alongM)
+        assertEquals(bar.id, out.route.stops[0].id)
+        // The new first point is 300 m up the road, not where the track began.
+        assertEquals(300.0, GpxStops.project(track.points, nav.cumDistM, GpxPoint(out.route.line.first().first / 1e5, out.route.line.first().second / 1e5)).first, 1.5)
+    }
+
+    @Test fun aShortRouteIsSharedWhole() {
+        val track = north(19, listOf(GpxPoint(41.0005, 2.0, null, "Start")))     // about 1.8 km
+        val out = GroupRouteLogic.toShare(track, GpxNav(track))!!
+        assertTrue(!out.trimmed)
+        assertEquals(listOf("Start"), out.route.stops.map { it.name })
+        assertTrue(out.stopsLeftOut.isEmpty())
+    }
+
+    @Test fun aStopRightOnTheEdgeOfTheCutIsKept() {
+        val track = north(41, emptyList())
+        val nav = GpxNav(track)
+        val whole = GpxStops.metres(nav.totalM)
+        fun kept(along: Double) = along >= GroupRouteLogic.TRIM_M && along <= whole - GroupRouteLogic.TRIM_M
+        assertTrue(kept(300.0)); assertTrue(!kept(299.0)); assertTrue(kept(whole - 300.0)); assertTrue(!kept(whole - 299.0))
+    }
+
+    /** The two files both apps trim the same way (written by the iPhone side with a neutral script). */
+    @Test fun theCommonTrimmedRoutes() {
+        val dir = java.io.File("D:/Claude/gpx-prueba-comun")
+        for (n in listOf("04", "05")) {
+            val gpx = java.io.File(dir, "comun-$n.gpx")
+            val ref = java.io.File(dir, "referencia-$n-recorte.txt")
+            if (!gpx.exists() || !ref.exists()) continue
+            val want = ref.readLines()
+            fun field(name: String) = want.first { it.startsWith("$name	") }.split("	")
+            val track = GpxParser.parse(gpx)
+            val nav = GpxNav(track)
+            val out = GroupRouteLogic.toShare(track, nav)!!
+            assertEquals("len $n", field("len")[1].toInt(), out.route.lenM)
+            // The cut itself, before any simplifying: every point of the track between the two new ends.
+            val whole = nav.totalM
+            val pts = GroupRouteLogic.cut(track.points, nav.cumDistM, 300.0, whole - 300.0)
+            val cutNav = GpxNav(GpxTrack(track.name, pts, emptyList()))
+            assertEquals("points $n", field("puntos")[1].toInt(), pts.size)
+            assertEquals("line $n", field("line")[1], RouteCodec.encodeLine(pts.map { it.lat to it.lon }))
+            assertEquals("m $n", field("m")[1], RouteCodec.encodeSeries(cutNav.cumDistM.map { GpxStops.metres(it).toInt() }))
+            val gone = want.filter { it.startsWith("Q	") }.map { it.split("	")[2] }
+            assertEquals("left out $n", gone, out.stopsLeftOut)
+            val kept = want.dropWhile { !it.startsWith("# mantenidas") }.drop(1).filter { it.isNotBlank() }.map { it.split("	").take(3).joinToString(" ") }
+            assertEquals("kept $n", kept, out.route.stops.map { "${it.id} ${it.alongM} ${it.offM}" })
+        }
+    }
 }

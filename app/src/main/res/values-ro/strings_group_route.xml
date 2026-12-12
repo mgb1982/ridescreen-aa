@@ -10,4 +10,10 @@
     <string name="grp_route_wait">Așteaptă %1$d s înainte de a schimba din nou traseul.</string>
     <string name="grp_route_failed">Traseul nu a putut fi partajat.</string>
     <string name="grp_route_sent">Traseu partajat cu grupul.</string>
+    <string name="grp_route_keep">Salvează în Traseele mele</string>
+    <string name="grp_route_kept">Salvat în Traseele mele.</string>
+    <string name="grp_route_common_stop">Următoarea oprire a grupului: %1$s</string>
+    <string name="grp_route_common_stop_at">Următoarea oprire a grupului: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Se trimite fără primii și ultimii 300 m.</string>
+    <string name="grp_route_trim_stops">Se trimite fără primii și ultimii 300 m și fără cele %1$d opriri aflate acolo.</string>
 </resources>

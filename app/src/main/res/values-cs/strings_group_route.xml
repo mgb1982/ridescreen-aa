@@ -10,4 +10,10 @@
     <string name="grp_route_wait">Počkej %1$d s, než trasu znovu změníš.</string>
     <string name="grp_route_failed">Trasu se nepodařilo sdílet.</string>
     <string name="grp_route_sent">Trasa sdílena se skupinou.</string>
+    <string name="grp_route_keep">Uložit do Mých tras</string>
+    <string name="grp_route_kept">Uloženo do Mých tras.</string>
+    <string name="grp_route_common_stop">Další zastávka skupiny: %1$s</string>
+    <string name="grp_route_common_stop_at">Další zastávka skupiny: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Odesílá se bez prvních a posledních 300 m.</string>
+    <string name="grp_route_trim_stops">Odesílá se bez prvních a posledních 300 m a bez %1$d zastávek v nich.</string>
 </resources>
