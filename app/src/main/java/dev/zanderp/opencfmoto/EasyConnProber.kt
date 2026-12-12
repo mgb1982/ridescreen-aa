@@ -1283,8 +1283,13 @@ class EasyConnProber(
      * CAR_CTRL, which left CAR_DATA silent and produced the "7s after 0x104a0" flap.
      *
      * One sender thread per socket. Writes go through [PxcFrame.write]'s `synchronized(out)`, so
-     * they interleave safely with the read loop's acks. Harmless on bikes that ignore or ack
-     * 0x70000001.
+     * they interleave safely with the read loop's acks.
+     *
+     * Only for dashes that stay silent: once the dash sends a heartbeat of its own on this socket
+     * ([PxcHandshake.dashHeartbeats]) we stop and just answer, as Carbit Ride does. The Voge 37504
+     * (Wi-Fi capture, 11 Dec 2026) heartbeats CAR_CTRL every second and never answers ours there, and
+     * its clock only keeps the phone's time with no heartbeat of ours on CAR_DATA either
+     * ([PxcHandshake.noDataHeartbeat]).
      */
     private fun startCtrlHeartbeat(sock: Socket, label: String) {
         val t = thread(name = "ec-pxc-hb-$label", isDaemon = true) {
@@ -1293,9 +1298,22 @@ class EasyConnProber(
                 log("[hb] $label: no stream: ${e.message}"); return@thread
             }
             var beats = 0
+            var quiet = false
             while (running && !sock.isClosed) {
                 try { Thread.sleep(PXC_HEARTBEAT_INTERVAL_MS) } catch (_: InterruptedException) { break }
                 if (!running || sock.isClosed) break
+                if (label.contains("CAR_DATA") && handshake.noDataHeartbeat()) {
+                    if (!quiet) { quiet = true; log("[CLOCK] Voge: no 0x70000000 of ours on PXC $label") }
+                    continue
+                }
+                if (handshake.dashHeartbeats(sock)) {
+                    if (!quiet) {
+                        quiet = true
+                        log("[hb] dash heartbeats PXC $label itself → answering only, no 0x70000000 of ours " +
+                            "(sent so far: $beats)")
+                    }
+                    continue
+                }
                 try {
                     PxcFrame(PxcFrame.CMD_HEARTBEAT, ByteArray(0)).write(out)
                     beats++
@@ -1306,6 +1324,7 @@ class EasyConnProber(
                     log("[hb] PXC $label heartbeat send failed: ${e.message}"); break
                 }
             }
+            handshake.forgetHeartbeatSocket(sock)
         }
         ctrlHeartbeatThreads.add(t)
     }
