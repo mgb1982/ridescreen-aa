@@ -137,4 +137,44 @@ class GroupRouteLogicTest {
         assertEquals("-1.50000", RouteCodec.fixed5(-150000))
         assertEquals("Cero|0.00000|0.00000", GpxStops.key("Cero", -0.000002, 0.000003))
     }
+
+    // A line north for about 3 km, with its scale in metres, and three stops along it.
+    private val commonRoute = SharedRoute(
+        "r", listOf(4100000 to 200000, 4101000 to 200000, 4102700 to 200000), listOf(0, 1113, 3006),
+        listOf(SharedStop("aaaaaaaa", "Bar", 4100500, 200000, 556, 0), SharedStop("bbbbbbbb", "Fuel", 4101500, 200000, 1670, 0),
+            SharedStop("cccccccc", "End", 4102690, 200000, 2995, 0)),
+    )
+
+    @Test fun theCommonStopIsBeyondTheRiderFurthestBack() {
+        val riders = listOf(GroupRouteLogic.Rider("a", 41.016, 2.0), GroupRouteLogic.Rider("b", 41.006, 2.0))
+        val (stop, state) = GroupRouteLogic.commonStop(commonRoute, riders, GroupRouteLogic.CommonState())
+        assertEquals("Fuel", stop?.name)          // b is past the bar, a is past the fuel: the group's next is the fuel
+        assertEquals(setOf("a", "b"), state.counting)
+    }
+
+    @Test fun aRiderFarFromTheLineDoesNotCountAndNobodyMeansNoStop() {
+        // About 2.2 km east of the line: does not start counting...
+        val far = listOf(GroupRouteLogic.Rider("a", 41.002, 2.0263))
+        val (none, s1) = GroupRouteLogic.commonStop(commonRoute, far, GroupRouteLogic.CommonState())
+        assertNull(none)
+        assertTrue(s1.counting.isEmpty())
+        // ...but one who already counted keeps counting there, until 2.5 km.
+        val (kept, s2) = GroupRouteLogic.commonStop(commonRoute, far, GroupRouteLogic.CommonState(setOf("a")))
+        assertEquals("Bar", kept?.name)
+        assertEquals(setOf("a"), s2.counting)
+        val (gone, _) = GroupRouteLogic.commonStop(commonRoute, listOf(GroupRouteLogic.Rider("a", 41.002, 2.0311)), s2)
+        assertNull(gone)
+    }
+
+    @Test fun pastTheLastStopThereIsNone() {
+        val (stop, _) = GroupRouteLogic.commonStop(commonRoute, listOf(GroupRouteLogic.Rider("a", 41.02696, 2.0)), GroupRouteLogic.CommonState())
+        assertNull(stop)
+    }
+
+    @Test fun onAnOutAndBackThePassNearestThePreviousAlongWins() {
+        // Out north 1 km and back along the same road: the same spot is on both legs.
+        val there = SharedRoute("r", listOf(4100000 to 200000, 4100900 to 200000, 4100000 to 200000), listOf(0, 1002, 2004), emptyList())
+        assertEquals(445.0, GroupRouteLogic.placeOf(there, 41.004, 2.0)!!.along, 2.0)            // no memory: the first pass
+        assertEquals(1559.0, GroupRouteLogic.placeOf(there, 41.004, 2.0, 1500.0)!!.along, 2.0)   // was on the way back
+    }
 }

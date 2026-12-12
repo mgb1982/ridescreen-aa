@@ -10,4 +10,8 @@
     <string name="grp_route_wait">Περίμενε %1$d δ. πριν αλλάξεις ξανά τη διαδρομή.</string>
     <string name="grp_route_failed">Δεν ήταν δυνατή η κοινοποίηση της διαδρομής.</string>
     <string name="grp_route_sent">Η διαδρομή κοινοποιήθηκε στην ομάδα.</string>
+    <string name="grp_route_keep">Αποθήκευση στις Διαδρομές μου</string>
+    <string name="grp_route_kept">Αποθηκεύτηκε στις Διαδρομές μου.</string>
+    <string name="grp_route_common_stop">Επόμενη στάση της ομάδας: %1$s</string>
+    <string name="grp_route_common_stop_at">Επόμενη στάση της ομάδας: %1$s · %2$s</string>
 </resources>

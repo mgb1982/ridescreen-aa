@@ -10,4 +10,8 @@
     <string name="grp_route_wait">Várj %1$d mp-et, mielőtt újra módosítod az útvonalat.</string>
     <string name="grp_route_failed">Az útvonalat nem sikerült megosztani.</string>
     <string name="grp_route_sent">Útvonal megosztva a csoporttal.</string>
+    <string name="grp_route_keep">Mentés a Saját útvonalak közé</string>
+    <string name="grp_route_kept">Mentve a Saját útvonalak közé.</string>
+    <string name="grp_route_common_stop">A csoport következő megállója: %1$s</string>
+    <string name="grp_route_common_stop_at">A csoport következő megállója: %1$s · %2$s</string>
 </resources>

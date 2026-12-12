@@ -10,4 +10,8 @@
     <string name="grp_route_wait">Poczekaj %1$d s, zanim znów zmienisz trasę.</string>
     <string name="grp_route_failed">Nie udało się udostępnić trasy.</string>
     <string name="grp_route_sent">Trasa udostępniona grupie.</string>
+    <string name="grp_route_keep">Zapisz w Moich trasach</string>
+    <string name="grp_route_kept">Zapisano w Moich trasach.</string>
+    <string name="grp_route_common_stop">Następny postój grupy: %1$s</string>
+    <string name="grp_route_common_stop_at">Następny postój grupy: %1$s · %2$s</string>
 </resources>

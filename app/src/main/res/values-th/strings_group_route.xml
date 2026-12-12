@@ -10,4 +10,8 @@
     <string name="grp_route_wait">รอ %1$d วินาทีก่อนเปลี่ยนเส้นทางอีกครั้ง</string>
     <string name="grp_route_failed">ไม่สามารถแชร์เส้นทางได้</string>
     <string name="grp_route_sent">แชร์เส้นทางกับกลุ่มแล้ว</string>
+    <string name="grp_route_keep">บันทึกในเส้นทางของฉัน</string>
+    <string name="grp_route_kept">บันทึกในเส้นทางของฉันแล้ว</string>
+    <string name="grp_route_common_stop">จุดแวะถัดไปของกลุ่ม: %1$s</string>
+    <string name="grp_route_common_stop_at">จุดแวะถัดไปของกลุ่ม: %1$s · %2$s</string>
 </resources>

@@ -184,6 +184,69 @@ object GroupRouteLogic {
         r.stops.map { GpxPoint(it.lat, it.lon, null, it.name.takeIf { n -> n.isNotEmpty() }) },
     )
 
+    const val COUNTS_WITHIN_M = 2_000.0
+    const val COUNTS_UNTIL_M = 2_500.0
+    const val SAME_PASS_M = 30.0
+
+    /** A rider on the line: metres along the full track and metres to the line. */
+    class Place(val along: Double, val off: Double)
+
+    /**
+     * Nearest point of the line to a rider. Where the line passes the same place twice, the passes no more than
+     * [SAME_PASS_M] farther than the nearest are candidates: the one nearest the rider's [previous] along wins, the
+     * first one without it.
+     */
+    fun placeOf(r: SharedRoute, lat: Double, lon: Double, previous: Double? = null): Place? {
+        if (r.line.size < 2 || r.m.size != r.line.size) return null
+        val mLat = 111_320.0
+        val mLon = 111_320.0 * cos(Math.toRadians(lat))
+        val n = r.line.size - 1
+        val off = DoubleArray(n); val along = DoubleArray(n)
+        for (i in 0 until n) {
+            val a = r.line[i]; val b = r.line[i + 1]
+            val bx = (b.second - a.second) / 1e5 * mLon; val by = (b.first - a.first) / 1e5 * mLat
+            val px = (lon - a.second / 1e5) * mLon; val py = (lat - a.first / 1e5) * mLat
+            val len2 = bx * bx + by * by
+            val t = if (len2 <= 0.0) 0.0 else ((px * bx + py * by) / len2).coerceIn(0.0, 1.0)
+            off[i] = hypot(px - t * bx, py - t * by)
+            along[i] = r.m[i] + t * (r.m[i + 1] - r.m[i])
+        }
+        val min = off.min()
+        var best = -1
+        for (i in 0 until n) {
+            if (off[i] > min + SAME_PASS_M) continue
+            if (best < 0) { best = i; if (previous == null) break; continue }
+            if (kotlin.math.abs(along[i] - previous!!) < kotlin.math.abs(along[best] - previous)) best = i
+        }
+        return Place(along[best], off[best])
+    }
+
+    /** What is remembered between two answers of the group: who counts and where each rider was along the route. */
+    data class CommonState(val counting: Set<String> = emptySet(), val along: Map<String, Double> = emptyMap())
+
+    class Rider(val id: String, val lat: Double, val lon: Double)
+
+    /**
+     * The next stop of the whole group: the first one beyond the rider furthest back among those who count. A rider
+     * counts when fresh (the caller passes only those) and nearer than 2 km to the line, and until 2.5 km once he
+     * does. Nobody counting: no stop, never the first one.
+     */
+    fun commonStop(r: SharedRoute, fresh: List<Rider>, state: CommonState): Pair<SharedStop?, CommonState> {
+        val counting = HashSet<String>(); val alongs = HashMap<String, Double>()
+        var rear: Double? = null
+        for (rider in fresh) {
+            val place = placeOf(r, rider.lat, rider.lon, state.along[rider.id]) ?: continue
+            alongs[rider.id] = place.along
+            val counts = place.off < COUNTS_WITHIN_M || (rider.id in state.counting && place.off <= COUNTS_UNTIL_M)
+            if (!counts) continue
+            counting += rider.id
+            if (rear == null || place.along < rear) rear = place.along
+        }
+        val back = rear
+        val stop = if (back == null) null else r.stops.filter { it.alongM > back }.minByOrNull { it.alongM }
+        return stop to CommonState(counting, alongs)
+    }
+
     /** Where a rider at [lat], [lon] is along the full track (m), from the line and [SharedRoute.m]; null with no line. */
     fun alongOf(r: SharedRoute, lat: Double, lon: Double): Double? {
         if (r.line.size < 2) return null

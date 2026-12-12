@@ -10,4 +10,8 @@
     <string name="grp_route_wait">Wait %1$d s before changing the route again.</string>
     <string name="grp_route_failed">The route could not be shared.</string>
     <string name="grp_route_sent">Route shared with the group.</string>
+    <string name="grp_route_keep">Save to My routes</string>
+    <string name="grp_route_kept">Saved to My routes.</string>
+    <string name="grp_route_common_stop">Next stop of the group: %1$s</string>
+    <string name="grp_route_common_stop_at">Next stop of the group: %1$s · %2$s</string>
 </resources>

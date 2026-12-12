@@ -10,4 +10,8 @@
     <string name="grp_route_wait">Warte %1$d s, bevor du die Route erneut änderst.</string>
     <string name="grp_route_failed">Die Route konnte nicht geteilt werden.</string>
     <string name="grp_route_sent">Route mit der Gruppe geteilt.</string>
+    <string name="grp_route_keep">In Meine Routen speichern</string>
+    <string name="grp_route_kept">In Meine Routen gespeichert.</string>
+    <string name="grp_route_common_stop">Nächster Halt der Gruppe: %1$s</string>
+    <string name="grp_route_common_stop_at">Nächster Halt der Gruppe: %1$s · %2$s</string>
 </resources>

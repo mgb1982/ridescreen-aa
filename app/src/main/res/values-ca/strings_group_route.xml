@@ -10,4 +10,8 @@
     <string name="grp_route_wait">Espera %1$d s per tornar a canviar la ruta.</string>
     <string name="grp_route_failed">No s’ha pogut compartir la ruta.</string>
     <string name="grp_route_sent">Ruta compartida amb el grup.</string>
+    <string name="grp_route_keep">Desa a Les meves rutes</string>
+    <string name="grp_route_kept">Desada a Les meves rutes.</string>
+    <string name="grp_route_common_stop">Propera parada del grup: %1$s</string>
+    <string name="grp_route_common_stop_at">Propera parada del grup: %1$s · %2$s</string>
 </resources>

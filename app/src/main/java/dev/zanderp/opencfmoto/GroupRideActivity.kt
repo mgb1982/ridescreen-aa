@@ -42,6 +42,25 @@ class GroupRideActivity : AppCompatActivity() {
     companion object {
         fun start(ctx: Context) = ctx.startActivity(Intent(ctx, GroupRideActivity::class.java))
         private const val ROWS_EVERY_MS = 5_000L
+
+        /** From where the rider is, not from the start; to the bike when one is saved, else on the phone. */
+        fun follow(a: android.app.Activity, route: SharedRoute, rev: String?) {
+            val name = route.name ?: a.getString(R.string.grp_route_title)
+            GpxSession.prepareShared(route, rev, name)
+            LogBus.log("[GROUP] following a shared route $rev")
+            val live = ConnectionState.phase == Phase.STREAMING || ConnectionState.phase == Phase.MIRRORING
+            if (BikeMemory.lastQr(a) == null && !live) {
+                HudViewActivity.startGpxPreview(a)
+            } else {
+                a.startActivity(
+                    Intent(a, MainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        putExtra(MainActivity.EXTRA_START_GPX, true)
+                        putExtra(MainActivity.EXTRA_GPX_TO_BIKE, true)
+                    },
+                )
+            }
+        }
     }
 
     /** Lets the map take the finger inside the scroll view. */
@@ -421,11 +440,16 @@ class GroupRideActivity : AppCompatActivity() {
                     append(Fmt.distance(this@GroupRideActivity, route.lenM.toDouble()))
                     append("  ·  ").append(getString(R.string.gpx_stops_count, route.stops.size))
                     if (newer) append('\n').append(getString(R.string.grp_route_newer))
+                    commonStopText(route)?.let { append('\n').append(it) }
                 }
                 setTextColor(getColor(if (newer) R.color.status_busy else R.color.text_secondary))
                 textSize = 14f
             })
             if (!following || newer) box.addView(routeButton(R.string.grp_route_follow) { followRoute(route) })
+            if (!creator) box.addView(routeButton(R.string.grp_route_keep) {
+                val kept = runCatching { GpxLibrary.addShared(this, route, getString(R.string.grp_route_title)) }.getOrNull()
+                android.widget.Toast.makeText(this, if (kept != null) R.string.grp_route_kept else R.string.grp_route_failed, android.widget.Toast.LENGTH_LONG).show()
+            })
         }
         if (creator) {
             box.addView(routeButton(R.string.grp_route_share) { pickRouteToShare() })
@@ -433,23 +457,23 @@ class GroupRideActivity : AppCompatActivity() {
         }
     }
 
-    /** From where the rider is, not from the start; to the bike when one is saved, else on the phone. */
-    private fun followRoute(route: SharedRoute) {
-        val name = route.name ?: getString(R.string.grp_route_title)
-        GpxSession.prepareShared(route, GroupRide.sharedRev, name)
-        LogBus.log("[GROUP] following the group's route ${GroupRide.sharedRev}")
-        val live = ConnectionState.phase == Phase.STREAMING || ConnectionState.phase == Phase.MIRRORING
-        if (BikeMemory.lastQr(this) == null && !live) {
-            HudViewActivity.startGpxPreview(this)
-        } else {
-            startActivity(
-                Intent(this, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    putExtra(MainActivity.EXTRA_START_GPX, true)
-                    putExtra(MainActivity.EXTRA_GPX_TO_BIKE, true)
-                },
-            )
-        }
+    private fun followRoute(route: SharedRoute) = follow(this, route, GroupRide.sharedRev)
+
+    private var commonState = GroupRouteLogic.CommonState()
+
+    /** "Next stop of the group: name, distance" for the route card, or null when nobody counts or none is left. */
+    private fun commonStopText(route: SharedRoute): String? {
+        val fresh = GroupRide.members.filter {
+            it.state != GroupMemberState.LOST && it.state != GroupMemberState.LEFT && it.lat != null && it.lon != null
+        }.map { GroupRouteLogic.Rider(it.id, it.lat!!, it.lon!!) }
+        val (stop, next) = GroupRouteLogic.commonStop(route, fresh, commonState)
+        commonState = next
+        stop ?: return null
+        val name = stop.name.ifEmpty { "—" }
+        val mine = GroupRide.you?.let { next.along[it] }?.takeIf { GroupRide.you in next.counting }
+        val ahead = mine?.let { stop.alongM - it }?.takeIf { it > 0 }
+        return if (ahead == null) getString(R.string.grp_route_common_stop, name)
+        else getString(R.string.grp_route_common_stop_at, name, Fmt.distance(this, ahead))
     }
 
     /** The creator picks one of "My routes"; before the first one of this group, what is sent is said. */
@@ -476,7 +500,7 @@ class GroupRideActivity : AppCompatActivity() {
     private fun buildAndShare(e: GpxLibrary.Entry) {
         val file = GpxLibrary.file(this, e)
         kotlin.concurrent.thread(name = "group-route", isDaemon = true) {
-            val route = runCatching {
+            val route = if (e.shared) GpxLibrary.shared(this, e) else runCatching {   // a received route goes on as it came
                 val track = GpxParser.parse(file).let { if (e.reversed) it.reversed() else it }
                 GroupRouteLogic.build(track, GpxNav(track))
             }.getOrNull()
