@@ -291,4 +291,40 @@ class SectionEntriesTest {
         repeat(20) { lat -= 0.00018; if (at(lat, 180.0) == null) closed = true }   // 400 m back along the line
         assertTrue(closed)
     }
+
+    @Test fun theRondaExitOfTheRc8RideClosesTheSection() {
+        // The real line of the section (catalogue of 12 Dec 2026, first entry) and the exit the rc8 ride took.
+        val path = OsmSpeedCameraProvider.sectionPath("}en{Fq_`L_ThL{a@pLk`@fJkg@hJmEM}I_B")
+        val section = SpeedSection(18345478, 60.0, 41.365594, 2.1351254, 41.3891146, 2.1277738, path)
+        fun closesAt(estimatedExit: Boolean): Int {
+            val t = SpeedSectionTracker()
+            var now = 0.0
+            fun at(p: SafetyPoint, heading: Double, est: Boolean) = t.update(p, heading, 60.0, listOf(section), now.also { now += 1.0 }, null, est)
+            // Along the line to 1,890 m, a fix every 10 m.
+            var here = path.first()
+            var done = 0.0
+            assertTrue(at(here, SpeedCameraLogic.bearingDegrees(path[0], path[1]), false) != null)
+            var seg = 0
+            while (done < 1890.0 && seg < path.size - 1) {
+                val to = path[seg + 1]
+                val left = PlanarGeo.distance(here, to)
+                if (left <= 10.0) { seg++; continue }
+                val f = 10.0 / left
+                here = SafetyPoint(here.latitude + (to.latitude - here.latitude) * f, here.longitude + (to.longitude - here.longitude) * f)
+                done += 10.0
+                assertTrue("inside at ${done.toInt()} m", at(here, SpeedCameraLogic.bearingDegrees(here, to), false) != null)
+            }
+            // Straight for the exit, a fix every 12 m.
+            val exit = SafetyPoint(41.3809, 2.1228)
+            for (n in 1..40) {
+                val left = PlanarGeo.distance(here, exit)
+                val f = 12.0 / left
+                here = SafetyPoint(here.latitude + (exit.latitude - here.latitude) * f, here.longitude + (exit.longitude - here.longitude) * f)
+                if (at(here, SpeedCameraLogic.bearingDegrees(here, exit), estimatedExit) == null) return n
+            }
+            return -1
+        }
+        assertEquals(21, closesAt(false))
+        assertEquals(-1, closesAt(true))      // every fix of the exit estimated: it proves nothing
+    }
 }
