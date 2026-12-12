@@ -26,9 +26,11 @@ data class PxcFrame(val cmd: Int, val payload: ByteArray) {
         header.putInt(4, totalLen)
         header.putInt(8, cmd xor totalLen)
         // bytes 12..15 left at zero
+        // One write, like Carbit's CmdBaseHead (BufferedOutputStream): header and body leave in the same
+        // TCP segment. Two writes on a raw socket (Nagle on) could split them (Voge clock, 10 Dec 2026).
+        val frame = if (payload.isEmpty()) header.array() else header.array() + payload
         synchronized(out) {
-            out.write(header.array())
-            if (payload.isNotEmpty()) out.write(payload)
+            out.write(frame)
             out.flush()
         }
     }
