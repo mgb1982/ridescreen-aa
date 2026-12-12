@@ -8,9 +8,12 @@
 //   POST /v2/grp/<code>/end      Bearer, creator only
 //   POST /v2/grp/<code>/me       Bearer; {display?, av?}       -> {id, n, av}      (own nickname / photo)
 //   POST /v2/grp/<code>/av       Bearer; {id}                  -> {id, rev, av}    (a member's photo)
+//   POST /v2/grp/<code>/route    Bearer, creator; the route    -> {rt, points, stops}
+//   POST /v2/grp/<code>/route-clear | route-get   (docs/GROUP-RIDES.md, "Shared route")
 
 import { MAX_BODY, MAX_BODY_ME, checkProto, normalizeCode, generateCode, bearer, sha } from "./core.js";
 import { gjson, CORS } from "./http.js";
+import { ROUTE_MAX_BODY } from "./route.js";
 
 export async function handleGrp(request, env, url) {
   try {
@@ -34,17 +37,18 @@ async function route(request, env, url) {
   if (request.method !== "POST") return gjson({ error: "method" }, 405);
   if (!env.GROUPS) return gjson({ error: "unavailable" }, 503);
 
-  const kind = codeIn === undefined ? "create" : ["join", "pos", "leave", "end", "me", "av"].includes(op) ? op : null;
+  const kind = codeIn === undefined ? "create" : ["join", "pos", "leave", "end", "me", "av", "route", "route-clear", "route-get"].includes(op) ? op : null;
   if (!kind) return gjson({ error: "not_found" }, 404);
 
-  const text = await readCapped(request, kind === "me" ? MAX_BODY_ME : MAX_BODY);
+  const text = await readCapped(request, kind === "me" ? MAX_BODY_ME : kind === "route" ? ROUTE_MAX_BODY : MAX_BODY);
   if (text === null) return gjson({ error: "too_large" }, 413);
   let body = {};
   if (text.trim()) {
     try { body = JSON.parse(text); } catch { return gjson({ error: "bad_json" }, 400); }
     if (!body || typeof body !== "object" || Array.isArray(body)) return gjson({ error: "bad_json" }, 400);
   }
-  const payload = JSON.stringify(pick(body)); // only the known fields go on: no nested junk reaches the group object
+  // the route is validated field by field in the group object (only known fields are kept); the text goes on as it came
+  const payload = kind === "route" ? text : JSON.stringify(pick(body)); // only the known fields go on: no nested junk reaches the group object
 
   if (kind === "create") return create(env, request, payload);
 

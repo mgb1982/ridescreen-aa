@@ -25,7 +25,7 @@ export const AV_MAX_B64 = 8000; // about 6 KB of JPEG: a 96 px face
 export const MAX_BODY_ME = AV_MAX_B64 + 512;
 export const ME_MIN_GAP_MS = 5_000; // at most one profile change per rider in this time (each one is a storage write)
 export const ME_MAX_PER_GROUP = 100; // profile changes in a group's whole life (each is 3 rows written)
-export const CAPS = ["me", "av"]; // sent with every /pos answer: what this server can do beyond phase 1
+export const CAPS = ["me", "av", "rt"]; // sent with every /pos answer: what this server can do beyond phase 1
 export const MAX_JOINS = 60; // joins per group in its whole life (join/leave loops would burn the free write quota)
 export const KEEP_ALIVE_MS = 60_000; // keep the object out of hibernation this long after the last request (positions live in memory)
 

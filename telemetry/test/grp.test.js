@@ -7,6 +7,7 @@ import * as core from "../src/grp/core.js";
 import { FakeNamespace, fakeDb, fakeInstallsDb } from "./mock.js";
 import * as dashes from "../src/dashes.js";
 import { webhookSecret } from "../src/index.js";
+import * as rt from "../src/grp/route.js";
 
 const T0 = Date.UTC(2026, 11, 7, 10, 0, 0);
 const BASE = "https://t.example";
@@ -714,7 +715,7 @@ test("profile: a rider changes its own nickname and photo; the others see the re
   const w = mk();
   const { code, riders: [a, b] } = await ride(w, 2);
   const first = await pos(w, code, a);
-  eq(first.json.caps, ["me", "av"], "the server says what it can do");
+  eq(first.json.caps, ["me", "av", "rt"], "the server says what it can do");
   eq(first.json.members.map((m) => m.av), [null, null]);
   const me = await w.call(`/v2/grp/${code}/me`, { token: b.token, body: { display: "  Berta<b> ", av: JPG } });
   eq([me.status, me.json.n, typeof me.json.av, me.json.av.length], [200, "Bertab", "string", 8]);
@@ -907,11 +908,341 @@ test("every route of the combined worker still answers (a vanished route would b
   } finally { globalThis.fetch = realFetch; }
 });
 
+// ------------------------------------------------------------------ shared route
+const NOTES = [];
+const stepsOf = (i) => [40 + (i % 7), 60 + (i % 5)];
+function mkRoute({ n = 50, stops = 3, name = "Ruta de prueba", nameLen = 12 } = {}) {
+  const pts = [];
+  let la = 4138879, lo = 215899;
+  for (let i = 0; i < n; i++) { pts.push([la, lo]); const [a, b] = stepsOf(i); la += a; lo += b; }
+  const m = [0];
+  for (let i = 1; i < n; i++) m.push(m[i - 1] + Math.round(rt.chord(pts[i - 1], pts[i]) * 1.02) + 1);
+  const len = m[n - 1];
+  const list = [];
+  for (let k = 0; k < stops; k++) {
+    const at = pts[Math.floor(((k + 1) * (n - 1)) / (stops + 1))];
+    list.push({ id: (k + 1).toString(16).padStart(8, "0"), n: ("Parada " + k).padEnd(nameLen, "x").slice(0, nameLen), lat: at[0] + 3, lon: at[1] - 2, along: Math.floor((len * (k + 1)) / (stops + 1)), off: Math.min(2000, k * 3) });
+  }
+  return { name, len, line: rt.encodePolyline(pts), m: rt.encodeSeries(m), stops: list };
+}
+const route = (w, code, r, body, extra = {}) => w.call(`/v2/grp/${code}/route`, { token: r.token, body, ...extra });
+const routeGet = (w, code, r) => w.call(`/v2/grp/${code}/route-get`, { token: r.token, body: {} });
+const routeClear = (w, code, r) => w.call(`/v2/grp/${code}/route-clear`, { token: r.token, body: {} });
+const parseVectors = (txt) => txt.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+
+test("route codec: every shared vector (vectores.txt) decodes and encodes to the same values", async () => {
+  const txt = await (await fetch("vectores.txt")).text();
+  const lines = parseVectors(txt);
+  let nm = 0, np = 0;
+  for (const l of lines) {
+    const [left, right] = l.split(" -> ");
+    if (right.includes("| enteros")) {
+      const [text, ints] = right.split(" | enteros ");
+      const want = JSON.parse(ints.replace(/\(/g, "[").replace(/\)/g, "]"));
+      eq(rt.decodePolyline(text), want, "decode " + text);
+      eq(rt.encodePolyline(want), text, "encode " + text);
+      const floats = JSON.parse(left.replace(/\(/g, "[").replace(/\)/g, "]"));
+      eq(floats.map(([a, b]) => [Math.floor(a * 1e5 + 0.5), Math.floor(b * 1e5 + 0.5)]), want, "rounding floor(v*1e5+0.5) " + left);
+      np++;
+    } else {
+      const vals = JSON.parse(left);
+      eq(rt.decodeSeries(right), vals, "decode m " + right);
+      eq(rt.encodeSeries(vals), right, "encode m " + right);
+      nm++;
+    }
+  }
+  eq([nm, np], [5, 4], "all vectors of the file were checked");
+  // decoder strictness
+  eq(rt.decodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`"), null, "a cut number");
+  eq(rt.decodePolyline("_p~iF~ps|U_"), null, "odd count of values (and a cut number)");
+  eq(rt.decodePolyline("??_"), null, "odd count");
+  eq(rt.decodeSeries("?\u007f"), null, "character out of 63..126");
+  eq(rt.decodeSeries("?\n"), null);
+  eq(rt.decodeSeries("~~~~~~~~?"), null, "more chunks than a value can have");
+});
+test("route names: the closed White_Space list, Cc/Cf removal, 40 code points", () => {
+  const clean = (s) => rt.cleanName(s);
+  eq(clean("  a\t\tb\u0085c\u001fd\ufeffe "), "a b cde");
+  for (const cp of [0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x20, 0x85, 0xa0, 0x1680, 0x2000, 0x2005, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000]) {
+    eq(clean("a" + String.fromCodePoint(cp) + "b"), "a b", "white space U+" + cp.toString(16));
+  }
+  for (const cp of [0x1c, 0x1d, 0x1e, 0x1f, 0x00, 0x7f, 0x9f, 0xad, 0x200b, 0x200e, 0x202e, 0x2060, 0xfeff]) {
+    eq(clean("a" + String.fromCodePoint(cp) + "b"), "ab", "removed U+" + cp.toString(16));
+  }
+  eq(clean("a\u200cb\u200dc"), "a\u200cb\u200dc", "ZWNJ and ZWJ stay inside");
+  eq(clean("a\u200d"), "a", "trailing ZWJ goes");
+  eq(clean("Bar & \"Grill\" <b> 'x' \\"), "Bar & \"Grill\" <b> 'x' \\", "markup characters are allowed");
+  eq(clean("x".repeat(39) + " " + "y".repeat(10)), "x".repeat(39), "cut at 40 then trailing space removed");
+  eq(clean("a".repeat(39) + "😀😀"), "a".repeat(39) + "😀", "a surrogate pair is never split");
+  eq(clean("a".repeat(38) + "b\u200dc"), "a".repeat(38) + "b", "trailing ZWJ after the cut is removed");
+  eq(clean("\ud800"), null, "unpaired surrogate");
+  eq(rt.nameProblem("Bar Can Pep"), null);
+  eq(rt.nameProblem(""), null);
+  eq(rt.nameProblem(" a"), "name");
+  eq(rt.nameProblem("a  b"), "name");
+  eq(rt.nameProblem("a\u0085b"), "name");
+  eq(rt.nameProblem("a\ufeffb"), "name");
+  eq(rt.nameProblem("x".repeat(41)), "name_long");
+  eq(rt.nameProblem("😀".repeat(40)), null);
+  eq(rt.nameProblem("😀".repeat(41)), "name_long");
+  eq(rt.nameProblem("a\ud800b"), "name");
+  eq(rt.nameProblem(5), "name");
+  eq(clean(clean("  x \u200b y\u0085")), clean("  x \u200b y\u0085"), "idempotent");
+});
+test("route: creator sets it, a member sees the capability and the revision, fetches it once per revision", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  const before = await pos(w, code, b);
+  eq([before.json.caps.includes("rt"), before.json.rt], [true, null]);
+  eq((await routeGet(w, code, b)).json, { rt: null, name: null, len: null, line: null, m: null, stops: [], proto: 1 });
+  const body = mkRoute();
+  const set = await route(w, code, a, { ...body, junk: { deep: [1] } });
+  eq([set.status, set.json.points, set.json.stops], [200, 50, 3]);
+  ok(/^[0-9a-f]{8}$/.test(set.json.rt));
+  const seen = await pos(w, code, b);
+  eq(seen.json.rt, set.json.rt);
+  ok(seen.text.length < 1400 && !seen.text.includes(body.line), "/pos carries the revision only");
+  const got = await routeGet(w, code, b);
+  eq([got.status, got.json.rt, got.json.name, got.json.len, got.json.line, got.json.m, got.json.stops], [200, set.json.rt, body.name, body.len, body.line, body.m, body.stops]);
+  ok(!("junk" in got.json), "only the known fields are stored");
+  const st = w.env.GROUPS.storage("g:" + w.norm(code));
+  ok(st.map.has("r") && typeof st.map.get("r") === "string");
+  // the same route again: same revision, no write, no slot used
+  w.clock.t += 31_000;
+  const writes = st.writes;
+  eq((await route(w, code, a, body)).json.rt, set.json.rt);
+  eq(st.writes, writes, "no write for the same route");
+  // a change: new revision
+  const next = await route(w, code, a, mkRoute({ name: "Otra" }));
+  ok(next.status === 200 && next.json.rt !== set.json.rt);
+  eq((await pos(w, code, b)).json.rt, next.json.rt);
+  eq(st.writes - writes, 2, "two rows per change (route and meta)");
+  // survives eviction, like members and photos
+  w.env.GROUPS.evict("g:" + w.norm(code));
+  eq((await routeGet(w, code, b)).json.name, "Otra");
+  eq((await pos(w, code, b)).json.rt, next.json.rt);
+});
+test("route: only the creator; the route stays when the creator leaves and the new creator may replace it", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  const body = mkRoute();
+  const no = await route(w, code, b, body);
+  eq([no.status, no.json.error], [403, "not_creator"]);
+  eq((await routeClear(w, code, b)).status, 403);
+  eq((await route(w, code, a, body)).status, 200);
+  await w.call(`/v2/grp/${code}/leave`, { token: a.token });
+  eq((await routeGet(w, code, b)).json.name, body.name, "the route stays");
+  w.clock.t += 31_000;
+  eq((await route(w, code, b, mkRoute({ name: "Mía" }))).status, 200);
+  eq((await routeGet(w, code, b)).json.name, "Mía");
+  eq((await w.call(`/v2/grp/${code}/route`, { token: "z".repeat(32), body })).status, 401);
+});
+test("route: one change per 30 s, 20 changes per group, clear and get", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  eq((await route(w, code, a, mkRoute({ name: "r0" }))).status, 200);
+  w.clock.t += 12_000;
+  const slow = await route(w, code, a, mkRoute({ name: "r1" }));
+  eq([slow.status, slow.json.error, slow.json.retryMs], [429, "slow_down", 18_000]);
+  eq((await routeClear(w, code, a)).json.error, "slow_down", "a clear counts as a change too");
+  w.clock.t += 18_000;
+  eq((await routeClear(w, code, a)).json, { rt: null, proto: 1 });
+  eq((await routeGet(w, code, b)).json.rt, null);
+  eq((await pos(w, code, b)).json.rt, null);
+  const st = w.env.GROUPS.storage("g:" + w.norm(code));
+  ok(!st.map.has("r"), "the route is deleted");
+  const writes = st.writes;
+  w.clock.t += 31_000;
+  eq((await routeClear(w, code, a)).json, { rt: null, proto: 1 });
+  eq(st.writes, writes, "clearing nothing writes nothing");
+  // 2 changes so far; 18 more are allowed, the 21st is refused
+  let last = null;
+  for (let i = 0; i < 25; i++) {
+    w.clock.t += 31_000;
+    const r = await route(w, code, a, mkRoute({ name: "v" + i }));
+    if (r.status !== 200) { last = [i, r.status, r.json.error]; break; }
+  }
+  eq(last, [18, 429, "route_limit"]);
+  eq((await route(w, code, a, mkRoute({ name: "v17" }))).status, 200, "the route in force sent again is still a no-op 200");
+});
+test("route: every validation error answers 400 bad_route with its reason", async () => {
+  const w = mk();
+  const { code, riders: [a] } = await ride(w, 1);
+  const good = mkRoute({ stops: 4 });
+  let clock = 0;
+  const bad = async (mut, why, index) => {
+    const b = JSON.parse(JSON.stringify(good));
+    mut(b);
+    const r = await route(w, code, a, b);
+    eq([r.status, r.json.error, r.json.why, r.json.index], [400, "bad_route", why, index], JSON.stringify([why, index]));
+  };
+  await bad((b) => { b.line = 5; }, "line");
+  await bad((b) => { b.line = b.line + "~"; }, "line");
+  await bad((b) => { b.line = "??"; }, "line", undefined); // one point
+  await bad((b) => { b.line = rt.encodePolyline([[10, 10], [9_100_000, 0]]); }, "line");
+  await bad((b) => { b.line = "x".repeat(40_001); }, "line");
+  await bad((b) => { b.line = rt.encodePolyline(Array.from({ length: 6001 }, (_, i) => [i, i])); }, "line");
+  await bad((b) => { b.len = 0; }, "len");
+  await bad((b) => { b.len = 3_000_001; }, "len");
+  await bad((b) => { b.len = 1.5; }, "len");
+  await bad((b) => { b.m = "x"; }, "m");
+  await bad((b) => { b.len += 1; }, "m", undefined); // last value of m is not len
+  await bad((b) => { b.m = rt.encodeSeries([0, 5, 4].concat(rt.decodeSeries(b.m).slice(3))); }, "m");
+  await bad((b) => { const v = rt.decodeSeries(b.m); v[1] = 1; v.forEach((x, i) => { if (i > 1) v[i] = Math.max(v[i], 1); }); b.m = rt.encodeSeries(v); }, "m"); // a step shorter than the chord
+  await bad((b) => { b.m = rt.encodeSeries([1].concat(rt.decodeSeries(b.m).slice(1))); }, "m");
+  await bad((b) => { b.stops = "no"; }, "stops");
+  await bad((b) => { b.stops = Array.from({ length: 201 }, (_, i) => ({ ...good.stops[0], id: i.toString(16).padStart(8, "0") })); }, "stops");
+  await bad((b) => { b.stops[2] = 7; }, "stops", 2);
+  await bad((b) => { b.stops[1].id = "ABCDEFGH"; }, "id", 1);
+  await bad((b) => { b.stops[1].id = "0000001-2"; }, "id", 1);
+  await bad((b) => { b.stops[1].id = "00000001-1"; }, "id", 1);
+  await bad((b) => { b.stops[3].id = b.stops[0].id; }, "id", 3);
+  await bad((b) => { b.stops[0].n = " Bar"; }, "name", 0);
+  await bad((b) => { b.stops[0].n = "a\u0085b"; }, "name", 0);
+  await bad((b) => { b.stops[0].n = "x".repeat(41); }, "name_long", 0);
+  await bad((b) => { b.stops[0].n = undefined; }, "name", 0);
+  await bad((b) => { b.name = "Ruta  doble"; }, "name");
+  await bad((b) => { b.name = "y".repeat(41); }, "name_long");
+  await bad((b) => { b.stops[2].lat = 41.38879; }, "lat", 2);
+  await bad((b) => { b.stops[2].lat = 9_000_001; }, "lat", 2);
+  await bad((b) => { b.stops[2].lon = -18_000_001; }, "lon", 2);
+  await bad((b) => { b.stops[2].lon = "1"; }, "lon", 2);
+  await bad((b) => { b.stops[2].along = b.stops[1].along - 1; }, "along", 2);
+  await bad((b) => { b.stops[3].along = b.len + 1; }, "along", 3);
+  await bad((b) => { b.stops[0].along = -1; }, "along", 0);
+  await bad((b) => { b.stops[1].off = 2001; }, "off", 1);
+  await bad((b) => { b.stops[1].off = -1; }, "off", 1);
+  await bad((b) => { b.stops[1].off = 1.5; }, "off", 1);
+  w.clock.t += clock;
+  // nothing was stored by any of that, and the good one still goes through
+  const st = w.env.GROUPS.storage("g:" + w.norm(code));
+  ok(!st.map.has("r"));
+  eq((await route(w, code, a, good)).status, 200);
+  // stops may be absent, the name may be null or empty
+  w.clock.t += 31_000;
+  const r2 = await route(w, code, a, { ...good, stops: undefined, name: "" });
+  eq([r2.status, r2.json.stops], [200, 0]);
+  eq((await routeGet(w, code, a)).json.name, null);
+});
+test("route: body cap 112 KiB, bad json, and the largest legitimate route fits with time measured", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  const tooBig = await w.call(`/v2/grp/${code}/route`, { token: a.token, raw: " ".repeat(rt.ROUTE_MAX_BODY + 1) });
+  eq([tooBig.status, tooBig.json.error], [413, "too_large"]);
+  eq((await w.call(`/v2/grp/${code}/route`, { token: a.token, raw: "{nope" })).status, 400);
+  eq((await w.call(`/v2/grp/${code}/route-get`, { token: a.token, raw: "x".repeat(3000) })).status, 413, "the larger cap is for /route only");
+  const big = mkRoute({ n: 6000, stops: 200, nameLen: 40 });
+  const size = JSON.stringify(big).length;
+  ok(size < rt.ROUTE_MAX_BODY, "max route is " + size + " bytes");
+  const t0 = performance.now();
+  const r = await route(w, code, a, big);
+  const t1 = performance.now();
+  eq([r.status, r.json.points, r.json.stops], [200, 6000, 200]);
+  const g = await routeGet(w, code, b);
+  const t2 = performance.now();
+  eq(g.json.stops.length, 200);
+  const g2 = await routeGet(w, code, b);
+  const t3 = performance.now();
+  NOTES.push(`route 6000 points + 200 stops: body ${size} bytes (line ${big.line.length}, m ${big.m.length} characters); set ${(t1 - t0).toFixed(1)} ms, first get ${(t2 - t1).toFixed(1)} ms, cached get ${(t3 - t2).toFixed(1)} ms (Chromium, mocks, not workerd)`);
+  const text = JSON.stringify(big);
+  const p0 = performance.now(); JSON.parse(text); const p1 = performance.now();
+  const v = rt.validateRoute(big); const p2 = performance.now();
+  await core.sha(v.json); const p3 = performance.now();
+  NOTES.push(`pieces for the same route: JSON.parse ${(p1 - p0).toFixed(1)} ms (Worker and group object each), validateRoute ${(p2 - p1).toFixed(1)} ms, SHA-256 ${(p3 - p2).toFixed(1)} ms`);
+  ok(g2.status === 200 && t1 - t0 < 2000);
+});
+test("route: wiped with the group (end, expiry, last member), and strangers learn nothing", async () => {
+  const w = mk();
+  const g1 = await ride(w, 2);
+  await route(w, g1.code, g1.riders[0], mkRoute());
+  await w.call(`/v2/grp/${g1.code}/end`, { token: g1.riders[0].token });
+  eq((await routeGet(w, g1.code, g1.riders[1])).status, 410);
+  eq((await route(w, g1.code, g1.riders[0], mkRoute())).status, 410);
+  w.clock.t += core.END_GRACE_MS + 1;
+  await w.env.GROUPS.fireAlarms(w.clock.t);
+  eq(w.env.GROUPS.storage("g:" + w.norm(g1.code)).map.size, 0, "route gone with the group");
+  const g2 = await ride(w, 1);
+  await route(w, g2.code, g2.riders[0], mkRoute());
+  await w.call(`/v2/grp/${g2.code}/leave`, { token: g2.riders[0].token });
+  w.clock.t += core.EMPTY_GRACE_MS + 1;
+  await w.env.GROUPS.fireAlarms(w.clock.t);
+  eq(w.env.GROUPS.storage("g:" + w.norm(g2.code)).map.size, 0);
+  const g3 = await ride(w, 1);
+  await route(w, g3.code, g3.riders[0], mkRoute());
+  w.clock.t += 12 * 3_600_000 + 1;
+  eq((await routeGet(w, g3.code, g3.riders[0])).status, 410);
+  await w.env.GROUPS.fireAlarms(w.clock.t);
+  eq(w.env.GROUPS.storage("g:" + w.norm(g3.code)).map.size, 0);
+  // failed attempts are counted like pos/leave/end: the 9th is a 429
+  const g4 = await ride(w, 1);
+  await route(w, g4.code, g4.riders[0], mkRoute());
+  for (let i = 0; i < 8; i++) eq((await w.call(`/v2/grp/${g4.code}/route-get`, { token: "q".repeat(32), body: {}, ip: "4.4.4.4" })).status, 401);
+  eq((await w.call(`/v2/grp/${g4.code}/route-get`, { token: "q".repeat(32), body: {}, ip: "4.4.4.4" })).status, 429);
+  eq((await w.call(`/v2/grp/${g4.code}/route-get`, { token: "q".repeat(32), body: {}, ip: "5.4.4.4" })).json.error, "bad_token");
+  eq((await w.call(`/v2/grp/ABCD-EFGH/route`, { token: "q".repeat(32), body: {}, ip: "5.4.4.4" })).json.error, "unknown_group");
+});
+test("route: a rider that ignores the capability sees the same /pos as before plus two ignorable fields", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  const p1 = (await pos(w, code, b, { lat: 41, lon: 2, ts: w.clock.t })).json;
+  await route(w, code, a, mkRoute());
+  const p2 = (await pos(w, code, b, {})).json;
+  for (const k of ["members", "you", "creator", "expiresAt", "serverTs", "proto"]) ok(k in p2, k);
+  eq(Object.keys(p2.members[0]).sort(), Object.keys(p1.members[0]).sort(), "member fields unchanged");
+  eq(Object.keys(p2).filter((k) => !(k in p1)), [], "same top-level fields (rt was already there as null)");
+  eq([p1.rt, typeof p2.rt], [null, "string"]);
+});
+
+test("route m check: short segments and rounding never refuse a correctly built route; absurd steps still do", () => {
+  const mkLine = (pts, mv) => ({ name: null, len: mv[mv.length - 1], line: rt.encodePolyline(pts), m: rt.encodeSeries(mv), stops: [] });
+  const A = [4138879, 215899], far = [4139879, 215899]; // far: about 1.1 km north
+  const L = Math.round(rt.chord(A, far));
+  eq(rt.validateRoute(mkLine([A, A, far], [0, 0, L])).error, undefined, "duplicate consecutive points, step 0");
+  eq(rt.validateRoute(mkLine([A, [A[0] + 1, A[1]], far], [0, 0, L])).error, undefined, "a 0.6-1.1 m segment with step 0");
+  eq(rt.validateRoute(mkLine([A, [A[0] + 1, A[1] + 1], far], [0, 1, L])).error, undefined, "a 1.4 m segment with step 1");
+  eq(rt.validateRoute(mkLine([A, [A[0] + 2, A[1] + 2], far], [0, 2, L])).error, undefined, "a 2.8 m segment with step 2");
+  // the worst honest case of the derivation: original points 0.93 m apart, step 0, rounded chord 2.5 m
+  const wc = [A, [A[0] + 2, A[1] + 1], far];
+  ok(rt.chord(wc[0], wc[1]) > 2.2 && rt.chord(wc[0], wc[1]) < 2.8, "chord " + rt.chord(wc[0], wc[1]));
+  eq(rt.validateRoute(mkLine(wc, [0, 0, L])).error, undefined, "step 0 on a chord of about 2.5 m");
+  // still refused: a 10 km segment claiming 9 km, a step of 0 on a 100 m segment, a shrinking series
+  const north10 = [A[0] + 8993, A[1]];
+  eq(rt.validateRoute(mkLine([A, north10], [0, 9000])).error, { why: "m" });
+  eq(rt.validateRoute(mkLine([A, north10], [0, 9600])).error, undefined, "9.6 km on 10 km is within the 5 %");
+  eq(rt.validateRoute(mkLine([A, [A[0] + 90, A[1]], far], [0, 0, L])).error, { why: "m" });
+  eq(rt.validateRoute(mkLine([A, far], [0, 3])).error, { why: "m" });
+});
+test("route m check: 300 random honestly built routes (0.3-30 m segments, duplicates, any latitude) are never refused", () => {
+  let seed = 123456789;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const rad = Math.PI / 180, K = 6_371_000 * rad;
+  const hv = (a, b) => { const dp = (b[0] - a[0]) * rad, dl = (b[1] - a[1]) * rad; const h = Math.sin(dp / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dl / 2) ** 2; return 2 * 6_371_000 * Math.asin(Math.sqrt(h)); };
+  let refused = 0, segments = 0, shortest = Infinity;
+  for (let r = 0; r < 300; r++) {
+    let p = [(rnd() * 2 - 1) * 70, (rnd() * 2 - 1) * 170];
+    const orig = [p], cum = [0];
+    const n = 20 + Math.floor(rnd() * 280);
+    for (let i = 1; i < n; i++) {
+      const d = i % 11 === 0 ? 0 : 0.3 + rnd() * 29.7, b = rnd() * 2 * Math.PI;
+      const q = [p[0] + (d * Math.cos(b)) / K, p[1] + (d * Math.sin(b)) / (K * Math.cos(p[0] * rad))];
+      cum.push(cum[i - 1] + hv(p, q)); orig.push(q); p = q;
+    }
+    const ints = orig.map(([a, o]) => [Math.floor(a * 1e5 + 0.5), Math.floor(o * 1e5 + 0.5)]);
+    const mv = cum.map((c) => Math.floor(c + 0.5));
+    if (mv[n - 1] < 1) continue;
+    segments += n - 1;
+    const v = rt.validateRoute({ name: null, len: mv[n - 1], line: rt.encodePolyline(ints), m: rt.encodeSeries(mv), stops: [] });
+    if (v.error) { refused++; NOTES.push("refused random route " + r + ": " + JSON.stringify(v.error)); }
+  }
+  eq(refused, 0);
+  ok(segments > 30000, "segments checked: " + segments);
+});
+
 export async function runAll() {
   const failures = [];
   let passed = 0;
   for (const [name, fn] of tests) {
     try { await fn(); passed++; } catch (e) { failures.push(name + " -> " + (e && e.message)); }
   }
-  return { passed, failed: failures.length, total: tests.length, failures };
+  return { passed, failed: failures.length, total: tests.length, failures, notes: NOTES };
 }

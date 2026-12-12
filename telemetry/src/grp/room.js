@@ -10,6 +10,7 @@ import {
   sha, ctEq, bearer, validatePos, applyPos, isThrottled, statusOf, wipeAt, isAlive,
 } from "./core.js";
 import { gjson } from "./http.js";
+import { validateRoute, ROUTE_MIN_GAP_MS, ROUTE_MAX_CHANGES } from "./route.js";
 
 export class GroupRoom {
   constructor(state, env) {
@@ -48,6 +49,9 @@ export class GroupRoom {
       case "end": return this.end(request, now);
       case "me": return this.me(request, b, now);
       case "av": return this.av(request, b, now);
+      case "route": return this.setRoute(request, b, now);
+      case "route-clear": return this.clearRoute(request, now);
+      case "route-get": return this.getRoute(request, now);
       default: return gjson({ error: "not_found" }, 404);
     }
   }
@@ -74,6 +78,7 @@ export class GroupRoom {
     this.members = new Map();
     this.live = new Map();
     this.left = new Map();
+    this.routeCache = null;
   }
 
   async newMember(display, now) {
@@ -92,6 +97,7 @@ export class GroupRoom {
     this.members = new Map([[rec.id, rec]]);
     this.live = new Map();
     this.left = new Map();
+    this.routeCache = null;
     this.meta = { createdAt: now, expiresAt: now + MAX_LIFE_MS, creator: rec.id, endedAt: null, emptySince: null, joined: 1 };
     await this.state.storage.put({ meta: this.meta, ["m:" + rec.id]: rec });
     await this.state.storage.setAlarm(wipeAt(this.meta));
@@ -156,7 +162,7 @@ export class GroupRoom {
       else this.live.set(me.id, applyPos(prev, v.pos, now));
     }
     this.keepAlive();
-    const out = { members: this.view(now), you: me.id, creator: this.meta.creator, expiresAt: this.meta.expiresAt, serverTs: now, caps: CAPS };
+    const out = { members: this.view(now), you: me.id, creator: this.meta.creator, expiresAt: this.meta.expiresAt, serverTs: now, caps: CAPS, rt: this.meta.rt || null };
     if (throttled) out.throttled = true;
     return gjson(out);
   }
@@ -230,6 +236,72 @@ export class GroupRoom {
     this.keepAlive();
     // "no photo" is a normal answer, not a 404: a 404 here would count against the caller as a failed attempt
     return gjson({ id: typeof b.id === "string" ? b.id.slice(0, 40) : null, rev: data ? of.av : null, av: data || null });
+  }
+
+  // ---------------------------------------------------------------- shared route (docs/GROUP-RIDES.md)
+
+  /** Common start of the three route calls: the member, or the answer to give. */
+  async routeMember(request, now, creatorOnly) {
+    if (!this.meta) return { res: gjson({ error: "unknown_group" }, 404) };
+    const me = await this.who(request);
+    if (!me) return { res: gjson({ error: "bad_token" }, 401) };
+    if (!isAlive(this.meta, now)) return { res: gjson({ error: "ended" }, 410) };
+    if (creatorOnly && me.id !== this.meta.creator) return { res: gjson({ error: "not_creator" }, 403) };
+    return { me };
+  }
+
+  /** Only the creator; the whole route every time. Same route again: no write, no slot used. */
+  async setRoute(request, b, now) {
+    const { res } = await this.routeMember(request, now, true);
+    if (res) return res;
+    const v = validateRoute(b);
+    if (v.error) return gjson({ error: "bad_route", ...v.error }, 400);
+    const meta0 = this.meta;
+    const rev0 = meta0.rt || null;
+    const last = meta0.rtAt;
+    // claim the slot before the first await, so two simultaneous changes cannot both pass
+    if (last != null && now - last < ROUTE_MIN_GAP_MS) {
+      const rev = (await sha(v.json)).slice(0, 8);
+      if (rev === rev0) return gjson({ rt: rev, points: v.points, stops: v.route.stops.length });
+      return gjson({ error: "slow_down", retryMs: ROUTE_MIN_GAP_MS - (now - last) }, 429);
+    }
+    this.meta = { ...meta0, rtAt: now };
+    const rev = (await sha(v.json)).slice(0, 8);
+    if (!this.meta) return gjson({ error: "unknown_group" }, 404); // wiped while the hash was computed
+    if (rev === rev0) { this.meta = { ...this.meta, rtAt: last }; return gjson({ rt: rev, points: v.points, stops: v.route.stops.length }); }
+    if ((meta0.rtN || 0) >= ROUTE_MAX_CHANGES) { this.meta = { ...this.meta, rtAt: last }; return gjson({ error: "route_limit" }, 429); }
+    this.meta = { ...this.meta, rt: rev, rtAt: now, rtN: (meta0.rtN || 0) + 1 };
+    await this.state.storage.put({ r: v.json, meta: this.meta }); // 2 rows
+    this.routeCache = { rev, route: v.route };
+    this.keepAlive();
+    return gjson({ rt: rev, points: v.points, stops: v.route.stops.length });
+  }
+
+  async clearRoute(request, now) {
+    const { res } = await this.routeMember(request, now, true);
+    if (res) return res;
+    if (!this.meta.rt) return gjson({ rt: null }); // nothing to clear: no write
+    if (this.meta.rtAt != null && now - this.meta.rtAt < ROUTE_MIN_GAP_MS) return gjson({ error: "slow_down", retryMs: ROUTE_MIN_GAP_MS - (now - this.meta.rtAt) }, 429);
+    if ((this.meta.rtN || 0) >= ROUTE_MAX_CHANGES) return gjson({ error: "route_limit" }, 429);
+    this.meta = { ...this.meta, rt: null, rtAt: now, rtN: (this.meta.rtN || 0) + 1 };
+    this.routeCache = null;
+    await this.state.storage.delete("r");
+    await this.state.storage.put("meta", this.meta);
+    this.keepAlive();
+    return gjson({ rt: null });
+  }
+
+  async getRoute(request, now) {
+    const { res } = await this.routeMember(request, now, false);
+    if (res) return res;
+    this.keepAlive();
+    if (!this.meta.rt) return gjson({ rt: null, name: null, len: null, line: null, m: null, stops: [] });
+    if (!this.routeCache || this.routeCache.rev !== this.meta.rt) {
+      const text = await this.state.storage.get("r");
+      this.routeCache = text ? { rev: this.meta.rt, route: JSON.parse(text) } : null;
+    }
+    if (!this.routeCache) return gjson({ rt: null, name: null, len: null, line: null, m: null, stops: [] });
+    return gjson({ rt: this.meta.rt, ...this.routeCache.route });
   }
 
   async end(request, now) {
