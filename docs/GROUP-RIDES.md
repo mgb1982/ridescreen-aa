@@ -192,9 +192,9 @@ POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"display":"Bea 2"}      (3 s lat
 POST /v2/grp/K7QM-3WXD/me         Bearer <B>   {"av":""}               -> 200 {"id":"P9CE5A","n":"Bea","av":null,"proto":1}
 ```
 
-## Shared route (capability `rt`; deployed on the test Worker only, not in production)
+## Shared route (capability `rt`; in production since 12 December 2026)
 
-**Status: agreed by the owner and both app developers and implemented in the code of this branch; deployed on the test Worker only, not in production** (a server that does not announce `"rt"` in `caps` does not have these routes, and apps must not call them). The rules in the first
+**Status: agreed by the owner and both app developers and implemented and in production since 12 December 2026** (a server that does not announce `"rt"` in `caps` does not have these routes, and apps must not call them). The rules in the first
 list were decided by the owner and the two app developers; the rest are server-side details, with the reason. Like the
 photo (whose capabilities `me` and `av` are already announced in production), it is additive: the protocol number stays `1`.
 
@@ -332,7 +332,7 @@ A server without the capability does not list `"rt"`; an app that does not find 
    (`off` of 500 m or less means "on route", which the apps use only to draw and to choose what to highlight.)
 6. The line and `m` come from the same full-resolution track: simplify (Douglas-Peucker, 20 m), keep the cumulative distance of each surviving vertex as `m`.
 
-Each app is checked against the three common fixtures kept by the developers, `comun-01.gpx`, `comun-02.gpx` and `comun-03.gpx` (awkward names), and their reference outputs (not reproduced here),
+Each app is checked against the three common fixtures kept by the developers, `comun-01.gpx`, `comun-02.gpx` and `comun-03.gpx` (awkward names), plus `comun-04.gpx` and `comun-05.gpx` and the script `recorte.py` for the start and end trim (see Sending), and their reference outputs (not reproduced here),
 and against the shared codec vectors in **`vectores.txt`** next to them: the polyline rounding `floor(v * 1e5 + 0.5)` on each coordinate, then differences between the integers, and the `m` series (whole metres, differences, first value 0).
 
 **Reversing a route (creator only).** The creator who reverses sends the route **already reversed**; the server and the receivers never reverse anything. Order of operations: reverse the track; re-project the stops on the reversed
@@ -362,6 +362,9 @@ rider's) and each rider's distance to it; **regroup at a stop**. The server comp
 - The creator sees a sentence about who will see the route **before the first share in each group**.
 - After `slow_down` there is **no automatic resend**. A resend with the same body is not sent.
 - Wire simplification is the creator's choice: 20 m to start, coarser only if the body would not fit. `m` is always the honest value.
+- **Trimming the start and end (client side).** When the creator shares one of their own routes, the client sends it without its first and last 300 m, so the place where a recorded ride starts or ends is not shared. The trim is done on the client; the server receives an ordinary route (`len`, `line`, `m` and `stops` of the trimmed track) and does not know it was trimmed.
+- **Trim details.** A route received from a group is shared again exactly as received and is never trimmed again; a track shorter than 2,000 m (unrounded) is sent whole; the cut points at 300 m and L − 300 m are interpolated linearly in degrees inside their segment; stops whose original `along` is under 300 or over floor(L + 0.5) − 300 are not sent (exactly on the boundary they are kept); the others get `along − 300`, clamped to 0…`len`, and `off` recomputed against the trimmed track, dropped if over 2,000 m; ids do not change; reversing happens before trimming. Shared fixtures for this: `comun-04.gpx`, `comun-05.gpx` and `recorte.py`.
+- **Known limitation:** a loop that starts and ends at the same place leaves a gap of 600 m between the first and last point that points at the area.
 
 **Common next stop (computed by each app)**
 - A rider's distance to the line is the distance to the **nearest point of the received line**, on a local plane per rider: 111,320 m per degree of latitude, longitude times the cosine of the rider's latitude. The rider's `along` is
