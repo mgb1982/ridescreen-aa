@@ -243,4 +243,52 @@ class SectionEntriesTest {
         val w2 = SpeedSectionTracker.warnable(cameras + cam(at(8000.0)), null, other, finished = sections[1])
         assertTrue("another section's entry is still announced", w2.any { PlanarGeo.distance(it.coordinate, at(8000.0)) < 1 })
     }
+
+    @Test fun aSectionWithItsLineEndsOffIt() {
+        // A section that bends: straight north for 1 km, then east for 1 km. Its line is in the catalogue.
+        val north = SafetyPoint(41.009, 2.0)
+        val end = SafetyPoint(41.009, 2.0119)
+        val section = SpeedSection(7, 80.0, 41.0, 2.0, end.latitude, end.longitude, listOf(SafetyPoint(41.0, 2.0), north, end))
+        val t = SpeedSectionTracker()
+        var now = 0.0
+        fun at(lat: Double, lon: Double, heading: Double, estimated: Boolean = false) =
+            t.update(SafetyPoint(lat, lon), heading, 72.0, listOf(section), now.also { now += 1.0 }, null, estimated)
+        at(41.0, 2.0, 0.0)
+        // Up the line and round its bend: far from the straight between the ends, still inside.
+        var lat = 41.0
+        while (lat < 41.009) { lat += 0.00018; assertTrue(at(lat, 2.0, 0.0) != null) }
+        assertTrue(at(41.009, 2.002, 90.0) != null)
+        // Straight on north instead of the bend, estimated without GPS: proves nothing, the section stays.
+        var out = 41.009
+        repeat(20) { out += 0.00018; assertTrue(at(out, 2.002, 0.0, estimated = true) != null) }
+        // The same with real fixes: 100 m off the line, and 150 m ridden there, and it is over.
+        var closed = false
+        repeat(20) { out += 0.00018; if (at(out, 2.002, 0.0) == null) closed = true }
+        assertTrue(closed)
+    }
+
+    @Test fun aSectionLineIsReadFromTheCatalogue() {
+        val line = listOf(41.0 to 2.0, 41.001 to 2.0005, 41.002 to 2.002)
+        val text = RouteCodec.encodeLine(line)
+        val s = OsmSpeedCameraProvider.sections(5, 80.0, listOf(SafetyPoint(41.0, 2.0), SafetyPoint(41.0, 2.01)),
+            listOf(SafetyPoint(41.02, 2.02)), emptyList(), listOf(null, text))
+        assertEquals(2, s.size)
+        assertTrue(s[0].path.isEmpty())
+        assertEquals(3, s[1].path.size)
+        assertEquals(41.002, s[1].path.last().latitude, 1e-9)
+        assertTrue(OsmSpeedCameraProvider.sectionPath("???").isEmpty())
+    }
+
+    @Test fun turningRoundOnTheWatchedRoadEndsTheSection() {
+        val section = SpeedSection(8, 80.0, 41.0, 2.0, 41.027, 2.0, listOf(SafetyPoint(41.0, 2.0), SafetyPoint(41.027, 2.0)))
+        val t = SpeedSectionTracker()
+        var now = 0.0
+        fun at(lat: Double, heading: Double) = t.update(SafetyPoint(lat, 2.0), heading, 72.0, listOf(section), now.also { now += 1.0 }, null, false)
+        var lat = 41.0
+        at(lat, 0.0)
+        while (lat < 41.012) { lat += 0.00018; assertTrue(at(lat, 0.0) != null) }
+        var closed = false
+        repeat(20) { lat -= 0.00018; if (at(lat, 180.0) == null) closed = true }   // 400 m back along the line
+        assertTrue(closed)
+    }
 }

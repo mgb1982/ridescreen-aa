@@ -68,6 +68,9 @@ class SafetyDataService(
         private set
     private val matcher = SpeedLimitMatcher()
     private val sectionTracker = SpeedSectionTracker()
+
+    /** The line of the section the rider is in, or empty. */
+    fun sectionPath(): List<SafetyPoint> = sectionTracker.activePath
     private var loggedSectionID: Long? = null
     private var lastProgress: SectionProgress? = null
     private val tileBackoff = SafetyBackoff()
@@ -200,6 +203,7 @@ class SafetyDataService(
         accuracyMeters: Double? = null,
         now: Double = clock(),
         routeReaches: ((SafetyPoint) -> Boolean)? = null,
+        estimated: Boolean = false,
     ): SafetyFixResult {
         if (!active) return SafetyFixResult()
         if (!applySwitch()) return SafetyFixResult()
@@ -212,7 +216,7 @@ class SafetyDataService(
         val limit = matcher.match(position, heading, speed, accuracy, now)
         refreshCatalogIfNeeded(now)
         recenterCatalog(position)
-        val section = sectionTracker.update(position, heading, speed, if (camerasAllowed) shownSections else emptyList(), now, routeReaches)
+        val section = sectionTracker.update(position, heading, speed, if (camerasAllowed) shownSections else emptyList(), now, routeReaches, estimated)
         logSection(section)
         startRefreshIfNeeded(position, heading, speed, now)
         return SafetyFixResult(limit, section)

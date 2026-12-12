@@ -888,10 +888,14 @@ class GpxDashUi(
                 context,
                 loc.latitude, loc.longitude, place.lat, place.lon,
                 onResult = { result ->
+                    // The rider's own usual way there, from the stored trips; worked out off the main thread.
+                    val offered = runCatching {
+                        LearnedRouteOffer.merge(context, result.routes, loc.latitude, loc.longitude, place.lat, place.lon)
+                    }.getOrElse { log("[GPX] usual route failed: ${it.javaClass.simpleName}"); result.routes }
                     main.post {
                         if (!isAlive() || released || pendingPlace != place || pinSetupOnly) return@post
-                        if (result.routes.isEmpty()) return@post
-                        pendingRoutes = result.routes
+                        if (offered.isEmpty()) return@post
+                        pendingRoutes = offered
                         selectRoute(0, loc, place)
                         if (!result.avoidHonored || result.warning != null) {
                             val warn = result.warning ?: context.getString(R.string.map_dash_avoid_not_applied)
@@ -2542,7 +2546,7 @@ class GpxDashUi(
                 if (!isAlive()) return
                 val was = reckoning.isEstimating
                 val nav = liveNav
-                val route = safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() }
+                val route = safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() } ?: safety.sectionRoute()
                 val e = reckoning.step(obdSpeedMs(), SafetyClock.nowSeconds()) { p, c, m -> RoadFollow.advance(p, c, m, route, safety.ways()) }
                 if (e == null) {
                     if (was) log("[POS] estimate stopped after ${reckoning.meters.toInt()} m (no OBD speed, or too long without GPS) ($where)")

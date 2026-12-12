@@ -54,6 +54,8 @@ data class SpeedSection(
     val startLongitude: Double,
     val endLatitude: Double,
     val endLongitude: Double,
+    /** The road the section watches, from its start to its end, when the catalogue carries it; empty otherwise. */
+    val path: List<SafetyPoint> = emptyList(),
 ) {
     val start: SafetyPoint get() = SafetyPoint(startLatitude, startLongitude)
     val end: SafetyPoint get() = SafetyPoint(endLatitude, endLongitude)

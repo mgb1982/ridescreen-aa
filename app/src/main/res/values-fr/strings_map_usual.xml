@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chip of the rider's own usual way in the route preview; the number is the times ridden. -->
+    <string name="map_usual_route">Ton trajet habituel ×%1$d</string>
+</resources>
