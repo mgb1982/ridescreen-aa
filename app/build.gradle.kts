@@ -26,7 +26,7 @@ android {
         // -PversionSuffix ("" for a release, "-dev" otherwise). Shown as "v<versionName>".
         // 2.7 pre-release: hardcoded because the CI only versions release/v* and tags (prerelease/* normally gets
         // "1-dev.<run>"). Restore the -P versioning (see release/v2.6.1) for the final 2.7.
-        versionName = "2.7-rc11"
+        versionName = "3.0-rc1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
