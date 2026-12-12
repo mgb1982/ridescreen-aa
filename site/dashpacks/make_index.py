@@ -86,6 +86,9 @@ SEED = {
     "comic": {
         "es": "Página de cómic: la velocidad estalla en un bocadillo sobre rayos y trama de puntos, con cuatro cartelas inclinadas para los datos. De día en amarillo, de noche en azul y magenta.",
         "platforms": ["android", "ios"]},
+    "zt-alternativa": {
+        "es": "De Francesc: paneles de cristal con una ventana grande para el mapa o Android Auto, la batería del móvil, el próximo giro y los kilómetros del viaje. De día y de noche.",
+        "platforms": ["android", "ios"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 

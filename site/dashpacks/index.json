@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "packs": [
     {
       "id": "corona",
@@ -454,6 +454,26 @@
       "sha256": "7bd7965cc554b57ee8af30acf5ad6f4cc0ce6d02c520278e1a2350f7240e3d9d",
       "preview": "vitral-noche.jpg",
       "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "zt-alternativa",
+      "version": 1,
+      "name": {
+        "es": "ZT-Alternativa"
+      },
+      "description": {
+        "es": "De Francesc: paneles de cristal con una ventana grande para el mapa o Android Auto, la batería del móvil, el próximo giro y los kilómetros del viaje. De día y de noche."
+      },
+      "author": "Francesc",
+      "file": "zt-alternativa.rsdash",
+      "size": 852377,
+      "sha256": "1022b3590b8a435b795be6094eaa1ff06acddc6f2d796c9717b8e4ddcdd456cd",
+      "preview": "zt-alternativa-noche.jpg",
+      "hasMap": true,
       "platforms": [
         "android",
         "ios"
