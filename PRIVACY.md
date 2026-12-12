@@ -1,6 +1,6 @@
 # OpenCfMoto — Privacy & Permissions
 
-_Last updated: 2026-12-10 (group rides; dash model in the optional report)_
+_Last updated: [fecha de publicación de la 1.4] (shared route)_
 
 > **RideScreen AA** is a fork of OpenCfMoto maintained by Manel (GitHub: mgb1982). Everything
 > below applies to it; the only difference is **who receives the anonymous reports** — since
@@ -230,15 +230,17 @@ other on a map. It needs no account and nothing is sent unless you create or joi
   anonymous reports; code in [`telemetry/src/grp/`](telemetry/src/grp/)) your **position, speed, heading and the nickname
   you type** (at most 12 characters), about every 10 seconds (every 30 seconds when you are stopped), and receives the same
   data from the other riders. During the ride you can change your nickname and, if you want, set a **small photo of you**
-  (a square picture of 96 × 96 pixels, about 6 KB); the photo is sent only when you choose one.
+  (a square picture of 96 × 96 pixels, about 6 KB); the photo is sent only when you choose one. If you create the group and choose to share a route, the app also sends the route's name, its line and its stops (a name and a position for each); see *Shared route* below.
 - **Who sees it.** Only the other riders of that group, on their phones. Anyone who has the group's code can join, so share
   it only with people you ride with. Your phone holds a secret that proves to the server that you are a member; the server
   keeps only a hash of it. There is no public page, search or export for groups.
 - **How long it is kept.** Positions are held only in the server's memory (no track history is written). The member list
-  (nicknames, the hash of each secret) and the photos are stored while the group lives and are **deleted when you leave
-  (your entry and your photo at once), two minutes after the creator ends the ride, ten minutes after the last rider has
+  (nicknames, the hash of each secret), the photos and the shared route are stored while the group lives and are **deleted when you leave
+  (your entry and your photo at once; the route stays for the others), two minutes after the creator ends the ride, ten minutes after the last rider has
   left, and in any case 12 hours after the group was created**. Nothing about a group is kept after that. The other riders'
   phones keep your photo only while the group lasts.
+- **Shared route (optional).** Only the person who created the group can share a route, and only when they decide to, after a notice that says who will see it. The route's name, its line and its stops (at most 200, a name and a position each) are sent to the other riders of the group, who are the only ones who can see it. The route is sent without its first and last 300 metres and without the stops inside them, so the place where it starts or ends (often someone's home) is not shared. It is kept only while the group lives and is deleted when whoever shared it removes it, two minutes after the creator ends the ride, ten minutes after the last rider has left and in any case 12 hours after the group was created; it is not deleted when a rider leaves. Nobody starts it for you: each rider chooses whether to follow it. A rider's phone keeps a received route only while the group lasts, unless that rider saves it to their own routes (with no sender and no group).
+- **Group notices.** The notices (someone stops, falls behind, loses signal, joins or leaves, the ride ends) are worked out on each phone from the data already shared in the group; they send nothing more to the server.
 - **How to leave.** Tap *Leave group*: your entry is removed and the app stops sending. If you only close the app or lose
   coverage, the others see you as "lost" and your entry stays until the group is deleted as described above.
 - **What is not stored.** No account, no phone number and no IP address in the group data, and no per-rider log written by
@@ -269,7 +271,7 @@ Google's terms, not on any server of this project. After a restore you scan the 
 - **Android Auto:** Navigation and media run inside Google's Android Auto app;
   OpenCfMoto only receives and relays its video/audio to the dash. Anything
   Android Auto or its apps send is governed by Google's and those apps' terms.
-- **Group rides:** nickname, position and optional photo go to the other riders of your group through the RideScreen server;
+- **Group rides:** nickname, position, optional photo and, if the creator shares it, the route (name, line and stops) go to the other riders of your group through the RideScreen server;
   see [Group rides](#group-rides).
 - The **bike's Wi-Fi** is a local display transport and may have no internet.
   The app keeps it separate from your normal connectivity where Android allows.
