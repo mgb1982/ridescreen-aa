@@ -44,7 +44,7 @@ object LearnedRouteOffer {
         val usual = LearnedRoutes.variants(trips(ctx), lat, lon, toLat, toLon, System.currentTimeMillis()).firstOrNull() ?: return engine
         val first = engine.first()
         val cells = LearnedRoutes.cellsAlong(first.points.map { it.lat to it.lon })
-        return when (LearnedRoutes.place(usual, cells, first.durationSec.toLong())) {
+        return when (LearnedRoutes.place(usual, cells, LearnedRoutes.wholeSeconds(first.durationSec))) {
             // The engine's first choice is the rider's way: it keeps its steps and shows the time really taken.
             LearnedRoutes.Place.IS_FIRST_ROUTE ->
                 listOf(first.copy(durationSec = usual.seconds.toDouble(), label = label(ctx, usual))) + engine.drop(1)

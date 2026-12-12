@@ -163,7 +163,8 @@ object LearnedRoutes {
      * first if the rider knows [KNOWN_SHARE] of it: an unknown road does not win for lack of data.
      */
     fun order(alternatives: List<Scored>): List<Int> {
-        if (alternatives.size < 2) return alternatives.map { it.index }
+        // Without a single known light there is nothing to say against the engine's own order.
+        if (alternatives.size < 2 || alternatives.none { it.waitSeconds > 0 }) return alternatives.map { it.index }
         val first = alternatives.first()
         val ahead = alternatives.drop(1)
             .filter { it.knownShare >= KNOWN_SHARE && it.total < first.total }
@@ -171,6 +172,9 @@ object LearnedRoutes {
         val behind = alternatives.drop(1).filter { it !in ahead }
         return (ahead + first + behind).map { it.index }
     }
+
+    /** The engine's estimate in whole seconds, the same in both apps. */
+    fun wholeSeconds(seconds: Double): Long = kotlin.math.floor(seconds + 0.5).toLong()
 
     /** Share of [routeCells] the rider has been through. */
     fun knownShare(routeCells: Set<Long>, ridden: Set<Long>): Double =

@@ -98,6 +98,10 @@ class LearnedRoutesTest {
         val known = LearnedRoutes.Scored(2, 640, 10, 0.8)
         assertEquals(listOf(2, 0, 1), LearnedRoutes.order(listOf(first, unknown, known)))
         assertEquals(listOf(0, 1), LearnedRoutes.order(listOf(LearnedRoutes.Scored(0, 600, 0, 0.0), unknown)))
+        // No light known on any of them: the engine's order stands, even for a shorter road the rider knows.
+        assertEquals(listOf(0, 1), LearnedRoutes.order(listOf(LearnedRoutes.Scored(0, 600, 0, 1.0), LearnedRoutes.Scored(1, 590, 0, 1.0))))
+        assertEquals(600L, LearnedRoutes.wholeSeconds(599.5))
+        assertEquals(599L, LearnedRoutes.wholeSeconds(599.49))
     }
 
     @Test fun aJamIsNotAnErrand() {
