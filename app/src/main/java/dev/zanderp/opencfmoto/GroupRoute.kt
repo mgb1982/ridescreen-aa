@@ -40,6 +40,54 @@ object GroupRouteLogic {
     const val SIMPLIFY_M = 20.0
     private val ID = Regex("^[0-9a-f]{8}(-[2-9]|-[1-9][0-9]{1,2})?$")
 
+    /** What is cut off each end of a route before it is shared: many start or end at the door of who recorded them. */
+    const val TRIM_M = 300.0
+    /** A track shorter than this is shared whole. */
+    const val TRIM_FROM_M = 2_000.0
+
+    /** The route as it goes out, whether its ends were cut, and the names of the stops that were in them. */
+    class ToShare(val route: SharedRoute, val trimmed: Boolean, val stopsLeftOut: List<String>)
+
+    /** The points of a track between [fromM] and [toM] along it; the two new ends are interpolated in degrees. */
+    fun cut(points: List<GpxPoint>, cumM: DoubleArray, fromM: Double, toM: Double): List<GpxPoint> {
+        fun at(metres: Double): GpxPoint {
+            var i = 0
+            while (i < points.size - 2 && cumM[i + 1] <= metres) i++
+            val span = cumM[i + 1] - cumM[i]
+            val t = if (span <= 0.0) 0.0 else ((metres - cumM[i]) / span).coerceIn(0.0, 1.0)
+            val a = points[i]; val z = points[i + 1]
+            return GpxPoint(a.lat + (z.lat - a.lat) * t, a.lon + (z.lon - a.lon) * t)
+        }
+        val out = ArrayList<GpxPoint>()
+        out += at(fromM)
+        for (i in points.indices) if (cumM[i] > fromM && cumM[i] < toM) out += GpxPoint(points[i].lat, points[i].lon)
+        out += at(toM)
+        return out
+    }
+
+    /**
+     * The route a creator shares from one of his own: without its first and last [TRIM_M], nor the stops that are in
+     * them (a stop there would send the very place the cut is meant to keep). A route received from a group is not
+     * built again: it goes on as it came.
+     */
+    fun toShare(track: GpxTrack, nav: GpxNav): ToShare? {
+        val length = nav.totalM
+        if (track.points.size < 2 || length < TRIM_FROM_M) return build(track, nav)?.let { ToShare(it, false, emptyList()) }
+        val points = cut(track.points, nav.cumDistM, TRIM_M, length - TRIM_M)
+        val cutTrack = GpxTrack(track.name, points, emptyList())
+        val cutNav = GpxNav(cutTrack)
+        val base = build(cutTrack, cutNav) ?: return null
+        val whole = GpxStops.metres(length)
+        val (inside, ends) = nav.stops.partition { it.alongM >= TRIM_M && it.alongM <= whole - TRIM_M }
+        val stops = inside.mapNotNull { s ->
+            val off = GpxStops.metres(GpxStops.project(points, cutNav.cumDistM, GpxPoint(s.lat, s.lon)).second)
+            if (off > GpxStops.SHOWN_M) null
+            else SharedStop(s.id, s.name.orEmpty(), RouteCodec.e5(s.lat), RouteCodec.e5(s.lon),
+                (s.alongM - TRIM_M).toInt().coerceIn(0, base.lenM), off.toInt())
+        }.sortedBy { it.alongM }          // stable: stops that tie keep the order they had
+        return ToShare(base.copy(stops = stops), true, ends.map { it.name.orEmpty() })
+    }
+
     /** The route to send, from a track read on this phone. Null when there is nothing to share. */
     fun build(track: GpxTrack, nav: GpxNav): SharedRoute? {
         val pts = track.points

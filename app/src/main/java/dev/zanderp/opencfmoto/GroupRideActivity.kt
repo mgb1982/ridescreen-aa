@@ -490,7 +490,7 @@ class GroupRideActivity : AppCompatActivity() {
                 val send = { buildAndShare(e) }
                 if (GroupRide.routeConsentGiven()) send() else MaterialAlertDialogBuilder(this)
                     .setTitle(e.name)
-                    .setMessage(R.string.grp_route_consent)
+                    .setMessage(getString(R.string.grp_route_consent) + (if (e.shared) "" else "\n\n" + getString(R.string.grp_route_trim_note)))
                     .setPositiveButton(R.string.grp_route_share) { _, _ -> GroupRide.giveRouteConsent(); send() }
                     .setNegativeButton(android.R.string.cancel, null).show()
             }
@@ -500,14 +500,21 @@ class GroupRideActivity : AppCompatActivity() {
     private fun buildAndShare(e: GpxLibrary.Entry) {
         val file = GpxLibrary.file(this, e)
         kotlin.concurrent.thread(name = "group-route", isDaemon = true) {
-            val route = if (e.shared) GpxLibrary.shared(this, e) else runCatching {   // a received route goes on as it came
+            // A received route goes on as it came; one of the rider's own goes without its two ends.
+            val out = if (e.shared) GpxLibrary.shared(this, e)?.let { GroupRouteLogic.ToShare(it, false, emptyList()) } else runCatching {
                 val track = GpxParser.parse(file).let { if (e.reversed) it.reversed() else it }
-                GroupRouteLogic.build(track, GpxNav(track))
+                GroupRouteLogic.toShare(track, GpxNav(track))
             }.getOrNull()
+            val route = out?.route
+            val sent = when {
+                out == null || !out.trimmed -> getString(R.string.grp_route_sent)
+                out.stopsLeftOut.isEmpty() -> getString(R.string.grp_route_sent) + " " + getString(R.string.grp_route_trim_note)
+                else -> getString(R.string.grp_route_sent) + " " + getString(R.string.grp_route_trim_stops, out.stopsLeftOut.size)
+            }
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (route == null) routeResult(GroupRide.RouteSent.Failed, null)
-                else GroupRide.shareRoute(route) { routeResult(it, getString(R.string.grp_route_sent)) }
+                else GroupRide.shareRoute(route) { routeResult(it, sent) }
             }
         }
     }

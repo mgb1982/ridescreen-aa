@@ -14,4 +14,6 @@
     <string name="grp_route_kept">Saved to My routes.</string>
     <string name="grp_route_common_stop">Next stop of the group: %1$s</string>
     <string name="grp_route_common_stop_at">Next stop of the group: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">It is sent without its first and last 300 m.</string>
+    <string name="grp_route_trim_stops">It is sent without its first and last 300 m, nor the %1$d stops in them.</string>
 </resources>

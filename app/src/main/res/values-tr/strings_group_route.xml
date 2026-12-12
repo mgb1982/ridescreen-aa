@@ -14,4 +14,6 @@
     <string name="grp_route_kept">Rotalarıma kaydedildi.</string>
     <string name="grp_route_common_stop">Grubun sonraki durağı: %1$s</string>
     <string name="grp_route_common_stop_at">Grubun sonraki durağı: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">İlk ve son 300 m olmadan gönderilir.</string>
+    <string name="grp_route_trim_stops">İlk ve son 300 m ile oradaki %1$d durak olmadan gönderilir.</string>
 </resources>

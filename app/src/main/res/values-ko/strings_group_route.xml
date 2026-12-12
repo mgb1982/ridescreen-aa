@@ -14,4 +14,6 @@
     <string name="grp_route_kept">내 경로에 저장했습니다.</string>
     <string name="grp_route_common_stop">그룹의 다음 정차 지점: %1$s</string>
     <string name="grp_route_common_stop_at">그룹의 다음 정차 지점: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">처음과 마지막 300 m는 빼고 보냅니다.</string>
+    <string name="grp_route_trim_stops">처음과 마지막 300 m, 그리고 그 안의 정차 지점 %1$d곳은 빼고 보냅니다.</string>
 </resources>

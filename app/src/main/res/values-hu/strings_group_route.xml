@@ -14,4 +14,6 @@
     <string name="grp_route_kept">Mentve a Saját útvonalak közé.</string>
     <string name="grp_route_common_stop">A csoport következő megállója: %1$s</string>
     <string name="grp_route_common_stop_at">A csoport következő megállója: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Az első és az utolsó 300 m nélkül küldjük el.</string>
+    <string name="grp_route_trim_stops">Az első és az utolsó 300 m nélkül küldjük el, az ott lévő %1$d megálló nélkül.</string>
 </resources>

@@ -14,4 +14,6 @@
     <string name="grp_route_kept">Opgeslagen in Mijn routes.</string>
     <string name="grp_route_common_stop">Volgende stop van de groep: %1$s</string>
     <string name="grp_route_common_stop_at">Volgende stop van de groep: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Wordt verzonden zonder de eerste en laatste 300 m.</string>
+    <string name="grp_route_trim_stops">Wordt verzonden zonder de eerste en laatste 300 m en zonder de %1$d stops daarin.</string>
 </resources>

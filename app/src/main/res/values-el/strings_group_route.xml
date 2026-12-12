@@ -14,4 +14,6 @@
     <string name="grp_route_kept">Αποθηκεύτηκε στις Διαδρομές μου.</string>
     <string name="grp_route_common_stop">Επόμενη στάση της ομάδας: %1$s</string>
     <string name="grp_route_common_stop_at">Επόμενη στάση της ομάδας: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Στέλνεται χωρίς τα πρώτα και τα τελευταία 300 μ.</string>
+    <string name="grp_route_trim_stops">Στέλνεται χωρίς τα πρώτα και τα τελευταία 300 μ. και χωρίς τις %1$d στάσεις που βρίσκονται εκεί.</string>
 </resources>

@@ -14,4 +14,6 @@
     <string name="grp_route_kept">Guardada en Mis rutas.</string>
     <string name="grp_route_common_stop">Siguiente parada del grupo: %1$s</string>
     <string name="grp_route_common_stop_at">Siguiente parada del grupo: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Se envía sin los primeros y los últimos 300 m.</string>
+    <string name="grp_route_trim_stops">Se envía sin los primeros y los últimos 300 m, ni las %1$d paradas que hay en ellos.</string>
 </resources>

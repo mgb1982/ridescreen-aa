@@ -14,4 +14,6 @@
     <string name="grp_route_kept">Запазено в Моите маршрути.</string>
     <string name="grp_route_common_stop">Следваща спирка на групата: %1$s</string>
     <string name="grp_route_common_stop_at">Следваща спирка на групата: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Изпраща се без първите и последните 300 м.</string>
+    <string name="grp_route_trim_stops">Изпраща се без първите и последните 300 м и без %1$d спирки в тях.</string>
 </resources>

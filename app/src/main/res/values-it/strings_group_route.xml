@@ -14,4 +14,6 @@
     <string name="grp_route_kept">Salvato in I miei percorsi.</string>
     <string name="grp_route_common_stop">Prossima sosta del gruppo: %1$s</string>
     <string name="grp_route_common_stop_at">Prossima sosta del gruppo: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Viene inviato senza i primi e gli ultimi 300 m.</string>
+    <string name="grp_route_trim_stops">Viene inviato senza i primi e gli ultimi 300 m, né le %1$d soste che vi si trovano.</string>
 </resources>

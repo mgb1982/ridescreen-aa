@@ -14,4 +14,6 @@
     <string name="grp_route_kept">Enregistré dans Mes itinéraires.</string>
     <string name="grp_route_common_stop">Prochain arrêt du groupe : %1$s</string>
     <string name="grp_route_common_stop_at">Prochain arrêt du groupe : %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Il est envoyé sans ses 300 premiers et derniers mètres.</string>
+    <string name="grp_route_trim_stops">Il est envoyé sans ses 300 premiers et derniers mètres, ni les %1$d arrêts qui s\'y trouvent.</string>
 </resources>
