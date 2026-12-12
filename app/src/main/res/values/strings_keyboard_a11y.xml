@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Optional keyboard accessibility service (GitHub build). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="kbd_a11y_label">RideScreen keyboard &amp; remote keys</string>
+    <string name="kbd_a11y_description">Lets the keys of a Bluetooth keyboard or remote drive Android Auto on the dash even when RideScreen is not on screen. It only reads keys from external keyboards and remotes, only while connected to the dash; it never reads screen content or what you type on the phone.</string>
+    <string name="kbd_a11y_button_off">Keys in the background: OFF — turn on…</string>
+    <string name="kbd_a11y_button_on">Keys in the background: ON</string>
+    <string name="kbd_a11y_dialog_message">So taught keys work even while Android Auto holds the keyboard focus, turn on \"RideScreen keyboard &amp; remote keys\" in Android\'s accessibility settings (Installed apps / Downloaded apps).\n\nWhile it is on and RideScreen is connected to the dash, the external keyboard\'s keys (Esc / Back included) go to Android Auto, not to the phone. If a key wakes the phone from sleep, RideScreen locks it again right after.</string>
+    <string name="kbd_a11y_open">Open settings</string>
+</resources>

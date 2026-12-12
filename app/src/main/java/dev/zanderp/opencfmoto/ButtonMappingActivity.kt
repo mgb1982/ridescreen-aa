@@ -52,6 +52,7 @@ class ButtonMappingActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.remote_pad_on).setOnClickListener { setRemotePad(true) }
         findViewById<MaterialButton>(R.id.remote_pad_off).setOnClickListener { setRemotePad(false) }
         findViewById<MaterialButton>(R.id.btn_teach_remote).setOnClickListener { teachRemote() }
+        findViewById<MaterialButton>(R.id.btn_kbd_a11y).setOnClickListener { askKeyboardA11y() }
         findViewById<MaterialButton>(R.id.btn_dedicated_pick).setOnClickListener { pickDedicatedRemote() }
         setupExternalControl()
 
@@ -176,6 +177,22 @@ class ButtonMappingActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tv_presence).text =
             "Handlebar sources: ${ButtonPresencePrefs.summarize(this)}"
         highlightOnOff(R.id.remote_pad_on, R.id.remote_pad_off, RemotePad.enabled(this))
+        findViewById<MaterialButton>(R.id.btn_kbd_a11y).apply {
+            visibility = if (KeyboardAccessibilityService.available(context)) View.VISIBLE else View.GONE
+            setText(
+                if (KeyboardAccessibilityService.enabled(context)) R.string.kbd_a11y_button_on
+                else R.string.kbd_a11y_button_off,
+            )
+        }
+    }
+
+    private fun askKeyboardA11y() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.kbd_a11y_label)
+            .setMessage(R.string.kbd_a11y_dialog_message)
+            .setPositiveButton(R.string.kbd_a11y_open) { _, _ -> KeyboardAccessibilityService.openSettings(this) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -202,20 +219,26 @@ class ButtonMappingActivity : AppCompatActivity() {
 
     private fun teachRemote() {
         val gestures = ButtonGesture.entries
+        // No setMessage here: an AlertDialog with a message never shows its item list.
         val special = listOf(
             "→ This device only controls MUSIC (e.g. intercom)",
-            "→ Forget media-key remaps and music-only devices",
+            "→ Forget media-key remaps and music-only devices (now: ${MediaKeyRouting.summary(this)})",
+            "→ Forget keyboard / remote key remaps",
         )
         val items = (special + gestures.map { it.label }).toTypedArray()
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.buttons_teach_remote_pick)
-            .setMessage("Connect to the dash first and turn on \"handlebar buttons drive Android Auto\" (log: mode=control dash). Now: ${MediaKeyRouting.summary(this)}.")
             .setItems(items) { _, which ->
                 when (which) {
                     0 -> waitForMediaKey(null)
                     1 -> {
                         MediaKeyRouting.clear(this)
                         Toast.makeText(this, "Media-key remaps cleared", Toast.LENGTH_SHORT).show()
+                    }
+                    2 -> {
+                        RemotePad.clearMap(this)
+                        LogBus.log("→ remote pad remaps cleared")
+                        Toast.makeText(this, "Keyboard / remote remaps cleared", Toast.LENGTH_SHORT).show()
                     }
                     else -> waitForRemoteKey(gestures[which - special.size])
                 }
@@ -287,6 +310,8 @@ class ButtonMappingActivity : AppCompatActivity() {
             }
             true
         }
+        // While the dialog is up, keys go to the dialog's window, not this activity's dispatchKeyEvent.
+        dlg.setOnKeyListener { _, _, ev -> RemotePad.teachListener?.invoke(ev) ?: false }
         MediaButtonBridge.mediaTeachListener = listen@{ ke, device ->
             runOnUiThread {
                 MediaKeyRouting.teachKey(this, device, ke.keyCode, gesture)

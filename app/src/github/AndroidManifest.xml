@@ -4,4 +4,29 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <!-- GitHub build only (Play restricts accessibility): external keyboard / remote keys reach
+         RideScreen even when Android Auto's projection window holds the keyboard focus. -->
+    <application>
+        <!-- Invisible, own task: gives the keyboard focus back to the phone's display (see the service). -->
+        <activity
+            android:name="dev.zanderp.opencfmoto.FocusTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity="dev.zanderp.opencfmoto.focus"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service
+            android:name="dev.zanderp.opencfmoto.KeyboardAccessibilityService"
+            android:exported="false"
+            android:label="@string/kbd_a11y_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/keyboard_accessibility" />
+        </service>
+    </application>
 </manifest>

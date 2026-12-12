@@ -126,6 +126,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/buttons_teach_remote" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_kbd_a11y"
+                    style="@style/Widget.OpenCfMoto.Segment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone"
+                    android:text="@string/kbd_a11y_button_off" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
