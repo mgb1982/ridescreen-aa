@@ -180,6 +180,50 @@ object LearnedRoutes {
     fun knownShare(routeCells: Set<Long>, ridden: Set<Long>): Double =
         if (routeCells.isEmpty()) 0.0 else routeCells.count { it in ridden }.toDouble() / routeCells.size
 
+    /** A light the rider knows: where it is, the way into it (0 north, 1 east, 2 south, 3 west) and the wait to expect. */
+    class Light(val lat: Double, val lon: Double, val dir: Int, val waitSeconds: Double)
+
+    const val LIGHT_REACH_M = 45.0
+
+    /** 0 = heading north (315-45, lower bound included), 1 = east, 2 = south, 3 = west. */
+    fun quadrant(fromLat: Double, fromLon: Double, toLat: Double, toLon: Double): Int {
+        val y = toLat - fromLat
+        val x = (toLon - fromLon) * cos(Math.toRadians(fromLat))
+        val deg = (Math.toDegrees(kotlin.math.atan2(x, y)) + 360) % 360
+        return (((deg + 45) % 360) / 90).toInt()
+    }
+
+    /**
+     * What the rider's own lights add to a planned [line]: each junction the line passes within [LIGHT_REACH_M] counts
+     * once, with the wait of the way into it that the nearest segment of the line takes.
+     */
+    fun waitOn(line: List<Pair<Double, Double>>, lights: List<Light>): Long {
+        if (line.size < 2 || lights.isEmpty()) return 0L
+        var total = 0.0
+        for ((_, ways) in lights.groupBy { it.lat to it.lon }) {
+            val j = ways.first()
+            val mLat = 111_320.0
+            val mLon = 111_320.0 * cos(Math.toRadians(j.lat))
+            val reachDeg = LIGHT_REACH_M / mLat * 1.5
+            var best = Double.MAX_VALUE; var bestDir = -1
+            for (i in 1 until line.size) {
+                val a = line[i - 1]; val b = line[i]
+                if ((a.first < j.lat - reachDeg && b.first < j.lat - reachDeg) || (a.first > j.lat + reachDeg && b.first > j.lat + reachDeg)) continue
+                val ax = (a.second - j.lon) * mLon; val ay = (a.first - j.lat) * mLat
+                val bx = (b.second - j.lon) * mLon; val by = (b.first - j.lat) * mLat
+                val dx = bx - ax; val dy = by - ay
+                val len2 = dx * dx + dy * dy
+                if (len2 == 0.0) continue
+                val t = (-(ax * dx + ay * dy) / len2).coerceIn(0.0, 1.0)
+                val px = ax + dx * t; val py = ay + dy * t
+                val d = sqrt(px * px + py * py)
+                if (d < best) { best = d; bestDir = quadrant(a.first, a.second, b.first, b.second) }
+            }
+            if (best <= LIGHT_REACH_M) total += ways.firstOrNull { it.dir == bestDir }?.waitSeconds ?: 0.0
+        }
+        return floor(total + 0.5).toLong()
+    }
+
     /** Expected wait at a light: how often the rider stops there times how long, from three passes on. */
     fun expectedWait(passes: Int, stops: Int, waitSeconds: Int): Double =
         if (passes < 3 || stops == 0) 0.0 else (stops.toDouble() / passes) * (waitSeconds.toDouble() / stops)

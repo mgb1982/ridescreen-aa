@@ -108,7 +108,7 @@ object TrafficLights {
      * visit). A failure is remembered for 30 min so reopening the screen doesn't start the wait again.
      * @return signal nodes, and whether some cell is missing.
      */
-    private fun signalsFor(ctx: Context, trips: List<Trip>, progress: (String) -> Unit): Pair<List<DoubleArray>, Boolean> {
+    private fun signalsFor(ctx: Context, trips: List<Trip>, progress: (String) -> Unit, download: Boolean = true): Pair<List<DoubleArray>, Boolean> {
         val cells = LinkedHashSet<String>()
         for (t in trips) for (p in t.points) cells += cellKey(p.lat, p.lon)
         val out = ArrayList<DoubleArray>()
@@ -118,7 +118,8 @@ object TrafficLights {
             if (cached != null) out += cached else missing += key
         }
         var failed = false
-        if (missing.isNotEmpty()) {
+        if (missing.isNotEmpty() && !download) failed = true
+        else if (missing.isNotEmpty()) {
             val marker = File(cacheDir(ctx), "fail.stamp")
             val recentFail = marker.isFile && System.currentTimeMillis() - marker.lastModified() < FAIL_BACKOFF_MS
             if (recentFail) {
@@ -194,11 +195,19 @@ object TrafficLights {
 
     // ── Analysis
 
-    fun analyse(ctx: Context, progress: (String) -> Unit): Result {
+    /**
+     * What the rider's trips say about each light and way into it, from the signals already on the phone: nothing is
+     * asked of the network (asking for the cells of the trips would tell where the rider has been). Empty until the
+     * lights screen has been opened once.
+     */
+    fun known(ctx: Context): List<Approach> =
+        analyse(ctx, download = false) {}.junctions.flatMap { it.approaches }
+
+    fun analyse(ctx: Context, download: Boolean = true, progress: (String) -> Unit): Result {
         progress(ctx.getString(R.string.tl_progress_trips))
         val trips = TripStore.list(ctx).filter { it.points.size >= 30 }
         if (trips.isEmpty()) return Result(emptyList(), emptyList(), 0, 0, false)
-        val (nodes, failed) = signalsFor(ctx, trips, progress)
+        val (nodes, failed) = signalsFor(ctx, trips, progress, download)
         progress(ctx.getString(R.string.tl_progress_analysing))
         val junctions = clusterJunctions(nodes)
         val jGrid = HashMap<Long, MutableList<Junction>>()

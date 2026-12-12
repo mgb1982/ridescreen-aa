@@ -141,6 +141,24 @@ class LearnedRoutesTest {
         assertEquals(t.points[50].time, s.points.first().time)
     }
 
+    @Test fun theLightsOfAPlannedLine() {
+        // A line going north past a junction 20 m to its east, then turning east past another.
+        val line = listOf(lat0 to lon0, lat0 + 100 * dLat to lon0, lat0 + 100 * dLat to lon0 + 0.01)
+        val dLon = 20.0 / (111_320.0 * Math.cos(Math.toRadians(lat0)))
+        val first = lat0 + 50 * dLat to lon0 + dLon
+        val second = lat0 + 100 * dLat + 2 * dLat to lon0 + 0.005
+        val lights = listOf(
+            LearnedRoutes.Light(first.first, first.second, 0, 20.0),      // going north: counts
+            LearnedRoutes.Light(first.first, first.second, 2, 90.0),      // going south: not this line
+            LearnedRoutes.Light(second.first, second.second, 1, 12.4),    // going east: counts
+            LearnedRoutes.Light(lat0 + 50 * dLat, lon0 + 5 * dLon, 0, 60.0), // 100 m aside: not passed
+        )
+        assertEquals(32L, LearnedRoutes.waitOn(line, lights))
+        assertEquals(0L, LearnedRoutes.waitOn(line, emptyList()))
+        assertEquals(0, LearnedRoutes.quadrant(0.0, 0.0, 1.0, -1.0))   // 315: north, lower bound included
+        assertEquals(1, LearnedRoutes.quadrant(0.0, 0.0, 1.0, 1.0))    // 45: east
+    }
+
     @Test fun aLightCountsFromThreePasses() {
         assertEquals(0.0, LearnedRoutes.expectedWait(2, 2, 60), 1e-9)
         assertEquals(20.0, LearnedRoutes.expectedWait(6, 3, 120), 1e-9)
