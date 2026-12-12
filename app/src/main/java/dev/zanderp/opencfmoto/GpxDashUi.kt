@@ -2546,7 +2546,7 @@ class GpxDashUi(
                 if (!isAlive()) return
                 val was = reckoning.isEstimating
                 val nav = liveNav
-                val route = safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() }
+                val route = safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() } ?: safety.sectionRoute()
                 val e = reckoning.step(obdSpeedMs(), SafetyClock.nowSeconds()) { p, c, m -> RoadFollow.advance(p, c, m, route, safety.ways()) }
                 if (e == null) {
                     if (was) log("[POS] estimate stopped after ${reckoning.meters.toInt()} m (no OBD speed, or too long without GPS) ($where)")

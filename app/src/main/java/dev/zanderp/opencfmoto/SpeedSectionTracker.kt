@@ -34,11 +34,21 @@ class SpeedSectionTracker {
         var lastAt: Double,
         /** The closest the rider has been to the section's end (m). */
         var nearestEnd: Double = Double.MAX_VALUE,
-    )
+        /** Metres ridden in a row away from the section's line, with real fixes. */
+        var offLine: Double = 0.0,
+        /** The farthest along the line the rider has been, with real fixes (m). */
+        var farthestAlong: Double = 0.0,
+        var lastEstimated: Boolean = false,
+    ) {
+        val line: RoutePath? = RoutePath.of(section.path)
+    }
 
     private var active: Active? = null
 
     val isActive: Boolean get() = active != null
+
+    /** The line of the section the rider is in, when the catalogue has it: the road to follow without GPS. */
+    val activePath: List<SafetyPoint> get() = active?.section?.path.orEmpty()
 
     fun reset() {
         active = null
@@ -53,6 +63,8 @@ class SpeedSectionTracker {
         now: Double,
         /** With a route in use and the rider on it: whether the route still goes by a point. Null without one. */
         routeReaches: ((SafetyPoint) -> Boolean)? = null,
+        /** The position is worked out without GPS (OBD speed along the road): it proves nothing about leaving. */
+        estimated: Boolean = false,
     ): SectionProgress? {
         val current = active
         if (current != null) {
@@ -77,6 +89,40 @@ class SpeedSectionTracker {
             if (toEnd <= gateMeters && current.distance > straight * 0.3) {
                 active = null      // reached the end: the camera there has measured it
                 return null
+            }
+            // With the section's own line there is no guessing where the watched road goes: the rules below it (the
+            // straight axis, riding away, the route, the corridor) give way to the line itself.
+            val line = current.line
+            if (line != null) {
+                val hit = line.project(position)
+                val wasEstimated = current.lastEstimated
+                current.lastEstimated = estimated
+                // Past the end: the nearest point of the line is its very end, and the rider is still by it.
+                if (current.distance > straight * 0.3 && hit.alongMeters >= line.lengthMeters - 1.0 && toEnd <= passedAsideMeters) {
+                    active = null
+                    return null
+                }
+                // Off the watched road. Only real fixes say so: an estimate neither adds to the count nor clears it.
+                if (hit.offsetMeters > offLineMeters) {
+                    if (!estimated && !wasEstimated && plausible && (speedKmh ?: 0.0) >= 1) current.offLine += step
+                    if (current.offLine > offLineRiddenMeters) {
+                        active = null
+                        return null
+                    }
+                } else if (!estimated) current.offLine = 0.0
+                // Turned round on the watched road itself: still on the line, going back along it.
+                if (!estimated) {
+                    current.farthestAlong = maxOf(current.farthestAlong, hit.alongMeters)
+                    if (hit.alongMeters < current.farthestAlong - turnedBackMeters) {
+                        active = null
+                        return null
+                    }
+                }
+                if (current.distance > straight * 2 + maxExtraMeters) {
+                    active = null
+                    return null
+                }
+                return progress(current, now)
             }
             // Past the end without touching its 60 m gate (a fix off to one side coming out of a tunnel), or off
             // by a side exit before it: the average went on for half an hour after the section (rc7 rides, 10 Dec).
@@ -169,6 +215,12 @@ class SpeedSectionTracker {
         const val passedAsideMeters = 400.0
         /** With a route that does not go by the end camera: this far to one side of the section's line, the rider is out (m). */
         const val leftByRouteMeters = 150.0
+        /** With the section's line: farther than this from it is off it (m)... */
+        const val offLineMeters = 100.0
+        /** ...and off it for this many metres ridden with real fixes, the rider is out (m). */
+        const val offLineRiddenMeters = 150.0
+        /** With the section's line: this far back along it from the farthest point reached, the rider turned round (m). */
+        const val turnedBackMeters = 300.0
         /** Ridden beyond twice the section's straight length plus this, the section is over (m). */
         const val maxExtraMeters = 2_000.0
         /** A route goes by a point when it passes this close to it, ahead of the rider (m). */

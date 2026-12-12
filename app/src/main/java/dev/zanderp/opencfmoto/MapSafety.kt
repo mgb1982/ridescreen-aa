@@ -215,6 +215,16 @@ class MapSafety(
     }
 
     /** The route as a [RoutePath], rebuilt only when [nav] is another object ([points] is read then). */
+    private var sectionLine: List<SafetyPoint> = emptyList()
+    private var sectionRoute: RoutePath? = null
+
+    /** Without a route, the road to follow with no GPS is the line of the section the rider is in, if it has one. */
+    fun sectionRoute(): RoutePath? {
+        val line = service.sectionPath()
+        if (line !== sectionLine) { sectionLine = line; sectionRoute = if (line.size >= 2) RoutePath.of(line) else null }
+        return sectionRoute
+    }
+
     fun routeFor(nav: Any?, points: () -> List<GpxPoint>): RoutePath? {
         if (nav == null) { cachedNav = null; cachedRoute = null; return null }
         if (nav !== cachedNav) {
@@ -241,6 +251,7 @@ class MapSafety(
             if (loc.hasAccuracy()) loc.accuracy.toDouble() else null,
             now,
             routeReaches(route, here),
+            loc.provider == "obd",
         )
         val tol = service.tolerance()
         val u = units()

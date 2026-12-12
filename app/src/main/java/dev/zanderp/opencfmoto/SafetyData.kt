@@ -234,6 +234,7 @@ object SafetyTileStore {
                     put("startLon", s.startLongitude)
                     put("endLat", s.endLatitude)
                     put("endLon", s.endLongitude)
+                    if (s.path.size >= 2) put("path", RouteCodec.encodeLine(s.path.map { it.latitude to it.longitude }))
                 },
             )
         }
@@ -328,7 +329,7 @@ object SafetyTileStore {
             val endLat = s.getDouble("endLat")
             val endLon = s.getDouble("endLon")
             if (!validLatitude(startLat) || !validLongitude(startLon) || !validLatitude(endLat) || !validLongitude(endLon)) continue
-            sections.add(SpeedSection(id, limit, startLat, startLon, endLat, endLon))
+            sections.add(SpeedSection(id, limit, startLat, startLon, endLat, endLon, OsmSpeedCameraProvider.sectionPath(s.optString("path"))))
         }
         val ways = ArrayList<RoadWay>()
         val waysJson = dto.getJSONArray("ways")

@@ -255,7 +255,9 @@ object OsmSpeedCameraProvider {
                 }
             }
             if (enforced == SpeedCamera.Kind.AVERAGE) {
-                allSections += sections(relationID, limit, froms, tos, devices.map { it.second })
+                // "paths": one line per entry ("from"), in their order; null where none could be worked out.
+                val paths = (el.opt("paths") as? org.json.JSONArray)?.let { a -> (0 until a.length()).map { a.opt(it) as? String } }.orEmpty()
+                allSections += sections(relationID, limit, froms, tos, devices.map { it.second }, paths)
             }
         }
         return Parsed(cameras, allSections, ways)
@@ -272,6 +274,7 @@ object OsmSpeedCameraProvider {
         froms: List<SafetyPoint>,
         tos: List<SafetyPoint>,
         devices: List<SafetyPoint>,
+        paths: List<String?> = emptyList(),
     ): List<SpeedSection> {
         val pairs = ArrayList<Pair<SafetyPoint, SafetyPoint>>()
         if (froms.isNotEmpty() && tos.isNotEmpty()) {
@@ -299,10 +302,19 @@ object OsmSpeedCameraProvider {
                 SpeedSection(
                     id, limitKmh, pair.first.latitude, pair.first.longitude,
                     pair.second.latitude, pair.second.longitude,
+                    sectionPath(paths.getOrNull(n)),
                 ),
             )
         }
         return out
+    }
+
+    /** A section's line from the catalogue (polyline, 1e5); empty when absent or malformed. */
+    fun sectionPath(text: String?): List<SafetyPoint> {
+        if (text.isNullOrEmpty()) return emptyList()
+        val line = RouteCodec.decodeLine(text) ?: return emptyList()
+        if (line.size < 2 || line.any { it.first !in -90.0..90.0 || it.second !in -180.0..180.0 }) return emptyList()
+        return line.map { SafetyPoint(it.first, it.second) }
     }
 
     /** Parses an Overpass response into speed cameras (empty on anything unusable). */
