@@ -586,7 +586,7 @@ object GroupRide {
                         session = updated
                         appCtx?.let { persist(it, updated) }
                     }
-                    val (next, notices) = GroupEvents.step(events, infos(), moving, SystemClock.elapsedRealtime())
+                    val (next, notices) = GroupEvents.step(events, infos(), moving, SystemClock.elapsedRealtime(), routeView())
                     events = next
                     showEvents(notices)
                 }
@@ -724,13 +724,33 @@ object GroupRide {
         DashCards.groupCard(app, parts.joinToString(" · "), AA_CARD_SHOW_MS)
     }
 
+    private var routeState = GroupRouteLogic.CommonState()
+
+    /** Where the riders who count are along the group's route, for the "last of the group" notice; null without a route. */
+    private fun routeView(): GroupRouteView? {
+        val route = sharedRoute ?: run { routeState = GroupRouteLogic.CommonState(); return null }
+        val fresh = members.filter {
+            it.state != GroupMemberState.LOST && it.state != GroupMemberState.LEFT && it.lat != null && it.lon != null
+        }.map { GroupRouteLogic.Rider(it.id, it.lat!!, it.lon!!) }
+        val next = GroupRouteLogic.commonStop(route, fresh, routeState).second
+        routeState = next
+        val me = you
+        return GroupRouteView(
+            me?.takeIf { it in next.counting }?.let { next.along[it] },
+            next.along.filterKeys { it in next.counting && it != me },
+        )
+    }
+
     private fun eventText(ctx: Context, e: GroupEvent): String {
         val name = e.name.orEmpty()
+        fun far(d: Double) = GroupRideLogic.distanceText(d, Fmt.imperial(ctx), Locale.getDefault())
         return when (e.kind) {
+            GroupEventKind.LAST -> ctx.getString(R.string.grp_evt_last, name, far(e.distanceMeters ?: 0.0))
             GroupEventKind.LOST -> ctx.getString(R.string.grp_evt_lost, name)
             GroupEventKind.BEHIND -> {
                 val d = e.distanceMeters
-                if (d == null) ctx.getString(R.string.grp_evt_behind, name)
+                if (e.count > 1) ctx.getString(R.string.grp_evt_behind_many, e.count, far(d ?: 0.0))
+                else if (d == null) ctx.getString(R.string.grp_evt_behind, name)
                 else ctx.getString(R.string.grp_evt_behind_at, name, GroupRideLogic.distanceText(d, Fmt.imperial(ctx), Locale.getDefault()))
             }
             GroupEventKind.STOPPED -> ctx.getString(R.string.grp_evt_stopped, name)

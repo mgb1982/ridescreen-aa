@@ -210,4 +210,81 @@ class GroupEventsTest {
         assertEquals(0, GroupEvents.summary(ev.take(1)).extra)
         assertEquals(0, GroupEvents.summary(emptyList()).shown.size)
     }
+
+    // ── "Left behind" for groups of any size: one summary without a route, the last of the group with one.
+
+    private fun runOn(t: Long, mine: Double?, along: Map<String, Double>, vararg l: GroupMemberInfo): List<GroupEvent> {
+        val (n, e) = GroupEvents.step(st, l.toList(), true, t, GroupRouteView(mine, along))
+        st = n
+        return e
+    }
+
+    @Test fun withoutRouteOneSummaryForEverybodyLeftBehind() {
+        run(0, true, me, info("a"), info("b"), info("c"))
+        val e = run(1_000, true, me, info("a", dist = 2_100.0), info("b", dist = 3_400.0), info("c", dist = 2_600.0))
+        assertEquals(listOf(GroupEventKind.BEHIND), kinds(e))
+        assertEquals(3, e[0].count)
+        assertEquals("b", e[0].riderId)                     // the farthest is the one named
+        assertEquals(3_400.0, e[0].distanceMeters!!, 0.0)
+    }
+
+    @Test fun withoutRouteOneRiderIsNamedAlone() {
+        run(0, true, me, info("a"), info("b"))
+        val e = run(1_000, true, me, info("a", dist = 2_100.0), info("b"))
+        assertEquals(1, e.single().count)
+        assertEquals("a", e.single().riderId)
+    }
+
+    @Test fun theSummaryComesBackOnlyWhenMoreFallBehindAndLater() {
+        run(0, true, me, info("a"), info("b"), info("c"), info("d"), info("e"))
+        fun far(vararg ids: String) = listOf("a", "b", "c", "d", "e").map { info(it, dist = if (it in ids) 2_500.0 else 100.0) }.toTypedArray()
+        assertEquals(3, run(1_000, true, me, *far("a", "b", "c")).single().count)
+        // Two more within the five minutes: nothing. One comes back: nothing.
+        assertTrue(run(120_000, true, me, *far("a", "b", "c", "d", "e")).isEmpty())
+        assertTrue(run(200_000, true, me, *far("a", "b", "c", "d")).isEmpty())
+        // After the five minutes, with more than were said: it is said again, as it stands.
+        assertEquals(5, run(302_000, true, me, *far("a", "b", "c", "d", "e")).single().count)
+        // The same five, later still: nothing new to say.
+        assertTrue(run(700_000, true, me, *far("a", "b", "c", "d", "e")).isEmpty())
+    }
+
+    @Test fun onTheRouteOnlyTheLastOfTheGroupIsAnnounced() {
+        runOn(0, 5_000.0, mapOf("a" to 4_900.0, "b" to 4_800.0), info("a"), info("b"))
+        // Both are far behind in a straight line too; with the route, one notice, about the last one.
+        val e = runOn(1_000, 5_000.0, mapOf("a" to 2_900.0, "b" to 2_500.0), info("a", dist = 2_100.0), info("b", dist = 2_500.0))
+        assertEquals(listOf(GroupEventKind.LAST), kinds(e))
+        assertEquals("b", e[0].riderId)
+        assertEquals(2_500.0, e[0].distanceMeters!!, 0.0)
+    }
+
+    @Test fun theLastOfTheGroupNeedsTwoKilometresAndIsNeverMe() {
+        runOn(0, 5_000.0, mapOf("a" to 4_900.0), info("a"))
+        assertTrue(runOn(1_000, 5_000.0, mapOf("a" to 3_100.0), info("a")).isEmpty())          // 1,900 m: not yet
+        assertEquals(listOf(GroupEventKind.LAST), kinds(runOn(2_000, 5_000.0, mapOf("a" to 2_900.0), info("a"))))
+        st = GroupEventState()
+        runOn(0, 1_000.0, mapOf("a" to 4_900.0), info("a"))
+        assertTrue(runOn(1_000, 1_000.0, mapOf("a" to 9_000.0), info("a")).isEmpty())          // I am the last one
+    }
+
+    @Test fun twoAtTheTailDoNotSwapTheNotice() {
+        runOn(0, 5_000.0, mapOf("a" to 4_900.0, "b" to 4_800.0), info("a"), info("b"))
+        assertEquals("b", runOn(1_000, 5_000.0, mapOf("a" to 2_550.0, "b" to 2_500.0), info("a"), info("b")).single().riderId)
+        // They pass each other within a hundred metres, again and again, long after the quiet time: still one notice.
+        assertTrue(runOn(400_000, 5_000.0, mapOf("a" to 2_480.0, "b" to 2_500.0), info("a"), info("b")).isEmpty())
+        assertTrue(runOn(800_000, 5_000.0, mapOf("a" to 2_520.0, "b" to 2_500.0), info("a"), info("b")).isEmpty())
+    }
+
+    @Test fun whenTheLastStopsCountingTheNextOneInherits() {
+        runOn(0, 5_000.0, mapOf("a" to 4_900.0, "b" to 4_800.0), info("a"), info("b"))
+        assertEquals("b", runOn(1_000, 5_000.0, mapOf("a" to 2_900.0, "b" to 2_500.0), info("a"), info("b")).single().riderId)
+        // b leaves the route (no longer counts): a is the last now, but within the quiet five minutes nothing is said...
+        assertTrue(runOn(100_000, 5_000.0, mapOf("a" to 2_900.0), info("a"), info("b")).isEmpty())
+        // ...and after them it is.
+        assertEquals("a", runOn(302_000, 5_000.0, mapOf("a" to 2_900.0), info("a"), info("b")).single().riderId)
+    }
+
+    @Test fun offTheRouteMyselfTheSummaryIsUsed() {
+        runOn(0, null, mapOf("a" to 4_900.0), info("a"))
+        assertEquals(listOf(GroupEventKind.BEHIND), kinds(runOn(1_000, null, mapOf("a" to 100.0), info("a", dist = 2_400.0))))
+    }
 }

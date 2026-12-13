@@ -16,4 +16,6 @@
     <string name="grp_route_common_stop_at">Próxima paragem do grupo: %1$s · %2$s</string>
     <string name="grp_route_trim_note">É enviada sem os primeiros e os últimos 300 m.</string>
     <string name="grp_route_trim_stops">É enviada sem os primeiros e os últimos 300 m, nem as %1$d paragens que lá estão.</string>
+    <string name="grp_evt_last">%1$s vai em último, a %2$s</string>
+    <string name="grp_evt_behind_many">%1$d ficam para trás, o mais distante a %2$s</string>
 </resources>

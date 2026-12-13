@@ -26,14 +26,22 @@ object GroupEventConfig {
     const val REPEAT_MS = 300_000L
 }
 
-enum class GroupEventKind { LOST, BEHIND, STOPPED, JOINED, LEFT, ENDED }
+enum class GroupEventKind { LOST, BEHIND, LAST, STOPPED, JOINED, LEFT, ENDED }
 
 data class GroupEvent(
     val kind: GroupEventKind,
     val riderId: String?,
     val name: String?,
     val distanceMeters: Double?,
+    /** BEHIND only: how many riders are left behind; the rider named is the farthest of them. */
+    val count: Int = 1,
 )
+
+/**
+ * Where the riders who count are along the group's shared route (m), for the "last of the group" notice. [mine] is
+ * null when I am not on the route; [others] holds only the riders who count (see GroupRouteLogic.commonStop).
+ */
+data class GroupRouteView(val mine: Double?, val others: Map<String, Double>)
 
 /** What this client knows about one other rider. [sinceMs] is when this client first saw [state]. */
 data class GroupRiderTrack(
@@ -62,6 +70,12 @@ data class GroupEventState(
     val pending: List<GroupPendingEvent> = emptyList(),
     val lastFiredMs: Map<String, Long> = emptyMap(),
     val lastBatchMs: Long? = null,
+    /** Riders left behind when the summary was last queued; 0 once nobody is. */
+    val behindNotified: Int = 0,
+    /** Who holds the "last of the group" title on the shared route. */
+    val lastId: String? = null,
+    /** LAST already queued for that rider and he has not come back under the re-arm distance. */
+    val lastLatched: Boolean = false,
 )
 
 /** Data for one card: the first events and how many more there are. No text. */
@@ -73,11 +87,18 @@ object GroupEvents {
         GroupEventKind.LEFT -> 0
         GroupEventKind.LOST -> 1
         GroupEventKind.BEHIND -> 2
+        GroupEventKind.LAST -> 2
         GroupEventKind.STOPPED -> 3
         GroupEventKind.JOINED -> 4
     }
 
     private fun key(kind: GroupEventKind, id: String) = "$kind:$id"
+
+    /** The summary and the "last" notice are about the group, not one rider: one entry in the queue for each. */
+    const val GROUP = "*"
+
+    /** The last of the group only changes hands to a rider this much farther back (m): two at the tail do not swap it. */
+    const val LAST_SWAP_METERS = 100.0
 
     private fun behindCandidate(i: GroupMemberInfo): Boolean {
         val m = i.member
@@ -93,6 +114,7 @@ object GroupEvents {
         now: List<GroupMemberInfo>,
         iAmMoving: Boolean,
         nowMs: Long,
+        route: GroupRouteView? = null,
     ): Pair<GroupEventState, List<GroupEvent>> {
         val others = LinkedHashMap<String, GroupMemberInfo>()
         for (i in now) if (!i.isYou) others[i.id] = i
@@ -132,13 +154,13 @@ object GroupEvents {
                 }
             }
 
-            // BEHIND: fires on crossing the threshold, re-arms below the lower distance.
+            // Left behind: in from the threshold, out below the lower distance or once it no longer applies (ahead,
+            // without signal, gone). Nobody is announced one by one: see the summary below.
             val d = info.distanceMeters
-            if (d != null && d < GroupEventConfig.BEHIND_REARM_METERS) t = t.copy(behindLatched = false)
-            if (!t.behindLatched && behindCandidate(info)) {
-                t = t.copy(behindLatched = true)
-                queue(GroupEventKind.BEHIND, id, m.name, d)
-            }
+            val applies = m.hasPosition && d != null && info.relation != GroupRelation.AHEAD &&
+                (m.state == GroupMemberState.MOVING || m.state == GroupMemberState.STOPPED)
+            if (!applies || d!! < GroupEventConfig.BEHIND_REARM_METERS) t = t.copy(behindLatched = false)
+            if (!t.behindLatched && behindCandidate(info)) t = t.copy(behindLatched = true)
 
             // LOST / STOPPED: once per state episode.
             if (!t.noticed) {
@@ -158,6 +180,44 @@ object GroupEvents {
         }
 
         val fired = state.lastFiredMs.filterValues { nowMs - it < GroupEventConfig.REPEAT_MS }
+        fun quiet(kind: GroupEventKind) = fired.containsKey(key(kind, GROUP))
+
+        // With the group's route and me on it, one notice: who rides last, measured along the route. A stretched
+        // group of forty would otherwise announce half of itself, one by one, to whoever leads.
+        var lastId: String? = null
+        var lastLatched = false
+        var lastGap: Double? = null
+        var behindNotified = state.behindNotified
+        val behind = tracks.filterValues { it.behindLatched }.keys
+        val mine = route?.mine
+        if (route != null && mine != null) {
+            val candidate = route.others.minByOrNull { it.value }
+            val holder = state.lastId?.takeIf { it in route.others }
+            val who = when {
+                candidate == null -> null
+                holder != null && candidate.value >= route.others.getValue(holder) - LAST_SWAP_METERS -> holder
+                else -> candidate.key
+            }
+            if (who != null && route.others.getValue(who) < mine) {
+                lastId = who
+                val gap = mine - route.others.getValue(who)
+                lastGap = gap
+                lastLatched = state.lastLatched && who == state.lastId && gap >= GroupEventConfig.BEHIND_REARM_METERS
+                if (!lastLatched && gap > GroupEventConfig.BEHIND_METERS && !quiet(GroupEventKind.LAST)) {
+                    lastLatched = true
+                    queue(GroupEventKind.LAST, GROUP, tracks[who]?.name, gap)
+                }
+            }
+            behindNotified = 0
+        } else {
+            // Without a route: one summary when somebody first falls behind, and again only if more do, later.
+            if (behind.isEmpty()) behindNotified = 0
+            else if (behind.size > behindNotified && !quiet(GroupEventKind.BEHIND)) {
+                behindNotified = behind.size
+                queue(GroupEventKind.BEHIND, GROUP, null, null)
+            }
+        }
+        val farthest = behind.mapNotNull { others[it] }.maxByOrNull { it.distanceMeters ?: 0.0 }
         // Drop what expired, is no longer true, or was announced too recently.
         val keep = pending.filter { p ->
             if (nowMs - p.queuedMs > GroupEventConfig.PENDING_MAX_MS) return@filter false
@@ -168,7 +228,8 @@ object GroupEvents {
                 GroupEventKind.LEFT -> true
                 GroupEventKind.LOST -> t != null && t.state == GroupMemberState.LOST
                 GroupEventKind.STOPPED -> t != null && t.state == GroupMemberState.STOPPED && iAmMoving
-                GroupEventKind.BEHIND -> info != null && behindCandidate(info)
+                GroupEventKind.BEHIND -> farthest != null && (route?.mine == null)
+                GroupEventKind.LAST -> lastId != null && (lastGap ?: 0.0) >= GroupEventConfig.BEHIND_REARM_METERS
                 GroupEventKind.JOINED -> t != null && t.state != GroupMemberState.LEFT
                 GroupEventKind.ENDED -> false
             }
@@ -180,13 +241,19 @@ object GroupEvents {
         val last = state.lastBatchMs
         val due = keep.isNotEmpty() && (last == null || nowMs - last >= GroupEventConfig.MIN_GAP_MS)
         return if (due) {
-            val out = keep.sortedWith(compareBy({ priority(it.kind) }, { it.queuedMs }))
-                .map { GroupEvent(it.kind, it.riderId, it.name, it.distanceMeters) }
+            val out = keep.sortedWith(compareBy({ priority(it.kind) }, { it.queuedMs })).map {
+                when (it.kind) {
+                    // Said as they stand when the notice goes out, not as they were when it was queued.
+                    GroupEventKind.BEHIND -> GroupEvent(it.kind, farthest?.id, farthest?.member?.name, farthest?.distanceMeters, behind.size)
+                    GroupEventKind.LAST -> GroupEvent(it.kind, lastId, lastId?.let { id -> tracks[id]?.name }, lastGap)
+                    else -> GroupEvent(it.kind, it.riderId, it.name, it.distanceMeters)
+                }
+            }
             val newFired = HashMap(fired)
             for (p in keep) newFired[key(p.kind, p.riderId)] = nowMs
-            GroupEventState(true, tracks, emptyList(), newFired, nowMs) to out
+            GroupEventState(true, tracks, emptyList(), newFired, nowMs, behindNotified, lastId, lastLatched) to out
         } else {
-            GroupEventState(true, tracks, keep, fired, last) to emptyList()
+            GroupEventState(true, tracks, keep, fired, last, behindNotified, lastId, lastLatched) to emptyList()
         }
     }
 

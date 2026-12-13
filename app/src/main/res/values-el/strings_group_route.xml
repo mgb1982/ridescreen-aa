@@ -16,4 +16,6 @@
     <string name="grp_route_common_stop_at">Επόμενη στάση της ομάδας: %1$s · %2$s</string>
     <string name="grp_route_trim_note">Στέλνεται χωρίς τα πρώτα και τα τελευταία 300 μ.</string>
     <string name="grp_route_trim_stops">Στέλνεται χωρίς τα πρώτα και τα τελευταία 300 μ. και χωρίς τις %1$d στάσεις που βρίσκονται εκεί.</string>
+    <string name="grp_evt_last">%1$s πάει τελευταίος, %2$s πίσω</string>
+    <string name="grp_evt_behind_many">%1$d μένουν πίσω, ο πιο μακρινός στα %2$s</string>
 </resources>
