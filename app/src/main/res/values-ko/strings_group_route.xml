@@ -16,4 +16,6 @@
     <string name="grp_route_common_stop_at">그룹의 다음 정차 지점: %1$s · %2$s</string>
     <string name="grp_route_trim_note">처음과 마지막 300 m는 빼고 보냅니다.</string>
     <string name="grp_route_trim_stops">처음과 마지막 300 m, 그리고 그 안의 정차 지점 %1$d곳은 빼고 보냅니다.</string>
+    <string name="grp_evt_last">%1$s 님이 맨 뒤, %2$s 뒤</string>
+    <string name="grp_evt_behind_many">%1$d명이 뒤처짐, 가장 먼 사람 %2$s</string>
 </resources>

@@ -16,4 +16,6 @@
     <string name="grp_route_common_stop_at">Următoarea oprire a grupului: %1$s · %2$s</string>
     <string name="grp_route_trim_note">Se trimite fără primii și ultimii 300 m.</string>
     <string name="grp_route_trim_stops">Se trimite fără primii și ultimii 300 m și fără cele %1$d opriri aflate acolo.</string>
+    <string name="grp_evt_last">%1$s merge ultimul, la %2$s</string>
+    <string name="grp_evt_behind_many">%1$d rămân în urmă, cel mai îndepărtat la %2$s</string>
 </resources>

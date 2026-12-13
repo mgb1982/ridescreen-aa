@@ -16,4 +16,6 @@
     <string name="grp_route_common_stop_at">Grubun sonraki durağı: %1$s · %2$s</string>
     <string name="grp_route_trim_note">İlk ve son 300 m olmadan gönderilir.</string>
     <string name="grp_route_trim_stops">İlk ve son 300 m ile oradaki %1$d durak olmadan gönderilir.</string>
+    <string name="grp_evt_last">%1$s en arkada, %2$s geride</string>
+    <string name="grp_evt_behind_many">%1$d kişi geride kaldı, en uzaktaki %2$s</string>
 </resources>

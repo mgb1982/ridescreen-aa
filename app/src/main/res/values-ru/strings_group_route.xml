@@ -16,4 +16,6 @@
     <string name="grp_route_common_stop_at">Следующая остановка группы: %1$s · %2$s</string>
     <string name="grp_route_trim_note">Отправляется без первых и последних 300 м.</string>
     <string name="grp_route_trim_stops">Отправляется без первых и последних 300 м и без %1$d остановок на них.</string>
+    <string name="grp_evt_last">%1$s едет последним, %2$s позади</string>
+    <string name="grp_evt_behind_many">%1$d отстают, самый дальний в %2$s</string>
 </resources>

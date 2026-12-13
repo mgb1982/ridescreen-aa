@@ -16,4 +16,6 @@
     <string name="grp_route_common_stop_at">จุดแวะถัดไปของกลุ่ม: %1$s · %2$s</string>
     <string name="grp_route_trim_note">ส่งโดยไม่รวม 300 ม. แรกและ 300 ม. สุดท้าย</string>
     <string name="grp_route_trim_stops">ส่งโดยไม่รวม 300 ม. แรกและ 300 ม. สุดท้าย และจุดแวะ %1$d แห่งในช่วงนั้น</string>
+    <string name="grp_evt_last">%1$s อยู่ท้ายสุด ห่าง %2$s</string>
+    <string name="grp_evt_behind_many">%1$d คนตามไม่ทัน คนไกลสุดห่าง %2$s</string>
 </resources>

@@ -16,4 +16,6 @@
     <string name="grp_route_common_stop_at">Следваща спирка на групата: %1$s · %2$s</string>
     <string name="grp_route_trim_note">Изпраща се без първите и последните 300 м.</string>
     <string name="grp_route_trim_stops">Изпраща се без първите и последните 300 м и без %1$d спирки в тях.</string>
+    <string name="grp_evt_last">%1$s е последен, на %2$s</string>
+    <string name="grp_evt_behind_many">%1$d изостават, най-далечният на %2$s</string>
 </resources>
