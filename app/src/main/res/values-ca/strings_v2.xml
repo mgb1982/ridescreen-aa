@@ -8,11 +8,11 @@
     <string name="map_period_year">Any</string>
     <string name="map_period_all">Tot</string>
     <string name="hus_title">⚠️ El servidor d\'unitat principal d\'Android Auto no respon</string>
-    <string name="hus_body">Sense ell, Android Auto no surt al quadre. A Android Auto: ⋮ → Atura el servidor d\'unitat principal i després Inicia\'l. Passa sovint després de reiniciar el mòbil.</string>
+    <string name="hus_body">Sense ell, Android Auto no surt al quadre. A Android Auto: ⋮ → «Stop head unit server» i després «Start head unit server». Passa sovint després de reiniciar el mòbil.</string>
     <string name="hus_open">Obre Android Auto</string>
     <string name="hus_how">Com?</string>
     <string name="hus_how_title">Iniciar el servidor d\'unitat principal</string>
-    <string name="hus_how_steps">1. Obre la configuració d\'Android Auto.\n2. Baixa del tot i toca \"Versió\" 10 vegades (mode desenvolupador).\n3. Toca el menú ⋮ (a dalt a la dreta) → \"Inicia el servidor d\'unitat principal\".\n\nDesprés de reiniciar el mòbil només cal repetir el pas 3.</string>
+    <string name="hus_how_steps">1. Obre la configuració d\'Android Auto.\n2. Baixa del tot i toca \"Version\" 10 vegades (mode desenvolupador).\n3. Toca el menú ⋮ (a dalt a la dreta) → \"Start head unit server\".\n\nDesprés de reiniciar el mòbil només cal repetir el pas 3.</string>
     <string name="hus_fallback_toast">Obre \"Configuració addicional de l\'app\" o l\'entrada d\'Android Auto a Configuració</string>
     <string name="trip_name_loop">Volta per %1$s</string>
     <string name="trip_name_within">Per %1$s</string>

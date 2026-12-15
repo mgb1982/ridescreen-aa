@@ -669,7 +669,11 @@ object GroupRide {
     /** Where I am for distances: the last good fix of this phone, else my own entry from the server. */
     fun myPosition(): Triple<Double, Double, Double?>? {
         val f = fix?.takeIf { GroupRideLogic.fixIsUsable(System.currentTimeMillis() - it.time) }
-        if (f != null) return Triple(f.latitude, f.longitude, if (f.hasBearing() && f.hasSpeed() && f.speed >= 1f) f.bearing.toDouble() else null)
+        if (f != null) {
+            // Stopped, the last course ridden is kept: at a light the riders ahead are still ahead.
+            if (f.hasBearing() && f.hasSpeed() && f.speed >= 1f) lastCourse = f.bearing.toDouble()
+            return Triple(f.latitude, f.longitude, lastCourse)
+        }
         val me = members.firstOrNull { it.id == you } ?: return null
         val lat = me.lat ?: return null
         val lon = me.lon ?: return null
@@ -685,6 +689,8 @@ object GroupRide {
         )
     }
 
+    /** The last course ridden in this group ride; null until the first one. */
+    @Volatile private var lastCourse: Double? = null
     private var colourCode: String? = null
     private var colours: Map<String, Int> = emptyMap()
 
@@ -692,16 +698,31 @@ object GroupRide {
     @Synchronized
     private fun coloursNow(): Map<String, Int> {
         val code = session?.code
-        if (code != colourCode) { colourCode = code; colours = emptyMap() }
+        if (code != colourCode) { colourCode = code; colours = emptyMap(); lastCourse = null }
         colours = GroupRideLogic.stickyColours(colours, members.filter { it.state != GroupMemberState.LEFT }.map { it.id })
         return colours
     }
 
     private var dashRouteState = GroupRouteLogic.CommonState()
+    private var dashMemo: GroupDashData? = null
+    private var dashMemoAt = 0L
+    private var dashMemoRev = -1L
 
-    /** What a dashboard design shows of the group ([GroupDashData]), or null without a group. */
+    /**
+     * What a dashboard design shows of the group ([GroupDashData]), or null without a group. Asked several times in each
+     * of the eight looks a second the dashboard takes, so it is worked out twice a second at most, or at once when the
+     * server's answer changes: with forty riders on a long shared route each one costs tens of milliseconds.
+     */
+    @Synchronized
     fun dashData(): GroupDashData? {
-        if (session == null) return null
+        if (session == null) { dashMemo = null; return null }
+        val now = android.os.SystemClock.elapsedRealtime()
+        val rev = revision.toLong()
+        dashMemo?.let { if (rev == dashMemoRev && now - dashMemoAt < 500) return it }
+        return buildDashData()?.also { dashMemo = it; dashMemoAt = now; dashMemoRev = rev }
+    }
+
+    private fun buildDashData(): GroupDashData? {
         val list = infos()
         var mine: Double? = null
         var along: Map<String, Double> = emptyMap()
@@ -755,19 +776,22 @@ object GroupRide {
     }
 
     /**
-     * Android Auto on the dash: Google draws that map and no marker can be added, so the group speaks up with a short
-     * text card only when something happens (see [GroupEvents]: a rider without signal, left behind or stopped, somebody
-     * joined or left, the group ended). The dashboard design has its own banner, see [GroupDashOverlay]. The card
-     * switch of the dash is respected by [DashCards.groupCard].
+     * The group speaks up on the dash when something happens (see [GroupEvents]: a rider without signal, left behind or
+     * stopped, somebody joined or left, the group ended): a short text card over Android Auto, dashboard included, or a
+     * banner over the RideScreen map. Until 3.0-rc3 only over Android Auto without a dashboard, so once the group had
+     * its own dashboard nobody would have seen them. The card switch of the dash is respected.
      */
     private fun showEvents(notices: List<GroupEvent>) {
         if (notices.isEmpty()) return
         val app = appCtx ?: return
-        if (ConnectionState.phase != Phase.STREAMING || DashboardMode.wanted) return
+        val map = DashOnMap.host
+        if (map == null && ConnectionState.phase != Phase.STREAMING) return
         val summary = GroupEvents.summary(notices, AA_CARD_NAMED)
         val parts = summary.shown.map { eventText(app, it) }.toMutableList()
         if (summary.extra > 0) parts.add(app.getString(R.string.grp_evt_more, summary.extra))
-        DashCards.groupCard(app, parts.joinToString(" · "), AA_CARD_SHOW_MS)
+        val text = parts.joinToString(" · ")
+        LogBus.log("[GROUP] notice on the dash: ${summary.shown.joinToString(",") { it.kind.name }}${if (map != null) " (map)" else ""}")
+        if (map != null) { if (DashCards.enabled(app)) map.notice(text) } else DashCards.groupCard(app, text, AA_CARD_SHOW_MS)
     }
 
     private var routeState = GroupRouteLogic.CommonState()

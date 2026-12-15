@@ -8,11 +8,11 @@
     <string name="map_period_year">Año</string>
     <string name="map_period_all">Todo</string>
     <string name="hus_title">⚠️ El servidor de unidad principal de Android Auto no responde</string>
-    <string name="hus_body">Sin él, Android Auto no sale en el cuadro. En Android Auto: ⋮ → Detener servidor de unidad principal y luego Iniciar. Pasa a menudo tras reiniciar el móvil.</string>
+    <string name="hus_body">Sin él, Android Auto no sale en el cuadro. En Android Auto: ⋮ → «Stop head unit server» y luego «Start head unit server». Pasa a menudo tras reiniciar el móvil.</string>
     <string name="hus_open">Abrir Android Auto</string>
     <string name="hus_how">¿Cómo?</string>
     <string name="hus_how_title">Iniciar el servidor de unidad principal</string>
-    <string name="hus_how_steps">1. Abre los ajustes de Android Auto.\n2. Baja del todo y toca \"Versión\" 10 veces (modo desarrollador).\n3. Toca el menú ⋮ (arriba a la derecha) → \"Iniciar servidor de unidad principal\".\n\nDespués de reiniciar el móvil solo hay que repetir el paso 3.</string>
+    <string name="hus_how_steps">1. Abre los ajustes de Android Auto.\n2. Baja del todo y toca \"Version\" 10 veces (modo desarrollador).\n3. Toca el menú ⋮ (arriba a la derecha) → \"Start head unit server\".\n\nDespués de reiniciar el móvil solo hay que repetir el paso 3.</string>
     <string name="hus_fallback_toast">Abre \"Ajustes adicionales de la app\" o la entrada de Android Auto en Ajustes</string>
     <string name="trip_name_loop">Vuelta por %1$s</string>
     <string name="trip_name_within">Por %1$s</string>

@@ -25,6 +25,8 @@ class DashMapEngine(
     /** Experimental (off by default): the vector map on the bike's dash too. See [MapPrefs.dashModern]. */
     private val modernOnDash: Boolean = context !is Activity && MapPrefs.dashModern(context)
     private val useLibre: Boolean = context is Activity || modernOnDash
+    /** The map has our own dash style ([DashMapStyle]): it can go as close as wanted. */
+    val ownStyle: Boolean get() = modernOnDash
     private val libreView: LibreMapView?
     private val libre: MapLibreDashController?
     private val osm: DashMapController?
@@ -52,7 +54,7 @@ class DashMapEngine(
                 ),
             )
             libreView = mv
-            libre = MapLibreDashController(context, mv)
+            libre = MapLibreDashController(context, mv, onDash = modernOnDash)
             osm = null
             LogBus.log(if (modernOnDash) "[MAP] engine=MapLibre (bike, experimental, texture view)" else "[MAP] engine=MapLibre (phone preview)")
         } else {
@@ -168,6 +170,12 @@ class DashMapEngine(
     }
 
     /** Frames all the points (phone map only): the group screen keeps everybody in view. */
+    /** Pixels at the bottom of the dash map that something else covers (the bar of a route). */
+    fun setBottomCover(px: Int) {
+        libre?.bottomCover = px
+        osm?.bottomCover = px
+    }
+
     fun fitPoints(points: List<Pair<Double, Double>>) {
         libre?.fitPoints(points)
     }
@@ -180,7 +188,8 @@ class DashMapEngine(
         headingUp: Boolean = true,
         moving: Boolean = true,
     ) {
-        libre?.follow(lat, lon, bearingDeg, zoom, headingUp, moving)
+        // MapLibre counts zoom on 512 px tiles, one less than everybody else for the same picture.
+        libre?.follow(lat, lon, bearingDeg, if (modernOnDash) zoom - 1.0 else zoom, headingUp, moving)
         osm?.follow(lat, lon, bearingDeg, zoom, headingUp, moving)
     }
 

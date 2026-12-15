@@ -191,13 +191,16 @@ object DashPackStore {
     /** 2.6.1 · memory warning ([MemWatch]): let the decoded pictures go (decoded again when drawn). */
     fun trimMemory() { synchronized(bitmaps) { bitmaps.clear() } }
 
+    private val recent = ArrayList<String>()
+
     /** Decoded picture of an installed pack (kept while the pack is in use; null when it can't be read). */
     fun bitmap(inst: Installed, name: String): Bitmap? {
         val key = inst.stamp + "/" + name
         synchronized(bitmaps) {
             if (bitmaps.containsKey(key)) return bitmaps[key]
-            // Only one pack is shown at a time: drop another pack's pictures.
-            val other = bitmaps.keys.filter { !it.startsWith(inst.stamp + "/") }
+            // The pack on the dash and the one being looked at in the list: drop the pictures of any other.
+            if (recent.firstOrNull() != inst.stamp) { recent.remove(inst.stamp); recent.add(0, inst.stamp); while (recent.size > 2) recent.removeAt(2) }
+            val other = bitmaps.keys.filter { k -> recent.none { k.startsWith("$it/") } }
             other.forEach { bitmaps.remove(it) }   // not recycled: another thread may still draw with it
             val bmp = try {
                 BitmapFactory.decodeFile(inst.file(name).path, BitmapFactory.Options().apply {

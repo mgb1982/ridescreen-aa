@@ -24,11 +24,19 @@ internal object GroupMarkIcon {
         return if (isLast && more > 0) "$d  +$more" else d
     }
 
+    /**
+     * On the dash, with a design beside the map that lists the riders and their distances, the marks go without: one
+     * rider's distance covered the next one's circle (seen on 15 Dec 2026).
+     */
+    fun dashLabel(ctx: Context, mark: GroupMark, more: Int, isLast: Boolean): String =
+        if (DashOnMap.windowed) "" else label(ctx, mark, more, isLast)
+
     /** Key that changes whenever the picture would: lets a map reuse an image it already has. */
     fun key(mark: GroupMark, label: String) = "grp|${if (mark.lost) "lost" else mark.colour.toString(16)}|${mark.initials}|$label"
 
-    fun bitmap(ctx: Context, mark: GroupMark, label: String): Bitmap {
-        val dp = ctx.resources.displayMetrics.density
+    /** [dash]: for the bike's dash, whose pixels are read from a metre away: bigger, and one bitmap pixel is one dash pixel. */
+    fun bitmap(ctx: Context, mark: GroupMark, label: String, dash: Boolean = false): Bitmap {
+        val dp = if (dash) 1.4f else ctx.resources.displayMetrics.density
         val r = 15f * dp
         val labelSize = 11f * dp
         val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -40,6 +48,7 @@ internal object GroupMarkIcon {
         val half = r + labelH + 3 * dp
         val h = (2 * half).toInt()
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        if (dash) bmp.density = android.util.DisplayMetrics.DENSITY_DEFAULT
         val c = Canvas(bmp)
         val cx = w / 2f
         val cy = h / 2f
@@ -52,6 +61,7 @@ internal object GroupMarkIcon {
         }
         val fm = ini.fontMetrics
         c.drawText(mark.initials, cx, cy - (fm.ascent + fm.descent) / 2f, ini)
+        if (label.isEmpty()) return bmp
         val ly = cy + r + 3 * dp + labelSize
         val halo = Paint(labelPaint).apply { style = Paint.Style.STROKE; strokeWidth = 3f * dp; color = Color.WHITE }
         c.drawText(label, cx, ly, halo)

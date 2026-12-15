@@ -686,6 +686,33 @@ class GpxNav(
             ).joinToString(" · ")
         }
 
+        /**
+         * Zoom (256 px tiles) of the map on the bike's dash: 450 m of road across the dash up to 20 km/h, 1,800 m from
+         * 110 km/h, growing evenly in between, as the iPhone app does. With the phone's ladder the dash showed two
+         * kilometres across at 43 km/h and the rider's own street was a hair (seen on 15 Dec 2026).
+         */
+        fun dashZoom(speedKmh: Float, lat: Double, widthPx: Int = 800): Double {
+            val share = ((speedKmh - 20f) / 90f).coerceIn(0f, 1f).toDouble()
+            val across = 450.0 * Math.pow(4.0, share)
+            val perPixel = across / widthPx.coerceAtLeast(1)
+            return Math.log(156_543.034 * Math.cos(Math.toRadians(lat)) / perPixel) / Math.log(2.0)
+        }
+
+        /**
+         * The dash zoom in a group ride: [speedZoom] opened until the [nearest] three riders within [GROUP_REACH_M] fit in
+         * the [shortPx] (short side) of the map, and never further than the zoom of 110 km/h, where a street still reads.
+         * With the zoom of the speed alone a mate 200 m away was already off the map (seen on 15 Dec 2026).
+         */
+        fun groupZoom(speedZoom: Double, lat: Double, shortPx: Int, nearest: List<Double>): Double {
+            val far = nearest.filter { it <= GROUP_REACH_M }.sorted().take(3).lastOrNull() ?: return speedZoom
+            if (shortPx <= 0) return speedZoom
+            val perPixel = far / (shortPx * 0.4)
+            val fits = Math.log(156_543.034 * Math.cos(Math.toRadians(lat)) / perPixel.coerceAtLeast(0.01)) / Math.log(2.0)
+            return minOf(speedZoom, maxOf(fits, dashZoom(110f, lat)))
+        }
+
+        private const val GROUP_REACH_M = 800.0
+
         /** Map zoom hint from speed. */
         /** Tighter follow zoom (closer at town speeds, still readable on highway). */
         fun zoomForSpeedKmh(speedKmh: Float): Double = when {

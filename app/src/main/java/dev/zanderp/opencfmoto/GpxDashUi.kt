@@ -226,11 +226,14 @@ class GpxDashUi(
         // Group ride: a marker per rider (coloured circle, initials, distance); nothing without a group.
         var seenGroupRev = -1
         var groupShown = false
+        var groupNear: List<Double> = emptyList()
+        var zoomNow = 0.0
         fun refreshGroup() {
             seenGroupRev = GroupRide.revision
             val g = GroupRide.dashMarks()
             if (g.marks.isEmpty() && !groupShown) return
             groupShown = g.marks.isNotEmpty()
+            groupNear = g.marks.filter { !it.lost }.map { it.distanceMeters }
             dashLocal.setGroup(g.marks, g.more)
         }
         fun refreshPins() {
@@ -246,10 +249,18 @@ class GpxDashUi(
         }
         /** Closer chase on the bike HUD (Waze-like); phone keeps the standard ladder. */
         fun followZoom(speedKmh: Float): Double {
-            val z = GpxNav.zoomForSpeedKmh(speedKmh)
-            // On the dash the closest zoom stops short of the level at which the tiles fill with traffic lights,
+            if (!projected) return GpxNav.zoomForSpeedKmh(speedKmh)
+            val z = GpxNav.dashZoom(speedKmh, lastLoc?.latitude ?: 41.0)
+            // With the classic tiles the closest zoom stops short of the level at which they fill with traffic lights,
             // shop and bus-stop icons and house numbers: a rider needs the streets, not the furniture.
-            return if (projected) z.coerceAtMost(DASH_MAX_ZOOM) else z
+            val bySpeed = if (dashLocal.ownStyle) z else z.coerceAtMost(DASH_MAX_ZOOM)
+            // On the way somewhere the turn rules the zoom, unless a design next to the map tells the rest.
+            val free = liveMode == GpxSession.Mode.FREE_RIDE || DashOnMap.windowed
+            if (groupNear.isEmpty() || !free) { zoomNow = 0.0; return bySpeed }
+            val wanted = GpxNav.groupZoom(bySpeed, lastLoc?.latitude ?: 41.0, minOf(mapHost.width, mapHost.height), groupNear)
+            // Little by little: a rider who joins or drops out must not make the map jump.
+            zoomNow = if (zoomNow == 0.0) wanted else zoomNow + (wanted - zoomNow) * 0.3
+            return zoomNow
         }
         applyUnitLabels()
         refreshTitle()
@@ -474,7 +485,15 @@ class GpxDashUi(
                 root.findViewById<TextView>(R.id.gpx_preview_cancel)?.text = context.getString(R.string.map_dash_cancel)
             }
         }
+        // The bar of a route covers the bottom of the dash map: the rider is kept above it.
+        fun syncCover() {
+            if (projected) dashLocal.setBottomCover(
+                if (hudBottom.visibility == View.VISIBLE && hudBottom.height > 0 && mapHost.height > 0) (mapHost.height - hudBottom.top).coerceAtLeast(0) else 0,
+            )
+        }
+        hudBottom.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> syncCover() }
         fun refreshChrome() {
+            hudBottom.post { syncCover() }
             syncPlacesIfChanged()
             val navigating = !inPreview && liveMode != GpxSession.Mode.FREE_RIDE
             searchPill.visibility = if (navigating) View.GONE else View.VISIBLE
@@ -2600,7 +2619,8 @@ class GpxDashUi(
                 }
                 val specs = ArrayList<LocationFanout.Spec>()
                 if (lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-                    specs.add(LocationFanout.Spec(LocationManager.GPS_PROVIDER, 800L, 1.5f))
+                    // Standing still counts too: with a minimum distance the speed stayed at the last one ridden.
+                    specs.add(LocationFanout.Spec(LocationManager.GPS_PROVIDER, 800L, 0f))
                 }
                 if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                     specs.add(LocationFanout.Spec(LocationManager.NETWORK_PROVIDER, 2_000L, 5f))

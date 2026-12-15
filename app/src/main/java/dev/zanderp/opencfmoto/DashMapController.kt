@@ -365,13 +365,17 @@ class DashMapController(
     fun setGroup(marks: List<GroupMark>, more: Int) {
         for (m in groupMarkers) map.overlays.remove(m)
         groupMarkers.clear()
-        marks.forEachIndexed { i, g ->
-            val label = GroupMarkIcon.label(context, g, more, isLast = i == marks.lastIndex)
+        // The farthest first, so that the nearest one is on top.
+        for (i in marks.indices.sortedByDescending { marks[it].distanceMeters }) {
+            val g = marks[i]
+            val label = GroupMarkIcon.dashLabel(context, g, more, isLast = i == marks.lastIndex)
             val mk = Marker(map).apply {
                 position = GeoPoint(g.latitude, g.longitude)
                 title = g.initials
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                icon = BitmapDrawable(context.resources, GroupMarkIcon.bitmap(context, g, label))
+                // Drawn at the phone's density they came out as dots on the dash (seen on 15 Dec 2026), like the arrow did.
+                val bmp = GroupMarkIcon.bitmap(context, g, label, dash = true)
+                icon = BitmapDrawable(context.resources, bmp).apply { setTargetDensity(bmp.density) }
                 setInfoWindow(null)
             }
             groupMarkers.add(mk)
@@ -420,6 +424,7 @@ class DashMapController(
     // Between two GPS fixes (one every 0.8 s) the map used to stand still and then jump: the dash showed
     // a slide show (ride of 14 Dec 2026). Ten times a second the arrow is carried on from the last fix at the
     // speed between the last two, and what is drawn moves part of the way there, as the iPhone app does.
+    var bottomCover = 0
     private var target: Glide.Fix? = null
     private var shown: Glide.Fix? = null
     private var speedMs = 0.0
@@ -460,15 +465,10 @@ class DashMapController(
             map.mapOrientation = 0f
             me.rotation = -bearingDeg // points along true travel on north-up map
         }
-        val lookAheadM = when {
-            !moving -> 0.0
-            !headingUp -> 0.0
-            zoom >= 17 -> 40.0
-            zoom >= 15.5 -> 70.0
-            zoom >= 14 -> 110.0
-            else -> 160.0
-        }
-        val center = if (lookAheadM > 1.0) {
+        // So much ahead (or behind, over the bar of a route) as puts the rider at [Glide.riderY].
+        val perPixel = 1.0 / map.projection.metersToPixels(1f).toDouble().coerceAtLeast(1e-6)
+        val lookAheadM = if (!headingUp || map.height <= 0) 0.0 else (Glide.riderY(map.height, bottomCover) - map.height / 2f) * perPixel
+        val center = if (kotlin.math.abs(lookAheadM) > 1.0) {
             offsetMeters(lat, lon, bearingDeg, lookAheadM)
         } else {
             GeoPoint(lat, lon)

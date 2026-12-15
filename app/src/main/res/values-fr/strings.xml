@@ -311,8 +311,8 @@
     <string name="dash_search_here">Rechercher ici</string>
     <string name="dash_next_maneuver">Prochaine manœuvre</string>
     <string name="dash_time">TEMPS</string>
-    <string name="dash_arrive">ARRIVER</string>
-    <string name="dash_left">GAUCHE</string>
+    <string name="dash_arrive">ARRIVÉE</string>
+    <string name="dash_left">RESTE</string>
     <string name="dash_alt_m">ALTm</string>
     <string name="dash_limit">LIMITE</string>
     <string name="dash_end">Fin</string>

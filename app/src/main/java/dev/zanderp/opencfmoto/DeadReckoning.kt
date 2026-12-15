@@ -48,6 +48,9 @@ class DeadReckoning {
             return null
         }
         if (obdSpeedMs == null || obdSpeedMs < 0 || !obdSpeedMs.isFinite()) { isEstimating = false; return null }
+        // Standing still, GPS just has nothing new to say: no estimate starts then (at every red light the log of
+        // 15 Dec 2026 went "no GPS" / "GPS back after 0 m"). The clock runs on, so moving off does not jump.
+        if (!isEstimating && obdSpeedMs < standingMs) { lastStep = now; return null }
         val from = current ?: (a.position to course)
         // The first step also covers the seconds since the trusted fix.
         val since = lastStep ?: a.at
@@ -72,6 +75,8 @@ class DeadReckoning {
         /** An OBD speed older than this is not used (s). */
         const val obdMaxAgeSeconds = 2.5
         const val obdMaxKmh = 250.0
+        /** Under this the bike is standing (m/s). */
+        const val standingMs = 0.5
 
         /** A tunnel is told apart by its accuracy; an unknown speed alone does not make a fix bad. */
         fun isGood(accuracyMeters: Double?, ageSeconds: Double): Boolean =

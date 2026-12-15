@@ -243,7 +243,7 @@ internal object DashPackRenderer {
                 val wide = paint.measureText(rider.name)
                 if (wide > room) paint.textSize = full * maxOf(0.7f, room / wide)
                 var name = rider.name
-                while (name.isNotEmpty() && paint.measureText(name) > room) name = name.dropLast(1)
+                while (name.isNotEmpty() && paint.measureText(name) > room) name = name.substring(0, name.offsetByCodePoints(name.length, -1))
                 c.drawText(name, left, capBase(cy), paint)
             }
         }

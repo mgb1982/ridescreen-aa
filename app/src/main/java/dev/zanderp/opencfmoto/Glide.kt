@@ -53,6 +53,14 @@ object Glide {
         return Pair(lat, lon)
     }
 
+    /**
+     * How far down the picture the rider goes on the dash, in pixels: below the middle, so more road is seen ahead than
+     * behind; or just above what covers the bottom of the map ([cover] pixels, the bar of a route), which otherwise
+     * hid the rider himself (seen on 15 Dec 2026).
+     */
+    fun riderY(height: Int, cover: Int): Float =
+        minOf(height * 0.65f, (height - cover) - height * 0.12f).coerceAtLeast(height * 0.35f)
+
     /** The shorter way round from one course to another, in degrees (-180..180). */
     fun turn(from: Float, to: Float): Float = ((to - from + 540f) % 360f) - 180f
 

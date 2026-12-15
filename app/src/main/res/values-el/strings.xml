@@ -492,9 +492,9 @@
     <string name="dashset_100">100</string>
     <string name="dash_search_here">Αναζήτηση εδώ</string>
     <string name="dash_next_maneuver">Επόμενος ελιγμός</string>
-    <string name="dash_time">ΩΡΑ</string>
+    <string name="dash_time">ΧΡΟΝΟΣ</string>
     <string name="dash_arrive">ΑΦΙΞΗ</string>
-    <string name="dash_left">ΑΡΙΣΤΕΡΑ</string>
+    <string name="dash_left">ΜΕΝΟΥΝ</string>
     <string name="dash_alt_m">ΥΨΟΜ. m</string>
     <string name="dash_limit">ΟΡΙΟ</string>
     <string name="dash_end">Τέλος</string>

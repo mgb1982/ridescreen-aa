@@ -17,5 +17,5 @@
     <string name="speed_volume_start_label">Empezar a subir a partir de: %1$d km/h</string>
     <string name="speed_volume_step_label">Un paso más cada: %1$d km/h</string>
     <string name="speed_volume_max_label">Refuerzo máximo: +%1$d pasos</string>
-    <string name="speed_volume_custom_hint">Los pasos son sobre una escala de volumen de 15. Para que la curva personalizada funcione, tiene que haber un nivel distinto de No seleccionado.</string>
+    <string name="speed_volume_custom_hint">Los pasos son sobre una escala de volumen de 15. Para que la curva personalizada funcione, tiene que haber un nivel distinto de No.</string>
 </resources>

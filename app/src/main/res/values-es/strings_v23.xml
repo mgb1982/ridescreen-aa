@@ -59,7 +59,7 @@ Hoy: %2$d min de puerta a puerta · lo habitual: %3$d min.</string>
     <string name="pax_forget_confirm">¿Olvidar a %1$s? Tendrá que volver a vincularse.</string>
     <string name="pax_forget_yes">Olvidar</string>
     <string name="pax_privacy">Nada pasa por internet. Solo se pueden conectar los móviles vinculados, y solo pueden enviar destinos, teclas de Android Auto y controles de música.</string>
-    <string name="pax_searching">Buscando la moto… El conductor tiene que estar conectado a ella (o vinculando). Mantened los dos móviles cerca.</string>
+    <string name="pax_searching">Buscando la moto… El conductor tiene que estar conectado a ella (o vinculando). Mantén los dos móviles cerca.</string>
     <string name="pax_connect_to">Conectar con %1$s</string>
     <string name="pax_pair_with">Vincular con %1$s</string>
     <string name="pax_cancel">Cancelar</string>
@@ -127,7 +127,7 @@ Hoy: %2$d min de puerta a puerta · lo habitual: %3$d min.</string>
     <string name="tvl_watermark">Hecho con RideScreen AA</string>
     <string name="tv_made_title">Vídeos que has creado de este viaje</string>
     <string name="tv_button_made">🎬 Vídeo · %1$d creado(s)</string>
-    <string name="conn_detail_hus_wedged">Android Auto se ha quedado colgado en el móvil: acepta la conexión pero no responde. Reinicia su servidor (botón de abajo: ⋮ → Stop head unit server y luego Start head unit server) y vuelve a Conectar.</string>
+    <string name="conn_detail_hus_wedged">Android Auto se ha quedado colgado en el móvil: acepta la conexión pero no responde. Reinicia su servidor (botón de abajo: ⋮ → «Stop head unit server» y luego «Start head unit server») y vuelve a Conectar.</string>
     <string name="tv_saving">Guardando en la galería…</string>
     <string name="tv_cancel">Cancelar</string>
     <string name="tv_cancelled">Vídeo cancelado.</string>

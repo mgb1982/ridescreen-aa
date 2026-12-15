@@ -369,7 +369,7 @@ object ObdLive {
 
     @Volatile private var lastFull: Boolean? = null
 
-    private fun dashboardVisible(): Boolean = DashboardMode.wanted && AaVideoBridge.pipeline != null
+    private fun dashboardVisible(): Boolean = DashboardMode.wanted && (AaVideoBridge.pipeline != null || DashOnMap.live)
 
     /** Sleeps up to [ms] in 50 ms steps; returns early (true) if the dashboard appears, false if stopping / box busy. */
     private fun paceWait(ms: Long): Boolean {

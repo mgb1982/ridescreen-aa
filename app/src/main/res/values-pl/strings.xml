@@ -344,7 +344,7 @@
     <string name="dash_next_maneuver">Następny manewr</string>
     <string name="dash_time">CZAS</string>
     <string name="dash_arrive">PRZYJAZD</string>
-    <string name="dash_left">LEWY</string>
+    <string name="dash_left">ZOSTAŁO</string>
     <string name="dash_alt_m">ALT m</string>
     <string name="dash_limit">LIMIT</string>
     <string name="dash_end">Koniec</string>

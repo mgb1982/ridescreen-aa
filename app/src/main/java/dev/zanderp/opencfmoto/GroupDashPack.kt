@@ -14,7 +14,8 @@ internal object GroupDashPack {
     private const val ASSET = "dashpacks/grupo.rsdash"
     /** Raise when the bundled design changes, so the copy already installed is replaced. */
     private const val BUNDLED_VERSION = 1
-    @Volatile private var checked = false
+    private const val RETRY_MS = 30_000L
+    @Volatile private var triedAt = 0L
     @Volatile private var busy = false
 
     /** The installed design, or null while it is not there yet (then the rider's own design stays). */
@@ -25,12 +26,14 @@ internal object GroupDashPack {
     }
 
     fun ensureAsync(ctx: Context) {
-        if (checked || busy) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (busy || (triedAt != 0L && now - triedAt < RETRY_MS)) return
         busy = true
+        triedAt = now
         val app = ctx.applicationContext
         Thread({
             try { ensure(app) } catch (e: Exception) { LogBus.log("[DASHPACK] group design not installed: $e") }
-            checked = true; busy = false
+            busy = false
         }, "group-dashpack").start()
     }
 
@@ -40,7 +43,10 @@ internal object GroupDashPack {
         val tmp = File(app.cacheDir, "grupo.rsdash")
         app.assets.open(ASSET).use { inp -> tmp.outputStream().use { out -> inp.copyTo(out) } }
         when (val r = DashPackStore.importFile(app, tmp)) {
-            is DashPackStore.Result.Ok -> LogBus.log("[DASHPACK] group design installed (v${r.installed.pack.version})")
+            is DashPackStore.Result.Ok -> {
+                LogBus.log("[DASHPACK] group design installed (v${r.installed.pack.version})")
+                android.os.Handler(android.os.Looper.getMainLooper()).post { DashboardMode.designChanged(app) }
+            }
             is DashPackStore.Result.Failed -> LogBus.log("[DASHPACK] group design refused: ${r.reason}")
         }
         tmp.delete()

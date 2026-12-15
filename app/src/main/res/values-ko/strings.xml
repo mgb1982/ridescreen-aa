@@ -328,9 +328,9 @@
     <string name="dashset_100">100</string>
     <string name="dash_search_here">Search here</string>
     <string name="dash_next_maneuver">Next maneuver</string>
-    <string name="dash_time">TIME</string>
-    <string name="dash_arrive">ARRIVE</string>
-    <string name="dash_left">LEFT</string>
+    <string name="dash_time">시간</string>
+    <string name="dash_arrive">도착</string>
+    <string name="dash_left">남음</string>
     <string name="dash_alt_m">ALT m</string>
     <string name="dash_limit">LIMIT</string>
     <string name="dash_end">End</string>

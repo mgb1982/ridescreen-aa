@@ -33,6 +33,7 @@ object RideStop {
         // stops, while we're still allowed to start a foreground service).
         val watching = AppSettings.waitForBike(app) && BikeWatchService.start(app, BikeWatchService.Mode.LONG)
         try { AaVideoBridge.onSteadyVideo = null } catch (_: Exception) {}
+        try { DashboardMode.reset() } catch (_: Exception) {}
         try { AndroidAutoService.stop(app) } catch (_: Exception) {}
         try { BikeLink.prober?.stop() } catch (_: Exception) {}
         try { ProjectionHolder.projection?.stop() } catch (_: Exception) {}

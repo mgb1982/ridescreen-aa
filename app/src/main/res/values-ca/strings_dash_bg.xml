@@ -8,5 +8,5 @@
     <string name="dash_bg_veil">Vel: %1$d%%</string>
     <string name="dash_bg_remove">Treu la imatge</string>
     <string name="dash_bg_hint">Imatge pròpia, per exemple l\'escut de l\'equip. Es queda en aquest telèfon.</string>
-    <string name="dash_bg_failed">No s\'ha pogut usar aquesta imatge. Proveu-ne una altra.</string>
+    <string name="dash_bg_failed">No s\'ha pogut usar aquesta imatge. Prova-ne una altra.</string>
 </resources>

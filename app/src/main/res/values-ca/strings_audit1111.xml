@@ -11,7 +11,7 @@
     <string name="dashcam_pick_trip">Importa clips de la càmera de…</string>
     <string name="dashcam_no_trips">Encara no hi ha viatges</string>
     <string name="dashcam_joining">Connectant amb el Wi‑Fi de la moto…</string>
-    <string name="dashcam_join_failed">No s\'ha pogut arribar a la càmera de la moto. La moto és engegada i el quadre actiu?</string>
+    <string name="dashcam_join_failed">No s\'ha pogut arribar a la càmera de la moto. Està la moto engegada i el quadre actiu?</string>
     <string name="dashcam_looking">Cercant clips…</string>
     <string name="dashcam_none">No hi ha clips de la càmera per a aquest viatge.</string>
     <string name="dashcam_camera_front">Davantera</string>

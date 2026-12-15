@@ -311,8 +311,8 @@
     <string name="dash_search_here">Hledejte zde</string>
     <string name="dash_next_maneuver">Další manévr</string>
     <string name="dash_time">ČAS</string>
-    <string name="dash_arrive">PŘIJÍT</string>
-    <string name="dash_left">VLEVO</string>
+    <string name="dash_arrive">PŘÍJEZD</string>
+    <string name="dash_left">ZBÝVÁ</string>
     <string name="dash_alt_m">ALT m</string>
     <string name="dash_limit">OMEZIT</string>
     <string name="dash_end">Konec</string>

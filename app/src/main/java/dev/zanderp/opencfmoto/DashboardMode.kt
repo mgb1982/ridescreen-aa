@@ -117,6 +117,7 @@ object DashboardMode {
     fun setDesign(ctx: Context, value: Design) {
         BikeScope.putString(prefs(ctx), ctx, "design", value.id)
         BikeScope.putString(prefs(ctx), ctx, "pack", "")   // a built-in design replaces an imported one
+        groupOwnDesign = GroupRide.active
         packMemo = null
         // The window design needs Android Auto's video: the saver (video focus LOSS) can't apply there.
         if (wanted) { val app = ctx.applicationContext; applySaver(app, saver(app) && !aaWindow(app)) }
@@ -126,8 +127,9 @@ object DashboardMode {
     fun packId(ctx: Context): String? = BikeScope.getString(prefs(ctx), ctx, "pack", null)?.takeIf { it.isNotEmpty() }
     fun setPack(ctx: Context, id: String) {
         BikeScope.putString(prefs(ctx), ctx, "pack", id)
+        groupOwnDesign = GroupRide.active
         packMemo = null
-        if (wanted) { val app = ctx.applicationContext; applySaver(app, saver(app)) }
+        if (wanted) { val app = ctx.applicationContext; applySaver(app, saver(app) && !aaWindow(app)) }
     }
     /** After an import or a delete: the next frame looks the pack up again. */
     fun packsChanged() { packMemo = null }
@@ -143,7 +145,7 @@ object DashboardMode {
     fun activePack(ctx: Context): DashPackStore.Installed? {
         val now = SystemClock.elapsedRealtime()
         // While riding in a group the dashboard is the group's own design (map and riders), once the app has it.
-        if (GroupRide.active) GroupDashPack.installed(ctx)?.let { return it }
+        if (GroupRide.active && !groupOwnDesign) GroupDashPack.installed(ctx)?.let { return it }
         val id = packId(ctx) ?: return null
         val cal = java.util.Calendar.getInstance()
         val today = (cal.get(java.util.Calendar.MONTH) + 1) * 100 + cal.get(java.util.Calendar.DAY_OF_MONTH)
@@ -323,35 +325,70 @@ object DashboardMode {
     /** The dashboard was put up by the app because a group ride started; it comes down with it. */
     @Volatile private var groupAuto = false
     @Volatile private var groupSeen = false
+    /** The rider took the dashboard down during this group ride: it stays down, reconnections included. */
+    @Volatile private var groupOff = false
+    /** The rider chose another design during this group ride: that one is used until it ends. */
+    @Volatile private var groupOwnDesign = false
 
     /**
      * Called on every change of the group ride. When one starts (or is found running) while something is on the
      * dash, the dashboard goes up with the group's design; when it ends, a dashboard put up that way comes down.
      * The rider's own switch is respected in between: taken down by hand, it stays down.
      */
+    @Synchronized
     fun syncGroup(ctx: Context) {
         val on = GroupRide.active
         if (on == groupSeen) return
         groupSeen = on
+        groupOff = false
+        groupOwnDesign = false
         packMemo = null
         val app = ctx.applicationContext
         if (on) {
             GroupDashPack.ensureAsync(app)
-            main.post { if (GroupRide.active && !wanted && set(app, true)) groupAuto = true }
-        } else if (groupAuto) {
+            main.post {
+                if (GroupRide.active && !wanted && show(app, true)) groupAuto = true
+                designChanged(app)
+            }
+        } else {
+            val mine = groupAuto
             groupAuto = false
-            main.post { if (wanted) set(app, false) }
+            main.post {
+                if (mine && wanted) show(app, false)
+                designChanged(app)
+            }
         }
     }
 
+    /** The design on the dash is another one now (a group started or ended, its design got installed): the saver
+     *  may only hold Android Auto's picture when the design has no window for it. */
+    internal fun designChanged(app: Context) {
+        packMemo = null
+        if (wanted && AaVideoBridge.pipeline != null) applySaver(app, saver(app) && !aaWindow(app))
+        DashOnMap.host?.refresh()
+    }
+
     /** Something has just come up on the dash: with a group ride running the dashboard goes up by itself. */
-    internal fun wantsGroupDash(): Boolean = GroupRide.active
+    private fun wantsGroupDash(): Boolean = GroupRide.active && !groupOff
+
+    /** The RideScreen map has just come up on the dash ([DashOnMap]). */
+    fun onMapReady(ctx: Context) {
+        if (wanted || startInDashboard(ctx)) show(ctx, true)
+        else if (wantsGroupDash() && show(ctx, true)) groupAuto = true
+    }
 
     /** Flip between Android Auto and the dashboard. Returns the new state, or null if it can't be done now. */
     fun toggle(ctx: Context): Boolean? = if (set(ctx, !wanted)) wanted else null
 
-    /** True if the request was honoured (turning it off always is). */
+    /** The rider's own switch. True if the request was honoured (turning it off always is). */
     fun set(ctx: Context, on: Boolean): Boolean {
+        if (!show(ctx, on)) return false
+        groupAuto = false
+        groupOff = GroupRide.active && !on
+        return true
+    }
+
+    private fun show(ctx: Context, on: Boolean): Boolean {
         val vp = AaVideoBridge.pipeline
         // The RideScreen map is what is on the dash (no Android Auto, no compositor): the dashboard goes
         // over the map there, with the map in the design's screen rectangle. See [DashOnMap].
@@ -380,6 +417,7 @@ object DashboardMode {
     /** The projection was stopped by the rider: the next connection starts in Android Auto again. */
     fun reset() {
         wanted = false
+        groupAuto = false
         lossPending = false
         AaVideoBridge.videoFocusHeld = false
     }

@@ -312,7 +312,7 @@
     <string name="dash_next_maneuver">Próxima manobra</string>
     <string name="dash_time">TEMPO</string>
     <string name="dash_arrive">CHEGADA</string>
-    <string name="dash_left">ESQUERDA</string>
+    <string name="dash_left">FALTAM</string>
     <string name="dash_alt_m">Alt m</string>
     <string name="dash_limit">LIMITE</string>
     <string name="dash_end">Terminar</string>

@@ -256,7 +256,8 @@ object GroupRouteLogic {
             val px = (lon - a.second / 1e5) * mLon; val py = (lat - a.first / 1e5) * mLat
             val len2 = bx * bx + by * by
             val t = if (len2 <= 0.0) 0.0 else ((px * bx + py * by) / len2).coerceIn(0.0, 1.0)
-            off[i] = hypot(px - t * bx, py - t * by)
+            val dx = px - t * bx; val dy = py - t * by
+            off[i] = kotlin.math.sqrt(dx * dx + dy * dy)   // hypot is several times slower, and this runs for every rider
             along[i] = r.m[i] + t * (r.m[i + 1] - r.m[i])
         }
         val min = off.min()

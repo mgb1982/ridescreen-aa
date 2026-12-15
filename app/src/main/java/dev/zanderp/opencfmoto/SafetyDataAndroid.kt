@@ -22,11 +22,44 @@ import java.util.concurrent.Executors
 object SafetyNetwork {
     /** Fetches and parses one area (Overpass POST). Blocking: call it off the main thread. */
     fun fetchTile(box: OsmSpeedCameraProvider.BBox, now: Double = SafetyClock.nowSeconds()): OsmSafetyTile {
+        try { ownTile(box, now)?.let { return it } } catch (e: Exception) { LogBus.log("[SAFETY] our own limits: ${e.message ?: e.javaClass.simpleName}") }
         var first: Throwable? = null
         for (url in OsmSpeedCameraProvider.overpassURLs) {
-            try { return fetchTile(url, box, now) } catch (t: Throwable) { if (first == null) first = t }
+            try { return fetchTile(url, box, now) } catch (e: Exception) { if (first == null) first = e }
         }
         throw first ?: OsmError.Invalid()   // the main server's reason is the one that decides the wait
+    }
+
+    private var limitIndex: LimitCells.Index? = null
+    private var limitIndexAt = Double.NEGATIVE_INFINITY
+    private val limitCells = object : LinkedHashMap<String, List<RoadWay>>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<RoadWay>>?) = size > 8
+    }
+
+    /** The area from our own cells ([LimitCells]); null where we publish none. Called from one thread only. */
+    private fun ownTile(box: OsmSpeedCameraProvider.BBox, now: Double): OsmSafetyTile? {
+        if (now - limitIndexAt > (if (limitIndex == null) 600.0 else 86_400.0)) {
+            limitIndexAt = now
+            limitIndex = get("index.json")?.let { LimitCells.index(it) }
+            limitCells.clear()
+            LogBus.log("[SAFETY] our own limits: ${limitIndex?.cells?.size ?: 0} cells published")
+        }
+        val names = limitIndex?.covering(box).orEmpty()
+        if (names.isEmpty()) return null
+        return LimitCells.tile(box, names.map { n -> limitCells[n] ?: LimitCells.ways(get("$n.json") ?: throw OsmError.Invalid()).also { limitCells[n] = it } }, now)
+    }
+
+    /** A file of [LimitCells.baseURL], or null when it is not there. */
+    private fun get(name: String): String? {
+        val conn = open(LimitCells.baseURL + name, 15_000)
+        try {
+            val code = conn.responseCode
+            if (code == 404) return null
+            if (code !in 200..299) throw OsmError.Http(code, null)
+            return String(read(conn, 30_000), Charsets.UTF_8)
+        } finally {
+            conn.disconnect()
+        }
     }
 
     private fun fetchTile(url: String, box: OsmSpeedCameraProvider.BBox, now: Double): OsmSafetyTile {

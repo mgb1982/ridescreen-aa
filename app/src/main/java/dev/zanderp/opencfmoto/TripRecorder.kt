@@ -72,6 +72,7 @@ class TripRecorder(private val appContext: Context) : LocationListener {
         if (recording) return true
         if (!hasPermission() || lm == null || !gpsAvailable()) return false
         resetLeg()
+        linkDown = false
         recording = true
         val ok = LocationHub.subscribe(
             appContext, this,

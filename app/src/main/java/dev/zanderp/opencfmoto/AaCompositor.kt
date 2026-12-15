@@ -261,7 +261,7 @@ class AaCompositor(private val log: (String) -> Unit) {
     @Volatile private var pendingFrame = false
     private var lastDrawMs = 0L
     /** When the next live frame may be drawn: a quota clock, so the cap is the real rate (see [onFrame]). */
-    private var nextDueMs = 0L
+    @Volatile private var nextDueMs = 0L
     @Volatile private var minFrameIntervalMs = 42L  // default 24 fps; overridden by setFrameCap()
     // A2 · the dash isn't pulling (link dropped): hold the encoder input at ~1 fps until it is back.
     @Volatile private var linkIdle = false
@@ -270,6 +270,7 @@ class AaCompositor(private val log: (String) -> Unit) {
     fun setLinkIdle(idle: Boolean) {
         if (linkIdle == idle) return
         linkIdle = idle
+        nextDueMs = 0L   // the next frame is due at once: after a held link it could sit a second in the future
         log("[COMPOSITOR] ${if (idle) "link idle — encoder input held at 1 fps" else "link back — frame cap ${1000 / minFrameIntervalMs}fps"}")
     }
 
@@ -601,6 +602,7 @@ class AaCompositor(private val log: (String) -> Unit) {
     fun setFrameCap(fps: Int) {
         val clamped = fps.coerceIn(10, 60)
         minFrameIntervalMs = (1000L / clamped)
+        nextDueMs = 0L
         log("[COMPOSITOR] frame cap → ${clamped}fps (min ${minFrameIntervalMs}ms/frame)")
     }
 

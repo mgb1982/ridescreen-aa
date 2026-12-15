@@ -80,7 +80,7 @@
     <string name="map_dash_voice_parking_cleared">Aparcament esborrat</string>
     <string name="map_dash_parking_updated">Aparcament actualitzat</string>
     <string name="map_dash_already_free_ride">Ja ets en ruta lliure</string>
-    <string name="map_dash_no_home">Sense casa definida: prem el mapa llarga estona o fes servir «Establir inici aquí»</string>
+    <string name="map_dash_no_home">Sense casa definida: prem el mapa llarga estona o fes servir «Estableix casa aquí»</string>
     <string name="map_dash_no_gps_home">Sense GPS per definir la casa</string>
     <string name="map_dash_home_set_here">Casa definida aquí</string>
     <string name="map_dash_snap_back">Ajustat · de nou a la ruta</string>

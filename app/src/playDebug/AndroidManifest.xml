@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in the test copy (play + debug), never in what riders install: see DashLabActivity. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="dev.zanderp.opencfmoto.DashLabActivity" android:exported="true" android:theme="@style/Theme.OpenCfMoto" />
+    </application>
+</manifest>
