@@ -232,15 +232,33 @@ object GroupRideLogic {
 
     /**
      * What the code field shows while the rider types or pastes: only code symbols, upper case, at most 8, a dash after the
-     * fourth. A pasted link ending in /g/<code> gives its code.
+     * fourth. A pasted link ending in /g/<code> gives its code, and so does a whole message with the code in it: the
+     * invitation as it arrives by chat ("Join my group... Code: K7QM-3WXD (in the app...") used to give the first eight
+     * letters of its words, a wrong code that looked right.
      */
     fun formatTyping(raw: String): String {
         if (raw.contains('/')) codeFromScan(raw)?.let { return displayCode(it) }
+        if (raw.length > TYPED_MAX) return codeInText(raw)?.let { displayCode(it) } ?: ""
         val kept = StringBuilder()
         for (ch in raw.uppercase(Locale.ROOT)) {
             if (GroupRideConfig.ALPHABET.indexOf(ch) >= 0 && kept.length < GroupRideConfig.CODE_LENGTH) kept.append(ch)
         }
         return if (kept.length <= 4) kept.toString() else kept.substring(0, 4) + "-" + kept.substring(4)
+    }
+
+    /** Nobody types this much into the code field: it was pasted. */
+    private const val TYPED_MAX = 20
+
+    /** The first code written as the app writes it (four, a dash, four) in a longer text; null without one. */
+    fun codeInText(text: String): String? {
+        val t = text.uppercase(Locale.ROOT)
+        fun symbol(i: Int) = i in t.indices && GroupRideConfig.ALPHABET.indexOf(t[i]) >= 0
+        fun wordAt(i: Int) = i in t.indices && t[i].isLetterOrDigit()
+        for (i in 4 until t.length - 4) {
+            if (t[i] != '-' || wordAt(i - 5) || wordAt(i + 5)) continue
+            if ((1..4).all { symbol(i - it) && symbol(i + it) }) return t.substring(i - 4, i) + t.substring(i + 1, i + 5)
+        }
+        return null
     }
 
     /** A scanned QR: the bare code ("K7QM-3WXD") or a link whose path ends in /g/<code>. null for anything else. */

@@ -103,10 +103,36 @@ class GroupEventsTest {
         assertEquals(listOf(GroupEventKind.STOPPED), kinds(run(61_000, true, me, info("a", state = GroupMemberState.STOPPED))))
     }
 
-    @Test fun stoppedNotAnnouncedWhileIAmStoppedButCountIsKept() {
+    @Test fun stoppedNotAnnouncedWhileIAmStoppedNorJustAsISetOff() {
         run(0, false, me, info("a", state = GroupMemberState.STOPPED))
         assertTrue(run(100_000, false, me, info("a", state = GroupMemberState.STOPPED)).isEmpty())
-        assertEquals(listOf(GroupEventKind.STOPPED), kinds(run(110_000, true, me, info("a", state = GroupMemberState.STOPPED))))
+        assertTrue(run(110_000, true, me, info("a", state = GroupMemberState.STOPPED)).isEmpty())
+        assertTrue(run(229_999, true, me, info("a", state = GroupMemberState.STOPPED)).isEmpty())
+        assertEquals(listOf(GroupEventKind.STOPPED), kinds(run(230_000, true, me, info("a", state = GroupMemberState.STOPPED))))
+    }
+
+    @Test fun aTrafficLightOfMineDoesNotHideARiderLeftBehind() {
+        run(0, true, me, info("a"))
+        run(10_000, true, me, info("a", state = GroupMemberState.STOPPED))
+        assertTrue(run(40_000, false, me, info("a", state = GroupMemberState.STOPPED)).isEmpty())   // my red light
+        assertTrue(run(60_000, true, me, info("a", state = GroupMemberState.STOPPED)).isEmpty())
+        assertEquals(listOf(GroupEventKind.STOPPED), kinds(run(70_000, true, me, info("a", state = GroupMemberState.STOPPED))))
+    }
+
+    @Test fun firstToSetOffIsNotToldThatTheRestHaveStopped() {
+        fun still(id: String) = info(id, state = GroupMemberState.STOPPED)
+        run(0, false, me, still("a"), still("b"))
+        run(600_000, false, me, still("a"), still("b"))
+        assertTrue(run(601_000, true, me, still("a"), still("b")).isEmpty())
+        assertTrue(run(720_000, true, me, info("a"), still("b")).isEmpty())
+        val e = run(721_000, true, me, info("a"), still("b"))   // two minutes on, b is still there
+        assertEquals(listOf("b"), e.map { it.riderId })
+    }
+
+    @Test fun nobodyFallsBehindWhileIWaitAtTheMeetingPoint() {
+        run(0, false, me, info("a"))
+        assertTrue(run(1_000, false, me, info("a", dist = 5_000.0)).isEmpty())
+        assertEquals(listOf(GroupEventKind.BEHIND), kinds(run(2_000, true, me, info("a", dist = 5_000.0))))
     }
 
     @Test fun stoppedThatRestartsIsDroppedFromPending() {

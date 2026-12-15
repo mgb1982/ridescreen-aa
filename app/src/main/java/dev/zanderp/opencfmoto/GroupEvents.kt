@@ -18,6 +18,8 @@ object GroupEventConfig {
     const val STOPPED_NOTICE_MS = 120_000L
     /** The server only marks STOPPED after this long standing still; that time is already spent. */
     const val SERVER_STOPPED_AFTER_MS = 60_000L
+    /** Standing still this long I have stopped too: when I set off again, those already standing are not news. */
+    const val MY_STOP_MS = 120_000L
     /** At most one batch of notices per this interval (ENDED ignores it). */
     const val MIN_GAP_MS = 60_000L
     /** A pending notice older than this is dropped. */
@@ -76,6 +78,10 @@ data class GroupEventState(
     val lastId: String? = null,
     /** LAST already queued for that rider and he has not come back under the re-arm distance. */
     val lastLatched: Boolean = false,
+    /** Since when I have been riding; a stop shorter than [GroupEventConfig.MY_STOP_MS] (a traffic light) does not count. */
+    val movingSinceMs: Long? = null,
+    /** Since when I have been standing still; null while I move. */
+    val stillSinceMs: Long? = null,
 )
 
 /** Data for one card: the first events and how many more there are. No text. */
@@ -120,6 +126,12 @@ object GroupEvents {
         for (i in now) if (!i.isYou) others[i.id] = i
         val first = !state.started
         val pending = state.pending.toMutableList()
+        val stillSince = if (iAmMoving) null else state.stillSinceMs ?: nowMs
+        val movingSince = when {
+            iAmMoving -> state.movingSinceMs ?: nowMs
+            nowMs - stillSince!! >= GroupEventConfig.MY_STOP_MS -> null
+            else -> state.movingSinceMs
+        }
 
         fun queue(kind: GroupEventKind, id: String, name: String?, dist: Double?) {
             val opposite = when (kind) {
@@ -169,8 +181,11 @@ object GroupEvents {
                 ) {
                     t = t.copy(noticed = true)
                     queue(GroupEventKind.LOST, id, m.name, d)
-                } else if (m.state == GroupMemberState.STOPPED && iAmMoving &&
-                    nowMs - t.sinceMs >= GroupEventConfig.STOPPED_NOTICE_MS - GroupEventConfig.SERVER_STOPPED_AFTER_MS
+                } else if (m.state == GroupMemberState.STOPPED && iAmMoving && movingSince != null &&
+                    nowMs - t.sinceMs >= GroupEventConfig.STOPPED_NOTICE_MS - GroupEventConfig.SERVER_STOPPED_AFTER_MS &&
+                    // Already standing when I set off: the first to leave a stop is not told that the rest "have stopped",
+                    // only who is still there two minutes later.
+                    (t.sinceMs >= movingSince || nowMs - movingSince >= GroupEventConfig.STOPPED_NOTICE_MS)
                 ) {
                     t = t.copy(noticed = true)
                     queue(GroupEventKind.STOPPED, id, m.name, d)
@@ -212,7 +227,8 @@ object GroupEvents {
         } else {
             // Without a route: one summary when somebody first falls behind, and again only if more do, later.
             if (behind.isEmpty()) behindNotified = 0
-            else if (behind.size > behindNotified && !quiet(GroupEventKind.BEHIND)) {
+            else if (iAmMoving && behind.size > behindNotified && !quiet(GroupEventKind.BEHIND)) {
+                // Only while I ride: from the meeting point, whoever is still on the way is not "falling behind".
                 behindNotified = behind.size
                 queue(GroupEventKind.BEHIND, GROUP, null, null)
             }
@@ -228,7 +244,7 @@ object GroupEvents {
                 GroupEventKind.LEFT -> true
                 GroupEventKind.LOST -> t != null && t.state == GroupMemberState.LOST
                 GroupEventKind.STOPPED -> t != null && t.state == GroupMemberState.STOPPED && iAmMoving
-                GroupEventKind.BEHIND -> farthest != null && (route?.mine == null)
+                GroupEventKind.BEHIND -> farthest != null && (route?.mine == null) && iAmMoving
                 GroupEventKind.LAST -> lastId != null && (lastGap ?: 0.0) >= GroupEventConfig.BEHIND_REARM_METERS
                 GroupEventKind.JOINED -> t != null && t.state != GroupMemberState.LEFT
                 GroupEventKind.ENDED -> false
@@ -251,9 +267,9 @@ object GroupEvents {
             }
             val newFired = HashMap(fired)
             for (p in keep) newFired[key(p.kind, p.riderId)] = nowMs
-            GroupEventState(true, tracks, emptyList(), newFired, nowMs, behindNotified, lastId, lastLatched) to out
+            GroupEventState(true, tracks, emptyList(), newFired, nowMs, behindNotified, lastId, lastLatched, movingSince, stillSince) to out
         } else {
-            GroupEventState(true, tracks, keep, fired, last, behindNotified, lastId, lastLatched) to emptyList()
+            GroupEventState(true, tracks, keep, fired, last, behindNotified, lastId, lastLatched, movingSince, stillSince) to emptyList()
         }
     }
 

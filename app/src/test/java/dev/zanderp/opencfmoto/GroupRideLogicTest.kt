@@ -43,6 +43,13 @@ class GroupRideLogicTest {
     }
 
     @Test fun typingKeepsOnlyCodeSymbolsUpperCaseWithTheDash() {
+        // The whole invitation, as it arrives by chat.
+        for (m in listOf(
+            "Únete a mi grupo en RideScreen. Código: K7QM-3WXD (en la app, toca «Unirme con código»).",
+            "Tritt meiner Gruppe in RideScreen bei. Code: K7QM-3WXD (in der App „Mit Code beitreten“ tippen).",
+            "Vente! https://ridescreen.app/g/K7QM-3WXD y trae casco", "el código es k7qm-3wxd",
+        )) assertEquals(m, "K7QM-3WXD", GroupRideLogic.formatTyping(m))
+        assertEquals("", GroupRideLogic.formatTyping("Nos vemos el jueves en la gasolinera"))   // no code: nothing, not a false one
         assertEquals("", GroupRideLogic.formatTyping(""))
         assertEquals("K7Q", GroupRideLogic.formatTyping("k7q"))
         assertEquals("K7QM", GroupRideLogic.formatTyping("k7qm"))
