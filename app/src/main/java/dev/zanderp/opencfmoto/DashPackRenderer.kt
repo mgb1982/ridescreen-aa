@@ -53,6 +53,7 @@ internal object DashPackRenderer {
                     is DashPack.Layer.Needle -> if (!still) needle(c, inst, layer, d)
                     is DashPack.Layer.Lamps -> lamps(c, inst, layer, d, still)
                     is DashPack.Layer.Ticks -> if (still) ticks(ctx, c, layer)
+                    is DashPack.Layer.GroupList -> if (!still) groupList(ctx, c, inst, layer, d)
                     // The picture itself is put there by the compositor (AaWindowLayout.packScreen); here only its ground.
                     is DashPack.Layer.Screen -> if (still) { reset(); paint.color = layer.color; c.drawRect(layer.x, layer.y, layer.x + layer.w, layer.y + layer.h, paint) }
                 }
@@ -128,7 +129,130 @@ internal object DashPackRenderer {
         "heading" -> d.headingDeg
         "outside" -> d.outsideC
         "next_turn_m" -> d.nextTurnM?.toDouble()
+        "group_count" -> d.group?.count?.toDouble()
+        "group_last_km" -> d.group?.lastKm
+        "group_first_km" -> d.group?.firstKm
+        "group_stop_km" -> d.group?.stopKm
         else -> null
+    }
+
+    private val path = android.graphics.Path()
+    private val bounds = android.graphics.Rect()
+
+    /** Format 2 · the riders of the group, a row each. The geometry is the agreed one, in shares of the row height. */
+    private fun groupList(ctx: Context, c: Canvas, inst: DashPackStore.Installed, l: DashPack.Layer.GroupList, d: DashboardMode.Data) {
+        val group = d.group
+        if (group == null) {
+            val bmp = l.empty?.let { bitmap(inst, it) } ?: return
+            reset(); rect.set(l.x, l.y, l.x + l.w, l.y + l.h); c.drawBitmap(bmp, null, rect, paint)
+            return
+        }
+        val rowH = (l.h - l.gap * (l.rows - 1)) / l.rows
+        val (shown, more) = GroupDashLogic.visible(group.rows, l.rows)
+        val black = font(ctx, "archivo-black")
+        for (i in 0 until l.rows) {
+            val top = l.y + i * (rowH + l.gap)
+            val cy = top + rowH / 2f
+            val rider = shown.getOrNull(i)
+            val plus = rider == null && more > 0 && i == shown.size
+            (if (rider != null || plus) l.row else l.rowEmpty)?.let { bitmap(inst, it) }?.let { bmp ->
+                reset(); rect.set(l.x, top, l.x + l.w, top + rowH); c.drawBitmap(bmp, null, rect, paint)
+            }
+            if (rider == null && !plus) continue
+            val r = 0.37f * rowH
+            val cx = l.x + 0.14f * rowH + r
+            if (rider == null) {
+                reset(); paint.color = l.dim; c.drawCircle(cx, cy, r, paint)
+                paint.color = l.color; paint.strokeWidth = 0.07f * rowH; paint.strokeCap = Paint.Cap.ROUND
+                c.drawLine(cx - 0.4f * r, cy, cx + 0.4f * r, cy, paint); c.drawLine(cx, cy - 0.4f * r, cx, cy + 0.4f * r, paint)
+                reset(); paint.textAlign = Paint.Align.LEFT; paint.typeface = font(ctx, l.numFont); paint.textSize = 0.46f * rowH; paint.color = l.numColor
+                c.drawText("+$more", cx + r + 0.22f * rowH, capBase(cy), paint)
+                continue
+            }
+            val lost = rider.state == GroupMemberState.LOST
+            val fade = if (lost) 0.55f else 1f
+            val colour = GroupDashLogic.colour(rider.colourIndex)
+            // The circle: the rider's colour, or only its outline without signal.
+            reset()
+            if (lost) {
+                paint.style = Paint.Style.STROKE; paint.strokeWidth = 0.055f * rowH; paint.color = withAlpha(colour, fade)
+                c.drawCircle(cx, cy, r - paint.strokeWidth / 2f, paint)
+            } else {
+                paint.color = colour; c.drawCircle(cx, cy, r, paint)
+            }
+            reset(); paint.typeface = black; paint.textSize = 0.36f * rowH; paint.textAlign = Paint.Align.CENTER
+            paint.color = if (lost) withAlpha(l.color, fade) else if (GroupDashLogic.darkInitials(colour)) 0xFF14171C.toInt() else 0xFFFFFFFF.toInt()
+            c.drawText(rider.initials, cx, capBase(cy), paint)
+            // From the right: unit, figure, triangle, state mark. What is left is for the nickname.
+            var right = l.x + l.w - 0.22f * rowH
+            val meters = rider.meters
+            if (meters != null) {
+                val (figure, unit) = GroupDashLogic.distanceParts(meters)
+                reset(); paint.textAlign = Paint.Align.LEFT; paint.typeface = font(ctx, l.numFont); paint.color = withAlpha(l.numColor, fade)
+                paint.textSize = 0.46f * rowH
+                val base = capBase(cy)
+                paint.textSize = 0.46f * rowH * 0.55f
+                right -= paint.measureText(unit); c.drawText(unit, right, base, paint)
+                right -= 0.08f * rowH
+                paint.textSize = 0.46f * rowH
+                right -= paint.measureText(figure); c.drawText(figure, right, base, paint)
+                if (rider.side != GroupSide.UNKNOWN) {
+                    val side = 0.26f * rowH
+                    val high = side * 0.866f
+                    right -= 0.14f * rowH
+                    val up = rider.side == GroupSide.AHEAD
+                    reset(); paint.color = withAlpha(if (up) l.aheadColor else l.behindColor, fade)
+                    path.rewind()
+                    path.moveTo(right - side, if (up) cy + high / 2f else cy - high / 2f)
+                    path.lineTo(right, if (up) cy + high / 2f else cy - high / 2f)
+                    path.lineTo(right - side / 2f, if (up) cy - high / 2f else cy + high / 2f)
+                    path.close(); c.drawPath(path, paint)
+                    right -= side
+                }
+            }
+            if (rider.state == GroupMemberState.STOPPED) {
+                val high = 0.3f * rowH; val wide = high * 0.26f
+                right -= 0.2f * rowH
+                reset(); paint.color = withAlpha(l.dim, fade)
+                c.drawRoundRect(right - wide, cy - high / 2f, right, cy + high / 2f, wide / 3f, wide / 3f, paint)
+                c.drawRoundRect(right - wide * 2.6f, cy - high / 2f, right - wide * 1.6f, cy + high / 2f, wide / 3f, wide / 3f, paint)
+                right -= wide * 2.6f
+            } else if (lost) {
+                val high = 0.34f * rowH
+                right -= 0.2f * rowH
+                val mx = right - high / 2f
+                reset(); paint.color = withAlpha(l.dim, fade); paint.style = Paint.Style.STROKE
+                paint.strokeWidth = high * 0.12f; paint.strokeCap = Paint.Cap.ROUND
+                val bottom = cy + high / 2f
+                for (k in 1..2) {
+                    val rr = high * 0.38f * k
+                    rect.set(mx - rr, bottom - rr - high * 0.1f, mx + rr, bottom + rr - high * 0.1f)
+                    c.drawArc(rect, 225f, 90f, false, paint)
+                }
+                c.drawLine(mx - high / 2f, cy + high / 2f, mx + high / 2f, cy - high / 2f, paint)
+                paint.style = Paint.Style.FILL; c.drawCircle(mx, bottom - high * 0.1f, high * 0.09f, paint)
+                right -= high
+            }
+            // The nickname: smaller down to 70 % when it does not fit, then cut without dots.
+            val left = cx + r + 0.22f * rowH
+            val room = right - 0.2f * rowH - left
+            if (room > 0f) {
+                reset(); paint.textAlign = Paint.Align.LEFT; paint.typeface = font(ctx, l.font); paint.color = withAlpha(l.color, fade)
+                val full = 0.42f * rowH
+                paint.textSize = full
+                val wide = paint.measureText(rider.name)
+                if (wide > room) paint.textSize = full * maxOf(0.7f, room / wide)
+                var name = rider.name
+                while (name.isNotEmpty() && paint.measureText(name) > room) name = name.dropLast(1)
+                c.drawText(name, left, capBase(cy), paint)
+            }
+        }
+    }
+
+    /** The baseline that puts the capitals of the paint's font centred on [cy]. */
+    private fun capBase(cy: Float): Float {
+        paint.getTextBounds("H", 0, 1, bounds)
+        return cy + bounds.height() / 2f
     }
 
     private fun reset() {

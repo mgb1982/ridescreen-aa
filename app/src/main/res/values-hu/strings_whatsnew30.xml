@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">Újdonságok a 3.0-ban</string>
+    <string name="whats_new_body_30">👥 Csoportos túrák: hozz létre egy túrát, oszd meg a kódot vagy a QR-t, és lássátok a térképen, hol jár mindenki, Android és iPhone vegyesen. Figyelmeztetés, ha valaki lemarad, megáll vagy elveszíti a jelet, és közös útvonal megállókkal.\n\n🗺️ RideScreen térkép: saját navigáció a műszerfalon, az út sebességkorlátozásával, útközbeni figyelmeztetésekkel és a becsült pozícióval az alagutakban.\n\n🏠 A megszokott útvonalad: a térkép a telefonodon megtanulja az ismételt útjaidat, és felkínálja őket. Az utazásaid nem kerülnek feltöltésre.\n\n📊 Irányítópultok a térképpel: a tervezésed a RideScreen térképpel is működik, a térképpel a saját ablakában.\n\n🎨 Az app színei, ahogy neked tetszik.</string>
+</resources>

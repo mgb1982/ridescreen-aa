@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">3.0 yenilikleri</string>
+    <string name="whats_new_body_30">👥 Grup sürüşleri: bir sürüş oluştur, kodu ya da QR\'ı paylaş ve haritada herkesin nerede olduğunu görün, Android ve iPhone karışık olsa da. Biri geride kaldığında, durduğunda ya da sinyali kaybettiğinde uyarılar ve duraklı ortak rota.\n\n🗺️ RideScreen haritası: ekranda kendi navigasyonu, yolun hız sınırı, rota üzerinde uyarılar ve tünellerde tahmini konum.\n\n🏠 Alışkanlık rotan: harita telefonunda tekrarladığın yolları öğrenir ve sana önerir. Yolculukların yüklenmez.\n\n📊 Haritalı göstergeler: tasarımın RideScreen haritasıyla da çalışır, harita kendi penceresinin içinde.\n\n🎨 Uygulamanın renkleri, senin zevkine göre.</string>
+</resources>

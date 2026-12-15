@@ -66,7 +66,11 @@ class GroupRideActivity : AppCompatActivity() {
     /** Lets the map take the finger inside the scroll view. */
     private class TouchGuard(ctx: Context) : FrameLayout(ctx) {
         override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-            parent?.requestDisallowInterceptTouchEvent(ev.actionMasked != MotionEvent.ACTION_UP && ev.actionMasked != MotionEvent.ACTION_CANCEL)
+            // One finger moving up or down scrolls the page, as anywhere else on it; the map is kept for two
+            // fingers (and for one finger moving sideways). With the map taking every touch, a rider who put his
+            // thumb on it to scroll down to the list moved the map away from the group instead (15 Dec 2026).
+            val mine = ev.pointerCount >= 2 && ev.actionMasked != MotionEvent.ACTION_UP && ev.actionMasked != MotionEvent.ACTION_CANCEL
+            parent?.requestDisallowInterceptTouchEvent(mine)
             return super.dispatchTouchEvent(ev)
         }
     }
@@ -277,6 +281,9 @@ class GroupRideActivity : AppCompatActivity() {
     }
 
     /** The group's code as a QR: the bare "XXXX-XXXX", black on white with the 4-module quiet zone, sharp pixels. */
+    /** The rider opened or closed the QR by hand; null: it shows while he is alone in the group. */
+    private var qrOpen: Boolean? = null
+
     private fun showQr(code: String) {
         if (qrFor == code) return
         qrFor = code
@@ -363,6 +370,12 @@ class GroupRideActivity : AppCompatActivity() {
         }
         codeView.text = GroupRideLogic.displayCode(s.code)
         showQr(GroupRideLogic.displayCode(s.code))
+        // The QR fills the first screen: it is for letting people in. Once somebody else is in, it folds away
+        // so the map and the riders are what the screen opens on (test with simulated riders, 15 Dec 2026:
+        // the map and the list were a scroll away, and a finger on the map moved the map, not the page).
+        // Tapping the code opens and closes it.
+        codeView.setOnClickListener { qrOpen = !(qrView.visibility == View.VISIBLE); refresh() }
+        if (qrFor != null) qrView.visibility = if (qrOpen ?: (GroupRide.infos().size <= 1)) View.VISIBLE else View.GONE
         endBtn.visibility = if (GroupRide.isCreator()) View.VISIBLE else View.GONE
         renderRoute()
         refreshTime()
@@ -727,6 +740,7 @@ class GroupRideActivity : AppCompatActivity() {
         if (points.isEmpty()) return
         if (!force && points.size < 2 && fittedFor >= 0) return
         fittedFor = marks.size
+        LogBus.log("[GROUP] map framed on ${points.size} point(s): lat ${"%.3f".format(java.util.Locale.ROOT, points.minOf { it.first })}..${"%.3f".format(java.util.Locale.ROOT, points.maxOf { it.first })} lon ${"%.3f".format(java.util.Locale.ROOT, points.minOf { it.second })}..${"%.3f".format(java.util.Locale.ROOT, points.maxOf { it.second })}")
         e.fitPoints(points)
     }
 }

@@ -1647,13 +1647,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * 2.7 · group rides on Home: for somebody who installed the app to join a friend's group and has no bike linked (the
-     * other entry is in the Trips tab), and for everybody while a group is active.
+     * 2.7 · group rides on Home, for everybody. Until 3.0-rc3 a rider with a bike linked only had the entry in the
+     * Trips tab and took it for missing (test of 10 Dec 2026).
      */
     private fun renderGroupCard() {
         val card = findViewById<View?>(R.id.group_home_card) ?: return
         val on = GroupRide.active
-        if (!GroupRide.available || (BikeMemory.hasSaved(this) && !on)) { card.visibility = View.GONE; return }
+        if (!GroupRide.available) { card.visibility = View.GONE; return }
         findViewById<TextView>(R.id.group_home_sub).setText(if (on) R.string.grp_entry_on else R.string.grp_entry_sub)
         card.setOnClickListener { GroupRideActivity.start(this) }
         card.visibility = View.VISIBLE

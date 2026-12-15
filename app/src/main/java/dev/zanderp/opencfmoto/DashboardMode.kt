@@ -40,6 +40,8 @@ object DashboardMode {
         // ── phone readings for the dashboard without OBD (see [DashFallback]); null = unknown, so existing callers are unchanged
         /** Epoch milliseconds now (clock face, "Time" card). */
         val clockMs: Long? = null,
+        /** The group ride, for the designs that show it (format 2); null without an active group. */
+        var group: GroupDashData? = null,
         /** Trip in progress ([TripLogger]): kilometres, moving time, average moving speed, top speed. */
         val tripKm: Double? = null, val tripMovingMs: Long? = null, val avgKmh: Double? = null, val maxKmh: Double? = null,
         /** Phone battery, percent. */
@@ -140,6 +142,8 @@ object DashboardMode {
      */
     fun activePack(ctx: Context): DashPackStore.Installed? {
         val now = SystemClock.elapsedRealtime()
+        // While riding in a group the dashboard is the group's own design (map and riders), once the app has it.
+        if (GroupRide.active) GroupDashPack.installed(ctx)?.let { return it }
         val id = packId(ctx) ?: return null
         val cal = java.util.Calendar.getInstance()
         val today = (cal.get(java.util.Calendar.MONTH) + 1) * 100 + cal.get(java.util.Calendar.DAY_OF_MONTH)
@@ -150,7 +154,9 @@ object DashboardMode {
         return inst
     }
     /** Part of every preview cache key. */
-    fun packKey(ctx: Context): String = activePack(ctx)?.stamp ?: ""
+    fun packKey(ctx: Context): String = (activePack(ctx)?.stamp ?: "") +
+        // In a group ride the picture shows the riders: it is another picture when they change.
+        (if (GroupRide.active) "|" + (runCatching { GroupRide.dashData()?.signature() }.getOrNull() ?: "") else "")
 
     // 2.5 · the rider's own picture behind the dashboards (per bike, see [DashBackground]).
     /** IMAGE only when this bike's own file exists (the saved mode can be inherited from the global key). */
@@ -211,6 +217,8 @@ object DashboardMode {
             throttle = 10.0, volt = sample?.volt ?: 14.1, load = 44.0, intake = 42.0,
             baro = 100.0, absoluteLoad = 32.0, relativeThrottle = 10.0, obdLive = true,
         )
+        // While riding in a group the picture shows the riders there are, not an empty list.
+        data.group = runCatching { GroupRide.dashData() }.getOrNull()
         // 2.5: the rider's own fields, order and colour, so the picker shows what the bike will.
         return DashboardRenderer.render(
             ctx, width, height, data, isLight(ctx), design, visibleFields(ctx), standalone = true,
@@ -312,6 +320,33 @@ object DashboardMode {
 
     // ── switching
 
+    /** The dashboard was put up by the app because a group ride started; it comes down with it. */
+    @Volatile private var groupAuto = false
+    @Volatile private var groupSeen = false
+
+    /**
+     * Called on every change of the group ride. When one starts (or is found running) while something is on the
+     * dash, the dashboard goes up with the group's design; when it ends, a dashboard put up that way comes down.
+     * The rider's own switch is respected in between: taken down by hand, it stays down.
+     */
+    fun syncGroup(ctx: Context) {
+        val on = GroupRide.active
+        if (on == groupSeen) return
+        groupSeen = on
+        packMemo = null
+        val app = ctx.applicationContext
+        if (on) {
+            GroupDashPack.ensureAsync(app)
+            main.post { if (GroupRide.active && !wanted && set(app, true)) groupAuto = true }
+        } else if (groupAuto) {
+            groupAuto = false
+            main.post { if (wanted) set(app, false) }
+        }
+    }
+
+    /** Something has just come up on the dash: with a group ride running the dashboard goes up by itself. */
+    internal fun wantsGroupDash(): Boolean = GroupRide.active
+
     /** Flip between Android Auto and the dashboard. Returns the new state, or null if it can't be done now. */
     fun toggle(ctx: Context): Boolean? = if (set(ctx, !wanted)) wanted else null
 
@@ -339,6 +374,7 @@ object DashboardMode {
     /** Called by [VideoPipeline] each time the bike canvas is configured (first connect and reconnects). */
     fun onDashReady(ctx: Context, vp: VideoPipeline) {
         if (wanted || startInDashboard(ctx)) engage(ctx, vp, true)
+        else if (wantsGroupDash()) { groupAuto = true; engage(ctx, vp, true) }
     }
 
     /** The projection was stopped by the rider: the next connection starts in Android Auto again. */
@@ -431,17 +467,18 @@ object DashboardMode {
 
     private fun liveBuilder(app: Context): (Int, Int) -> android.graphics.Bitmap = { w, h -> render(app, w, h) }
 
-    private fun render(ctx: Context, w: Int, h: Int): android.graphics.Bitmap =
-        GroupDashOverlay.overlay(  // group ride banner, only while a group is active
+    private fun render(ctx: Context, w: Int, h: Int): android.graphics.Bitmap {
+        val pack = activePack(ctx)
+        val face = ChronoController.overlay(  // 0-100 timer countdown/result on top, only while it is active
             ctx,
-            ChronoController.overlay(  // 0-100 timer countdown/result on top, only while it is active
-                ctx,
-                DashboardRenderer.render(
-                    ctx, w, h, collect(ctx), isLight(ctx), design(ctx), visibleFields(ctx),
-                    cardOrder = cardOrder(ctx), accent = accent(ctx), bg = background(ctx), pack = activePack(ctx),
-                ),
+            DashboardRenderer.render(
+                ctx, w, h, collect(ctx), isLight(ctx), design(ctx), visibleFields(ctx),
+                cardOrder = cardOrder(ctx), accent = accent(ctx), bg = background(ctx), pack = pack,
             ),
         )
+        // The group ride banner, only while a group is active and the design does not list the riders itself.
+        return if (pack?.pack?.listsGroup(isLight(ctx)) == true) face else GroupDashOverlay.overlay(ctx, face)
+    }
 
     // ── data
 
@@ -463,6 +500,7 @@ object DashboardMode {
             load = snap?.load, intake = snap?.intake, baro = snap?.baro, absoluteLoad = snap?.absoluteLoad,
             relativeThrottle = snap?.relativeThrottle, obdLive = snap != null,
             clockMs = System.currentTimeMillis(),
+            group = runCatching { GroupRide.dashData() }.getOrNull(),
             tripKm = trip?.let { it.distanceMeters / 1000.0 }, tripMovingMs = trip?.movingTimeMs,
             avgKmh = trip?.let { DashPhoneMath.avgKmh(it.distanceMeters, it.movingTimeMs) },
             maxKmh = trip?.let { it.maxSpeedMs * 3.6 },
@@ -477,7 +515,8 @@ object DashboardMode {
         collect(ctx), isLight(ctx), design(ctx).name,
         // Fields, card order and accent: changing any of them repaints at once.
         visibleFields(ctx).sorted().joinToString(",") + "|" + cardOrder(ctx).joinToString(",") + "|" + accent(ctx) + "|" + background(ctx).key(),
-        java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(java.util.Date()) + "|" + ChronoController.signature() + "|" + GroupRide.signature(),
+        java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(java.util.Date()) + "|" + ChronoController.signature() + "|" + GroupRide.signature() +
+            "|" + (runCatching { GroupRide.dashData()?.signature() }.getOrNull() ?: "-"),
     )
 
     // ── pure helpers (unit tested)

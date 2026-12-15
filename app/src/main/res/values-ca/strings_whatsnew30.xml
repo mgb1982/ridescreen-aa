@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">Novetats de la 3.0</string>
+    <string name="whats_new_body_30">👥 Sortides en grup: crea una sortida, comparteix el codi o el QR i veieu al mapa per on va cadascú, amb Android i iPhone barrejats. Avisos quan algú es queda enrere, s\'atura o perd la senyal, i ruta compartida amb parades.\n\n🗺️ Mapa de RideScreen: navegació pròpia al quadre, amb el límit de la via, avisos en ruta i posició estimada als túnels.\n\n🏠 La teva ruta habitual: el mapa aprèn al teu telèfon els camins que repeteixes i te\'ls proposa. Els teus viatges no es pugen.\n\n📊 Dashboards amb el mapa: el teu disseny també funciona amb el mapa de RideScreen, amb el mapa dins de la seva finestra.\n\n🎨 Els colors de l\'app, al teu gust.</string>
+</resources>

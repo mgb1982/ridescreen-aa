@@ -613,7 +613,7 @@ class VideoPipeline(
             presentation = pres
             liveMap = this
             DashOnMap.host = layer
-            if (DashboardMode.wanted || DashboardMode.startInDashboard(context)) DashboardMode.set(context, true)
+            if (DashboardMode.wanted || DashboardMode.startInDashboard(context) || DashboardMode.wantsGroupDash()) DashboardMode.set(context, true)
             // Screen + FGS wake so phone sleep / background doesn't stall VirtualDisplay.
             AppHttp.ensureCellularUplink()
             AndroidAutoService.setGpxScreenWake(context, true)

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">Nouveautés de la 3.0</string>
+    <string name="whats_new_body_30">👥 Sorties en groupe : crée une sortie, partage le code ou le QR et voyez sur la carte où en est chacun, avec Android et iPhone mélangés. Alertes quand quelqu\'un reste derrière, s\'arrête ou perd le signal, et itinéraire partagé avec arrêts.\n\n🗺️ Carte RideScreen : navigation propre sur l\'écran, avec la limite de vitesse de la route, des alertes en route et la position estimée dans les tunnels.\n\n🏠 Ton itinéraire habituel : la carte apprend sur ton téléphone les routes que tu répètes et te les propose. Tes trajets ne sont pas envoyés.\n\n📊 Dashboards avec la carte : ton design fonctionne aussi avec la carte RideScreen, avec la carte dans sa fenêtre.\n\n🎨 Les couleurs de l\'app, à ton goût.</string>
+</resources>

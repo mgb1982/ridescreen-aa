@@ -237,9 +237,17 @@ class MapLibreDashController(
     }
 
     /** Camera that keeps all [points] in view (at least 400 m wide so one rider does not zoom to the street). */
-    fun fitPoints(points: List<Pair<Double, Double>>) {
-        val m = map ?: return
+    fun fitPoints(points: List<Pair<Double, Double>>) = fitPoints(points, 0)
+
+    private fun fitPoints(points: List<Pair<Double, Double>>, attempt: Int) {
         if (points.isEmpty()) return
+        // Asked before the map has arrived or has a size (the group screen reopened with riders already known,
+        // 15 Dec 2026), the framing was dropped and the map stayed on the whole world: wait for it instead.
+        val m = map
+        if (m == null || !styleReady || mapView.width <= 0 || mapView.height <= 0) {
+            if (attempt < 200) mapView.postDelayed({ fitPoints(points, attempt + 1) }, 40)
+            return
+        }
         if (points.size == 1) { setCenter(points[0].first, points[0].second, 15.0); return }
         val b = LatLngBounds.Builder()
         points.forEach { b.include(LatLng(it.first, it.second)) }
@@ -327,9 +335,11 @@ class MapLibreDashController(
             return
         }
         fun apply(attempt: Int) {
-            val m = map ?: return
-            if (mapView.width <= 0 || mapView.height <= 0) {
-                if (attempt < 50) mapView.postDelayed({ apply(attempt + 1) }, 40)
+            // The map itself may not be there yet either (it arrives with its style): asked too early, the
+            // framing was dropped and the map stayed on the whole world (group screen reopened, 15 Dec 2026).
+            val m = map
+            if (m == null || !styleReady || mapView.width <= 0 || mapView.height <= 0) {
+                if (attempt < 200) mapView.postDelayed({ apply(attempt + 1) }, 40)
                 return
             }
             val d = mapView.resources.displayMetrics.density

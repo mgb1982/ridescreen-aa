@@ -394,6 +394,31 @@ object GroupRideLogic {
         }.let { r -> clusters(r).take(2).joinToString("") }
     }
 
+    /**
+     * The colour of each rider of a group, without repeats while the palette lasts, and never changing once given.
+     * [previous] is what this phone has already given in this group (riders who left keep theirs); [present] are
+     * the ids of those in the group now, in the server's order (the order of joining). A new rider gets his own
+     * colour ([colourIndex]) unless a known rider still present has it, then the next free one going round the
+     * palette; with the whole palette taken, his own. Rule shared with the iPhone app (15 Dec 2026: with seven
+     * riders two pairs had the same colour).
+     */
+    fun stickyColours(previous: Map<String, Int>, present: List<String>): Map<String, Int> {
+        val size = GroupRideConfig.PALETTE.size
+        val out = LinkedHashMap(previous)
+        val taken = BooleanArray(size)
+        for (id in present) out[id]?.let { taken[Math.floorMod(it, size)] = true }
+        for (id in present) {
+            if (id in out) continue
+            var index = colourIndex(id)
+            if (taken.count { it } < size) {
+                while (taken[index]) index = (index + 1) % size
+                taken[index] = true
+            }
+            out[id] = index
+        }
+        return out
+    }
+
     /** Stable colour of a rider: FNV-1a (32 bit) of the UTF-8 id, modulo the palette size. Same as the iPhone app. */
     fun colourIndex(id: String): Int {
         var h = 2_166_136_261L
@@ -714,6 +739,8 @@ object GroupRideLogic {
      */
     fun infos(
         members: List<GroupMember>, you: String, myLat: Double?, myLon: Double?, heading: Double?, nowMs: Long, skewMs: Long,
+        /** From [stickyColours]; null: each rider's own colour, repeats and all. */
+        colours: Map<String, Int>? = null,
     ): List<GroupMemberInfo> {
         val built = members.map { m ->
             var distance: Double? = null
@@ -728,7 +755,7 @@ object GroupRideLogic {
                 relation = relation(b, heading, d)
             }
             GroupMemberInfo(
-                member = m, isYou = m.id == you, initials = initials(m.name), colourIndex = colourIndex(m.id),
+                member = m, isYou = m.id == you, initials = initials(m.name), colourIndex = colours?.get(m.id) ?: colourIndex(m.id),
                 distanceMeters = distance, bearingDegrees = bearing, relation = relation,
                 ageSeconds = m.tsMs?.let { ageSeconds(it, nowMs, skewMs) },
             )

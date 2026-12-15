@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">Novidades da 3.0</string>
+    <string name="whats_new_body_30">👥 Saídas em grupo: crie uma saída, compartilhe o código ou o QR e vejam no mapa por onde cada um está, com Android e iPhone misturados. Avisos quando alguém fica para trás, para ou perde o sinal, e rota compartilhada com paradas.\n\n🗺️ Mapa do RideScreen: navegação própria no painel, com o limite da via, avisos na rota e posição estimada nos túneis.\n\n🏠 Sua rota habitual: o mapa aprende no seu celular os caminhos que você repete e os sugere. Suas viagens não são enviadas.\n\n📊 Dashboards com o mapa: o seu design também funciona com o mapa do RideScreen, com o mapa dentro da janela dele.\n\n🎨 As cores do app, do seu jeito.</string>
+</resources>

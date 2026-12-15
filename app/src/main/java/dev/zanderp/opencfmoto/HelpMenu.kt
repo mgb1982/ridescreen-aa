@@ -61,7 +61,7 @@ object HelpMenu {
  */
 object WhatsNew {
     /** Bump together with whats_new_body / whats_new_title for the next feature release. */
-    private const val RELEASE = "2.6.1"
+    private const val RELEASE = "3.0"
     private const val PREFS = "whats_new"
     private const val KEY_SEEN = "seen"
 
@@ -86,7 +86,7 @@ object WhatsNew {
 
         // 2.5.1 news (expanded), then the 2.5 news collapsed behind a tap-to-expand header.
         val body = TextView(activity).apply {
-            text = activity.getString(R.string.whats_new_body)
+            text = activity.getString(R.string.whats_new_body_30)
             textSize = 15f
             setLineSpacing(0f, 1.15f)
         }
@@ -118,7 +118,7 @@ object WhatsNew {
         val scroll = ScrollView(activity).apply { addView(content) }
 
         MaterialAlertDialogBuilder(activity)
-            .setTitle(R.string.whats_new_title)
+            .setTitle(R.string.whats_new_title_30)
             .setView(scroll)
             .setPositiveButton(R.string.whats_new_ok, null)
             // v2.5: a quiet second button; the sheet only shows once per release.

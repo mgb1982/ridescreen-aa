@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">What\'s new in 3.0</string>
+    <string name="whats_new_body_30">👥 Group rides: create a ride, share the code or QR and see on the map where everyone is, with Android and iPhone mixed. Alerts when someone falls behind, stops or loses signal, and a shared route with stops.\n\n🗺️ RideScreen map: our own navigation on the dash, with the road speed limit, alerts along the route and estimated position in tunnels.\n\n🏠 Your usual route: the map learns on your phone the roads you repeat and suggests them to you. Your trips are not uploaded.\n\n📊 Dashboards with the map: your design also works with the RideScreen map, with the map inside its window.\n\n🎨 The app\'s colors, your way.</string>
+</resources>

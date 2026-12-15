@@ -49,7 +49,7 @@ class DashPackTest {
                 assertTrue("${e.message} should mention $part", e.message!!.contains(part))
             }
         }
-        bad(pack().replace("\"format\":1", "\"format\":2"), "format")
+        bad(pack().replace("\"format\":1", "\"format\":3"), "format")   // 2 is read since 3.0-rc3 (group designs)
         bad(pack().replace("vice-neon", "Vice Neon!"), "id")
         bad(pack(night = """[{"type":"script","code":"x"}]"""), "unknown type")
         bad(pack(night = """[{"type":"text","bind":"secret","x":0,"y":0,"size":10,"color":"#fff"}]"""), "bind")

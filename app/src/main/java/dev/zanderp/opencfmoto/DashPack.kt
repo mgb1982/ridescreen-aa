@@ -46,6 +46,10 @@ object DashPack {
         "speed", "rpm", "coolant", "throttle", "volt", "load", "intake", "baro", "absolute_load", "relative_throttle",
         "clock", "trip_km", "avg_kmh", "max_kmh", "phone_battery", "altitude", "heading", "outside", "next_turn_m",
     )
+    /** Readings of a group ride, new in format 2: missing without an active group. */
+    val GROUP_BINDS = setOf("group_count", "group_last_km", "group_first_km", "group_stop_km")
+    /** The newest format this app reads. Format 2 adds [GROUP_BINDS] and the "group_list" layer. */
+    const val FORMAT_MAX = 2
     /** Fonts a pack may use: the ones the app already ships (a pack can't bring its own). */
     val FONTS = setOf(
         "archivo-black", "archivo-extrabold", "archivo-semibold", "archivo-medium", "archivo-regular",
@@ -177,6 +181,19 @@ object DashPack {
             override val live get() = false
         }
 
+        /**
+         * Format 2 · the riders of the group (never me), a row each: colour and initials, nickname, state, ahead or
+         * behind, distance. [row] / [rowEmpty] are pictures behind a taken / a free row; [empty] fills the whole
+         * rectangle while there is no group. At most one per variant; drawn in the live pass.
+         */
+        data class GroupList(
+            val x: Float, val y: Float, val w: Float, val h: Float, val rows: Int, val gap: Float,
+            val font: String, val numFont: String, val color: Int, val numColor: Int, val aheadColor: Int,
+            val behindColor: Int, val dim: Int, val row: String?, val rowEmpty: String?, val empty: String?,
+        ) : Layer() {
+            override val live get() = true
+        }
+
         /** A radial mark from [r1] to [r2]. */
         data class Mark(val r1: Float, val r2: Float, val width: Float, val color: Int)
 
@@ -194,6 +211,8 @@ object DashPack {
         fun layers(day: Boolean): List<Layer> = if (day) this.day ?: night else night
         /** The projected-screen rectangle of this variant, if the design has one. */
         fun screen(day: Boolean): Layer.Screen? = layers(day).firstNotNullOfOrNull { it as? Layer.Screen }
+        /** The design lists the riders of a group itself (so the app's own group banner is not drawn over it). */
+        fun listsGroup(day: Boolean): Boolean = layers(day).any { it is Layer.GroupList }
         fun displayName(lang: String): String = names[lang] ?: name
         fun availableOn(month: Int, dayOfMonth: Int): Boolean = window?.contains(month, dayOfMonth) ?: true
     }
@@ -224,11 +243,16 @@ object DashPack {
 
     // ── parsing ─────────────────────────────────────────────────────────────────────────────
 
+    /** The format of the design being read (parse is synchronized): what is new in 2 is refused in 1. */
+    private var parsingFormat = FORMAT
+
+    @Synchronized
     fun parse(json: String): Pack {
         if (json.length > MAX_JSON_BYTES) throw Invalid("dash.json is too big")
         val o = try { JSONObject(json) } catch (e: Exception) { throw Invalid("dash.json is not valid JSON") }
         val format = o.optInt("format", -1)
-        if (format != FORMAT) throw Invalid("unsupported format $format (this app reads format $FORMAT)")
+        if (format !in FORMAT..FORMAT_MAX) throw Invalid("unsupported format $format (this app reads formats $FORMAT to $FORMAT_MAX)")
+        parsingFormat = format
         val id = o.optString("id")
         if (!ID.matches(id)) throw Invalid("bad id \"$id\" (a-z, 0-9 and -, up to 40)")
         val name = o.optString("name").trim()
@@ -266,7 +290,10 @@ object DashPack {
         return (0 until arr.length()).map { i ->
             val l = arr.optJSONObject(i) ?: throw Invalid("layer $i is not an object")
             try { layer(l, images) } catch (e: Invalid) { throw Invalid("layer $i (${l.optString("type")}): ${e.message}") }
-        }.also { layers -> if (layers.count { it is Layer.Screen } > 1) throw Invalid("only one \"screen\" layer per variant") }
+        }.also { layers ->
+            if (layers.count { it is Layer.Screen } > 1) throw Invalid("only one \"screen\" layer per variant")
+            if (layers.count { it is Layer.GroupList } > 1) throw Invalid("only one \"group_list\" layer per variant")
+        }
     }
 
     private fun layer(l: JSONObject, images: MutableSet<String>): Layer {
@@ -386,6 +413,34 @@ object DashPack {
                     if (l.has("color")) color(l.optString("color")) else 0xFF000000.toInt(),
                 )
             }
+            "group_list" -> {
+                if (parsingFormat < 2) throw Invalid("\"group_list\" needs \"format\": 2")
+                val w = pos(l, "w"); val h = pos(l, "h")
+                val rows = l.optInt("rows", 0)
+                if (rows !in 1..8) throw Invalid("rows must be 1 to 8")
+                val gap = num(l, "gap", 4f)
+                if (gap < 0f) throw Invalid("gap must be 0 or more")
+                if (w < 160f) throw Invalid("a group list is at least 160 units wide")
+                if ((h - gap * (rows - 1)) / rows < 24f) throw Invalid("each row of a group list is at least 24 units high")
+                fun fontOf(key: String, def: String): String =
+                    l.optString(key, def).also { if (it !in FONTS) throw Invalid("unknown font \"$it\"") }
+                fun pic(key: String): String? = l.optJSONObject(key)?.let { o ->
+                    val s = o.optString("src")
+                    if (!IMAGE_NAME.matches(s)) throw Invalid("bad picture name \"$s\"")
+                    images += s
+                    s
+                }
+                val text = if (l.has("color")) color(l.optString("color")) else 0xFFFFFFFF.toInt()
+                val number = if (l.has("numColor")) color(l.optString("numColor")) else text
+                Layer.GroupList(
+                    num(l, "x"), num(l, "y"), w, h, rows, gap, fontOf("font", "archivo-extrabold"), fontOf("numFont", "archivo-black"),
+                    text, number,
+                    if (l.has("aheadColor")) color(l.optString("aheadColor")) else number,
+                    if (l.has("behindColor")) color(l.optString("behindColor")) else number,
+                    if (l.has("dim")) color(l.optString("dim")) else 0x80FFFFFF.toInt(),
+                    pic("row"), pic("rowEmpty"), pic("empty"),
+                )
+            }
             else -> throw Invalid("unknown type \"$type\"")
         }
     }
@@ -410,7 +465,10 @@ object DashPack {
         else -> throw Invalid("\"max\" is required")
     }
 
-    private fun checkBind(b: String) { if (b !in BINDS) throw Invalid("unknown bind \"$b\"") }
+    private fun checkBind(b: String) {
+        if (b in GROUP_BINDS) { if (parsingFormat < 2) throw Invalid("bind \"$b\" needs \"format\": 2"); return }
+        if (b !in BINDS) throw Invalid("unknown bind \"$b\"")
+    }
     private fun bind(l: JSONObject): String = l.optString("bind").also { checkBind(it) }
 
     private fun num(o: JSONObject, key: String, def: Float? = null): Float {

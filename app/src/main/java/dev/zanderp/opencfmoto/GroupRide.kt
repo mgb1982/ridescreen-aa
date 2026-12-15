@@ -184,6 +184,7 @@ object GroupRide {
 
     private fun changed() {
         revision++
+        appCtx?.let { runCatching { DashboardMode.syncGroup(it) } }
         main.post { for (l in listeners) runCatching { l() } }
     }
 
@@ -603,7 +604,13 @@ object GroupRide {
                 finishLocal(GroupRideLogic.issue(outcome))
                 return
             }
-            else -> { failures++; connected = false; issue = GroupRideLogic.issue(outcome) ?: GroupIssue.NOT_REACHABLE }
+            else -> {
+                failures++
+                // One lost post is a blip (the phone changing network, a tunnel mouth): the next one goes in ten
+                // seconds. Only a second one in a row is told to the rider (test of 15 Dec 2026: "no connection
+                // with the group's server" came up on reopening the app, with everything working).
+                if (failures >= 2) { connected = false; issue = GroupRideLogic.issue(outcome) ?: GroupIssue.NOT_REACHABLE }
+            }
         }
         if (res.status !in 200..299) LogBus.log("[GROUP] post answer ${res.status}, failures=$failures")
         extraWaitMs = extra
@@ -674,8 +681,47 @@ object GroupRide {
         val place = myPosition()
         return GroupRideLogic.infos(
             members.filter { it.state != GroupMemberState.LEFT }, you.orEmpty(), place?.first, place?.second, place?.third,
-            System.currentTimeMillis(), skewMs,
+            System.currentTimeMillis(), skewMs, coloursNow(),
         )
+    }
+
+    private var colourCode: String? = null
+    private var colours: Map<String, Int> = emptyMap()
+
+    /** The colours given so far in this group, with the riders of the latest list added ([GroupRideLogic.stickyColours]). */
+    @Synchronized
+    private fun coloursNow(): Map<String, Int> {
+        val code = session?.code
+        if (code != colourCode) { colourCode = code; colours = emptyMap() }
+        colours = GroupRideLogic.stickyColours(colours, members.filter { it.state != GroupMemberState.LEFT }.map { it.id })
+        return colours
+    }
+
+    private var dashRouteState = GroupRouteLogic.CommonState()
+
+    /** What a dashboard design shows of the group ([GroupDashData]), or null without a group. */
+    fun dashData(): GroupDashData? {
+        if (session == null) return null
+        val list = infos()
+        var mine: Double? = null
+        var along: Map<String, Double> = emptyMap()
+        var stopAhead: Double? = null
+        val route = sharedRoute
+        if (route == null) {
+            dashRouteState = GroupRouteLogic.CommonState()
+        } else {
+            val fresh = members.filter {
+                it.state != GroupMemberState.LOST && it.state != GroupMemberState.LEFT && it.lat != null && it.lon != null
+            }.map { GroupRouteLogic.Rider(it.id, it.lat!!, it.lon!!) }
+            val (stop, next) = GroupRouteLogic.commonStop(route, fresh, dashRouteState)
+            dashRouteState = next
+            val me = you
+            mine = me?.takeIf { it in next.counting }?.let { next.along[it] }
+            along = next.along.filterKeys { it in next.counting && it != me }
+            val at = mine
+            stopAhead = if (stop != null && at != null) (stop.alongM - at).takeIf { it > 0 } else null
+        }
+        return GroupDashLogic.build(GroupRideLogic.activeCount(members), list, mine, along, stopAhead)
     }
 
     fun dashMarks(): GroupDashMarks = if (session == null) GroupDashMarks(emptyList(), 0) else GroupRideLogic.dashMarks(infos())

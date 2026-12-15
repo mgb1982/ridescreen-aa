@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">Nowości w wersji 3.0</string>
+    <string name="whats_new_body_30">👥 Wyjazdy grupowe: utwórz wyjazd, udostępnij kod lub QR i zobaczcie na mapie, gdzie kto jest, także gdy jedni mają Android, a drudzy iPhone. Alerty, gdy ktoś zostaje w tyle, zatrzymuje się lub traci sygnał, oraz wspólna trasa z postojami.\n\n🗺️ Mapa RideScreen: własna nawigacja na ekranie motocykla, z ograniczeniem prędkości na drodze, alertami na trasie i szacowaną pozycją w tunelach.\n\n🏠 Twoja stała trasa: mapa uczy się na Twoim telefonie dróg, które powtarzasz, i je Ci proponuje. Twoje przejazdy nie są wysyłane.\n\n📊 Pulpity z mapą: Twój projekt działa również z mapą RideScreen, z mapą wewnątrz jego okna.\n\n🎨 Kolory aplikacji, jak chcesz.</string>
+</resources>

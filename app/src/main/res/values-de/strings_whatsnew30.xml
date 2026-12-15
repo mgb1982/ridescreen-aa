@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_30">Neues in 3.0</string>
+    <string name="whats_new_body_30">👥 Gruppenausfahrten: Erstelle eine Ausfahrt, teile den Code oder den QR und seht auf der Karte, wo jeder gerade ist, mit Android und iPhone gemischt. Hinweise, wenn jemand zurückfällt, anhält oder das Signal verliert, und eine gemeinsame Route mit Stopps.\n\n🗺️ RideScreen-Karte: eigene Navigation auf dem Display, mit dem Tempolimit der Straße, Hinweisen unterwegs und geschätzter Position in Tunneln.\n\n🏠 Deine Stammroute: Die Karte lernt auf deinem Handy die Strecken, die du wiederholt fährst, und schlägt sie dir vor. Deine Fahrten werden nicht hochgeladen.\n\n📊 Dashboards mit der Karte: Dein Design funktioniert auch mit der RideScreen-Karte, mit der Karte in ihrem Fenster.\n\n🎨 Die Farben der App, ganz nach deinem Geschmack.</string>
+</resources>
