@@ -32,19 +32,21 @@ object SetupHelper {
         false
     }
 
-    /** Permissions needed to join the bike and run the AA service (reconnect / auto-connect). */
-    fun connectPermissions(): List<String> = buildList {
-        add(Manifest.permission.ACCESS_FINE_LOCATION)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            add(Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }
+    /**
+     * Permissions without which the bike cannot be joined. Notifications are not one of them: the services run the same
+     * without, and whoever said no to them on installing could never press Connect (audit of 15 Dec 2026).
+     */
+    fun connectPermissions(): List<String> = listOf(Manifest.permission.ACCESS_FINE_LOCATION)
+
+    /** Asked for and shown in the Setup checklist, but never in the way of connecting. */
+    private fun notificationPermission(): List<String> =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) listOf(Manifest.permission.POST_NOTIFICATIONS) else emptyList()
 
     /** Camera is only required when scanning a new QR — not for Connect to a saved bike. */
     fun scanPermissions(): List<String> = listOf(Manifest.permission.CAMERA)
 
     /** Full first-run checklist (Setup screen). */
-    fun requiredPermissions(): List<String> = (connectPermissions() + scanPermissions()).distinct()
+    fun requiredPermissions(): List<String> = (connectPermissions() + notificationPermission() + scanPermissions()).distinct()
 
     fun missingPermissions(ctx: Context): List<String> = requiredPermissions().filter {
         ContextCompat.checkSelfPermission(ctx, it) != PackageManager.PERMISSION_GRANTED

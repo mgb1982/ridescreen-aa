@@ -205,9 +205,14 @@ object DependencyPrompt {
                         SetupHelper.missingScanPermissions(activity) +
                         if (needMic) listOf(mic) else emptyList()
                     ).distinct()
-                if (missing.isEmpty()) {
+                // Denied for good, Android shows nothing when asked again: the button seemed dead. Then, the app's settings.
+                val prefs = activity.getSharedPreferences("dependency_prompt", android.content.Context.MODE_PRIVATE)
+                val deadEnd = prefs.getBoolean("asked", false) &&
+                    missing.none { ActivityCompat.shouldShowRequestPermissionRationale(activity, it) }
+                if (missing.isEmpty() || deadEnd) {
                     openAppSettings(activity)
                 } else {
+                    prefs.edit().putBoolean("asked", true).apply()
                     ActivityCompat.requestPermissions(activity, missing.toTypedArray(), REQ_PERMS)
                 }
             }
