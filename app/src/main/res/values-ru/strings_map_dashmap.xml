@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dashmap_title">Карта на приборной панели (экспериментально, со следующего подключения)</string>
+    <string name="map_dashmap_title">Карта на приборной панели (со следующего подключения)</string>
     <string name="map_dashmap_classic">Классическая</string>
     <string name="map_dashmap_modern">Современная</string>
 </resources>

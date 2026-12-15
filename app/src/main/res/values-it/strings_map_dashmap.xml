@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dashmap_title">Mappa del cruscotto (sperimentale, dalla prossima connessione)</string>
+    <string name="map_dashmap_title">Mappa del cruscotto (dalla prossima connessione)</string>
     <string name="map_dashmap_classic">Classica</string>
     <string name="map_dashmap_modern">Moderna</string>
 </resources>

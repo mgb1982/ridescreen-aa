@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dashmap_title">Mapa na přístrojovce (experimentální, od příštího připojení)</string>
+    <string name="map_dashmap_title">Mapa na přístrojovce (od příštího připojení)</string>
     <string name="map_dashmap_classic">Klasická</string>
     <string name="map_dashmap_modern">Moderní</string>
 </resources>

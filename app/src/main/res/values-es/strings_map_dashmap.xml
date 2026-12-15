@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dashmap_title">Mapa del cuadro (experimental, desde la próxima conexión)</string>
+    <string name="map_dashmap_title">Mapa del cuadro (desde la próxima conexión)</string>
     <string name="map_dashmap_classic">Clásico</string>
     <string name="map_dashmap_modern">Moderno</string>
 </resources>

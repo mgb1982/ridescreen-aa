@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dashmap_title">Mapa na zegarach (eksperymentalna, od następnego połączenia)</string>
+    <string name="map_dashmap_title">Mapa na zegarach (od następnego połączenia)</string>
     <string name="map_dashmap_classic">Klasyczna</string>
     <string name="map_dashmap_modern">Nowoczesna</string>
 </resources>

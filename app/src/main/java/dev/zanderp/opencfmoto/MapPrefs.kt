@@ -106,10 +106,10 @@ object MapPrefs {
     }
 
     /**
-     * Experimental: the bike's dash shows the same vector map as the phone instead of the classic picture
-     * tiles. Off by default; taken when the map on the dash starts.
+     * The bike's dash shows our own vector map ([DashMapStyle]) instead of the classic picture tiles. On by default
+     * since 3.0; the classic one is still the one that uses downloaded areas. Taken when the map on the dash starts.
      */
-    fun dashModern(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_DASH_MODERN, false)
+    fun dashModern(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_DASH_MODERN, true)
 
     fun setDashModern(ctx: Context, on: Boolean) {
         prefs(ctx).edit().putBoolean(KEY_DASH_MODERN, on).apply()

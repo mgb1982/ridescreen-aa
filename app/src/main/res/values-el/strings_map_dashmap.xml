@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dashmap_title">Χάρτης στο ταμπλό (πειραματικό, από την επόμενη σύνδεση)</string>
+    <string name="map_dashmap_title">Χάρτης στο ταμπλό (από την επόμενη σύνδεση)</string>
     <string name="map_dashmap_classic">Κλασικός</string>
     <string name="map_dashmap_modern">Μοντέρνος</string>
 </resources>

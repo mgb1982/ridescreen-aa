@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dashmap_title">Göstergedeki harita (deneysel, bir sonraki bağlantıdan itibaren)</string>
+    <string name="map_dashmap_title">Göstergedeki harita (bir sonraki bağlantıdan itibaren)</string>
     <string name="map_dashmap_classic">Klasik</string>
     <string name="map_dashmap_modern">Modern</string>
 </resources>

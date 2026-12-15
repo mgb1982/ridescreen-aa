@@ -22,7 +22,7 @@ class DashMapEngine(
     private val context: Context,
     host: FrameLayout,
 ) {
-    /** Experimental (off by default): the vector map on the bike's dash too. See [MapPrefs.dashModern]. */
+    /** The vector map on the bike's dash too (the default). See [MapPrefs.dashModern]. */
     private val modernOnDash: Boolean = context !is Activity && MapPrefs.dashModern(context)
     private val useLibre: Boolean = context is Activity || modernOnDash
     /** The map has our own dash style ([DashMapStyle]): it can go as close as wanted. */
@@ -56,7 +56,7 @@ class DashMapEngine(
             libreView = mv
             libre = MapLibreDashController(context, mv, onDash = modernOnDash)
             osm = null
-            LogBus.log(if (modernOnDash) "[MAP] engine=MapLibre (bike, experimental, texture view)" else "[MAP] engine=MapLibre (phone preview)")
+            LogBus.log(if (modernOnDash) "[MAP] engine=MapLibre (bike, texture view)" else "[MAP] engine=MapLibre (phone preview)")
         } else {
             libreView = null
             libre = null
