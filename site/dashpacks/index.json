@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "packs": [
     {
       "id": "corona",
@@ -477,6 +477,401 @@
       "platforms": [
         "android",
         "ios"
+      ]
+    },
+    {
+      "id": "arcade",
+      "version": 1,
+      "name": {
+        "es": "Arcade",
+        "en": "Arcade",
+        "ca": "Arcade"
+      },
+      "description": {
+        "es": "Recreativa de carreras de 16 bits: carretera en perspectiva que avanza con tu velocidad, marcador arriba y cifras de píxel. De noche, luna y estrellas; de día, cielo azul."
+      },
+      "author": "RideScreen",
+      "file": "arcade.rsdash",
+      "size": 49158,
+      "sha256": "3582f90196e3d0603d7ea8bd6b257c5ab0230ca925b05467d132b4974acbb178",
+      "preview": "arcade-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "berlinetta",
+      "version": 1,
+      "name": {
+        "es": "Berlinetta",
+        "en": "Berlinetta",
+        "ca": "Berlinetta"
+      },
+      "description": {
+        "es": "Gran turismo italiano de los 70: capilla negra, dos esferas profundas con cifras verde pálido y agujas naranja, rodeadas de cuero cosido. De día, cuero gris y aluminio cepillado."
+      },
+      "author": "RideScreen",
+      "file": "berlinetta.rsdash",
+      "size": 3121185,
+      "sha256": "52d45ab730cb0ae6981f27733cbaad839858ac1013fccc726431ff6c1c7f595a",
+      "preview": "berlinetta-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "carguero",
+      "version": 1,
+      "name": {
+        "es": "Carguero",
+        "en": "Freighter",
+        "ca": "Carguer"
+      },
+      "description": {
+        "es": "Puente de un carguero espacial de ciencia ficción setentera, con el mapa dentro del diseño: plástico crema, botones luminosos y monitores de tubo para velocidad, revoluciones y datos. De día y de noche."
+      },
+      "author": "RideScreen",
+      "file": "carguero.rsdash",
+      "size": 2081172,
+      "sha256": "754cfec431fd99d945bb052cadbd0297992c193c47796996f5f36cb7e3dc60b0",
+      "preview": "carguero-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "caza-1940",
+      "version": 10,
+      "name": {
+        "es": "Caza 1940",
+        "en": "Fighter 1940"
+      },
+      "description": {
+        "es": "De Luis Gil: panel de un caza de los años 40, con un gran anemómetro de aguja para la velocidad y relojes redondos para revoluciones, temperatura y voltaje. Un solo modo, oscuro."
+      },
+      "author": "Luis Gil",
+      "file": "caza-1940.rsdash",
+      "size": 378885,
+      "sha256": "28da3a456906f191a2b40e54ef4f83fdebc723e548793929bf4dacbf2ddb4cf3",
+      "preview": "caza-1940-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "caza-mfd",
+      "version": 1,
+      "name": {
+        "es": "Caza MFD",
+        "en": "Fighter MFD"
+      },
+      "description": {
+        "es": "De Luis Gil: pantalla multifunción de caza en verde, con revoluciones y velocidad en arcos concéntricos, datos del motor a la izquierda y navegación a la derecha. De día, fondo claro con tinta verde."
+      },
+      "author": "Luis Gil",
+      "file": "caza-mfd.rsdash",
+      "size": 296513,
+      "sha256": "3833e084684053a16793ccc7d10d72eddf3811fde8138bfda8a3f64490281da5",
+      "preview": "caza-mfd-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "cinta",
+      "version": 1,
+      "name": {
+        "es": "Cinta",
+        "en": "Ribbon",
+        "ca": "Cinta"
+      },
+      "description": {
+        "es": "Salpicadero americano de los 60: una cinta roja avanza por una escala recta tras un marco cromado, con otra más fina para las revoluciones, sobre vinilo granate acolchado. De día, esfera crema con números negros."
+      },
+      "author": "RideScreen",
+      "file": "cinta.rsdash",
+      "size": 3997194,
+      "sha256": "214b2def68cf93287a8aac3fb497163d779da3da56dc3f3b7327641486a98cd4",
+      "preview": "cinta-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "distrito-neon",
+      "version": 2,
+      "name": {
+        "es": "Distrito Neón",
+        "en": "Neon District",
+        "ca": "Districte Neó"
+      },
+      "description": {
+        "es": "Megaciudad cyberpunk bajo la lluvia, con el mapa dentro del diseño: neón amarillo, cian y magenta, velocidad enorme con desdoblado cromático y revoluciones en segmentos inclinados. De día, la misma ciudad bajo el smog."
+      },
+      "author": "RideScreen",
+      "file": "distrito-neon.rsdash",
+      "size": 3825639,
+      "sha256": "4b60781e498acdb972dc126aba4de1c2043f90186899313bdfff0bc0fa61d88c",
+      "preview": "distrito-neon-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "fluorescente",
+      "version": 2,
+      "name": {
+        "es": "Fluorescente",
+        "en": "Fluorescent",
+        "ca": "Fluorescent"
+      },
+      "description": {
+        "es": "Digital de los 80 tras cristal ahumado: las revoluciones dibujan una curva de 34 barras turquesa y la velocidad va en siete segmentos ámbar inclinados. De día, LCD verde grisáceo de alto contraste."
+      },
+      "author": "RideScreen",
+      "file": "fluorescente.rsdash",
+      "size": 1557984,
+      "sha256": "49ec7fe3ea17c7c09951d63849c0ead57b25045880624ad3eb60e6d7d0e8ccf8",
+      "preview": "fluorescente-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "hornetverde",
+      "version": 2,
+      "name": {
+        "es": "Cockpit caza verde",
+        "en": "Green fighter cockpit"
+      },
+      "description": {
+        "es": "De Luis Gil: cabina de caza con tres pantallas multifunción de fósforo verde, cuentarrevoluciones de aguja, velocidad en el centro y los datos del motor en barras. De día, pantallas claras con tinta verde oscura."
+      },
+      "author": "Luis Gil",
+      "file": "hornetverde.rsdash",
+      "size": 536401,
+      "sha256": "a97bd27759fbdb77a46b2fc2ad883ec7ccf78450a5fbe92861cffe0d79549183",
+      "preview": "hornetverde-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "linea",
+      "version": 1,
+      "name": {
+        "es": "Línea",
+        "en": "Line",
+        "ca": "Línia"
+      },
+      "description": {
+        "es": "Prototipo eléctrico: casi nada. Una cifra fina enorme y una sola línea de luz para las revoluciones, con un punto brillante en la punta. De día, papel marfil con tipografía grafito."
+      },
+      "author": "RideScreen",
+      "file": "linea.rsdash",
+      "size": 3606296,
+      "sha256": "211a1a95b110869ed80493d23bd88e9bfa910bfd8bf77848272c2ac12362ff74",
+      "preview": "linea-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "lupa",
+      "version": 1,
+      "name": {
+        "es": "Lupa",
+        "en": "Magnifier",
+        "ca": "Lupa"
+      },
+      "description": {
+        "es": "Francés de los 70: la velocidad gira en un tambor naranja tras una lupa de aluminio, entre dos torres de segmentos para revoluciones y acelerador. De día, tambor ámbar sobre salpicadero arena."
+      },
+      "author": "RideScreen",
+      "file": "lupa.rsdash",
+      "size": 3512123,
+      "sha256": "46a6795335e1fd49273681760c9309fc54b83c00894dd4f0749339b396f44622",
+      "preview": "lupa-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "magma",
+      "version": 1,
+      "name": {
+        "es": "Magma",
+        "en": "Magma",
+        "ca": "Magma"
+      },
+      "description": {
+        "es": "Un volcán en corte: la lava sube por la chimenea con las revoluciones y cerca de la zona roja escupe brasas sobre el cráter; la velocidad va en una losa de obsidiana. De día, ceniza y ocre."
+      },
+      "author": "RideScreen",
+      "file": "magma.rsdash",
+      "size": 2476339,
+      "sha256": "69873f3a114d52479c576374db99779005a1fd01695862d63b81e1a696c7cc08",
+      "preview": "magma-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "moto-basic-64",
+      "version": 4,
+      "name": {
+        "es": "BASIC 64",
+        "en": "BASIC 64"
+      },
+      "description": {
+        "es": "De Luis Gil: la pantalla azul de un ordenador doméstico de 8 bits, con la velocidad y las revoluciones en barras de bloques, como un programa en BASIC. Un solo modo."
+      },
+      "author": "Luis Gil",
+      "file": "moto-basic-64.rsdash",
+      "size": 30541,
+      "sha256": "faca3fabc554b14d7662662d400f26fdbcc7674a3df78435e0249d49f57a5753",
+      "preview": "moto-basic-64-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "neon",
+      "version": 1,
+      "name": {
+        "es": "Neón",
+        "en": "Neon",
+        "ca": "Neó"
+      },
+      "description": {
+        "es": "Rótulo de tubos de neón sobre una pared de ladrillo: la velocidad en rosa, las revoluciones en un arco amarillo que se enciende por tramos hasta el rojo. De día, el mismo cartel al sol."
+      },
+      "author": "RideScreen",
+      "file": "neon.rsdash",
+      "size": 3442616,
+      "sha256": "fc0d3dd638d260f8917c39139f8abccb0127bcab5fb19f37b254642992d0b7e9",
+      "preview": "neon-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "nixie",
+      "version": 1,
+      "name": {
+        "es": "Nixie",
+        "en": "Nixie",
+        "ca": "Nixie"
+      },
+      "description": {
+        "es": "Tubos de cátodo frío de laboratorio sobre una peana de nogal: velocidad, revoluciones y hora arden en cifras naranja dentro de ampollas de vidrio. De día, roble claro y taller luminoso."
+      },
+      "author": "RideScreen",
+      "file": "nixie.rsdash",
+      "size": 3127965,
+      "sha256": "6088aa75952c7da9e8b1986669c57a3817f9fe470757cc920e543b36f9d5e2d1",
+      "preview": "nixie-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "refugio",
+      "version": 1,
+      "name": {
+        "es": "Refugio",
+        "en": "Shelter",
+        "ca": "Refugi"
+      },
+      "description": {
+        "es": "Ordenador portátil de la era atómica, con el mapa dentro del diseño: carcasa oliva con remaches y una pantalla de fósforo verde con pestañas y barras de estado. De día, pantalla verde grisácea con tinta oscura."
+      },
+      "author": "RideScreen",
+      "file": "refugio.rsdash",
+      "size": 4623165,
+      "sha256": "7f1ca4cdac450f5557c7a016f65a61e1a5df7ac6efd6292be626c2927b1b1f06",
+      "preview": "refugio-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "superbike-90",
+      "version": 1,
+      "name": {
+        "es": "Superbike 90",
+        "en": "Superbike 90",
+        "ca": "Superbike 90"
+      },
+      "description": {
+        "es": "Deportiva japonesa de los 90: cuentavueltas blanco enorme con zona roja, velocidad en un LCD de siete segmentos, espuma negra y luz de cambio. De noche, la esfera se retroilumina en ámbar."
+      },
+      "author": "RideScreen",
+      "file": "superbike-90.rsdash",
+      "size": 1096740,
+      "sha256": "bdf5ab8d66a05bfb93b1ba873ccb79b52f6030ce69c8813f29cb5d34d7817139",
+      "preview": "superbike-90-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "vinilo",
+      "version": 1,
+      "name": {
+        "es": "Vinilo",
+        "en": "Vinyl",
+        "ca": "Vinil"
+      },
+      "description": {
+        "es": "Un tocadiscos visto desde arriba: el brazo barre el disco con las revoluciones, que se leen en un aro alrededor del plato, y la galleta naranja lleva la velocidad. De día, abedul claro."
+      },
+      "author": "RideScreen",
+      "file": "vinilo.rsdash",
+      "size": 4303998,
+      "sha256": "6b2345bf62b93620088cb022c833b8ef396c460452e963057869c1e6244d70bf",
+      "preview": "vinilo-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "visor",
+      "version": 1,
+      "name": {
+        "es": "Visor",
+        "en": "Visor",
+        "ca": "Visor"
+      },
+      "description": {
+        "es": "El interior de un casco de combate de ciencia ficción, con el mapa como radar táctico: barra de energía curva para las revoluciones, brújula y velocidad en una retícula. De día, un planeta desértico."
+      },
+      "author": "RideScreen",
+      "file": "visor.rsdash",
+      "size": 1405742,
+      "sha256": "7046d42ef7e87a94eb1e49c512c68d1d464ad37eef6a0a614edc724e40f496b8",
+      "preview": "visor-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android"
       ]
     }
   ]

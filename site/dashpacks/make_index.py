@@ -89,6 +89,63 @@ SEED = {
     "zt-alternativa": {
         "es": "De Francesc: paneles de cristal con una ventana grande para el mapa o Android Auto, la batería del móvil, el próximo giro y los kilómetros del viaje. De día y de noche.",
         "platforms": ["android", "ios"]},
+    "cinta": {
+        "es": "Salpicadero americano de los 60: una cinta roja avanza por una escala recta tras un marco cromado, con otra más fina para las revoluciones, sobre vinilo granate acolchado. De día, esfera crema con números negros.",
+        "platforms": ["android"]},
+    "lupa": {
+        "es": "Francés de los 70: la velocidad gira en un tambor naranja tras una lupa de aluminio, entre dos torres de segmentos para revoluciones y acelerador. De día, tambor ámbar sobre salpicadero arena.",
+        "platforms": ["android"]},
+    "fluorescente": {
+        "es": "Digital de los 80 tras cristal ahumado: las revoluciones dibujan una curva de 34 barras turquesa y la velocidad va en siete segmentos ámbar inclinados. De día, LCD verde grisáceo de alto contraste.",
+        "platforms": ["android"]},
+    "berlinetta": {
+        "es": "Gran turismo italiano de los 70: capilla negra, dos esferas profundas con cifras verde pálido y agujas naranja, rodeadas de cuero cosido. De día, cuero gris y aluminio cepillado.",
+        "platforms": ["android"]},
+    "superbike-90": {
+        "es": "Deportiva japonesa de los 90: cuentavueltas blanco enorme con zona roja, velocidad en un LCD de siete segmentos, espuma negra y luz de cambio. De noche, la esfera se retroilumina en ámbar.",
+        "platforms": ["android"]},
+    "linea": {
+        "es": "Prototipo eléctrico: casi nada. Una cifra fina enorme y una sola línea de luz para las revoluciones, con un punto brillante en la punta. De día, papel marfil con tipografía grafito.",
+        "platforms": ["android"]},
+    "nixie": {
+        "es": "Tubos de cátodo frío de laboratorio sobre una peana de nogal: velocidad, revoluciones y hora arden en cifras naranja dentro de ampollas de vidrio. De día, roble claro y taller luminoso.",
+        "platforms": ["android"]},
+    "vinilo": {
+        "es": "Un tocadiscos visto desde arriba: el brazo barre el disco con las revoluciones, que se leen en un aro alrededor del plato, y la galleta naranja lleva la velocidad. De día, abedul claro.",
+        "platforms": ["android"]},
+    "neon": {
+        "es": "Rótulo de tubos de neón sobre una pared de ladrillo: la velocidad en rosa, las revoluciones en un arco amarillo que se enciende por tramos hasta el rojo. De día, el mismo cartel al sol.",
+        "platforms": ["android"]},
+    "arcade": {
+        "es": "Recreativa de carreras de 16 bits: carretera en perspectiva que avanza con tu velocidad, marcador arriba y cifras de píxel. De noche, luna y estrellas; de día, cielo azul.",
+        "platforms": ["android"]},
+    "magma": {
+        "es": "Un volcán en corte: la lava sube por la chimenea con las revoluciones y cerca de la zona roja escupe brasas sobre el cráter; la velocidad va en una losa de obsidiana. De día, ceniza y ocre.",
+        "platforms": ["android"]},
+    "distrito-neon": {
+        "es": "Megaciudad cyberpunk bajo la lluvia, con el mapa dentro del diseño: neón amarillo, cian y magenta, velocidad enorme con desdoblado cromático y revoluciones en segmentos inclinados. De día, la misma ciudad bajo el smog.",
+        "platforms": ["android"]},
+    "refugio": {
+        "es": "Ordenador portátil de la era atómica, con el mapa dentro del diseño: carcasa oliva con remaches y una pantalla de fósforo verde con pestañas y barras de estado. De día, pantalla verde grisácea con tinta oscura.",
+        "platforms": ["android"]},
+    "carguero": {
+        "es": "Puente de un carguero espacial de ciencia ficción setentera, con el mapa dentro del diseño: plástico crema, botones luminosos y monitores de tubo para velocidad, revoluciones y datos. De día y de noche.",
+        "platforms": ["android"]},
+    "visor": {
+        "es": "El interior de un casco de combate de ciencia ficción, con el mapa como radar táctico: barra de energía curva para las revoluciones, brújula y velocidad en una retícula. De día, un planeta desértico.",
+        "platforms": ["android"]},
+    "hornetverde": {
+        "es": "De Luis Gil: cabina de caza con tres pantallas multifunción de fósforo verde, cuentarrevoluciones de aguja, velocidad en el centro y los datos del motor en barras. De día, pantallas claras con tinta verde oscura.",
+        "platforms": ["android"]},
+    "caza-1940": {
+        "es": "De Luis Gil: panel de un caza de los años 40, con un gran anemómetro de aguja para la velocidad y relojes redondos para revoluciones, temperatura y voltaje. Un solo modo, oscuro.",
+        "platforms": ["android"]},
+    "caza-mfd": {
+        "es": "De Luis Gil: pantalla multifunción de caza en verde, con revoluciones y velocidad en arcos concéntricos, datos del motor a la izquierda y navegación a la derecha. De día, fondo claro con tinta verde.",
+        "platforms": ["android"]},
+    "moto-basic-64": {
+        "es": "De Luis Gil: la pantalla azul de un ordenador doméstico de 8 bits, con la velocidad y las revoluciones en barras de bloques, como un programa en BASIC. Un solo modo.",
+        "platforms": ["android"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 
