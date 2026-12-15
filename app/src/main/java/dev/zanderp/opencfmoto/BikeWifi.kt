@@ -113,6 +113,7 @@ object BikeWifi {
         // Tear down any previous session's callback first.
         handler.removeCallbacksAndMessages(null)
         callback?.let { try { cm.unregisterNetworkCallback(it) } catch (_: Exception) {} }
+        callback = null
 
         this.appContext = context.applicationContext
         this.cm = cm
@@ -141,6 +142,19 @@ object BikeWifi {
             .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
             .setNetworkSpecifier(specifier)
             .build()
+
+        val taken = takeHeld(cm)
+        if (taken != null) {
+            currentNetwork = taken.network
+            AppHttp.ensureCellularUplink()
+            downSince = 0L
+            linkLogged = false
+            logLinkOnce(taken.network)
+            firstDelivered = true
+            log("Wi-Fi joined: $ssid (network=${taken.network}, already on it since the background watch, bind deferred until AA video)")
+            onAvailable(taken.network)
+            return
+        }
 
         log("requesting Wi-Fi join: $ssid …${if (hidden) " (also probing for it by name)" else ""}${if (!bssid.isNullOrBlank()) " (exact access point $bssid)" else ""}")
         // First join of a session: Android may show "<app> wants to connect to <bike>". Say so in
@@ -183,6 +197,60 @@ object BikeWifi {
         join(context, ssid, psk, onAvailable, onLost, log, hidden, bssid, onFirstJoinFailed)
     }
 
+    // ---- A link the background watch has already joined
+    // Asking again for a network the app is already on makes Android drop it and join it anew: "Wi-Fi lost" 0.1 s
+    // after "Wi-Fi joined", two to five seconds gone on every start by Bluetooth (14 and 15 Dec 2026, also when the
+    // watch kept its own request). So Connect keeps the watch's link, with the request that holds it, and asks for
+    // nothing.
+    private class Held(val ssid: String, val network: Network, val callback: ConnectivityManager.NetworkCallback)
+    @Volatile private var held: Held? = null
+
+    /** The watch is on the bike's network: [callback] is its own request, to be taken over by the next [join]. */
+    @Synchronized
+    fun offer(ssid: String, network: Network, callback: ConnectivityManager.NetworkCallback) {
+        held = Held(ssid, network, callback)
+    }
+
+    /** The watch lets go of its request: true = it was not taken over, so the watch has to unregister it. */
+    @Synchronized
+    fun withdraw(cb: ConnectivityManager.NetworkCallback): Boolean {
+        if (held?.callback === cb) held = null
+        return callback !== cb
+    }
+
+    /** The watch's request lost its network: ours to handle if it was taken over. */
+    fun onHeldLost(cb: ConnectivityManager.NetworkCallback, network: Network) {
+        val mine = synchronized(this) {
+            if (held?.callback === cb) held = null
+            callback === cb
+        }
+        if (mine) lost(network)
+    }
+
+    @Synchronized
+    private fun takeHeld(cm: ConnectivityManager): Held? {
+        val h = held ?: return null
+        held = null
+        if (!h.ssid.equals(ssid, ignoreCase = true) || cm.getNetworkCapabilities(h.network) == null) {
+            try { cm.unregisterNetworkCallback(h.callback) } catch (_: Exception) {}
+            return null
+        }
+        callback = h.callback
+        return h
+    }
+
+    private fun lost(network: Network) {
+        logCb?.invoke("Wi-Fi lost: $network")
+        if (downSince == 0L) downSince = android.os.SystemClock.elapsedRealtime()
+        currentNetwork = null
+        linkLogged = false
+        // Drop the process bind immediately. Leaving it pinned to a dead Network causes
+        // ENONET on loopback binds (AA :5288) and probes until the rider taps Stop.
+        unbindProcess()
+        onLostCb?.invoke()
+        if (active) scheduleRejoin()
+    }
+
     private fun registerCallback() {
         val cm = cm ?: return
         val req = request ?: return
@@ -213,17 +281,7 @@ object BikeWifi {
                 // Band/RSSI logged once per join from onAvailable path via logLinkOnce.
             }
 
-            override fun onLost(network: Network) {
-                logCb?.invoke("Wi-Fi lost: $network")
-                if (downSince == 0L) downSince = android.os.SystemClock.elapsedRealtime()
-                currentNetwork = null
-                linkLogged = false
-                // Drop the process bind immediately. Leaving it pinned to a dead Network causes
-                // ENONET on loopback binds (AA :5288) and probes until the rider taps Stop.
-                unbindProcess()
-                onLostCb?.invoke()
-                if (active) scheduleRejoin()
-            }
+            override fun onLost(network: Network) = lost(network)
 
             override fun onUnavailable() {
                 val timeoutSec = (if (firstDelivered) REJOIN_TIMEOUT_MS else FIRST_JOIN_TIMEOUT_MS) / 1000

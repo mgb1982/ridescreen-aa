@@ -206,7 +206,7 @@ object CrashDetector : SensorEventListener {
         }
         if (now - impactAt > CONFIRM_WINDOW_MS) {
             LogBus.log("[CRASH] impact not confirmed (rider moving again) — ignored")
-            BlackBox.onOutcome("moving")
+            BlackBox.discard()
             impactAt = 0L
             return
         }

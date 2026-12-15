@@ -45,7 +45,8 @@ object TripAutoLog {
         val shouldRecord = TripKeep.keepRecording(live, ConnectionState.phase, linkLostAt, now)
         if (!live && !shouldRecord) linkLostAt = 0L
         val rec = TripLogger.get(app)
-        rec.linkDown = !live
+        // The map stays up for three minutes after the bike's link drops: the phase says it at once.
+        rec.linkDown = !live || ConnectionState.phase == Phase.RECONNECTING || ConnectionState.phase == Phase.WAITING_FOR_BIKE
         if (shouldRecord) {
             // The grace after a lost link keeps a ride going; it never starts one (14 Dec 2026: with the bike
             // parked a new "ride" opened every ten minutes and was thrown away).

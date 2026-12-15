@@ -82,6 +82,40 @@ class QrDataTest {
     }
 
     @Test
+    fun parsesAP2pQrThatOnlyCarriesAName() {
+        val raw = "http://www.carbit.com.cn/down6/645/644/_ylqxos?modelid=39605&sn=VPeO&action=8&name=qj_moto_P2P_4039"
+        val qr = QrData.parse(raw)!!
+        assertEquals("qj_moto_P2P_4039", qr.ssid)
+        assertEquals("qj_moto_P2P_4039", qr.name)
+        assertEquals("", qr.pwd)
+        assertEquals(null, qr.mac)
+        assertEquals("39605", qr.modelId)
+        assertTrue(qr.supportsP2p)
+        assertFalse(qr.supportsAp)
+        assertFalse(qr.supportsPhoneHotspot)
+    }
+
+    @Test
+    fun aP2pQrWithNeitherNameNorMacIsStillRefused() {
+        assertEquals(null, QrData.parse("http://www.carbit.com.cn/down6/645/644/_ylqxos?modelid=39605&sn=VPeO&action=8"))
+        assertEquals(null, QrData.parse("http://www.carbit.com.cn/down6/645/644/_ylqxos?modelid=39605&sn=VPeO&action=1&name=qj_moto_AP_4039"))
+    }
+
+    @Test
+    fun aPeerIsMatchedByItsNameWithSomeSlack() {
+        assertTrue(BikeWifiP2p.peerNameMatches("qj_moto_P2P_4039", "qj_moto_P2P_4039"))
+        assertTrue(BikeWifiP2p.peerNameMatches("qj_moto_P2P_4039", "QJ_MOTO_P2P_4039 "))
+        assertTrue(BikeWifiP2p.peerNameMatches("qj_moto_P2P_4039", "DIRECT-xy-qj_moto_P2P_4039"))
+        assertTrue(BikeWifiP2p.peerNameMatches("qj_moto_P2P_4039", "qj_moto_4039"))
+        assertFalse(BikeWifiP2p.peerNameMatches("qj_moto_P2P_4039", "qj_moto_8EAA"))
+        assertFalse(BikeWifiP2p.peerNameMatches("qj_moto_P2P_4039", "ZT_4039"))
+        assertFalse(BikeWifiP2p.peerNameMatches("qj_moto_P2P_4039", "moto"))
+        assertFalse(BikeWifiP2p.peerNameMatches("qj_moto_P2P_4039", ""))
+        assertFalse(BikeWifiP2p.peerNameMatches("qj_moto_P2P_4039", null))
+        assertTrue(BikeWifiP2p.peerNameMatches("ZT_AABBCC", "ZT_AABBCC"))
+    }
+
+    @Test
     fun parsesThinkerridePositionalSoftApQr() {
         val raw = "http://g.thinkerride.com?CQKY_5e1c6cb10&81316044&ap=1"
         val qr = QrData.parse(raw)

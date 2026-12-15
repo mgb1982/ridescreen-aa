@@ -855,6 +855,14 @@ class AndroidAutoService : Service() {
                 LogBus.log("[AA] Android Auto session ended while parked — not relaunching")
                 return
             }
+            if (receiver?.serverHung == true) {
+                // It took two calls and answered none: say it now, with the way out. Insisting every ten seconds made
+                // it worse and, as a session was always "starting", the message never came up (15 Dec 2026).
+                LogBus.log("[AA] Android Auto's head unit server is hung — not dialling again until it is restarted")
+                AaVideoBridge.husWedged = true
+                ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_hus_wedged))
+                return
+            }
             LogBus.log("[AA] session dropped — receiver still listening for reconnect")
             // Android 16 blocks the self-mode Activity trigger below ("Permission Denial"), so also
             // re-arm the :5277 head-unit-server dial — the AA 17.4 path that recovers a dropped session.

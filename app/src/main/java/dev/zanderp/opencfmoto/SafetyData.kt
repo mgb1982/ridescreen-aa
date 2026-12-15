@@ -26,9 +26,9 @@ object SafetyHTTP {
     // The public Overpass server took 43 s for a 5 km square of Barcelona (3 Dec 2026): 12/25 s gave up on
     // every request of a ride. Cameras no longer depend on it (see CameraCatalog); the limits still do.
     /** Idle time allowed between two chunks of an answer (Swift `timeoutIntervalForRequest`). */
-    const val requestTimeoutMs = 30_000
+    const val requestTimeoutMs = 45_000
     /** Whole request, connection to last byte (Swift `timeoutIntervalForResource`). */
-    const val resourceTimeoutMs = 50_000
+    const val resourceTimeoutMs = 60_000
 }
 
 /** Small key/value store for the rider's switches and the catalogue bookkeeping (UserDefaults in Swift). */

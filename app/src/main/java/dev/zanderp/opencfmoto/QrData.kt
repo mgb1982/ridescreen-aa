@@ -67,9 +67,12 @@ data class QrData(
             val phoneHotspot = (action and 128) != 0 || (ssid.isEmpty() && mac != null && q.containsKey("bm"))
             // v2.3 · Wi‑Fi Direct-only dashes (Zontes 350D, 19 Oct: `action=8&mac=…&name=ZT_…`, no
             // ssid/pwd): join the dash's P2P group by its MAC — the existing P2P path does that.
-            val p2pOnly = ssid.isEmpty() && !phoneHotspot && (action and 8) != 0 && mac != null
+            // QJ SRV600 V4 (15 Dec): the dash only shows `action=8&name=qj_moto_P2P_…`, with no mac
+            // either. The P2P path finds the dash among the peers by that name.
+            val p2pName = q["name"]?.trim()?.takeIf { it.isNotEmpty() }
+            val p2pOnly = ssid.isEmpty() && !phoneHotspot && (action and 8) != 0 && (mac != null || p2pName != null)
             if (p2pOnly) {
-                val name = q["name"]?.takeIf { it.isNotBlank() } ?: "ZT_${mac!!.replace(":", "")}"
+                val name = p2pName ?: "ZT_${mac!!.replace(":", "")}"
                 return QrData(
                     ssid = name, pwd = "", auth = q["auth"], mac = mac, name = name, action = action,
                     modelId = q["modelid"], sn = q["sn"], channel = q["channel"], ip = q["ip"]?.trim()?.ifBlank { null },

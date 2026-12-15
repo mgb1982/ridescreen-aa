@@ -165,6 +165,8 @@ class BikeWatchService : Service() {
             .setNetworkSpecifier(android.net.wifi.WifiNetworkSpecifier.Builder().setSsid(ssid).setWpa2Passphrase(psk).build())
             .build()
         val cb = object : android.net.ConnectivityManager.NetworkCallback() {
+            private val self = this
+            override fun onLost(network: android.net.Network) = BikeWifi.onHeldLost(this, network)
             override fun onAvailable(network: android.net.Network) {
                 h.post {
                     if (!running) return@post
@@ -172,6 +174,7 @@ class BikeWatchService : Service() {
                     LogBus.log("[WATCH] joined '$ssid' in the background (phone can stay locked) — starting Connect")
                     try { CrashGuard.persistSessionAsync(applicationContext) } catch (_: Exception) {}
                     running = false
+                    BikeWifi.offer(ssid, network, self)   // Connect takes this link over instead of asking again
                     // Keep our request a little longer so the link stays up while Connect asks for it.
                     h.postDelayed({ stopProbe() }, 20_000L)
                     BtConnectTrigger.launchConnect(this@BikeWatchService, "bike Wi-Fi joined") { h.postDelayed({ stopNow("bike found") }, 21_000L) }
@@ -194,23 +197,22 @@ class BikeWatchService : Service() {
     private fun stopProbe() {
         val cb = probeCb ?: return
         probeCb = null
+        if (!BikeWifi.withdraw(cb)) return   // Connect has taken it over: it is the bike's link now
         try { getSystemService(android.net.ConnectivityManager::class.java)?.unregisterNetworkCallback(cb) } catch (_: Exception) {}
     }
 
     private fun stopNow(why: String) {
         running = false
-        // Connect has just asked for the same network: dropping our request at once makes Android take the
-        // network down and bring it up again ("Wi-Fi lost" 0.2 s after joining, five seconds gone, ride of
-        // 14 Dec 2026). Ours is let go a little later, once Connect's own request holds the network.
-        val held = probeCb
-        if (held != null && BikeWifi.currentNetwork != null) {
-            probeCb = null
+        // Stopped because Connect is starting: it takes our link over a moment later ([BikeWifi.offer]), so our
+        // request is let go only if, some seconds on, nobody has.
+        val mine = probeCb
+        probeCb = null
+        if (mine != null) {
             val cm = applicationContext.getSystemService(android.net.ConnectivityManager::class.java)
             android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                try { cm?.unregisterNetworkCallback(held) } catch (_: Exception) {}
-            }, 20_000L)
+                if (BikeWifi.withdraw(mine)) try { cm?.unregisterNetworkCallback(mine) } catch (_: Exception) {}
+            }, if (why == "rider" || why == "bike found") 20_000L else 0L)
         }
-        stopProbe()
         h.removeCallbacksAndMessages(null)
         LogBus.log("[WATCH] stopped ($why)")
         if (instance === this) instance = null

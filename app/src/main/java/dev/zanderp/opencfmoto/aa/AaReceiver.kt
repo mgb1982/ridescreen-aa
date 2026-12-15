@@ -42,6 +42,12 @@ class AaReceiver(
         private const val DIAL_INTERVAL_MS = 2_000L
         private const val DIAL_ATTEMPTS = 20
         private const val DIAL_TIMEOUT_MS = 800
+        /** Two dials without an answer (some 14 s) and the server is taken for hung. */
+        private const val MAX_MUTED_DIALS = 2
+        /** Longest a handshake left to finish after Stop can take (three tries and the SSL part). */
+        private const val LINGER_MAX_MS = 9_000L
+        /** Until when a handshake of a stopped receiver may still be talking to the server; 0 = none. */
+        @Volatile private var lingerUntil = 0L
     }
 
     @Volatile private var running = false
@@ -72,6 +78,13 @@ class AaReceiver(
      * last frame; false means a transient drop where the server keeps listening for a reconnect.
      */
     @Volatile var onSessionEnded: ((userExit: Boolean) -> Unit)? = null
+
+    /** A handshake with the head unit server is under way (see [stop]). */
+    @Volatile private var handshaking = false
+    /** Dials in a row that the head unit server took without answering. */
+    @Volatile private var mutedDials = 0
+    /** The server is hung: only the rider can restart it, so no more dialling ([redialHeadUnitServer]). */
+    val serverHung: Boolean get() = mutedDials >= MAX_MUTED_DIALS
     private val videoDecoder = VideoDecoder().apply {
         fallbackWidth = ServiceDiscoveryResponse.AA_WIDTH
         fallbackHeight = ServiceDiscoveryResponse.AA_HEIGHT
@@ -169,9 +182,20 @@ class AaReceiver(
         AaVideoBridge.previewTouchSink = null
         AaVideoBridge.nightSink = null
         DashNight.onChange = null
-        try { transport?.quit() } catch (_: Exception) {}
+        val t = transport
+        if (t != null && handshaking) {
+            // Hanging up on Android Auto's server in the middle of the greeting leaves it hung: it takes
+            // connections and never answers again until the rider restarts it (15 Dec 2026, 00:56: Stop tapped in the
+            // same instant as the dial; no Android Auto for the rest of the day). The greeting is left to finish on
+            // its own thread, which then says goodbye and closes ([handleConnection]).
+            log("[AA] stop during the handshake — letting it finish so Android Auto's server isn't left hung")
+            lingerUntil = android.os.SystemClock.elapsedRealtime() + LINGER_MAX_MS
+            t.onQuit = { }
+        } else {
+            try { if (t != null && steadyVideoFired) t.stop() else t?.quit() } catch (_: Exception) {}
+            try { connection?.disconnect() } catch (_: Exception) {}
+        }
         transport = null
-        try { connection?.disconnect() } catch (_: Exception) {}
         connection = null
         try { videoDecoder.stop("AaReceiver.stop") } catch (_: Exception) {}
         unregisterNsd()
@@ -285,9 +309,24 @@ class AaReceiver(
         t.microphone = AaMicrophone(context, t, log)
 
         log("[AA] starting AAP handshake (version + SSL)…")
-        if (!t.startHandshake(conn)) {
+        val toServer = client.port == HEADUNIT_SERVER_PORT
+        handshaking = true
+        // Counted before the owner hears that the session ended, so it knows whether to insist.
+        val ended = t.onQuit
+        if (toServer) t.onQuit = { clean -> if (handshaking && running) mutedDials++; ended?.invoke(clean) }
+        val ok = try { t.startHandshake(conn) } finally { handshaking = false }
+        if (!running) {
+            // Stopped meanwhile: nobody is waiting for this session any more. Close it properly.
+            log("[AA] handshake ${if (ok) "finished" else "unanswered"} after Stop — closing")
+            try { if (ok) t.stop() } catch (_: Exception) {}
+            releaseSession()
+            try { conn.disconnect() } catch (_: Exception) {}
+            lingerUntil = 0L
+            return
+        }
+        if (!ok) {
             log("[AA] handshake FAILED")
-            if (client.port == HEADUNIT_SERVER_PORT) {
+            if (toServer) {
                 // TCP accepted but no VERSION_RESPONSE: Android Auto's head unit server is wedged.
                 dev.zanderp.opencfmoto.AaVideoBridge.husWedged = true
                 log(
@@ -303,6 +342,7 @@ class AaReceiver(
             return
         }
         dev.zanderp.opencfmoto.AaVideoBridge.husWedged = false
+        mutedDials = 0
         log("[AA] handshake OK — pointing decoder at encoder surface and starting read loop")
         videoDecoder.setSurface(encoderSurface)
         t.startReading()
@@ -323,6 +363,7 @@ class AaReceiver(
      */
     fun redialHeadUnitServer() {
         if (!running || transport != null || sessionStarting) return
+        if (serverHung) return   // every further dial only piles up on a server that does not answer
         if (dialThread?.isAlive == true) return   // a dial loop is already running
         log("[AA] re-arming head unit server dial after drop")
         dialThread = thread(name = "aa-dial-hu", isDaemon = true) {
@@ -343,6 +384,9 @@ class AaReceiver(
         while (running && attempt < DIAL_ATTEMPTS) {
             attempt++
             if (transport != null || sessionStarting) return
+            // The last receiver's handshake is still being finished: one caller at a time.
+            while (running && android.os.SystemClock.elapsedRealtime() < lingerUntil) Thread.sleep(200)
+            if (!running) return
             val sock = try {
                 connectLoopback(HEADUNIT_SERVER_PORT)
             } catch (e: Exception) {
