@@ -24,7 +24,7 @@ object RideStop {
 
     fun stopAll(
         ctx: Context,
-        reason: String = "bike not seen for ${BikeWifi.GIVE_UP_AFTER_MS / 60_000} min",
+        reason: String = "bike not seen for a while",
         notify: Boolean = true,
     ) {
         val app = ctx.applicationContext
