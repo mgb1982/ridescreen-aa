@@ -136,6 +136,15 @@ not shared with anyone else and is used for maintenance only.
 Builds of RideScreen AA up to v1 sent these reports to the original OpenCfMoto
 project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-telemetry)).
 
+## Website
+
+The website (ridescreen.app) counts page views and dash-pack downloads as **daily totals** (for example "page /guia/
+seen 12 times today", "pack X downloaded 3 times today"). It sets no cookies and stores no identifier and no IP address; a
+visit is told apart from a page view only by a flag that lives in the open tab (session storage) and disappears when it is
+closed. Nothing is sent if your browser sends Do Not Track or Global Privacy Control. The counters are received by the same
+open-source Worker as the anonymous reports (source under [`telemetry/`](telemetry/), see `src/web.js`) and rows are deleted
+after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, as described under [Group rides](#group-rides).)
+
 ## Ride extras (v1.2)
 
 - **Where did I park?** The bike's last GPS position when you disconnect from the dash is stored

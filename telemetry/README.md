@@ -14,6 +14,10 @@ Telegram commands (only answered in `TELEGRAM_CHAT_ID`): `/resumen [días]`, `/f
 `/ver_<id>`, `/versiones`, `/cuadros [días]` (dash models: how many installs connected, failed or never tried; default 30 days).
 A weekly summary arrives on Mondays.
 
+`POST /v1/web` (`src/web.js`, migration `0006_web.sql`): anonymous daily counters for the website (page views, visits, dash-pack
+downloads/sends/big views), only from `Origin: https://ridescreen.app`, always answers 204; `/web [días]` reports them in Telegram.
+Stores `(day, kind, key, n)` only (no IP, no User-Agent, no id); 400-day retention (weekly cron).
+
 ## Dash model in the ping (compatibility list)
 
 `POST /v1/ping` (any `type`) accepts four more **optional** fields, the same for Android and iPhone. Old app versions simply

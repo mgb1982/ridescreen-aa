@@ -6,6 +6,7 @@
 //                        type = ping | crash | error (platform/dash/dashRes/link: telemetry/README.md)
 //   POST /tg/<secret>    Telegram webhook (bot commands, only from TELEGRAM_CHAT_ID)
 //   POST /v1/apple       App Store Server Notifications v2 (iOS purchases/refunds → one Telegram line)
+//   POST /v1/web         anonymous website counters: page views, dash-pack downloads (src/web.js; always 204)
 //   POST /v2/grp...      group rides (src/grp/, docs/GROUP-RIDES.md)
 //   GET  /               health check
 //   cron                 weekly summary to Telegram + 180-day retention cleanup
@@ -19,6 +20,7 @@ import { handleExport } from "./export.js";
 import { handleGrp } from "./grp/router.js";
 import { readDashFields, mergeDash, dashRows, groupDashes } from "./dashes.js";
 import { handleApple } from "./apple.js";
+import { handleWeb, cleanupWeb, webReport } from "./web.js";
 
 // Durable Object classes (group rides) must be exported from the entry module.
 export { GroupRoom } from "./grp/room.js";
@@ -54,6 +56,7 @@ export default {
           },
         });
       }
+      if (url.pathname === "/v1/web") return await handleWeb(request, env);
       if (request.method === "GET" && url.pathname === "/") return text("RideScreen AA telemetry: ok");
       if (request.method === "GET" && url.pathname === "/v1/export") return await handleExport(request, env, url);
       if (url.pathname === "/v2/grp" || url.pathname.startsWith("/v2/grp/")) return await handleGrp(request, env, url);
@@ -75,6 +78,11 @@ export default {
       console.log("live cleanup", e && e.stack);
     }
     if (event.cron !== WEEKLY_CRON) return; // the hourly trigger only cleans live-location links
+    try {
+      await cleanupWeb(env);
+    } catch (e) {
+      console.log("web cleanup", e && e.stack);
+    }
     const now = Date.now();
     const cutoff = now - RETENTION_DAYS * 86_400_000;
     await env.DB.batch([
@@ -247,6 +255,8 @@ async function telegramWebhook(request, env, url) {
     reply = await topFailures(env, Math.min(Math.max(toInt(args[0]) || 30, 1), 180));
   } else if (cmd === "/cuadros") {
     reply = await dashList(env, Math.min(Math.max(toInt(args[0]) || 30, 1), 180));
+  } else if (cmd === "/web") {
+    reply = await webReport(env, Math.min(Math.max(toInt(args[0]) || 7, 1), 90));
   } else if (cmd === "/versiones") {
     reply = await versions(env);
   } else if (cmd === "/ver" || cmd.startsWith("/ver_")) {
@@ -255,7 +265,8 @@ async function telegramWebhook(request, env, url) {
   } else {
     reply =
       "Comandos:\n/resumen [días] — usuarios, versiones y fallos\n/fallos [días] — fallos agrupados\n" +
-      "/ver_&lt;id&gt; — texto completo de un fallo\n/versiones — instalaciones por versión\n/cuadros [días] — modelos de cuadro: conectan o no";
+      "/ver_&lt;id&gt; — texto completo de un fallo\n/versiones — instalaciones por versión\n/cuadros [días] — modelos de cuadro: conectan o no\n" +
+      "/web [días] — web: visitas y descargas de diseños";
   }
   await tgSend(env, reply);
   return text("ok");

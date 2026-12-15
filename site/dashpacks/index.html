@@ -676,6 +676,8 @@ dialog p { margin: 0; color: var(--muted); }
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // anonymous daily counters (site/s.js; no-op when it is not loaded): id = file name without .rsdash
+  const stat = (k, file) => { try { window.rsStat && window.rsStat(k, String(file).replace(/^.*\//, '').replace(/\.rsdash$/, '')); } catch (_) {} };
   const toast = (text) => { const t = $('#toast'); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 6000); };
 
   // ── night/day comparison ──
@@ -730,6 +732,7 @@ dialog p { margin: 0; color: var(--muted); }
     const b = $('.body', card).cloneNode(true); $('#bigbody').replaceChildren(...b.childNodes);
     $$('#bigbody .send').forEach(bindSend);
     dlg.showModal();
+    const sb = $('.send', card); if (sb) stat('big', sb.dataset.file);
   }
   $('.close', dlg).addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
@@ -747,6 +750,7 @@ dialog p { margin: 0; color: var(--muted); }
       const f = new File([blob], file, { type: 'application/octet-stream' });
       if (navigator.canShare && navigator.canShare({ files: [f] })) {
         await navigator.share({ files: [f], title: name });
+        stat('send', file);
         toast('Elige RideScreen en el menú de compartir para importar «' + name + '».');
         return;
       }
@@ -759,6 +763,8 @@ dialog p { margin: 0; color: var(--muted); }
         : 'Descargado. Pásalo al móvil y ábrelo con RideScreen.');
     } finally { btn.disabled = false; }
   }
+  // plain download links and the fallback download() above: one delegated listener (the click of download() bubbles here too)
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[download]'); if (a) stat('dl', a.getAttribute('href')); });
   function bindSend(btn) {
     btn.addEventListener('pointerdown', () => load(btn.dataset.file).catch(() => {}), { once: true });   // start fetching before the click lands
     btn.addEventListener('click', () => send(btn));

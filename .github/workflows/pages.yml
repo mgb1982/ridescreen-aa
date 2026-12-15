@@ -41,6 +41,17 @@ jobs:
             python3 scripts/fuel_restore.py /tmp/site
             echo "::notice::$(cat /tmp/site/fuel/index.json)"
           fi
+      - name: Web counters (s.js)
+        # Daily page-view / dash-pack download totals (telemetry/src/web.js). Skipped when TELEMETRY_URL is not set.
+        env:
+          TELEMETRY_URL: ${{ vars.TELEMETRY_URL }}
+        run: |
+          url="${TELEMETRY_URL%/}"
+          if ! printf '%s' "$url" | grep -Eq '^https://[A-Za-z0-9.-]+$'; then echo "TELEMETRY_URL not set: no counters"; exit 0; fi
+          sed -i "s|__TELEMETRY_URL__|$url|" /tmp/site/s.js
+          find /tmp/site -name '*.html' -print0 | while IFS= read -r -d '' f; do
+            grep -q 'src="/s.js"' "$f" || sed -i '0,/<\/head>/s#</head>#<script defer src="/s.js"></script></head>#' "$f"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/site

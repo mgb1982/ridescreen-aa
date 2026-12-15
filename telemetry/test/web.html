@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>web counter tests</title>
+<script type="module">
+import { runAll, SQL } from "./web.test.js";
+try { window.__result = await runAll(); } catch (e) { window.__result = { passed: 0, failed: 1, failures: [String(e && e.stack || e)], total: 1 }; }
+window.__sql = SQL;
+window.__done = true;
+</script>

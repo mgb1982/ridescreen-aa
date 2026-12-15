@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// RideScreen website counters: anonymous daily totals of page views and dash-pack downloads.
+//
+//   POST /v1/web      body (JSON sent as text/plain, so navigator.sendBeacon needs no preflight):
+//                       {"k":"dl"|"send"|"big","id":"<pack id>"}  or  {"k":"view"|"visit","p":"/path/"}
+//   OPTIONS /v1/web   CORS preflight
+//
+// Always answers 204 (never an error page): invalid input, other origins, bots and over-budget clients store nothing.
+// Stored: one counter per (UTC day, kind, key) in `web_stats`. No IP, no User-Agent, no identifier of any kind.
+// The only per-client state is the in-memory RateGuard counter (object named by a salted daily hash, as for group rides).
+
+import { GUARDS, sha } from "./grp/core.js";
+
+export const ORIGIN = "https://ridescreen.app";
+const MAX_BODY = 300;
+const MAX_KEYS_PER_DAY_KIND = 300;
+const RETENTION_DAYS = 400;
+const PACK_KINDS = new Set(["dl", "send", "big"]);
+const PAGE_KINDS = new Set(["view", "visit"]);
+const BOT = /bot|crawl|spider|slurp|headless|curl|wget|python|preview|monitor/i;
+
+export const SQL = {
+  // The key is stored as it is while the day/kind still has room (or already has that key), else it counts into '_other'.
+  count:
+    `INSERT INTO web_stats (day, kind, key, n)
+     SELECT ?1, ?2, CASE WHEN EXISTS (SELECT 1 FROM web_stats WHERE day = ?1 AND kind = ?2 AND key = ?3)
+                           OR (SELECT COUNT(*) FROM web_stats WHERE day = ?1 AND kind = ?2 AND key <> '_other') < ${MAX_KEYS_PER_DAY_KIND}
+                         THEN ?3 ELSE '_other' END, 1
+     WHERE true
+     ON CONFLICT(day, kind, key) DO UPDATE SET n = n + 1`,
+  totals: "SELECT kind, SUM(n) AS n FROM web_stats WHERE day >= ? AND kind IN ('view', 'visit') GROUP BY kind",
+  pages: "SELECT key, SUM(n) AS n FROM web_stats WHERE day >= ? AND kind = 'view' GROUP BY key ORDER BY n DESC, key LIMIT 8",
+  packs:
+    `SELECT key, SUM(CASE WHEN kind = 'dl' THEN n ELSE 0 END) AS dl, SUM(CASE WHEN kind = 'send' THEN n ELSE 0 END) AS send,
+            SUM(CASE WHEN kind = 'big' THEN n ELSE 0 END) AS big
+     FROM web_stats WHERE day >= ? AND kind IN ('dl', 'send', 'big')
+     GROUP BY key ORDER BY dl + send DESC, big DESC, key LIMIT 15`,
+  cleanup: "DELETE FROM web_stats WHERE day < ?",
+};
+
+const now = (env) => (env.__now ? env.__now() : Date.now()); // __now: test hook only
+export const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+/** The allowed origin to echo back, or null. */
+export function allowedOrigin(env, origin) {
+  if (origin === ORIGIN) return origin;
+  if (env.WEB_DEV && /^http:\/\/(localhost|127\.0\.0\.1):\d{1,5}$/.test(origin || "")) return origin;
+  return null;
+}
+
+/** "/Guia/?x=1#top" -> "/guia/"; null when it is not a plausible site path. */
+export function normPath(p) {
+  if (typeof p !== "string") return null;
+  let s = p.split("#")[0].split("?")[0].toLowerCase().replace(/\/{2,}/g, "/");
+  s = s.replace(/index\.html$/, "");
+  if (s.length > 64) s = s.slice(0, 64);
+  return /^\/[a-z0-9/_.-]*$/.test(s) ? s : null;
+}
+
+/** Validated {kind, key} from the request JSON, or null. */
+export function parseEvent(b) {
+  if (!b || typeof b !== "object" || Array.isArray(b)) return null;
+  const k = b.k;
+  if (PACK_KINDS.has(k)) return typeof b.id === "string" && /^[a-z0-9-]{1,40}$/.test(b.id) ? { kind: k, key: b.id } : null;
+  if (PAGE_KINDS.has(k)) {
+    const p = normPath(b.p);
+    return p ? { kind: k, key: p } : null;
+  }
+  return null;
+}
+
+export async function handleWeb(request, env) {
+  const origin = allowedOrigin(env, request.headers.get("origin"));
+  const headers = { "cache-control": "no-store" };
+  if (origin) { headers["access-control-allow-origin"] = origin; headers["vary"] = "Origin"; }
+  const done = () => new Response(null, { status: 204, headers });
+  if (request.method === "OPTIONS") {
+    if (origin) { headers["access-control-allow-methods"] = "POST, OPTIONS"; headers["access-control-allow-headers"] = "content-type"; headers["access-control-max-age"] = "86400"; }
+    return done();
+  }
+  try {
+    if (!origin || request.method !== "POST") return done();
+    const ua = request.headers.get("user-agent") || "";
+    if (!ua || BOT.test(ua)) return done();
+    const raw = await readCapped(request, MAX_BODY);
+    if (raw === null) return done();
+    let b = null;
+    try { b = JSON.parse(raw); } catch { return done(); }
+    const ev = parseEvent(b);
+    if (!ev) return done();
+    if (await overBudget(env, request)) return done();
+    await env.DB.prepare(SQL.count).bind(dayOf(now(env)), ev.kind, ev.key).run();
+  } catch (e) {
+    console.log("web", e && e.message); // never an error page for a counter
+  }
+  return done();
+}
+
+/** Body as text, or null when it is longer than max bytes (stops reading early). */
+async function readCapped(request, max) {
+  if (Number(request.headers.get("content-length") || 0) > max) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks = [];
+  let n = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    n += value.length;
+    if (n > max) { try { await reader.cancel(); } catch { /* ignore */ } return null; }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(n);
+  let o = 0;
+  for (const c of chunks) { all.set(c, o); o += c.length; }
+  return new TextDecoder().decode(all);
+}
+
+// Per-client budget in the same in-memory RateGuard as group rides (client key = salted daily hash, never stored).
+// Fails open: a guard error must not lose counts nor produce an error.
+async function overBudget(env, request) {
+  const g = env.RATEGUARD;
+  if (!g) return false;
+  try {
+    const day = Math.floor(now(env) / 86_400_000);
+    const ip = request.headers.get("cf-connecting-ip") || "-";
+    const key = (await sha(`${env.GRP_SALT || "rs-grp-1"}|web|${day}|${ip}`)).slice(0, 24);
+    const stub = g.get(g.idFromName("rgw:" + key));
+    const r = await stub.fetch("https://grp.internal/take", { method: "POST", body: JSON.stringify({ kind: "web" }) });
+    return !!(await r.json()).blocked;
+  } catch (e) {
+    return false;
+  }
+}
+
+export async function cleanupWeb(env) {
+  await env.DB.prepare(SQL.cleanup).bind(dayOf(now(env) - RETENTION_DAYS * 86_400_000)).run();
+}
+
+// ---------------------------------------------------------------- Telegram /web
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+export async function webReport(env, days) {
+  const since = dayOf(now(env) - (days - 1) * 86_400_000);
+  const q = (sql) => env.DB.prepare(sql).bind(since).all();
+  const [tot, pages, packs] = await Promise.all([q(SQL.totals), q(SQL.pages), q(SQL.packs)]);
+  const t = { view: 0, visit: 0 };
+  for (const r of tot.results) t[r.kind] = r.n;
+  if (!t.view && !t.visit && !packs.results.length) return `🌐 Web (${days} d): sin datos todavía.`;
+  let s = `🌐 <b>Web en ${days} días</b>\nVisitas: ${t.visit} · páginas vistas: ${t.view}`;
+  if (pages.results.length) {
+    s += "\n\n<b>Páginas más vistas</b>";
+    for (const r of pages.results) s += `\n${r.n}× <code>${esc(r.key)}</code>`;
+  }
+  if (packs.results.length) {
+    s += "\n\n<b>Diseños</b> (descargas · enviados · vista grande)";
+    for (const r of packs.results) s += `\n<code>${esc(r.key)}</code> ⬇️${r.dl} · 📤${r.send} · 🔍${r.big}`;
+  }
+  return s;
+}
