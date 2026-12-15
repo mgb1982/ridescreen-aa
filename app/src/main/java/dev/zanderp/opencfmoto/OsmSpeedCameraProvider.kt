@@ -47,14 +47,13 @@ object OsmSpeedCameraProvider {
     /** Same endpoint as OverpassClient. */
     const val overpassURL = "https://overpass-api.de/api/interpreter"
     /**
-     * The public servers, tried in turn: when one is down or slow the next request goes to the next one. The main
-     * one comes back every other time: on the rides of 15 Dec 2026 both mirrors answered 200 with an error page
-     * (their database was gone), so in a plain round the only working server got one request in three.
+     * The public servers, asked one after another in each attempt until one gives a good answer, the main one
+     * always first (as the iPhone app does). On 15 Dec 2026 the mirrors answered 200 with an error page, their
+     * database gone: that counts as a failure and costs a fraction of a second.
      */
     val overpassURLs = listOf(
         overpassURL,
         "https://overpass.private.coffee/api/interpreter",
-        overpassURL,
         "https://overpass.kumi.systems/api/interpreter",
     )
 

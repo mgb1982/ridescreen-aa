@@ -20,15 +20,18 @@ import java.util.concurrent.Executors
 
 /** The two downloads of the safety data, over [AppHttp] (so they go out through the phone's data on bike Wi-Fi). */
 object SafetyNetwork {
-    /** Which of [OsmSpeedCameraProvider.overpassURLs] the next area is asked from. */
-    private val server = java.util.concurrent.atomic.AtomicInteger(0)
-
     /** Fetches and parses one area (Overpass POST). Blocking: call it off the main thread. */
     fun fetchTile(box: OsmSpeedCameraProvider.BBox, now: Double = SafetyClock.nowSeconds()): OsmSafetyTile {
+        var first: Throwable? = null
+        for (url in OsmSpeedCameraProvider.overpassURLs) {
+            try { return fetchTile(url, box, now) } catch (t: Throwable) { if (first == null) first = t }
+        }
+        throw first ?: OsmError.Invalid()   // the main server's reason is the one that decides the wait
+    }
+
+    private fun fetchTile(url: String, box: OsmSpeedCameraProvider.BBox, now: Double): OsmSafetyTile {
         val body = OsmSpeedCameraProvider.postBody(OsmSpeedCameraProvider.tileQuery(box))
-        val turn = server.get()
-        val urls = OsmSpeedCameraProvider.overpassURLs
-        val conn = open(urls[Math.floorMod(turn, urls.size)], SafetyHTTP.requestTimeoutMs).apply {
+        val conn = open(url, SafetyHTTP.requestTimeoutMs).apply {
             requestMethod = "POST"
             doOutput = true
             setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
@@ -42,9 +45,6 @@ object SafetyNetwork {
                 throw OsmError.Http(code, retry)
             }
             read(conn, SafetyHTTP.resourceTimeoutMs)
-        } catch (t: Throwable) {
-            server.compareAndSet(turn, turn + 1)   // this one failed: the next request tries the next server
-            throw t
         } finally {
             conn.disconnect()
         }
