@@ -39,7 +39,7 @@ def main():
         sys.exit("refusing to run without --yes-test-url (this must be a test deployment)")
     a.every = max(a.every, 3.0)  # the server stores at most one position per rider every 3 s
     base = a.base.rstrip("/")
-    n = max(1, min(a.riders, 12))
+    n = max(1, min(a.riders, 40))
 
     st, c = call(base, "/v2/grp", {"display": "Sim 1"})
     if st != 200:

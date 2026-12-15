@@ -25,12 +25,12 @@ Creates a group; the caller is its first member and its creator.
 `200 {code, riderId, token, expiresAt, creator, limits}` (`creator` = `riderId`)
 - `code`: shown as `XXXX-XXXX` (8 characters). `token`: secret of this rider in this group, **keep it only in the app**
   (it is shown once). `expiresAt`: the group's hard end (creation + 12 h).
-- `limits`: `{riders:12, maxHours:12, codeLength:8, nameChars:12, posMinGapMs:3000, stoppedAfterMs:60000, lostAfterMs:45000}`.
+- `limits`: `{riders:40, maxHours:12, codeLength:8, nameChars:12, posMinGapMs:3000, stoppedAfterMs:60000, lostAfterMs:45000}`.
 - Errors: `429 rate_limited` (too many groups from this client), `429 busy` (global cap per hour; retry later).
 
 ### `POST /v2/grp/<code>/join`  body `{display}`
 `200 {riderId, token, expiresAt, creator}` (`creator`: id of the group's current creator). `404 unknown_group` (unknown, ended or expired: the same answer),
-`409 full` (12 riders at the moment, or 60 joins in the life of this group: join/leave loops are cut off),
+`409 full` (40 riders at the moment, or 200 joins in the life of this group: join/leave loops are cut off),
 `400 bad_code`, `429 too_many_attempts {retryMs}` (many wrong codes or wrong tokens from this client, see Errors).
 The code is accepted in any case, with or without the dash, with surrounding spaces (`abcd efgh`), **ASCII only**
 (anything else is `400 bad_code`). The alphabet has 31 symbols: `A-Z` without `I`, `L`, `O`, and `2-9`.
@@ -111,7 +111,7 @@ Unknown error codes must be treated as generic failures by the apps.
 POST /v2/grp                      X-RS-Proto: 1
 {"display":"Manel"}
 -> 200 {"code":"K7QM-3WXD","riderId":"HT4N2R","token":"Zr0m...32 chars...","expiresAt":1796000000000,"creator":"HT4N2R",
-        "limits":{"riders":12,"maxHours":12,"codeLength":8,"nameChars":12,"posMinGapMs":3000,"stoppedAfterMs":60000,"lostAfterMs":45000},"proto":1}
+        "limits":{"riders":40,"maxHours":12,"codeLength":8,"nameChars":12,"posMinGapMs":3000,"stoppedAfterMs":60000,"lostAfterMs":45000},"proto":1}
 
 POST /v2/grp/k7qm3wxd/join        {"display":"Berta"}
 -> 200 {"riderId":"P9CE5A","token":"Qk1x...32 chars...","expiresAt":1796000000000,"creator":"HT4N2R","proto":1}
@@ -156,7 +156,7 @@ them these routes answer `404`, which counts against the caller as a failed atte
 - Body limit on this route: 8512 bytes (all other routes: 2048; larger gives `413 too_large`).
 - A request that changes nothing (empty body, same name, same photo, removing no photo) answers `200` and writes nothing.
 - Limits: one change per rider every **5 s**, else `429 slow_down {retryMs}` (wait, then retry once with the latest values);
-  at most **100 changes per group** in its life, then `429 profile_limit` (no `retryMs`: keep what you have, stop sending changes).
+  at most **200 changes per group** in its life, then `429 profile_limit` (no `retryMs`: keep what you have, stop sending changes).
 - `401 bad_token`, `404 unknown_group`, `410 ended`, `429 too_many_attempts`: as for `/pos` (client action: same as there).
 - `400 bad_json`, `413 too_large`, `426 upgrade_required`, `5xx`: as everywhere (see Errors).
 
@@ -171,7 +171,7 @@ photo, has left, or the id is unknown: always `200` and the same shape (so it ca
    the map on it. If a fetch fails, retry with the next `/pos` (not faster than every 10 s), at most 3 times per revision.
 3. Keep pictures in memory for the life of the group; forget them on leave, end, `404`, `410`.
 4. After `/me` succeeds, put the new photo in your own cache under the returned `av` revision.
-5. Cost to keep in mind: 12 riders changing photos at once means up to 132 `/av` calls; apps do not poll `/av`.
+5. Cost to keep in mind: 40 riders changing photos at once means up to 1,560 `/av` calls; apps do not poll `/av`.
 
 Privacy: the photo is stored with the member (survives the object's eviction), given only to members with a valid token of that
 group, deleted when the rider leaves, when the creator ends the group (two minutes later) and at expiry, and never logged.
@@ -443,7 +443,8 @@ on pos/leave/end, costs 1 more (limiter). Alarms count as DO requests and each `
 
 Per rider and hour: 360 posts moving (every 10 s) or 120 stopped (every 30 s).
 - Requests: 100,000 / 360 = about **277 rider-hours of riding per day** (in the best case where nothing else uses the quota);
-  e.g. 4 riders for 2 h = 2,880 posts, so about **34 such rides a day** by requests.
+  e.g. 4 riders for 2 h = 2,880 posts, so about **34 such rides a day** by requests; a full group (40 riders) for 2 h = 28,800 posts,
+  so at most **3 full groups a day** on the Free plan.
 - Duration (worst case, if the object never idles because a post arrives every 10 s): 0.125 GB x 3,600 s = 450 GB-s per group-hour,
   so 13,000 / 450 = about **29 group-hours a day**, i.e. about **14 two-hour rides a day**, whatever the number of riders.
   This is the tighter bound for big groups. The object is kept out of hibernation for 60 s after each request (a timer, so positions survive between posts),

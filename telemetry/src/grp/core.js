@@ -5,7 +5,7 @@
 export const PROTO_MIN = 1;
 export const PROTO_MAX = 1;
 
-export const MAX_RIDERS = 12;
+export const MAX_RIDERS = 40;
 export const MAX_LIFE_MS = 12 * 3_600_000;
 export const CODE_LEN = 8;
 // 31 symbols: A-Z without I, L, O, plus 2-9 (no 0 / 1). Rejection sampling keeps it unbiased.
@@ -24,9 +24,9 @@ export const MAX_BODY = 2048;
 export const AV_MAX_B64 = 8000; // about 6 KB of JPEG: a 96 px face
 export const MAX_BODY_ME = AV_MAX_B64 + 512;
 export const ME_MIN_GAP_MS = 5_000; // at most one profile change per rider in this time (each one is a storage write)
-export const ME_MAX_PER_GROUP = 100; // profile changes in a group's whole life (each is 3 rows written)
+export const ME_MAX_PER_GROUP = 200; // profile changes in a group's whole life (each is 3 rows written)
 export const CAPS = ["me", "av", "rt"]; // sent with every /pos answer: what this server can do beyond phase 1
-export const MAX_JOINS = 60; // joins per group in its whole life (join/leave loops would burn the free write quota)
+export const MAX_JOINS = 200; // joins per group in its whole life (join/leave loops would burn the free write quota)
 export const KEEP_ALIVE_MS = 60_000; // keep the object out of hibernation this long after the last request (positions live in memory)
 
 export const LIMITS = {

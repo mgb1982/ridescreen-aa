@@ -134,7 +134,7 @@ test("happy path with 3 riders", async () => {
   const c = await w.create("Manel");
   eq(c.status, 200);
   ok(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(c.json.code), c.json.code);
-  eq(c.json.limits.riders, 12); eq(c.json.limits.maxHours, 12); eq(c.json.limits.codeLength, 8);
+  eq(c.json.limits.riders, 40); eq(c.json.limits.maxHours, 12); eq(c.json.limits.codeLength, 8);
   eq(c.json.expiresAt, T0 + 12 * 3_600_000); eq(c.json.proto, 1);
   eq(c.headers.get("x-rs-proto"), "1");
   eq(c.headers.get("access-control-allow-origin"), "*");
@@ -181,17 +181,17 @@ test("happy path with 3 riders", async () => {
   eq(w.env.GROUPS.storage("g:" + w.norm(code)).map.size, 0, "storage wiped after end");
   eq((await pos(w, code, d, {})).status, 404);
 });
-test("13th rider refused, place frees up after a leave", async () => {
+test("a rider over the limit is refused, place frees up after a leave", async () => {
   const w = mk();
-  const { code, riders } = await ride(w, 12);
+  const { code, riders } = await ride(w, core.MAX_RIDERS);
   const j = await w.call(`/v2/grp/${code}/join`, { body: { display: "Late" } });
   eq([j.status, j.json.error], [409, "full"]);
   await w.call(`/v2/grp/${code}/leave`, { token: riders[5].token });
   eq((await w.call(`/v2/grp/${code}/join`, { body: { display: "Late" } })).status, 200);
 });
-test("concurrent joins cannot exceed 12", async () => {
+test("concurrent joins cannot exceed the limit", async () => {
   const w = mk();
-  const { code } = await ride(w, 10);
+  const { code } = await ride(w, core.MAX_RIDERS - 2);
   const rs = await Promise.all([1, 2, 3, 4, 5].map((i) => w.call(`/v2/grp/${code}/join`, { body: { display: "C" + i } })));
   eq(rs.filter((r) => r.status === 200).length, 2);
   eq(rs.filter((r) => r.status === 409).length, 3);
@@ -455,19 +455,19 @@ test("group left empty: the rider who comes back becomes the creator", async () 
   eq(j.status, 200);
   eq((await w.call(`/v2/grp/${g.code}/end`, { token: j.json.token })).status, 200, "the returning rider can end it");
 });
-test("join/leave churn is bounded: 60 joins per group, at most 12 'left' entries", async () => {
+test("join/leave churn is bounded: joins per group and 'left' entries have a limit", async () => {
   const w = mk();
   const g = await ride(w, 1);
   let last = null;
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < core.MAX_JOINS + 10; i++) {
     const j = await w.call(`/v2/grp/${g.code}/join`, { body: { display: "C" + i } });
     if (j.status !== 200) { last = [i, j.status, j.json.error]; break; }
     await w.call(`/v2/grp/${g.code}/leave`, { token: j.json.token });
   }
-  eq(last, [59, 409, "full"]);
+  eq(last, [core.MAX_JOINS - 1, 409, "full"]);
   const r = await pos(w, g.code, g.riders[0], {});
-  ok(r.json.members.length <= 13, "left entries capped: " + r.json.members.length);
-  ok(JSON.stringify(r.json).length < 2000);
+  ok(r.json.members.length <= core.MAX_RIDERS + 1, "left entries capped: " + r.json.members.length);
+  ok(JSON.stringify(r.json).length < 6000, "size " + JSON.stringify(r.json).length);
 });
 test("only known fields are forwarded; objects in numeric fields are refused", async () => {
   const w = mk();
@@ -849,28 +849,28 @@ test("profile: two changes at once from one rider: one wins, the other waits", a
   const rs = await Promise.all([me(w, code, a, { av: JPG }), me(w, code, a, { av: jpgB64(300) })]);
   eq(rs.map((r) => r.status).sort(), [200, 429]);
 });
-test("profile: at most 100 changes in the life of a group", async () => {
+test("profile: a limited number of changes in the life of a group", async () => {
   const w = mk();
   const { code, riders: [a] } = await ride(w, 1);
   let last = null;
-  for (let i = 0; i < 105; i++) {
+  for (let i = 0; i < core.ME_MAX_PER_GROUP + 5; i++) {
     w.clock.t += core.ME_MIN_GAP_MS;
     const r = await me(w, code, a, { display: "N" + i });
     if (r.status !== 200) { last = [i, r.status, r.json.error]; break; }
   }
   eq(last, [core.ME_MAX_PER_GROUP, 429, "profile_limit"]);
 });
-test("profile: /pos stays small with 12 photos (revisions only) and old fields are unchanged", async () => {
+test("profile: /pos stays small with a full group with photos (revisions only) and old fields are unchanged", async () => {
   const w = mk();
-  const { code, riders } = await ride(w, 12);
+  const { code, riders } = await ride(w, core.MAX_RIDERS);
   for (const r of riders) { await me(w, code, r, { av: jpgB64(6000, 0x42) }); }
   const p = await pos(w, code, riders[0], { lat: 1, lon: 1, ts: w.clock.t });
-  ok(p.text.length < 2600, "answer size " + p.text.length);
+  ok(p.text.length < 8000, "answer size " + p.text.length);
   ok(!/\/9j\//.test(p.text), "no image in /pos");
   const m = p.json.members[0];
   for (const k of ["id", "n", "lat", "lon", "spd", "hdg", "ts", "st"]) ok(k in m, k);
   eq(p.json.proto, 1);
-  ok(riders.length === 12 && p.json.members.every((x) => /^[0-9a-f]{8}$/.test(x.av)));
+  ok(riders.length === core.MAX_RIDERS && p.json.members.every((x) => /^[0-9a-f]{8}$/.test(x.av)));
 });
 test("profile: a rider can remove the photo; the revision changes with the picture", async () => {
   const w = mk();
