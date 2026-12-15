@@ -146,9 +146,10 @@ class DashMapController(
     fun onCreate(@Suppress("UNUSED_PARAMETER") savedInstanceState: Bundle?) {}
     fun onStart() {}
     fun onResume() { map.onResume() }
-    fun onPause() { map.onPause() }
+    fun onPause() { stopGlide(); map.onPause() }
     fun onStop() {}
     fun onDestroy() {
+        stopGlide()
         try { map.onDetach() } catch (_: Exception) {}
     }
     fun onLowMemory() {}
@@ -269,6 +270,9 @@ class DashMapController(
     fun setMe(lat: Double, lon: Double, bearingDeg: Float = lastBearing) {
         sizeMe()
         lastBearing = bearingDeg
+        // While the follow camera is gliding it places the arrow itself; putting it on the raw fix here
+        // would make it jump ahead and come back ten times a second.
+        if (glideOn) return
         me.position = GeoPoint(lat, lon)
         // Flat marker: rotation is relative to map north, and osmdroid counts it anticlockwise
         // (it draws at -rotation), so a compass bearing goes in negated. Given as it was, the arrow
@@ -393,6 +397,61 @@ class DashMapController(
     ) {
         sizeMe()
         lastBearing = bearingDeg
+        val now = android.os.SystemClock.uptimeMillis()
+        val was = target
+        val next = Glide.Fix(lat, lon, bearingDeg, now)
+        // The speed between two fixes carries the arrow on until the next one comes.
+        speedMs = if (moving && was != null) Glide.speed(was, next) else 0.0
+        target = next
+        glideZoom = zoom
+        glideHeadingUp = headingUp
+        val at = shown
+        if (!moving || at == null || Glide.meters(at.lat, at.lon, lat, lon) > Glide.JUMP_M) {
+            stopGlide()
+            place(lat, lon, bearingDeg, zoom, headingUp, moving)
+            return
+        }
+        if (!glideOn) {
+            glideOn = true
+            map.postDelayed(glideTick, Glide.TICK_MS)
+        }
+    }
+
+    // Between two GPS fixes (one every 0.8 s) the map used to stand still and then jump: the dash showed
+    // a slide show (ride of 14 Dec 2026). Ten times a second the arrow is carried on from the last fix at the
+    // speed between the last two, and what is drawn moves part of the way there, as the iPhone app does.
+    private var target: Glide.Fix? = null
+    private var shown: Glide.Fix? = null
+    private var speedMs = 0.0
+    private var glideZoom = 16.0
+    private var glideHeadingUp = true
+    private var glideOn = false
+    private val glideTick = object : Runnable {
+        override fun run() {
+            val t = target
+            val s = shown
+            val now = android.os.SystemClock.uptimeMillis()
+            if (!glideOn || t == null || s == null || now - t.at > Glide.STALE_MS) { glideOn = false; return }
+            val step = Glide.step(s, t, speedMs, now)
+            place(step.lat, step.lon, step.bearing, glideZoom, glideHeadingUp, moving = true)
+            map.postDelayed(this, Glide.TICK_MS)
+        }
+    }
+
+    private fun stopGlide() {
+        glideOn = false
+        map.removeCallbacks(glideTick)
+    }
+
+    private fun place(
+        lat: Double,
+        lon: Double,
+        bearingDeg: Float,
+        zoom: Double,
+        headingUp: Boolean,
+        moving: Boolean,
+    ) {
+        shown = Glide.Fix(lat, lon, bearingDeg, android.os.SystemClock.uptimeMillis())
         me.position = GeoPoint(lat, lon)
         if (headingUp) {
             map.mapOrientation = -bearingDeg
@@ -422,12 +481,14 @@ class DashMapController(
     }
 
     fun setCenter(lat: Double, lon: Double, zoom: Double = 16.0) {
+        stopGlide()
         map.controller.setZoom(zoom)
         map.controller.setCenter(GeoPoint(lat, lon))
         map.invalidate()
     }
 
     fun zoomToRoute(points: List<Pair<Double, Double>>, padPx: Int = 72) {
+        stopGlide()
         if (points.isEmpty()) return
         if (points.size < 2) {
             map.mapOrientation = 0f
@@ -459,6 +520,7 @@ class DashMapController(
     }
 
     fun zoomToRoutes(routes: List<List<Pair<Double, Double>>>) {
+        stopGlide()
         val flat = routes.flatten()
         if (flat.isEmpty()) return
         map.mapOrientation = 0f
@@ -476,6 +538,7 @@ class DashMapController(
     }
 
     fun resetNorth() {
+        stopGlide()
         map.mapOrientation = 0f
         map.invalidate()
     }

@@ -234,6 +234,8 @@ class MapSafety(
         return cachedRoute
     }
 
+    private var lastHeading = 0.0
+
     fun onFix(loc: Location, route: RoutePath?, now: Double = SafetyClock.nowSeconds()): MapSafetyUi {
         val enabled = service.isEnabled()
         if (enabled != lastEnabled) {
@@ -243,7 +245,9 @@ class MapSafety(
         }
         val here = SafetyPoint(loc.latitude, loc.longitude)
         val speedKmh: Double? = if (loc.hasSpeed()) loc.speed * 3.6 else null
-        val heading: Double = if (loc.hasBearing()) loc.bearing.toDouble() else 0.0
+        // A fix without a course (stopped, or estimated) keeps the last one: north would put every camera behind.
+        if (loc.hasBearing()) lastHeading = loc.bearing.toDouble()
+        val heading: Double = lastHeading
         val result = service.update(
             here,
             if (loc.hasBearing()) heading else null,
@@ -286,7 +290,7 @@ class MapSafety(
         cameraAlert.nextWarning(here, heading, speedKmh, route, warnable, now, tol)?.takeIf { talk }?.let { w ->
             when (w.phase) {
                 SpeedCameraWarning.Phase.ANNOUNCE -> {
-                    log("[SAFETY] camera ${w.camera.kind.tag} announced at ${MapSafetyText.logDistance(w.distance)} m")
+                    log("[SAFETY] camera ${w.camera.kind.tag} announced at ${MapSafetyText.logDistance(w.distance)} m (${w.camera.id})")
                     if (service.voiceCameras()) {
                         val (n, metres) = MapSafetyText.spokenDistance(w.distance, u)
                         val dist = app.getString(if (metres) R.string.map_safety_voice_metres else R.string.map_safety_voice_feet, n)

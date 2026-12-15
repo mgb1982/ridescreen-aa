@@ -318,6 +318,16 @@ object DashboardMode {
     /** True if the request was honoured (turning it off always is). */
     fun set(ctx: Context, on: Boolean): Boolean {
         val vp = AaVideoBridge.pipeline
+        // The RideScreen map is what is on the dash (no Android Auto, no compositor): the dashboard goes
+        // over the map there, with the map in the design's screen rectangle. See [DashOnMap].
+        val map = DashOnMap.host
+        if (vp == null && map != null) {
+            wanted = on
+            obdSeenAt = 0L
+            map.refresh()
+            LogBus.log("[DASHBOARD] ${if (on) "on" else "off"} over the RideScreen map (theme ${theme(ctx.applicationContext).id})")
+            return true
+        }
         if (on && (vp == null || ConnectionState.phase != Phase.STREAMING)) {
             LogBus.log("[DASHBOARD] not shown — Android Auto isn't on the dash yet")
             return false
@@ -414,6 +424,10 @@ object DashboardMode {
         )
         LogBus.log("[DASHBOARD] ${if (on) "on" else "off"} (theme ${theme(app).id})")
     }
+
+    /** For [DashOnMapLayer]: what the compositor gets with Android Auto, for a plain view. */
+    internal fun liveSignature(app: Context): String = signature(app)
+    internal fun liveRender(app: Context, w: Int, h: Int): android.graphics.Bitmap = render(app, w, h)
 
     private fun liveBuilder(app: Context): (Int, Int) -> android.graphics.Bitmap = { w, h -> render(app, w, h) }
 

@@ -45,8 +45,11 @@ object TripAutoLog {
         val shouldRecord = TripKeep.keepRecording(live, ConnectionState.phase, linkLostAt, now)
         if (!live && !shouldRecord) linkLostAt = 0L
         val rec = TripLogger.get(app)
+        rec.linkDown = !live
         if (shouldRecord) {
-            if (!rec.recording && rec.start()) {
+            // The grace after a lost link keeps a ride going; it never starts one (14 Dec 2026: with the bike
+            // parked a new "ride" opened every ten minutes and was thrown away).
+            if (!rec.recording && live && rec.start()) {
                 val via = when {
                     ConnectionState.phase == Phase.STREAMING && mapUiLive -> "AA + map"
                     mapUiLive -> "map"

@@ -133,6 +133,9 @@ object ObdProbe {
         }
     }
 
+    /** Adapter address → the kind of RFCOMM link it last accepted (kept while the app lives). */
+    private val workedWith = java.util.concurrent.ConcurrentHashMap<String, String>()
+
     internal fun connect(device: BluetoothDevice): BluetoothSocket? {
         val attempts: List<Pair<String, () -> BluetoothSocket>> = listOf(
             "secure" to { device.createRfcommSocketToServiceRecord(SPP) },
@@ -140,9 +143,18 @@ object ObdProbe {
             // Some cheap clones only answer on channel 1 without an SDP record.
             "channel 1" to { device.javaClass.getMethod("createRfcommSocket", Int::class.javaPrimitiveType).invoke(device, 1) as BluetoothSocket },
         )
-        for ((how, make) in attempts) {
+        // The way that worked last time for this adapter goes first: an adapter that only takes the
+        // insecure link cost seven seconds on every connection trying the secure one before.
+        val address = runCatching { device.address }.getOrNull()
+        val last = address?.let { workedWith[it] }
+        val ordered = attempts.sortedBy { if (it.first == last) 0 else 1 }
+        for ((how, make) in ordered) {
             val s = runCatching { make() }.getOrNull() ?: continue
-            try { s.connect(); log("RFCOMM link ($how)"); return s }
+            try {
+                s.connect(); log("RFCOMM link ($how)")
+                if (address != null) workedWith[address] = how
+                return s
+            }
             catch (e: Exception) { log("RFCOMM $how failed: ${e.message}"); runCatching { s.close() } }
         }
         log("no link to the adapter — paired? still connected to another app (Torque)? is it BLE-only?")

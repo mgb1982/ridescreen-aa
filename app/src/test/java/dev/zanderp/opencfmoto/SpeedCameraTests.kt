@@ -284,6 +284,19 @@ class SpeedCameraTests {
         assertNotNull(logic.nextWarning(base, 0.0, 60.0, cameras = listOf(cam), now = t + 60))
     }
 
+    @Test
+    fun testAGpsGapDoesNotRepeatTheAnnouncement() {
+        // Ride of 14 Dec 2026: announced at 250 m, then 21 s of stops and estimated fixes with the camera
+        // out of the cone (more than the 15 s after which it is forgotten), and it was announced again.
+        val cam = camera(north = 250.0)
+        val t = 1_000.0
+        val logic = SpeedCameraAlertLogic()
+        assertNotNull(logic.nextWarning(base, 0.0, 60.0, cameras = listOf(cam), now = t))
+        assertNull(logic.nextWarning(offset(base, north = 5.0), 120.0, 60.0, cameras = listOf(cam), now = t + 1))
+        assertNull(logic.nextWarning(offset(base, north = 8.0), 120.0, 60.0, cameras = listOf(cam), now = t + 20))
+        assertNull(logic.nextWarning(offset(base, north = 10.0), 0.0, 60.0, cameras = listOf(cam), now = t + 21))
+    }
+
     // Speed-limit beep
 
     @Test

@@ -35,6 +35,7 @@ object MapPrefs {
     private const val KEY_AUTO_FINISH = "auto_finish_arrive"
     private const val KEY_CHROME = "chrome"
     private const val KEY_BUILDINGS_3D = "buildings_3d"
+    private const val KEY_DASH_MODERN = "dash_map_modern"
     private const val KEY_ORS_KEY = "ors_api_key"
     private const val KEY_ROUTE_MODE = "route_mode"
     private const val KEY_AVOID_TOLLS = "avoid_tolls"
@@ -102,6 +103,16 @@ object MapPrefs {
 
     fun setBuildings3d(ctx: Context, on: Boolean) {
         prefs(ctx).edit().putBoolean(KEY_BUILDINGS_3D, on).apply()
+    }
+
+    /**
+     * Experimental: the bike's dash shows the same vector map as the phone instead of the classic picture
+     * tiles. Off by default; taken when the map on the dash starts.
+     */
+    fun dashModern(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_DASH_MODERN, false)
+
+    fun setDashModern(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean(KEY_DASH_MODERN, on).apply()
     }
 
     /**

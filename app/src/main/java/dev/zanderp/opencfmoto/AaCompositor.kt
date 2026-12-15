@@ -260,6 +260,8 @@ class AaCompositor(private val log: (String) -> Unit) {
     @Volatile private var hasContent = false
     @Volatile private var pendingFrame = false
     private var lastDrawMs = 0L
+    /** When the next live frame may be drawn: a quota clock, so the cap is the real rate (see [onFrame]). */
+    private var nextDueMs = 0L
     @Volatile private var minFrameIntervalMs = 42L  // default 24 fps; overridden by setFrameCap()
     // A2 · the dash isn't pulling (link dropped): hold the encoder input at ~1 fps until it is back.
     @Volatile private var linkIdle = false
@@ -276,6 +278,8 @@ class AaCompositor(private val log: (String) -> Unit) {
     // (CLIENT_INFO socketTimeoutPeriodWifi) to stay connected, so re-encoding a *static* screen more
     // than ~twice a second is wasted heat. This is the big idle-power win over the old 15fps floor.
     private val KEEPALIVE_TICK_MS = 150L
+    /** A frame this close to its due time is drawn rather than held for the next one. */
+    private val DUE_SLACK_MS = 4L
     private val IDLE_REDRAW_MS = 2000L
 
     // Full-screen quad (triangle strip): pos.xy + tex.uv interleaved.
@@ -612,8 +616,17 @@ class AaCompositor(private val log: (String) -> Unit) {
         if (liveBuild != null && cardUntil <= android.os.SystemClock.uptimeMillis() && !windowOn()) return
         // Throttle live frames to the power-mode cap. A too-soon frame is kept (texture already
         // latched above) and drawn by the keep-alive tick, so we cap the rate without losing motion.
-        val idleMs = android.os.SystemClock.uptimeMillis() - lastDrawMs
-        if (idleMs >= frameInterval()) drawFrame() else pendingFrame = true
+        // "Time since the last draw ≥ interval" halves the rate when the source is a little faster than the
+        // cap: Android Auto decodes at 30 fps (33 ms) and a 24 fps cap (41 ms) drew one frame in two, 16-18 fps
+        // on the ride of 14 Dec 2026. A due time that advances by one interval per frame gives the cap itself.
+        val now = android.os.SystemClock.uptimeMillis()
+        val interval = frameInterval()
+        if (now + DUE_SLACK_MS >= nextDueMs) {
+            nextDueMs = if (now - nextDueMs > interval) now + interval else nextDueMs + interval
+            drawFrame()
+        } else {
+            pendingFrame = true
+        }
     }
 
     /**

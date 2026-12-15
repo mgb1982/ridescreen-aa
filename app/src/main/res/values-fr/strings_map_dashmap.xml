@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dashmap_title">Carte du tableau de bord (expérimental, dès la prochaine connexion)</string>
+    <string name="map_dashmap_classic">Classique</string>
+    <string name="map_dashmap_modern">Moderne</string>
+</resources>

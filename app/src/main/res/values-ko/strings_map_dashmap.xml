@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dashmap_title">계기판 지도 (실험적, 다음 연결부터)</string>
+    <string name="map_dashmap_classic">클래식</string>
+    <string name="map_dashmap_modern">모던</string>
+</resources>

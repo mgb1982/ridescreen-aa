@@ -54,7 +54,9 @@ object BikeWifi {
      * Before (≤ v2 test builds) we retried forever: 494 joins in one night with the bike off.
      */
     @Volatile var onGiveUp: ((Context) -> Unit)? = null
-    const val GIVE_UP_AFTER_MS = 20 * 60_000L
+    const val GIVE_UP_AFTER_MS = 10 * 60_000L
+    /** The same, when the OBD reader has seen the engine stop (ride of 14 Dec 2026: 20 min and 24 tries for a parked bike). */
+    const val GIVE_UP_ENGINE_OFF_MS = 4 * 60_000L
     private var ssid: String = ""
     private var onAvailableCb: ((Network) -> Unit)? = null
     private var onLostCb: (() -> Unit)? = null
@@ -326,7 +328,7 @@ object BikeWifi {
     private fun scheduleRejoin() {
         if (!active) return
         val down = downSince
-        if (down > 0L && android.os.SystemClock.elapsedRealtime() - down > GIVE_UP_AFTER_MS) {
+        if (down > 0L && android.os.SystemClock.elapsedRealtime() - down > giveUpAfterMs()) {
             giveUp()
             return
         }
@@ -350,10 +352,17 @@ object BikeWifi {
         }, delay)
     }
 
+    /**
+     * How long to keep asking for the bike's Wi-Fi. With the OBD reader saying the engine is off, or its
+     * adapter gone, the bike was switched off: a few minutes cover a quick stop. Without that, longer.
+     */
+    private fun giveUpAfterMs(): Long =
+        if (ObdLive.engineRunning() == false || ObdLive.linkLost) GIVE_UP_ENGINE_OFF_MS else GIVE_UP_AFTER_MS
+
     private fun giveUp() {
         val ctx = appContext ?: return
         logCb?.invoke(
-            "[WIFI] bike not seen for ${GIVE_UP_AFTER_MS / 60_000} min ($rejoinAttempts tries) — " +
+            "[WIFI] bike not seen for ${giveUpAfterMs() / 60_000} min ($rejoinAttempts tries) — " +
                 "stopping to save battery; tap Connect when you're back on the bike",
         )
         val hook = onGiveUp

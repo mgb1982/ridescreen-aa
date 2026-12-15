@@ -50,7 +50,12 @@ class SpeedSectionTracker {
     /** The line of the section the rider is in, when the catalogue has it: the road to follow without GPS. */
     val activePath: List<SafetyPoint> get() = active?.section?.path.orEmpty()
 
+    /** Why the last section ended, for the report (null: it was reset, not ended by the ride). */
+    var lastEndReason: String? = null
+        private set
+
     fun reset() {
+        lastEndReason = null
         active = null
     }
 
@@ -73,6 +78,7 @@ class SpeedSectionTracker {
                 now - current.startedAt > maxDurationSeconds ||
                 now - current.lastAt > maxPauseSeconds
             ) {
+                lastEndReason = "section gone, over an hour, or 10 min without a fix"
                 active = null
                 return null
             }
@@ -87,6 +93,7 @@ class SpeedSectionTracker {
             val straight = PlanarGeo.distance(current.section.start, current.section.end)
             val toEnd = PlanarGeo.distance(position, current.section.end)
             if (toEnd <= gateMeters && current.distance > straight * 0.3) {
+                lastEndReason = "end reached"
                 active = null      // reached the end: the camera there has measured it
                 return null
             }
@@ -99,6 +106,7 @@ class SpeedSectionTracker {
                 current.lastEstimated = estimated
                 // Past the end: the nearest point of the line is its very end, and the rider is still by it.
                 if (current.distance > straight * 0.3 && hit.alongMeters >= line.lengthMeters - 1.0 && toEnd <= passedAsideMeters) {
+                    lastEndReason = "past the end of its line"
                     active = null
                     return null
                 }
@@ -106,6 +114,7 @@ class SpeedSectionTracker {
                 if (hit.offsetMeters > offLineMeters) {
                     if (!estimated && !wasEstimated && plausible && (speedKmh ?: 0.0) >= 1) current.offLine += step
                     if (current.offLine > offLineRiddenMeters) {
+                        lastEndReason = "off its line"
                         active = null
                         return null
                     }
@@ -114,11 +123,13 @@ class SpeedSectionTracker {
                 if (!estimated) {
                     current.farthestAlong = maxOf(current.farthestAlong, hit.alongMeters)
                     if (hit.alongMeters < current.farthestAlong - turnedBackMeters) {
+                        lastEndReason = "turned back"
                         active = null
                         return null
                     }
                 }
                 if (current.distance > straight * 2 + maxExtraMeters) {
+                    lastEndReason = "longer than the section"
                     active = null
                     return null
                 }
@@ -127,6 +138,7 @@ class SpeedSectionTracker {
             // Past the end without touching its 60 m gate (a fix off to one side coming out of a tunnel), or off
             // by a side exit before it: the average went on for half an hour after the section (rc7 rides, 10 Dec).
             if (current.distance > straight * 0.3 && passedEnd(current.section, position, straight)) {
+                lastEndReason = "past the end"
                 active = null
                 return null
             }
@@ -136,23 +148,27 @@ class SpeedSectionTracker {
             if (routeReaches != null && !routeReaches(current.section.end) &&
                 asideOf(current.section, position, straight) > leftByRouteMeters
             ) {
+                lastEndReason = "the route leaves it"
                 active = null
                 return null
             }
             current.nearestEnd = minOf(current.nearestEnd, toEnd)
             if (toEnd > current.nearestEnd + leavingMeters) {
+                lastEndReason = "riding away from the end"
                 active = null      // riding away from the end: left by another road
                 return null
             }
             // Whatever the rules above miss, a section does not go on for ever: nobody rides twice its length and
             // two kilometres more inside it.
             if (current.distance > straight * 2 + maxExtraMeters) {
+                lastEndReason = "longer than the section"
                 active = null
                 return null
             }
             val corridor = PlanarGeo.nearest(listOf(current.section.start, current.section.end), position)?.distance
                 ?: 0.0
             if (corridor > corridorMeters) {
+                lastEndReason = "out of its corridor"
                 active = null
                 return null
             }

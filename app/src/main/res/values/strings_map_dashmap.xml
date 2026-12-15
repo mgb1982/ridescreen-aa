@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dashmap_title">Map on the dash (experimental, from the next connection)</string>
+    <string name="map_dashmap_classic">Classic</string>
+    <string name="map_dashmap_modern">Modern</string>
+</resources>

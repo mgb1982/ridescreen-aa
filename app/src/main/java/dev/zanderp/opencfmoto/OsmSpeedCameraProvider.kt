@@ -46,6 +46,12 @@ data class OsmSafetyTile(
 object OsmSpeedCameraProvider {
     /** Same endpoint as OverpassClient. */
     const val overpassURL = "https://overpass-api.de/api/interpreter"
+    /** The public servers, tried in turn: when one is down or slow the next request goes to the next one. */
+    val overpassURLs = listOf(
+        overpassURL,
+        "https://overpass.private.coffee/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter",
+    )
 
     data class BBox(val south: Double, val west: Double, val north: Double, val east: Double)
 

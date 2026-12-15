@@ -93,6 +93,17 @@ object BlackBox {
         impactOutcome = "test"
     }
 
+    /**
+     * The rider just rode on: it was a bump, not an event. Nothing is saved, so bumps can't push the
+     * real events out of the few files kept (ride of 14 Dec 2026: seven in eighteen minutes).
+     */
+    fun discard() {
+        if (impactWall == 0L) return
+        main.removeCallbacksAndMessages(null)
+        impactWall = 0L
+        LogBus.log("[BLACKBOX] a bump, the rider rode on — not kept")
+    }
+
     /** What the detector concluded: "alarm", "upright", "moving", "test". Saved with the event. */
     fun onOutcome(outcome: String) {
         if (impactWall != 0L) impactOutcome = outcome

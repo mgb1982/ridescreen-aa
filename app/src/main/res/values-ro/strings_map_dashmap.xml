@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dashmap_title">Harta de pe bord (experimental, de la următoarea conectare)</string>
+    <string name="map_dashmap_classic">Clasică</string>
+    <string name="map_dashmap_modern">Modernă</string>
+</resources>

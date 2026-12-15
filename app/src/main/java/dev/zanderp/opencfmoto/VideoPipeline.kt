@@ -601,7 +601,10 @@ class VideoPipeline(
             }
             gpxDashUi = ui
             gpxVoice = null
-            pres.setContentView(root)
+            // The map sits in a layer that can also show the rider's dashboard around it (DashOnMap).
+            val layer = DashOnMapLayer(themed, root)
+            pres.setContentView(layer)
+            GpxSession.setTouchTarget(layer)   // touches come in dash coordinates: the layer is the whole dash
             try {
                 pres.window?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             } catch (_: Exception) {
@@ -609,6 +612,8 @@ class VideoPipeline(
             pres.show()
             presentation = pres
             liveMap = this
+            DashOnMap.host = layer
+            if (DashboardMode.wanted || DashboardMode.startInDashboard(context)) DashboardMode.set(context, true)
             // Screen + FGS wake so phone sleep / background doesn't stall VirtualDisplay.
             AppHttp.ensureCellularUplink()
             AndroidAutoService.setGpxScreenWake(context, true)
@@ -992,7 +997,7 @@ class VideoPipeline(
             gpxDashUi = null
             try { presentation?.dismiss() } catch (_: Exception) {}
             presentation = null
-            if (liveMap === this) liveMap = null
+            if (liveMap === this) { liveMap = null; DashOnMap.host = null }
             try { virtualDisplay?.release() } catch (_: Exception) {}
             virtualDisplay = null
         }

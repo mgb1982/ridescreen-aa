@@ -563,7 +563,11 @@ class ControlsActivity : AppCompatActivity() {
 
     private fun syncDashboardUi() {
         findViewById<MaterialButton>(R.id.btn_dash_toggle)
-            .setText(if (DashboardMode.wanted) R.string.controls_dash_hide else R.string.controls_dash_show)
+            .setText(
+                if (!DashboardMode.wanted) R.string.controls_dash_show
+                else if (DashOnMap.live) R.string.controls_dash_hide_map
+                else R.string.controls_dash_hide,
+            )
         val onColor = RideColors.of(this, R.color.brand_orange)
         val onText = RideColors.of(this, R.color.on_brand)
         val offColor = RideColors.of(this, R.color.surface_high)

@@ -39,6 +39,8 @@ class TripRecorder(private val appContext: Context) : LocationListener {
 
     @Volatile var recording = false
         private set
+    /** The bike's link is down (set by TripAutoLog): only riding speed counts as moving then. */
+    @Volatile var linkDown = false
 
     private val lm = appContext.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
 
@@ -187,12 +189,15 @@ class TripRecorder(private val appContext: Context) : LocationListener {
             else if (dtMs in 1..5000) d / (dtMs / 1000f) else 0f
         RideMotion.onSpeed(speedMs * 3.6, System.currentTimeMillis())
 
-        val moving = speedMs >= MIN_MOVING_MS
+        // With the bike's link down the rider may be walking away from it: only riding speed counts then.
+        val floor = if (linkDown) LINK_DOWN_MOVING_MS else MIN_MOVING_MS
+        val moving = speedMs >= floor
         var bridged = false
         if (prev != null && moving && dtMs in 1..5000) {
             distanceMeters += d
             movingTimeMs += dtMs
-        } else if (prev != null && dtMs in 5001..MAX_GAP_BRIDGE_MS && d / (dtMs / 1000f) >= MIN_MOVING_MS) {
+        } else if (prev != null && dtMs in 5001..MAX_GAP_BRIDGE_MS &&
+            d >= MIN_BRIDGE_M && d / (dtMs / 1000f) >= maxOf(floor, MIN_BRIDGE_MS)) {
             // Coming out of a tunnel (no fixes, or only poor ones we ignored): we kept moving the whole
             // time, so count the gap as a straight line instead of losing it. Same leg, no split.
             distanceMeters += d
@@ -347,6 +352,9 @@ class TripRecorder(private val appContext: Context) : LocationListener {
         @Volatile var lastSeen: Location? = null
 
         private const val MIN_MOVING_MS = 0.8f          // ~2.9 km/h below which we treat as stopped
+        private const val LINK_DOWN_MOVING_MS = 4f      // ~14 km/h: with the link down, walking is not riding
+        private const val MIN_BRIDGE_M = 100f           // a "tunnel" shorter than this is GPS noise or a walk
+        private const val MIN_BRIDGE_MS = 2.5f          // ...and so is one crossed slower than ~9 km/h
         private const val IDLE_SPLIT_MS = 3 * 60_000L    // parked > 3 min → split into a new leg
         private const val MIN_SAVE_DISTANCE_M = 300.0    // don't save trivial legs (was 100: GPS noise passed it)
         private const val MIN_SAVE_TIME_MS = 30_000L

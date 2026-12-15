@@ -550,6 +550,11 @@ class GpxDashUi(
                 R.id.gpx_buildings_off to false,
             )
             highlight(
+                MapPrefs.dashModern(context),
+                R.id.gpx_dashmap_classic to false,
+                R.id.gpx_dashmap_modern to true,
+            )
+            highlight(
                 MapPrefs.routeMode(context),
                 R.id.gpx_route_fast to RouteMode.FAST,
                 R.id.gpx_route_fun to RouteMode.FUN,
@@ -1775,6 +1780,14 @@ class GpxDashUi(
             buildings3d = true
             MapPrefs.setBuildings3d(context, true)
             dashLocal.setBuildings3d(true)
+            refreshSettingsLabels()
+        }
+        wireSeg(R.id.gpx_dashmap_classic) {
+            MapPrefs.setDashModern(context, false)
+            refreshSettingsLabels()
+        }
+        wireSeg(R.id.gpx_dashmap_modern) {
+            MapPrefs.setDashModern(context, true)
             refreshSettingsLabels()
         }
         wireSeg(R.id.gpx_buildings_off) {

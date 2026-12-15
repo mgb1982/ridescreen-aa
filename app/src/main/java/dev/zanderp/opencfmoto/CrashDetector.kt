@@ -199,7 +199,7 @@ object CrashDetector : SensorEventListener {
         movingSince = CrashRules.movingSince(movingSince, v, ARM_SPEED_KMH, now)
         if (CrashRules.rodeOn(movingSince, now, KEEP_RIDING_MS)) {
             LogBus.log("[CRASH] impact dismissed: still riding at ${v?.toInt() ?: "?"} km/h for ${KEEP_RIDING_MS / 1000} s")
-            BlackBox.onOutcome("moving")
+            BlackBox.discard()
             impactAt = 0L
             movingSince = 0L
             return

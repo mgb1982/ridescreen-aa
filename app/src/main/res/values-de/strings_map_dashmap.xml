@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dashmap_title">Karte im Cockpit (experimentell, ab der nächsten Verbindung)</string>
+    <string name="map_dashmap_classic">Klassisch</string>
+    <string name="map_dashmap_modern">Modern</string>
+</resources>

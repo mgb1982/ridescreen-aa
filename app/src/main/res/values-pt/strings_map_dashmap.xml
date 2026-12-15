@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dashmap_title">Mapa do painel (experimental, a partir da próxima ligação)</string>
+    <string name="map_dashmap_classic">Clássico</string>
+    <string name="map_dashmap_modern">Moderno</string>
+</resources>

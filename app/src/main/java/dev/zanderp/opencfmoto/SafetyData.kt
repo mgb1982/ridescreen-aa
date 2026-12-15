@@ -124,7 +124,11 @@ class SafetyBackoff {
             val exponent = max(0, failures - 1).toDouble()
             val slowDown = statusCode == 429 || statusCode == 503 || statusCode == 504
             val base = if (slowDown) 60.0 else 15.0
-            val computed = min(900.0, base * 2.0.pow(exponent))
+            // Only a server that says "slow down" (429, 503) earns the long wait. A bad gateway or a time-out
+            // is that server's trouble and the next try goes to another one: 90 s at most (ride of 14 Dec
+            // 2026: six failures in a row waited up to 480 s and the limits never came back).
+            val cap = if (statusCode == 429 || statusCode == 503) 900.0 else 90.0
+            val computed = min(cap, base * 2.0.pow(exponent))
             if (retryAfter != null && retryAfter > 0) return min(900.0, max(retryAfter, computed))
             return computed
         }

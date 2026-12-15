@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dashmap_title">แผนที่บนหน้าปัด (ทดลอง ตั้งแต่การเชื่อมต่อครั้งถัดไป)</string>
+    <string name="map_dashmap_classic">คลาสสิก</string>
+    <string name="map_dashmap_modern">สมัยใหม่</string>
+</resources>

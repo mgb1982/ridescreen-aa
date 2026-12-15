@@ -22,7 +22,9 @@ class DashMapEngine(
     private val context: Context,
     host: FrameLayout,
 ) {
-    private val useLibre: Boolean = context is Activity
+    /** Experimental (off by default): the vector map on the bike's dash too. See [MapPrefs.dashModern]. */
+    private val modernOnDash: Boolean = context !is Activity && MapPrefs.dashModern(context)
+    private val useLibre: Boolean = context is Activity || modernOnDash
     private val libreView: LibreMapView?
     private val libre: MapLibreDashController?
     private val osm: DashMapController?
@@ -34,7 +36,14 @@ class DashMapEngine(
                 org.maplibre.android.module.http.HttpRequestUtil.setOkHttpClient(AppHttp.mapLibreOkHttpClient())
             } catch (_: Exception) {
             }
-            val mv = LibreMapView(context)
+            // On the dash the map is drawn through a TextureView: it reaches the screen only as whole frames,
+            // with the rest of the view tree. The default surface is composed apart, and its half-drawn GL
+            // frames were what the H.264 encoder picked up as blocks when the map moved.
+            val mv = if (modernOnDash) {
+                LibreMapView(context, org.maplibre.android.maps.MapLibreMapOptions.createFromAttributes(context).textureMode(true))
+            } else {
+                LibreMapView(context)
+            }
             host.addView(
                 mv, 0,
                 FrameLayout.LayoutParams(
@@ -45,7 +54,7 @@ class DashMapEngine(
             libreView = mv
             libre = MapLibreDashController(context, mv)
             osm = null
-            LogBus.log("[MAP] engine=MapLibre (phone preview)")
+            LogBus.log(if (modernOnDash) "[MAP] engine=MapLibre (bike, experimental, texture view)" else "[MAP] engine=MapLibre (phone preview)")
         } else {
             libreView = null
             libre = null

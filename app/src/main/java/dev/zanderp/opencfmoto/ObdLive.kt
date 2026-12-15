@@ -239,9 +239,16 @@ object ObdLive {
             if (ObdDecode.supported(first, 0x00).isEmpty()) {
                 log("live reader: the ECU didn't answer (contact off?) · asking again every ${CONTACT_POLL_MS / 1000} s on the same link")
                 elm.verbose = false
+                var asked = 0
                 while (ObdDecode.supported(first, 0x00).isEmpty()) {
                     if (!idle(CONTACT_POLL_MS)) return true
-                    first = elm.cmd("0100", 8_000)
+                    // Every third try the adapter starts over: on the ride of 14 Dec 2026 it lost the ECU with
+                    // the engine running and, left searching, never found it again for the rest of the ride.
+                    if (++asked % 3 == 0) {
+                        elm.cmd("ATZ", 3_000)
+                        for (c in listOf("ATE0", "ATL0", "ATS0", "ATH0", "ATSP0")) elm.cmd(c)
+                    }
+                    first = elm.cmd("0100", if (asked % 3 == 0) 12_000 else 8_000)
                 }
                 elm.verbose = true
                 log("live reader: the ECU answers now")

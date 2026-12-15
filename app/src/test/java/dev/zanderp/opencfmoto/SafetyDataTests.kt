@@ -240,6 +240,10 @@ class SafetyDataTests {
         assertEquals(60.0, SafetyBackoff.delay(1, 429, null), 0.0)
         assertEquals(120.0, SafetyBackoff.delay(1, 429, 120.0), 0.0)
         assertEquals(900.0, SafetyBackoff.delay(20, 429, null), 0.0)
+        // A bad gateway or a time-out never waits long: the next try goes to another server.
+        assertEquals(90.0, SafetyBackoff.delay(6, 502, null), 0.0)
+        assertEquals(90.0, SafetyBackoff.delay(6, null, null), 0.0)
+        assertEquals(90.0, SafetyBackoff.delay(3, 504, null), 0.0)
         val backoff = SafetyBackoff()
         val now = 0.0
         assertTrue(backoff.canAttempt(now))

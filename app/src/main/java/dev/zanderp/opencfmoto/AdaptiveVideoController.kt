@@ -30,8 +30,13 @@ object AdaptivePolicy {
     const val LINK_DECREASE = 0.8f     // multiplicative back-off on a congested tick
     const val LINK_INCREASE_STEP = 0.05f // additive recovery on a clean tick
 
-    /** Encoded-frame drops within one tick window at/above which the link counts as congested. */
-    const val DROP_CONGESTION_THRESHOLD = 8
+    /**
+     * Encoded-frame drops within one tick window at/above which the link counts as congested.
+     * One overflow of the frame queue drops 9 at once (the 8 queued and the one that did not fit): a single
+     * half-second pause of the dash on a good link. At 8 each of those cut the bitrate, which then crept back
+     * (ride of 14 Dec 2026: 2500 ↔ 1560 kbps a dozen times in eight minutes at -41 dBm). Two in one tick do count.
+     */
+    const val DROP_CONGESTION_THRESHOLD = 18
 
     /** Absolute bitrate floor (bps) — below this the map is too soft to be useful, so we stop shedding. */
     const val MIN_BITRATE = 600_000

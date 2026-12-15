@@ -199,6 +199,17 @@ class BikeWatchService : Service() {
 
     private fun stopNow(why: String) {
         running = false
+        // Connect has just asked for the same network: dropping our request at once makes Android take the
+        // network down and bring it up again ("Wi-Fi lost" 0.2 s after joining, five seconds gone, ride of
+        // 14 Dec 2026). Ours is let go a little later, once Connect's own request holds the network.
+        val held = probeCb
+        if (held != null && BikeWifi.currentNetwork != null) {
+            probeCb = null
+            val cm = applicationContext.getSystemService(android.net.ConnectivityManager::class.java)
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                try { cm?.unregisterNetworkCallback(held) } catch (_: Exception) {}
+            }, 20_000L)
+        }
         stopProbe()
         h.removeCallbacksAndMessages(null)
         LogBus.log("[WATCH] stopped ($why)")

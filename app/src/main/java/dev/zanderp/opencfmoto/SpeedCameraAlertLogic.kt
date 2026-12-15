@@ -30,6 +30,8 @@ class SpeedCameraAlertLogic {
     private var lastDistance: Double? = null
     private var lastSeen = Double.NEGATIVE_INFINITY
     private var closerGiven = false
+    /** When each camera was last announced: a GPS gap or a stop must not announce it again. */
+    private val announcedAt = HashMap<String, Double>()
 
     /** The camera to warn about now, or null. */
     fun nextWarning(
@@ -41,6 +43,14 @@ class SpeedCameraAlertLogic {
         now: Double = SafetyClock.nowSeconds(),
         tolerance: SpeedLimitTolerance.Value = SpeedLimitTolerance.default,
     ): SpeedCameraWarning? {
+        // A camera the rider has since got well away from is a new approach if he comes back to it.
+        if (announcedAt.isNotEmpty()) {
+            for (camera in cameras) {
+                if (camera.id in announcedAt &&
+                    PlanarGeo.distance(here, SafetyPoint(camera.latitude, camera.longitude)) > leftBehindMeters
+                ) announcedAt.remove(camera.id)
+            }
+        }
         val next = SpeedCameraLogic.nextAhead(cameras, here, headingDegrees, speedKmh, route)
         if (next == null) {
             if (now - lastSeen > forgetAfterSeconds) reset()
@@ -55,7 +65,11 @@ class SpeedCameraAlertLogic {
         if (lastCameraID != next.camera.id) {
             lastCameraID = next.camera.id
             lastDistance = next.distanceMeters
+            val before = announcedAt[next.camera.id]
+            if (before != null && now - before < repeatAfterSeconds) return null   // the same approach, seen again
             closerGiven = false
+            announcedAt.entries.removeAll { now - it.value >= repeatAfterSeconds }
+            announcedAt[next.camera.id] = now
             return SpeedCameraWarning(next.camera, next.distanceMeters, SpeedCameraWarning.Phase.ANNOUNCE, over)
         }
         if (!closerGiven && over && next.distanceMeters <= closerMeters &&
@@ -78,6 +92,10 @@ class SpeedCameraAlertLogic {
     companion object {
         /** Forget the camera after this long without it being ahead (a one-frame heading wobble must not repeat). */
         const val forgetAfterSeconds: Double = 15.0
+        /** The same camera is not announced again inside this long (ride of 13 Dec 2026: twice in 21 s). */
+        const val repeatAfterSeconds: Double = 180.0
+        /** ...unless the rider has been this far from it in between (m): he left and came back. */
+        const val leftBehindMeters: Double = 1_000.0
         /** The reminder comes inside this distance (m)... */
         const val closerMeters: Double = 120.0
         /** ...and only if the announcement was at least this much farther away. */

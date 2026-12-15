@@ -182,7 +182,8 @@ class SafetyDataService(
         }
         val last = lastProgress
         if (loggedSectionID != null && last != null) {
-            say(String.format(Locale.ROOT, "section ended after %.0f m in %.0f s", last.distanceMeters, last.elapsedSeconds))
+            val why = sectionTracker.lastEndReason ?: "stopped or switched off"
+            say(String.format(Locale.ROOT, "section ended after %.0f m in %.0f s (%s)", last.distanceMeters, last.elapsedSeconds, why))
         }
         if (progress != null) say("section ${progress.sectionID} started")
         loggedSectionID = progress?.sectionID
