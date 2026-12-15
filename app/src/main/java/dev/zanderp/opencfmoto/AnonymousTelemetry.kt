@@ -265,6 +265,9 @@ object AnonymousTelemetry {
         s = s.replace(Regex("""(?i)(pwd|password|passphrase)\s*[=:]\s*\S+"""), "$1=***")
         s = s.replace(Regex("""(?i)"pwd"\s*:\s*"[^"]*""""), "\"pwd\":\"***\"")
         s = s.replace(Regex("""(?i)ssid\s*[=:]\s*\S+"""), "ssid=***")
+        // Where the rider is: a coordinate keeps one decimal (some ten kilometres), hardware addresses go.
+        s = s.replace(Regex("""(-?\b\d{1,3}\.\d)\d{2,}\b"""), "$1…")
+        s = s.replace(Regex("""\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b"""), "**:**")
         // Likely serials / long tokens: 12+ letters-and-digits that mix BOTH. Plain words
         // ("dispositivos", "WindowInsets", "Choreographer") stay readable — masking them made
         // crash reports and error titles unreadable (v2).

@@ -35,6 +35,8 @@ object OsrmRouter {
         val steps: List<RouteStep> = emptyList(),
         /** Chip label: Fast / Fun / Alt / Circuit. */
         val label: String = "",
+        /** Not a road: the straight line shown when no router answered. */
+        val straight: Boolean = false,
     ) {
         fun withLabel(label: String): Route = copy(label = label)
     }

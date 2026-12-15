@@ -37,6 +37,10 @@ object GroupRideConfig {
     const val STOPPED_GAP_MS = 30_000L       // every 30 s when stopped (the server marks lost after 45 s)
     const val MIN_GAP_MS = 3_000L            // never faster than the server's 3 s
     const val BACKOFF_MAX_MS = 60_000L
+    /** Without network the next try costs the server nothing: out of a tunnel the others must see me before "lost" (45 s). */
+    const val OFFLINE_MAX_MS = 20_000L
+    /** No good answer for this long: what is known of the others is old (the server calls a rider lost after the same time). */
+    const val SILENT_AFTER_MS = 45_000L
     const val DEFAULT_WAIT_MS = 60_000L      // 429 without retryMs
     const val UPGRADE_WAIT_MS = 600_000L     // 426: nothing changes until the app is updated
     const val MOVING_FROM_KMH = 2            // below this the server counts the rider as stopped
@@ -676,8 +680,21 @@ object GroupRideLogic {
     }
 
     /** Wait before the next post. Never under 3 s; with failures never under the back-off; [extraWaitMs] carries a 429's wait. */
-    fun nextDelayMs(moving: Boolean, failures: Int, extraWaitMs: Long = 0L): Long =
-        max(max(GroupRideConfig.MIN_GAP_MS, cadenceMs(moving)), max(backoffMs(failures), extraWaitMs))
+    fun nextDelayMs(
+        moving: Boolean, failures: Int, extraWaitMs: Long = 0L, offline: Boolean = false,
+        /** 0..1, taken off an offline wait (up to a quarter): forty bikes out of the same tunnel do not all call at once. */
+        chance: Double = 0.0,
+    ): Long {
+        val back = backoffMs(failures).let {
+            if (offline) (min(it, GroupRideConfig.OFFLINE_MAX_MS) * (1.0 - 0.25 * chance.coerceIn(0.0, 1.0))).toLong() else it
+        }
+        return max(max(GroupRideConfig.MIN_GAP_MS, cadenceMs(moving)), max(back, extraWaitMs))
+    }
+
+    /** The others as they must be shown when this phone has had no answer for a while: nobody is known to be on the move. */
+    fun silent(members: List<GroupMember>, you: String): List<GroupMember> = members.map {
+        if (it.id != you && (it.state == GroupMemberState.MOVING || it.state == GroupMemberState.STOPPED)) it.copy(state = GroupMemberState.LOST) else it
+    }
 
     /** The fix may be sent when it is not older than 45 s; otherwise the post carries no position. */
     fun fixIsUsable(fixAgeMs: Long): Boolean = fixAgeMs in -5_000L..GroupRideConfig.MAX_FIX_AGE_MS

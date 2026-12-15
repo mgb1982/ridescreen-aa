@@ -562,7 +562,7 @@ object OfflineRouter {
             "[route] online failed — beeline fallback (~${approxKm.toInt()}km) uplink=$pin " +
                 "(enable mobile data while projecting — bike Wi‑Fi has no internet)",
         )
-        return listOf(beeline(fromLat, fromLon, toLat, toLon).withLabel(forceLabel ?: "Direct"))
+        return listOf(beeline(fromLat, fromLon, toLat, toLon).copy(label = forceLabel ?: "Direct", straight = true))
     }
 
     private fun finalize(

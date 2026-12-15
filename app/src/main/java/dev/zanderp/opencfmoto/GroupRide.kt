@@ -43,6 +43,7 @@ object GroupRide {
     private const val UI_PREFS = "group_ride_ui"
     private const val KEY_NAME = "name"
     private const val PAUSED_CHECK_MS = 15_000L
+    private const val SPEED_KEPT_MS = 60_000L
     private const val AA_CARD_SHOW_MS = 4_000L
     private const val AA_CARD_NAMED = 2             // events named on one card; the rest are counted
 
@@ -504,6 +505,28 @@ object GroupRide {
 
     private val tick = Runnable { runTick() }
 
+    /** elapsedRealtime of the last good answer; 0 without one yet. */
+    @Volatile private var lastOkAt = 0L
+    private var silentTold = false
+    private fun isSilent() = lastOkAt > 0L && SystemClock.elapsedRealtime() - lastOkAt > GroupRideConfig.SILENT_AFTER_MS
+
+    /** The last speed the GPS gave (m/s) and when: a network position carries none. */
+    private var gpsSpeed = 0f
+    private var gpsSpeedAt = 0L
+
+    /** Speed of a fix in m/s. One without speed is not a rider standing still: the GPS's last one counts for a minute. */
+    private fun speedOf(l: Location): Float = when {
+        l.hasSpeed() -> l.speed
+        gpsSpeedAt > 0L && SystemClock.elapsedRealtime() - gpsSpeedAt < SPEED_KEPT_MS -> gpsSpeed
+        else -> 0f
+    }
+
+    /**
+     * How old a fix is, by the clock that cannot be wrong: with the phone's hour a few seconds off, every GPS fix (which
+     * brings the satellites' hour) was thrown away and the rider was invisible to the others without knowing it.
+     */
+    private fun ageMs(l: Location): Long = (SystemClock.elapsedRealtimeNanos() - l.elapsedRealtimeNanos) / 1_000_000L
+
     private fun resetLoop() {
         generation++
         failures = 0
@@ -513,6 +536,8 @@ object GroupRide {
         moving = false
         stillSince = 0L
         connected = false
+        lastOkAt = 0L
+        silentTold = false
         main.removeCallbacks(tick)
     }
 
@@ -541,14 +566,14 @@ object GroupRide {
         }
         if (paused) { paused = false; changed() }
         val loc = freshFix(ctx, now)
-        moving = loc != null && GroupRideLogic.isMoving(GroupRideLogic.speedKmh(loc.speed.toDouble()))
+        moving = loc != null && GroupRideLogic.isMoving(GroupRideLogic.speedKmh(speedOf(loc).toDouble()))
         // Still for a while: the GPS is asked less often (a stopped rider still posts a fresh position every 30 s).
         val nowE = SystemClock.elapsedRealtime()
         if (moving || stillSince == 0L) stillSince = nowE
         startGps(ctx, GroupKeepAlive.gpsIntervalMs(moving, nowE - stillSince))
         val body = GroupRideLogic.positionBody(
-            lat = loc?.latitude, lon = loc?.longitude, speedMps = loc?.takeIf { it.hasSpeed() }?.speed?.toDouble() ?: 0.0,
-            courseDegrees = loc?.takeIf { it.hasBearing() }?.bearing?.toDouble(), fixMs = loc?.time ?: now, skewMs = skewMs,
+            lat = loc?.latitude, lon = loc?.longitude, speedMps = loc?.let { speedOf(it).toDouble() } ?: 0.0,
+            courseDegrees = loc?.takeIf { it.hasBearing() }?.bearing?.toDouble(), fixMs = now - (loc?.let { ageMs(it).coerceAtLeast(0L) } ?: 0L), skewMs = skewMs,
         ).toString()
         val url = GroupRideLogic.url(base(), GroupCall.POS, s.code) ?: return
         val gen = generation
@@ -574,6 +599,7 @@ object GroupRide {
                     failures++; connected = false; issue = GroupIssue.NOT_REACHABLE
                 } else {
                     failures = 0; resynced = false; connected = true; issue = null
+                    lastOkAt = SystemClock.elapsedRealtime(); silentTold = false
                     pos.serverTsMs?.let { skewMs = GroupRideLogic.skewMs(it, midMs) }
                     members = pos.members
                     you = pos.you
@@ -610,12 +636,17 @@ object GroupRide {
                 // seconds. Only a second one in a row is told to the rider (test of 15 Dec 2026: "no connection
                 // with the group's server" came up on reopening the app, with everything working).
                 if (failures >= 2) { connected = false; issue = GroupRideLogic.issue(outcome) ?: GroupIssue.NOT_REACHABLE }
+                if (isSilent() && !silentTold) {
+                    silentTold = true
+                    LogBus.log("[GROUP] no answer for ${GroupRideConfig.SILENT_AFTER_MS / 1000} s: the others are shown without signal")
+                    appCtx?.let { sayOnDash(it, it.getString(R.string.grp_issue_not_reachable)) }
+                }
             }
         }
         if (res.status !in 200..299) LogBus.log("[GROUP] post answer ${res.status}, failures=$failures")
         extraWaitMs = extra
         changed()
-        schedule(GroupRideLogic.nextDelayMs(moving, failures, extra))
+        schedule(GroupRideLogic.nextDelayMs(moving, failures, extra, offline = res.status <= 0, chance = Math.random()))
     }
 
     // ---------------------------------------------------------------- location
@@ -628,6 +659,7 @@ object GroupRide {
             oldAgeMs = (l.elapsedRealtimeNanos - old.elapsedRealtimeNanos) / 1_000_000L,
         )
         if (takes) fix = l
+        if (l.hasSpeed()) { gpsSpeed = l.speed; gpsSpeedAt = SystemClock.elapsedRealtime() }
     }
 
     @SuppressLint("MissingPermission")
@@ -659,16 +691,16 @@ object GroupRide {
 
     /** The newest fix not older than 45 s (our own subscription, or what the trip recorder / the system last saw). */
     private fun freshFix(ctx: Context, now: Long): Location? {
-        val own = fix?.takeIf { GroupRideLogic.fixIsUsable(now - it.time) }
+        val own = fix?.takeIf { GroupRideLogic.fixIsUsable(ageMs(it)) }
         val other = if (own == null) RideExtras.lastLocation(ctx, GroupRideConfig.MAX_FIX_AGE_MS) else null
-        return own ?: other?.takeIf { GroupRideLogic.fixIsUsable(now - it.time) }
+        return own ?: other?.takeIf { GroupRideLogic.fixIsUsable(ageMs(it)) }
     }
 
     // ---------------------------------------------------------------- what the screens read
 
     /** Where I am for distances: the last good fix of this phone, else my own entry from the server. */
     fun myPosition(): Triple<Double, Double, Double?>? {
-        val f = fix?.takeIf { GroupRideLogic.fixIsUsable(System.currentTimeMillis() - it.time) }
+        val f = fix?.takeIf { GroupRideLogic.fixIsUsable(ageMs(it)) }
         if (f != null) {
             // Stopped, the last course ridden is kept: at a light the riders ahead are still ahead.
             if (f.hasBearing() && f.hasSpeed() && f.speed >= 1f) lastCourse = f.bearing.toDouble()
@@ -683,8 +715,9 @@ object GroupRide {
     /** The members as the phone lists them (you first, then nearest first). */
     fun infos(): List<GroupMemberInfo> {
         val place = myPosition()
+        val known = if (isSilent()) GroupRideLogic.silent(members, you.orEmpty()) else members
         return GroupRideLogic.infos(
-            members.filter { it.state != GroupMemberState.LEFT }, you.orEmpty(), place?.first, place?.second, place?.third,
+            known.filter { it.state != GroupMemberState.LEFT }, you.orEmpty(), place?.first, place?.second, place?.third,
             System.currentTimeMillis(), skewMs, coloursNow(),
         )
     }
@@ -784,13 +817,18 @@ object GroupRide {
     private fun showEvents(notices: List<GroupEvent>) {
         if (notices.isEmpty()) return
         val app = appCtx ?: return
-        val map = DashOnMap.host
-        if (map == null && ConnectionState.phase != Phase.STREAMING) return
+        if (!DashOnMap.live && ConnectionState.phase != Phase.STREAMING) return
         val summary = GroupEvents.summary(notices, AA_CARD_NAMED)
         val parts = summary.shown.map { eventText(app, it) }.toMutableList()
         if (summary.extra > 0) parts.add(app.getString(R.string.grp_evt_more, summary.extra))
         val text = parts.joinToString(" · ")
-        LogBus.log("[GROUP] notice on the dash: ${summary.shown.joinToString(",") { it.kind.name }}${if (map != null) " (map)" else ""}")
+        LogBus.log("[GROUP] notice on the dash: ${summary.shown.joinToString(",") { it.kind.name }}${if (DashOnMap.live) " (map)" else ""}")
+        sayOnDash(app, text)
+    }
+
+    private fun sayOnDash(app: Context, text: String) {
+        val map = DashOnMap.host
+        if (map == null && ConnectionState.phase != Phase.STREAMING) return
         if (map != null) { if (DashCards.enabled(app)) map.notice(text) } else DashCards.groupCard(app, text, AA_CARD_SHOW_MS)
     }
 

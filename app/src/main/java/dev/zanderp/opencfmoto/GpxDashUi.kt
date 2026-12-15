@@ -65,6 +65,9 @@ class GpxDashUi(
     private var lastNavigating = false
     /** The closest the map goes on the dash. */
     private val DASH_MAX_ZOOM = 16.6
+    private val REROUTE_WAIT_MS = 15_000L
+    private val REROUTE_WAIT_MAX_MS = 60_000L
+    private val THEME_LOOK_MS = 30_000L
     private var locationListener: LocationListener? = null
     private var locationManager: LocationManager? = null
     private var sensorManager: SensorManager? = null
@@ -125,6 +128,7 @@ class GpxDashUi(
         var lastSpeedFetchMs = 0L
         var offRouteSinceMs = 0L
         var lastAutoRerouteMs = 0L
+        var rerouteWaitMs = REROUTE_WAIT_MS
         val statusColorNormal = 0xFFC8D0D8.toInt()
         val statusColorOff = 0xFFFF8A80.toInt()
         /** Handlebar focus hint: "end" | "go" | "default" (filled after focus nav arms). */
@@ -182,8 +186,11 @@ class GpxDashUi(
             lLimit.text = if (units == MapUnits.IMPERIAL) context.getString(R.string.map_dash_limit_mph) else context.getString(R.string.map_dash_limit)
             root.findViewById<TextView>(R.id.gpx_chip_speed_unit)?.text = GpxNav.speedUnitLabel(units)
         }
+        var nightShown: Boolean? = null
         fun applyMapTheme() {
-            dashLocal.applyTheme(NightPrefs.isNightNow(context))
+            val night = NightPrefs.isNightNow(context)
+            nightShown = night
+            dashLocal.applyTheme(night)
             dashLocal.setBuildings3d(buildings3d)
         }
         fun refreshTitle() {
@@ -300,6 +307,14 @@ class GpxDashUi(
                 onResult = { route ->
                     main.post {
                         if (!isAlive() || released) return@post
+                        if (route.straight && reason == "recalc" && (liveNav?.totalM ?: 0.0) > 0.0) {
+                            // Off the route with no network: the road already drawn is worth more than a straight line
+                            // over the houses. Asked again later, each time less often.
+                            rerouteWaitMs = (rerouteWaitMs * 2).coerceAtMost(REROUTE_WAIT_MAX_MS)
+                            log("[GPX] no router answered: the route stays, next try in ${rerouteWaitMs / 1000} s")
+                            return@post
+                        }
+                        rerouteWaitMs = REROUTE_WAIT_MS
                         applyRoadRoute(route, dest.name)
                         navPeer?.let { GpxNavSync.routed(it, route) }
                         statusView.text =
@@ -1972,7 +1987,7 @@ class GpxDashUi(
                 main.post(lapTick)
                 statusView.text = context.getString(R.string.map_dash_lap_armed_status)
                 if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_lap_armed))
-                log("[LAP] armed at ${loc.latitude},${loc.longitude}")
+                log("[LAP] armed")
             }
         }
         if (GpxSession.pendingCircuit) {
@@ -2509,13 +2524,13 @@ class GpxDashUi(
                     if (prog.offTrackM > 80) {
                         if (offRouteSinceMs == 0L) offRouteSinceMs = now
                         val offForMs = now - offRouteSinceMs
-                        val cooledDown = now - lastAutoRerouteMs > 15_000L
+                        val cooledDown = now - lastAutoRerouteMs > rerouteWaitMs
                         if (offForMs > 8_000L && cooledDown && loc.hasAccuracy() && loc.accuracy < 60f &&
                             navPeer?.let { GpxNavSync.passive(it) } != true) {
                             lastAutoRerouteMs = now
                             offRouteSinceMs = 0L
                             log("[GPX] auto-reroute (off ${prog.offTrackM.toInt()}m for ${offForMs / 1000}s)")
-                            if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_rerouting))
+                            if (voiceOn && rerouteWaitMs == REROUTE_WAIT_MS) voiceLocal.speak(context.getString(R.string.map_dash_voice_rerouting))
                             requestOsrm(loc, "recalc")
                         }
                     } else {
@@ -2580,6 +2595,19 @@ class GpxDashUi(
             override fun onProviderEnabled(provider: String) {}
             override fun onProviderDisabled(provider: String) {}
         }
+        // Dusk on the road: the map on the dash used to keep the light it was opened with.
+        val themeTick = object : Runnable {
+            override fun run() {
+                if (released) return
+                main.postDelayed(this, THEME_LOOK_MS)
+                if (!isAlive()) return
+                if (NightPrefs.isNightNow(context) != nightShown) {
+                    log("[MAP] day/night changed: the map follows")
+                    applyMapTheme()
+                }
+            }
+        }
+        if (projected) main.postDelayed(themeTick, THEME_LOOK_MS)
         val reckonTick = object : Runnable {
             override fun run() {
                 if (released) return

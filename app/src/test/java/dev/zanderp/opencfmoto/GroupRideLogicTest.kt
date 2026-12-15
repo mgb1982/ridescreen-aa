@@ -486,6 +486,17 @@ class GroupRideLogicTest {
     }
 
     @Test fun nextDelayNeverGoesUnderThreeSecondsNorUnderTheBackoff() {
+        // No network at all: never more than 20 s moving, so that coming out of a tunnel I am back before "no signal".
+        assertEquals(20_000L, GroupRideLogic.nextDelayMs(moving = true, failures = 9, offline = true))
+        assertEquals(15_000L, GroupRideLogic.nextDelayMs(moving = true, failures = 9, offline = true, chance = 1.0))
+        assertEquals(30_000L, GroupRideLogic.nextDelayMs(moving = false, failures = 9, offline = true, chance = 1.0))
+        assertEquals(60_000L, GroupRideLogic.nextDelayMs(moving = true, failures = 9, offline = false, chance = 1.0))
+        // Nobody is known to be on the move once this phone has had no answer; I am still who I was.
+        val on = GroupMember("a", "A", 41.0, 2.0, null, null, null, GroupMemberState.MOVING)
+        assertEquals(
+            listOf(GroupMemberState.LOST, GroupMemberState.MOVING, GroupMemberState.LEFT),
+            GroupRideLogic.silent(listOf(on, on.copy(id = "me"), on.copy(id = "c", state = GroupMemberState.LEFT)), "me").map { it.state },
+        )
         assertEquals(10_000L, GroupRideLogic.nextDelayMs(moving = true, failures = 0))
         assertEquals(30_000L, GroupRideLogic.nextDelayMs(moving = false, failures = 0))
         assertEquals(20_000L, GroupRideLogic.nextDelayMs(moving = true, failures = 2))
