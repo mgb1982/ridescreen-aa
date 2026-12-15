@@ -72,7 +72,7 @@ h1 span { color: var(--accent); }
 .size { color: var(--muted); font-weight: 500; }
 
 /* night / day comparison: the day picture is laid over the night one and cut at --p */
-.cmp { position: relative; aspect-ratio: 800 / 416; background: #000; overflow: hidden; --p: 0%; touch-action: pan-y; cursor: zoom-in; }
+.cmp { position: relative; aspect-ratio: 800 / 416; background: #000; overflow: hidden; --p: 0%; touch-action: pan-y; cursor: ew-resize; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
 .cmp .d { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
 .cmp .bar { position: absolute; top: 0; bottom: 0; left: clamp(0px, var(--p), 100%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; }
@@ -82,7 +82,7 @@ h1 span { color: var(--accent); }
 .cmp .tag { position: absolute; top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; pointer-events: none; }
 .cmp .tn { right: 10px; } .cmp .td { left: 10px; opacity: 0; transition: opacity .15s; }
 .cmp.day .td { opacity: 1; } .cmp.full .tn { opacity: 0; }
-.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .cmp:focus-within .knob { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; pointer-events: none; white-space: nowrap; }
 
@@ -146,7 +146,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="vice-neon-noche.jpg" alt="Vice Neon, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="vice-neon-dia.jpg" alt="Vice Neon, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="vice-neon-dia.jpg" alt="Vice Neon, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Vice Neon: deslizar para ver el modo día">
 </div>
@@ -159,7 +159,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="costa-sunset-noche.jpg" alt="Costa Sunset, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="costa-sunset-dia.jpg" alt="Costa Sunset, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="costa-sunset-dia.jpg" alt="Costa Sunset, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Costa Sunset: deslizar para ver el modo día">
 </div>
@@ -172,7 +172,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="escuela-magia-noche.jpg" alt="Escuela de Magia, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="escuela-magia-dia.jpg" alt="Escuela de Magia, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="escuela-magia-dia.jpg" alt="Escuela de Magia, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Escuela de Magia: deslizar para ver el modo día">
 </div>
@@ -185,7 +185,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="mundo-bloques-noche.jpg" alt="Mundo de Bloques, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="mundo-bloques-dia.jpg" alt="Mundo de Bloques, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="mundo-bloques-dia.jpg" alt="Mundo de Bloques, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Mundo de Bloques: deslizar para ver el modo día">
 </div>
@@ -198,7 +198,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="casita-gatuna-noche.jpg" alt="Casita Gatuna, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="casita-gatuna-dia.jpg" alt="Casita Gatuna, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="casita-gatuna-dia.jpg" alt="Casita Gatuna, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Casita Gatuna: deslizar para ver el modo día">
 </div>
@@ -211,7 +211,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="original-noche.jpg" alt="Original, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="original-dia.jpg" alt="Original, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="original-dia.jpg" alt="Original, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Original: deslizar para ver el modo día">
 </div>
@@ -224,7 +224,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="1" data-ios="1">
 <div class="cmp">
 <img class="n" src="costa-sunset-mapa-noche.jpg" alt="Costa Sunset · Mapa, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="costa-sunset-mapa-dia.jpg" alt="Costa Sunset · Mapa, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="costa-sunset-mapa-dia.jpg" alt="Costa Sunset · Mapa, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Costa Sunset · Mapa: deslizar para ver el modo día">
 </div>
@@ -237,7 +237,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="1" data-ios="1">
 <div class="cmp">
 <img class="n" src="cabina-noche.jpg" alt="Cabina, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="cabina-dia.jpg" alt="Cabina, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="cabina-dia.jpg" alt="Cabina, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Cabina: deslizar para ver el modo día">
 </div>
@@ -250,7 +250,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="1" data-ios="1">
 <div class="cmp">
 <img class="n" src="carbono-gt-noche.jpg" alt="Carbono GT, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="carbono-gt-dia.jpg" alt="Carbono GT, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="carbono-gt-dia.jpg" alt="Carbono GT, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Carbono GT: deslizar para ver el modo día">
 </div>
@@ -263,7 +263,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="cartel-noche.jpg" alt="Cartel, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="cartel-dia.jpg" alt="Cartel, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="cartel-dia.jpg" alt="Cartel, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Cartel: deslizar para ver el modo día">
 </div>
@@ -276,7 +276,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="ciudad-noche.jpg" alt="Ciudad, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="ciudad-dia.jpg" alt="Ciudad, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="ciudad-dia.jpg" alt="Ciudad, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Ciudad: deslizar para ver el modo día">
 </div>
@@ -289,7 +289,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="comic-noche.jpg" alt="Cómic, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="comic-dia.jpg" alt="Cómic, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="comic-dia.jpg" alt="Cómic, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Cómic: deslizar para ver el modo día">
 </div>
@@ -302,7 +302,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="1" data-ios="1">
 <div class="cmp">
 <img class="n" src="cronografo-noche.jpg" alt="Cronógrafo, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="cronografo-dia.jpg" alt="Cronógrafo, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="cronografo-dia.jpg" alt="Cronógrafo, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Cronógrafo: deslizar para ver el modo día">
 </div>
@@ -315,7 +315,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="orbita-noche.jpg" alt="Órbita, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="orbita-dia.jpg" alt="Órbita, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="orbita-dia.jpg" alt="Órbita, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Órbita: deslizar para ver el modo día">
 </div>
@@ -328,7 +328,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="pulso-noche.jpg" alt="Pulso, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="pulso-dia.jpg" alt="Pulso, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="pulso-dia.jpg" alt="Pulso, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Pulso: deslizar para ver el modo día">
 </div>
@@ -341,7 +341,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="rally-raid-noche.jpg" alt="Rally Raid, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="rally-raid-dia.jpg" alt="Rally Raid, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="rally-raid-dia.jpg" alt="Rally Raid, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Rally Raid: deslizar para ver el modo día">
 </div>
@@ -354,7 +354,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="salidas-noche.jpg" alt="Salidas, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="salidas-dia.jpg" alt="Salidas, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="salidas-dia.jpg" alt="Salidas, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Salidas: deslizar para ver el modo día">
 </div>
@@ -367,7 +367,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="tinta-noche.jpg" alt="Tinta, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="tinta-dia.jpg" alt="Tinta, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="tinta-dia.jpg" alt="Tinta, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Tinta: deslizar para ver el modo día">
 </div>
@@ -380,7 +380,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="vatios-noche.jpg" alt="Vatios, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="vatios-dia.jpg" alt="Vatios, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="vatios-dia.jpg" alt="Vatios, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Vatios: deslizar para ver el modo día">
 </div>
@@ -393,7 +393,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="vitral-noche.jpg" alt="Vitral, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="vitral-dia.jpg" alt="Vitral, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="vitral-dia.jpg" alt="Vitral, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Vitral: deslizar para ver el modo día">
 </div>
@@ -406,7 +406,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="1" data-ios="1">
 <div class="cmp">
 <img class="n" src="zt-alternativa-noche.jpg" alt="ZT-Alternativa, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="zt-alternativa-dia.jpg" alt="ZT-Alternativa, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="zt-alternativa-dia.jpg" alt="ZT-Alternativa, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="ZT-Alternativa: deslizar para ver el modo día">
 </div>
@@ -419,7 +419,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="arcade-noche.jpg" alt="Arcade, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="arcade-dia.jpg" alt="Arcade, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="arcade-dia.jpg" alt="Arcade, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Arcade: deslizar para ver el modo día">
 </div>
@@ -432,7 +432,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="berlinetta-noche.jpg" alt="Berlinetta, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="berlinetta-dia.jpg" alt="Berlinetta, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="berlinetta-dia.jpg" alt="Berlinetta, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Berlinetta: deslizar para ver el modo día">
 </div>
@@ -445,7 +445,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="1" data-ios="1">
 <div class="cmp">
 <img class="n" src="carguero-noche.jpg" alt="Carguero, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="carguero-dia.jpg" alt="Carguero, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="carguero-dia.jpg" alt="Carguero, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Carguero: deslizar para ver el modo día">
 </div>
@@ -468,7 +468,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="caza-mfd-noche.jpg" alt="Caza MFD, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="caza-mfd-dia.jpg" alt="Caza MFD, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="caza-mfd-dia.jpg" alt="Caza MFD, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Caza MFD: deslizar para ver el modo día">
 </div>
@@ -481,7 +481,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="cinta-noche.jpg" alt="Cinta, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="cinta-dia.jpg" alt="Cinta, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="cinta-dia.jpg" alt="Cinta, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Cinta: deslizar para ver el modo día">
 </div>
@@ -494,7 +494,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="1" data-ios="1">
 <div class="cmp">
 <img class="n" src="distrito-neon-noche.jpg" alt="Distrito Neón, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="distrito-neon-dia.jpg" alt="Distrito Neón, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="distrito-neon-dia.jpg" alt="Distrito Neón, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Distrito Neón: deslizar para ver el modo día">
 </div>
@@ -507,7 +507,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="fluorescente-noche.jpg" alt="Fluorescente, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="fluorescente-dia.jpg" alt="Fluorescente, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="fluorescente-dia.jpg" alt="Fluorescente, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Fluorescente: deslizar para ver el modo día">
 </div>
@@ -520,7 +520,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="hornetverde-noche.jpg" alt="Cockpit caza verde, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="hornetverde-dia.jpg" alt="Cockpit caza verde, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="hornetverde-dia.jpg" alt="Cockpit caza verde, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Cockpit caza verde: deslizar para ver el modo día">
 </div>
@@ -533,7 +533,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="linea-noche.jpg" alt="Línea, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="linea-dia.jpg" alt="Línea, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="linea-dia.jpg" alt="Línea, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Línea: deslizar para ver el modo día">
 </div>
@@ -546,7 +546,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="lupa-noche.jpg" alt="Lupa, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="lupa-dia.jpg" alt="Lupa, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="lupa-dia.jpg" alt="Lupa, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Lupa: deslizar para ver el modo día">
 </div>
@@ -559,7 +559,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="magma-noche.jpg" alt="Magma, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="magma-dia.jpg" alt="Magma, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="magma-dia.jpg" alt="Magma, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Magma: deslizar para ver el modo día">
 </div>
@@ -582,7 +582,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="neon-noche.jpg" alt="Neón, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="neon-dia.jpg" alt="Neón, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="neon-dia.jpg" alt="Neón, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Neón: deslizar para ver el modo día">
 </div>
@@ -595,7 +595,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="nixie-noche.jpg" alt="Nixie, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="nixie-dia.jpg" alt="Nixie, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="nixie-dia.jpg" alt="Nixie, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Nixie: deslizar para ver el modo día">
 </div>
@@ -608,7 +608,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="1" data-ios="1">
 <div class="cmp">
 <img class="n" src="refugio-noche.jpg" alt="Refugio, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="refugio-dia.jpg" alt="Refugio, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="refugio-dia.jpg" alt="Refugio, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Refugio: deslizar para ver el modo día">
 </div>
@@ -621,7 +621,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="superbike-90-noche.jpg" alt="Superbike 90, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="superbike-90-dia.jpg" alt="Superbike 90, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="superbike-90-dia.jpg" alt="Superbike 90, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Superbike 90: deslizar para ver el modo día">
 </div>
@@ -634,7 +634,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="0" data-ios="1">
 <div class="cmp">
 <img class="n" src="vinilo-noche.jpg" alt="Vinilo, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="vinilo-dia.jpg" alt="Vinilo, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="vinilo-dia.jpg" alt="Vinilo, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Vinilo: deslizar para ver el modo día">
 </div>
@@ -647,7 +647,7 @@ dialog p { margin: 0; color: var(--muted); }
 <article class="pack" data-map="1" data-ios="1">
 <div class="cmp">
 <img class="n" src="visor-noche.jpg" alt="Visor, de noche" width="800" height="416" loading="lazy">
-<img class="d" src="visor-dia.jpg" alt="Visor, de día" width="800" height="416" loading="lazy">
+<img class="d" data-src="visor-dia.jpg" alt="Visor, de día" width="800" height="416">
 <span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Visor: deslizar para ver el modo día">
 </div>
@@ -681,27 +681,48 @@ dialog p { margin: 0; color: var(--muted); }
   // ── night/day comparison ──
   function wire(cmp) {
     const input = $('input', cmp);
-    const set = (v) => { cmp.style.setProperty('--p', v + '%'); cmp.classList.toggle('day', v > 12); cmp.classList.toggle('full', v > 88); };
-    input.addEventListener('input', () => { set(+input.value); $('.hint', cmp)?.remove(); });
-    // a tap (no drag) opens the big view; a drag moves the divider
+    if (!input) {                                               // a design with one mode only: a tap opens the big view
+      if (!cmp.closest('dialog')) cmp.addEventListener('click', () => open(cmp.closest('.pack')));
+      return;
+    }
+    const day = $('img.d', cmp);
+    const need = () => { if (day && !day.getAttribute('src') && day.dataset.src) day.src = day.dataset.src; };
+    const set = (v) => { v = Math.max(0, Math.min(100, v)); input.value = v; cmp.style.setProperty('--p', v + '%'); cmp.classList.toggle('day', v > 12); cmp.classList.toggle('full', v > 88); };
+    input.addEventListener('input', () => { need(); set(+input.value); $('.hint', cmp)?.remove(); });   // keyboard
+    // The picture itself is the handle: a sideways drag moves the divider, a tap opens the big view,
+    // an up/down drag scrolls the page (touch-action: pan-y leaves that one to the browser).
     let down = null;
-    cmp.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, v: +input.value, t: Date.now() }; });
-    cmp.addEventListener('pointerup', (e) => {
-      if (!down || cmp.closest('dialog')) { down = null; return; }
-      const still = Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7 && Date.now() - down.t < 500;
-      if (still) { input.value = down.v; set(down.v); open(cmp.closest('.pack')); }
-      down = null;
+    const at = (e) => { const r = cmp.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    cmp.addEventListener('pointerdown', (e) => { need(); down = { x: e.clientX, y: e.clientY, t: Date.now(), drag: false }; });
+    cmp.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (!down.drag && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { down.drag = true; try { cmp.setPointerCapture(e.pointerId); } catch (_) {} $('.hint', cmp)?.remove(); }
+      if (down.drag) { set(at(e)); e.preventDefault(); }
     });
+    const end = (e) => {
+      const d = down; down = null;
+      if (!d || d.drag || e.type !== 'pointerup' || cmp.closest('dialog')) return;
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 7 && Date.now() - d.t < 600) open(cmp.closest('.pack'));
+    };
+    cmp.addEventListener('pointerup', end); cmp.addEventListener('pointercancel', end);
     set(+input.value);
   }
+  // The day pictures are fetched a little before their card scrolls into view (a picture that is wholly clipped is
+  // not something every browser loads on its own).
+  const days = $$('.cmp img.d[data-src]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.src = en.target.dataset.src; io.unobserve(en.target); } }), { rootMargin: '800px 0px' });
+    days.forEach((d) => io.observe(d));
+  } else days.forEach((d) => (d.src = d.dataset.src));
   $$('.cmp').forEach(wire);
 
   // ── big view ──
   const dlg = $('#big');
   function open(card) {
     const c = $('.cmp', card).cloneNode(true);
-    $('.hint', c)?.remove(); $$('img', c).forEach((i) => i.removeAttribute('loading'));
-    $('input', c).value = 0; c.style.setProperty('--p', '0%'); c.className = 'cmp';
+    $('.hint', c)?.remove(); $$('img', c).forEach((i) => { i.removeAttribute('loading'); if (!i.getAttribute('src') && i.dataset.src) i.src = i.dataset.src; });
+    if ($('input', c)) $('input', c).value = 0; c.style.setProperty('--p', '0%'); c.className = 'cmp';
     for (const i of $$('img', c)) {                                 // the sharp picture, once it has arrived
       const big = new Image(); big.onload = () => (i.src = big.src); big.src = i.getAttribute('src').replace('.jpg', '-2x.jpg');
     }

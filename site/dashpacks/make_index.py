@@ -236,7 +236,8 @@ def card(p, first):
     out.append('<div class="cmp">')
     out.append('<img class="n" src="%s" alt="%s, de noche" width="800" height="416"%s>' % (p["preview"], esc(name), lazy))
     if has_day:
-        out.append('<img class="d" src="%s" alt="%s, de día" width="800" height="416"%s>' % (day, esc(name), lazy))
+        # Only the first card carries the day picture from the start: the page's script fetches the others as they come near.
+        out.append('<img class="d" %s="%s" alt="%s, de día" width="800" height="416">' % ("src" if first else "data-src", day, esc(name)))
         out.append('<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span>'
                    '<span class="knob">%s</span>' % ARROWS)
         out.append('<input type="range" min="0" max="100" value="0" aria-label="%s: deslizar para ver el modo día">' % esc(name))
