@@ -7,9 +7,7 @@
 //
 // Always answers 204 (never an error page): invalid input, other origins, bots and over-budget clients store nothing.
 // Stored: one counter per (UTC day, kind, key) in `web_stats`. No IP, no User-Agent, no identifier of any kind.
-// The only per-client state is the in-memory RateGuard counter (object named by a salted daily hash, as for group rides).
-
-import { GUARDS, sha } from "./grp/core.js";
+// The only per-client state is a short-lived counter in this isolate's memory (abuse limit), never written anywhere.
 
 export const ORIGIN = "https://ridescreen.app";
 const MAX_BODY = 300;
@@ -88,7 +86,7 @@ export async function handleWeb(request, env) {
     try { b = JSON.parse(raw); } catch { return done(); }
     const ev = parseEvent(b);
     if (!ev) return done();
-    if (await overBudget(env, request)) return done();
+    if (overBudget(env, request)) return done();
     await env.DB.prepare(SQL.count).bind(dayOf(now(env)), ev.kind, ev.key).run();
   } catch (e) {
     console.log("web", e && e.message); // never an error page for a counter
@@ -116,21 +114,30 @@ async function readCapped(request, max) {
   return new TextDecoder().decode(all);
 }
 
-// Per-client budget in the same in-memory RateGuard as group rides (client key = salted daily hash, never stored).
-// Fails open: a guard error must not lose counts nor produce an error.
-async function overBudget(env, request) {
-  const g = env.RATEGUARD;
-  if (!g) return false;
-  try {
-    const day = Math.floor(now(env) / 86_400_000);
-    const ip = request.headers.get("cf-connecting-ip") || "-";
-    const key = (await sha(`${env.GRP_SALT || "rs-grp-1"}|web|${day}|${ip}`)).slice(0, 24);
-    const stub = g.get(g.idFromName("rgw:" + key));
-    const r = await stub.fetch("https://grp.internal/take", { method: "POST", body: JSON.stringify({ kind: "web" }) });
-    return !!(await r.json()).blocked;
-  } catch (e) {
-    return false;
+// Abuse limits kept in this isolate's memory only: nothing is stored and no Durable Object is used (the group rides'
+// RateGuard has a daily request quota of its own that a flood of counter events must never spend). Approximate by
+// design: each isolate counts on its own, which is enough to stop one client or one flood from bloating the table.
+const BUDGET = { max: 120, windowMs: 10 * 60_000, perDay: 30_000, clients: 5_000 };
+let seen = new Map(); // client -> [window start ms, events in it]
+let total = { day: "", n: 0 };
+export function resetBudget() { seen = new Map(); total = { day: "", n: 0 }; } // tests
+
+function overBudget(env, request) {
+  const t = now(env);
+  const day = dayOf(t);
+  if (total.day !== day) total = { day, n: 0 };
+  if (total.n >= BUDGET.perDay) return true;
+  const ip = request.headers.get("cf-connecting-ip") || "-";
+  let c = seen.get(ip);
+  if (!c || t - c[0] >= BUDGET.windowMs) {
+    if (seen.size >= BUDGET.clients) seen = new Map(); // bounded memory: forget everybody rather than grow
+    c = [t, 0];
+    seen.set(ip, c);
   }
+  if (c[1] >= BUDGET.max) return true;
+  c[1]++;
+  total.n++;
+  return false;
 }
 
 export async function cleanupWeb(env) {

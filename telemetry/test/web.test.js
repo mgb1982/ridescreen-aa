@@ -3,7 +3,7 @@
 import worker from "../src/index.js";
 import { RateGuard } from "../src/grp/guard.js";
 import { FakeNamespace } from "./mock.js";
-import { SQL, normPath, dayOf } from "../src/web.js";
+import { SQL, normPath, dayOf, resetBudget } from "../src/web.js";
 
 export { SQL };
 const T0 = Date.UTC(2026, 11, 14, 10, 0, 0);
@@ -47,7 +47,7 @@ function mk(extra = {}) {
   const clock = { t: T0 };
   const env = { __now: () => clock.t, ...extra };
   env.DB = webDb();
-  env.RATEGUARD = new FakeNamespace(RateGuard, env);
+  resetBudget();
   const sent = [];
   async function post(body, { origin = "https://ridescreen.app", ua = UA, ip = "1.1.1.1", method = "POST", raw, headers = {} } = {}) {
     const h = { "cf-connecting-ip": ip, ...headers };

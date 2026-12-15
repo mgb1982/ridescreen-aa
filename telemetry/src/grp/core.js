@@ -219,7 +219,6 @@ export const isAlive = (meta, now) => !!meta && meta.endedAt == null && now < me
 export const GUARDS = {
   join: { max: 8, windowMs: 10 * 60_000 }, // failed joins (unknown code) per client
   create: { max: 6, windowMs: 60 * 60_000 }, // groups created per client
-  web: { max: 120, windowMs: 10 * 60_000 }, // website counter events per client (src/web.js)
 };
 
 /** ent = {start, n} or undefined. Returns {ent, blocked, retryMs}; `add` counts one more event. */
