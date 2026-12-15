@@ -411,7 +411,7 @@ object BikeWifiP2p {
                                 } else if (
                                     matched == null &&
                                     qr.ssid.isNotBlank() &&
-                                    d.deviceName.contains(qr.ssid, ignoreCase = true)
+                                    peerNameMatches(qr.ssid, d.deviceName)
                                 ) {
                                     matched = d
                                 }
@@ -451,6 +451,23 @@ object BikeWifiP2p {
     }
 
     /** Normalize `aa:bb:…` / `aabb…` to lowercase colon form; null if not 12 hex digits. */
+    /**
+     * Whether a Wi‑Fi Direct peer called [peer] is the dash a QR named [want]. A dash may announce
+     * itself under a shorter name than its QR carries (`qj_moto_P2P_4039` → `qj_moto_4039`), so
+     * besides one name holding the other, the same first word and the same last word (4+ characters)
+     * is a match.
+     */
+    internal fun peerNameMatches(want: String, peer: String?): Boolean {
+        val w = want.trim().lowercase()
+        val p = peer?.trim()?.lowercase().orEmpty()
+        if (w.isEmpty() || p.isEmpty()) return false
+        if (p.contains(w) || (p.length >= 6 && w.contains(p))) return true
+        val wt = w.split('_', '-', ' ').filter { it.isNotEmpty() }
+        val pt = p.split('_', '-', ' ').filter { it.isNotEmpty() }
+        if (wt.size < 2 || pt.size < 2) return false
+        return wt.first() == pt.first() && wt.last() == pt.last() && wt.last().length >= 4
+    }
+
     private fun normalizeMac(raw: String?): String? {
         if (raw.isNullOrBlank()) return null
         val hex = raw.filter { it.isDigit() || it in 'a'..'f' || it in 'A'..'F' }
