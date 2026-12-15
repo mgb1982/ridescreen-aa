@@ -412,6 +412,9 @@ class GpxDashUi(
         // when GPS course is unavailable, so the compass reacts to physically turning.
         var deviceHeading = 0f
         var haveDeviceHeading = false
+        // On the bike's dash the phone rides in a pocket or a bag, so where it points says nothing
+        // about where the bike points: there the last GPS course is kept while stopped or crawling.
+        var lastCourse: Float? = null
         var pendingPlace: MapPlace? = null
         var pendingRoute: OsrmRouter.Route? = null
         // Route options (Google/Waze-style alternatives) shown in the preview; index 0 = recommended.
@@ -1234,6 +1237,7 @@ class GpxDashUi(
             val moving = loc?.let { it.hasSpeed() && it.speed > 1.2f } ?: false
             return when {
                 loc != null && loc.hasBearing() && moving -> loc.bearing
+                projected -> lastCourse ?: lastMapBearing
                 haveDeviceHeading -> deviceHeading
                 else -> lastMapBearing
             }
@@ -1293,6 +1297,7 @@ class GpxDashUi(
                         // Off-road arrow follows the phone even while standing still.
                         onHeadingTick?.invoke()
                         if (moving) return // GPS course drives the map/needle while riding
+                        if (projected) return // a pocketed phone is no compass for the bike
                         if (headingUp) {
                             lastMapBearing = az
                             quickNorth.rotation = -az
@@ -2487,8 +2492,9 @@ class GpxDashUi(
                 }
                 val moving = loc.hasSpeed() && loc.speed > 1.2f
                 val brng = when {
-                    loc.hasBearing() && moving -> loc.bearing
-                    headingUp && haveDeviceHeading -> deviceHeading
+                    loc.hasBearing() && moving -> loc.bearing.also { lastCourse = it }
+                    projected && lastCourse != null -> lastCourse!!
+                    headingUp && haveDeviceHeading && !projected -> deviceHeading
                     prog != null -> prog.trackBearingDeg
                     dest != null -> GpxNav.bearingDeg(
                         loc.latitude, loc.longitude, dest.lat, dest.lon,

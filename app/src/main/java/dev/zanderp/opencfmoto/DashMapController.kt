@@ -270,8 +270,10 @@ class DashMapController(
         sizeMe()
         lastBearing = bearingDeg
         me.position = GeoPoint(lat, lon)
-        // Flat marker: rotation is relative to map north → arrow points along travel.
-        me.rotation = bearingDeg
+        // Flat marker: rotation is relative to map north, and osmdroid counts it anticlockwise
+        // (it draws at -rotation), so a compass bearing goes in negated. Given as it was, the arrow
+        // came out mirrored: right when riding north or south, backwards when riding east or west.
+        me.rotation = -bearingDeg
         map.invalidate()
     }
 
@@ -394,10 +396,10 @@ class DashMapController(
         me.position = GeoPoint(lat, lon)
         if (headingUp) {
             map.mapOrientation = -bearingDeg
-            me.rotation = bearingDeg // points up on screen while heading-up
+            me.rotation = -bearingDeg // points up on screen while heading-up
         } else {
             map.mapOrientation = 0f
-            me.rotation = bearingDeg // points along true travel on north-up map
+            me.rotation = -bearingDeg // points along true travel on north-up map
         }
         val lookAheadM = when {
             !moving -> 0.0
