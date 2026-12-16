@@ -29,6 +29,15 @@ class_name = "GroupRoom"
 name = "RATEGUARD"
 class_name = "RateGuard"
 
+# Voice trial (src/grp/voice.js): relays sound between the riders of a group, stores nothing.
+[[durable_objects.bindings]]
+name = "VOICE"
+class_name = "VoiceRoom"
+
 [[migrations]]
 tag = "v1-group-rides"
 new_sqlite_classes = ["GroupRoom", "RateGuard"]
+
+[[migrations]]
+tag = "v2-voice-trial"
+new_sqlite_classes = ["VoiceRoom"]

@@ -23,6 +23,8 @@ import { handleApple } from "./apple.js";
 // Durable Object classes (group rides) must be exported from the entry module.
 export { GroupRoom } from "./grp/room.js";
 export { RateGuard } from "./grp/guard.js";
+import { handleVoice } from "./grp/voice.js";
+export { VoiceRoom } from "./grp/voice.js";
 
 const TYPES = new Set(["ping", "crash", "error"]);
 const MAX_BODY = 64 * 1024;
@@ -56,6 +58,7 @@ export default {
       }
       if (request.method === "GET" && url.pathname === "/") return text("RideScreen AA telemetry: ok");
       if (request.method === "GET" && url.pathname === "/v1/export") return await handleExport(request, env, url);
+      if (url.pathname.startsWith("/v2/voice/")) return await handleVoice(request, env, url);
       if (url.pathname === "/v2/grp" || url.pathname.startsWith("/v2/grp/")) return await handleGrp(request, env, url);
       if (url.pathname.startsWith("/v1/live") || url.pathname.startsWith("/l/")) {
         const r = await handleLive(request, env, url);
