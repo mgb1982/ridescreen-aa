@@ -24,6 +24,11 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.path.join(HERE, "index.json")
 
+# Colours of each card: [day background, day ink, night background, night ink]. A pack without them gets the site's.
+with open(os.path.join(HERE, "colores.json"), encoding="utf-8") as _f:
+    COLOURS = json.load(_f)
+PLAIN = ["#CBD3C8", "#161D18", "#1A201C", "#D1A955"]
+
 # Texts of the web page (index.html, Spanish), used only the first time a pack appears.
 SEED = {
     "corona": {
@@ -232,7 +237,8 @@ def card(p, first):
     day = pid + "-dia.jpg"
     has_day = os.path.exists(os.path.join(HERE, day))
     lazy = "" if first else ' loading="lazy"'
-    out = ['<article class="pack" data-map="%d" data-ios="%d">' % (p["hasMap"], "ios" in p["platforms"])]
+    out = ['<article class="pack" data-map="%d" data-ios="%d" style="--df:%s;--di:%s;--nf:%s;--ni:%s">'
+           % ((p["hasMap"], "ios" in p["platforms"]) + tuple(COLOURS.get(pid, PLAIN)))]
     out.append('<div class="cmp">')
     out.append('<img class="n" src="%s" alt="%s, de noche" width="800" height="416"%s>' % (p["preview"], esc(name), lazy))
     if has_day:

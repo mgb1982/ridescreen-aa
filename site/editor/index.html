@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RideScreen · Editor de diseños</title>
 <meta name="description" content="Crea diseños de cuadro (.rsdash) para RideScreen AA: fondo propio, velocidad, revoluciones, barras y luces.">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="web.css?v=20261216">
 </head>
 <body>
 <header class="top">
   <button id="btn-back" class="icon" hidden aria-label="Back">←</button>
+  <a class="w-marca" href="../" aria-label="RideScreen"><img src="../img/icon.svg" alt="" width="34" height="34"></a>
   <input id="pack-name" class="name" maxlength="40" spellcheck="false" aria-label="Name">
+  <a class="w-galeria" href="../dashpacks/" id="w-galeria">Galería</a>
   <div class="seg" id="variant">
     <button data-v="night" class="on">Noche</button><button data-v="day">Día</button>
   </div>
@@ -59,5 +63,6 @@
 <script src="pack.js"></script>
 <script src="render.js"></script>
 <script src="editor.js"></script>
+<script src="web.js?v=20261216"></script>
 </body>
 </html>

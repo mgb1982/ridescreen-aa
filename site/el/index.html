@@ -1,9 +1,19 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" data-modo="dia" style="--kd:0.74;--km:0.81">
 <head>
 <meta charset="utf-8">
-<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});</script>
-
+<!-- Written by docs/web-home/build.py; do not edit by hand. -->
+<style>
+html,body{background:#4FC0EE}
+html[data-modo="noche"],html[data-modo="noche"] body{background:#25103D}
+html[data-modo="noche"]{--flood:#25103D;--ink:#FF8F6B}
+</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. A chosen language is remembered. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RideScreen AA · Android Auto ασύρματα στην οθόνη της Zontes</title>
 <meta name="description" content="Δωρεάν εφαρμογή χωρίς διαφημίσεις που φέρνει το ασύρματο Android Auto στην οθόνη της Zontes και άλλων μοτοσικλετών με EasyConn/Carbit. Πλοήγηση, μουσική, καύσιμα, διαδρομές, βίντεο και εφαρμογή ρολογιού.">
@@ -29,310 +39,163 @@
 <meta property="og:image" content="https://ridescreen.app/img/og.jpg">
 <meta property="og:locale" content="el_GR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#161D18">
+<meta name="theme-color" content="#25103D">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RideScreen AA",
- "operatingSystem":"Android 10+","applicationCategory":"TravelApplication",
- "description":"Android Auto inalámbrico en la pantalla de motos Zontes y otras con EasyConn/Carbit, con navegación, música y registro de rutas.",
- "url":"https://ridescreen.app/el/","downloadUrl":"https://github.com/mgb1982/ridescreen-aa/releases/latest",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["es","ca","en","it","el","ru","de","fr","pt","th"],
- "license":"https://www.gnu.org/licenses/agpl-3.0.html"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RideScreen AA", "operatingSystem": "Android 10+", "applicationCategory": "TravelApplication", "description": "Android Auto inalámbrico en la pantalla de motos Zontes y otras con EasyConn/Carbit, con navegación, música y registro de rutas.", "url": "https://ridescreen.app/el/", "downloadUrl": "https://github.com/mgb1982/ridescreen-aa/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"], "license": "https://www.gnu.org/licenses/agpl-3.0.html"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
-<style>
-/* Same palette and type as the guides (the app's own): forest green surfaces, brass accent. */
-:root {
-  --bg: #161D18; --surface: #212B24; --surface-2: #2A362E; --fg: #EEF2EA; --muted: #A9B5A6;
-  --accent: #D1A955; --accent-ink: #18211A; --line: #34423A;
-  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
-  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-    --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-  --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
-a { color: var(--accent); }
-img { max-width: 100%; height: auto; display: block; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 18px; }
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6.4vw, 62px); line-height: 1.02; letter-spacing: -.01em; }
-h1 span, h2 span { color: var(--accent); }
-h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: 1.08; }
-h3 { font-size: 19px; font-weight: 700; }
-.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-.muted { color: var(--muted); }
-
-/* top bar */
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 700; font-size: 18px; white-space: nowrap; flex-shrink: 0; }
-.brand img { width: 34px; height: 34px; border-radius: 50%; }
-.top nav { margin-left: auto; display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: flex-end; }
-.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
-.top nav a:hover { color: var(--fg); }
-
-/* hero */
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-block: 28px 56px; }
-.hero .lede { color: var(--muted); font-size: 19px; margin: 18px 0 26px; max-width: 54ch; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn.ghost { border: 2px solid var(--line); color: var(--fg); }
-.btn:hover { filter: brightness(1.06); }
-.facts { margin-top: 18px; font-size: 14px; color: var(--muted); }
-.facts.alt { margin-top: 6px; }
-.facts.alt a { color: var(--muted); text-decoration: underline; }
-.hero-media { position: relative; justify-self: center; width: min(360px, 100%); }
-.hero-media .video { border-radius: 26px; border: 3px solid var(--line); aspect-ratio: 9 / 16; object-fit: cover; width: 100%; }
-.hero-media .phone { position: absolute; width: 46%; left: -18%; bottom: -6%; border-radius: 20px; border: 3px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
-.badge { position: absolute; right: -10px; top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-
-/* sections */
-section { padding-block: 56px; border-top: 1px solid var(--line); }
-section > .eyebrow { display: block; margin-bottom: 6px; }
-.sub { color: var(--muted); max-width: 62ch; margin: 12px 0 0; }
-
-.bikes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
-.chip.main { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-.card .ic { font-size: 28px; line-height: 1; }
-.card h3 { margin-top: 12px; }
-.card p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
-.card .tag { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
-
-.shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-top: 26px; }
-.shots figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; }
-.shots img { border-radius: 18px; border: 2px solid var(--line); }
-.shots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
-
-.duo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; margin-top: 26px; align-items: center; }
-.duo .dash img { border-radius: 18px; border: 2px solid var(--line); }
-.duo .watch { display: flex; gap: 16px; justify-content: center; }
-.duo .watch img { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 0 6px #2b2b2b, 0 0 0 8px #555; }
-.caption { margin-top: 10px; color: var(--muted); font-size: 15px; text-align: center; }
-
-.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; padding: 0; list-style: none; }
-.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 20px 70px; position: relative; }
-.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--display); display: grid; place-items: center; }
-
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
-summary { cursor: pointer; font-weight: 700; }
-details p { margin: 10px 0 2px; color: var(--muted); }
-
-footer { border-top: 1px solid var(--line); padding-block: 34px 48px; color: var(--muted); font-size: 14px; }
-footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
-footer a { color: var(--fg); }
-
-@media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; gap: 34px; }
-  .hero-media { width: min(300px, 78%); margin-left: 14%; }
-  .duo { grid-template-columns: 1fr; }
-  .top nav { gap: 12px; }
-  .top nav .opt { display: none; }
-}
-.top nav a:has(.flag) { display: inline-flex; align-items: center; }
-.flag { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); display: block; }
-.top nav a:has(.flag):hover .flag { box-shadow: 0 0 0 2px var(--accent); }
-.thanks { margin: 6px 0 0 1.2em; padding: 0; color: var(--muted); columns: 2 220px; }
-.thanks li { margin: 2px 0; break-inside: avoid; }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;family=Inter+Tight:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../estilo.css?v=20261216">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen AA</a>
-    <nav>
-      <a href="#features" class="opt">Χαρακτηριστικά</a>
-      <a href="guide/">Οδηγός</a>
-      <a href="watch/" class="opt">Ρολόι</a>
-      <a href="https://github.com/mgb1982/ridescreen-aa" class="opt">GitHub</a>
-      <a href="../" lang="es" hreflang="es" title="Español" data-lang="es"><img class="flag" src="../img/flags/es.svg" alt="Español" width="24" height="16"></a>
-      <a href="../ca/" lang="ca" hreflang="ca" title="Català" data-lang="ca"><img class="flag" src="../img/flags/ca.svg" alt="Català" width="24" height="16"></a>
-      <a href="../en/" lang="en" hreflang="en" title="English" data-lang="en"><img class="flag" src="../img/flags/en.svg" alt="English" width="24" height="16"></a>
-      <a href="../it/" lang="it" hreflang="it" title="Italiano" data-lang="it"><img class="flag" src="../img/flags/it.svg" alt="Italiano" width="24" height="16"></a>
-      <a href="../ru/" lang="ru" hreflang="ru" title="Русский" data-lang="ru"><img class="flag" src="../img/flags/ru.svg" alt="Русский" width="24" height="16"></a>
-      <a href="../de/" lang="de" hreflang="de" title="Deutsch" data-lang="de"><img class="flag" src="../img/flags/de.svg" alt="Deutsch" width="24" height="16"></a>
-      <a href="../fr/" lang="fr" hreflang="fr" title="Français" data-lang="fr"><img class="flag" src="../img/flags/fr.svg" alt="Français" width="24" height="16"></a>
-      <a href="../pt/" lang="pt" hreflang="pt" title="Português" data-lang="pt"><img class="flag" src="../img/flags/pt.svg" alt="Português" width="24" height="16"></a>
-      <a href="../th/" lang="th" hreflang="th" title="ไทย" data-lang="th"><img class="flag" src="../img/flags/th.svg" alt="ไทย" width="24" height="16"></a>
-    </nav>
-  </header>
+<a class="salto" href="#apps">Μετάβαση στο περιεχόμενο</a>
 
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Για Zontes, Voge, CFMoto, Morini, QJ, Benelli και μοτοσικλέτες με οθόνη Carbit / EasyConnect</div>
-      <h1>Android Auto στην οθόνη σου. Και <span>όλη η μοτοσικλέτα σου</span>, επίσης.</h1>
-      <p class="lede">Google Maps, Waze, η μουσική και ο Βοηθός στην οθόνη της μοτοσικλέτας σου, χωρίς καλώδια. Και επιπλέον, μια εφαρμογή που μετατρέπει το κινητό σου σε πλήρη σύντροφο οδήγησης: στάθμευση, διαδρομές, ασφάλεια, ρολόι και πίνακα στα μέτρα σου.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/mgb1982/ridescreen-aa/releases/download/v2.5/RideScreen-AA-v2.5.apk" data-apk="phone">⬇️ Λήψη APK<span class="apk-meta"></span></a>
-        <a class="btn ghost" href="guide/">Οδηγός εγκατάστασης</a>
-      </div>
-      <p class="facts">Το κινητό σου, η μοτοσικλέτα σου, οι εφαρμογές σου — χωρίς περιορισμούς. Δωρεάν · χωρίς διαφημίσεις · ανοικτού κώδικα · Android 10 ή νεότερο</p>
-      <p class="facts alt">Άμεση λήψη της τελευταίας έκδοσης · <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">διαθέσιμη και στο GitHub</a> · <a href="https://github.com/mgb1982/ridescreen-aa/releases/tag/v2.5">τι νέο φέρνει η v2.5</a></p>
+<header class="hero" id="hero">
+  <div class="escena entra" id="escena">
+    <div class="top">
+      <a class="marca" href="#hero"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+      <nav aria-label="Κύριο μενού">
+        <a href="#apps">Android και iPhone</a>
+        <a href="#bikes">Η μοτοσικλέτα σου</a>
+        <a class="op" href="#screenshots">Dashboards</a>
+        <a class="op" href="guide/">Οδηγός</a>
+      </nav>
+      <details class="idioma"><summary>Ελληνικά</summary><div>
+        <a href="../" lang="es" hreflang="es" data-lang="es">Español</a>
+        <a href="../ca/" lang="ca" hreflang="ca" data-lang="ca">Català</a>
+        <a href="../en/" lang="en" hreflang="en" data-lang="en">English</a>
+        <a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a>
+        <a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a>
+        <a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a>
+        <a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a>
+        <a href="../pt/" lang="pt" hreflang="pt" data-lang="pt">Português</a>
+        <a href="../th/" lang="th" hreflang="th" data-lang="th">ไทย</a>
+      </div></details>
     </div>
-    <div class="hero-media">
-      <img class="video" src="../img/hero-video.webp" alt="Η οπτική του αναβάτη με Android Auto στην οθόνη και επικάλυψη ταχύτητας" width="720" height="1280">
-      <img class="phone" src="../img/el/inicio.webp" alt="Αρχική οθόνη RideScreen AA συνδεδεμένη με τη μοτοσικλέτα" width="540" height="1198" loading="lazy">
+
+    <h1><span><em>Η μηχανή</em> <em>σου έχει</em></span> <span><em>οθόνη.</em> <em>Δώσ’ της ζωή.</em></span></h1>
+
+    <div class="mesa">
+      <div>
+        <p class="lede">Το RideScreen βάζει τον χάρτη, την πλοήγηση και τη διαδρομή σου στην οθόνη της μοτοσικλέτας. Χωρίς καλώδια και με το κινητό στην τσέπη.</p>
+        <div class="cta" id="cta">
+          <a class="btn" data-apk href="https://github.com/mgb1982/ridescreen-aa/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg><span><span class="largo">Λήψη για </span>Android<small>Δωρεάν</small></span></a>
+          <a class="insignia" data-ios href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-en.svg" width="162" height="54" alt="Λήψη από το App Store"></a>
+        </div>
+      </div>
+      <div class="cuadro">
+        <div class="bisel"><img id="cara" src="../img/hero/costa-sunset-mapa-dia.webp" width="1600" height="832" decoding="sync" fetchpriority="high" alt="Οθόνη μοτοσικλέτας με το dashboard Costa Sunset · Mapa, μέρα, στα 87 km/h"></div>
+        <div class="mando">
+          <button class="nombre" type="button" title="Επόμενο dashboard"><span id="nombre">Costa Sunset · Mapa</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l8 7-8 7-1.6-1.8L11.6 10 5.4 4.8z"/></svg></button>
+          <div class="fichas" id="fichas" role="group" aria-label="Dashboard της οθόνης"></div>
+          <button class="icono" id="pausa" type="button" aria-label="Παύση της εναλλαγής dashboards"><svg viewBox="0 0 20 20" aria-hidden="true"><path d=""/></svg></button>
+          <div class="modo" id="modo" role="group" aria-label="Φωτισμός της οθόνης"><button type="button" data-m="dia">Μέρα</button><button type="button" data-m="noche">Νύχτα</button></div>
+        </div>
+      </div>
     </div>
   </div>
+</header>
 
-  <section id="bikes">
-    <span class="eyebrow">Συμβατότητα</span>
-    <h2>Θα λειτουργήσει στη <span>μοτοσικλέτα μου</span>;</h2>
-    <p class="sub">Αν η οθόνη της μοτοσικλέτας σου εμφανίζει <b>κωδικό QR</b> για σύνδεση με το τηλέφωνο (MotoPlay / EasyConnect), είναι πολύ πιθανό να λειτουργήσει. Η εφαρμογή δοκιμάζεται καθημερινά σε Zontes 125X και βασίζεται στο OpenCfMoto, το οποίο λειτουργεί με πολλές μάρκες που χρησιμοποιούν την ίδια οθόνη.</p>
-    <div class="bikes">
-      <span class="chip main">Zontes 125X</span><span class="chip main">Zontes 125M</span><span class="chip main">Zontes 125V</span><span class="chip main">Zontes 150X</span><span class="chip main">Zontes 150V</span><span class="chip main">Zontes 125D</span><span class="chip main">Zontes 125E</span><span class="chip main">Zontes 368 (G / K / E)</span><span class="chip main">Zontes 703F</span><span class="chip main">Zontes 703T</span><span class="chip main">Zontes 703RR</span><span class="chip main">Zontes T350X</span><span class="chip main">Zontes 350E</span><span class="chip main">Zontes 350D</span><span class="chip main">Voge 800</span>
-      <span class="chip">CFMoto</span><span class="chip">Voge</span><span class="chip">Moto Morini</span><span class="chip">QJ Motor</span><span class="chip">Benelli</span><span class="chip">Morbidelli</span><span class="chip">Rieju</span><span class="chip">GPX DZ2</span>
-      <p class="muted" style="margin-top:14px;flex-basis:100%">Zontes 350D, 350E και T350X: λειτουργούν από το RideScreen AA 2.4, που περιλαμβάνει τις διορθώσεις σύνδεσης. GPX DZ2: αναφέρεται ως λειτουργική από έναν χρήστη στην Ταϊλάνδη (Νοέμβριος 2026)· ελήφθη log σύνδεσης (14 Νοεμβρίου): η προβολή και η αυτόματη σύνδεση λειτουργούν· η αφή δεν έχει επιβεβαιωθεί.</p>
-
-    <div class="bike-photos" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:18px">
-      <figure style="margin:0;max-width:240px"><img src="../img/moto-703rr-cuadro.webp" alt="Android Auto στην οθόνη Zontes 703RR" width="900" height="1200" loading="lazy" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Zontes 703RR · RideScreen AA 2.3</figcaption></figure>
-      <figure style="margin:0;max-width:240px"><img src="../img/moto-703rr-vista.webp" alt="Google Maps στην οθόνη Zontes 703RR" width="900" height="1200" loading="lazy" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Zontes 703RR · RideScreen AA 2.3</figcaption></figure>
-    </div>
+<main>
+  <section class="sec" id="apps">
+    <h2>Δύο εφαρμογές, ανάλογα με το κινητό σου.</h2>
+    <p class="sub">Και οι δύο συνδέονται μέσω του Wi‑Fi της ίδιας της μοτοσικλέτας. Αυτό που αλλάζει είναι τι αφήνει κάθε σύστημα να μπει στην οθόνη.</p>
+    <div class="apps">
+      <article class="app">
+        <div class="foto"><img src="../img/moto-703rr-cuadro.webp" width="900" height="1200" loading="lazy" style="object-position:50% 62%" alt="Zontes 703RR παρκαρισμένη, με το Google Maps στην οθόνη της"></div>
+        <div class="txt">
+          <h3>Android: Android Auto, στην οθόνη</h3>
+          <dl>
+            <dt>Τι βλέπεις</dt><dd>Google Maps, Waze, η μουσική σου και ο Βοηθός. Ή ένα δικό μας dashboard με τα δεδομένα σου.</dd>
+            <dt>Τιμή</dt><dd>Δωρεάν, χωρίς διαφημίσεις και ανοικτού κώδικα.</dd>
+            <dt>Τι χρειάζεσαι</dt><dd>Android 10 ή νεότερο. Κατεβαίνει από εδώ, όχι από το Google Play.</dd>
+          </dl>
+          <div class="acc"><a class="btn" data-apk href="https://github.com/mgb1982/ridescreen-aa/releases/latest"><span>Λήψη APK<small class="apk-meta">Τελευταία έκδοση</small></span></a><a href="guide/">Οδηγός εγκατάστασης</a></div>
+        </div>
+      </article>
+      <article class="app">
+        <div class="foto movil"><img src="../img/ios/en-app-home.webp" width="390" height="844" loading="lazy" alt="Αρχική οθόνη του RideScreen στο iPhone, με την προβολή της οθόνης της μοτοσικλέτας"></div>
+        <div class="txt">
+          <h3>iPhone: ο δικός μας χάρτης, με το κινητό κλειδωμένο</h3>
+          <dl>
+            <dt>Τι βλέπεις</dt><dd>Χάρτες της Apple, πλοήγηση με λωρίδες, ειδοποιήσεις για radar και τα δεδομένα σου. Waze και Google Maps όχι: το iOS δεν το επιτρέπει.</dd>
+            <dt>Τιμή</dt><dd>Ο έλεγχος αν δουλεύει με τη μοτοσικλέτα σου είναι δωρεάν. Η πλήρης ξεκλείδωση, 4,99 € με μία μόνο πληρωμή.</dd>
+            <dt>Τι χρειάζεσαι</dt><dd>iOS 16 ή νεότερο.</dd>
+          </dl>
+          <div class="acc"><a class="insignia" data-ios href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-en.svg" width="162" height="54" alt="Λήψη από το App Store"></a><a href="../en/ios/">Όλα για το iPhone</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="whats-new">
-    <span class="eyebrow">Τι νέο υπάρχει</span>
-    <h2>Τι νέο φέρνει η <span>v2.5</span></h2>
-    <p class="sub">Dashboards στο δικό σου στιλ, διαδρομές με περισσότερα δεδομένα και ένα πληρέστερο ρολόι. Δωρεάν, όπως πάντα.</p>
-    <div class="grid"><div class="card"><div class="ic">📊</div><h3>Dashboard στο δικό σου στιλ</h3><p>9 νέα σχέδια (LED, Αναλογικό, VFD, Minimal, Καμπίνα, Clean, Pit, Classic και Focus) δίπλα στα Sport, Racing και Touring, μέρα και νύχτα. Χρώμα έμφασης και η δική σου φωτογραφία φόντου, με ένα πέπλο ώστε τα νούμερα να διαβάζονται στον ήλιο. Η κόκκινη ζώνη παραμένει κόκκινη.</p><span class="tag">Νέο στην 2.5</span></div><div class="card"><div class="ic">🏍️</div><h3>Διαδρομές με περισσότερα δεδομένα</h3><p>Η διαδρομή καταγράφεται ακόμη κι αν το κινητό είναι στην τσέπη (ζητά την τοποθεσία «συνεχώς» μία μόνο φορά, και μπορείς να αρνηθείς). Κλίση, δυνάμεις G και ο παλμός σου στα dashboards και στα βίντεο, με βαθμονόμηση της κλίσης.</p><span class="tag">Νέο στην 2.5</span></div><div class="card"><div class="ic">⌚</div><h3>Πληρέστερο ρολόι</h3><p>Κλείδωσε τη μοτοσικλέτα από το ρολόι με διπλό άγγιγμα: μόνο κλείδωμα, και απορρίπτεται αν η μοτοσικλέτα κινείται. Συνεχής παλμός κατά τη διαδρομή, με τη θέση του ρολογιού σβηστή. Και ενημέρωσε την εφαρμογή του ρολογιού από το κινητό.</p><span class="tag">Νέο στην 2.5</span></div><div class="card"><div class="ic">⏱️</div><h3>Χρονόμετρο 0–60 και 0–100</h3><p>Μέτρησε την επιτάχυνσή σου από 0 σε 60 ή από 0 σε 100 km/h, με αντίστροφη μέτρηση 3-2-1 στον πίνακα.</p><span class="tag">Νέο στην 2.5</span></div><div class="card"><div class="ic">⛽</div><h3>Βενζινάδικα, με τον δικό σου πλοηγό</h3><p>Αν έχεις Waze και Google Maps, διαλέγεις με ποιον θα πλοηγηθείς μέχρι κάθε βενζινάδικο.</p><span class="tag">Νέο στην 2.5</span></div><div class="card"><div class="ic">🏠</div><h3>Νέα μενού και πίνακας εκτός σύνδεσης</h3><p>Καρτέλες Αρχική, Διαδρομές, Μοτοσικλέτα και Ρυθμίσεις. Με τη μοτοσικλέτα σβηστή βλέπεις την προεπισκόπηση του πίνακα (κάθετα και οριζόντια) και μπορείς να συνδεθείς από εκεί. Η εφαρμογή είναι σε 18 γλώσσες.</p><span class="tag">Νέο στην 2.5</span></div></div>
-    <div class="shots"><figure><img src="../img/el/inicio.webp" alt="Αρχική με το κλειδί" width="540" height="1198" loading="lazy"><figcaption>Αρχική με το κλειδί</figcaption></figure><figure><img src="../img/el/llave.webp" alt="Κλείδωμα και ξεκλείδωμα" width="540" height="1198" loading="lazy"><figcaption>Κλείδωμα και ξεκλείδωμα</figcaption></figure><figure><img src="../img/el/widget-controles.webp" alt="Widget «Χειριστήρια μοτοσικλέτας»" width="540" height="1198" loading="lazy"><figcaption>Widget «Χειριστήρια μοτοσικλέτας»</figcaption></figure><figure><img src="../img/el/obd.webp" alt="Αναγνώστης OBD" width="540" height="1198" loading="lazy"><figcaption>Αναγνώστης OBD</figcaption></figure><figure><img src="../img/el/dashboard-estilo.webp" alt="Στυλ του dashboard" width="540" height="1198" loading="lazy"><figcaption>Στυλ του dashboard</figcaption></figure><figure><img src="../img/el/dashboard-escala.webp" alt="Κλίμακα οργάνων" width="540" height="1198" loading="lazy"><figcaption>Κλίμακα οργάνων</figcaption></figure><figure><img src="../img/el/viaje-obd.webp" alt="Διαδρομή με δεδομένα OBD" width="540" height="1198" loading="lazy"><figcaption>Διαδρομή με δεδομένα OBD</figcaption></figure><figure><img src="../img/el/pulso.webp" alt="Παλμοί από το ρολόι" width="540" height="1198" loading="lazy"><figcaption>Παλμοί από το ρολόι</figcaption></figure><figure style="flex:0 0 320px;align-self:flex-start"><img src="../img/dashboard-cuadro-1.webp" alt="Dashboard στον πίνακα οργάνων · Racing · Zontes 125X" width="890" height="695" loading="lazy"><figcaption>Dashboard στον πίνακα οργάνων · Racing</figcaption></figure><figure style="flex:0 0 320px;align-self:flex-start"><img src="../img/dashboard-cuadro-2.webp" alt="Dashboard στον πίνακα οργάνων · Touring · Zontes 125X" width="890" height="695" loading="lazy"><figcaption>Dashboard στον πίνακα οργάνων · Touring</figcaption></figure></div>
-    <h3 style="margin-top:28px">❤️ Ευχαριστούμε</h3><p class="muted" style="margin-top:14px">Η RideScreen AA βασίζεται στο <a href="https://github.com/zanderp/open-cfmoto">OpenCfMoto</a> του Alexandru (zanderp).</p><p class="muted" style="margin-top:14px"><b>Ιδιαίτερες ευχαριστίες για την 2.5:</b></p><ul class="thanks"><li>Melo — για τον δανεισμό του iPhone για τις δοκιμές iOS</li><li>Luis Gil, για τις καθημερινές του δοκιμές, τις ιδέες του για τα μενού και τη βοήθειά του με τον αναγνώστη OBD</li><li>Ricky, για τις καταγραφές της 350E και της 350D</li><li>Inky en Moto, για τις καταγραφές με τις οποίες η T350X άρχισε να λειτουργεί και για το βίντεό του για την εφαρμογή (<a href="https://youtube.com/@inkyenmoto">youtube.com/@inkyenmoto</a>)</li><li>Σε όλους τους testers των δοκιμαστικών εκδόσεων της 2.4 και της 2.5</li></ul><p class="muted" style="margin-top:14px"><b>Υποστηρικτές στο Ko-fi — ευχαριστούμε!</b></p><ul class="thanks"><li>Francisco Javier S.</li><li>José Antonio R.</li><li>Raul</li><li>Luis Gil</li><li>INKY</li><li>Juanma M.</li><li>Alfonsomicra</li><li>Isra</li><li>Dionisios S.</li><li>José Manuel</li><li>Karsten</li><li>Francesc Xavier M.</li><li>Jon</li><li>Alberto</li><li>Ανώνυμοι υποστηρικτές</li></ul>
+  <section class="sec" id="bikes">
+    <h2>Θα δουλέψει με τη μοτοσικλέτα μου;</h2>
+    <p class="sub">Αν η οθόνη δείχνει κωδικό QR για σύνδεση του κινητού (MotoPlay, EasyConnect ή Carbit), πολύ πιθανό να δουλέψει.</p>
+    <label class="busca"><span class="oculto">Βρες τη μοτοσικλέτα σου</span><input id="q" type="search" placeholder="Γράψε το μοντέλο" autocomplete="off" spellcheck="false" aria-describedby="dice"></label>
+    <p class="dice" id="dice" role="status"></p>
+    <ul class="lista" id="lista"></ul>
   </section>
 
-  <section id="features">
-    <span class="eyebrow">Τι προσφέρει</span>
-    <h2>Πολύ περισσότερα από <span>Android Auto</span></h2>
-    <p class="sub">Μια εφαρμογή που μετατρέπει το κινητό σου σε πλήρη σύντροφο οδήγησης: στάθμευση, διαδρομές, ασφάλεια, ρολόι και πίνακα στα μέτρα σου.</p>
-    <div class="grid">
-      <div class="card"><div class="ic">🔌</div><h3>Αυτόματη σύνδεση</h3><p>Βάλε μπροστά τη μοτοσικλέτα και το Android Auto εμφανίζεται στην οθόνη, με το τηλέφωνο στην τσέπη σου.</p></div>
-      <div class="card"><div class="ic">🎙️</div><h3>«Ok Google»</h3><p>Μίλησε στον Βοηθό μέσω του intercom, του ρολογιού ή των γυαλιών σου.</p></div>
-      <div class="card"><div class="ic">📲</div><h3>Widget «Σύνδεση»</h3><p>Ένα πάτημα στην αρχική οθόνη συνδέει την εφαρμογή με τη μοτοσικλέτα, με τη φωτογραφία από το Γκαράζ σου.</p><span class="tag">Νέο στην έκδοση 2.3</span></div>
-      <div class="card"><div class="ic">👥</div><h3>Λειτουργία συνεπιβάτη</h3><p>Ο συνεπιβάτης επιλέγει προορισμό και μουσική και χειρίζεται το Android Auto από το δικό του τηλέφωνο.</p><span class="tag">Νέο στην έκδοση 2.3</span></div>
-      <div class="card"><div class="ic">🎮</div><h3>Ένταση με ενδοεπικοινωνία</h3><p>Με το «Τα κουμπιά του τιμονιού ελέγχουν το Android Auto», μπορείς τώρα να κρατήσεις τα ▲/▼ για την ένταση.</p><span class="tag">Νέο στην 2.4</span></div>
-    </div>
-    <h3 style="margin-top:30px">Η μοτοσικλέτα σου</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">📸</div><h3>Πού πάρκαρα</h3><p>Αποθήκευσε το σημείο και μια φωτογραφία· η πυξίδα του ρολογιού σε οδηγεί πίσω στη μοτοσικλέτα.</p></div>
-      <div class="card"><div class="ic">⛽</div><h3>Φθηνότερα καύσιμα</h3><p>Επίσημη τιμή της βενζίνης 95 κοντά σου, και το Waze ή οι Χάρτες Google σε οδηγούν εκεί. Μόνο στην Ισπανία.</p><span class="tag">Νέο στην 2.5</span></div>
-      <div class="card"><div class="ic">🔧</div><h3>Συντήρηση</h3><p>Λάδι, ιμάντας, τεχνικός έλεγχος και άλλα, με υπενθύμιση όταν έρθει η ώρα και καταγραφή της πραγματικής κατανάλωσης.</p></div>
-      <div class="card"><div class="ic">🔑</div><h3>Το κλειδί, στο κινητό</h3><p>Ξεκλείδωμα, κλείδωμα και άνοιγμα σέλας ή τάπας ρεζερβουάρ από την εφαρμογή, πάντα με επιβεβαίωση.</p><span class="tag">Νέο στην 2.4</span></div>
-    </div>
-    <h3 style="margin-top:30px">Οι διαδρομές σου</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">🏍️</div><h3>Οι διαδρομές σου</h3><p>Κάθε βόλτα αποθηκεύεται μόνη της, ακόμη κι αν το κινητό είναι στην τσέπη: διαδρομή ανά ταχύτητα, χάρτης θερμότητας, ρεκόρ και τρόπαια.</p><span class="tag">Νέο στην 2.5</span></div>
-      <div class="card"><div class="ic">🎬</div><h3>Βίντεο διαδρομής</h3><p>Συνδύασε τα κλιπ σου (Ray-Ban Meta, action camera, τηλέφωνο) με χάρτη, ταχύτητα και ώρα πάνω στο βίντεο.</p></div>
-      <div class="card"><div class="ic">🚦</div><h3>Τα φανάρια σου</h3><p>Δες πού σταματάς συχνότερα, πόσο περιμένεις και ποια διαδρομή είναι πραγματικά πιο γρήγορη.</p></div>
-      <div class="card"><div class="ic">🛟</div><h3>Ασφαλής αποθήκευση διαδρομών</h3><p>Η διαδρομή αποθηκεύεται κάθε 30 δευτερόλεπτα ακόμη κι αν κλείσει η εφαρμογή. Μπορείς επίσης να εισαγάγεις διαδρομές GPX.</p><span class="tag">Νέο στην έκδοση 2.3</span></div>
-      <div class="card"><div class="ic">📈</div><h3>Βίντεο με κλίση, G και παλμό</h3><p>Η κλίση σου, οι δυνάμεις G και ο παλμός σου στο βίντεο της διαδρομής, με τελική σύνοψη των μέγιστων τιμών σου.</p><span class="tag">Νέο στην 2.5</span></div>
-      <div class="card"><div class="ic">🏍️</div><h3>Διαδρομές με δεδομένα OBD</h3><p>Αναπαραγωγή και βίντεο της διαδρομής με γκάζι και στροφές, και συγχώνευση διαδρομών (αναιρείται).</p><span class="tag">Νέο στην 2.4</span></div>
-    </div>
-    <h3 style="margin-top:30px">Ασφάλεια</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">🆘</div><h3>Ανίχνευση πτώσης</h3><p>Συναγερμός στο τηλέφωνο και στο ρολόι και, αν δεν απαντήσεις, SMS με την τοποθεσία σου.</p><span class="tag">Πειραματική λειτουργία</span></div>
-    </div>
-    <h3 style="margin-top:30px">Ρολόι Wear OS</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">⌚</div><h3>Στον καρπό σου</h3><p>Επόμενη στροφή, πυξίδα προς την παρκαρισμένη μοτοσικλέτα και D-pad για το Android Auto, με τον συναγερμό πτώσης.</p></div>
-    </div>
-    <h3 style="margin-top:30px">Πίνακας στα μέτρα σου</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">📱</div><h3>Dashboards χωρίς OBD</h3><p>Χωρίς προσαρμογέα: κάρτες με δεδομένα του κινητού (ώρα, διαδρομή, υψόμετρο, μπαταρία…) και αναλογικό ρολόι σε Classic και Sport.</p><span class="tag">Νέο στην 2.5</span></div>
-      <div class="card"><div class="ic">🔌</div><h3>Αναγνώστης OBD</h3><p>Με αντάπτορα ELM327 Bluetooth, <b>μόνο ανάγνωση</b>: διαθέσιμα δεδομένα, κωδικοί βλαβών και ζωντανά στροφές, ταχύτητα, θερμοκρασία και γκάζι. Και συνεχής ανάγνωση κατά την προβολή: το «κινητήρας σε λειτουργία» προκύπτει πλέον από τις πραγματικές στροφές.</p><span class="tag">Νέο στην 2.4</span></div>
-      <div class="card"><div class="ic">🎯</div><h3>Εικόνα προσαρμοσμένη στην οθόνη</h3><p>Προσάρμοσε την εικόνα στην οθόνη με τα βέλη και δες αμέσως το αποτέλεσμα στη μοτοσικλέτα.</p></div>
-      <div class="card"><div class="ic">🎬</div><h3>Στον πίνακα και στο παρκάρισμα</h3><p>Καλωσόρισμα στην αρχή της προβολής, αποχαιρετισμός με τη σύνοψη της ημέρας και ειδοποίηση βροχής όταν παρκάρεις, για τις επόμενες ώρες εκεί που άφησες τη μοτοσικλέτα.</p><span class="tag">Νέο στην 2.4</span></div>
-      <div class="card"><div class="ic">⏱️</div><h3>Χρονόμετρο 0–60 και 0–100</h3><p>Μέτρησε την επιτάχυνσή σου από 0 σε 60 ή από 0 σε 100 km/h, με αντίστροφη μέτρηση στον πίνακα.</p><span class="tag">Νέο στην 2.5</span></div>
+  <section class="sec" id="features">
+    <h2>Πριν, κατά τη διάρκεια και μετά τη διαδρομή.</h2>
+    <p class="sub">Όλα αυτά υπάρχουν και στις δύο εφαρμογές. Οι οθόνες είναι από την εφαρμογή Android.</p>
+    <div class="ruta" tabindex="0" role="group" aria-label="Μια διαδρομή με το RideScreen">
+      <article><figure><img src="../img/el/llave.webp" width="540" height="1199" loading="lazy" alt="Μενού για ξεκλείδωμα, κλείδωμα και άνοιγμα του ρεζερβουάρ ή της σέλας"></figure>
+        <h3>Ανοίγεις από το κινητό</h3><p>Ξεκλειδώνει τη μοτοσικλέτα, τη σέλα ή το ρεζερβουάρ, αν η μοτοσικλέτα σου έχει σύστημα keyless.</p></article>
+      <article><figure><video id="clip" src="../img/noche.mp4" poster="../img/noche.webp" width="608" height="1080" muted loop playsinline preload="none" aria-label="Πραγματικό βίντεο νυχτερινής οδήγησης με dashboard του RideScreen στην οθόνη"></video></figure>
+        <h3>Οδηγείς με όλα στην οθόνη</h3><p>Γυρισμένο στον δρόμο με Zontes 125X. Η διαδρομή αποθηκεύεται ακόμη κι αν το κινητό είναι στην τσέπη.</p></article>
+      <article><figure><img src="../img/el/gasolineras.webp" width="540" height="1199" loading="lazy" alt="Λίστα με κοντινά πρατήρια και τις τιμές τους"></figure>
+        <h3>Ανεφοδιάζεσαι εκεί που είναι φθηνότερα</h3><p>Επίσημη τιμή των κοντινών πρατηρίων, μόνο στην Ισπανία. Και όταν παρκάρεις, αποθηκεύει το σημείο.</p></article>
+      <article><figure><img src="../img/el/viaje.webp" width="540" height="1199" loading="lazy" alt="Χάρτης διαδρομής με τη διαδρομή χρωματισμένη ανάλογα με την ταχύτητα"></figure>
+        <h3>Ξαναβλέπεις τη διαδρομή</h3><p>Η διαδρομή χρωματισμένη ανά ταχύτητα, τα ρεκόρ σου και ένα βίντεο με τα κλιπ σου και τον χάρτη από πάνω.</p></article>
     </div>
   </section>
 
   <section id="screenshots">
-    <span class="eyebrow">Στιγμιότυπα</span>
-    <h2>Πώς <span>φαίνεται</span></h2>
-    <div class="shots">
-      <figure><img src="../img/el/inicio.webp" alt="Αρχική οθόνη" width="540" height="1198" loading="lazy"><figcaption>Αρχική οθόνη</figcaption></figure>
-      <figure><img src="../img/el/gasolineras.webp" alt="Κοντινά πρατήρια καυσίμων" width="540" height="1198" loading="lazy"><figcaption>Πρατήρια καυσίμων</figcaption></figure>
-      <figure><img src="../img/el/viaje.webp" alt="Διαδρομή με χρωματισμό ανά ταχύτητα" width="540" height="1198" loading="lazy"><figcaption>Οι διαδρομές σου</figcaption></figure>
-      <figure><img src="../img/el/semaforos.webp" alt="Χάρτης φαναριών" width="540" height="1198" loading="lazy"><figcaption>Φανάρια</figcaption></figure>
-      <figure><img src="../img/el/trofeos.webp" alt="Τρόπαια" width="540" height="1198" loading="lazy"><figcaption>Τρόπαια</figcaption></figure>
-      <figure><img src="../img/el/aparcamiento.webp" alt="Στάθμευση" width="540" height="1198" loading="lazy"><figcaption>Στάθμευση</figcaption></figure>
-      <figure><img src="../img/el/mantenimiento.webp" alt="Συντήρηση" width="540" height="1198" loading="lazy"><figcaption>Συντήρηση</figcaption></figure>
-      <figure><img src="../img/el/caidas.webp" alt="Ανίχνευση πτώσης" width="540" height="1198" loading="lazy"><figcaption>Ανίχνευση πτώσης</figcaption></figure>
+    <div class="sec">
+      <h2>Τα 87 km/h λέγονται με πολλούς τρόπους.</h2>
+      <p class="sub">Υπάρχουν 41 dashboards για εισαγωγή και στις δύο εφαρμογές, τα περισσότερα με έκδοση ημέρας και νύχτας. Και ένας editor για να φτιάξεις το δικό σου, με τις φωτογραφίες και τα χρώματά σου.</p>
+      <div class="fila"><a class="btn" href="../dashpacks/">Δες τα 41 dashboards</a><a class="btn borde" href="../editor/?lang=en">Φτιάξε το δικό μου</a></div>
     </div>
-    <div class="duo">
-      <div class="dash"><img src="../img/cuadro.webp" alt="Η οθόνη με το κίτρινο πλαίσιο προσαρμογής" width="720" height="392" loading="lazy"><p class="caption">Προσαρμογή εικόνας ζωντανά στην οθόνη</p></div>
-      <div><div class="watch"><img src="../img/el/reloj-giro.webp" alt="Ειδοποίηση στροφής στο ρολόι" width="300" height="300" loading="lazy"><img src="../img/el/reloj-brujula.webp" alt="Πυξίδα στο ρολόι που δείχνει τη μοτοσικλέτα" width="300" height="300" loading="lazy"></div><p class="caption">Εφαρμογή για ρολόγια Wear OS · <a href="watch/">οδηγός ρολογιού</a></p></div>
-    </div>
+    <div class="muro" id="muro"></div>
   </section>
 
-  <section id="start">
-    <span class="eyebrow">Ξεκίνα</span>
-    <h2>Έτοιμο σε <span>10 λεπτά</span></h2>
-    <ol class="steps">
-      <li><h3>Λήψη APK</h3><p class="muted">Με το παραπάνω κουμπί, απευθείας (ή <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">από το GitHub</a>). Η ίδια η εφαρμογή θα σου προσφέρει τις επόμενες εκδόσεις.</p></li>
-      <li><h3>Ρύθμιση Android Auto</h3><p class="muted">Χρειάζεται μία μόνο ρύθμιση στο Android Auto. Ο οδηγός δείχνει πώς γίνεται, με στιγμιότυπα οθόνης.</p></li>
-      <li><h3>Σάρωσε το QR της οθόνης</h3><p class="muted">Πάτησε Σύνδεση. Από εκεί και πέρα, συνδέεται αυτόματα όταν ξεκινάς τη μοτοσικλέτα.</p></li>
-    </ol>
-    <p class="sub"><a href="guide/">Δες τον αναλυτικό οδηγό →</a></p>
-  </section>
-
-  <section id="faq">
-    <span class="eyebrow">Ερωτήσεις</span>
-    <h2>Συχνές <span>ερωτήσεις</span></h2>
-    <details><summary>Είναι επίσημη εφαρμογή της Zontes?</summary><p>Όχι. Είναι ανεξάρτητο έργο, που δημιουργήθηκε από μοτοσικλετιστή για τη δική του Zontes και μοιράζεται με την κοινότητα. Δεν συνδέεται με τις Zontes, CFMoto, Carbit ή Google.</p></details>
-    <details><summary>Πόσο κοστίζει;</summary><p>Είναι δωρεάν, χωρίς διαφημίσεις ή συνδρομές, και ο κώδικας είναι ανοικτού τύπου (άδεια AGPL-3.0). Τη φτιάχνει ένα άτομο, με τη βοήθεια της κοινότητας των testers. Αν σου φανεί χρήσιμη, μπορείς να <a href="https://ko-fi.com/mgb1982">κεράσεις τον δημιουργό έναν καφέ</a>.</p></details>
-    <details><summary>Γιατί δεν υπάρχει στο Google Play;</summary><p>Η διάθεση στο Play ετοιμάζεται. Μέχρι τότε, κατέβασε την εφαρμογή από αυτόν τον ιστότοπο. Αν εμφανιστεί προειδοποίηση του Play Protect, πάτησε Περισσότερες λεπτομέρειες → Εγκατάσταση ούτως ή άλλως.</p></details>
-    <details><summary>Τι γίνεται με τα δεδομένα μου?</summary><p>Οι διαδρομές, οι φωτογραφίες και οι ρυθμίσεις μένουν στο τηλέφωνό σου: δεν υπάρχουν λογαριασμοί ή αποθήκευση στο cloud. Η εφαρμογή στέλνει μόνο ανώνυμες αναφορές σφαλμάτων, χωρίς στοιχεία ταυτοποίησης, για να διορθώνονται τα προβλήματα. Μπορείς να τις απενεργοποιήσεις.</p></details>
-    <details><summary>Χρειάζομαι δεδομένα κινητής τηλεφωνίας;</summary><p>Για χάρτες, μουσική μέσω streaming και τιμές καυσίμων, ναι, όπως και στο Android Auto ενός αυτοκινήτου. Η σύνδεση με τη μοτοσικλέτα γίνεται μέσω του δικού της Wi-Fi.</p></details>
-    <details><summary>Κάτι δεν λειτουργεί. Τι να κάνω;</summary><p>Δες τον <a href="guide/">οδηγό</a>, όπου περιγράφονται τα συνηθέστερα προβλήματα. Αν συνεχιστεί, στην εφαρμογή πάτησε ❓ Βοήθεια → Κοινή χρήση αρχείων καταγραφής και στείλε τα μαζί με περιγραφή του προβλήματος.</p></details>
-  </section>
-</div>
-
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="https://github.com/mgb1982/ridescreen-aa/releases/download/v2.5/RideScreen-AA-v2.5.apk" data-apk="phone">Λήψη</a>
-      <a href="guide/">Οδηγός</a>
-      <a href="watch/">Ρολόι</a>
-      <a href="https://github.com/mgb1982/ridescreen-aa">Πηγαίος κώδικας</a>
-      <a href="https://github.com/mgb1982/ridescreen-aa/blob/main/PRIVACY.md">Απόρρητο</a>
-      <a href="../" lang="es" data-lang="es">Español</a>
-      <a href="../ca/" lang="ca" data-lang="ca">Català</a>
-      <a href="../en/" lang="en" data-lang="en">English</a>
-      <a href="../it/" lang="it" data-lang="it">Italiano</a>
-      <a href="../ru/" lang="ru" data-lang="ru">Русский</a>
-      <a href="../de/" lang="de" data-lang="de">Deutsch</a>
-      <a href="../fr/" lang="fr" data-lang="fr">Français</a>
-      <a href="../pt/" lang="pt" data-lang="pt">Português</a>
-      <a href="../th/" lang="th" data-lang="th">ไทย</a>
-      <a href="https://ko-fi.com/mgb1982">☕ Ko-fi</a>
-    </div>
-    <p>Το RideScreen AA βασίζεται στο <a href="https://github.com/zanderp/open-cfmoto">OpenCfMoto</a> του Alexandru (zanderp). Ελεύθερο λογισμικό με άδεια AGPL-3.0.</p>
-    <p>Δεν είναι επίσημη εφαρμογή και δεν συνδέεται με τις Zontes, CFMoto, Carbit ή Google. Το Android Auto είναι εμπορικό σήμα της Google LLC. Οδήγησε υπεύθυνα: τα μάτια πάντα στον δρόμο.</p>
+  <div class="sec citas">
+    <figure><blockquote>«Σήμερα επιτέλους τη δοκίμασα στη Zontes 368G ETC μου και είναι τρέλα, τι εφαρμογή έφτιαξες!!»</blockquote><figcaption>Nino, Zontes 368G ETC, Android (μετάφραση από τα ισπανικά)</figcaption></figure>
+    <figure><blockquote>«Τη δοκίμασα όλο το πρωί και, να πω την αλήθεια, δουλεύει πολύ ομαλά και πολύ καλά, είμαι πολύ ευχαριστημένος, γι’ αυτό την ξεκλείδωσα.»</blockquote><figcaption>George, Zontes 368G ETC Enduro, iPhone (μετάφραση από τα ισπανικά)</figcaption></figure>
   </div>
-</footer>
-<script>
-/* Direct APK download: point [data-apk] links at the latest release's APK (phone or watch) and show version + size.
-   Without JS, or if the GitHub API fails, they keep pointing at the release page. */
-(function(){var els=document.querySelectorAll("[data-apk]");if(!els.length||!window.fetch)return;
-fetch("https://api.github.com/repos/mgb1982/ridescreen-aa/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;
-var ph=null,w=null;(j.assets||[]).forEach(function(a){if(!/\.apk$/i.test(a.name))return;if(/wear/i.test(a.name)){w=w||a}else{ph=ph||a}});
-var v=(j.tag_name||"").replace(/^v/,"");
-els.forEach(function(e){var a=e.getAttribute("data-apk")==="watch"?w:ph;if(!a)return;e.href=a.browser_download_url;e.setAttribute("download","");
-var m=e.querySelector(".apk-meta");if(m)m.textContent=" · v"+v+" · "+Math.round(a.size/1048576)+" MB";});}).catch(function(){});})();
-</script>
+
+  <section class="sec faq" id="faq">
+    <h2>Πριν την εγκατάσταση</h2>
+    <div>
+      <details><summary>Είναι επίσημη εφαρμογή της Zontes;</summary><p>Όχι. Είναι ανεξάρτητο έργο, φτιαγμένο από μοτοσικλετιστή για τη δική του Zontes και μοιρασμένο με την κοινότητα. Δεν συνδέεται με τις Zontes, CFMoto, Carbit, Google ούτε Apple.</p></details>
+      <details><summary>Γιατί η εφαρμογή Android δεν είναι στο Google Play;</summary><p>Έρχεται. Μέχρι τότε κατεβαίνει από αυτόν τον ιστότοπο. Αν το Play Protect δώσει προειδοποίηση, είναι επειδή δεν ξέρει ακόμη την εφαρμογή: Περισσότερες λεπτομέρειες → Εγκατάσταση ούτως ή άλλως.</p></details>
+      <details><summary>Χρειάζομαι αντάπτορα OBD;</summary><p>Μόνο για δεδομένα κινητήρα, όπως στροφές, θερμοκρασία ή γκάζι. Χωρίς αντάπτορα έχεις χάρτη, ταχύτητα από GPS, ώρα και διαδρομή. Η εφαρμογή μόνο διαβάζει, δεν αγγίζει τίποτα στη μοτοσικλέτα.</p></details>
+      <details><summary>Τι γίνεται με τα δεδομένα μου;</summary><p>Οι διαδρομές, οι φωτογραφίες και οι ρυθμίσεις σου μένουν στο κινητό σου: δεν υπάρχουν λογαριασμοί. Η εφαρμογή στέλνει ανώνυμες αναφορές σφαλμάτων για να διορθώνονται. Τα βρίσκεις όλα στο <a href="../en/privacy/">απόρρητο</a>.</p></details>
+      <details><summary>Καταναλώνει δεδομένα κινητής;</summary><p>Για χάρτες, μουσική streaming και πρατήρια, ναι. Η σύνδεση με τη μοτοσικλέτα γίνεται μέσω του δικού της Wi‑Fi.</p></details>
+      <details><summary>Κάτι δεν λειτουργεί. Τι κάνω;</summary><p>Δες τον <a href="guide/">οδηγό</a>, που έχει τα συνηθέστερα προβλήματα. Αν συνεχίζει, μοιράσου τα αρχεία καταγραφής από την εφαρμογή ή γράψε στο <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="cierre" id="start"><div>
+    <h2>Δέκα λεπτά και ξεκινάς.</h2>
+    <ol class="pasos">
+      <li><b>Εγκατάστησε την εφαρμογή</b>Το APK από εδώ ή, στο iPhone, από το App Store.</li>
+      <li><b>Σάρωσε το QR της οθόνης</b>Στο Android υπάρχει μια προηγούμενη ρύθμιση, μία φορά μόνο· ο οδηγός τη δείχνει με στιγμιότυπα.</li>
+      <li><b>Πάτα Σύνδεση</b>Η εικόνα εμφανίζεται στην οθόνη και μπορείς να βάλεις το κινητό στην τσέπη.</li>
+    </ol>
+    <div class="cta"><a class="btn" data-apk href="https://github.com/mgb1982/ridescreen-aa/releases/latest"><span>Λήψη για Android</span></a><a class="insignia" data-ios href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-en.svg" width="162" height="54" alt="Λήψη από το App Store"></a></div>
+  </div></section>
+</main>
+
+<footer class="pie"><div>
+  <div class="enlaces"><a href="guide/">Οδηγός</a><a href="../en/ios/">iPhone</a><a href="watch/">Ρολόι</a><a href="../dashpacks/">Dashboards</a><a href="../editor/?lang=en">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Πηγαίος κώδικας</a><a href="../en/privacy/">Απόρρητο</a><a href="https://ko-fi.com/mgb1982">Κέρασέ με έναν καφέ</a></div>
+  <p>Ευχαριστώ όσους τη δοκιμάζουν και τη στηρίζουν: Melo, Luis Gil, Ricky, <a href="https://youtube.com/@inkyenmoto">Inky en Moto</a>, Francisco Javier S., José Antonio R., Raul, Juanma M., Alfonsomicra, Isra, Dionisios S., José Manuel, Karsten, Francesc Xavier M., Jon, Alberto και τους ανώνυμους δωρητές.</p>
+  <p>Το RideScreen AA βασίζεται στο <a href="https://github.com/zanderp/open-cfmoto">OpenCfMoto</a> του Alexandru (zanderp). Ελεύθερο λογισμικό με άδεια AGPL-3.0.</p>
+  <p>Δεν είναι επίσημη εφαρμογή ούτε συνδέεται με τις Zontes, CFMoto, Carbit, Google ή Apple. Το Android Auto είναι εμπορικό σήμα της Google LLC. Το iPhone και το App Store είναι εμπορικά σήματα της Apple Inc. Χρησιμοποίησέ την υπεύθυνα: το βλέμμα, πάντα στον δρόμο.</p>
+</div></footer>
+<script type="application/json" id="textos">{"pause": "Παύση της εναλλαγής dashboards", "resume": "Συνέχιση της εναλλαγής dashboards", "dash_alt_day": "Οθόνη μοτοσικλέτας με το dashboard {name}, μέρα, στα 87 km/h", "dash_alt_night": "Οθόνη μοτοσικλέτας με το dashboard {name}, νύχτα, στα 87 km/h", "design_alt": "Dashboard {name}", "a_btn_version": "Έκδοση {v}, {mb} MB", "bike_start": "Αυτές είναι οι μοτοσικλέτες της λίστας μας. Μεγαλώνει με κάθε μοτοσικλετιστή που τη δοκιμάζει και μας το λέει.", "bike_none": "Δεν την έχουμε στη λίστα, και αυτό δεν σημαίνει όχι. Αν η οθόνη σου δείχνει QR για σύνδεση του κινητού, δοκίμασέ την δωρεάν.", "bike_many": "{n} μοντέλα. Συνέχισε να γράφεις για να βρεις το δικό σου.", "bike_generic": "είναι στη λίστα του Android. Στο iPhone, έλεγξέ το δωρεάν: η εφαρμογή σου λέει αν η οθόνη σου είναι συμβατή.", "bike_125x": "η εφαρμογή δοκιμάζεται καθημερινά σε αυτή τη μοτοσικλέτα, σε Android και σε iPhone.", "bike_350": "λειτουργεί στο Android από την έκδοση 2.4. Στο iPhone, από την 1.3.", "bike_t350x": "λειτουργεί στο Android από την έκδοση 2.4. Στο iPhone, έλεγξέ το δωρεάν.", "bike_368g": "λειτουργεί στο Android. Στο iPhone, από την έκδοση 1.3· έλεγξέ το δωρεάν πριν πληρώσεις.", "bike_368m": "λειτουργεί στο iPhone.", "bike_qj": "λειτουργεί στο Android. Στο iPhone, από την έκδοση 1.3.", "bike_gpx": "ένας χρήστης από την Ταϊλάνδη την έχει να δουλεύει. Η αφή δεν έχει επιβεβαιωθεί.", "bike_place": "Zontes"}</script>
+<script src="../portada.js?v=20261216"></script>
 </body>
 </html>

@@ -1,9 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-modo="dia">
 <head>
 <meta charset="utf-8">
-<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});</script>
-
+<!-- Written by docs/web-home/build.py; do not edit by hand. -->
+<style>
+html,body{background:#4FC0EE}
+html[data-modo="noche"],html[data-modo="noche"] body{background:#25103D}
+html[data-modo="noche"]{--flood:#25103D;--ink:#FF8F6B}
+</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. A chosen language is remembered. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RideScreen AA · Wireless Android Auto on your Zontes dash</title>
 <meta name="description" content="Free, ad-free app that puts wireless Android Auto on your Zontes dash (125X, 125V, 368G, 368K, 368E…) and other bikes with an EasyConn/Carbit dash. Navigation, music, fuel prices, rides, videos and a watch app.">
@@ -25,318 +35,167 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ridescreen.app/en/">
 <meta property="og:title" content="RideScreen AA · Wireless Android Auto on your Zontes">
-<meta property="og:description" content="Free, no ads and open source. Google Maps, Waze, Spotify and the Assistant on your bike's dash.">
+<meta property="og:description" content="Free, no ads and open source. Google Maps, Waze, Spotify and the Assistant on your bike&#x27;s dash.">
 <meta property="og:image" content="https://ridescreen.app/img/og.jpg">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#161D18">
+<meta name="theme-color" content="#25103D">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RideScreen AA",
- "operatingSystem":"Android 10+","applicationCategory":"TravelApplication",
- "description":"Wireless Android Auto on the dash of Zontes bikes and others with an EasyConn/Carbit dash.",
- "url":"https://ridescreen.app/en/","downloadUrl":"https://github.com/mgb1982/ridescreen-aa/releases/latest",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["es","ca","en","it","el","ru","de","fr","pt","th"],
- "license":"https://www.gnu.org/licenses/agpl-3.0.html"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RideScreen AA", "operatingSystem": "Android 10+", "applicationCategory": "TravelApplication", "description": "Wireless Android Auto on the dash of Zontes bikes and others with an EasyConn/Carbit dash.", "url": "https://ridescreen.app/en/", "downloadUrl": "https://github.com/mgb1982/ridescreen-aa/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"], "license": "https://www.gnu.org/licenses/agpl-3.0.html"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
-<style>
-/* Same palette and type as the guides (the app's own): forest green surfaces, brass accent. */
-:root {
-  --bg: #161D18; --surface: #212B24; --surface-2: #2A362E; --fg: #EEF2EA; --muted: #A9B5A6;
-  --accent: #D1A955; --accent-ink: #18211A; --line: #34423A;
-  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
-  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-    --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-  --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
-a { color: var(--accent); }
-img { max-width: 100%; height: auto; display: block; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 18px; }
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6.4vw, 62px); line-height: 1.02; letter-spacing: -.01em; }
-h1 span, h2 span { color: var(--accent); }
-h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: 1.08; }
-h3 { font-size: 19px; font-weight: 700; }
-.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-.muted { color: var(--muted); }
-
-/* top bar */
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 700; font-size: 18px; white-space: nowrap; flex-shrink: 0; }
-.brand img { width: 34px; height: 34px; border-radius: 50%; }
-.top nav { margin-left: auto; display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: flex-end; }
-.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
-.top nav a:hover { color: var(--fg); }
-
-/* hero */
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-block: 28px 56px; }
-.hero .lede { color: var(--muted); font-size: 19px; margin: 18px 0 26px; max-width: 54ch; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn.ghost { border: 2px solid var(--line); color: var(--fg); }
-.btn:hover { filter: brightness(1.06); }
-.facts { margin-top: 18px; font-size: 14px; color: var(--muted); }
-.facts.alt { margin-top: 6px; }
-.facts.alt a { color: var(--muted); text-decoration: underline; }
-.hero-media { position: relative; justify-self: center; width: min(360px, 100%); }
-.hero-media .video { border-radius: 26px; border: 3px solid var(--line); aspect-ratio: 9 / 16; object-fit: cover; width: 100%; }
-.hero-media .phone { position: absolute; width: 46%; left: -18%; bottom: -6%; border-radius: 20px; border: 3px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
-.badge { position: absolute; right: -10px; top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-
-/* sections */
-section { padding-block: 56px; border-top: 1px solid var(--line); }
-section > .eyebrow { display: block; margin-bottom: 6px; }
-.sub { color: var(--muted); max-width: 62ch; margin: 12px 0 0; }
-
-.bikes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
-.chip.main { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-.card .ic { font-size: 28px; line-height: 1; }
-.card h3 { margin-top: 12px; }
-.card p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
-.card .tag { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
-
-.shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-top: 26px; }
-.shots figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; }
-.shots img { border-radius: 18px; border: 2px solid var(--line); }
-.shots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
-
-.duo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; margin-top: 26px; align-items: center; }
-.duo .dash img { border-radius: 18px; border: 2px solid var(--line); }
-.duo .watch { display: flex; gap: 16px; justify-content: center; }
-.duo .watch img { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 0 6px #2b2b2b, 0 0 0 8px #555; }
-.caption { margin-top: 10px; color: var(--muted); font-size: 15px; text-align: center; }
-
-.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; padding: 0; list-style: none; }
-.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 20px 70px; position: relative; }
-.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--display); display: grid; place-items: center; }
-
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
-summary { cursor: pointer; font-weight: 700; }
-details p { margin: 10px 0 2px; color: var(--muted); }
-
-footer { border-top: 1px solid var(--line); padding-block: 34px 48px; color: var(--muted); font-size: 14px; }
-footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
-footer a { color: var(--fg); }
-
-@media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; gap: 34px; }
-  .hero-media { width: min(300px, 78%); margin-left: 14%; }
-  .duo { grid-template-columns: 1fr; }
-  .top nav { gap: 12px; }
-  .top nav .opt { display: none; }
-}
-.top nav a:has(.flag) { display: inline-flex; align-items: center; }
-.flag { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); display: block; }
-.top nav a:has(.flag):hover .flag { box-shadow: 0 0 0 2px var(--accent); }
-.thanks { margin: 6px 0 0 1.2em; padding: 0; color: var(--muted); columns: 2 220px; }
-.thanks li { margin: 2px 0; break-inside: avoid; }
-
-.ios-note{display:block;margin:0 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-decoration:none;color:var(--fg);font-weight:600;font-size:15px}.ios-note b{color:var(--accent)}.ios-note a{color:inherit;text-decoration:none}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../estilo.css?v=20261216">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen AA</a>
-    <nav>
-      <a href="#features" class="opt">Features</a>
-      <a href="guide/">Guide</a>
-      <a href="ios/">iPhone</a>
-      <a href="watch/" class="opt">Watch</a>
-      <a href="https://github.com/mgb1982/ridescreen-aa" class="opt">GitHub</a>
-      <a href="../" lang="es" hreflang="es" title="Español" data-lang="es"><img class="flag" src="../img/flags/es.svg" alt="Español" width="24" height="16"></a>
-      <a href="../ca/" lang="ca" hreflang="ca" title="Català" data-lang="ca"><img class="flag" src="../img/flags/ca.svg" alt="Català" width="24" height="16"></a>
-      <a href="../it/" lang="it" hreflang="it" title="Italiano" data-lang="it"><img class="flag" src="../img/flags/it.svg" alt="Italiano" width="24" height="16"></a>
-      <a href="../el/" lang="el" hreflang="el" title="Ελληνικά" data-lang="el"><img class="flag" src="../img/flags/el.svg" alt="Ελληνικά" width="24" height="16"></a>
-      <a href="../ru/" lang="ru" hreflang="ru" title="Русский" data-lang="ru"><img class="flag" src="../img/flags/ru.svg" alt="Русский" width="24" height="16"></a>
-      <a href="../de/" lang="de" hreflang="de" title="Deutsch" data-lang="de"><img class="flag" src="../img/flags/de.svg" alt="Deutsch" width="24" height="16"></a>
-      <a href="../fr/" lang="fr" hreflang="fr" title="Français" data-lang="fr"><img class="flag" src="../img/flags/fr.svg" alt="Français" width="24" height="16"></a>
-      <a href="../pt/" lang="pt" hreflang="pt" title="Português" data-lang="pt"><img class="flag" src="../img/flags/pt.svg" alt="Português" width="24" height="16"></a>
-      <a href="../th/" lang="th" hreflang="th" title="ไทย" data-lang="th"><img class="flag" src="../img/flags/th.svg" alt="ไทย" width="24" height="16"></a>
-    </nav>
-  </header>
-  <div class="ios-note"><a href="ios/">📱 Got an iPhone? <b>RideScreen is on the App Store</b></a><a href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-en.svg" alt="Download on the App Store" width="144" height="48" style="display:block;margin-top:12px"></a></div>
+<a class="salto" href="#apps">Skip to content</a>
 
-  <div class="hero">
-    <div>
-      <div class="eyebrow">For Zontes, Voge, CFMoto, Morini, QJ, Benelli and bikes with a Carbit / EasyConnect dash</div>
-      <h1>Android Auto on your dash. And <span>the rest of your bike</span>, too.</h1>
-      <p class="lede">Google Maps, Waze, music and Assistant on your bike's screen, no cables. On top, an app that turns your phone into a complete riding companion: parking, rides, safety, watch and a dash to your liking.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/mgb1982/ridescreen-aa/releases/download/v2.5/RideScreen-AA-v2.5.apk" data-apk="phone">⬇️ Download the APK<span class="apk-meta"></span></a>
-        <a class="btn ghost" href="guide/">Install guide</a>
-      </div>
-      <p class="facts">Your phone, your bike, your apps — no limits. Free · no ads · open source · Android 10 or newer</p>
-      <p class="facts alt">Direct download of the latest version · <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">also on GitHub</a> · <a href="https://github.com/mgb1982/ridescreen-aa/releases/tag/v2.5">what’s new in v2.5</a></p>
+<header class="hero" id="hero">
+  <div class="escena entra" id="escena">
+    <div class="top">
+      <a class="marca" href="#hero"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+      <nav aria-label="Main">
+        <a href="#apps">Android and iPhone</a>
+        <a href="#bikes">Your bike</a>
+        <a class="op" href="#screenshots">Designs</a>
+        <a class="op" href="guide/">Guide</a>
+      </nav>
+      <details class="idioma"><summary>English</summary><div>
+        <a href="../" lang="es" hreflang="es" data-lang="es">Español</a>
+        <a href="../ca/" lang="ca" hreflang="ca" data-lang="ca">Català</a>
+        <a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a>
+        <a href="../el/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a>
+        <a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a>
+        <a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a>
+        <a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a>
+        <a href="../pt/" lang="pt" hreflang="pt" data-lang="pt">Português</a>
+        <a href="../th/" lang="th" hreflang="th" data-lang="th">ไทย</a>
+      </div></details>
     </div>
-    <div class="hero-media">
-      <img class="video" src="../img/hero-video.webp" alt="Rider's view with Android Auto on the dash and the ride speed overlaid" width="720" height="1280">
-      <img class="phone" src="../img/en/inicio.webp" alt="RideScreen AA home screen connected to the bike" width="540" height="1198" loading="lazy">
+
+    <h1><span><em>Your bike</em> <em>has a</em></span> <span><em>screen.</em> <em>Use it.</em></span></h1>
+
+    <div class="mesa">
+      <div>
+        <p class="lede">RideScreen puts the map, navigation and your ride on your bike's dash. No cables, and your phone stays in your pocket.</p>
+        <div class="cta" id="cta">
+          <a class="btn" data-apk href="https://github.com/mgb1982/ridescreen-aa/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg><span><span class="largo">Download for </span>Android<small>Free, no ads</small></span></a>
+          <a class="insignia" data-ios href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-en.svg" width="162" height="54" alt="Download on the App Store"></a>
+        </div>
+      </div>
+      <div class="cuadro">
+        <div class="bisel"><img id="cara" src="../img/hero/costa-sunset-mapa-dia.webp" width="1600" height="832" decoding="sync" fetchpriority="high" alt="Bike dash with the Costa Sunset · Mapa design, by day, at 87 km/h"></div>
+        <div class="mando">
+          <button class="nombre" type="button" title="Next design"><span id="nombre">Costa Sunset · Mapa</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l8 7-8 7-1.6-1.8L11.6 10 5.4 4.8z"/></svg></button>
+          <div class="fichas" id="fichas" role="group" aria-label="Dash design"></div>
+          <button class="icono" id="pausa" type="button" aria-label="Pause the design slideshow"><svg viewBox="0 0 20 20" aria-hidden="true"><path d=""/></svg></button>
+          <div class="modo" id="modo" role="group" aria-label="Dash lighting"><button type="button" data-m="dia">Day</button><button type="button" data-m="noche">Night</button></div>
+        </div>
+      </div>
     </div>
   </div>
+</header>
 
-  <section id="bikes">
-    <span class="eyebrow">Compatibility</span>
-    <h2>Will it work on <span>my bike</span>?</h2>
-    <p class="sub">If your dash shows a <b>QR code</b> to connect your phone (MotoPlay / EasyConnect), almost certainly yes. The app is tested daily on a Zontes 125X, and it builds on OpenCfMoto, which works with many brands that use the same dash.</p>
-    <div class="bikes">
-      <span class="chip main">Zontes 125X</span><span class="chip main">Zontes 125M</span><span class="chip main">Zontes 125V</span><span class="chip main">Zontes 150X</span><span class="chip main">Zontes 150V</span><span class="chip main">Zontes 125D</span><span class="chip main">Zontes 125E</span><span class="chip main">Zontes 368 (G / K / E)</span><span class="chip main">Zontes 703F</span><span class="chip main">Zontes 703T</span><span class="chip main">Zontes 703RR</span><span class="chip main">Zontes T350X</span><span class="chip main">Zontes 350E</span><span class="chip main">Zontes 350D</span><span class="chip main">Voge 800</span>
-      <span class="chip">CFMoto</span><span class="chip">Voge</span><span class="chip">Moto Morini</span><span class="chip">QJ Motor</span><span class="chip">Benelli</span><span class="chip">Morbidelli</span><span class="chip">Rieju</span><span class="chip">GPX DZ2</span>
-      <p class="muted" style="margin-top:14px;flex-basis:100%">Zontes 350D, 350E and T350X: work from RideScreen AA 2.4, which includes their connection fixes. GPX DZ2: reported working by a user in Thailand (Nov 2026); connection log received (14 Nov): projection and auto-connect work; touch not confirmed.</p>
-
-    <div class="bike-photos" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:18px">
-      <figure style="margin:0;max-width:240px"><img src="../img/moto-703rr-cuadro.webp" alt="Zontes 703RR dash running Android Auto" width="900" height="1200" loading="lazy" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Zontes 703RR · RideScreen AA 2.3</figcaption></figure>
-      <figure style="margin:0;max-width:240px"><img src="../img/moto-703rr-vista.webp" alt="Bike view with Google Maps on the 703RR" width="900" height="1200" loading="lazy" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Zontes 703RR · RideScreen AA 2.3</figcaption></figure>
-    </div>
+<main>
+  <section class="sec" id="apps">
+    <h2>Two apps, depending on your phone.</h2>
+    <p class="sub">Both connect over the bike's own Wi‑Fi. What changes is what each system lets you put on the dash.</p>
+    <div class="apps">
+      <article class="app">
+        <div class="foto"><img src="../img/moto-703rr-cuadro.webp" width="900" height="1200" loading="lazy" style="object-position:50% 62%" alt="Zontes 703RR parked with Google Maps on its dash"></div>
+        <div class="txt">
+          <h3>Android: Android Auto, on the dash</h3>
+          <dl>
+            <dt>You see</dt><dd>Google Maps, Waze, your music and the Assistant. Or one of our designs with your data.</dd>
+            <dt>Price</dt><dd>Free, no ads and open source.</dd>
+            <dt>You need</dt><dd>Android 10 or newer. You download it here, not on Google Play.</dd>
+          </dl>
+          <div class="acc"><a class="btn" data-apk href="https://github.com/mgb1982/ridescreen-aa/releases/latest"><span>Download the APK<small class="apk-meta">Latest version</small></span></a><a href="guide/">Install guide</a></div>
+        </div>
+      </article>
+      <article class="app">
+        <div class="foto movil"><img src="../img/ios/en-app-home.webp" width="390" height="844" loading="lazy" alt="RideScreen home screen on iPhone, showing the dash view"></div>
+        <div class="txt">
+          <h3>iPhone: our map, with the phone locked</h3>
+          <dl>
+            <dt>You see</dt><dd>Apple Maps, lane guidance, speed camera alerts and your data. Not Waze or Google Maps: iOS doesn't allow it.</dd>
+            <dt>Price</dt><dd>Checking whether it works with your bike is free. The full unlock is €4.99 in the euro area, one time.</dd>
+            <dt>You need</dt><dd>iOS 16 or newer.</dd>
+          </dl>
+          <div class="acc"><a class="insignia" data-ios href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-en.svg" width="162" height="54" alt="Download on the App Store"></a><a href="ios/">All about the iPhone app</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="whats-new">
-    <span class="eyebrow">What’s new</span>
-    <h2>What’s new in <span>v2.5</span></h2>
-    <p class="sub">Dashboards your way, rides with more data and a fuller watch app. Free, as always.</p>
-    <div class="grid"><div class="card"><div class="ic">📊</div><h3>Dashboard your way</h3><p>9 new dashboard designs (LED, Analog, VFD, Minimal, Cabin, Clean, Pit, Classic and Focus) alongside Sport, Racing and Touring, day and night. An accent colour and your own background photo, with a veil so the numbers read in full sun. The red zone stays red.</p><span class="tag">New in 2.5</span></div><div class="card"><div class="ic">🏍️</div><h3>Rides with more data</h3><p>The ride is recorded even with your phone in your pocket (it asks for “all the time” location access once; you can decline). Lean angle, G-forces and your heart rate on the dashboards and in ride videos, with lean calibration.</p><span class="tag">New in 2.5</span></div><div class="card"><div class="ic">⌚</div><h3>A fuller watch app</h3><p>Lock the bike from the watch with a double-tap button: it only locks, and it refuses if the bike is moving. Continuous heart rate during the ride, with the watch screen off. And update the watch app from the phone.</p><span class="tag">New in 2.5</span></div><div class="card"><div class="ic">⏱️</div><h3>0–60 and 0–100 timer</h3><p>Time your acceleration from 0 to 60 or 0 to 100 km/h, with a 3-2-1 countdown on the dash.</p><span class="tag">New in 2.5</span></div><div class="card"><div class="ic">⛽</div><h3>Fuel stops, your navigator</h3><p>If you have Waze and Google Maps, you choose which one takes you to each station.</p><span class="tag">New in 2.5</span></div><div class="card"><div class="ic">🏠</div><h3>New menus and an offline dash preview</h3><p>Home, Rides, Bike and Settings tabs. With the bike off you see a preview of the dash (portrait and landscape), and you can connect from there. The app is available in 18 languages.</p><span class="tag">New in 2.5</span></div></div>
-    <div class="shots"><figure><img src="../img/en/inicio.webp" alt="Home with the key" width="540" height="1198" loading="lazy"><figcaption>Home with the key</figcaption></figure><figure><img src="../img/en/llave.webp" alt="Lock and unlock" width="540" height="1198" loading="lazy"><figcaption>Lock and unlock</figcaption></figure><figure><img src="../img/en/widget-controles.webp" alt="“Bike controls” widget" width="540" height="1198" loading="lazy"><figcaption>“Bike controls” widget</figcaption></figure><figure><img src="../img/en/obd.webp" alt="OBD reader" width="540" height="1198" loading="lazy"><figcaption>OBD reader</figcaption></figure><figure><img src="../img/en/dashboard-estilo.webp" alt="Dashboard style" width="540" height="1198" loading="lazy"><figcaption>Dashboard style</figcaption></figure><figure><img src="../img/en/dashboard-escala.webp" alt="Dial scale" width="540" height="1198" loading="lazy"><figcaption>Dial scale</figcaption></figure><figure><img src="../img/en/viaje-obd.webp" alt="Ride with OBD data" width="540" height="1198" loading="lazy"><figcaption>Ride with OBD data</figcaption></figure><figure><img src="../img/en/pulso.webp" alt="Heart rate from the watch" width="540" height="1198" loading="lazy"><figcaption>Heart rate from the watch</figcaption></figure><figure style="flex:0 0 320px;align-self:flex-start"><img src="../img/dashboard-cuadro-1.webp" alt="Dashboard on the dash · Racing · Zontes 125X" width="890" height="695" loading="lazy"><figcaption>Dashboard on the dash · Racing</figcaption></figure><figure style="flex:0 0 320px;align-self:flex-start"><img src="../img/dashboard-cuadro-2.webp" alt="Dashboard on the dash · Touring · Zontes 125X" width="890" height="695" loading="lazy"><figcaption>Dashboard on the dash · Touring</figcaption></figure></div>
-    <h3 style="margin-top:28px">❤️ Thank you</h3><p class="muted" style="margin-top:14px">Based on <a href="https://github.com/zanderp/open-cfmoto">OpenCfMoto</a> by Alexandru (zanderp).</p><p class="muted" style="margin-top:14px"><b>Special thanks for the 2.5:</b></p><ul class="thanks"><li>Melo — for lending the iPhone for the iOS tests</li><li>Luis Gil — for his daily testing, his menu ideas and his help with the OBD reader</li><li>Ricky — for the 350E and 350D logs</li><li>Inky en Moto — for the logs that got the T350X working and his video about the app (<a href="https://youtube.com/@inkyenmoto">youtube.com/@inkyenmoto</a>)</li><li>All the testers of the 2.4 and 2.5 test builds</li></ul><p class="muted" style="margin-top:14px"><b>Supporters on Ko-fi — thank you!</b></p><ul class="thanks"><li>Francisco Javier S.</li><li>José Antonio R.</li><li>Raul</li><li>Luis Gil</li><li>INKY</li><li>Juanma M.</li><li>Alfonsomicra</li><li>Isra</li><li>Dionisios S.</li><li>José Manuel</li><li>Karsten</li><li>Francesc Xavier M.</li><li>Jon</li><li>Alberto</li><li>Anonymous supporters</li></ul>
+  <section class="sec" id="bikes">
+    <h2>Will it work on my bike?</h2>
+    <p class="sub">If your dash shows a QR code to connect your phone (MotoPlay, EasyConnect or Carbit), almost certainly yes.</p>
+    <label class="busca"><span class="oculto">Find your bike</span><input id="q" type="search" placeholder="Type your model" autocomplete="off" spellcheck="false" aria-describedby="dice"></label>
+    <p class="dice" id="dice" role="status"></p>
+    <ul class="lista" id="lista"></ul>
   </section>
 
-  <section id="features">
-    <span class="eyebrow">What it does</span>
-    <h2>Much more than <span>Android Auto</span></h2>
-    <p class="sub">An app that turns your phone into a complete riding companion: parking, rides, safety, watch and a dash to your liking.</p>
-    <div class="grid">
-      <div class="card"><div class="ic">🔌</div><h3>Connects by itself</h3><p>Start the bike and Android Auto appears on the dash, with your phone in your pocket.</p></div>
-      <div class="card"><div class="ic">🎙️</div><h3>"Ok Google"</h3><p>Talk to the Assistant from your intercom, watch or glasses.</p></div>
-      <div class="card"><div class="ic">📲</div><h3>“Connect” widget</h3><p>One tap on your home screen connects to your bike, with your Garage photo.</p><span class="tag">New in 2.3</span></div>
-      <div class="card"><div class="ic">👥</div><h3>Passenger mode</h3><p>Your passenger picks the destination and music and moves Android Auto from their phone.</p><span class="tag">New in 2.3</span></div>
-      <div class="card"><div class="ic">🎮</div><h3>Volume with an intercom</h3><p>With “Handlebar buttons drive Android Auto”, you can now keep ▲/▼ for the volume.</p><span class="tag">New in 2.4</span></div>
-    </div>
-    <h3 style="margin-top:30px">Your bike</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">📸</div><h3>Where I parked</h3><p>Saves the spot and a photo; the watch compass leads you back to the bike.</p></div>
-      <div class="card"><div class="ic">⛽</div><h3>Cheapest fuel</h3><p>Official 95 petrol prices near you, and Waze or Google Maps takes you there. Spain only.</p><span class="tag">New in 2.5</span></div>
-      <div class="card"><div class="ic">🔧</div><h3>Maintenance</h3><p>Oil, belt, inspection… with a reminder when it's due, and your real fuel consumption.</p></div>
-      <div class="card"><div class="ic">🔑</div><h3>Your key, on your phone</h3><p>Unlock, lock and open the seat or the fuel cap from the app, always with a confirmation.</p><span class="tag">New in 2.4</span></div>
-    </div>
-    <h3 style="margin-top:30px">Your rides</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">🏍️</div><h3>Your rides</h3><p>Every ride is saved automatically, even with your phone in your pocket: route by speed, heatmap, records and trophies.</p><span class="tag">New in 2.5</span></div>
-      <div class="card"><div class="ic">🎬</div><h3>Ride video</h3><p>Joins your clips (Ray-Ban Meta, action cam, phone) with map, speed and time overlaid.</p></div>
-      <div class="card"><div class="ic">🚦</div><h3>Your traffic lights</h3><p>Where you stop most, how long you wait, and which way is really faster.</p></div>
-      <div class="card"><div class="ic">🛟</div><h3>Rides kept safe</h3><p>Your ride is saved every 30 s even if the app closes. And you can import GPX routes.</p><span class="tag">New in 2.3</span></div>
-      <div class="card"><div class="ic">📈</div><h3>Video with lean, G and heart rate</h3><p>Your lean angle, G-forces and heart rate on the ride video, with a final summary of your maximums.</p><span class="tag">New in 2.5</span></div>
-      <div class="card"><div class="ic">🏍️</div><h3>Rides with OBD data</h3><p>Ride replay and video with throttle and RPM, and merge routes (can be undone).</p><span class="tag">New in 2.4</span></div>
-    </div>
-    <h3 style="margin-top:30px">Safety</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">🆘</div><h3>Crash detection</h3><p>Alarm on phone and watch and, if you don't respond, an SMS with your location.</p><span class="tag">Experimental</span></div>
-    </div>
-    <h3 style="margin-top:30px">Wear OS watch</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">⌚</div><h3>On your wrist</h3><p>Next turn, compass to your parked bike and D-pad for Android Auto, plus the fall alarm.</p></div>
-    </div>
-    <h3 style="margin-top:30px">Dash your way</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">📱</div><h3>Dashboards without OBD</h3><p>No adapter needed: cards with your phone’s data (time, ride, altitude, battery…) and an analogue clock in Classic and Sport.</p><span class="tag">New in 2.5</span></div>
-      <div class="card"><div class="ic">🔌</div><h3>OBD reader</h3><p>With a Bluetooth ELM327 adapter, <b>read-only</b>: available data, fault codes, and live RPM, speed, temperature and throttle. And continuous reading while you project: “engine running” now comes from the real RPM.</p><span class="tag">New in 2.4</span></div>
-      <div class="card"><div class="ic">🎯</div><h3>Picture that fits</h3><p>Fit the image to your dash with arrows, watching the result live on the bike.</p></div>
-      <div class="card"><div class="ic">🎬</div><h3>On the dash and when you park</h3><p>A welcome when projection starts, a goodbye with the day’s summary, and a rain alert when you park for the next hours where you left the bike.</p><span class="tag">New in 2.4</span></div>
-      <div class="card"><div class="ic">⏱️</div><h3>0–60 and 0–100 timer</h3><p>Time your acceleration from 0 to 60 or 0 to 100 km/h, with a countdown on the dash.</p><span class="tag">New in 2.5</span></div>
+  <section class="sec" id="features">
+    <h2>Before, during and after the ride.</h2>
+    <p class="sub">All of this is in both apps. The screenshots are from the Android one.</p>
+    <div class="ruta" tabindex="0" role="group" aria-label="A ride with RideScreen">
+      <article><figure><img src="../img/en/llave.webp" width="540" height="1199" loading="lazy" alt="Menu to unlock, lock and open the fuel cap or the seat"></figure>
+        <h3>Unlock from your phone</h3><p>Unlock the bike, the seat or the fuel cap, if your bike has a keyless system.</p></article>
+      <article><figure><video id="clip" src="../img/noche.mp4" poster="../img/noche.webp" width="608" height="1080" muted loop playsinline preload="none" aria-label="Real video riding at night with a RideScreen design on the dash"></video></figure>
+        <h3>Ride with everything on the dash</h3><p>Filmed on the road with a Zontes 125X. The ride is saved even with your phone in your pocket.</p></article>
+      <article><figure><img src="../img/en/gasolineras.webp" width="540" height="1199" loading="lazy" alt="List of nearby petrol stations with their prices"></figure>
+        <h3>Fill up where it's cheapest</h3><p>Official prices for nearby petrol stations, Spain only. And when you park, it saves the spot.</p></article>
+      <article><figure><img src="../img/en/viaje.webp" width="540" height="1199" loading="lazy" alt="Map of a ride with the route coloured by speed"></figure>
+        <h3>See the route again</h3><p>The route coloured by speed, your records and a video with your clips and the map on top.</p></article>
     </div>
   </section>
 
   <section id="screenshots">
-    <span class="eyebrow">Screenshots</span>
-    <h2>How it <span>looks</span></h2>
-    <div class="shots">
-      <figure><img src="../img/en/inicio.webp" alt="Home screen" width="540" height="1198" loading="lazy"><figcaption>Home screen</figcaption></figure>
-      <figure><img src="../img/en/gasolineras.webp" alt="Nearby fuel stations" width="540" height="1198" loading="lazy"><figcaption>Fuel stations</figcaption></figure>
-      <figure><img src="../img/en/viaje.webp" alt="Ride coloured by speed" width="540" height="1198" loading="lazy"><figcaption>Your rides</figcaption></figure>
-      <figure><img src="../img/en/semaforos.webp" alt="Traffic light map" width="540" height="1198" loading="lazy"><figcaption>Traffic lights</figcaption></figure>
-      <figure><img src="../img/en/trofeos.webp" alt="Trophies" width="540" height="1198" loading="lazy"><figcaption>Trophies</figcaption></figure>
-      <figure><img src="../img/en/aparcamiento.webp" alt="Parking" width="540" height="1198" loading="lazy"><figcaption>Parking</figcaption></figure>
-      <figure><img src="../img/en/mantenimiento.webp" alt="Maintenance" width="540" height="1198" loading="lazy"><figcaption>Maintenance</figcaption></figure>
-      <figure><img src="../img/en/caidas.webp" alt="Crash detection" width="540" height="1198" loading="lazy"><figcaption>Crash detection</figcaption></figure>
+    <div class="sec">
+      <h2>There are many ways to show 87 km/h.</h2>
+      <p class="sub">There are 41 designs to import into both apps, almost all with a day and a night version. And an editor to make your own, with your photos and your colours.</p>
+      <div class="fila"><a class="btn" href="../dashpacks/">See the 41 designs</a><a class="btn borde" href="../editor/?lang=en">Make my own</a></div>
     </div>
-    <div class="duo">
-      <div class="dash"><img src="../img/cuadro.webp" alt="The dash with the yellow fit frame" width="720" height="392" loading="lazy"><p class="caption">Fitting the picture, live on the dash</p></div>
-      <div><div class="watch"><img src="../img/en/reloj-giro.webp" alt="Turn alert on the watch" width="300" height="300" loading="lazy"><img src="../img/en/reloj-brujula.webp" alt="Compass pointing to the bike on the watch" width="300" height="300" loading="lazy"></div><p class="caption">App for Wear OS watches · <a href="watch/">watch guide</a></p></div>
-    </div>
+    <div class="muro" id="muro"></div>
   </section>
 
-  <section id="start">
-    <span class="eyebrow">Get started</span>
-    <h2>Ready in <span>10 minutes</span></h2>
-    <ol class="steps">
-      <li><h3>Download the APK</h3><p class="muted">With the button above, directly (or <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">from GitHub</a>). The app itself offers you later versions.</p></li>
-      <li><h3>Set up Android Auto</h3><p class="muted">A one-time setting in Android Auto. The guide shows you how, with screenshots.</p></li>
-      <li><h3>Scan the dash QR</h3><p class="muted">And tap Connect. From then on it connects by itself when you start the bike.</p></li>
-    </ol>
-    <p class="sub"><a href="guide/">See the step-by-step guide →</a></p>
-  </section>
-
-  <section id="faq">
-    <span class="eyebrow">Questions</span>
-    <h2>Frequently asked <span>questions</span></h2>
-    <details><summary>Is it an official Zontes app?</summary><p>No. It's an independent project, made by a rider for his own Zontes and shared with the community. It is not affiliated with Zontes, CFMoto, Carbit or Google.</p></details>
-    <details><summary>How much does it cost?</summary><p>Nothing. It's free, with no ads or subscriptions, and the code is open (AGPL-3.0 licence). It is made by one person with the help of the community. If you find it useful, you can <a href="https://ko-fi.com/mgb1982">buy me a coffee</a>.</p></details>
-    <details><summary>Why isn't it on Google Play?</summary><p>It's on its way. Meanwhile you download it from this site; if Play Protect warns you, it's because it doesn't know the app yet: More details → Install anyway.</p></details>
-    <details><summary>What about my data?</summary><p>Your rides, photos and settings stay on your phone: no accounts, no cloud. The app only sends anonymous error reports (nothing that identifies you) so we can fix them, and you can turn them off.</p></details>
-    <details><summary>Do I need mobile data?</summary><p>For maps, streaming music and fuel prices, yes, just like Android Auto in a car. The link to the bike uses the bike's own Wi‑Fi.</p></details>
-    <details><summary>Something isn't working, what do I do?</summary><p>Check the <a href="guide/">guide</a>, which covers the most common errors. If it persists, in the app: ❓ Help → Share logs, and send it telling us what happened.</p></details>
-  </section>
-</div>
-
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="https://github.com/mgb1982/ridescreen-aa/releases/download/v2.5/RideScreen-AA-v2.5.apk" data-apk="phone">Download</a>
-      <a href="guide/">Guide</a>
-      <a href="watch/">Watch</a>
-      <a href="https://github.com/mgb1982/ridescreen-aa">Source code</a>
-      <a href="https://github.com/mgb1982/ridescreen-aa/blob/main/PRIVACY.md">Privacy</a>
-      <a href="../" lang="es" data-lang="es">Español</a>
-      <a href="../ca/" lang="ca" data-lang="ca">Català</a>
-      <a href="../it/" lang="it" data-lang="it">Italiano</a>
-      <a href="../el/" lang="el" data-lang="el">Ελληνικά</a>
-      <a href="../ru/" lang="ru" data-lang="ru">Русский</a>
-      <a href="../de/" lang="de" data-lang="de">Deutsch</a>
-      <a href="../fr/" lang="fr" data-lang="fr">Français</a>
-      <a href="../pt/" lang="pt" data-lang="pt">Português</a>
-      <a href="../th/" lang="th" data-lang="th">ไทย</a>
-      <a href="https://ko-fi.com/mgb1982">☕ Ko-fi</a>
-    </div>
-    <p>RideScreen AA is based on <a href="https://github.com/zanderp/open-cfmoto">OpenCfMoto</a> by Alexandru (zanderp). Free software under the AGPL-3.0 licence.</p>
-    <p>Not an official app and not affiliated with Zontes, CFMoto, Carbit or Google. Android Auto is a trademark of Google LLC. Ride responsibly: eyes on the road, always.</p>
+  <div class="sec citas">
+    <figure><blockquote>“Today I finally tried it on my Zontes 368G ETC and it's insane, what an app you've made!!”</blockquote><figcaption>Nino, Zontes 368G ETC, Android (translated from Spanish)</figcaption></figure>
+    <figure><blockquote>“I've been trying it all morning and honestly it's very smooth and works really well, very happy, so I've unlocked it.”</blockquote><figcaption>George, Zontes 368G ETC Enduro, iPhone (translated from Spanish)</figcaption></figure>
   </div>
-</footer>
-<script>
-/* Direct APK download: point [data-apk] links at the latest release's APK (phone or watch) and show version + size.
-   Without JS, or if the GitHub API fails, they keep pointing at the release page. */
-(function(){var els=document.querySelectorAll("[data-apk]");if(!els.length||!window.fetch)return;
-fetch("https://api.github.com/repos/mgb1982/ridescreen-aa/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;
-var ph=null,w=null;(j.assets||[]).forEach(function(a){if(!/\.apk$/i.test(a.name))return;if(/wear/i.test(a.name)){w=w||a}else{ph=ph||a}});
-var v=(j.tag_name||"").replace(/^v/,"");
-els.forEach(function(e){var a=e.getAttribute("data-apk")==="watch"?w:ph;if(!a)return;e.href=a.browser_download_url;e.setAttribute("download","");
-var m=e.querySelector(".apk-meta");if(m)m.textContent=" · v"+v+" · "+Math.round(a.size/1048576)+" MB";});}).catch(function(){});})();
-</script>
+
+  <section class="sec faq" id="faq">
+    <h2>Before you install</h2>
+    <div>
+      <details><summary>Is it an official Zontes app?</summary><p>No. It's an independent project, made by a rider for his Zontes and shared with the community. It is not affiliated with Zontes, CFMoto, Carbit, Google or Apple.</p></details>
+      <details><summary>Why isn't the Android one on Google Play?</summary><p>It's on its way. Meanwhile you download it from this site. If Play Protect warns you, it's because it doesn't know the app yet: More details, Install anyway.</p></details>
+      <details><summary>Do I need an OBD adapter?</summary><p>Only to see engine data, like RPM, temperature or throttle. Without an adapter you get the map, GPS speed, time and ride. The app only reads, it doesn't touch anything on the bike.</p></details>
+      <details><summary>What happens to my data?</summary><p>Your rides, photos and settings stay on your phone: there are no accounts. The app sends anonymous error reports so we can fix them. It's all in the <a href="privacy/">privacy</a> page.</p></details>
+      <details><summary>Does it use mobile data?</summary><p>For maps, streaming music and petrol stations, yes. The link to the bike uses the bike's own Wi‑Fi.</p></details>
+      <details><summary>Something isn't working, what do I do?</summary><p>Check the <a href="guide/">guide</a>, which covers the most common errors. If it's still the same, share the logs from the app or write to <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="cierre" id="start"><div>
+    <h2>Ten minutes and you're off.</h2>
+    <ol class="pasos">
+      <li><b>Install the app</b>The APK from here or, on iPhone, from the App Store.</li>
+      <li><b>Scan the QR on the dash</b>On Android there's a one-time setting first; the guide shows it with screenshots.</li>
+      <li><b>Tap Connect</b>The picture appears on the dash and you can put your phone away.</li>
+    </ol>
+    <div class="cta"><a class="btn" data-apk href="https://github.com/mgb1982/ridescreen-aa/releases/latest"><span>Download for Android</span></a><a class="insignia" data-ios href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-en.svg" width="162" height="54" alt="Download on the App Store"></a></div>
+  </div></section>
+</main>
+
+<footer class="pie"><div>
+  <div class="enlaces"><a href="guide/">Guide</a><a href="ios/">iPhone</a><a href="watch/">Watch</a><a href="../dashpacks/">Designs</a><a href="../editor/?lang=en">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Source code</a><a href="privacy/">Privacy</a><a href="https://ko-fi.com/mgb1982">Buy me a coffee</a></div>
+  <p>Thanks to everyone who tests it and supports it: Melo, Luis Gil, Ricky, <a href="https://youtube.com/@inkyenmoto">Inky en Moto</a>, Francisco Javier S., José Antonio R., Raul, Juanma M., Alfonsomicra, Isra, Dionisios S., José Manuel, Karsten, Francesc Xavier M., Jon, Alberto and the anonymous donors.</p>
+  <p>RideScreen AA is based on <a href="https://github.com/zanderp/open-cfmoto">OpenCfMoto</a> by Alexandru (zanderp). Free software under the AGPL-3.0 licence.</p>
+  <p>Not an official app and not affiliated with Zontes, CFMoto, Carbit, Google or Apple. Android Auto is a trademark of Google LLC. iPhone and App Store are trademarks of Apple Inc. Ride responsibly: eyes on the road, always.</p>
+</div></footer>
+<script type="application/json" id="textos">{"pause": "Pause the design slideshow", "resume": "Resume the design slideshow", "dash_alt_day": "Bike dash with the {name} design, by day, at 87 km/h", "dash_alt_night": "Bike dash with the {name} design, at night, at 87 km/h", "design_alt": "{name} design", "a_btn_version": "Version {v}, {mb} MB", "bike_start": "These are the bikes on our list. It grows with every rider who tries it and tells us.", "bike_none": "It's not on our list, and that's not a no. If your dash shows a QR code to connect your phone, try it for free.", "bike_many": "{n} models. Keep typing to find yours.", "bike_generic": "is on the Android list. On iPhone, check it for free: the app tells you whether your dash is compatible.", "bike_125x": "the app is tested daily on this bike, on Android and on iPhone.", "bike_350": "works on Android from version 2.4. On iPhone, from 1.3.", "bike_t350x": "works on Android from version 2.4. On iPhone, check it for free.", "bike_368g": "works on Android. On iPhone, from version 1.3; check it for free before you pay.", "bike_368m": "works on iPhone.", "bike_qj": "works on Android. On iPhone, from version 1.3.", "bike_gpx": "a user in Thailand has it working. Touch control is not confirmed.", "bike_place": "Zontes"}</script>
+<script src="../portada.js?v=20261216"></script>
 </body>
 </html>

@@ -1,0 +1,100 @@
+/* Aspecto del editor en la web. editor.css queda igual que en las apps; esto va encima y solo aquí.
+   La cabecera toma el color del diseño que se edita (web.js); la zona de trabajo es neutra para juzgar los colores. */
+:root{
+  --bg:#101411; --surface:#1A201C; --surface-high:#28302B; --line:#3A443D;
+  --text:#EEF2EA; --text2:#A9B5A6; --accent:var(--glow); --gold:var(--glow);
+  --flood:#25103D; --ink:#FF8F6B; --glow:#FF8F6B;
+  --cab:72px; --panel:430px; --out:cubic-bezier(.16,1,.3,1);
+}
+html,body{font-size:16px}
+button{border-radius:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+button.primary{background:var(--glow);color:#101411;border-radius:14px}
+
+.top{flex:none;height:calc(var(--cab) + env(safe-area-inset-top,0px));padding:0 clamp(14px,2vw,28px);padding-top:env(safe-area-inset-top);gap:16px;background:var(--flood);color:var(--ink);transition:background-color .5s,color .5s}
+.top button{color:inherit}
+.w-marca img{display:block;width:38px;height:38px;border-radius:50%}
+.top .name{font:800 clamp(21px,2.5vw,36px)/1.15 archivo_extrabold,system-ui,sans-serif;letter-spacing:-.04em;color:inherit;border:0;border-radius:10px;padding:6px 8px;text-overflow:ellipsis}
+.top .name:hover{box-shadow:inset 0 -2px 0 currentColor;border-radius:0}
+.top .name:focus{outline:0;border-radius:0;box-shadow:inset 0 -3px 0 currentColor}
+.w-galeria{color:inherit;font-family:archivo_semibold,system-ui,sans-serif;text-decoration:none;padding:12px 4px}
+.w-galeria:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
+.top .seg{background:none;box-shadow:inset 0 0 0 2px currentColor;border-radius:14px;padding:4px}
+.top .seg button{height:38px;padding:0 15px;border-radius:10px;font-family:archivo_semibold,system-ui,sans-serif;font-size:15px}
+.top .seg button.on{background:var(--ink);color:var(--flood);font-family:archivo_semibold,system-ui,sans-serif}
+.top a:focus-visible,.top button:focus-visible{outline-color:currentColor}
+
+.stage{top:var(--cab);padding:16px 16px 0}
+.canvas-wrap{background:#0B0C0C;border-radius:clamp(14px,2vw,28px);padding:2% 2% 3.2%;box-shadow:inset 0 0 0 1px #34383a,inset 0 2px 0 #52585a}
+canvas{border-radius:clamp(5px,.7vw,10px)}
+.stage-bar{padding:10px 0;gap:8px}
+.stage-bar .icon{background:none;min-width:44px;height:44px;font-size:21px}
+.stage-bar .icon:hover:not(:disabled){background:var(--surface-high)}
+.check{font-size:15px;min-height:44px}
+input[type=checkbox]{accent-color:var(--glow);width:18px;height:18px}
+.banner{font-size:15px;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.banner .small{background:var(--text);color:#101411;min-height:40px;padding:0 14px;font-family:archivo_semibold,system-ui,sans-serif}
+
+.panel{padding:0 16px 110px}
+.tabs{gap:0;padding:10px 0 12px;z-index:2}
+.tabs button{background:none;border-radius:0;min-height:46px;padding:0 4px;font-family:archivo_semibold,system-ui,sans-serif;font-size:16px;color:var(--text2);box-shadow:inset 0 -2px 0 var(--line)}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{background:none;color:var(--text);box-shadow:inset 0 -4px 0 var(--glow);font-family:archivo_extrabold,system-ui,sans-serif}
+.tab-body{padding-top:4px}
+h3{font:21px/1.15 archivo_extrabold,system-ui,sans-serif;letter-spacing:-.025em;text-transform:none;color:var(--text);margin:24px 0 10px}
+.tab-body>h3:first-child{margin-top:8px}
+.chips{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.chips button{background:var(--surface-high);border:0;min-height:48px;font-size:15px}
+.chips button:hover,.row-actions button:hover,.nudge button:hover,.pick button:hover{background:#38423B}
+.layers{gap:5px}
+.layers li{border-radius:12px;padding:12px 14px;font-size:15.5px}
+.layers li:hover{background:var(--surface-high)}
+.layers li.on{outline:2px solid var(--glow);outline-offset:-2px}
+.layers .t{font-size:14px;min-width:62px}
+input,select{border:0;border-radius:10px;min-height:42px;padding:6px 12px}
+input[type=range]{padding:0;min-height:30px;background:none}
+input[type=color]{width:52px;height:42px;border-radius:10px;border:0}
+input[type=checkbox]{min-height:0}
+button.small{font-size:14.5px;min-height:38px}
+.field>span,.group>label,.hint,.pos summary,.msg{font-size:14.5px}
+.group{border-radius:14px;padding:12px 14px}
+.group input,.group select,.group button{background-color:var(--surface-high)}
+.group input[type=range]{background:none}
+
+.bottom{padding:14px 16px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.bottom .primary{max-width:none;min-height:56px;font-size:18px;transition:transform .2s var(--out),background-color .5s}
+.bottom .primary:hover{transform:translateY(-2px)}
+.toast{background:var(--text);color:#101411;border-radius:14px;padding:13px 18px;font-family:archivo_semibold,system-ui,sans-serif;bottom:96px}
+.dialog{background:rgba(8,11,9,.82)}
+.dialog-box{border-radius:20px;padding:26px;max-width:500px}
+.dialog-box h3{margin-top:0;font-size:28px;letter-spacing:-.035em}
+.dialog-actions{margin-top:22px;gap:10px}
+.dialog-actions button{min-height:48px;padding:0 20px}
+.help li{font-size:15.5px;margin:9px 0}
+
+@media (min-width:900px){
+  .stage{top:var(--cab);padding:clamp(18px,2.4vw,36px) clamp(18px,2.4vw,36px) 0}
+  .canvas-wrap,.stage-bar,.banner{width:min(100%,calc((100vh - var(--cab) - 150px)*1.86));margin-inline:auto}
+  .panel{width:var(--panel);top:var(--cab);height:calc(100vh - var(--cab));max-height:none;background:var(--surface);padding:6px 20px 110px;scrollbar-width:thin;scrollbar-color:#465049 transparent}
+  .panel .tabs{background:var(--surface)}
+  .panel .layers li,.panel .group{background:#232A26}
+  .panel .layers li:hover,.panel .layers li.on{background:var(--surface-high)}
+  .panel input,.panel select{background-color:#101411}
+  .panel input[type=range]{background:none}
+  .bottom{left:auto;width:var(--panel);padding:26px 20px 20px;background:linear-gradient(transparent,var(--surface) 34%)}
+}
+@media (max-width:899px){
+  .stage{padding-top:10px}
+  .tabs{top:auto;position:static}
+}
+@media (max-width:600px){
+  :root{--cab:62px}
+  .top{gap:8px}
+  .w-galeria{display:none}
+  .w-marca img{width:34px;height:34px}
+  .top .seg button{height:34px;padding:0 10px;font-size:14px}
+  .top .name{padding-inline:4px}
+  .stage{padding-inline:12px}.panel{padding-inline:14px}
+  .stage-bar{padding:4px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

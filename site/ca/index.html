@@ -1,9 +1,19 @@
 <!doctype html>
-<html lang="ca">
+<html lang="ca" data-modo="dia" style="--kd:0.96;--km:1">
 <head>
 <meta charset="utf-8">
-<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});</script>
-
+<!-- Written by docs/web-home/build.py; do not edit by hand. -->
+<style>
+html,body{background:#4FC0EE}
+html[data-modo="noche"],html[data-modo="noche"] body{background:#25103D}
+html[data-modo="noche"]{--flood:#25103D;--ink:#FF8F6B}
+</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. A chosen language is remembered. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RideScreen AA · Android Auto sense cables al quadre de la teva Zontes</title>
 <meta name="description" content="App gratuïta i sense anuncis que posa Android Auto sense fils al quadre de la teva Zontes (125X, 125V, 368G, 368K, 368E…) i altres motos amb quadre EasyConn/Carbit. Navegació, música, benzineres, viatges, vídeos i app per al rellotge.">
@@ -25,318 +35,167 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ridescreen.app/ca/">
 <meta property="og:title" content="RideScreen AA · Android Auto sense cables a la teva Zontes">
-<meta property="og:description" content="Gratuïta, sense anuncis i de codi obert. Google Maps, Waze, Spotify i l'Assistent al quadre de la teva moto.">
+<meta property="og:description" content="Gratuïta, sense anuncis i de codi obert. Google Maps, Waze, Spotify i l&#x27;Assistent al quadre de la teva moto.">
 <meta property="og:image" content="https://ridescreen.app/img/og.jpg">
 <meta property="og:locale" content="ca_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#161D18">
+<meta name="theme-color" content="#25103D">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RideScreen AA",
- "operatingSystem":"Android 10+","applicationCategory":"TravelApplication",
- "description":"Android Auto inalámbrico en el cuadro de motos Zontes y otras con cuadro EasyConn/Carbit.",
- "url":"https://ridescreen.app/ca/","downloadUrl":"https://github.com/mgb1982/ridescreen-aa/releases/latest",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["es","ca","en","it","el","ru","de","fr","pt","th"],
- "license":"https://www.gnu.org/licenses/agpl-3.0.html"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RideScreen AA", "operatingSystem": "Android 10+", "applicationCategory": "TravelApplication", "description": "Android Auto inalámbrico en el cuadro de motos Zontes y otras con cuadro EasyConn/Carbit.", "url": "https://ridescreen.app/ca/", "downloadUrl": "https://github.com/mgb1982/ridescreen-aa/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"], "license": "https://www.gnu.org/licenses/agpl-3.0.html"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
-<style>
-/* Same palette and type as the guides (the app's own): forest green surfaces, brass accent. */
-:root {
-  --bg: #161D18; --surface: #212B24; --surface-2: #2A362E; --fg: #EEF2EA; --muted: #A9B5A6;
-  --accent: #D1A955; --accent-ink: #18211A; --line: #34423A;
-  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
-  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-    --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-  --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
-a { color: var(--accent); }
-img { max-width: 100%; height: auto; display: block; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 18px; }
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6.4vw, 62px); line-height: 1.02; letter-spacing: -.01em; }
-h1 span, h2 span { color: var(--accent); }
-h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: 1.08; }
-h3 { font-size: 19px; font-weight: 700; }
-.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-.muted { color: var(--muted); }
-
-/* top bar */
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 700; font-size: 18px; white-space: nowrap; flex-shrink: 0; }
-.brand img { width: 34px; height: 34px; border-radius: 50%; }
-.top nav { margin-left: auto; display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: flex-end; }
-.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
-.top nav a:hover { color: var(--fg); }
-
-/* hero */
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-block: 28px 56px; }
-.hero .lede { color: var(--muted); font-size: 19px; margin: 18px 0 26px; max-width: 54ch; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn.ghost { border: 2px solid var(--line); color: var(--fg); }
-.btn:hover { filter: brightness(1.06); }
-.facts { margin-top: 18px; font-size: 14px; color: var(--muted); }
-.facts.alt { margin-top: 6px; }
-.facts.alt a { color: var(--muted); text-decoration: underline; }
-.hero-media { position: relative; justify-self: center; width: min(360px, 100%); }
-.hero-media .video { border-radius: 26px; border: 3px solid var(--line); aspect-ratio: 9 / 16; object-fit: cover; width: 100%; }
-.hero-media .phone { position: absolute; width: 46%; left: -18%; bottom: -6%; border-radius: 20px; border: 3px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
-.badge { position: absolute; right: -10px; top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-
-/* sections */
-section { padding-block: 56px; border-top: 1px solid var(--line); }
-section > .eyebrow { display: block; margin-bottom: 6px; }
-.sub { color: var(--muted); max-width: 62ch; margin: 12px 0 0; }
-
-.bikes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
-.chip.main { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-.card .ic { font-size: 28px; line-height: 1; }
-.card h3 { margin-top: 12px; }
-.card p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
-.card .tag { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
-
-.shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-top: 26px; }
-.shots figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; }
-.shots img { border-radius: 18px; border: 2px solid var(--line); }
-.shots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
-
-.duo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; margin-top: 26px; align-items: center; }
-.duo .dash img { border-radius: 18px; border: 2px solid var(--line); }
-.duo .watch { display: flex; gap: 16px; justify-content: center; }
-.duo .watch img { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 0 6px #2b2b2b, 0 0 0 8px #555; }
-.caption { margin-top: 10px; color: var(--muted); font-size: 15px; text-align: center; }
-
-.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; padding: 0; list-style: none; }
-.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 20px 70px; position: relative; }
-.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--display); display: grid; place-items: center; }
-
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
-summary { cursor: pointer; font-weight: 700; }
-details p { margin: 10px 0 2px; color: var(--muted); }
-
-footer { border-top: 1px solid var(--line); padding-block: 34px 48px; color: var(--muted); font-size: 14px; }
-footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
-footer a { color: var(--fg); }
-
-@media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; gap: 34px; }
-  .hero-media { width: min(300px, 78%); margin-left: 14%; }
-  .duo { grid-template-columns: 1fr; }
-  .top nav { gap: 12px; }
-  .top nav .opt { display: none; }
-}
-.top nav a:has(.flag) { display: inline-flex; align-items: center; }
-.flag { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); display: block; }
-.top nav a:has(.flag):hover .flag { box-shadow: 0 0 0 2px var(--accent); }
-.thanks { margin: 6px 0 0 1.2em; padding: 0; color: var(--muted); columns: 2 220px; }
-.thanks li { margin: 2px 0; break-inside: avoid; }
-
-.ios-note{display:block;margin:0 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-decoration:none;color:var(--fg);font-weight:600;font-size:15px}.ios-note b{color:var(--accent)}.ios-note a{color:inherit;text-decoration:none}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../estilo.css?v=20261216">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen AA</a>
-    <nav>
-      <a href="#funciones" class="opt">Funcions</a>
-      <a href="guia/">Guia</a>
-      <a href="ios/">iPhone</a>
-      <a href="rellotge/" class="opt">Rellotge</a>
-      <a href="https://github.com/mgb1982/ridescreen-aa" class="opt">GitHub</a>
-      <a href="../" lang="es" hreflang="es" title="Español" data-lang="es"><img class="flag" src="../img/flags/es.svg" alt="Español" width="24" height="16"></a>
-      <a href="../en/" lang="en" hreflang="en" title="English" data-lang="en"><img class="flag" src="../img/flags/en.svg" alt="English" width="24" height="16"></a>
-      <a href="../it/" lang="it" hreflang="it" title="Italiano" data-lang="it"><img class="flag" src="../img/flags/it.svg" alt="Italiano" width="24" height="16"></a>
-      <a href="../el/" lang="el" hreflang="el" title="Ελληνικά" data-lang="el"><img class="flag" src="../img/flags/el.svg" alt="Ελληνικά" width="24" height="16"></a>
-      <a href="../ru/" lang="ru" hreflang="ru" title="Русский" data-lang="ru"><img class="flag" src="../img/flags/ru.svg" alt="Русский" width="24" height="16"></a>
-      <a href="../de/" lang="de" hreflang="de" title="Deutsch" data-lang="de"><img class="flag" src="../img/flags/de.svg" alt="Deutsch" width="24" height="16"></a>
-      <a href="../fr/" lang="fr" hreflang="fr" title="Français" data-lang="fr"><img class="flag" src="../img/flags/fr.svg" alt="Français" width="24" height="16"></a>
-      <a href="../pt/" lang="pt" hreflang="pt" title="Português" data-lang="pt"><img class="flag" src="../img/flags/pt.svg" alt="Português" width="24" height="16"></a>
-      <a href="../th/" lang="th" hreflang="th" title="ไทย" data-lang="th"><img class="flag" src="../img/flags/th.svg" alt="ไทย" width="24" height="16"></a>
-    </nav>
-  </header>
-  <div class="ios-note"><a href="ios/">📱 Tens iPhone? <b>RideScreen ja és a l'App Store</b></a><a href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-ca.svg" alt="Descarrega-la a l'App Store" width="152" height="48" style="display:block;margin-top:12px"></a></div>
+<a class="salto" href="#apps">Vés al contingut</a>
 
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Per a Zontes, Voge, CFMoto, Morini, QJ, Benelli i motos amb quadre Carbit / EasyConnect</div>
-      <h1>Android Auto al teu quadre. I <span>tota la teva moto</span>, també.</h1>
-      <p class="lede">Google Maps, Waze, la música i l'Assistent a la pantalla de la teva moto, sense cables. I a sobre, una app que converteix el mòbil en el teu company de conducció complet: aparcament, viatges, seguretat, rellotge i quadre a la teva manera.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/mgb1982/ridescreen-aa/releases/download/v2.5/RideScreen-AA-v2.5.apk" data-apk="phone">⬇️ Descarregar l’APK<span class="apk-meta"></span></a>
-        <a class="btn ghost" href="guia/">Guia d'instal·lació</a>
-      </div>
-      <p class="facts">El teu mòbil, la teva moto, les teves apps — sense limitacions. Gratuïta · sense anuncis · de codi obert · Android 10 o superior</p>
-      <p class="facts alt">Descàrrega directa de l’última versió · <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">també a GitHub</a> · <a href="https://github.com/mgb1982/ridescreen-aa/releases/tag/v2.5">novetats de la v2.5</a></p>
+<header class="hero" id="hero">
+  <div class="escena entra" id="escena">
+    <div class="top">
+      <a class="marca" href="#hero"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+      <nav aria-label="Principal">
+        <a href="#apps">Android i iPhone</a>
+        <a href="#motos">La teva moto</a>
+        <a class="op" href="#capturas">Dissenys</a>
+        <a class="op" href="guia/">Guia</a>
+      </nav>
+      <details class="idioma"><summary>Català</summary><div>
+        <a href="../" lang="es" hreflang="es" data-lang="es">Español</a>
+        <a href="../en/" lang="en" hreflang="en" data-lang="en">English</a>
+        <a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a>
+        <a href="../el/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a>
+        <a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a>
+        <a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a>
+        <a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a>
+        <a href="../pt/" lang="pt" hreflang="pt" data-lang="pt">Português</a>
+        <a href="../th/" lang="th" hreflang="th" data-lang="th">ไทย</a>
+      </div></details>
     </div>
-    <div class="hero-media">
-      <img class="video" src="../img/hero-video.webp" alt="Vista des de la moto amb Android Auto al quadre i la velocitat del viatge sobreimpresa" width="720" height="1280">
-      <img class="phone" src="../img/ca/inicio.webp" alt="Pantalla principal de RideScreen AA connectada a la moto" width="540" height="1198" loading="lazy">
+
+    <h1><span><em>La teva</em> <em>moto té</em></span> <span><em>pantalla.</em> <em>Usa-la.</em></span></h1>
+
+    <div class="mesa">
+      <div>
+        <p class="lede">RideScreen posa el mapa, la navegació i el teu viatge al quadre de la teva moto. Sense cables i amb el mòbil a la butxaca.</p>
+        <div class="cta" id="cta">
+          <a class="btn" data-apk href="https://github.com/mgb1982/ridescreen-aa/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg><span><span class="largo">Descarrega per a </span>Android<small>Gratis, sense anuncis</small></span></a>
+          <a class="insignia" data-ios href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-ca.svg" width="162" height="54" alt="Descarrega-la a l&#x27;App Store"></a>
+        </div>
+      </div>
+      <div class="cuadro">
+        <div class="bisel"><img id="cara" src="../img/hero/costa-sunset-mapa-dia.webp" width="1600" height="832" decoding="sync" fetchpriority="high" alt="Quadre de la moto amb el disseny Costa Sunset · Mapa, de dia, a 87 km/h"></div>
+        <div class="mando">
+          <button class="nombre" type="button" title="Disseny següent"><span id="nombre">Costa Sunset · Mapa</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l8 7-8 7-1.6-1.8L11.6 10 5.4 4.8z"/></svg></button>
+          <div class="fichas" id="fichas" role="group" aria-label="Disseny del quadre"></div>
+          <button class="icono" id="pausa" type="button" aria-label="Pausa el passi de dissenys"><svg viewBox="0 0 20 20" aria-hidden="true"><path d=""/></svg></button>
+          <div class="modo" id="modo" role="group" aria-label="Llum del quadre"><button type="button" data-m="dia">Dia</button><button type="button" data-m="noche">Nit</button></div>
+        </div>
+      </div>
     </div>
   </div>
+</header>
 
-  <section id="motos">
-    <span class="eyebrow">Compatibilitat</span>
-    <h2>Funciona amb <span>la meva moto</span>?</h2>
-    <p class="sub">Si el teu quadre mostra un <b>codi QR</b> per connectar el mòbil (MotoPlay / EasyConnect), gairebé segur que sí. L'app es prova cada dia en una Zontes 125X; parteix d'OpenCfMoto, que funciona amb moltes marques que fan servir el mateix quadre.</p>
-    <div class="bikes">
-      <span class="chip main">Zontes 125X</span><span class="chip main">Zontes 125M</span><span class="chip main">Zontes 125V</span><span class="chip main">Zontes 150X</span><span class="chip main">Zontes 150V</span><span class="chip main">Zontes 125D</span><span class="chip main">Zontes 125E</span><span class="chip main">Zontes 368 (G / K / E)</span><span class="chip main">Zontes 703F</span><span class="chip main">Zontes 703T</span><span class="chip main">Zontes 703RR</span><span class="chip main">Zontes T350X</span><span class="chip main">Zontes 350E</span><span class="chip main">Zontes 350D</span><span class="chip main">Voge 800</span>
-      <span class="chip">CFMoto</span><span class="chip">Voge</span><span class="chip">Moto Morini</span><span class="chip">QJ Motor</span><span class="chip">Benelli</span><span class="chip">Morbidelli</span><span class="chip">Rieju</span><span class="chip">GPX DZ2</span>
-      <p class="muted" style="margin-top:14px;flex-basis:100%">Zontes 350D, 350E i T350X: funcionen des de RideScreen AA 2.4, que inclou els seus arranjaments de connexió. GPX DZ2: un usuari de Tailàndia la reporta funcionant (nov 2026); log de connexió rebut (14 nov): la projecció i la connexió automàtica funcionen; el tàctil no està confirmat.</p>
-
-    <div class="bike-photos" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:18px">
-      <figure style="margin:0;max-width:240px"><img src="../img/moto-703rr-cuadro.webp" alt="Quadre del Zontes 703RR amb Android Auto" width="900" height="1200" loading="lazy" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Zontes 703RR · RideScreen AA 2.3</figcaption></figure>
-      <figure style="margin:0;max-width:240px"><img src="../img/moto-703rr-vista.webp" alt="Vista de la moto amb Google Maps a la 703RR" width="900" height="1200" loading="lazy" style="width:100%;height:auto;border-radius:14px"><figcaption style="font-size:.85rem;opacity:.8;margin-top:6px">Zontes 703RR · RideScreen AA 2.3</figcaption></figure>
-    </div>
+<main>
+  <section class="sec" id="apps">
+    <h2>Dues apps, segons el teu mòbil.</h2>
+    <p class="sub">Totes dues es connecten pel Wi‑Fi de la mateixa moto. El que canvia és el que cada sistema deixa posar al quadre.</p>
+    <div class="apps">
+      <article class="app">
+        <div class="foto"><img src="../img/moto-703rr-cuadro.webp" width="900" height="1200" loading="lazy" style="object-position:50% 62%" alt="Zontes 703RR aparcada amb Google Maps al quadre"></div>
+        <div class="txt">
+          <h3>Android: Android Auto, al quadre</h3>
+          <dl>
+            <dt>Es veu</dt><dd>Google Maps, Waze, la teva música i l'Assistent. O un dels nostres dissenys amb les teves dades.</dd>
+            <dt>Preu</dt><dd>Gratis, sense anuncis i de codi obert.</dd>
+            <dt>Necessites</dt><dd>Android 10 o superior. Es descarrega aquí, no a Google Play.</dd>
+          </dl>
+          <div class="acc"><a class="btn" data-apk href="https://github.com/mgb1982/ridescreen-aa/releases/latest"><span>Descarrega l'APK<small class="apk-meta">Última versió</small></span></a><a href="guia/">Guia d'instal·lació</a></div>
+        </div>
+      </article>
+      <article class="app">
+        <div class="foto movil"><img src="../img/ios/ca-app-home.webp" width="390" height="844" loading="lazy" alt="Pantalla d&#x27;inici de RideScreen a l&#x27;iPhone, amb la vista del quadre"></div>
+        <div class="txt">
+          <h3>iPhone: el nostre mapa, amb el mòbil bloquejat</h3>
+          <dl>
+            <dt>Es veu</dt><dd>Mapa d'Apple, navegació amb carrils, avisos de radars i les teves dades. Waze i Google Maps no: iOS no ho permet.</dd>
+            <dt>Preu</dt><dd>Comprovar si va amb la teva moto és gratis. El desbloqueig complet, 4,99 € un sol cop.</dd>
+            <dt>Necessites</dt><dd>iOS 16 o superior.</dd>
+          </dl>
+          <div class="acc"><a class="insignia" data-ios href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-ca.svg" width="162" height="54" alt="Descarrega-la a l&#x27;App Store"></a><a href="ios/">Tot sobre la de l'iPhone</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="novedades">
-    <span class="eyebrow">Novetats</span>
-    <h2>Novetats de la <span>v2.5</span></h2>
-    <p class="sub">Dashboards a la teva manera, viatges amb més dades i el rellotge més complet. Gratis, com sempre.</p>
-    <div class="grid"><div class="card"><div class="ic">📊</div><h3>Dashboard a la teva manera</h3><p>9 dissenys nous (LED, Analògic, VFD, Mínim, Cabina, Clean, Pit, Classic i Focus) al costat de Sport, Racing i Touring, de dia i de nit. Color d’accent i la teva foto de fons, amb un vel perquè les xifres es llegeixin a ple sol. La zona vermella continua sent vermella.</p><span class="tag">Nou a la 2.5</span></div><div class="card"><div class="ic">🏍️</div><h3>Viatges amb més dades</h3><p>El viatge es grava encara que el mòbil vagi a la butxaca (demana la ubicació «tot el temps» només una vegada, i pots negar-te). Inclinació, forces G i el teu pols als dashboards i als vídeos, amb calibratge de la inclinació.</p><span class="tag">Nou a la 2.5</span></div><div class="card"><div class="ic">⌚</div><h3>Rellotge més complet</h3><p>Bloqueja la moto des del rellotge amb un botó de doble toc: només bloqueja, i es rebutja si la moto es mou. Pols continu durant el viatge, amb la pantalla del rellotge apagada. I actualitza l’app del rellotge des del mòbil.</p><span class="tag">Nou a la 2.5</span></div><div class="card"><div class="ic">⏱️</div><h3>Cronòmetre 0–60 i 0–100</h3><p>Mesura la teva acceleració de 0 a 60 o de 0 a 100 km/h, amb compte enrere 3-2-1 al quadre.</p><span class="tag">Nou a la 2.5</span></div><div class="card"><div class="ic">⛽</div><h3>Benzineres, amb el teu navegador</h3><p>Si tens Waze i Google Maps, tries amb quin navegar fins a cada benzinera.</p><span class="tag">Nou a la 2.5</span></div><div class="card"><div class="ic">🏠</div><h3>Menús nous i quadre sense connexió</h3><p>Pestanyes Inici, Viatges, Moto i Ajustos. Amb la moto apagada veus la vista prèvia del quadre (vertical i horitzontal) i pots connectar-te des d’allà. L’app està en 18 idiomes.</p><span class="tag">Nou a la 2.5</span></div></div>
-    <div class="shots"><figure><img src="../img/ca/inicio.webp" alt="Inici amb la clau" width="540" height="1198" loading="lazy"><figcaption>Inici amb la clau</figcaption></figure><figure><img src="../img/ca/llave.webp" alt="Bloquejar i desbloquejar" width="540" height="1198" loading="lazy"><figcaption>Bloquejar i desbloquejar</figcaption></figure><figure><img src="../img/ca/widget-controles.webp" alt="Widget «Controls de la moto»" width="540" height="1198" loading="lazy"><figcaption>Widget «Controls de la moto»</figcaption></figure><figure><img src="../img/ca/obd.webp" alt="Lector OBD" width="540" height="1198" loading="lazy"><figcaption>Lector OBD</figcaption></figure><figure><img src="../img/ca/dashboard-estilo.webp" alt="Estil del dashboard" width="540" height="1198" loading="lazy"><figcaption>Estil del dashboard</figcaption></figure><figure><img src="../img/ca/dashboard-escala.webp" alt="Escala de les esferes" width="540" height="1198" loading="lazy"><figcaption>Escala de les esferes</figcaption></figure><figure><img src="../img/ca/viaje-obd.webp" alt="Viatge amb dades OBD" width="540" height="1198" loading="lazy"><figcaption>Viatge amb dades OBD</figcaption></figure><figure><img src="../img/ca/pulso.webp" alt="Pulsacions del rellotge" width="540" height="1198" loading="lazy"><figcaption>Pulsacions del rellotge</figcaption></figure><figure style="flex:0 0 320px;align-self:flex-start"><img src="../img/dashboard-cuadro-1.webp" alt="Dashboard al quadre · Racing · Zontes 125X" width="890" height="695" loading="lazy"><figcaption>Dashboard al quadre · Racing</figcaption></figure><figure style="flex:0 0 320px;align-self:flex-start"><img src="../img/dashboard-cuadro-2.webp" alt="Dashboard al quadre · Touring · Zontes 125X" width="890" height="695" loading="lazy"><figcaption>Dashboard al quadre · Touring</figcaption></figure></div>
-    <h3 style="margin-top:28px">❤️ Gràcies</h3><p class="muted" style="margin-top:14px">RideScreen AA està basada en <a href="https://github.com/zanderp/open-cfmoto">OpenCfMoto</a> d'Alexandru (zanderp).</p><p class="muted" style="margin-top:14px"><b>Agraïments especials de la 2.5:</b></p><ul class="thanks"><li>Melo, per deixar l&#x27;iPhone per a les proves d’iOS</li><li>Luis Gil, per les proves diàries, les idees per als menús i la seva ajuda amb el lector OBD</li><li>Ricky, pels registres de la 350E i la 350D</li><li>Inky en Moto, pels registres amb què la T350X va començar a funcionar i pel seu vídeo sobre l’app (<a href="https://youtube.com/@inkyenmoto">youtube.com/@inkyenmoto</a>)</li><li>Tots els testers de les builds de prova de la 2.4 i la 2.5</li></ul><p class="muted" style="margin-top:14px"><b>Donants a Ko-fi — gràcies!</b></p><ul class="thanks"><li>Francisco Javier S.</li><li>José Antonio R.</li><li>Raul</li><li>Luis Gil</li><li>INKY</li><li>Juanma M.</li><li>Alfonsomicra</li><li>Isra</li><li>Dionisios S.</li><li>José Manuel</li><li>Karsten</li><li>Francesc Xavier M.</li><li>Jon</li><li>Alberto</li><li>Donants anònims</li></ul>
+  <section class="sec" id="motos">
+    <h2>Va amb la meva moto?</h2>
+    <p class="sub">Si el quadre mostra un codi QR per connectar el mòbil (MotoPlay, EasyConnect o Carbit), gairebé segur que sí.</p>
+    <label class="busca"><span class="oculto">Busca la teva moto</span><input id="q" type="search" placeholder="Escriu el teu model" autocomplete="off" spellcheck="false" aria-describedby="dice"></label>
+    <p class="dice" id="dice" role="status"></p>
+    <ul class="lista" id="lista"></ul>
   </section>
 
-  <section id="funciones">
-    <span class="eyebrow">Què fa</span>
-    <h2>Molt més que <span>Android Auto</span></h2>
-    <p class="sub">Una app que converteix el mòbil en el teu company de conducció complet: aparcament, viatges, seguretat, rellotge i quadre a la teva manera.</p>
-    <div class="grid">
-      <div class="card"><div class="ic">🔌</div><h3>Es connecta sola</h3><p>Engegues la moto i Android Auto apareix al quadre, amb el mòbil a la butxaca.</p></div>
-      <div class="card"><div class="ic">🎙️</div><h3>«Ok Google»</h3><p>Parla amb l'Assistent des de l'intercomunicador, el rellotge o les ulleres.</p></div>
-      <div class="card"><div class="ic">📲</div><h3>Widget «Connecta»</h3><p>Un toc a la pantalla d’inici i es connecta amb la moto, amb la foto del teu Garatge.</p><span class="tag">Nou a la 2.3</span></div>
-      <div class="card"><div class="ic">👥</div><h3>Mode passatger</h3><p>El teu acompanyant tria destinació i música i mou Android Auto des del seu mòbil.</p><span class="tag">Nou a la 2.3</span></div>
-      <div class="card"><div class="ic">🎮</div><h3>Volum amb intercomunicador</h3><p>Amb «Els botons del manillar impulsen Android Auto», ara pots deixar ▲/▼ per al volum.</p><span class="tag">Nou a la 2.4</span></div>
-    </div>
-    <h3 style="margin-top:30px">La teva moto</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">📸</div><h3>On he aparcat</h3><p>Desa el lloc i una foto; la brúixola del rellotge et porta fins a la moto.</p></div>
-      <div class="card"><div class="ic">⛽</div><h3>Les benzineres més barates</h3><p>Preu oficial de la gasolina 95 a prop teu, i Waze o Maps t’hi porta. Només a Espanya.</p><span class="tag">Nou a la 2.5</span></div>
-      <div class="card"><div class="ic">🔧</div><h3>Manteniment</h3><p>Oli, corretja, ITV… amb avís quan toca, i el teu consum real.</p></div>
-      <div class="card"><div class="ic">🔑</div><h3>La clau, al mòbil</h3><p>Desbloqueja, bloqueja i obre el seient o el dipòsit des de l’app, sempre amb confirmació.</p><span class="tag">Nou a la 2.4</span></div>
-    </div>
-    <h3 style="margin-top:30px">Els teus viatges</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">🏍️</div><h3>Els teus viatges</h3><p>Cada sortida es desa sola, encara que el mòbil vagi a la butxaca: ruta per velocitat, mapa de calor, rècords i trofeus.</p><span class="tag">Nou a la 2.5</span></div>
-      <div class="card"><div class="ic">🎬</div><h3>Vídeo del viatge</h3><p>Ajunta els teus clips (Ray-Ban Meta, càmera, mòbil) amb mapa, velocitat i hora a sobre.</p></div>
-      <div class="card"><div class="ic">🚦</div><h3>Els teus semàfors</h3><p>On t'atures més, quant esperes i quin camí és de debò més ràpid.</p></div>
-      <div class="card"><div class="ic">🛟</div><h3>Viatges a salvo</h3><p>El viatge es desa cada 30 s encara que l’app es tanqui. I pots importar rutes GPX.</p><span class="tag">Nou a la 2.3</span></div>
-      <div class="card"><div class="ic">📈</div><h3>Vídeo amb inclinació, G i pols</h3><p>La teva inclinació, les forces G i el teu pols al vídeo del viatge, amb un resum final dels teus màxims.</p><span class="tag">Nou a la 2.5</span></div>
-      <div class="card"><div class="ic">🏍️</div><h3>Viatges amb dades de l’OBD</h3><p>Reproducció i vídeo del viatge amb accelerador i RPM, i fusionar recorreguts (es pot desfer).</p><span class="tag">Nou a la 2.4</span></div>
-    </div>
-    <h3 style="margin-top:30px">Seguretat</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">🆘</div><h3>Detector de caigudes</h3><p>Alarma al mòbil i al rellotge i, si no respons, SMS amb la teva ubicació.</p><span class="tag">Experimental</span></div>
-    </div>
-    <h3 style="margin-top:30px">Rellotge Wear OS</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">⌚</div><h3>Al canell</h3><p>Propera maniobra, brúixola cap a la teva moto aparcada i creueta per a Android Auto, amb l'alarma de caiguda.</p></div>
-    </div>
-    <h3 style="margin-top:30px">Quadre a la teva manera</h3>
-    <div class="grid">
-      <div class="card"><div class="ic">📱</div><h3>Dashboards sense OBD</h3><p>Sense adaptador: targetes amb dades del mòbil (hora, viatge, altitud, bateria…) i rellotge analògic a Classic i Sport.</p><span class="tag">Nou a la 2.5</span></div>
-      <div class="card"><div class="ic">🔌</div><h3>Lector OBD</h3><p>Amb un adaptador ELM327 Bluetooth i <b>només lectura</b>: dades disponibles, codis d’avaria i RPM, velocitat, temperatura i accelerador en directe. I lectura contínua mentre projectes: «motor en marxa» surt de les RPM reals.</p><span class="tag">Nou a la 2.4</span></div>
-      <div class="card"><div class="ic">🎯</div><h3>Imatge a mida</h3><p>Ajusta la imatge al quadre amb fletxes, veient el resultat en directe a la moto.</p></div>
-      <div class="card"><div class="ic">🎬</div><h3>Al quadre i en aparcar</h3><p>Benvinguda en començar a projectar, comiat amb el resum del dia i avís de pluja en aparcar per a les properes hores on has deixat la moto.</p><span class="tag">Nou a la 2.4</span></div>
-      <div class="card"><div class="ic">⏱️</div><h3>Cronòmetre 0–60 i 0–100</h3><p>Mesura la teva acceleració de 0 a 60 o de 0 a 100 km/h, amb compte enrere al quadre.</p><span class="tag">Nou a la 2.5</span></div>
+  <section class="sec" id="funciones">
+    <h2>Abans, durant i després del viatge.</h2>
+    <p class="sub">Tot això és a les dues apps. Les pantalles són de la d'Android.</p>
+    <div class="ruta" tabindex="0" role="group" aria-label="Un viatge amb RideScreen">
+      <article><figure><img src="../img/ca/llave.webp" width="540" height="1199" loading="lazy" alt="Menú per desbloquejar, bloquejar i obrir el dipòsit o el seient"></figure>
+        <h3>Obres des del mòbil</h3><p>Desbloqueja la moto, el seient o el dipòsit, si la teva moto té clau sense contacte.</p></article>
+      <article><figure><video id="clip" src="../img/noche.mp4" poster="../img/noche.webp" width="608" height="1080" muted loop playsinline preload="none" aria-label="Vídeo real circulant de nit amb un disseny de RideScreen al quadre"></video></figure>
+        <h3>Condueixes amb tot al quadre</h3><p>Gravat al carrer amb una Zontes 125X. El viatge es desa encara que el mòbil vagi a la butxaca.</p></article>
+      <article><figure><img src="../img/ca/gasolineras.webp" width="540" height="1199" loading="lazy" alt="Llista de benzineres properes amb el seu preu"></figure>
+        <h3>Reposes on és més barat</h3><p>Preu oficial de les benzineres properes, només a Espanya. I en aparcar, desa el lloc.</p></article>
+      <article><figure><img src="../img/ca/viaje.webp" width="540" height="1199" loading="lazy" alt="Mapa d&#x27;un viatge amb la ruta acolorida segons la velocitat"></figure>
+        <h3>Tornes a veure la ruta</h3><p>El recorregut acolorit per velocitat, els teus rècords i un vídeo amb els teus clips i el mapa a sobre.</p></article>
     </div>
   </section>
 
   <section id="capturas">
-    <span class="eyebrow">Captures</span>
-    <h2>Així es <span>veu</span></h2>
-    <div class="shots">
-      <figure><img src="../img/ca/inicio.webp" alt="Pantalla principal" width="540" height="1198" loading="lazy"><figcaption>Pantalla principal</figcaption></figure>
-      <figure><img src="../img/ca/gasolineras.webp" alt="Benzineres properes" width="540" height="1198" loading="lazy"><figcaption>Benzineres</figcaption></figure>
-      <figure><img src="../img/ca/viaje.webp" alt="Viatge pintat per velocitat" width="540" height="1198" loading="lazy"><figcaption>Els teus viatges</figcaption></figure>
-      <figure><img src="../img/ca/semaforos.webp" alt="Mapa de semàfors" width="540" height="1198" loading="lazy"><figcaption>Semàfors</figcaption></figure>
-      <figure><img src="../img/ca/trofeos.webp" alt="Trofeus" width="540" height="1198" loading="lazy"><figcaption>Trofeus</figcaption></figure>
-      <figure><img src="../img/ca/aparcamiento.webp" alt="Aparcament" width="540" height="1198" loading="lazy"><figcaption>Aparcament</figcaption></figure>
-      <figure><img src="../img/ca/mantenimiento.webp" alt="Manteniment" width="540" height="1198" loading="lazy"><figcaption>Manteniment</figcaption></figure>
-      <figure><img src="../img/ca/caidas.webp" alt="Detector de caigudes" width="540" height="1198" loading="lazy"><figcaption>Detector de caigudes</figcaption></figure>
+    <div class="sec">
+      <h2>87 km/h es poden explicar de moltes maneres.</h2>
+      <p class="sub">Hi ha 41 dissenys per importar a les dues apps, gairebé tots amb versió de dia i de nit. I un editor per fer el teu, amb les teves fotos i els teus colors.</p>
+      <div class="fila"><a class="btn" href="../dashpacks/">Veure els 41 dissenys</a><a class="btn borde" href="../editor/?lang=ca">Crear el meu</a></div>
     </div>
-    <div class="duo">
-      <div class="dash"><img src="../img/cuadro.webp" alt="El quadre amb el marc groc d'ajust" width="720" height="392" loading="lazy"><p class="caption">Ajust de la imatge, en directe al quadre</p></div>
-      <div><div class="watch"><img src="../img/ca/reloj-giro.webp" alt="Avís de gir al rellotge" width="300" height="300" loading="lazy"><img src="../img/ca/reloj-brujula.webp" alt="Brúixola cap a la moto al rellotge" width="300" height="300" loading="lazy"></div><p class="caption">App per a rellotges Wear OS · <a href="rellotge/">guia del rellotge</a></p></div>
-    </div>
+    <div class="muro" id="muro"></div>
   </section>
 
-  <section id="empezar">
-    <span class="eyebrow">Començar</span>
-    <h2>A punt en <span>10 minuts</span></h2>
-    <ol class="steps">
-      <li><h3>Descarrega l'APK</h3><p class="muted">Amb el botó de dalt, directe (o <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">des de GitHub</a>). Les versions següents te les ofereix la mateixa app.</p></li>
-      <li><h3>Prepara Android Auto</h3><p class="muted">Un ajust d'una sola vegada a Android Auto. La guia t'ho ensenya amb captures.</p></li>
-      <li><h3>Escaneja el QR del quadre</h3><p class="muted">I prem Connectar. A partir d'aquí, es connecta sola en engegar la moto.</p></li>
-    </ol>
-    <p class="sub"><a href="guia/">Veure la guia pas a pas →</a></p>
-  </section>
-
-  <section id="preguntas">
-    <span class="eyebrow">Preguntes</span>
-    <h2>Preguntes <span>freqüents</span></h2>
-    <details><summary>És una app oficial de Zontes?</summary><p>No. És un projecte independent, fet per un motorista per a la seva Zontes i compartit amb la comunitat. No està afiliat amb Zontes, CFMoto, Carbit ni Google.</p></details>
-    <details><summary>Quant costa?</summary><p>Res. És gratuïta, sense anuncis ni subscripcions, i el codi és obert (llicència AGPL-3.0). La fa una sola persona, amb l’ajuda de la comunitat de testers. Si t’és útil, em pots <a href="https://ko-fi.com/mgb1982">convidar a un cafè</a>.</p></details>
-    <details><summary>Per què no és a Google Play?</summary><p>Està en camí. Mentrestant es descarrega des d'aquest web; si Play Protect avisa, és perquè encara no coneix l'app: Més detalls → Instal·la igualment.</p></details>
-    <details><summary>Què passa amb les meves dades?</summary><p>Els teus viatges, fotos i ajustos es queden al teu mòbil: no hi ha comptes ni núvol. L'app només envia informes anònims d'errors (sense res que t'identifiqui) per poder arreglar-los, i els pots desactivar.</p></details>
-    <details><summary>Necessito dades mòbils?</summary><p>Per als mapes, la música en streaming i les benzineres, sí, igual que amb Android Auto al cotxe. La connexió amb la moto és pel seu propi Wi‑Fi.</p></details>
-    <details><summary>Alguna cosa no funciona, què faig?</summary><p>Mira la <a href="guia/">guia</a>, que té els errors més habituals. Si continua, a l'app: ❓ Ajuda → Compartir registres, i envia-ho explicant què ha passat.</p></details>
-  </section>
-</div>
-
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="https://github.com/mgb1982/ridescreen-aa/releases/download/v2.5/RideScreen-AA-v2.5.apk" data-apk="phone">Descarregar</a>
-      <a href="guia/">Guia</a>
-      <a href="rellotge/">Rellotge</a>
-      <a href="https://github.com/mgb1982/ridescreen-aa">Codi font</a>
-      <a href="https://github.com/mgb1982/ridescreen-aa/blob/main/PRIVACY.md">Privadesa</a>
-      <a href="https://ko-fi.com/mgb1982">☕ Ko-fi</a>
-      <a href="../" lang="es" data-lang="es">Español</a>
-      <a href="../en/" lang="en" data-lang="en">English</a>
-      <a href="../it/" lang="it" data-lang="it">Italiano</a>
-      <a href="../el/" lang="el" data-lang="el">Ελληνικά</a>
-      <a href="../ru/" lang="ru" data-lang="ru">Русский</a>
-      <a href="../de/" lang="de" data-lang="de">Deutsch</a>
-      <a href="../fr/" lang="fr" data-lang="fr">Français</a>
-      <a href="../pt/" lang="pt" data-lang="pt">Português</a>
-      <a href="../th/" lang="th" data-lang="th">ไทย</a>
-    </div>
-    <p>RideScreen AA està basada en <a href="https://github.com/zanderp/open-cfmoto">OpenCfMoto</a> d'Alexandru (zanderp). Programari lliure amb llicència AGPL-3.0.</p>
-    <p>No és una app oficial ni està afiliada amb Zontes, CFMoto, Carbit ni Google. Android Auto és una marca de Google LLC. Fes-la servir amb responsabilitat: la mirada, sempre a la carretera.</p>
+  <div class="sec citas">
+    <figure><blockquote>«Avui per fi l'he provada a la meva Zontes 368G ETC i és una passada, quina app has creat!!»</blockquote><figcaption>Nino, Zontes 368G ETC, Android (traduït del castellà)</figcaption></figure>
+    <figure><blockquote>«L'he provada tot aquest matí i la veritat és que va molt fluida i molt bé, molt content, així que l'he desbloquejada.»</blockquote><figcaption>George, Zontes 368G ETC Enduro, iPhone (traduït del castellà)</figcaption></figure>
   </div>
-</footer>
-<script>
-/* Direct APK download: point [data-apk] links at the latest release's APK (phone or watch) and show version + size.
-   Without JS, or if the GitHub API fails, they keep pointing at the release page. */
-(function(){var els=document.querySelectorAll("[data-apk]");if(!els.length||!window.fetch)return;
-fetch("https://api.github.com/repos/mgb1982/ridescreen-aa/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;
-var ph=null,w=null;(j.assets||[]).forEach(function(a){if(!/\.apk$/i.test(a.name))return;if(/wear/i.test(a.name)){w=w||a}else{ph=ph||a}});
-var v=(j.tag_name||"").replace(/^v/,"");
-els.forEach(function(e){var a=e.getAttribute("data-apk")==="watch"?w:ph;if(!a)return;e.href=a.browser_download_url;e.setAttribute("download","");
-var m=e.querySelector(".apk-meta");if(m)m.textContent=" · v"+v+" · "+Math.round(a.size/1048576)+" MB";});}).catch(function(){});})();
-</script>
+
+  <section class="sec faq" id="preguntas">
+    <h2>Abans d'instal·lar</h2>
+    <div>
+      <details><summary>És una app oficial de Zontes?</summary><p>No. És un projecte independent, fet per un motorista per a la seva Zontes i compartit amb la comunitat. No està afiliat amb Zontes, CFMoto, Carbit, Google ni Apple.</p></details>
+      <details><summary>Per què la d'Android no és a Google Play?</summary><p>Està en camí. Mentrestant es descarrega des d'aquest web. Si Play Protect avisa, és perquè encara no coneix l'app: Més detalls, Instal·la igualment.</p></details>
+      <details><summary>Necessito un adaptador OBD?</summary><p>Només per veure dades del motor, com les RPM, la temperatura o l'accelerador. Sense adaptador tens mapa, velocitat per GPS, hora i viatge. L'app només llegeix, no toca res de la moto.</p></details>
+      <details><summary>Què passa amb les meves dades?</summary><p>Els teus viatges, fotos i ajustos es queden al teu mòbil: no hi ha comptes. L'app envia informes anònims d'errors per poder arreglar-los. Ho tens tot a <a href="../privacidad/">privadesa</a>.</p></details>
+      <details><summary>Gasta dades mòbils?</summary><p>Per als mapes, la música en streaming i les benzineres, sí. La connexió amb la moto va pel seu propi Wi‑Fi.</p></details>
+      <details><summary>Alguna cosa no funciona, què faig?</summary><p>Mira la <a href="guia/">guia</a>, que té els errors més habituals. Si continua igual, comparteix els registres des de l'app o escriu a <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="cierre" id="empezar"><div>
+    <h2>Deu minuts i arrenques.</h2>
+    <ol class="pasos">
+      <li><b>Instal·la l'app</b>L'APK des d'aquí o, a l'iPhone, des de l'App Store.</li>
+      <li><b>Escaneja el QR del quadre</b>A Android hi ha un ajust previ d'un sol cop; la guia el mostra amb captures.</li>
+      <li><b>Prem Connectar</b>La imatge apareix al quadre i ja pots guardar el mòbil.</li>
+    </ol>
+    <div class="cta"><a class="btn" data-apk href="https://github.com/mgb1982/ridescreen-aa/releases/latest"><span>Descarrega per a Android</span></a><a class="insignia" data-ios href="https://apps.apple.com/app/id6837837867"><img src="../img/appstore-badge-ca.svg" width="162" height="54" alt="Descarrega-la a l&#x27;App Store"></a></div>
+  </div></section>
+</main>
+
+<footer class="pie"><div>
+  <div class="enlaces"><a href="guia/">Guia</a><a href="ios/">iPhone</a><a href="rellotge/">Rellotge</a><a href="../dashpacks/">Dissenys</a><a href="../editor/?lang=ca">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Codi font</a><a href="../privacidad/">Privadesa</a><a href="https://ko-fi.com/mgb1982">Convida'm a un cafè</a></div>
+  <p>Gràcies a tothom qui la prova i hi dona suport: Melo, Luis Gil, Ricky, <a href="https://youtube.com/@inkyenmoto">Inky en Moto</a>, Francisco Javier S., José Antonio R., Raul, Juanma M., Alfonsomicra, Isra, Dionisios S., José Manuel, Karsten, Francesc Xavier M., Jon, Alberto i els donants anònims.</p>
+  <p>RideScreen AA està basada en <a href="https://github.com/zanderp/open-cfmoto">OpenCfMoto</a> d'Alexandru (zanderp). Programari lliure sota llicència AGPL-3.0.</p>
+  <p>No és una app oficial ni està afiliada amb Zontes, CFMoto, Carbit, Google ni Apple. Android Auto és una marca de Google LLC. iPhone i App Store són marques d'Apple Inc. Fes-la servir amb responsabilitat: la vista, sempre a la carretera.</p>
+</div></footer>
+<script type="application/json" id="textos">{"pause": "Pausa el passi de dissenys", "resume": "Reprèn el passi de dissenys", "dash_alt_day": "Quadre de la moto amb el disseny {name}, de dia, a 87 km/h", "dash_alt_night": "Quadre de la moto amb el disseny {name}, de nit, a 87 km/h", "design_alt": "Disseny {name}", "a_btn_version": "Versió {v}, {mb} MB", "bike_start": "Aquestes són les motos de la nostra llista. Creix amb cada motorista que la prova i ens ho explica.", "bike_none": "No la tenim a la llista, i això no és un no. Si el teu quadre mostra un QR per connectar el mòbil, prova-la gratis.", "bike_many": "{n} models. Continua escrivint per veure el teu.", "bike_generic": "és a la llista d'Android. A l'iPhone, comprova-ho gratis: l'app et diu si el teu quadre és compatible.", "bike_125x": "l'app es prova cada dia en aquesta moto, a Android i a l'iPhone.", "bike_350": "funciona a Android des de la versió 2.4. A l'iPhone, des de la 1.3.", "bike_t350x": "funciona a Android des de la versió 2.4. A l'iPhone, comprova-ho gratis.", "bike_368g": "funciona a Android. A l'iPhone, des de la versió 1.3; comprova-ho gratis abans de pagar.", "bike_368m": "funciona a l'iPhone.", "bike_qj": "funciona a Android. A l'iPhone, des de la versió 1.3.", "bike_gpx": "un usuari de Tailàndia la té funcionant. El tàctil no està confirmat.", "bike_place": "Zontes"}</script>
+<script src="../portada.js?v=20261216"></script>
 </body>
 </html>
