@@ -854,14 +854,6 @@ object GroupRideLogic {
     /** Riders that count for "N riders" on a card: everybody the server lists except the ones who left. */
     fun activeCount(members: List<GroupMember>): Int = members.count { it.state != GroupMemberState.LEFT }
 
-    /**
-     * The farthest rider among those who can still be on the road (moving or stopped, with a position): the one the group
-     * waits for. null when nobody else has a position.
-     */
-    fun farthest(infos: List<GroupMemberInfo>): GroupMemberInfo? = infos
-        .filter { !it.isYou && it.distanceMeters != null && it.member.state != GroupMemberState.LEFT }
-        .maxByOrNull { it.distanceMeters!! }
-
     // ---------------------------------------------------------------- time left
 
     fun remainingSeconds(expiresAtMs: Long, nowMs: Long): Int = max(0L, (expiresAtMs - nowMs) / 1000L).toInt()

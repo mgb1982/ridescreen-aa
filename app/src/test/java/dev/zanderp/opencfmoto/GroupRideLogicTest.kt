@@ -653,19 +653,6 @@ class GroupRideLogicTest {
         assertEquals(1111.95, mark.distanceMeters, 1.0)
     }
 
-    @Test fun farthestIsTheOneTheGroupWaitsFor() {
-        val list = infos(
-            listOf(
-                member("ME", "Manel", 41.0, 2.0, GroupMemberState.MOVING),
-                member("A1", "Near", 41.001, 2.0, GroupMemberState.MOVING),
-                member("B2", "Far", 41.02, 2.0, GroupMemberState.STOPPED),
-                member("C3", "Gone", 41.5, 2.0, GroupMemberState.LEFT),
-            ),
-        )
-        assertEquals("B2", GroupRideLogic.farthest(list)!!.id)
-        assertNull(GroupRideLogic.farthest(infos(listOf(member("ME", "Manel", 41.0, 2.0, GroupMemberState.MOVING)))))
-    }
-
     @Test fun ridersWhoLeftDoNotCount() {
         val members = listOf(member("A", "A", 1.0, 1.0, GroupMemberState.MOVING), member("B", "B", null, null, GroupMemberState.LEFT), member("C", "C", null, null, GroupMemberState.LOST))
         assertEquals(2, GroupRideLogic.activeCount(members))

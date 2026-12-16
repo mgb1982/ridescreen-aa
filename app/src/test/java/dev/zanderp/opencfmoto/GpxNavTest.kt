@@ -2,6 +2,7 @@
 package dev.zanderp.opencfmoto
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -24,6 +25,16 @@ class GpxNavTest {
         assertTrue(mid.offTrackM < 5.0)
         assertNotNull(mid.etaSec)
         assertTrue(mid.etaSec!! in 100L..130L)
+    }
+
+    @Test
+    fun theEndIsOnlyTheEndWhenTheRiderIsThere() {
+        val pts = (0..20).map { GpxPoint(it * 0.001, 0.0) }
+        val far = GpxNav(GpxTrack("t", pts, emptyList())).progress(0.06, 0.0)!!
+        assertTrue(far.remainM < 40.0)   // 4 km past it, the nearest point of the route is its end
+        assertFalse(far.atEnd)
+        assertTrue(GpxNav(GpxTrack("t", pts, emptyList())).progress(0.02, 0.0003)!!.atEnd)
+        assertFalse(GpxNav(GpxTrack("t", pts, emptyList())).progress(0.01, 0.0)!!.atEnd)
     }
 
     @Test

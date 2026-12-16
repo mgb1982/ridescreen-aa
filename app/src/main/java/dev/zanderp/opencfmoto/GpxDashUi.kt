@@ -2357,7 +2357,7 @@ class GpxDashUi(
                     }
                 }
                 nextView.visibility = View.GONE
-                if (prog.remainM < 40 && !destArrivedSpoken && canDeclareArrival(prog.remainM)) {
+                if (prog.atEnd && !destArrivedSpoken && canDeclareArrival(prog.remainM)) {
                     destArrivedSpoken = true
                     if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_destination_reached))
                     if (autoFinish) {

@@ -790,22 +790,22 @@ object GroupRide {
         return GroupRideLogic.remainingSeconds(s.expiresAtMs, System.currentTimeMillis() + skewMs)
     }
 
-    /** "Group: 4 · last one at 1.2 km" for the dash, or null without a group. */
+    /**
+     * "Group: 4 · last one at 1.2 km" for the dash, or null without a group. The last one is whoever rides furthest behind
+     * me, as in the group's own dashboard; with nobody behind (I am the last, or it is not known) only the count.
+     */
     fun dashText(ctx: Context): String? {
-        if (session == null) return null
-        val list = infos()
-        val n = GroupRideLogic.activeCount(members)
-        val far = GroupRideLogic.farthest(list)?.distanceMeters
+        val d = dashData() ?: return null
+        val n = d.count
+        val far = d.lastKm?.let { it * 1000.0 }
         return if (far == null) ctx.getString(R.string.grp_dash_text_n, n)
         else ctx.getString(R.string.grp_dash_text, n, GroupRideLogic.distanceText(far, Fmt.imperial(ctx), Locale.getDefault()))
     }
 
     /** Part of the dashboard's redraw signature: changes when the card's text would. */
     fun signature(): String {
-        if (session == null) return "-"
-        val list = infos()
-        val far = GroupRideLogic.farthest(list)?.distanceMeters
-        return "${GroupRideLogic.activeCount(members)}|${far?.let { (it / 50.0).toInt() }}"
+        val d = dashData() ?: return "-"
+        return "${d.count}|${d.lastKm?.let { (it * 20).toInt() }}"
     }
 
     /**

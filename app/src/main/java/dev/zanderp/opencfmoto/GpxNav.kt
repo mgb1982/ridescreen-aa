@@ -143,7 +143,13 @@ class GpxNav(
         val etaSec: Long?,
         /** The next stop of the route, in route order; null when none is left. */
         val nextStop: GpxStop? = null,
-    )
+    ) {
+        /**
+         * At the end of the route, and really there: from far away the nearest point of the route can be its end too, and
+         * that read as an arrival (the route asked from an old position, or a detour that passes the destination by).
+         */
+        val atEnd: Boolean get() = remainM < 40.0 && offTrackM <= 80.0
+    }
 
     fun progress(
         lat: Double,

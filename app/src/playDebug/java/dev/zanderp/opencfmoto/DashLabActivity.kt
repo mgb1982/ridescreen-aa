@@ -118,6 +118,31 @@ class DashLabActivity : Activity() {
 
     private fun dash(on: Boolean) = ui { say("dashboard ${if (on) "on" else "off"}: ${DashboardMode.set(applicationContext, on)}") }
 
+    private fun area(km: Double) {
+        val name = "lab"; val dLat = km / 111.32; val dLon = dLat / cos(Math.toRadians(lat))
+        val box = org.maplibre.android.geometry.LatLngBounds.from(lat + dLat, lon + dLon, lat - dLat, lon - dLon)
+        val ends = java.util.concurrent.atomic.AtomicInteger()
+        val done = java.util.concurrent.CountDownLatch(1)
+        ui {
+            MapOfflineManager.downloadArea(
+                this, name, box, GpxOsmdroid.AREA_ZOOM_MIN.toDouble(), 13.0,
+                listOf(MapLibreDashController.STYLE_DAY to false, MapLibreDashController.STYLE_NIGHT to true), { _, _ -> },
+            ) { ok, msg -> say("zona: fin ${ends.incrementAndGet()} ok=$ok $msg"); done.countDown() }
+        }
+        done.await(180, java.util.concurrent.TimeUnit.SECONDS); Thread.sleep(2000)
+        val rt = Runtime.getRuntime(); var peak = 0L; var on = true
+        val meter = Thread { while (on) { peak = maxOf(peak, rt.totalMemory() - rt.freeMemory()); Thread.sleep(50) } }.apply { start() }
+        val t0 = SystemClock.elapsedRealtime()
+        val err = runCatching { OfflineRoadGraph.buildForArea(this, name, lat - dLat, lon - dLon, lat + dLat, lon + dLon) {} }.exceptionOrNull()
+        on = false; meter.join()
+        say("carreteras: ${err ?: "bien"} en ${(SystemClock.elapsedRealtime() - t0) / 1000} s, pico java ${peak / 1048576} MB, finales de zona ${ends.get()}")
+        val r = OfflineRoadGraph.forRoute(this, lat, lon, 41.3751, 2.1491)?.route(lat, lon, 41.3751, 2.1491)
+        say("ruta sin red: ${r?.let { "${it.points.size} puntos, ${it.distanceM.toInt()} m" } ?: "ninguna"}")
+        OfflineRoadGraph.deleteForArea(this, name)
+        ui { MapOfflineManager.deleteArea(this, name) { say("zona borrada: $it") } }
+        Thread.sleep(3000)
+    }
+
     private fun run(s: String) {
         say("== $s")
         when {
@@ -155,6 +180,10 @@ class DashLabActivity : Activity() {
             s == "classic" -> { down(); MapPrefs.setDashModern(this, false) }
             s == "day" || s == "night" -> { down(); NightPrefs.setTheme(this, if (s == "day") MapTheme.DAY else MapTheme.NIGHT) }
             s == "auto" -> { down(); NightPrefs.setTheme(this, MapTheme.AUTO) }
+            // area:10 downloads that many km around the bike like the maps screen does, asks the saved roads for a route, deletes it.
+            s.startsWith("area:") -> area(s.removePrefix("area:").toDouble())
+            // at:41.41286/2.19961/45 puts the bike there, heading that way (a straight road with a known limit).
+            s.startsWith("at:") -> s.removePrefix("at:").split("/").let { lat = it[0].toDouble(); lon = it[1].toDouble(); course = it[2].toFloat() }
             s.startsWith("wait:") -> ride(s.removePrefix("wait:").toDouble())
             s == "down" -> down()
             s.startsWith("design:") -> ui { DashboardMode.setDesign(applicationContext, DashboardMode.Design.byId(s.removePrefix("design:"))) }
