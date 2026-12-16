@@ -4,7 +4,6 @@
 package dev.zanderp.opencfmoto
 
 import android.content.Context
-import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.DataInputStream
@@ -122,9 +121,8 @@ object OfflineRoadGraph {
         onProgress: (String) -> Unit,
     ) {
         onProgress("Fetching roads for offline routing…")
-        val json = fetchRoads(south, west, north, east)
+        val built = fetchRoads(south, west, north, east)
         onProgress("Building routing graph…")
-        val built = parse(json)
         if (built.nodeCount < 2 || built.edgeFrom.isEmpty()) {
             throw IOException("No routable roads found for this area")
         }
@@ -133,7 +131,7 @@ object OfflineRoadGraph {
         LogBus.log("[route] offline graph built for \"$name\": ${built.nodeCount} nodes, ${built.edgeFrom.size} edges")
     }
 
-    private fun fetchRoads(south: Double, west: Double, north: Double, east: Double): JSONObject {
+    private fun fetchRoads(south: Double, west: Double, north: Double, east: Double): RoadNetworkReader.Network {
         // Routable roads only (skip footway/path/cycleway/steps) to keep the download small.
         val cls = "motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|road"
         val q = """
@@ -145,72 +143,10 @@ object OfflineRoadGraph {
         """.trimIndent()
         AppHttp.throttle("overpass-api.de", 1_000)
         val body = "data=" + AppHttp.encode(q)
-        return JSONObject(
-            AppHttp.postForm(OVERPASS, body, readTimeoutMs = 120_000, maxBytes = MAX_ROADS_BYTES),
-        )
-    }
-
-    private class Built(
-        val nodeCount: Int,
-        val lat: DoubleArray,
-        val lon: DoubleArray,
-        val edgeFrom: IntArray,
-        val edgeTo: IntArray,
-        val edgeDist: FloatArray,
-        val edgeClass: ByteArray,
-    )
-
-    private fun parse(root: JSONObject): Built {
-        val els = root.optJSONArray("elements") ?: throw IOException("Empty Overpass response")
-        // First pass: node id → index, collecting coordinates.
-        val idToIdx = HashMap<Long, Int>(els.length())
-        val latList = ArrayList<Double>()
-        val lonList = ArrayList<Double>()
-        for (i in 0 until els.length()) {
-            val e = els.getJSONObject(i)
-            if (e.optString("type") != "node") continue
-            val id = e.optLong("id")
-            if (idToIdx.containsKey(id)) continue
-            idToIdx[id] = latList.size
-            latList.add(e.getDouble("lat"))
-            lonList.add(e.getDouble("lon"))
+        // Read as it arrives: a 50 km area is tens of MB of text, several times that as JSON objects.
+        return AppHttp.postFormStream(OVERPASS, body, readTimeoutMs = 120_000) {
+            RoadNetworkReader.read(it, MAX_ROADS_BYTES, ::classOf)
         }
-        val lat = latList.toDoubleArray()
-        val lon = lonList.toDoubleArray()
-
-        // Second pass: ways → directed edges.
-        val eFrom = ArrayList<Int>()
-        val eTo = ArrayList<Int>()
-        val eDist = ArrayList<Float>()
-        val eCls = ArrayList<Byte>()
-        for (i in 0 until els.length()) {
-            val e = els.getJSONObject(i)
-            if (e.optString("type") != "way") continue
-            val nodes = e.optJSONArray("nodes") ?: continue
-            val tags = e.optJSONObject("tags") ?: continue
-            val hw = tags.optString("highway")
-            if (hw.isEmpty()) continue
-            val klass = classOf(hw).toByte()
-            val ow = tags.optString("oneway").lowercase()
-            val forwardOnly = ow == "yes" || ow == "true" || ow == "1"
-            val backwardOnly = ow == "-1" || ow == "reverse"
-            for (k in 0 until nodes.length() - 1) {
-                val a = idToIdx[nodes.optLong(k)] ?: continue
-                val b = idToIdx[nodes.optLong(k + 1)] ?: continue
-                if (a == b) continue
-                val d = haversineM(lat[a], lon[a], lat[b], lon[b]).toFloat()
-                if (!backwardOnly) { eFrom.add(a); eTo.add(b); eDist.add(d); eCls.add(klass) }
-                if (!forwardOnly) { eFrom.add(b); eTo.add(a); eDist.add(d); eCls.add(klass) }
-            }
-        }
-        return Built(
-            nodeCount = lat.size,
-            lat = lat, lon = lon,
-            edgeFrom = eFrom.toIntArray(),
-            edgeTo = eTo.toIntArray(),
-            edgeDist = eDist.toFloatArray(),
-            edgeClass = ByteArray(eCls.size) { eCls[it] },
-        )
     }
 
     // ---- persistence --------------------------------------------------------------------------
@@ -225,8 +161,10 @@ object OfflineRoadGraph {
         }
     }
 
-    private fun save(f: File, south: Double, west: Double, north: Double, east: Double, b: Built) {
-        DataOutputStream(BufferedOutputStream(f.outputStream())).use { o ->
+    private fun save(f: File, south: Double, west: Double, north: Double, east: Double, b: RoadNetworkReader.Network) {
+        // Written aside and renamed: a half-written graph has a good header and would be picked for routes.
+        val tmp = File(f.path + ".tmp")
+        DataOutputStream(BufferedOutputStream(tmp.outputStream())).use { o ->
             o.writeInt(MAGIC)
             o.writeInt(VERSION)
             o.writeDouble(south); o.writeDouble(west); o.writeDouble(north); o.writeDouble(east)
@@ -238,6 +176,7 @@ object OfflineRoadGraph {
                 o.writeFloat(b.edgeDist[k]); o.writeByte(b.edgeClass[k].toInt())
             }
         }
+        if (!tmp.renameTo(f)) { tmp.delete(); throw IOException("Could not save the routing graph") }
     }
 
     private fun load(f: File): Graph {
@@ -442,7 +381,7 @@ object OfflineRoadGraph {
                 (idx.toLong() and 0xFFFFFFFFL)
     }
 
-    private fun haversineM(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+    internal fun haversineM(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
         val r = 6_371_000.0
         val dLat = Math.toRadians(lat2 - lat1)
         val dLon = Math.toRadians(lon2 - lon1)

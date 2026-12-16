@@ -303,7 +303,16 @@ object AppHttp {
         connectTimeoutMs: Int = 20_000,
         readTimeoutMs: Int = 25_000,
         maxBytes: Int = MAX_RESPONSE_BYTES,
-    ): String {
+    ): String = postFormStream(url, formBody, connectTimeoutMs, readTimeoutMs) { it.readBoundedText(maxBytes) }
+
+    /** Like [postForm], but hands the body to [read] as it arrives: for answers too big to hold as text. */
+    fun <T> postFormStream(
+        url: String,
+        formBody: String,
+        connectTimeoutMs: Int = 20_000,
+        readTimeoutMs: Int = 25_000,
+        read: (java.io.InputStream) -> T,
+    ): T {
         ensureCellularUplink()
         val conn = open(url).apply {
             requestMethod = "POST"
@@ -315,7 +324,7 @@ object AppHttp {
             setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
         }
         conn.outputStream.bufferedWriter().use { it.write(formBody) }
-        return conn.readOrThrow(maxBytes)
+        return conn.readOrThrow(MAX_RESPONSE_BYTES, read)
     }
 
     /** POST a JSON body (OpenRouteService directions with avoids / alternatives). */
@@ -345,12 +354,16 @@ object AppHttp {
 
     fun encode(value: String): String = URLEncoder.encode(value, "UTF-8")
 
-    private fun HttpURLConnection.readOrThrow(maxBytes: Int): String {
+    private fun HttpURLConnection.readOrThrow(maxBytes: Int): String =
+        readOrThrow(maxBytes) { it.readBoundedText(maxBytes) }
+
+    /** [maxErrorBytes] bounds the error page only; [read] sets its own limit on a good answer. */
+    private fun <T> HttpURLConnection.readOrThrow(maxErrorBytes: Int, read: (java.io.InputStream) -> T): T {
         try {
             val code = responseCode
             if (code !in 200..299) {
                 // Drain the error stream so the connection can be reused/closed cleanly.
-                runCatching { errorStream?.readBoundedText(maxBytes) }
+                runCatching { errorStream?.readBoundedText(maxErrorBytes) }
                 val busy = code == 429 || code in 500..599
                 val msg = when {
                     code == 429 -> "Map service is busy (rate limited) — try again shortly"
@@ -359,7 +372,7 @@ object AppHttp {
                 }
                 throw HttpError(code, msg, busy)
             }
-            return inputStream.readBoundedText(maxBytes)
+            return inputStream.use(read)
         } finally {
             disconnect()
         }

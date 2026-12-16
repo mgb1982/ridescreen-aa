@@ -89,7 +89,15 @@ object MapOfflineManager {
                     override fun onCreate(region: OfflineRegion) {
                         activeRegions.add(region)
                         region.setObserver(object : OfflineRegion.OfflineRegionObserver {
+                            /**
+                             * MapLibre can queue "complete" twice a few ms apart (2.6.1 crash report): each
+                             * one moved on to the next style, so the area "finished" several times and as
+                             * many road downloads ran at once. A region ends once, whatever comes after.
+                             */
+                            private var ended = false
+
                             override fun onStatusChanged(status: OfflineRegionStatus) {
+                                if (ended) return
                                 val req = status.requiredResourceCount.coerceAtLeast(1)
                                 val done = status.completedResourceCount
                                 // MapLibre often reports more than required mid-download; clamp.
@@ -98,6 +106,7 @@ object MapOfflineManager {
                                     ((index * 100 + stylePct) / styles.size).coerceIn(0, 100)
                                 onProgress(overall, totalBytes + status.completedResourceSize)
                                 if (status.isComplete) {
+                                    ended = true
                                     totalBytes += status.completedResourceSize
                                     region.setObserver(null)
                                     activeRegions.remove(region)
@@ -112,6 +121,8 @@ object MapOfflineManager {
                             }
 
                             override fun onError(error: OfflineRegionError) {
+                                if (ended) return
+                                ended = true
                                 region.setObserver(null)
                                 activeRegions.remove(region)
                                 LogBus.log("[MAP] offline region error: ${error.reason} ${error.message}")
@@ -119,6 +130,8 @@ object MapOfflineManager {
                             }
 
                             override fun mapboxTileCountLimitExceeded(limit: Long) {
+                                if (ended) return
+                                ended = true
                                 region.setDownloadState(OfflineRegion.STATE_INACTIVE)
                                 region.setObserver(null)
                                 activeRegions.remove(region)
