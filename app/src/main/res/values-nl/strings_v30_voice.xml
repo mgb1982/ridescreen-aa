@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Groepsspraak (proef)</string>
+    <string name="grp_voice_note">Tik om te praten en tik opnieuw om te stoppen. Eén rijder tegelijk. De spraak wordt versleuteld verzonden en niet bewaard. Gebruik dit bij stilstand.</string>
+    <string name="grp_voice_talk">Praten</string>
+    <string name="grp_voice_stop">Je praat · tik om te stoppen</string>
+    <string name="grp_voice_wait">Microfoon openen…</string>
+    <string name="grp_voice_connecting">Spraak verbinden…</string>
+    <string name="grp_voice_on">Rijders met spraak aan: %1$d</string>
+    <string name="grp_voice_speaking">%1$s praat</string>
+    <string name="grp_voice_busy">Iemand anders is aan het praten</string>
+    <string name="grp_voice_mic">De microfoontoestemming ontbreekt</string>
+    <string name="grp_voice_failed">De microfoon kon niet worden gebruikt</string>
+</resources>

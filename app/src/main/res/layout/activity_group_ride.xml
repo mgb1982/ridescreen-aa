@@ -120,6 +120,32 @@
             android:orientation="vertical"
             android:visibility="gone">
 
+            <!-- Voice between the riders (trial): first on the screen, big enough for a gloved finger. -->
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/group_voice_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/grp_voice_switch"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/group_voice_talk"
+                android:layout_width="match_parent"
+                android:layout_height="112dp"
+                android:text="@string/grp_voice_talk"
+                android:textSize="22sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/group_voice_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/grp_voice_note"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Csoportos beszéd (próba)</string>
+    <string name="grp_voice_note">Koppints a beszédhez, majd koppints újra a befejezéshez. Egyszerre egy motoros beszél. A hang titkosítva megy, és nem tároljuk. Álló motorral használd.</string>
+    <string name="grp_voice_talk">Beszéd</string>
+    <string name="grp_voice_stop">Beszélsz · koppints a befejezéshez</string>
+    <string name="grp_voice_wait">Mikrofon megnyitása…</string>
+    <string name="grp_voice_connecting">Hang csatlakoztatása…</string>
+    <string name="grp_voice_on">Motorosok bekapcsolt hanggal: %1$d</string>
+    <string name="grp_voice_speaking">%1$s beszél</string>
+    <string name="grp_voice_busy">Most valaki más beszél</string>
+    <string name="grp_voice_mic">Hiányzik a mikrofonengedély</string>
+    <string name="grp_voice_failed">A mikrofont nem sikerült használni</string>
+</resources>

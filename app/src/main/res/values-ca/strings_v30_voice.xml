@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Veu del grup (prova)</string>
+    <string name="grp_voice_note">Toca per parlar i torna a tocar per acabar. Parla un cada vegada. La veu viatja xifrada i no es desa. Fes-la servir amb la moto aturada.</string>
+    <string name="grp_voice_talk">Parlar</string>
+    <string name="grp_voice_stop">Parlant · toca per acabar</string>
+    <string name="grp_voice_wait">Obrint el micròfon…</string>
+    <string name="grp_voice_connecting">Connectant la veu…</string>
+    <string name="grp_voice_on">Motoristes amb la veu activada: %1$d</string>
+    <string name="grp_voice_speaking">Parla %1$s</string>
+    <string name="grp_voice_busy">Està parlant una altra persona</string>
+    <string name="grp_voice_mic">Falta el permís del micròfon</string>
+    <string name="grp_voice_failed">No s\'ha pogut fer servir el micròfon</string>
+</resources>

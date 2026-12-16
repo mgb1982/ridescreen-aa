@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">เสียงกลุ่ม (ทดลอง)</string>
+    <string name="grp_voice_note">แตะเพื่อพูด และแตะอีกครั้งเพื่อจบ พูดได้ทีละคน เสียงถูกส่งแบบเข้ารหัสและไม่ถูกจัดเก็บ ใช้ขณะจอดรถเท่านั้น</string>
+    <string name="grp_voice_talk">พูด</string>
+    <string name="grp_voice_stop">กำลังพูด · แตะเพื่อจบ</string>
+    <string name="grp_voice_wait">กำลังเปิดไมโครโฟน…</string>
+    <string name="grp_voice_connecting">กำลังเชื่อมต่อเสียง…</string>
+    <string name="grp_voice_on">ผู้ขับขี่ที่เปิดเสียง: %1$d</string>
+    <string name="grp_voice_speaking">%1$s กำลังพูด</string>
+    <string name="grp_voice_busy">มีคนอื่นกำลังพูดอยู่</string>
+    <string name="grp_voice_mic">ไม่มีสิทธิ์ใช้ไมโครโฟน</string>
+    <string name="grp_voice_failed">ใช้ไมโครโฟนไม่ได้</string>
+</resources>

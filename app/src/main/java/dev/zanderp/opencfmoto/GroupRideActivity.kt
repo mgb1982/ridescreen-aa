@@ -110,6 +110,14 @@ class GroupRideActivity : AppCompatActivity() {
         refresh()
     }
 
+    private val micPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) GroupVoice.toggle() else Toast.makeText(this, R.string.grp_voice_mic, Toast.LENGTH_LONG).show()
+    }
+    private val voiceListener: () -> Unit = { renderVoice() }
+    private lateinit var voiceSwitch: com.google.android.material.materialswitch.MaterialSwitch
+    private lateinit var voiceBtn: MaterialButton
+    private lateinit var voiceNote: TextView
+
     private val scanner = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         val raw = r.data?.getStringExtra(QrScanActivity.RESULT_QR) ?: return@registerForActivityResult
         val code = GroupRideLogic.codeFromScan(raw)
@@ -156,6 +164,14 @@ class GroupRideActivity : AppCompatActivity() {
         endBtn = findViewById(R.id.group_end)
         mapContainer = findViewById(R.id.group_map_container)
 
+        voiceSwitch = findViewById(R.id.group_voice_switch)
+        voiceBtn = findViewById(R.id.group_voice_talk)
+        voiceNote = findViewById(R.id.group_voice_note)
+        voiceSwitch.isChecked = GroupVoice.isOn(this)
+        voiceSwitch.setOnCheckedChangeListener { _, on -> GroupVoice.setOn(this, on); renderVoice() }
+        voiceBtn.setOnClickListener {
+            if (GroupVoice.hasMic(this)) GroupVoice.toggle() else micPermission.launch(Manifest.permission.RECORD_AUDIO)
+        }
         nameInput.setText(GroupRide.savedName(this))
         codeInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -211,6 +227,7 @@ class GroupRideActivity : AppCompatActivity() {
         super.onResume()
         resumed = true
         GroupRide.addListener(listener)
+        GroupVoice.addListener(voiceListener)
         engine?.onResume()
         GroupRide.kick()
         refresh()
@@ -221,11 +238,13 @@ class GroupRideActivity : AppCompatActivity() {
         resumed = false
         handler.removeCallbacks(tick)
         GroupRide.removeListener(listener)
+        GroupVoice.removeListener(voiceListener)
         engine?.onPause()
         super.onPause()
     }
 
     override fun onStop() {
+        GroupVoice.stopTalking()   // no microphone with the app out of sight
         engine?.onStop()
         super.onStop()
     }
@@ -378,6 +397,7 @@ class GroupRideActivity : AppCompatActivity() {
         if (qrFor != null) qrView.visibility = if (qrOpen ?: (GroupRide.infos().size <= 1)) View.VISIBLE else View.GONE
         endBtn.visibility = if (GroupRide.isCreator()) View.VISIBLE else View.GONE
         renderRoute()
+        renderVoice()
         refreshTime()
         val issue = GroupRide.issue
         statusView.apply {
@@ -393,6 +413,26 @@ class GroupRideActivity : AppCompatActivity() {
         }
         renderMembers()
         updateMap()
+    }
+
+    private fun renderVoice() {
+        val on = GroupVoice.isOn(this)
+        voiceBtn.visibility = if (on) View.VISIBLE else View.GONE
+        val st = GroupVoice.state
+        voiceBtn.text = when (st) {
+            GroupVoice.State.OFF, GroupVoice.State.CONNECTING -> getString(R.string.grp_voice_connecting)
+            GroupVoice.State.READY -> getString(R.string.grp_voice_talk)
+            GroupVoice.State.OPENING_MIC -> getString(R.string.grp_voice_wait)
+            GroupVoice.State.TALKING -> getString(R.string.grp_voice_stop)
+            GroupVoice.State.LISTENING -> getString(R.string.grp_voice_speaking, GroupVoice.speaker.orEmpty())
+        }
+        voiceBtn.isEnabled = st == GroupVoice.State.READY || st == GroupVoice.State.TALKING || st == GroupVoice.State.OPENING_MIC
+        voiceNote.text = when {
+            on && GroupVoice.problem == GroupVoice.Problem.BUSY -> getString(R.string.grp_voice_busy)
+            on && GroupVoice.problem == GroupVoice.Problem.MIC -> getString(R.string.grp_voice_failed)
+            on && GroupVoice.riders > 0 -> getString(R.string.grp_voice_on, GroupVoice.riders) + "\n" + getString(R.string.grp_voice_note)
+            else -> getString(R.string.grp_voice_note)
+        }
     }
 
     private fun refreshTime() {

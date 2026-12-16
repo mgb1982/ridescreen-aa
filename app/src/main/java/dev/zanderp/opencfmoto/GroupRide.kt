@@ -240,6 +240,7 @@ object GroupRide {
      */
     fun syncService() {
         val ctx = appCtx ?: return
+        GroupVoice.sync(ctx)
         main.post {
             val action = GroupKeepAlive.serviceAction(
                 session != null, GroupRideService.running, AppVisibility.inForeground, hasLocationPermission(ctx),

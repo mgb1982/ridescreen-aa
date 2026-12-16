@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Grup sesi (deneme)</string>
+    <string name="grp_voice_note">Konuşmak için dokun, bitirmek için yeniden dokun. Aynı anda tek kişi konuşur. Ses şifreli iletilir ve saklanmaz. Motosiklet dururken kullan.</string>
+    <string name="grp_voice_talk">Konuş</string>
+    <string name="grp_voice_stop">Konuşuyorsun · bitirmek için dokun</string>
+    <string name="grp_voice_wait">Mikrofon açılıyor…</string>
+    <string name="grp_voice_connecting">Ses bağlanıyor…</string>
+    <string name="grp_voice_on">Sesi açık sürücüler: %1$d</string>
+    <string name="grp_voice_speaking">%1$s konuşuyor</string>
+    <string name="grp_voice_busy">Şu anda başkası konuşuyor</string>
+    <string name="grp_voice_mic">Mikrofon izni eksik</string>
+    <string name="grp_voice_failed">Mikrofon kullanılamadı</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Глас в групата (тест)</string>
+    <string name="grp_voice_note">Докоснете, за да говорите, и докоснете отново, за да приключите. Говори по един човек. Гласът се предава криптиран и не се съхранява. Използвайте при спрян мотор.</string>
+    <string name="grp_voice_talk">Говори</string>
+    <string name="grp_voice_stop">Говорите · докоснете за край</string>
+    <string name="grp_voice_wait">Отваряне на микрофона…</string>
+    <string name="grp_voice_connecting">Свързване на гласа…</string>
+    <string name="grp_voice_on">Мотористи с включен глас: %1$d</string>
+    <string name="grp_voice_speaking">Говори %1$s</string>
+    <string name="grp_voice_busy">В момента говори друг</string>
+    <string name="grp_voice_mic">Липсва разрешение за микрофона</string>
+    <string name="grp_voice_failed">Микрофонът не можа да се използва</string>
+</resources>

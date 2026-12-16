@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Hlas skupiny (zkouška)</string>
+    <string name="grp_voice_note">Klepnutím mluvíte, dalším klepnutím skončíte. Mluví vždy jen jeden. Hlas se přenáší šifrovaně a neukládá se. Používejte, když motorka stojí.</string>
+    <string name="grp_voice_talk">Mluvit</string>
+    <string name="grp_voice_stop">Mluvíte · klepnutím skončíte</string>
+    <string name="grp_voice_wait">Otevírání mikrofonu…</string>
+    <string name="grp_voice_connecting">Připojování hlasu…</string>
+    <string name="grp_voice_on">Jezdci se zapnutým hlasem: %1$d</string>
+    <string name="grp_voice_speaking">Mluví %1$s</string>
+    <string name="grp_voice_busy">Právě mluví někdo jiný</string>
+    <string name="grp_voice_mic">Chybí oprávnění k mikrofonu</string>
+    <string name="grp_voice_failed">Mikrofon se nepodařilo použít</string>
+</resources>

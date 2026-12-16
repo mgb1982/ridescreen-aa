@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Gruppensprache (Test)</string>
+    <string name="grp_voice_note">Tippen zum Sprechen, erneut tippen zum Beenden. Es spricht immer nur einer. Die Sprache wird verschlüsselt übertragen und nicht gespeichert. Nur im Stand benutzen.</string>
+    <string name="grp_voice_talk">Sprechen</string>
+    <string name="grp_voice_stop">Du sprichst · zum Beenden tippen</string>
+    <string name="grp_voice_wait">Mikrofon wird geöffnet…</string>
+    <string name="grp_voice_connecting">Sprache wird verbunden…</string>
+    <string name="grp_voice_on">Fahrer mit aktiver Sprache: %1$d</string>
+    <string name="grp_voice_speaking">%1$s spricht</string>
+    <string name="grp_voice_busy">Gerade spricht jemand anderes</string>
+    <string name="grp_voice_mic">Die Mikrofonberechtigung fehlt</string>
+    <string name="grp_voice_failed">Das Mikrofon konnte nicht benutzt werden</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Φωνή ομάδας (δοκιμή)</string>
+    <string name="grp_voice_note">Πατήστε για να μιλήσετε και ξανά για να τελειώσετε. Μιλά ένας κάθε φορά. Η φωνή μεταδίδεται κρυπτογραφημένη και δεν αποθηκεύεται. Χρησιμοποιήστε τη με τη μοτοσικλέτα σταματημένη.</string>
+    <string name="grp_voice_talk">Ομιλία</string>
+    <string name="grp_voice_stop">Μιλάτε · πατήστε για τέλος</string>
+    <string name="grp_voice_wait">Άνοιγμα μικροφώνου…</string>
+    <string name="grp_voice_connecting">Σύνδεση φωνής…</string>
+    <string name="grp_voice_on">Αναβάτες με ενεργή φωνή: %1$d</string>
+    <string name="grp_voice_speaking">Μιλά: %1$s</string>
+    <string name="grp_voice_busy">Μιλά κάποιος άλλος</string>
+    <string name="grp_voice_mic">Λείπει η άδεια μικροφώνου</string>
+    <string name="grp_voice_failed">Δεν ήταν δυνατή η χρήση του μικροφώνου</string>
+</resources>

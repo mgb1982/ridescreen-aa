@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">그룹 음성(시험)</string>
+    <string name="grp_voice_note">눌러서 말하고 다시 눌러 끝냅니다. 한 번에 한 명만 말합니다. 음성은 암호화되어 전송되며 저장되지 않습니다. 정차 중에 사용하세요.</string>
+    <string name="grp_voice_talk">말하기</string>
+    <string name="grp_voice_stop">말하는 중 · 눌러서 끝내기</string>
+    <string name="grp_voice_wait">마이크 여는 중…</string>
+    <string name="grp_voice_connecting">음성 연결 중…</string>
+    <string name="grp_voice_on">음성을 켠 라이더: %1$d</string>
+    <string name="grp_voice_speaking">%1$s 님이 말하는 중</string>
+    <string name="grp_voice_busy">다른 사람이 말하고 있습니다</string>
+    <string name="grp_voice_mic">마이크 권한이 없습니다</string>
+    <string name="grp_voice_failed">마이크를 사용할 수 없습니다</string>
+</resources>

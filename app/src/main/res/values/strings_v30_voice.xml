@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Group voice (trial)</string>
+    <string name="grp_voice_note">Tap to talk, tap again to finish. One rider at a time. The voice travels encrypted and is not stored. Use it with the bike stopped.</string>
+    <string name="grp_voice_talk">Talk</string>
+    <string name="grp_voice_stop">Talking · tap to finish</string>
+    <string name="grp_voice_wait">Opening the microphone…</string>
+    <string name="grp_voice_connecting">Connecting the voice…</string>
+    <string name="grp_voice_on">Riders with the voice on: %1$d</string>
+    <string name="grp_voice_speaking">%1$s is talking</string>
+    <string name="grp_voice_busy">Another rider is talking</string>
+    <string name="grp_voice_mic">The microphone permission is missing</string>
+    <string name="grp_voice_failed">The microphone could not be used</string>
+</resources>

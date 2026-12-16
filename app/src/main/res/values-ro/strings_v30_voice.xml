@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voice between the riders of a group (GroupVoice), trial. -->
+    <string name="grp_voice_switch">Vocea grupului (test)</string>
+    <string name="grp_voice_note">Atinge pentru a vorbi și atinge din nou pentru a termina. Vorbește câte unul. Vocea este transmisă criptat și nu se păstrează. Folosește-o cu motocicleta oprită.</string>
+    <string name="grp_voice_talk">Vorbește</string>
+    <string name="grp_voice_stop">Vorbești · atinge pentru a termina</string>
+    <string name="grp_voice_wait">Se deschide microfonul…</string>
+    <string name="grp_voice_connecting">Se conectează vocea…</string>
+    <string name="grp_voice_on">Motocicliști cu vocea activă: %1$d</string>
+    <string name="grp_voice_speaking">Vorbește %1$s</string>
+    <string name="grp_voice_busy">Vorbește altcineva</string>
+    <string name="grp_voice_mic">Lipsește permisiunea pentru microfon</string>
+    <string name="grp_voice_failed">Microfonul nu a putut fi folosit</string>
+</resources>
