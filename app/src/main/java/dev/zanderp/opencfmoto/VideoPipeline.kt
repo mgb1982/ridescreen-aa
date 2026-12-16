@@ -584,7 +584,7 @@ class VideoPipeline(
             if (!GpxSession.active) {
                 log("[GPX] session inactive — placeholder"); setupDisplayAndPresentation(); return
             }
-            if (GpxSession.mode == GpxSession.Mode.GPX && GpxSession.trackFile == null) {
+            if (GpxSession.mode == GpxSession.Mode.GPX && GpxSession.trackFile == null && GpxSession.sharedRoute == null) {
                 log("[GPX] no track — placeholder"); setupDisplayAndPresentation(); return
             }
             val display = createOwnVirtualDisplay() ?: return
@@ -592,6 +592,10 @@ class VideoPipeline(
             // VirtualDisplay Presentation contexts often lack the app theme — AppCompat/Material
             // ?attr/… then fail with InflateException "Error inflating class <unknown>".
             val themed = ContextThemeWrapper(pres.context, R.style.Theme_OpenCfMoto)
+            // Its language is the phone's, not the one chosen for the app (Android 13 and later).
+            themed.applyOverrideConfiguration(
+                android.content.res.Configuration().apply { fontScale = 0f; setLocales(context.resources.configuration.locales) },
+            )
             val root = LayoutInflater.from(themed).inflate(R.layout.presentation_gpx, null)
             val ui = GpxDashUi(themed, root, log, isAlive = { running }, projected = true)
             if (!ui.bind()) {

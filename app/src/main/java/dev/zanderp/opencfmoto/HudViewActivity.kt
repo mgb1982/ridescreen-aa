@@ -363,7 +363,7 @@ class HudViewActivity : AppCompatActivity() {
     }
 
     private fun sessionKey(): String =
-        "${GpxSession.mode}|${GpxSession.trackName}|${GpxSession.trackFile?.absolutePath}|${GpxSession.destination?.lat}|${GpxSession.destination?.lon}"
+        "${GpxSession.mode}|${GpxSession.trackName}|${GpxSession.trackFile?.absolutePath}|${GpxSession.sharedRev}|${GpxSession.destination?.lat}|${GpxSession.destination?.lon}"
 
     private fun refreshMode(forceReload: Boolean) {
         // Live Android Auto video always wins: the phone Map preview is only a fallback for when
