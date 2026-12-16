@@ -61,6 +61,10 @@ object AppHttp {
     /** Session over: let Android park mobile data again. */
     fun releaseCellularUplink(why: String) {
         mainHandler.removeCallbacks(idleRelease)
+        if (GroupVoice.holdsNetwork) {   // its socket lives on this network: letting it go cut the voice (16 Dec 2026)
+            mainHandler.postDelayed(idleRelease, 2 * 60_000L)
+            return
+        }
         val cb = cellularCallback ?: return
         cellularCallback = null
         heldCellular = null

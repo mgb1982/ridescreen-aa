@@ -16,7 +16,6 @@ import android.media.AudioTrack
 import android.media.MediaCodec
 import android.media.MediaFormat
 import android.media.MediaRecorder
-import android.media.ToneGenerator
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -55,6 +54,7 @@ object GroupVoice {
     private const val PER_MESSAGE = 3                   // 60 ms: one message instead of three
     private const val TURN_MAX_MS = 30_000L
     private const val HEADSET_WAIT_MS = 3_000L
+    private const val BEEP_MS = 240
     private const val QUIET_MS = 1_500L
 
     private val main = Handler(Looper.getMainLooper())
@@ -64,6 +64,7 @@ object GroupVoice {
     private var client: OkHttpClient? = null
     private var room: String? = null
     private var retryMs = 2_000L
+    private var tries = 0
     private var open = false
     @Volatile private var key: ByteArray? = null
     @Volatile private var talker: Talker? = null
@@ -78,6 +79,10 @@ object GroupVoice {
     @Volatile var riders = 0
         private set
     @Volatile var problem: Problem? = null
+        private set
+
+    /** True while the voice is on in a group: the mobile data it goes out through must not be let go. */
+    @Volatile var holdsNetwork = false
         private set
 
     fun addListener(l: () -> Unit) { listeners.add(l) }
@@ -101,6 +106,7 @@ object GroupVoice {
             if (want == room) return@post
             hangUp()
             room = want
+            holdsNetwork = code != null
             if (code == null) return@post
             key = GroupVoiceCodec.key(code)
             retryMs = 2_000L
@@ -126,7 +132,9 @@ object GroupVoice {
         state = State.CONNECTING; changed()
         AppHttp.ensureCellularUplink()
         // The bike's Wi-Fi has no internet: the socket goes out through the network that has it, like the positions do.
-        val net = AppHttp.internetNetwork()
+        // Every other try leaves the choice to Android: the one asked for can be up and lead nowhere (a minute without
+        // voice on 16 Dec 2026, with the home Wi-Fi working).
+        val net = if (tries++ % 2 == 0) AppHttp.internetNetwork() else null
         val b = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).pingInterval(20, TimeUnit.SECONDS)
         if (net != null) {
             b.socketFactory(net.socketFactory)
@@ -140,7 +148,7 @@ object GroupVoice {
         val request = Request.Builder().url(URL + r).header("User-Agent", AppHttp.USER_AGENT).build()
         socket = c.newWebSocket(request, object : WebSocketListener() {
             override fun onOpen(webSocket: WebSocket, response: Response) = onMain(webSocket) {
-                open = true; retryMs = 2_000L
+                open = true; retryMs = 2_000L; tries = 0
                 LogBus.log("[VOZ] connected")
                 settle()
             }
@@ -181,7 +189,7 @@ object GroupVoice {
         state = State.CONNECTING; changed()
         main.removeCallbacks(reconnect)
         main.postDelayed(reconnect, retryMs)
-        retryMs = (retryMs * 2).coerceAtMost(30_000L)
+        retryMs = (retryMs * 2).coerceAtMost(8_000L)
     }
 
     private fun settle() {
@@ -238,9 +246,12 @@ object GroupVoice {
         private fun run() {
             var rec: AudioRecord? = null
             var enc: MediaCodec? = null
-            var tone: ToneGenerator? = null
+            var tone: AudioTrack? = null
             var failed = false
+            val pressed = SystemClock.elapsedRealtime()
             try {
+                // Said first: the others' helmets wake up while this one opens its microphone (about a second each).
+                send(GroupVoiceCodec.START, name.toByteArray())
                 val bt = openHeadset()
                 val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
                 rec = AudioRecord(
@@ -255,16 +266,18 @@ object GroupVoice {
                 f.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, FRAME * 2)
                 enc.configure(f, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
                 enc.start()
-                if (!running) return
-                send(GroupVoiceCodec.START, name.toByteArray())
-                val stream = if (bt != null) AudioManager.STREAM_VOICE_CALL else AudioManager.STREAM_NOTIFICATION
-                tone = runCatching { ToneGenerator(stream, 60) }.getOrNull()
-                tone?.startTone(ToneGenerator.TONE_PROP_BEEP, 120)
-                SystemClock.sleep(180)                  // the beep says "talk now" and must not go out itself
-                rec.startRecording()
+                if (!running) { send(GroupVoiceCodec.END, ByteArray(0)); return }
+                stillHere()
+                rec.startRecording()                    // holds the helmet's link open before the beep goes through it
+                tone = runCatching { beep(bt != null) }.onFailure { LogBus.log("[VOZ] no beep: $it") }.getOrNull()
+                // What the microphone hears meanwhile is the beep itself and the link starting: not sent.
+                val skip = ShortArray(FRAME)
+                val until = SystemClock.elapsedRealtime() + BEEP_MS + 80
+                while (running && SystemClock.elapsedRealtime() < until) rec.read(skip, 0, FRAME)
+                stillHere()
                 live = true
                 main.post { settle() }
-                LogBus.log("[VOZ] talking (${rec.routedDevice?.let { "mic type ${it.type}" } ?: "mic unknown"})")
+                LogBus.log("[VOZ] talking ${SystemClock.elapsedRealtime() - pressed} ms after the press (${rec.routedDevice?.let { "mic type ${it.type}" } ?: "mic unknown"})")
                 pump(rec, enc)
                 send(GroupVoiceCodec.END, ByteArray(0))
             } catch (e: Exception) {
@@ -285,6 +298,38 @@ object GroupVoice {
                     if (failed && room != null) fail(Problem.MIC) else settle()
                 }
             }
+        }
+
+        /** "Talk now", through the helmet that is going to listen to it; two notes, so that the wind does not hide it. */
+        private fun beep(helmet: Boolean): AudioTrack {
+            val n = RATE * BEEP_MS / 1000
+            val pcm = ShortArray(n) { i ->
+                val edge = minOf(i, n - i, 160) / 160.0
+                val hz = if (i < n / 2) 880.0 else 1320.0
+                (kotlin.math.sin(2 * Math.PI * hz * i / RATE) * 14_000 * edge).toInt().toShort()
+            }
+            val how = AudioAttributes.Builder()
+                .setUsage(if (helmet) AudioAttributes.USAGE_VOICE_COMMUNICATION else AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
+            val t = AudioTrack.Builder().setAudioAttributes(how)
+                .setAudioFormat(
+                    AudioFormat.Builder().setSampleRate(RATE).setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build(),
+                )
+                .setTransferMode(AudioTrack.MODE_STATIC).setBufferSizeInBytes(n * 2).build()
+            t.write(pcm, 0, n)
+            if (helmet) am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).firstOrNull { isHeadset(it) }?.let { t.preferredDevice = it }
+            t.play()
+            return t
+        }
+
+        private var lastHere = 0L
+        /** Sound without packets: keeps the turn, and the others' helmets awake, while the microphone opens. */
+        private fun stillHere() {
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastHere < 400) return
+            lastHere = now
+            send(GroupVoiceCodec.SOUND, ByteArray(0))
         }
 
         private fun pump(rec: AudioRecord, enc: MediaCodec) {
@@ -340,13 +385,13 @@ object GroupVoice {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     val bt = am.availableCommunicationDevices.firstOrNull { isHeadset(it) } ?: return null
                     am.setCommunicationDevice(bt)
-                    while (running && SystemClock.elapsedRealtime() < until && am.communicationDevice?.id != bt.id) SystemClock.sleep(50)
+                    while (running && SystemClock.elapsedRealtime() < until && am.communicationDevice?.id != bt.id) { stillHere(); SystemClock.sleep(50) }
                 } else {
                     if (am.getDevices(AudioManager.GET_DEVICES_INPUTS).none { isHeadset(it) }) return null
                     @Suppress("DEPRECATION")
                     am.startBluetoothSco()
                     @Suppress("DEPRECATION")
-                    while (running && SystemClock.elapsedRealtime() < until && !am.isBluetoothScoOn) SystemClock.sleep(50)
+                    while (running && SystemClock.elapsedRealtime() < until && !am.isBluetoothScoOn) { stillHere(); SystemClock.sleep(50) }
                 }
                 return am.getDevices(AudioManager.GET_DEVICES_INPUTS).firstOrNull { isHeadset(it) }
             } catch (e: Exception) {
@@ -379,6 +424,13 @@ object GroupVoice {
         private var track: AudioTrack? = null
         private var turn = 0L
         private var at = 0L
+        private var rate = 48_000
+        private var channels = 1
+        private var written = 0L        // frames given to the track
+        private var heard = false       // the voice itself has begun in this turn
+        private var lastMessageAt = 0L
+        private var most = 0L
+        private var dropped = 0L
 
         init { thread(name = "group-voice-play", isDaemon = true) { run() } }
 
@@ -387,10 +439,18 @@ object GroupVoice {
 
         private fun run() {
             while (running) {
-                val m = queue.poll(if (dec == null) 5_000L else QUIET_MS, TimeUnit.MILLISECONDS)
+                val m = queue.poll(if (dec == null) 5_000L else 20L, TimeUnit.MILLISECONDS)
+                val now = SystemClock.elapsedRealtime()
+                if (m != null) lastMessageAt = now
                 try {
                     when {
-                        m == null -> if (dec != null) { LogBus.log("[VOZ] the speaker went quiet"); finish() }
+                        m == null -> when {
+                            dec == null -> Unit
+                            now - lastMessageAt > QUIET_MS -> { LogBus.log("[VOZ] the speaker went quiet"); finish() }
+                            // A Bluetooth helmet takes up to a second to start sounding. It starts on silence, before the
+                            // voice comes: started by the voice, that second stayed as delay for the whole turn.
+                            !heard && waitingMs() < 60 -> silence(40)
+                        }
                         m.type == GroupVoiceCodec.START -> { finish(); begin(m, String(m.content, Charsets.UTF_8)) }
                         m.type == GroupVoiceCodec.SOUND -> {
                             if (dec == null || m.turn != turn) { finish(); begin(m, "") }   // joined half way
@@ -424,6 +484,9 @@ object GroupVoice {
             d.configure(f, null, null, 0)
             d.start()
             am?.requestAudioFocus(focus)
+            heard = false; most = 0L; dropped = 0L
+            newTrack(48_000, 1)
+            silence(80)
             main.post { speaker = GroupRideLogic.cleanDisplay(name); settle() }
             LogBus.log("[VOZ] listening")
         }
@@ -451,28 +514,61 @@ object GroupVoice {
                     val b = d.getOutputBuffer(o)!!
                     b.limit(info.offset + info.size)
                     b.position(info.offset)
-                    val t = track ?: newTrack(d.outputFormat).also { track = it }
-                    t.write(b, info.size, AudioTrack.WRITE_BLOCKING)
+                    val of = d.outputFormat
+                    val r = of.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                    val ch = of.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                    if (r != rate || ch != channels) newTrack(r, ch)
+                    play(b, info.size)
                 }
                 d.releaseOutputBuffer(o, false)
             }
         }
 
-        private fun newTrack(f: MediaFormat): AudioTrack {
-            val rate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-            val channels = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-            val mask = if (channels == 1) AudioFormat.CHANNEL_OUT_MONO else AudioFormat.CHANNEL_OUT_STEREO
-            // A quarter of a second of silence first: what the mobile network may hold back without the voice breaking.
-            val cushion = ByteArray(rate / 4 * 2 * channels)
-            val min = AudioTrack.getMinBufferSize(rate, mask, AudioFormat.ENCODING_PCM_16BIT)
-            val t = AudioTrack.Builder().setAudioAttributes(how)
-                .setAudioFormat(
-                    AudioFormat.Builder().setSampleRate(rate).setChannelMask(mask).setEncoding(AudioFormat.ENCODING_PCM_16BIT).build(),
-                )
-                .setBufferSizeInBytes(maxOf(min, cushion.size * 3)).build()
-            t.write(cushion, 0, cushion.size)
-            t.play()
-            return t
+        /** Milliseconds given to the track and not played yet. */
+        private fun waitingMs(): Long {
+            val t = track ?: return 0L
+            return (written - (t.playbackHeadPosition.toLong() and 0xFFFFFFFFL)).coerceAtLeast(0L) * 1000 / rate
+        }
+
+        private fun silence(ms: Int) {
+            val frames = rate * ms / 1000
+            track?.write(ByteArray(frames * 2 * channels), 0, frames * 2 * channels)
+            written += frames
+        }
+
+        private fun play(b: ByteBuffer, size: Int) {
+            val behind = waitingMs() + queue.size * 20L * PER_MESSAGE
+            most = maxOf(most, behind)
+            // Late: the pauses between words go first; over half a second behind, whatever there is.
+            if (heard && (behind > 550 || (behind > 220 && quiet(b, size)))) { dropped += size / (2L * channels) * 1000 / rate; return }
+            // Starting, or it ran dry: a little in hand for what the mobile network may hold back.
+            if (waitingMs() < 10) silence(100)
+            heard = true
+            track?.write(b, size, AudioTrack.WRITE_BLOCKING)
+            written += size / (2 * channels)
+        }
+
+        private fun quiet(b: ByteBuffer, size: Int): Boolean {
+            val x = b.duplicate().order(ByteOrder.nativeOrder()).asShortBuffer()
+            var i = 0
+            while (i < size / 2) { if (kotlin.math.abs(x.get(i).toInt()) > 700) return false; i += 4 }
+            return true
+        }
+
+        private fun newTrack(r: Int, ch: Int) {
+            track?.let { runCatching { it.release() } }
+            rate = r; channels = ch; written = 0L
+            val mask = if (ch == 1) AudioFormat.CHANNEL_OUT_MONO else AudioFormat.CHANNEL_OUT_STEREO
+            val min = AudioTrack.getMinBufferSize(r, mask, AudioFormat.ENCODING_PCM_16BIT)
+            track = AudioTrack.Builder().setAudioAttributes(how)
+                .setAudioFormat(AudioFormat.Builder().setSampleRate(r).setChannelMask(mask).setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
+                .setBufferSizeInBytes(maxOf(min, r * 2 * ch * 2 / 5)).build()
+                .apply { setStartThresholdIfPossible(); play() }
+        }
+
+        /** Android 12 and later can start on little sound; before, the track waits for a full buffer. */
+        private fun AudioTrack.setStartThresholdIfPossible() {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) runCatching { setStartThresholdInFrames(rate / 50) }
         }
 
         private fun finish() {
@@ -482,11 +578,13 @@ object GroupVoice {
             runCatching { d.stop() }
             runCatching { d.release() }
             track?.let { t ->
+                val left = waitingMs()
                 runCatching { t.stop() }       // plays what is left
-                SystemClock.sleep(350)
+                SystemClock.sleep(left.coerceAtMost(800L) + 150)
                 runCatching { t.release() }
             }
             track = null
+            LogBus.log("[VOZ] turn over: at most $most ms waiting, $dropped ms skipped")
             am?.abandonAudioFocusRequest(focus)
             main.post { speaker = null; settle() }
         }

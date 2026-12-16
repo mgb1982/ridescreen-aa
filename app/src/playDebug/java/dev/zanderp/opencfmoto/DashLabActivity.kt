@@ -56,7 +56,8 @@ class DashLabActivity : Activity() {
     private fun up() {
         if (vp != null) return
         ui {
-            GpxSession.prepareFreeRide()
+            val r = GroupRide.sharedRoute
+            if (onRoute != null && r != null) GpxSession.prepareShared(r, GroupRide.sharedRev, r.name ?: "lab") else GpxSession.prepareFreeRide()
             vp = VideoPipeline(applicationContext, 800, 416, LogBus::log).also { it.start() }
         }
         pulling = true
@@ -73,6 +74,20 @@ class DashLabActivity : Activity() {
     }
 
     /** Rides [seconds] at [speed] on [course], a fix every 800 ms, as the phone's GPS gives them. */
+    /** follow: along the group's route at 10 m/s since a moment (epoch seconds) and a point (metres): in step with the PC's riders. */
+    private var onRoute: Pair<Double, Double>? = null
+    private fun followRoute() {
+        val (t0, base) = onRoute ?: return
+        val r = GroupRide.sharedRoute ?: return
+        val d = base + 10.0 * (System.currentTimeMillis() / 1000.0 - t0)
+        val i = r.m.indexOfFirst { it > d }.takeIf { it > 0 } ?: return
+        val a = r.line[i - 1]; val b = r.line[i]
+        val k = (d - r.m[i - 1]) / (r.m[i] - r.m[i - 1])
+        lat = (a.first + (b.first - a.first) * k) / 1e5; lon = (a.second + (b.second - a.second) * k) / 1e5
+        course = ((Math.toDegrees(Math.atan2((b.second - a.second) * cos(Math.toRadians(lat)), (b.first - a.first).toDouble())) + 360) % 360).toFloat()
+        speed = 10f
+    }
+
     private fun ride(seconds: Double, newCourse: Float = course, newSpeed: Float = speed) {
         course = newCourse; speed = newSpeed
         val end = SystemClock.elapsedRealtime() + (seconds * 1000).toLong()
@@ -80,6 +95,7 @@ class DashLabActivity : Activity() {
             val m = speed * 0.8
             lat += m * cos(Math.toRadians(course.toDouble())) / 111_320.0
             lon += m * sin(Math.toRadians(course.toDouble())) / (111_320.0 * cos(Math.toRadians(lat)))
+            followRoute()
             val l = Location(LocationManager.GPS_PROVIDER).apply {
                 latitude = lat; longitude = lon; accuracy = 4f; this.speed = this@DashLabActivity.speed
                 if (this@DashLabActivity.speed > 0.5f) bearing = course
@@ -159,7 +175,7 @@ class DashLabActivity : Activity() {
             s.startsWith("join:") -> {
                 var issue: GroupIssue? = null
                 val done = java.util.concurrent.CountDownLatch(1)
-                main.post { GroupRide.join(applicationContext, s.removePrefix("join:"), "Manel", consent = true) { issue = it; done.countDown() } }
+                main.post { GroupRide.join(applicationContext, s.removePrefix("join:").substringBefore(":"), s.removePrefix("join:").substringAfter(":", "Manel"), consent = true) { issue = it; done.countDown() } }
                 done.await(20, java.util.concurrent.TimeUnit.SECONDS); say("grupo: ${issue ?: "dentro"}")
             }
             s == "group" -> { up(); ride(25.0, 90f, 11f); shot("grupo-mapa"); ride(12.0); shot("grupo-mapa2") }
@@ -182,6 +198,24 @@ class DashLabActivity : Activity() {
             s == "auto" -> { down(); NightPrefs.setTheme(this, MapTheme.AUTO) }
             // area:10 downloads that many km around the bike like the maps screen does, asks the saved roads for a route, deletes it.
             s.startsWith("area:") -> area(s.removePrefix("area:").toDouble())
+            s.startsWith("follow:") -> s.removePrefix("follow:").split("/").let { onRoute = it[0].toDouble() to it[1].toDouble() }
+            // The group's screen, for pictures taken from the PC; the made-up GPS goes on underneath. Without the voice trial's row.
+            s == "screen" -> {
+                GroupVoice.setOn(applicationContext, false)
+                val hide = object : android.app.Application.ActivityLifecycleCallbacks {
+                    override fun onActivityResumed(a: Activity) {
+                        for (id in listOf(R.id.group_voice_switch, R.id.group_voice_note)) a.findViewById<android.view.View>(id)?.visibility = android.view.View.GONE
+                    }
+                    override fun onActivityCreated(a: Activity, b: Bundle?) {}
+                    override fun onActivityStarted(a: Activity) {}
+                    override fun onActivityPaused(a: Activity) {}
+                    override fun onActivityStopped(a: Activity) {}
+                    override fun onActivitySaveInstanceState(a: Activity, b: Bundle) {}
+                    override fun onActivityDestroyed(a: Activity) {}
+                }
+                application.registerActivityLifecycleCallbacks(hide)
+                ui { startActivity(android.content.Intent(this, GroupRideActivity::class.java)) }
+            }
             // at:41.41286/2.19961/45 puts the bike there, heading that way (a straight road with a known limit).
             s.startsWith("at:") -> s.removePrefix("at:").split("/").let { lat = it[0].toDouble(); lon = it[1].toDouble(); course = it[2].toFloat() }
             s.startsWith("wait:") -> ride(s.removePrefix("wait:").toDouble())
