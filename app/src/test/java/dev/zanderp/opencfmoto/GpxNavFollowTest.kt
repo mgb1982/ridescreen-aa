@@ -46,6 +46,19 @@ class GpxNavFollowTest {
         assertEquals("B", nav.progress(r.lat, r.lon)!!.nextStop!!.name)
     }
 
+    @Test fun theStopsAheadAreKeptWhileOnTheWayToTheRoute() {
+        val nav = GpxNav(GpxTrack("t", out, listOf(at(1000.0, 0.0, "A"), at(2500.0, 0.0, "B"))))
+        // The route is opened at home, 1.5 km to the side of its middle: A has not been passed, nor left behind.
+        val home = at(2000.0, 1500.0)
+        val prog = nav.progress(home.lat, home.lon)!!
+        assertEquals("A", prog.nextStop!!.name)
+        assertEquals(1803.0, prog.nextWaypointM!!, 10.0)   // straight there, not "0 m"
+        assertTrue(nav.takeStopEvents().isEmpty())
+        // Joining the road past A does leave it behind.
+        val joined = at(2000.0)
+        assertEquals("B", nav.progress(joined.lat, joined.lon)!!.nextStop!!.name)
+    }
+
     @Test fun startingHalfWayFindsThePlaceOnTheTrack() {
         val nav = GpxNav(GpxTrack("t", out, emptyList()))
         val p = at(2200.0, 5.0)

@@ -233,8 +233,13 @@ class GpxNav(
         val done = (cumDistM[bestI] + snap.along * scale).coerceIn(0.0, totalM)
         val remain = (totalM - done).coerceAtLeast(0.0)
         val bearing = bearingAt(bestI)
-        if (stops.isNotEmpty()) stopEvents.addAll(follow.update(done) { s -> haversineM(lat, lon, s.lat, s.lon) })
+        // A stop is left behind only from the road itself: on the way to the route its nearest point can be half way, or
+        // the end, and the stops before it were lost for the whole ride.
+        val passedTo = if (offTrack <= 80.0) done else 0.0
+        if (stops.isNotEmpty()) stopEvents.addAll(follow.update(passedTo) { s -> haversineM(lat, lon, s.lat, s.lon) })
         val nextStop = follow.next
+        // Away from the route the road left to the stop means nothing (0 m for one before the nearest point): straight there.
+        val nextStopM = if (offTrack <= 80.0) follow.distanceToNext(done) else nextStop?.let { haversineM(lat, lon, it.lat, it.lon) }
         val turn = upcomingTurn(bestI, units = units)
         val alt = gpsAltitudeM ?: track.points[bestI].ele
         val remainAsc = if (hasElevation) (totalAscentM - cumAscentM[bestI]).coerceAtLeast(0.0) else null
@@ -243,7 +248,7 @@ class GpxNav(
         return Progress(
             bestI, done, remain, offTrack,
             snap.lat, snap.lon,
-            nextStop?.let { GpxPoint(it.lat, it.lon, null, it.name) }, follow.distanceToNext(done), bearing, turn,
+            nextStop?.let { GpxPoint(it.lat, it.lon, null, it.name) }, nextStopM, bearing, turn,
             alt, remainAsc, grade, eta,
             nextStop = nextStop,
         )
