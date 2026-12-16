@@ -1,0 +1,144 @@
+{
+  "lang_name": "Català",
+  "skip": "Vés al contingut",
+  "nav_label": "Principal",
+  "nav_apps": "Android i iPhone",
+  "nav_bike": "La teva moto",
+  "nav_designs": "Dissenys",
+  "nav_guide": "Guia",
+  "h1": [
+    [
+      "La teva",
+      "moto té"
+    ],
+    [
+      "pantalla.",
+      "Aprofita-la."
+    ]
+  ],
+  "lede": "RideScreen posa el mapa, la navegació i el teu viatge al quadre de la teva moto. Sense cables i amb el mòbil a la butxaca.",
+  "cta_android_pre": "Descarrega per a ",
+  "cta_android": "Android",
+  "cta_android_sub": "Gratis, sense anuncis",
+  "badge_alt": "Descarrega-la a l'App Store",
+  "design_group": "Disseny del quadre",
+  "design_next": "Disseny següent",
+  "pause": "Pausa el passi de dissenys",
+  "resume": "Reprèn el passi de dissenys",
+  "light_group": "Llum del quadre",
+  "day": "Dia",
+  "night": "Nit",
+  "dash_alt_day": "Quadre de la moto amb el disseny {name}, de dia, a 87 km/h",
+  "dash_alt_night": "Quadre de la moto amb el disseny {name}, de nit, a 87 km/h",
+  "apps_h": "Dues apps, segons el teu mòbil.",
+  "apps_p": "Totes dues es connecten pel Wi‑Fi de la mateixa moto. El que canvia és el que cada sistema deixa posar al quadre.",
+  "row_see": "Es veu",
+  "row_price": "Preu",
+  "row_need": "Necessites",
+  "a_photo_alt": "Zontes 703RR aparcada amb Google Maps al quadre",
+  "a_h": "Android: Android Auto, al quadre",
+  "a_see": "Google Maps, Waze, la teva música i l'Assistent. O un dels nostres dissenys amb les teves dades.",
+  "a_price": "Gratis, sense anuncis i de codi obert.",
+  "a_need": "Android 10 o superior. Es descarrega aquí, no a Google Play.",
+  "a_btn": "Descarrega l'APK",
+  "a_btn_sub": "Última versió",
+  "a_btn_version": "Versió {v}, {mb} MB",
+  "a_link": "Guia d'instal·lació",
+  "i_photo_alt": "Pantalla d'inici de RideScreen a l'iPhone, amb la vista del quadre",
+  "i_h": "iPhone: el nostre mapa, amb el mòbil bloquejat",
+  "i_see": "Mapa d'Apple, navegació amb carrils, avisos de radars i les teves dades. Waze i Google Maps no: iOS no ho permet.",
+  "i_price": "Comprovar si va amb la teva moto és gratis. El desbloqueig complet, 4,99 € un sol cop.",
+  "i_need": "iOS 16 o superior.",
+  "i_link": "Tot sobre la de l'iPhone",
+  "bike_h": "Va amb la meva moto?",
+  "bike_p": "Si el quadre mostra un codi QR per connectar el mòbil (MotoPlay, EasyConnect o Carbit), gairebé segur que sí.",
+  "bike_label": "Busca la teva moto",
+  "bike_placeholder": "Escriu el teu model",
+  "bike_start": "Aquestes són les motos de la nostra llista. Creix amb cada motorista que la prova i ens ho explica.",
+  "bike_none": "No la tenim a la llista, i això no és un no. Si el teu quadre mostra un QR per connectar el mòbil, prova-la gratis.",
+  "bike_many": "{n} models. Continua escrivint per veure el teu.",
+  "bike_generic": "és a la llista d'Android. A l'iPhone, comprova-ho gratis: l'app et diu si el teu quadre és compatible.",
+  "bike_125x": "l'app es prova cada dia en aquesta moto, a Android i a l'iPhone.",
+  "bike_350": "funciona a Android des de la versió 2.4. A l'iPhone, des de la 1.3.",
+  "bike_t350x": "funciona a Android des de la versió 2.4. A l'iPhone, comprova-ho gratis.",
+  "bike_368g": "funciona a Android. A l'iPhone, des de la versió 1.3; comprova-ho gratis abans de pagar.",
+  "bike_368m": "funciona a l'iPhone.",
+  "bike_qj": "funciona a Android. A l'iPhone, des de la versió 1.3.",
+  "bike_gpx": "un usuari de Tailàndia la té funcionant. El tàctil no està confirmat.",
+  "ride_h": "Abans, durant i després del viatge.",
+  "ride_p": "Tot això és a les dues apps. Les pantalles són de la d'Android.",
+  "ride_label": "Un viatge amb RideScreen",
+  "r1_alt": "Menú per desbloquejar, bloquejar i obrir el dipòsit o el seient",
+  "r1_h": "Obres des del mòbil",
+  "r1_p": "Desbloqueja la moto, el seient o el dipòsit, si la teva moto té clau sense contacte.",
+  "r2_alt": "Vídeo real circulant de nit amb un disseny de RideScreen al quadre",
+  "r2_h": "Condueixes amb tot al quadre",
+  "r2_p": "Gravat al carrer amb una Zontes 125X. El viatge es desa encara que el mòbil vagi a la butxaca.",
+  "r3_alt": "Llista de benzineres properes amb el seu preu",
+  "r3_h": "Reposes on és més barat",
+  "r3_p": "Preu oficial de les benzineres properes, només a Espanya. I en aparcar, desa el lloc.",
+  "r4_alt": "Mapa d'un viatge amb la ruta acolorida segons la velocitat",
+  "r4_h": "Tornes a veure la ruta",
+  "r4_p": "El recorregut acolorit per velocitat, els teus rècords i un vídeo amb els teus clips i el mapa a sobre.",
+  "designs_h": "87 km/h es poden explicar de moltes maneres.",
+  "designs_p": "Hi ha 41 dissenys per importar a les dues apps, gairebé tots amb versió de dia i de nit. I un editor per fer el teu, amb les teves fotos i els teus colors.",
+  "designs_btn": "Veure els 41 dissenys",
+  "designs_make": "Crear el meu",
+  "design_alt": "Disseny {name}",
+  "quote1": "«Avui per fi l'he provada a la meva Zontes 368G ETC i és una passada, quina app has creat!!»",
+  "quote1_by": "Nino, Zontes 368G ETC, Android (traduït del castellà)",
+  "quote2": "«L'he provada tot aquest matí i la veritat és que va molt fluida i molt bé, molt content, així que l'he desbloquejada.»",
+  "quote2_by": "George, Zontes 368G ETC Enduro, iPhone (traduït del castellà)",
+  "faq_h": "Abans d'instal·lar",
+  "faq": [
+    [
+      "És una app oficial de Zontes?",
+      "No. És un projecte independent, fet per un motorista per a la seva Zontes i compartit amb la comunitat. No està afiliat amb Zontes, CFMoto, Carbit, Google ni Apple."
+    ],
+    [
+      "Per què la d'Android no és a Google Play?",
+      "Està en camí. Mentrestant es descarrega des d'aquest web. Si Play Protect avisa, és perquè encara no coneix l'app: Més detalls, Instal·la igualment."
+    ],
+    [
+      "Necessito un adaptador OBD?",
+      "Només per veure dades del motor, com les RPM, la temperatura o l'accelerador. Sense adaptador tens mapa, velocitat per GPS, hora i viatge. L'app només llegeix, no toca res de la moto."
+    ],
+    [
+      "Què passa amb les meves dades?",
+      "Els teus viatges, fotos i ajustos es queden al teu mòbil: no hi ha comptes. L'app envia informes anònims d'errors per poder arreglar-los. Ho tens tot a <a href=\"{privacy}\">privadesa</a>."
+    ],
+    [
+      "Gasta dades mòbils?",
+      "Per als mapes, la música en streaming i les benzineres, sí. La connexió amb la moto va pel seu propi Wi‑Fi."
+    ],
+    [
+      "Alguna cosa no funciona, què faig?",
+      "Mira la <a href=\"{guide}\">guia</a>, que té els errors més habituals. Si continua igual, comparteix els registres des de l'app o escriu a <a href=\"mailto:hola@ridescreen.app\">hola@ridescreen.app</a>."
+    ]
+  ],
+  "start_h": "Deu minuts i arrenques.",
+  "steps": [
+    [
+      "Instal·la l'app",
+      "L'APK des d'aquí o, a l'iPhone, des de l'App Store."
+    ],
+    [
+      "Escaneja el QR del quadre",
+      "A Android hi ha un ajust previ d'un sol cop; la guia el mostra amb captures."
+    ],
+    [
+      "Prem Connectar",
+      "La imatge apareix al quadre i ja pots guardar el mòbil."
+    ]
+  ],
+  "f_guide": "Guia",
+  "f_watch": "Rellotge",
+  "f_designs": "Dissenys",
+  "f_editor": "Editor",
+  "f_code": "Codi font",
+  "f_privacy": "Privadesa",
+  "f_coffee": "Convida'm a un cafè",
+  "thanks": "Gràcies a tothom qui la prova i hi dona suport: {names} i els donants anònims.",
+  "based": "RideScreen AA està basada en <a href=\"https://github.com/zanderp/open-cfmoto\">OpenCfMoto</a> d'Alexandru (zanderp). Programari lliure sota llicència AGPL-3.0.",
+  "legal": "No és una app oficial ni està afiliada amb Zontes, CFMoto, Carbit, Google ni Apple. Android Auto és una marca de Google LLC. iPhone i App Store són marques d'Apple Inc. Fes-la servir amb responsabilitat: la vista, sempre a la carretera."
+}

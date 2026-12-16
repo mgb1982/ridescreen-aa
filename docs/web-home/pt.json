@@ -1,0 +1,144 @@
+{
+  "lang_name": "Português",
+  "skip": "Ir para o conteúdo",
+  "nav_label": "Principal",
+  "nav_apps": "Android e iPhone",
+  "nav_bike": "A tua mota",
+  "nav_designs": "Designs",
+  "nav_guide": "Guia",
+  "h1": [
+    [
+      "A tua mota",
+      "tem"
+    ],
+    [
+      "ecrã.",
+      "Usa-o."
+    ]
+  ],
+  "lede": "O RideScreen põe o mapa, a navegação e a tua viagem no painel da tua mota. Sem cabos e com o telemóvel no bolso.",
+  "cta_android_pre": "Descarregar para ",
+  "cta_android": "Android",
+  "cta_android_sub": "Grátis, sem anúncios",
+  "badge_alt": "Descarregar na App Store",
+  "design_group": "Design do painel",
+  "design_next": "Design seguinte",
+  "pause": "Pausar a passagem de designs",
+  "resume": "Retomar a passagem de designs",
+  "light_group": "Luz do painel",
+  "day": "Dia",
+  "night": "Noite",
+  "dash_alt_day": "Painel da mota com o design {name}, de dia, a 87 km/h",
+  "dash_alt_night": "Painel da mota com o design {name}, de noite, a 87 km/h",
+  "apps_h": "Duas apps, conforme o teu telemóvel.",
+  "apps_p": "As duas ligam-se pelo Wi‑Fi da própria mota. O que muda é o que cada sistema deixa pôr no painel.",
+  "row_see": "Vês",
+  "row_price": "Preço",
+  "row_need": "Precisas de",
+  "a_photo_alt": "Zontes 703RR estacionada com o Google Maps no painel",
+  "a_h": "Android: Android Auto, no painel",
+  "a_see": "Google Maps, Waze, a tua música e o Assistente. Ou um dos nossos designs com os teus dados.",
+  "a_price": "Grátis, sem anúncios e de código aberto.",
+  "a_need": "Android 10 ou superior. Descarrega-se aqui, não no Google Play.",
+  "a_btn": "Descarregar o APK",
+  "a_btn_sub": "Última versão",
+  "a_btn_version": "Versão {v}, {mb} MB",
+  "a_link": "Guia de instalação",
+  "i_photo_alt": "Ecrã inicial do RideScreen no iPhone, com a vista do painel",
+  "i_h": "iPhone: o nosso mapa, com o telemóvel bloqueado",
+  "i_see": "Mapas da Apple, navegação com faixas, avisos de radares e os teus dados. Waze e Google Maps não: o iOS não o permite.",
+  "i_price": "Verificar se funciona com a tua mota é grátis. O desbloqueio completo custa 4,99 €, uma só vez.",
+  "i_need": "iOS 16 ou superior.",
+  "i_link": "Tudo sobre a app de iPhone",
+  "bike_h": "Funciona com a minha mota?",
+  "bike_p": "Se o painel mostra um código QR para ligar o telemóvel (MotoPlay, EasyConnect ou Carbit), é quase certo que sim.",
+  "bike_label": "Procura a tua mota",
+  "bike_placeholder": "Escreve o teu modelo",
+  "bike_start": "Estas são as motas da nossa lista. Cresce com cada motociclista que a experimenta e nos conta.",
+  "bike_none": "Não a temos na lista, e isso não é um não. Se o teu painel mostra um QR para ligar o telemóvel, experimenta-a grátis.",
+  "bike_many": "{n} modelos. Continua a escrever para ver o teu.",
+  "bike_generic": "está na lista do Android. No iPhone, verifica grátis: a app diz-te se o teu painel é compatível.",
+  "bike_125x": "a app é testada todos os dias nesta mota, em Android e em iPhone.",
+  "bike_350": "funciona em Android desde a versão 2.4. No iPhone, desde a 1.3.",
+  "bike_t350x": "funciona em Android desde a versão 2.4. No iPhone, verifica grátis.",
+  "bike_368g": "funciona em Android. No iPhone, desde a versão 1.3; verifica grátis antes de pagar.",
+  "bike_368m": "funciona no iPhone.",
+  "bike_qj": "funciona em Android. No iPhone, desde a versão 1.3.",
+  "bike_gpx": "um utilizador na Tailândia tem-na a funcionar. O toque não está confirmado.",
+  "ride_h": "Antes, durante e depois da viagem.",
+  "ride_p": "Tudo isto está nas duas apps. Os ecrãs são da de Android.",
+  "ride_label": "Uma viagem com o RideScreen",
+  "r1_alt": "Menu para desbloquear, bloquear e abrir o depósito ou o assento",
+  "r1_h": "Abres a partir do telemóvel",
+  "r1_p": "Desbloqueia a mota, o assento ou o depósito, se a tua mota tiver chave sem contacto.",
+  "r2_alt": "Vídeo real a circular de noite com um design do RideScreen no painel",
+  "r2_h": "Conduzes com tudo no painel",
+  "r2_p": "Gravado na estrada com uma Zontes 125X. A viagem fica guardada mesmo com o telemóvel no bolso.",
+  "r3_alt": "Lista de postos de combustível próximos com o preço",
+  "r3_h": "Abasteces onde é mais barato",
+  "r3_p": "Preço oficial dos postos de combustível próximos, só em Espanha. E ao estacionar, guarda o sítio.",
+  "r4_alt": "Mapa de uma viagem com o percurso colorido consoante a velocidade",
+  "r4_h": "Voltas a ver o percurso",
+  "r4_p": "O percurso colorido por velocidade, os teus recordes e um vídeo com os teus clips e o mapa por cima.",
+  "designs_h": "87 km/h podem contar-se de muitas maneiras.",
+  "designs_p": "Há 41 designs para importar nas duas apps, quase todos com versão de dia e de noite. E um editor para fazeres o teu, com as tuas fotos e as tuas cores.",
+  "designs_btn": "Ver os 41 designs",
+  "designs_make": "Criar o meu",
+  "design_alt": "Design {name}",
+  "quote1": "«Hoje finalmente experimentei-a na minha Zontes 368G ETC e é uma loucura, que app criaste!!»",
+  "quote1_by": "Nino, Zontes 368G ETC, Android (traduzido do espanhol)",
+  "quote2": "«Experimentei-a toda esta manhã e, na verdade, muito fluida e muito boa, muito contente, por isso desbloqueei-a.»",
+  "quote2_by": "George, Zontes 368G ETC Enduro, iPhone (traduzido do espanhol)",
+  "faq_h": "Antes de instalar",
+  "faq": [
+    [
+      "É uma app oficial da Zontes?",
+      "Não. É um projeto independente, feito por um motociclista para a sua Zontes e partilhado com a comunidade. Não está associado à Zontes, à CFMoto, à Carbit, à Google nem à Apple."
+    ],
+    [
+      "Porque é que a de Android não está no Google Play?",
+      "Está a caminho. Entretanto, descarrega-se a partir deste site. Se o Play Protect avisar, é porque ainda não conhece a app: Mais detalhes → Instalar mesmo assim."
+    ],
+    [
+      "Preciso de um adaptador OBD?",
+      "Só para ver dados do motor, como as rotações, a temperatura ou o acelerador. Sem adaptador tens mapa, velocidade por GPS, hora e viagem. A app só lê, não mexe em nada na mota."
+    ],
+    [
+      "E os meus dados?",
+      "As tuas viagens, fotos e definições ficam no telemóvel: sem contas. A app envia relatórios de erros anónimos para os podermos corrigir. Está tudo na página de <a href=\"{privacy}\">privacidade</a>."
+    ],
+    [
+      "Gasta dados móveis?",
+      "Para os mapas, a música em streaming e os postos de combustível, sim. A ligação à mota usa o Wi‑Fi da própria mota."
+    ],
+    [
+      "Algo não funciona, o que faço?",
+      "Consulta o <a href=\"{guide}\">guia</a>, que tem os erros mais habituais. Se continuar, partilha os registos a partir da app ou escreve para <a href=\"mailto:hola@ridescreen.app\">hola@ridescreen.app</a>."
+    ]
+  ],
+  "start_h": "Dez minutos e arrancas.",
+  "steps": [
+    [
+      "Instala a app",
+      "O APK a partir daqui ou, no iPhone, a partir da App Store."
+    ],
+    [
+      "Lê o QR do painel",
+      "No Android há uma definição prévia, feita uma só vez; o guia mostra-a com capturas."
+    ],
+    [
+      "Toca em Ligar",
+      "A imagem aparece no painel e já podes guardar o telemóvel."
+    ]
+  ],
+  "f_guide": "Guia",
+  "f_watch": "Relógio",
+  "f_designs": "Designs",
+  "f_editor": "Editor",
+  "f_code": "Código-fonte",
+  "f_privacy": "Privacidade",
+  "f_coffee": "Paga-me um café",
+  "thanks": "Obrigado a quem a experimenta e a apoia: {names} e os apoiantes anónimos.",
+  "based": "O RideScreen AA baseia-se no <a href=\"https://github.com/zanderp/open-cfmoto\">OpenCfMoto</a> de Alexandru (zanderp). Software livre sob licença AGPL-3.0.",
+  "legal": "Não é uma app oficial nem está associada à Zontes, à CFMoto, à Carbit, à Google nem à Apple. Android Auto é uma marca da Google LLC. iPhone e App Store são marcas da Apple Inc. Conduz com responsabilidade: os olhos sempre na estrada."
+}

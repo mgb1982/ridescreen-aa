@@ -1,0 +1,144 @@
+{
+  "lang_name": "English",
+  "skip": "Skip to content",
+  "nav_label": "Main",
+  "nav_apps": "Android and iPhone",
+  "nav_bike": "Your bike",
+  "nav_designs": "Designs",
+  "nav_guide": "Guide",
+  "h1": [
+    [
+      "Your bike",
+      "has a"
+    ],
+    [
+      "screen.",
+      "Use it."
+    ]
+  ],
+  "lede": "RideScreen puts the map, navigation and your ride on your bike's dash. No cables, and your phone stays in your pocket.",
+  "cta_android_pre": "Download for ",
+  "cta_android": "Android",
+  "cta_android_sub": "Free, no ads",
+  "badge_alt": "Download on the App Store",
+  "design_group": "Dash design",
+  "design_next": "Next design",
+  "pause": "Pause the design slideshow",
+  "resume": "Resume the design slideshow",
+  "light_group": "Dash lighting",
+  "day": "Day",
+  "night": "Night",
+  "dash_alt_day": "Bike dash with the {name} design, by day, at 87 km/h",
+  "dash_alt_night": "Bike dash with the {name} design, at night, at 87 km/h",
+  "apps_h": "Two apps, depending on your phone.",
+  "apps_p": "Both connect over the bike's own Wi‑Fi. What changes is what each system lets you put on the dash.",
+  "row_see": "You see",
+  "row_price": "Price",
+  "row_need": "You need",
+  "a_photo_alt": "Zontes 703RR parked with Google Maps on its dash",
+  "a_h": "Android: Android Auto, on the dash",
+  "a_see": "Google Maps, Waze, your music and the Assistant. Or one of our designs with your data.",
+  "a_price": "Free, no ads and open source.",
+  "a_need": "Android 10 or newer. You download it here, not on Google Play.",
+  "a_btn": "Download the APK",
+  "a_btn_sub": "Latest version",
+  "a_btn_version": "Version {v}, {mb} MB",
+  "a_link": "Install guide",
+  "i_photo_alt": "RideScreen home screen on iPhone, showing the dash view",
+  "i_h": "iPhone: our map, with the phone locked",
+  "i_see": "Apple Maps, lane guidance, speed camera alerts and your data. Not Waze or Google Maps: iOS doesn't allow it.",
+  "i_price": "Checking whether it works with your bike is free. The full unlock is €4.99 in the euro area, one time.",
+  "i_need": "iOS 16 or newer.",
+  "i_link": "All about the iPhone app",
+  "bike_h": "Will it work on my bike?",
+  "bike_p": "If your dash shows a QR code to connect your phone (MotoPlay, EasyConnect or Carbit), almost certainly yes.",
+  "bike_label": "Find your bike",
+  "bike_placeholder": "Type your model",
+  "bike_start": "These are the bikes on our list. It grows with every rider who tries it and tells us.",
+  "bike_none": "It's not on our list, and that's not a no. If your dash shows a QR code to connect your phone, try it for free.",
+  "bike_many": "{n} models. Keep typing to find yours.",
+  "bike_generic": "is on the Android list. On iPhone, check it for free: the app tells you whether your dash is compatible.",
+  "bike_125x": "the app is tested daily on this bike, on Android and on iPhone.",
+  "bike_350": "works on Android from version 2.4. On iPhone, from 1.3.",
+  "bike_t350x": "works on Android from version 2.4. On iPhone, check it for free.",
+  "bike_368g": "works on Android. On iPhone, from version 1.3; check it for free before you pay.",
+  "bike_368m": "works on iPhone.",
+  "bike_qj": "works on Android. On iPhone, from version 1.3.",
+  "bike_gpx": "a user in Thailand has it working. Touch control is not confirmed.",
+  "ride_h": "Before, during and after the ride.",
+  "ride_p": "All of this is in both apps. The screenshots are from the Android one.",
+  "ride_label": "A ride with RideScreen",
+  "r1_alt": "Menu to unlock, lock and open the fuel cap or the seat",
+  "r1_h": "Unlock from your phone",
+  "r1_p": "Unlock the bike, the seat or the fuel cap, if your bike has a keyless system.",
+  "r2_alt": "Real video riding at night with a RideScreen design on the dash",
+  "r2_h": "Ride with everything on the dash",
+  "r2_p": "Filmed on the road with a Zontes 125X. The ride is saved even with your phone in your pocket.",
+  "r3_alt": "List of nearby petrol stations with their prices",
+  "r3_h": "Fill up where it's cheapest",
+  "r3_p": "Official prices for nearby petrol stations, Spain only. And when you park, it saves the spot.",
+  "r4_alt": "Map of a ride with the route coloured by speed",
+  "r4_h": "See the route again",
+  "r4_p": "The route coloured by speed, your records and a video with your clips and the map on top.",
+  "designs_h": "There are many ways to show 87 km/h.",
+  "designs_p": "There are 41 designs to import into both apps, almost all with a day and a night version. And an editor to make your own, with your photos and your colours.",
+  "designs_btn": "See the 41 designs",
+  "designs_make": "Make my own",
+  "design_alt": "{name} design",
+  "quote1": "“Today I finally tried it on my Zontes 368G ETC and it's insane, what an app you've made!!”",
+  "quote1_by": "Nino, Zontes 368G ETC, Android (translated from Spanish)",
+  "quote2": "“I've been trying it all morning and honestly it's very smooth and works really well, very happy, so I've unlocked it.”",
+  "quote2_by": "George, Zontes 368G ETC Enduro, iPhone (translated from Spanish)",
+  "faq_h": "Before you install",
+  "faq": [
+    [
+      "Is it an official Zontes app?",
+      "No. It's an independent project, made by a rider for his Zontes and shared with the community. It is not affiliated with Zontes, CFMoto, Carbit, Google or Apple."
+    ],
+    [
+      "Why isn't the Android one on Google Play?",
+      "It's on its way. Meanwhile you download it from this site. If Play Protect warns you, it's because it doesn't know the app yet: More details, Install anyway."
+    ],
+    [
+      "Do I need an OBD adapter?",
+      "Only to see engine data, like RPM, temperature or throttle. Without an adapter you get the map, GPS speed, time and ride. The app only reads, it doesn't touch anything on the bike."
+    ],
+    [
+      "What happens to my data?",
+      "Your rides, photos and settings stay on your phone: there are no accounts. The app sends anonymous error reports so we can fix them. It's all in the <a href=\"{privacy}\">privacy</a> page."
+    ],
+    [
+      "Does it use mobile data?",
+      "For maps, streaming music and petrol stations, yes. The link to the bike uses the bike's own Wi‑Fi."
+    ],
+    [
+      "Something isn't working, what do I do?",
+      "Check the <a href=\"{guide}\">guide</a>, which covers the most common errors. If it's still the same, share the logs from the app or write to <a href=\"mailto:hola@ridescreen.app\">hola@ridescreen.app</a>."
+    ]
+  ],
+  "start_h": "Ten minutes and you're off.",
+  "steps": [
+    [
+      "Install the app",
+      "The APK from here or, on iPhone, from the App Store."
+    ],
+    [
+      "Scan the QR on the dash",
+      "On Android there's a one-time setting first; the guide shows it with screenshots."
+    ],
+    [
+      "Tap Connect",
+      "The picture appears on the dash and you can put your phone away."
+    ]
+  ],
+  "f_guide": "Guide",
+  "f_watch": "Watch",
+  "f_designs": "Designs",
+  "f_editor": "Editor",
+  "f_code": "Source code",
+  "f_privacy": "Privacy",
+  "f_coffee": "Buy me a coffee",
+  "thanks": "Thanks to everyone who tests it and supports it: {names} and the anonymous donors.",
+  "based": "RideScreen AA is based on <a href=\"https://github.com/zanderp/open-cfmoto\">OpenCfMoto</a> by Alexandru (zanderp). Free software under the AGPL-3.0 licence.",
+  "legal": "Not an official app and not affiliated with Zontes, CFMoto, Carbit, Google or Apple. Android Auto is a trademark of Google LLC. iPhone and App Store are trademarks of Apple Inc. Ride responsibly: eyes on the road, always."
+}

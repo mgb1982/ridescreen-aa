@@ -1,0 +1,144 @@
+{
+  "lang_name": "Italiano",
+  "skip": "Vai al contenuto",
+  "nav_label": "Principale",
+  "nav_apps": "Android e iPhone",
+  "nav_bike": "La tua moto",
+  "nav_designs": "Design",
+  "nav_guide": "Guida",
+  "h1": [
+    [
+      "La tua",
+      "moto ha"
+    ],
+    [
+      "un display.",
+      "Usalo."
+    ]
+  ],
+  "lede": "RideScreen porta la mappa, la navigazione e il tuo viaggio sul display della tua moto. Senza cavi e con il telefono in tasca.",
+  "cta_android_pre": "Scarica per ",
+  "cta_android": "Android",
+  "cta_android_sub": "Gratis, senza pubblicità",
+  "badge_alt": "Scarica su App Store",
+  "design_group": "Design del display",
+  "design_next": "Design successivo",
+  "pause": "Metti in pausa la rotazione dei design",
+  "resume": "Riprendi la rotazione dei design",
+  "light_group": "Luce del display",
+  "day": "Giorno",
+  "night": "Notte",
+  "dash_alt_day": "Display della moto con il design {name}, di giorno, a 87 km/h",
+  "dash_alt_night": "Display della moto con il design {name}, di notte, a 87 km/h",
+  "apps_h": "Due app, in base al tuo telefono.",
+  "apps_p": "Entrambe si collegano tramite il Wi‑Fi della moto stessa. Cambia ciò che ogni sistema ti lascia mettere sul display.",
+  "row_see": "Si vede",
+  "row_price": "Prezzo",
+  "row_need": "Serve",
+  "a_photo_alt": "Zontes 703RR parcheggiata con Google Maps sul display",
+  "a_h": "Android: Android Auto, sul display",
+  "a_see": "Google Maps, Waze, la tua musica e l'Assistente. Oppure uno dei nostri design con i tuoi dati.",
+  "a_price": "Gratis, senza pubblicità e open source.",
+  "a_need": "Android 10 o versioni successive. Si scarica da qui, non da Google Play.",
+  "a_btn": "Scarica l'APK",
+  "a_btn_sub": "Ultima versione",
+  "a_btn_version": "Versione {v}, {mb} MB",
+  "a_link": "Guida all'installazione",
+  "i_photo_alt": "Schermata iniziale di RideScreen su iPhone, con la vista del display",
+  "i_h": "iPhone: la nostra mappa, con il telefono bloccato",
+  "i_see": "Mappa di Apple, navigazione con corsie, avvisi autovelox e i tuoi dati. Waze e Google Maps no: iOS non lo permette.",
+  "i_price": "Verificare se funziona con la tua moto è gratis. Lo sblocco completo costa 4,99 € una sola volta.",
+  "i_need": "iOS 16 o versioni successive.",
+  "i_link": "Tutto sull'app per iPhone",
+  "bike_h": "Funziona con la mia moto?",
+  "bike_p": "Se il display mostra un codice QR per collegare il telefono (MotoPlay, EasyConnect o Carbit), quasi sicuramente sì.",
+  "bike_label": "Cerca la tua moto",
+  "bike_placeholder": "Scrivi il tuo modello",
+  "bike_start": "Queste sono le moto del nostro elenco. Cresce con ogni motociclista che la prova e ce lo racconta.",
+  "bike_none": "Non è nel nostro elenco, e questo non vuol dire di no. Se il tuo display mostra un QR per collegare il telefono, provala gratis.",
+  "bike_many": "{n} modelli. Continua a scrivere per trovare il tuo.",
+  "bike_generic": "è nell'elenco per Android. Su iPhone, verifica gratis: l'app ti dice se il tuo display è compatibile.",
+  "bike_125x": "l'app viene provata ogni giorno su questa moto, su Android e su iPhone.",
+  "bike_350": "funziona su Android dalla versione 2.4. Su iPhone, dalla 1.3.",
+  "bike_t350x": "funziona su Android dalla versione 2.4. Su iPhone, verifica gratis.",
+  "bike_368g": "funziona su Android. Su iPhone, dalla versione 1.3; verifica gratis prima di pagare.",
+  "bike_368m": "funziona su iPhone.",
+  "bike_qj": "funziona su Android. Su iPhone, dalla versione 1.3.",
+  "bike_gpx": "un utente in Thailandia la usa e funziona. Il tocco non è confermato.",
+  "ride_h": "Prima, durante e dopo il viaggio.",
+  "ride_p": "Tutto questo c'è in entrambe le app. Le schermate sono quelle dell'app Android.",
+  "ride_label": "Un viaggio con RideScreen",
+  "r1_alt": "Menu per sbloccare, bloccare e aprire il serbatoio o la sella",
+  "r1_h": "Apri dal telefono",
+  "r1_p": "Sblocca la moto, la sella o il serbatoio, se la tua moto ha un sistema keyless.",
+  "r2_alt": "Video reale in marcia di notte con un design di RideScreen sul display",
+  "r2_h": "Guidi con tutto sul display",
+  "r2_p": "Girato in strada con una Zontes 125X. Il viaggio viene salvato anche con il telefono in tasca.",
+  "r3_alt": "Elenco dei distributori vicini con il loro prezzo",
+  "r3_h": "Fai il pieno dove costa meno",
+  "r3_p": "Prezzo ufficiale dei distributori vicini, solo in Spagna. E quando parcheggi, salva il punto.",
+  "r4_alt": "Mappa di un viaggio con il percorso colorato in base alla velocità",
+  "r4_h": "Rivedi il percorso",
+  "r4_p": "Il tragitto colorato per velocità, i tuoi record e un video con i tuoi filmati e la mappa sopra.",
+  "designs_h": "87 km/h si possono raccontare in tanti modi.",
+  "designs_p": "Ci sono 41 design da importare in entrambe le app, quasi tutti con versione di giorno e di notte. E un editor per fare il tuo, con le tue foto e i tuoi colori.",
+  "designs_btn": "Vedi i 41 design",
+  "designs_make": "Crea il mio",
+  "design_alt": "Design {name}",
+  "quote1": "«Oggi finalmente l'ho provata sulla mia Zontes 368G ETC ed è pazzesca, che app hai creato!!»",
+  "quote1_by": "Nino, Zontes 368G ETC, Android (tradotto dallo spagnolo)",
+  "quote2": "«L'ho provata tutta questa mattina e la verità è che è molto fluida e va molto bene, molto contento, quindi l'ho sbloccata.»",
+  "quote2_by": "George, Zontes 368G ETC Enduro, iPhone (tradotto dallo spagnolo)",
+  "faq_h": "Prima di installare",
+  "faq": [
+    [
+      "È un'app ufficiale Zontes?",
+      "No. È un progetto indipendente, creato da un motociclista per la propria Zontes e condiviso con la comunità. Non è affiliato a Zontes, CFMoto, Carbit, Google o Apple."
+    ],
+    [
+      "Perché quella per Android non è su Google Play?",
+      "È in arrivo. Nel frattempo si scarica da questo sito. Se Play Protect mostra un avviso, è perché non conosce ancora l'app: Altri dettagli, Installa comunque."
+    ],
+    [
+      "Mi serve un adattatore OBD?",
+      "Solo per vedere i dati del motore, come i giri, la temperatura o l'acceleratore. Senza adattatore hai mappa, velocità GPS, ora e viaggio. L'app legge soltanto, non tocca nulla della moto."
+    ],
+    [
+      "Che cosa succede ai miei dati?",
+      "I viaggi, le foto e le impostazioni restano sul tuo telefono: non ci sono account. L'app invia segnalazioni anonime di errore per poterli risolvere. Trovi tutto nella pagina <a href=\"{privacy}\">privacy</a>."
+    ],
+    [
+      "Consuma dati mobili?",
+      "Per le mappe, la musica in streaming e i distributori sì. Il collegamento con la moto usa il Wi‑Fi della moto stessa."
+    ],
+    [
+      "Qualcosa non funziona, che faccio?",
+      "Guarda la <a href=\"{guide}\">guida</a>, che descrive gli errori più comuni. Se non cambia nulla, condividi i log dall'app oppure scrivi a <a href=\"mailto:hola@ridescreen.app\">hola@ridescreen.app</a>."
+    ]
+  ],
+  "start_h": "Dieci minuti e si parte.",
+  "steps": [
+    [
+      "Installa l'app",
+      "L'APK da qui oppure, su iPhone, da App Store."
+    ],
+    [
+      "Scansiona il QR del display",
+      "Su Android c'è prima un'impostazione da fare una volta sola; la guida la mostra con le schermate."
+    ],
+    [
+      "Tocca Connetti",
+      "L'immagine appare sul display e puoi mettere via il telefono."
+    ]
+  ],
+  "f_guide": "Guida",
+  "f_watch": "Orologio",
+  "f_designs": "Design",
+  "f_editor": "Editor",
+  "f_code": "Codice sorgente",
+  "f_privacy": "Privacy",
+  "f_coffee": "Offrimi un caffè",
+  "thanks": "Grazie a chi la prova e la sostiene: {names} e i donatori anonimi.",
+  "based": "RideScreen AA si basa su <a href=\"https://github.com/zanderp/open-cfmoto\">OpenCfMoto</a> di Alexandru (zanderp). Software libero con licenza AGPL-3.0.",
+  "legal": "Non è un'app ufficiale e non è affiliata a Zontes, CFMoto, Carbit, Google o Apple. Android Auto è un marchio di Google LLC. iPhone e App Store sono marchi di Apple Inc. Usala con responsabilità: gli occhi sempre sulla strada."
+}
