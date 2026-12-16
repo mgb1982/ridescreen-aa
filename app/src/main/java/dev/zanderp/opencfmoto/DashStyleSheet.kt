@@ -452,6 +452,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
             DashboardMode.Design.MINIMAL -> R.string.dash_design_minimal
             DashboardMode.Design.COCKPIT -> R.string.dash_design_cockpit
             DashboardMode.Design.WINDOW -> R.string.dash_design_window
+            DashboardMode.Design.MAP -> R.string.dash_design_map
         }
     }
 }

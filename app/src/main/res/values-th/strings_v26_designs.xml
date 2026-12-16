@@ -5,6 +5,7 @@
     <string name="dash_design_classic">Classic</string>
     <string name="dash_design_focus">Focus</string>
     <string name="dash_design_window">Android Auto + ข้อมูล</string>
+    <string name="dash_design_map">แผนที่เต็มจอ</string>
     <string name="dash_design_led">LED</string>
     <string name="dash_design_analog">อนาล็อก</string>
     <string name="dash_design_vfd">VFD</string>

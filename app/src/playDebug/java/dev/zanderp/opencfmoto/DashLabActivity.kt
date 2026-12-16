@@ -157,6 +157,12 @@ class DashLabActivity : Activity() {
             s == "auto" -> { down(); NightPrefs.setTheme(this, MapTheme.AUTO) }
             s.startsWith("wait:") -> ride(s.removePrefix("wait:").toDouble())
             s == "down" -> down()
+            s.startsWith("design:") -> ui { DashboardMode.setDesign(applicationContext, DashboardMode.Design.byId(s.removePrefix("design:"))) }
+            s == "on" || s == "off" -> { up(); dash(s == "on") }
+            s.startsWith("preview:") -> {
+                val b = DashboardMode.preview(applicationContext, DashboardMode.Design.byId(s.removePrefix("preview:")), 800, 416)
+                File(out, "preview.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
             else -> say("no sé qué es")
         }
     }

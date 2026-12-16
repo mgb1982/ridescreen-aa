@@ -73,8 +73,23 @@ object AaWindowLayout {
         return Box(x0, y0, x1 - x0, y1 - y0)
     }
 
-    /** Where Android Auto goes right now: the imported design's rectangle, else the built-in window. */
-    fun active(canvasW: Int, canvasH: Int): Box = packScreen?.let { fromDesign(it, canvasW, canvasH) } ?: window(canvasW, canvasH)
+    /** The map on the whole dash ([DashboardMode.Design.MAP]). Set by [DashboardMode.aaWindow]. */
+    @Volatile var whole = false
+
+    /** Where Android Auto goes right now: the whole dash, the imported design's rectangle, or the built-in window. */
+    fun active(canvasW: Int, canvasH: Int): Box = when {
+        whole -> Box(0, 0, canvasW, canvasH)
+        else -> packScreen?.let { fromDesign(it, canvasW, canvasH) } ?: window(canvasW, canvasH)
+    }
+
+    /** Pixels of [box] the dash's own strip covers at the bottom: left and centre, and in its right corner. */
+    class Cover(val left: Int, val right: Int)
+    fun cover(box: Box, canvasW: Int, canvasH: Int): Cover {
+        val bottom = box.y + box.h
+        val left = maxOf(0, bottom - visibleBottom(canvasW, canvasH))
+        val right = if (box.x + box.w > visibleStepX(canvasW, canvasH)) maxOf(0, bottom - visibleBottomRight(canvasW, canvasH)) else left
+        return Cover(left, right)
+    }
 
     /** The data column to the right of the window; its lower edge clears the strip's raised part too. */
     fun column(canvasW: Int, canvasH: Int): Box {

@@ -5,6 +5,7 @@
     <string name="dash_design_classic">클래식</string>
     <string name="dash_design_focus">포커스</string>
     <string name="dash_design_window">Android Auto + 데이터</string>
+    <string name="dash_design_map">전체 화면 지도</string>
     <string name="dash_design_led">LED</string>
     <string name="dash_design_analog">아날로그</string>
     <string name="dash_design_vfd">VFD</string>

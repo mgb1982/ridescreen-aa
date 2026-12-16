@@ -5,6 +5,7 @@
     <string name="dash_design_classic">Classic</string>
     <string name="dash_design_focus">Focus</string>
     <string name="dash_design_window">Android Auto + gegevens</string>
+    <string name="dash_design_map">Kaart op volledig scherm</string>
     <string name="dash_design_led">LED</string>
     <string name="dash_design_analog">Analoog</string>
     <string name="dash_design_vfd">VFD</string>

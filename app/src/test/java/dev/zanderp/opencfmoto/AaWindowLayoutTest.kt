@@ -131,4 +131,26 @@ class AaWindowLayoutTest {
     @Test fun unknownFrameKeepsTheWindow() {
         assertEquals(win125.w, AaWindowLayout.placeZoomed(win125, 0, 0, 25).clip.w)
     }
+
+    @Test fun theStripCoversTheWholeMapButNotADesignsRectangleAboveIt() {
+        val whole = AaWindowLayout.cover(AaWindowLayout.Box(0, 0, 800, 416), 800, 416)
+        assertEquals(90, whole.left)
+        assertEquals(132, whole.right)   // the strip steps up under the dash's own speed
+        val group = AaWindowLayout.cover(AaWindowLayout.Box(16, 16, 384, 304), 800, 416)
+        assertEquals(0, group.left)
+        assertEquals(0, group.right)     // the limit goes in the corner, not 66 px above it (ride of 16 Dec 2026)
+        val low = AaWindowLayout.cover(AaWindowLayout.Box(16, 16, 384, 330), 800, 416)
+        assertEquals(20, low.right)      // it doesn't reach the step: as much as on the left
+    }
+
+    @Test fun theFullScreenMapTakesTheWholeDash() {
+        val before = AaWindowLayout.packScreen
+        try {
+            AaWindowLayout.packScreen = AaWindowLayout.PackScreen(16f, 16f, 384f, 304f, true)
+            AaWindowLayout.whole = true
+            val b = AaWindowLayout.active(1024, 464)
+            assertEquals(listOf(0, 0, 1024, 464), listOf(b.x, b.y, b.w, b.h))
+        } finally { AaWindowLayout.whole = false; AaWindowLayout.packScreen = before }
+        assertEquals(win125.w, AaWindowLayout.active(800, 416).w)
+    }
 }

@@ -63,6 +63,7 @@ class GpxDashUi(
     private var insetR = 0
     private var insetB = 0
     private var lastNavigating = false
+    private var onPlace: (() -> Unit)? = null
     /** The closest the map goes on the dash. */
     private val DASH_MAX_ZOOM = 16.6
     private val REROUTE_WAIT_MS = 15_000L
@@ -149,6 +150,15 @@ class GpxDashUi(
             insets
         }
         ViewCompat.requestApplyInsets(root)
+        // A dashboard went up, came down or changed: the map is in another rectangle.
+        if (projected) {
+            val again = Runnable { if (!released) adaptChromeLayout(lastNavigating) }
+            onPlace = { root.removeCallbacks(again); root.post(again) }
+            DashOnMap.onPlace = onPlace
+            root.addOnLayoutChangeListener { _, l, t, r, b, ol, ot, or, ob -> if (r - l != or - ol || b - t != ob - ot) onPlace?.invoke() }
+            // In a design's rectangle the camera's warning goes under the turn, which has one line or two.
+            root.findViewById<View>(R.id.gpx_hud)?.addOnLayoutChangeListener { _, _, t, _, b, _, ot, _, ob -> if (DashOnMap.windowed && b - t != ob - ot) onPlace?.invoke() }
+        }
         val mapHost = root.findViewById<FrameLayout>(R.id.gpx_map_host)
         val dashLocal = DashMapEngine(context, mapHost).also { dash = it }
         dashLocal.setBuildings3d(buildings3d)
@@ -2720,8 +2730,12 @@ class GpxDashUi(
         val pictureH = root.height.takeIf { it > 0 } ?: root.resources.displayMetrics.heightPixels
         // Speed and limit sit just above the strip. The taller reserve of the far right corner left them in the
         // middle of the map (rc8 ride, 11 Dec 2026).
-        val insetBRight = this.insetB + if (projected) MapCover.bottomPx(pictureH) else 0
-        val insetB = this.insetB + if (projected) MapCover.bottomPx(pictureH) else 0
+        // In a dashboard ([DashOnMap.place]) there are no buttons on the right, and a design's rectangle may end above the
+        // strip: until 3.0-rc4 the limit kept both margins and was in the middle of the rectangle (ride of 16 Dec 2026).
+        val place = if (projected) DashOnMap.place else null
+        val windowed = place?.windowed == true
+        val insetBRight = this.insetB + when { place != null -> place.cover.right; projected -> MapCover.bottomPx(pictureH); else -> 0 }
+        val insetB = this.insetB + when { place != null -> place.cover.left; projected -> MapCover.bottomPx(pictureH); else -> 0 }
         val hud = root.findViewById<LinearLayout>(R.id.gpx_hud) ?: return
         val bottom = root.findViewById<LinearLayout>(R.id.gpx_hud_bottom) ?: return
         val fabs = root.findViewById<LinearLayout>(R.id.gpx_quick_bar) ?: return
@@ -2736,8 +2750,8 @@ class GpxDashUi(
         val wAlt = root.findViewById<TextView>(R.id.gpx_w_alt)
         val d = root.resources.displayMetrics.density
         val land = root.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        val fabLane = (88 * d).toInt()
         val edge = (8 * d).toInt()
+        val fabLane = if (place != null) edge else (88 * d).toInt()
 
         fun lpOf(v: View): FrameLayout.LayoutParams {
             val cur = v.layoutParams
@@ -2751,8 +2765,9 @@ class GpxDashUi(
             return lp
         }
 
-        // Bottom bar always: TIME · ARRIVE · LEFT · ALT (speed/limit live on the gauge).
-        altCol?.visibility = View.VISIBLE
+        // Bottom bar always: TIME · ARRIVE · LEFT · ALT (speed/limit live on the gauge). A design's rectangle has room
+        // for two: when one arrives and how far it is.
+        for (v in listOf(altCol, wTime?.parent as? View, root.findViewById<View>(R.id.gpx_end_bar))) v?.visibility = if (windowed) View.GONE else View.VISIBLE
 
         // Keep search pill + search sheet clear of the punch-hole / status bar.
         searchPill?.let {
@@ -2769,10 +2784,10 @@ class GpxDashUi(
 
         if (land) {
             // Bike projection: denser chrome so FABs/speed don't cover TIME/ARRIVE/LEFT.
-            val metricSp = if (projected) 26f else 32f
-            val leftSp = if (projected) 30f else 38f
-            val cueSp = if (projected) 18f else 22f
-            val cueDistSp = if (projected) 30f else 36f
+            val metricSp = if (windowed) 20f else if (projected) 26f else 32f
+            val leftSp = if (windowed) 22f else if (projected) 30f else 38f
+            val cueSp = if (windowed) 15f else if (projected) 18f else 22f
+            val cueDistSp = if (windowed) 26f else if (projected) 30f else 36f
             val fabEnd = if (projected) (6 * d).toInt() + insetR else (12 * d).toInt() + insetR
             val speedBottom = if (projected) {
                 // Clear the metrics card (~72dp) + gap so the gauge sits above TIME/ARRIVE/LEFT.
@@ -2794,11 +2809,12 @@ class GpxDashUi(
                 leftMargin = marginStart
                 rightMargin = marginEnd
             }
-            hud.setPadding(
+            if (windowed) hud.setPadding((10 * d).toInt(), (8 * d).toInt(), (14 * d).toInt(), (8 * d).toInt())
+            else hud.setPadding(
                 (18 * d).toInt(), (14 * d).toInt(), (22 * d).toInt(), (14 * d).toInt(),
             )
             // Plenty of width in landscape — don't clip road names early.
-            cue?.maxWidth = (420 * d).toInt()
+            cue?.maxWidth = if (windowed) (root.width - (130 * d).toInt()).coerceIn((120 * d).toInt(), (420 * d).toInt()) else (420 * d).toInt()
             cue?.maxEms = 24
             cue?.includeFontPadding = false
             cueDist?.includeFontPadding = false
@@ -2817,7 +2833,8 @@ class GpxDashUi(
                 leftMargin = marginStart
                 rightMargin = marginEnd
             }
-            bottom.setPadding(
+            if (windowed) bottom.setPadding((14 * d).toInt(), (7 * d).toInt(), (6 * d).toInt(), (7 * d).toInt())
+            else bottom.setPadding(
                 (22 * d).toInt(), (14 * d).toInt(), (22 * d).toInt(), (14 * d).toInt(),
             )
             listOfNotNull(wTime, wEta, wAlt).forEach {
@@ -2844,8 +2861,8 @@ class GpxDashUi(
                 lp.width = ViewGroup.LayoutParams.WRAP_CONTENT
                 lp.height = ViewGroup.LayoutParams.WRAP_CONTENT
                 lp.weight = 0f
-                lp.marginEnd = if (i < 3) colGap else (24 * d).toInt()
-                col.minimumWidth = if (tv === wLeft) ((if (projected) 90 else 110) * d).toInt() else colMin
+                lp.marginEnd = if (windowed) (12 * d).toInt() else if (i < 3) colGap else (24 * d).toInt()
+                col.minimumWidth = if (windowed) (62 * d).toInt() else if (tv === wLeft) ((if (projected) 90 else 110) * d).toInt() else colMin
                 col.layoutParams = lp
             }
             (bottom.getChildAt(0) as? LinearLayout)?.gravity = Gravity.CENTER_VERTICAL
@@ -3012,7 +3029,8 @@ class GpxDashUi(
                 if (land) {
                     gravity = Gravity.TOP or Gravity.END
                     marginEnd = fabLane + insetR
-                    topMargin = edge + insetT
+                    // Next to the turn there is no room for it in a design's rectangle: under it.
+                    topMargin = edge + insetT + if (windowed && navigating) (hud.height.takeIf { it > 0 } ?: (80 * d).toInt()) + edge else 0
                     marginStart = 0
                 } else {
                     gravity = Gravity.TOP or Gravity.START
@@ -3023,7 +3041,8 @@ class GpxDashUi(
                 leftMargin = marginStart
                 rightMargin = marginEnd
             }
-            sc.maxWidth = if (land) (320 * d).toInt()
+            sc.maxWidth = if (windowed) (root.width - 2 * edge).coerceIn((120 * d).toInt(), (320 * d).toInt())
+            else if (land) (320 * d).toInt()
             else (root.resources.displayMetrics.widthPixels - (190 * d).toInt() - insetL).coerceAtLeast((140 * d).toInt())
         }
         hud.requestLayout()
@@ -3035,6 +3054,7 @@ class GpxDashUi(
     fun release() {
         if (released) return
         released = true
+        if (DashOnMap.onPlace === onPlace) DashOnMap.onPlace = null   // another session may have its own by now
         navPeer?.let { GpxNavSync.leave(it) }
         navPeer = null
         lapTimer.stop()

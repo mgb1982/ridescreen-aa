@@ -116,7 +116,8 @@ class DashFallbackTest {
     }
 
     @Test fun everyDesignHasASlotSet() {
-        for (d in D.entries) assertTrue("$d", DashFallback.drawnSlots(d).isNotEmpty())
+        // The full-screen map has no engine readings: the map is all there is.
+        for (d in D.entries) assertEquals("$d", d == D.MAP, DashFallback.drawnSlots(d).isEmpty())
     }
 
     @Test fun cardIdsMapObdCardsAndAppendPickedPhoneOnes() {

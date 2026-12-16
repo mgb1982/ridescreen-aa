@@ -1613,21 +1613,7 @@ class MainActivity : AppCompatActivity() {
             }, "dash-card-preview").start()
         }
         val on = DashboardMode.wanted && connected
-        val designName = DashboardMode.activePack(this)?.let { DashPackUi.name(this, it) } ?: getString(when (design) {
-            DashboardMode.Design.SPORT -> R.string.dash_design_sport
-            DashboardMode.Design.RACING -> R.string.dash_design_racing
-            DashboardMode.Design.TOURING -> R.string.dash_design_touring
-            DashboardMode.Design.CLEAN -> R.string.dash_design_clean
-            DashboardMode.Design.PIT -> R.string.dash_design_pit
-            DashboardMode.Design.CLASSIC -> R.string.dash_design_classic
-            DashboardMode.Design.FOCUS -> R.string.dash_design_focus
-            DashboardMode.Design.LED -> R.string.dash_design_led
-            DashboardMode.Design.ANALOG -> R.string.dash_design_analog
-            DashboardMode.Design.VFD -> R.string.dash_design_vfd
-            DashboardMode.Design.MINIMAL -> R.string.dash_design_minimal
-            DashboardMode.Design.COCKPIT -> R.string.dash_design_cockpit
-            DashboardMode.Design.WINDOW -> R.string.dash_design_window
-        })
+        val designName = DashboardMode.activePack(this)?.let { DashPackUi.name(this, it) } ?: getString(DashStyleSheet.designLabelRes(design))
         findViewById<TextView>(R.id.dash_card_sub).text = when {
             on -> getString(R.string.home_dash_sub_on, designName)
             connected -> getString(R.string.home_dash_sub_ready, designName)

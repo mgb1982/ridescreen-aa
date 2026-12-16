@@ -694,7 +694,7 @@ class ControlsActivity : AppCompatActivity() {
     /** The crop row only makes sense for the Android Auto window design. */
     private fun updateWindowCropRow() {
         val row = findViewById<MaterialButton>(R.id.btn_dash_window_crop)
-        row.visibility = if (DashboardMode.aaWindow(this)) View.VISIBLE else View.GONE
+        row.visibility = if (DashboardMode.aaWindow(this) && !DashboardMode.fullMap(this)) View.VISIBLE else View.GONE
         row.text = getString(R.string.dash_window_crop_row, getString(R.string.dash_window_crop_title),
             DashboardMode.windowCrop(this))
     }

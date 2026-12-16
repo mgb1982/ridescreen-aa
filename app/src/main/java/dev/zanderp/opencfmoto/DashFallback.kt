@@ -56,6 +56,7 @@ internal object DashFallback {
         // v2.7 · the photo-real faces ([DashSkins])
         DashboardMode.Design.LED, DashboardMode.Design.VFD, DashboardMode.Design.MINIMAL -> setOf("throttle", "coolant", "load", "volt")
         DashboardMode.Design.ANALOG -> setOf("coolant", "volt")
+        DashboardMode.Design.MAP -> emptySet()
         DashboardMode.Design.COCKPIT -> setOf("throttle", "load", "coolant", "volt", "intake")
     }
 

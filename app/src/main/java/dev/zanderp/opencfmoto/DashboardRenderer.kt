@@ -271,7 +271,7 @@ internal object DashboardRenderer {
         val base = when (design) {
             // The four v2.6 designs share the Sport palettes (orange accent, or the rider's own).
             DashboardMode.Design.SPORT, DashboardMode.Design.CLEAN, DashboardMode.Design.PIT,
-            DashboardMode.Design.CLASSIC, DashboardMode.Design.FOCUS, DashboardMode.Design.WINDOW,
+            DashboardMode.Design.CLASSIC, DashboardMode.Design.FOCUS, DashboardMode.Design.WINDOW, DashboardMode.Design.MAP,
             // v2.7 · the photo-real faces paint their own background; the palette only colours a picture's veil.
             DashboardMode.Design.LED, DashboardMode.Design.ANALOG, DashboardMode.Design.VFD,
             DashboardMode.Design.MINIMAL, DashboardMode.Design.COCKPIT -> if (light) sportDay else sportNight
@@ -430,6 +430,7 @@ internal object DashboardRenderer {
         design: DashboardMode.Design, all: Map<String, Metric>, cards: List<Metric>,
     ) {
         if (design == DashboardMode.Design.WINDOW) { drawWindow(ctx, c, d, p, all, cards); return }
+        if (design == DashboardMode.Design.MAP) { drawFullMap(c, d, p); return }
         if (design in DashSkins.DESIGNS) {
             // v2.7 · own background, own RPM display (no shift lights), own slots ([DashSkins]).
             DashSkins.draw(design, DashSkins.Frame(c, d, all, day = !night, still = pass == Pass.STATIC, drawBg = !imageBg,
@@ -453,6 +454,7 @@ internal object DashboardRenderer {
             DashboardMode.Design.CLASSIC -> drawClassic(c, d, p, all)
             DashboardMode.Design.FOCUS -> drawFocus(c, d, p, all)
             DashboardMode.Design.WINDOW -> Unit   // drawn by drawWindow (early return above)
+            DashboardMode.Design.MAP -> Unit   // drawn by drawFullMap
             else -> Unit   // v2.7 faces: drawn by DashSkins (early return above)
         }
         live {
@@ -1189,6 +1191,26 @@ internal object DashboardRenderer {
     }
 
     /** Preview only: a schematic map in the window so the style makes sense. Geometry in [WindowPreviewMap]. */
+    /** [DashboardMode.Design.MAP] in the pictures of the phone; on the dash the map itself is what is seen ([DashOnMapLayer]). */
+    private fun drawFullMap(c: Canvas, d: DashboardMode.Data, p: Palette) {
+        still {
+            drawPreviewMap(c, AaWindowLayout.Box(0, 0, W.toInt(), H.toInt()), p, 1.4f)
+            fill.shader = null
+            fill.color = 0xE61B2430.toInt()
+            box.set(16f, 16f, 250f, 104f); c.drawRoundRect(box, 14f, 14f, fill)   // the turn
+            stroke.shader = null; stroke.color = WHITE; stroke.strokeWidth = 11f
+            mapPath.reset(); mapPath.moveTo(50f, 88f); mapPath.lineTo(50f, 52f); mapPath.lineTo(88f, 52f); c.drawPath(mapPath, stroke)
+            mapPath.reset(); mapPath.moveTo(74f, 32f); mapPath.lineTo(96f, 52f); mapPath.lineTo(74f, 72f); c.drawPath(mapPath, stroke)
+            txt(c, "350 m", 118f, 74f, 40f, WHITE, fValue)
+            fill.color = 0xE61B2430.toInt(); c.drawCircle(650f, 340f, 56f, fill)   // the speed, and the limit in the corner
+            fill.color = 0xFFE53935.toInt(); c.drawCircle(748f, 356f, 40f, fill)
+            fill.color = WHITE; c.drawCircle(748f, 356f, 31f, fill)
+            centerText(c, "50", 748f, 368f, 34f, 0xFF111111.toInt(), fValue)
+            centerText(c, "km/h", 650f, 376f, 18f, 0xFFB0B8C0.toInt(), fLabel)
+        }
+        live { centerText(c, d.speedKmh?.let { Math.round(it).toString() } ?: "—", 650f, 354f, 46f, WHITE, fValue) }
+    }
+
     private fun drawPreviewMap(c: Canvas, win: AaWindowLayout.Box, p: Palette, k: Float) {
         val x = win.x.toFloat(); val y = win.y.toFloat(); val w = win.w.toFloat(); val h = win.h.toFloat()
         val radius = 8f * k

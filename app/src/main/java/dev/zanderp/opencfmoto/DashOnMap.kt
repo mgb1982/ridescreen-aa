@@ -34,6 +34,13 @@ object DashOnMap {
 
     /** The map is in the rectangle of a design, not on the whole dash. */
     @Volatile var windowed = false
+
+    /** How a design places the map: in its rectangle ([windowed]) or on the whole dash; null without a dashboard. */
+    class Place(val windowed: Boolean, val cover: AaWindowLayout.Cover)
+    @Volatile var place: Place? = null
+
+    /** The map's screen puts its pieces again (main thread). */
+    @Volatile var onPlace: (() -> Unit)? = null
 }
 
 /** The root of the map's presentation: the dashboard's face and, over it, the map pane. */
@@ -61,6 +68,12 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
             if (w > 0 && h > 0) {
                 val app = context.applicationContext
                 placePane(app, w, h)   // day and night may put the rectangle elsewhere
+                // The whole dash is the map: there is no face to draw behind it.
+                val whole = DashboardMode.fullMap(app)
+                val seen = if (whole) View.GONE else View.VISIBLE
+                if (faceView.visibility != seen) faceView.visibility = seen
+                showGroup(if (whole) GroupRide.dashText(context) else null, w, h)
+                if (whole) { lastSig = null; postDelayed(this, WHOLE_TICK_MS); return }
                 val now = SystemClock.uptimeMillis()
                 val sig = DashboardMode.liveSignature(app)
                 if (sig != lastSig || now - lastAt >= FORCE_MS) {
@@ -84,6 +97,41 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
         ellipsize = android.text.TextUtils.TruncateAt.END
         visibility = View.GONE
     }
+    /** With the map on the whole dash: how many ride in the group and how far the last one is. */
+    private val groupLine = android.widget.TextView(context).apply {
+        setTextColor(android.graphics.Color.WHITE)
+        typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.archivo_extrabold)
+        maxLines = 2
+        ellipsize = android.text.TextUtils.TruncateAt.END
+        visibility = View.GONE
+    }
+
+    private fun showGroup(line: String?, w: Int, h: Int) {
+        val card = pane.findViewById<View>(R.id.gpx_chip_safety)
+        if (line == null) {
+            if (groupLine.visibility != View.GONE) groupLine.visibility = View.GONE
+            card?.translationY = 0f
+            return
+        }
+        val k = minOf(w / DashPack.W, h / DashPack.H)
+        if (groupLine.text.toString() != line) groupLine.text = line
+        if (groupLine.visibility != View.VISIBLE) {
+            groupLine.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 20f * k)
+            groupLine.setPadding((14 * k).toInt(), (8 * k).toInt(), (14 * k).toInt(), (9 * k).toInt())
+            groupLine.background = android.graphics.drawable.GradientDrawable().apply { setColor(0xE61B2430.toInt()); cornerRadius = 14f * k }
+            val lp = groupLine.layoutParams as LayoutParams
+            lp.gravity = Gravity.TOP or Gravity.END
+            lp.topMargin = (8 * k).toInt()
+            lp.rightMargin = (8 * k).toInt()
+            groupLine.layoutParams = lp
+            groupLine.visibility = View.VISIBLE
+        }
+        // The turn card grows from the left: next to it the line takes two rows.
+        val turn = pane.findViewById<View>(R.id.gpx_hud)?.takeIf { it.visibility == View.VISIBLE }
+        val room = (w - (turn?.right ?: 0) - 24 * k).toInt().coerceAtLeast((170 * k).toInt())
+        if (groupLine.maxWidth != room) groupLine.maxWidth = room
+        card?.translationY = groupLine.height + 8 * k   // a camera's warning goes under it
+    }
     private val hideBanner = Runnable { banner.visibility = View.GONE }
 
     /** Low on the left two thirds: clear of the corner the dash covers and of the turn card at the top. */
@@ -98,10 +146,17 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
             banner.background = android.graphics.drawable.GradientDrawable().apply {
                 setColor(0xF0101418.toInt()); cornerRadius = 14f * k; setStroke((2 * k).toInt().coerceAtLeast(1), 0xFFFFB21A.toInt())
             }
-            banner.maxWidth = (620 * k).toInt()
             val lp = banner.layoutParams as LayoutParams
             lp.gravity = Gravity.BOTTOM or Gravity.START
             lp.leftMargin = ((width - DashPack.W * k) / 2f + 24 * k).toInt()
+            // Never over the limit, in the bottom right corner of the map (the speed is next to it when the map is the whole dash).
+            val place = DashOnMap.place
+            banner.maxWidth = when {
+                place == null -> (620 * k).toInt()
+                place.windowed -> (pane.right - lp.leftMargin - 72 * k).toInt().coerceAtLeast((220 * k).toInt())
+                else -> (600 * k).toInt()
+            }
+            banner.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, (if (place?.windowed == true) 24f else 30f) * k)
             lp.bottomMargin = ((height - DashPack.H * k) / 2f + (DashPack.H - 316f) * k).toInt()
             banner.layoutParams = lp
             banner.visibility = View.VISIBLE
@@ -113,6 +168,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
     init {
         addView(faceView, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         addView(pane, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        addView(groupLine, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         addView(banner, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         faceView.visibility = View.GONE
     }
@@ -126,6 +182,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
 
     override fun onDetachedFromWindow() {
         DashOnMap.windowed = false
+        DashOnMap.place = null
         removeCallbacks(tick)
         removeCallbacks(hideBanner)
         super.onDetachedFromWindow()
@@ -137,28 +194,34 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
             faceView.visibility = View.GONE
             face = null
             lastSig = null
+            showGroup(null, width, height)
             fill()
             return
         }
-        faceView.visibility = View.VISIBLE
         lastSig = null
         tick.run()
     }
 
     /**
-     * In the design's rectangle the map keeps what tells the rider something (turns, cameras, the limit) and loses the
-     * rest: buttons, search and a second speedometer covered half of it (seen on 15 Dec 2026).
+     * In a dashboard the map keeps what tells the rider something (turns, cameras, the limit) and loses the buttons and
+     * the search, which covered half of it (seen on 15 Dec 2026). In a design's rectangle it also loses its speed: the
+     * design has its own. [place] null: no dashboard, everything back.
      */
-    private fun windowed(on: Boolean) {
-        DashOnMap.windowed = on
-        val away = if (on) 100_000f else 0f
+    private fun dress(place: DashOnMap.Place?) {
+        val was = DashOnMap.place
+        DashOnMap.place = place
+        DashOnMap.windowed = place?.windowed == true
+        val away = if (place != null) 100_000f else 0f
         for (id in intArrayOf(R.id.gpx_search_pill, R.id.gpx_quick_bar)) pane.findViewById<View>(id)?.translationX = away
-        (pane.findViewById<View>(R.id.gpx_chip_speed)?.parent as? View)?.visibility = if (on) View.GONE else View.VISIBLE
+        (pane.findViewById<View>(R.id.gpx_chip_speed)?.parent as? View)?.visibility = if (place?.windowed == true) View.GONE else View.VISIBLE
+        if (was?.windowed != place?.windowed || was?.cover?.left != place?.cover?.left || was?.cover?.right != place?.cover?.right) {
+            DashOnMap.onPlace?.invoke()
+        }
     }
 
     /** The map back on the whole dash. */
     private fun fill() {
-        windowed(false)
+        dress(null)
         pane.visibility = View.VISIBLE
         val lp = pane.layoutParams as LayoutParams
         if (lp.width != ViewGroup.LayoutParams.MATCH_PARENT || lp.height != ViewGroup.LayoutParams.MATCH_PARENT ||
@@ -179,7 +242,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
             return
         }
         val box = AaWindowLayout.active(w, h)
-        windowed(true)
+        dress(DashOnMap.Place(windowed = !DashboardMode.fullMap(app), cover = AaWindowLayout.cover(box, w, h)))
         if (pane.visibility != View.VISIBLE) pane.visibility = View.VISIBLE
         val lp = pane.layoutParams as LayoutParams
         if (lp.width != box.w || lp.height != box.h || lp.leftMargin != box.x || lp.topMargin != box.y) {
@@ -195,6 +258,8 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
     private companion object {
         /** As often as the compositor redraws the dashboard with Android Auto. */
         const val TICK_MS = 125L
+        /** With the map on the whole dash only the line of the group changes. */
+        const val WHOLE_TICK_MS = 1_000L
         const val FORCE_MS = 2_000L
         const val NOTICE_MS = 7_000L
     }

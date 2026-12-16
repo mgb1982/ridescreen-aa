@@ -5,6 +5,7 @@
     <string name="dash_design_classic">Klasik</string>
     <string name="dash_design_focus">Odak</string>
     <string name="dash_design_window">Android Auto + veriler</string>
+    <string name="dash_design_map">Tam ekran harita</string>
     <string name="dash_design_led">LED</string>
     <string name="dash_design_analog">Analog</string>
     <string name="dash_design_vfd">VFD</string>

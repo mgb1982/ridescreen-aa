@@ -88,7 +88,9 @@ object DashboardMode {
         /** v2.7 · photo-real faces ([DashSkins]). */
         LED("led"), ANALOG("analog"), VFD("vfd"), MINIMAL("minimal"), COCKPIT("cockpit"),
         /** Android Auto window on the left, data column on the right (see [AaWindowLayout]). */
-        WINDOW("window");
+        WINDOW("window"),
+        /** The map on the whole dash, with the speed, the limit, the turns and the group over it. With Android Auto, its picture alone. */
+        MAP("map");
         companion object { fun byId(id: String?): Design = entries.firstOrNull { it.id == id } ?: SPORT }
     }
     /**
@@ -120,7 +122,7 @@ object DashboardMode {
         groupOwnDesign = GroupRide.active
         packMemo = null
         // The window design needs Android Auto's video: the saver (video focus LOSS) can't apply there.
-        if (wanted) { val app = ctx.applicationContext; applySaver(app, saver(app) && !aaWindow(app)) }
+        if (wanted) redress(ctx.applicationContext)
     }
 
     // 2.6 · imported designs ([DashPack]); per bike, like the design. Empty = the built-in [design].
@@ -129,7 +131,17 @@ object DashboardMode {
         BikeScope.putString(prefs(ctx), ctx, "pack", id)
         groupOwnDesign = GroupRide.active
         packMemo = null
-        if (wanted) { val app = ctx.applicationContext; applySaver(app, saver(app) && !aaWindow(app)) }
+        if (wanted) redress(ctx.applicationContext)
+    }
+
+    /** The map (or Android Auto) is the whole dashboard: the built-in "full screen map" is in use, not an imported design. */
+    fun fullMap(ctx: Context): Boolean = design(ctx) == Design.MAP && activePack(ctx) == null
+
+    /** The design changed with the dashboard up. */
+    private fun redress(app: Context) {
+        applySaver(app, saver(app) && !aaWindow(app))
+        AaVideoBridge.pipeline?.let { putLayer(app, it) }
+        DashOnMap.host?.refresh()
     }
     /** After an import or a delete: the next frame looks the pack up again. */
     fun packsChanged() { packMemo = null }
@@ -204,7 +216,9 @@ object DashboardMode {
         // 2.6.1 · an imported design with a "screen" layer shows Android Auto in its own rectangle (day and night may differ).
         val screen = pack?.pack?.screen(isLight(ctx))
         AaWindowLayout.packScreen = screen?.let { AaWindowLayout.PackScreen(it.x, it.y, it.w, it.h, it.cover) }
-        return if (pack != null) screen != null else design(ctx) == Design.WINDOW
+        val own = if (pack == null) design(ctx) else null
+        AaWindowLayout.whole = own == Design.MAP
+        return if (pack != null) screen != null else own == Design.WINDOW || own == Design.MAP
     }
 
     /** Sample snapshot for the style picker; copied because the renderer reuses its live bitmap. */
@@ -364,7 +378,7 @@ object DashboardMode {
      *  may only hold Android Auto's picture when the design has no window for it. */
     internal fun designChanged(app: Context) {
         packMemo = null
-        if (wanted && AaVideoBridge.pipeline != null) applySaver(app, saver(app) && !aaWindow(app))
+        AaVideoBridge.pipeline?.let { if (wanted) { applySaver(app, saver(app) && !aaWindow(app)); putLayer(app, it) } }
         DashOnMap.host?.refresh()
     }
 
@@ -491,12 +505,25 @@ object DashboardMode {
         if (on && saver(app) && !aaWindow(app)) applySaver(app, true) else if (!on || aaWindow(app)) applySaver(app, false)
         AaWindowLayout.bottomCropPct = windowCrop(app)   // per-bike value in force whenever the layer goes up/down
         obdSeenAt = 0L   // each time the dashboard goes up, a configured adapter gets its 30 s before the phone layout
-        vp?.setLiveLayer(
-            if (on) liveBuilder(app) else null,
-            if (on) { { signature(app) } } else null,
-            if (on) { { aaWindow(app) } } else null,
-        )
+        layerUp = null
+        vp?.let { putLayer(app, it) }
         LogBus.log("[DASHBOARD] ${if (on) "on" else "off"} (theme ${theme(app).id})")
+    }
+
+    /** What the compositor draws over Android Auto; null before the first time. */
+    private var layerUp: Boolean? = null
+
+    /** Our picture over Android Auto, or nothing: without a dashboard, and when the dashboard is the whole map. */
+    @Synchronized
+    private fun putLayer(app: Context, vp: VideoPipeline) {
+        val up = wanted && !fullMap(app)
+        if (up == layerUp) return
+        layerUp = up
+        vp.setLiveLayer(
+            if (up) liveBuilder(app) else null,
+            if (up) { { signature(app) } } else null,
+            if (up) { { aaWindow(app) } } else null,
+        )
     }
 
     /** For [DashOnMapLayer]: what the compositor gets with Android Auto, for a plain view. */

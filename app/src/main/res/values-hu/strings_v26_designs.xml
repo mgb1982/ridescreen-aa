@@ -5,6 +5,7 @@
     <string name="dash_design_classic">Klasszikus</string>
     <string name="dash_design_focus">Fókusz</string>
     <string name="dash_design_window">Android Auto + adatok</string>
+    <string name="dash_design_map">Teljes képernyős térkép</string>
     <string name="dash_design_led">LED</string>
     <string name="dash_design_analog">Analóg</string>
     <string name="dash_design_vfd">VFD</string>
