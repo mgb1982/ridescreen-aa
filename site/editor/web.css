@@ -98,3 +98,7 @@ button.small{font-size:14.5px;min-height:38px}
   .stage-bar{padding:4px 0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Griego, ruso y tailandés: Archivo no tiene esas letras, así que las pone el sistema, en su negrita de verdad. */
+button.primary{font-family:archivo_extrabold,system-ui,sans-serif}
+:is(:lang(el),:lang(ru),:lang(th)) :is(button.primary,h3,.tabs button,.top .name,.w-galeria,.top .seg button){font-weight:700;font-synthesis:none}

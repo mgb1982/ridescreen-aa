@@ -58,7 +58,7 @@ def page(lang, names):
     watch = {"es": "reloj/", "ca": "rellotge/"}.get(lang, "watch/")
     ios = "ios/" if lang in ("es", "ca", "en") else "../en/ios/"
     privacy = {"es": "privacidad/", "ca": "../privacidad/", "en": "privacy/"}.get(lang, "../en/privacy/")
-    editor = root + "editor/" + {"es": "", "ca": "?lang=ca"}.get(lang, "?lang=en")
+    editor = root + "editor/" + ("" if lang == "es" else "?lang=" + lang)
     shot = lambda n: root + "img/" + ("" if lang == "es" else lang + "/") + n + ".webp"
     ids = IDS_ES if lang in ("es", "ca") else IDS_EN
     kd, km = SIZE.get(lang, [1, 1])
@@ -219,7 +219,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
     <div class="sec">
       <h2>{e("designs_h")}</h2>
       <p class="sub">{e("designs_p")}</p>
-      <div class="fila"><a class="btn" href="{root}dashpacks/">{e("designs_btn")}</a><a class="btn borde" href="{editor}">{e("designs_make")}</a></div>
+      <div class="fila"><a class="btn" href="dashpacks/">{e("designs_btn")}</a><a class="btn borde" href="{editor}">{e("designs_make")}</a></div>
     </div>
     <div class="muro" id="muro"></div>
   </section>
@@ -246,7 +246,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
 </main>
 
 <footer class="pie"><div>
-  <div class="enlaces"><a href="{guide}">{e("f_guide")}</a><a href="{ios}">iPhone</a><a href="{watch}">{e("f_watch")}</a><a href="{root}dashpacks/">{e("f_designs")}</a><a href="{editor}">{e("f_editor")}</a><a href="https://github.com/mgb1982/ridescreen-aa">{e("f_code")}</a><a href="{privacy}">{e("f_privacy")}</a><a href="https://ko-fi.com/mgb1982">{e("f_coffee")}</a></div>
+  <div class="enlaces"><a href="{guide}">{e("f_guide")}</a><a href="{ios}">iPhone</a><a href="{watch}">{e("f_watch")}</a><a href="dashpacks/">{e("f_designs")}</a><a href="{editor}">{e("f_editor")}</a><a href="https://github.com/mgb1982/ridescreen-aa">{e("f_code")}</a><a href="{privacy}">{e("f_privacy")}</a><a href="https://ko-fi.com/mgb1982">{e("f_coffee")}</a></div>
   <p>{t["thanks"].replace("{names}", THANKS)}</p>
   <p>{t["based"]}</p>
   <p>{e("legal")}</p>

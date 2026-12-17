@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="el" style="--kd:0.96;--km:1">
+<head>
+<meta charset="utf-8">
+<!-- Written by site/dashpacks/make_index.py; do not edit by hand. -->
+<style>html,body{background:#101411}</style>
+<script>
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards για την οθόνη σου · RideScreen</title>
+<meta name="description" content="Dashboards οθόνης (.rsdash) για το RideScreen AA στο Android και το RideScreen στο iPhone. Δες το καθένα νύχτα και μέρα, στείλ’ το στην εφαρμογή ή κατέβασέ το. Φτιάξε το δικό σου με τον editor.">
+<link rel="canonical" href="https://ridescreen.app/el/dashpacks/">
+<link rel="alternate" hreflang="es" href="https://ridescreen.app/dashpacks/">
+<link rel="alternate" hreflang="ca" href="https://ridescreen.app/ca/dashpacks/">
+<link rel="alternate" hreflang="en" href="https://ridescreen.app/en/dashpacks/">
+<link rel="alternate" hreflang="it" href="https://ridescreen.app/it/dashpacks/">
+<link rel="alternate" hreflang="el" href="https://ridescreen.app/el/dashpacks/">
+<link rel="alternate" hreflang="ru" href="https://ridescreen.app/ru/dashpacks/">
+<link rel="alternate" hreflang="de" href="https://ridescreen.app/de/dashpacks/">
+<link rel="alternate" hreflang="fr" href="https://ridescreen.app/fr/dashpacks/">
+<link rel="alternate" hreflang="pt" href="https://ridescreen.app/pt/dashpacks/">
+<link rel="alternate" hreflang="th" href="https://ridescreen.app/th/dashpacks/">
+<link rel="alternate" hreflang="x-default" href="https://ridescreen.app/dashpacks/">
+<meta name="theme-color" content="#25103D">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;family=Inter+Tight:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=20261216">
+<link rel="stylesheet" href="../../dashpacks/galeria.css?v=20261218">
+</head>
+<body>
+<a class="salto" href="#grid">Μετάβαση στα dashboards</a>
+<header class="hero g-hero" id="cabecera">
+  <div class="escena noche" id="noche">
+    <div class="top">
+      <a class="marca" href="../"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+      <nav aria-label="Κύριο μενού"><a href="../#apps">Android και iPhone</a><a href="../../editor/?lang=el">Editor</a><a class="op" href="../guide/">Οδηγός</a></nav>
+      <details class="idioma"><summary>Ελληνικά</summary><div><a href="../../dashpacks/" lang="es" hreflang="es" data-lang="es">Español</a><a href="../../ca/dashpacks/" lang="ca" hreflang="ca" data-lang="ca">Català</a><a href="../../en/dashpacks/" lang="en" hreflang="en" data-lang="en">English</a><a href="../../it/dashpacks/" lang="it" hreflang="it" data-lang="it">Italiano</a><a href="../../ru/dashpacks/" lang="ru" hreflang="ru" data-lang="ru">Русский</a><a href="../../de/dashpacks/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../../fr/dashpacks/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../../pt/dashpacks/" lang="pt" hreflang="pt" data-lang="pt">Português</a><a href="../../th/dashpacks/" lang="th" hreflang="th" data-lang="th">ไทย</a></div></details>
+    </div>
+    <h1><span>Άλλαξε την όψη</span> <span>της οθόνης σου.</span></h1>
+    <div class="mesa">
+      <div>
+        <p class="lede">41 dashboards για εισαγωγή στις δύο εφαρμογές. Σύρε πάνω σε οποιοδήποτε για να το δεις με μέρα και πάτα το για μεγέθυνση.</p>
+        <div class="cta"><a class="btn" href="#grid">Δες και τα 41</a><a class="btn borde" href="../../editor/?lang=el">Φτιάξε το δικό μου</a></div>
+      </div>
+      <div class="cuadro"><div class="bisel" id="bisel"><img src="../../dashpacks/costa-sunset-mapa-noche-2x.jpg" width="1600" height="832" fetchpriority="high" alt="Costa Sunset · Χάρτης στην οθόνη, μισός μέρα και μισός νύχτα"><input type="range" id="corte" min="0" max="100" value="50" aria-label="Μοίρασμα ανάμεσα σε μέρα και νύχτα"></div></div>
+    </div>
+  </div>
+  <span class="tirador" id="tirador" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+</header>
+
+<div class="cuerpo">
+  <details class="howto"><summary>Πώς γίνεται η εισαγωγή</summary>
+    <ol>
+      <li>Το <b>Αποστολή στο RideScreen</b> ανοίγει το μενού κοινής χρήσης του κινητού: διάλεξε RideScreen και το dashboard εισάγεται. Στο Android χρειάζεται η έκδοση 2.6 ή νεότερη, στο iPhone η 1.3.</li>
+      <li>Αν ο browser σου δεν επιτρέπει κοινή χρήση αρχείων, το dashboard <b>κατεβαίνει</b>: άνοιξέ το από τη λήψη με το RideScreen.</li>
+      <li>Και μέσα από την εφαρμογή: στο Android, Ρυθμίσεις → Dashboard → Στυλ ταμπλό → <b>Import…</b>· στο iPhone, Ρυθμίσεις → Στυλ ταμπλό → Εισαγόμενα σχέδια.</li>
+    </ol>
+  </details>
+
+  <div class="filters" role="group" aria-label="Φίλτρο dashboards">
+    <button class="chip" data-filter="all" aria-pressed="true">Όλα</button>
+    <button class="chip" data-filter="map" aria-pressed="false">Με χάρτη</button>
+    <button class="chip" data-filter="ios" aria-pressed="false">Για iPhone</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <div class="modo" id="modo" role="group" aria-label="Δες όλα με μέρα ή με νύχτα"><button type="button" data-m="dia" aria-pressed="false">Μέρα</button><button type="button" data-m="noche" aria-pressed="true">Νύχτα</button></div>
+  </div>
+
+  <main class="grid" id="grid">
+<article class="pack" data-map="0" data-ios="1" style="--df:#7FD994;--di:#102214;--nf:#0D162C;--ni:#EEBC4A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/corona-noche.jpg" alt="Christmas wreath, νύχτα" width="800" height="416">
+<img class="d" src="../../dashpacks/corona-dia.jpg" alt="Christmas wreath, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Christmas wreath: σύρε για να δεις τη λειτουργία μέρας">
+<span class="hint">Σύρε για να το δεις με μέρα</span>
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Christmas wreath</h2>
+<p>Στεφάνι από έλατο, γιρλάντα με λαμπάκια που ανάβουν με τις στροφές και γυάλινες μπάλες. Μέρα και νύχτα. Διαθέσιμο από 1 Δεκεμβρίου έως 6 Ιανουαρίου.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/corona.rsdash" data-name="Christmas wreath"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/corona.rsdash" download>Λήψη <span class="size">3,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FD9FC9;--di:#2A161F;--nf:#1A1228;--ni:#FDA3D6">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vice-neon-noche.jpg" alt="Vice Neon, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vice-neon-dia.jpg" alt="Vice Neon, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Vice Neon: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Vice Neon</h2>
+<p>Πόλη άρ ντεκό με νέον, ηλιοβασίλεμα πάνω από το νερό και χρωμιωμένη ταχύτητα. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vice-neon.rsdash" data-name="Vice Neon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/vice-neon.rsdash" download>Λήψη <span class="size">4,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#5AD7D7;--di:#042222;--nf:#1C1127;--ni:#FEABA4">
+<div class="cmp">
+<img class="n" src="../../dashpacks/costa-sunset-noche.jpg" alt="Costa Sunset, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/costa-sunset-dia.jpg" alt="Costa Sunset, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Costa Sunset: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Costa Sunset</h2>
+<p>Παραθαλάσσια πόλη στο ηλιοβασίλεμα με φοίνικες και φλαμίνγκο, μίνι χάρτης με τις τρεις μπάρες του, αστέρια που ανάβουν με τις στροφές και πράσινος μετρητής. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset.rsdash" data-name="Costa Sunset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/costa-sunset.rsdash" download>Λήψη <span class="size">4,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#DCBD7C;--di:#241C08;--nf:#0F162C;--ni:#E8BE62">
+<div class="cmp">
+<img class="n" src="../../dashpacks/escuela-magia-noche.jpg" alt="School of Magic, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/escuela-magia-dia.jpg" alt="School of Magic, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="School of Magic: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>School of Magic</h2>
+<p>Πέτρινο κάστρο κάτω από το φεγγάρι, μπρούντζινος αστρολάβος όπου ένα ραβδί δείχνει τις στροφές, αιωρούμενα κεριά για το γκάζι και φιαλίδια με φίλτρα. Τη μέρα, χάρτης από περγαμηνή.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/escuela-magia.rsdash" data-name="School of Magic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/escuela-magia.rsdash" download>Λήψη <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#86DA73;--di:#142111;--nf:#0D162C;--ni:#84DE70">
+<div class="cmp">
+<img class="n" src="../../dashpacks/mundo-bloques-noche.jpg" alt="Block World, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/mundo-bloques-dia.jpg" alt="Block World, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Block World: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Block World</h2>
+<p>Κόσμος από κύβους σε pixel art: καρδιές για το γκάζι, μπάρα εμπειρίας για τις στροφές και inventory που γεμίζει με την ταχύτητα. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/mundo-bloques.rsdash" data-name="Block World"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/mundo-bloques.rsdash" download>Λήψη <span class="size">0,7 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E9A7E3;--di:#261725;--nf:#1A1228;--ni:#FCA0E8">
+<div class="cmp">
+<img class="n" src="../../dashpacks/casita-gatuna-noche.jpg" alt="Kitty House, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/casita-gatuna-dia.jpg" alt="Kitty House, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Kitty House: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Kitty House</h2>
+<p>Για τα μικρά: ένα ουράνιο τόξο που σχηματίζει κεφάλι γάτας δείχνει τις στροφές, με πατουσάκια και αστέρια που ανάβουν. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/casita-gatuna.rsdash" data-name="Kitty House"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/casita-gatuna.rsdash" download>Λήψη <span class="size">2,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F5B33B;--di:#261B08;--nf:#0D162C;--ni:#F9B73F">
+<div class="cmp">
+<img class="n" src="../../dashpacks/original-noche.jpg" alt="Stock, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/original-dia.jpg" alt="Stock, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Stock: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">από Pablo</span></div>
+<h2>Stock</h2>
+<p>Του Pablo: καμπύλη μπάντα στροφών που κοκκινίζει από τις 9.000 σ.α.λ., μεγάλη ταχύτητα και λωρίδα δεδομένων, και χωρίς OBD. Σταθερή κλίμακα από 0 έως 10.000 σ.α.λ. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/original.rsdash" data-name="Stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/original.rsdash" download>Λήψη <span class="size">0,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#4FC0EE;--di:#0B2233;--nf:#25103D;--ni:#FF8F6B">
+<div class="cmp">
+<img class="n" src="../../dashpacks/costa-sunset-mapa-noche.jpg" alt="Costa Sunset · Map, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/costa-sunset-mapa-dia.jpg" alt="Costa Sunset · Map, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Costa Sunset · Map: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Με χάρτη</span></div>
+<h2>Costa Sunset · Map</h2>
+<p>Το Costa Sunset με τον χάρτη μέσα στο dashboard και μεγάλα νούμερα για στροφές, θερμοκρασία και τάση. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset-mapa.rsdash" data-name="Costa Sunset · Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/costa-sunset-mapa.rsdash" download>Λήψη <span class="size">4,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#A1C8DB;--di:#09202A;--nf:#011929;--ni:#5EE38B">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cabina-noche.jpg" alt="Cockpit, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cabina-dia.jpg" alt="Cockpit, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Cockpit: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Με χάρτη</span></div>
+<h2>Cockpit</h2>
+<p>Πιλοτήριο αεροπλάνου: ο χάρτης στην κεντρική οθόνη, στήλες ταχύτητας και στροφών, δεδομένα κινητήρα σε πράσινο και πορεία, υψόμετρο και ώρα δεξιά. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cabina.rsdash" data-name="Cockpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/cabina.rsdash" download>Λήψη <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#DFE2E6;--di:#17191B;--nf:#111315;--ni:#FF5566">
+<div class="cmp">
+<img class="n" src="../../dashpacks/carbono-gt-noche.jpg" alt="Carbon GT, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/carbono-gt-dia.jpg" alt="Carbon GT, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Carbon GT: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Με χάρτη</span></div>
+<h2>Carbon GT</h2>
+<p>Ανθρακόνημα και κόκκινο ανοδιωμένο: στροφόμετρο σε τόξο, φώτα αλλαγής, μεγάλη ταχύτητα και ο χάρτης σε ένα κεντρικό παράθυρο. Τη μέρα, βουρτσισμένο τιτάνιο.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/carbono-gt.rsdash" data-name="Carbon GT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/carbono-gt.rsdash" download>Λήψη <span class="size">3,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FF4326;--di:#14110F;--nf:#1A0D0A;--ni:#FF5A3C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cartel-noche.jpg" alt="Poster, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cartel-dia.jpg" alt="Poster, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Poster: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Poster</h2>
+<p>Μια τυπογραφική αφίσα: η ταχύτητα γεμίζει όλη την οθόνη σε μαύρο, με μια κόκκινη στήλη για στροφές, θερμοκρασία, τάση και γκάζι. Τη νύχτα, σε αρνητικό.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cartel.rsdash" data-name="Poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/cartel.rsdash" download>Λήψη <span class="size">2,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#74CFF2;--di:#072029;--nf:#13142B;--ni:#E7BF4A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/ciudad-noche.jpg" alt="City, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/ciudad-dia.jpg" alt="City, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="City: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>City</h2>
+<p>Μια ισομετρική πόλη που είναι στροφόμετρο: δεκατέσσερις πύργοι με παράθυρα που ανάβουν το ένα μετά το άλλο, οι τρεις τελευταίοι σε κόκκινο. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/ciudad.rsdash" data-name="City"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/ciudad.rsdash" download>Λήψη <span class="size">3,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E3BE02;--di:#221D08;--nf:#1C1127;--ni:#FFA3CF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/comic-noche.jpg" alt="Comic, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/comic-dia.jpg" alt="Comic, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Comic: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Comic</h2>
+<p>Σελίδα κόμικ: η ταχύτητα εκρήγνυται μέσα σε ένα συννεφάκι πάνω από ακτίνες και τελείες, με τέσσερα λοξά κουτάκια για τα δεδομένα. Τη μέρα σε κίτρινο, τη νύχτα σε μπλε και ματζέντα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/comic.rsdash" data-name="Comic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/comic.rsdash" download>Λήψη <span class="size">4,8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#AEC4DA;--di:#101E2D;--nf:#08172B;--ni:#FEB16F">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cronografo-noche.jpg" alt="Chronograph, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cronografo-dia.jpg" alt="Chronograph, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Chronograph: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Με χάρτη</span></div>
+<h2>Chronograph</h2>
+<p>Δύο καντράν χρονογράφου από ατσάλι με guilloché, βοηθητικά καντράν για θερμοκρασία, τάση, γκάζι και φορτίο, και ο χάρτης σε ένα κεντρικό παράθυρο. Τη μέρα, ασημί καντράν.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cronografo.rsdash" data-name="Chronograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/cronografo.rsdash" download>Λήψη <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E3BA74;--di:#261B08;--nf:#15142B;--ni:#FEB34A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/orbita-noche.jpg" alt="Orbit, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/orbita-dia.jpg" alt="Orbit, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Orbit: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Orbit</h2>
+<p>Ένα ηλιακό σύστημα: η ταχύτητα είναι ο ήλιος, οι στροφές ένας κομήτης που διαγράφει την τροχιά του και κάθε δεδομένο ένας πλανήτης. Τη μέρα, ένας άτλαντας αστεριών με μελάνι και χρυσό.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/orbita.rsdash" data-name="Orbit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/orbita.rsdash" download>Λήψη <span class="size">4,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F6AAA4;--di:#2B1614;--nf:#011D10;--ni:#53E39C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/pulso-noche.jpg" alt="Pulse, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/pulso-dia.jpg" alt="Pulse, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Pulse: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Pulse</h2>
+<p>Ο κινητήρας σε μόνιτορ: ένα κύμα που χτυπά πιο γρήγορα και πιο δυνατά όσο ανεβαίνουν οι στροφές και κοκκινίζει κοντά στον κόφτη. Τη μέρα, χαρτί μιλιμετρέ.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/pulso.rsdash" data-name="Pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/pulso.rsdash" download>Λήψη <span class="size">7,8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#6DB8EF;--di:#0D1A26;--nf:#2A1024;--ni:#FFB15C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/rally-raid-noche.jpg" alt="Rally Raid, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/rally-raid-dia.jpg" alt="Rally Raid, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Rally Raid: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Rally Raid</h2>
+<p>Πύργος πλοήγησης στους αμμόλοφους: roadbook με trip, μέσο όρο και μέγιστη, μεγάλη ταχύτητα και έξι κουτάκια tripmaster. Σχεδόν όλα έρχονται από το κινητό, οπότε φαίνεται καλά και χωρίς OBD.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/rally-raid.rsdash" data-name="Rally Raid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/rally-raid.rsdash" download>Λήψη <span class="size">3,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F4C21F;--di:#15130C;--nf:#16130A;--ni:#F4C21F">
+<div class="cmp">
+<img class="n" src="../../dashpacks/salidas-noche.jpg" alt="Departures, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/salidas-dia.jpg" alt="Departures, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Departures: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Departures</h2>
+<p>Ο πίνακας αναχωρήσεων ενός σταθμού: η ταχύτητα σε τρία μεγάλα πλακίδια και μία γραμμή για κάθε δεδομένο, με κίτρινη επικεφαλίδα. Τη μέρα, λευκός πίνακας με μαύρα νούμερα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/salidas.rsdash" data-name="Departures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/salidas.rsdash" download>Λήψη <span class="size">3,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#D5BBA8;--di:#29190B;--nf:#0D162C;--ni:#D3C0B1">
+<div class="cmp">
+<img class="n" src="../../dashpacks/tinta-noche.jpg" alt="Ink, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/tinta-dia.jpg" alt="Ink, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Ink: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Ink</h2>
+<p>Ζωγραφική με ακουαρέλα: βουνά μέσα στην ομίχλη, κόκκινος ήλιος και οι στροφές σε μια πινελιά που μεγαλώνει γύρω από την ταχύτητα. Τη νύχτα, ανοιχτό μελάνι σε χαρτί λουλακί.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/tinta.rsdash" data-name="Ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/tinta.rsdash" download>Λήψη <span class="size">2,7 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E5B78A;--di:#28190A;--nf:#271004;--ni:#EEBB58">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vatios-noche.jpg" alt="Watts, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vatios-dia.jpg" alt="Watts, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Watts: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Watts</h2>
+<p>Μπροστινό πάνελ ενισχυτή της δεκαετίας του 70: δύο VU meters με βελόνα για στροφές και γκάζι, ταχύτητα σε πράσινη οθόνη, βουρτσισμένο αλουμίνιο και καρυδιά. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vatios.rsdash" data-name="Watts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/vatios.rsdash" download>Λήψη <span class="size">3,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#8AC9F6;--di:#0C1F2C;--nf:#261101;--ni:#7FDC9A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vitral-noche.jpg" alt="Stained Glass, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vitral-dia.jpg" alt="Stained Glass, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Stained Glass: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Stained Glass</h2>
+<p>Ένα βιτρό: τα τζάμια του ρόδακα ανάβουν ένα ένα με τις στροφές, από μπλε σε κόκκινο, με τέσσερα οξυκόρυφα παράθυρα για τα δεδομένα. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vitral.rsdash" data-name="Stained Glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/vitral.rsdash" download>Λήψη <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#9BC6EC;--di:#0E1F2C;--nf:#05182B;--ni:#88CDFD">
+<div class="cmp">
+<img class="n" src="../../dashpacks/zt-alternativa-noche.jpg" alt="ZT-Alternativa, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/zt-alternativa-dia.jpg" alt="ZT-Alternativa, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="ZT-Alternativa: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Με χάρτη</span><span class="badge">από Francesc</span></div>
+<h2>ZT-Alternativa</h2>
+<p>Του Francesc: γυάλινα πάνελ με ένα μεγάλο παράθυρο για τον χάρτη ή το Android Auto, την μπαταρία του κινητού, την επόμενη στροφή και τα χιλιόμετρα της διαδρομής. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/zt-alternativa.rsdash" data-name="ZT-Alternativa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/zt-alternativa.rsdash" download>Λήψη <span class="size">0,9 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#89C8FE;--di:#0E1F2C;--nf:#11152B;--ni:#FEABA0">
+<div class="cmp">
+<img class="n" src="../../dashpacks/arcade-noche.jpg" alt="Arcade, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/arcade-dia.jpg" alt="Arcade, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Arcade: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Arcade</h2>
+<p>Ηλεκτρονικό παιχνίδι αγώνων 16 bit: δρόμος σε προοπτική που προχωρά με την ταχύτητά σου, σκορ από πάνω και pixel νούμερα. Τη νύχτα, φεγγάρι και αστέρια· τη μέρα, γαλάζιος ουρανός.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/arcade.rsdash" data-name="Arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/arcade.rsdash" download>Λήψη <span class="size">0,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#CABFB3;--di:#271A09;--nf:#261101;--ni:#9BD69C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/berlinetta-noche.jpg" alt="Berlinetta, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/berlinetta-dia.jpg" alt="Berlinetta, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Berlinetta: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Berlinetta</h2>
+<p>Ιταλικό gran turismo της δεκαετίας του 70: μαύρο κάλυμμα οργάνων, δύο βαθιά καντράν με ωχροπράσινα νούμερα και πορτοκαλί βελόνες, περιτριγυρισμένα από ραμμένο δέρμα. Τη μέρα, γκρι δέρμα και βουρτσισμένο αλουμίνιο.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/berlinetta.rsdash" data-name="Berlinetta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/berlinetta.rsdash" download>Λήψη <span class="size">3,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#62CF8E;--di:#0C2114;--nf:#0E150D;--ni:#7DF5AE">
+<div class="cmp">
+<img class="n" src="../../dashpacks/carguero-noche.jpg" alt="Freighter, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/carguero-dia.jpg" alt="Freighter, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Freighter: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Με χάρτη</span></div>
+<h2>Freighter</h2>
+<p>Γέφυρα διαστημικού φορτηγού από επιστημονική φαντασία της δεκαετίας του 70, με τον χάρτη μέσα στο dashboard: κρεμ πλαστικό, φωτεινά κουμπιά και οθόνες καθοδικού σωλήνα για ταχύτητα, στροφές και δεδομένα. Μέρα και νύχτα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/carguero.rsdash" data-name="Freighter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/carguero.rsdash" download>Λήψη <span class="size">2,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#C7C1AC;--di:#221D08;--nf:#1E1700;--ni:#CCC4A7">
+<div class="cmp">
+<img class="n" src="../../dashpacks/caza-1940-noche.jpg" alt="Fighter 1940, νύχτα" width="800" height="416" loading="lazy">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">από Luis Gil</span></div>
+<h2>Fighter 1940</h2>
+<p>Του Luis Gil: πίνακας οργάνων μαχητικού της δεκαετίας του 40, με μεγάλο ταχύμετρο αέρα με βελόνα για την ταχύτητα και στρογγυλά ρολόγια για στροφές, θερμοκρασία και τάση. Μόνο μία λειτουργία, σκούρα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/caza-1940.rsdash" data-name="Fighter 1940"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/caza-1940.rsdash" download>Λήψη <span class="size">0,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#A1CFA1;--di:#122112;--nf:#051D0C;--ni:#64E474">
+<div class="cmp">
+<img class="n" src="../../dashpacks/caza-mfd-noche.jpg" alt="Fighter MFD, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/caza-mfd-dia.jpg" alt="Fighter MFD, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Fighter MFD: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">από Luis Gil</span></div>
+<h2>Fighter MFD</h2>
+<p>Του Luis Gil: πράσινη πολυλειτουργική οθόνη μαχητικού, με στροφές και ταχύτητα σε ομόκεντρα τόξα, δεδομένα κινητήρα αριστερά και πλοήγηση δεξιά. Τη μέρα, ανοιχτό φόντο με πράσινο μελάνι.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/caza-mfd.rsdash" data-name="Fighter MFD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/caza-mfd.rsdash" download>Λήψη <span class="size">0,3 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FBA7A6;--di:#2B1616;--nf:#280E0F;--ni:#6DD9D5">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cinta-noche.jpg" alt="Ribbon, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cinta-dia.jpg" alt="Ribbon, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Ribbon: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Ribbon</h2>
+<p>Αμερικανικό ταμπλό της δεκαετίας του 60: μια κόκκινη ταινία προχωρά σε ευθεία κλίμακα πίσω από χρωμιωμένο πλαίσιο, με μια λεπτότερη για τις στροφές, πάνω σε καπιτονέ βινύλιο σκούρο κόκκινο. Τη μέρα, κρεμ καντράν με μαύρα νούμερα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cinta.rsdash" data-name="Ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/cinta.rsdash" download>Λήψη <span class="size">4,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#D0C375;--di:#211D08;--nf:#201024;--ni:#D9C711">
+<div class="cmp">
+<img class="n" src="../../dashpacks/distrito-neon-noche.jpg" alt="Neon District, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/distrito-neon-dia.jpg" alt="Neon District, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Neon District: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Με χάρτη</span></div>
+<h2>Neon District</h2>
+<p>Σαϊμπερπάνκ μεγαλούπολη στη βροχή, με τον χάρτη μέσα στο dashboard: νέον κίτρινο, κυανό και ματζέντα, τεράστια ταχύτητα με χρωματική μετατόπιση και στροφές σε λοξά τμήματα. Τη μέρα, η ίδια πόλη μέσα στην αιθαλομίχλη.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/distrito-neon.rsdash" data-name="Neon District"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/distrito-neon.rsdash" download>Λήψη <span class="size">3,8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#A9BFA6;--di:#0F1C16;--nf:#05130F;--ni:#3BE3CF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/fluorescente-noche.jpg" alt="Fluorescent, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/fluorescente-dia.jpg" alt="Fluorescent, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Fluorescent: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Fluorescent</h2>
+<p>Ψηφιακό της δεκαετίας του 80 πίσω από φιμέ τζάμι: οι στροφές σχηματίζουν μια καμπύλη από 34 τιρκουάζ μπάρες και η ταχύτητα εμφανίζεται με λοξά κεχριμπαρένια ψηφία επτά τμημάτων. Τη μέρα, γκριζοπράσινη LCD με υψηλή αντίθεση.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/fluorescente.rsdash" data-name="Fluorescent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/fluorescente.rsdash" download>Λήψη <span class="size">1,6 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#AECBA5;--di:#152110;--nf:#051D0C;--ni:#73E269">
+<div class="cmp">
+<img class="n" src="../../dashpacks/hornetverde-noche.jpg" alt="Green fighter cockpit, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/hornetverde-dia.jpg" alt="Green fighter cockpit, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Green fighter cockpit: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">από Luis Gil</span></div>
+<h2>Green fighter cockpit</h2>
+<p>Του Luis Gil: πιλοτήριο μαχητικού με τρεις πολυλειτουργικές οθόνες πράσινου φωσφόρου, στροφόμετρο με βελόνα, ταχύτητα στο κέντρο και δεδομένα κινητήρα σε μπάρες. Τη μέρα, ανοιχτές οθόνες με σκούρο πράσινο μελάνι.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/hornetverde.rsdash" data-name="Green fighter cockpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/hornetverde.rsdash" download>Λήψη <span class="size">0,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#C9D4F2;--di:#1B2438;--nf:#070D22;--ni:#8FB0FF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/linea-noche.jpg" alt="Line, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/linea-dia.jpg" alt="Line, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Line: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Line</h2>
+<p>Ηλεκτρικό πρωτότυπο: σχεδόν τίποτα. Ένας τεράστιος λεπτός αριθμός και μία μόνο γραμμή φωτός για τις στροφές, με μια λαμπερή τελεία στην άκρη. Τη μέρα, χαρτί ιβουάρ με γραμματοσειρά σε χρώμα γραφίτη.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/linea.rsdash" data-name="Line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/linea.rsdash" download>Λήψη <span class="size">3,6 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F6B069;--di:#28190A;--nf:#151A01;--ni:#FEB16C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/lupa-noche.jpg" alt="Magnifier, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/lupa-dia.jpg" alt="Magnifier, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Magnifier: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Magnifier</h2>
+<p>Γαλλικό της δεκαετίας του 70: η ταχύτητα γυρίζει σε ένα πορτοκαλί τύμπανο πίσω από έναν μεγεθυντικό φακό αλουμινίου, ανάμεσα σε δύο πύργους τμημάτων για στροφές και γκάζι. Τη μέρα, κεχριμπαρένιο τύμπανο σε ταμπλό στο χρώμα της άμμου.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/lupa.rsdash" data-name="Magnifier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/lupa.rsdash" download>Λήψη <span class="size">3,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E3B888;--di:#271A09;--nf:#280F08;--ni:#FEAF83">
+<div class="cmp">
+<img class="n" src="../../dashpacks/magma-noche.jpg" alt="Magma, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/magma-dia.jpg" alt="Magma, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Magma: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Magma</h2>
+<p>Ένα ηφαίστειο σε τομή: η λάβα ανεβαίνει στον πόρο με τις στροφές και κοντά στην κόκκινη ζώνη εκτοξεύει καύτρες πάνω από το στόμιο· η ταχύτητα πάει σε μια πλάκα οψιανού. Τη μέρα, στάχτη και ώχρα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/magma.rsdash" data-name="Magma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/magma.rsdash" download>Λήψη <span class="size">2,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#BAB9FD;--di:#1B1A2D;--nf:#13142B;--ni:#BFBBFF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/moto-basic-64-noche.jpg" alt="BASIC 64, νύχτα" width="800" height="416" loading="lazy">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">από Luis Gil</span></div>
+<h2>BASIC 64</h2>
+<p>Του Luis Gil: η μπλε οθόνη ενός οικιακού υπολογιστή 8 bit, με ταχύτητα και στροφές σε μπάρες από μπλοκ, σαν πρόγραμμα σε BASIC. Μόνο μία λειτουργία.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/moto-basic-64.rsdash" data-name="BASIC 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/moto-basic-64.rsdash" download>Λήψη <span class="size">0,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FF4FA3;--di:#22061A;--nf:#220A20;--ni:#FF6DB6">
+<div class="cmp">
+<img class="n" src="../../dashpacks/neon-noche.jpg" alt="Neon, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/neon-dia.jpg" alt="Neon, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Neon: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Neon</h2>
+<p>Επιγραφή από σωλήνες νέον σε τούβλινο τοίχο: η ταχύτητα σε ροζ, οι στροφές σε ένα κίτρινο τόξο που ανάβει τμηματικά μέχρι το κόκκινο. Τη μέρα, η ίδια επιγραφή στον ήλιο.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/neon.rsdash" data-name="Neon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/neon.rsdash" download>Λήψη <span class="size">3,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#DDAE70;--di:#24140A;--nf:#160B05;--ni:#FF9238">
+<div class="cmp">
+<img class="n" src="../../dashpacks/nixie-noche.jpg" alt="Nixie, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/nixie-dia.jpg" alt="Nixie, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Nixie: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Nixie</h2>
+<p>Λυχνίες ψυχρής καθόδου εργαστηρίου πάνω σε βάση από καρυδιά: ταχύτητα, στροφές και ώρα λάμπουν σε πορτοκαλί ψηφία μέσα σε γυάλινους βολβούς. Τη μέρα, ανοιχτή δρυς και φωτεινό εργαστήριο.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/nixie.rsdash" data-name="Nixie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/nixie.rsdash" download>Λήψη <span class="size">3,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#ABCBB0;--di:#102214;--nf:#0B1C07;--ni:#6CE182">
+<div class="cmp">
+<img class="n" src="../../dashpacks/refugio-noche.jpg" alt="Shelter, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/refugio-dia.jpg" alt="Shelter, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Shelter: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Με χάρτη</span></div>
+<h2>Shelter</h2>
+<p>Φορητός υπολογιστής της ατομικής εποχής, με τον χάρτη μέσα στο dashboard: λαδί περίβλημα με πριτσίνια και μια πράσινη οθόνη φωσφόρου με καρτέλες και μπάρες κατάστασης. Τη μέρα, γκριζοπράσινη οθόνη με σκούρο μελάνι.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/refugio.rsdash" data-name="Shelter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/refugio.rsdash" download>Λήψη <span class="size">4,6 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#CBD873;--di:#171A0C;--nf:#17140A;--ni:#FFB640">
+<div class="cmp">
+<img class="n" src="../../dashpacks/superbike-90-noche.jpg" alt="Superbike 90, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/superbike-90-dia.jpg" alt="Superbike 90, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Superbike 90: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Superbike 90</h2>
+<p>Ιαπωνική σπορ της δεκαετίας του 90: τεράστιο λευκό στροφόμετρο με κόκκινη ζώνη, ταχύτητα σε LCD επτά τμημάτων, μαύρος αφρός και φως αλλαγής. Τη νύχτα, το καντράν φωτίζεται από πίσω σε κεχριμπαρένιο.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/superbike-90.rsdash" data-name="Superbike 90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/superbike-90.rsdash" download>Λήψη <span class="size">1,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E9DCC3;--di:#2E1B0E;--nf:#20140B;--ni:#F9914A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vinilo-noche.jpg" alt="Vinyl, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vinilo-dia.jpg" alt="Vinyl, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Vinyl: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Vinyl</h2>
+<p>Ένα πικάπ από ψηλά: ο βραχίονας σαρώνει τον δίσκο με τις στροφές, που διαβάζονται σε έναν δακτύλιο γύρω από το πλατό, και η πορτοκαλί ετικέτα δείχνει την ταχύτητα. Τη μέρα, ανοιχτόχρωμη σημύδα.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vinilo.rsdash" data-name="Vinyl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/vinilo.rsdash" download>Λήψη <span class="size">4,3 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#FDAA7B;--di:#2A180D;--nf:#05182B;--ni:#41D9F8">
+<div class="cmp">
+<img class="n" src="../../dashpacks/visor-noche.jpg" alt="Visor, νύχτα" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/visor-dia.jpg" alt="Visor, μέρα" width="800" height="416">
+<span class="tag td">Μέρα</span><span class="tag tn">Νύχτα</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Visor: σύρε για να δεις τη λειτουργία μέρας">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Με χάρτη</span></div>
+<h2>Visor</h2>
+<p>Το εσωτερικό ενός κράνους μάχης επιστημονικής φαντασίας, με τον χάρτη ως τακτικό ραντάρ: καμπύλη μπάρα ενέργειας για τις στροφές, πυξίδα και ταχύτητα σε διασταυρούμενο στόχαστρο. Τη μέρα, ένας έρημος πλανήτης.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/visor.rsdash" data-name="Visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Αποστολή στο RideScreen</button><a class="btn ghost" href="../../dashpacks/visor.rsdash" download>Λήψη <span class="size">1,4 MB</span></a></div>
+</div></article>
+  </main>
+
+  <footer class="foot"><p>Τα dashboards με καντράν ακολουθούν την κλίμακα ταχύτητας και στροφών της μοτοσικλέτας σου, εκτός από το Stock, που έχει σταθερή. Αυτά με <b>χάρτη</b> τον δείχνουν μέσα στο dashboard: το Android Auto στο Android και τον χάρτη της εφαρμογής στο iPhone. Θες δικό σου; Φτιάξε το με τον <a href="../../editor/?lang=el">editor dashboards</a>.</p></footer>
+</div>
+
+<dialog id="big" aria-label="Μεγάλη προβολή">
+  <button class="close" aria-label="Κλείσιμο">×</button>
+  <div id="bigcmp"></div>
+  <div class="body" id="bigbody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="application/json" id="textos">{"count_one": "{n} dashboard", "count_many": "{n} dashboards", "t_share": "Διάλεξε RideScreen στο μενού κοινής χρήσης για να εισαγάγεις το «{name}».", "t_android": "Κατέβηκε. Άνοιξέ το από την ειδοποίηση λήψης με το RideScreen AA.", "t_ios": "Κατέβηκε. Άνοιξέ το στα Αρχεία και διάλεξε RideScreen στο Κοινή χρήση.", "t_pc": "Κατέβηκε. Πέρασέ το στο κινητό και άνοιξέ το με το RideScreen."}</script>
+<script src="../../dashpacks/tarjetas.js?v=20261218"></script>
+<script src="../../dashpacks/galeria.js?v=20261218"></script>
+</body>
+</html>

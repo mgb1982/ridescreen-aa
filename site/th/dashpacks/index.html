@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<!-- Written by site/dashpacks/make_index.py; do not edit by hand. -->
+<style>html,body{background:#101411}</style>
+<script>
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แดชบอร์ดสำหรับหน้าปัดของคุณ · RideScreen</title>
+<meta name="description" content="แดชบอร์ด (.rsdash) สำหรับ RideScreen AA บน Android และ RideScreen บน iPhone ดูได้ทั้งกลางคืนและกลางวัน ส่งเข้าแอปหรือดาวน์โหลดก็ได้ หรือสร้างของคุณเองด้วยตัวแก้ไข">
+<link rel="canonical" href="https://ridescreen.app/th/dashpacks/">
+<link rel="alternate" hreflang="es" href="https://ridescreen.app/dashpacks/">
+<link rel="alternate" hreflang="ca" href="https://ridescreen.app/ca/dashpacks/">
+<link rel="alternate" hreflang="en" href="https://ridescreen.app/en/dashpacks/">
+<link rel="alternate" hreflang="it" href="https://ridescreen.app/it/dashpacks/">
+<link rel="alternate" hreflang="el" href="https://ridescreen.app/el/dashpacks/">
+<link rel="alternate" hreflang="ru" href="https://ridescreen.app/ru/dashpacks/">
+<link rel="alternate" hreflang="de" href="https://ridescreen.app/de/dashpacks/">
+<link rel="alternate" hreflang="fr" href="https://ridescreen.app/fr/dashpacks/">
+<link rel="alternate" hreflang="pt" href="https://ridescreen.app/pt/dashpacks/">
+<link rel="alternate" hreflang="th" href="https://ridescreen.app/th/dashpacks/">
+<link rel="alternate" hreflang="x-default" href="https://ridescreen.app/dashpacks/">
+<meta name="theme-color" content="#25103D">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;family=Noto+Sans+Thai:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=20261216">
+<link rel="stylesheet" href="../../dashpacks/galeria.css?v=20261218">
+</head>
+<body>
+<a class="salto" href="#grid">ข้ามไปที่แดชบอร์ด</a>
+<header class="hero g-hero" id="cabecera">
+  <div class="escena noche" id="noche">
+    <div class="top">
+      <a class="marca" href="../"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+      <nav aria-label="เมนูหลัก"><a href="../#apps">Android และ iPhone</a><a href="../../editor/?lang=th">ตัวแก้ไข</a><a class="op" href="../guide/">คู่มือ</a></nav>
+      <details class="idioma"><summary>ไทย</summary><div><a href="../../dashpacks/" lang="es" hreflang="es" data-lang="es">Español</a><a href="../../ca/dashpacks/" lang="ca" hreflang="ca" data-lang="ca">Català</a><a href="../../en/dashpacks/" lang="en" hreflang="en" data-lang="en">English</a><a href="../../it/dashpacks/" lang="it" hreflang="it" data-lang="it">Italiano</a><a href="../../el/dashpacks/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a><a href="../../ru/dashpacks/" lang="ru" hreflang="ru" data-lang="ru">Русский</a><a href="../../de/dashpacks/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../../fr/dashpacks/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../../pt/dashpacks/" lang="pt" hreflang="pt" data-lang="pt">Português</a></div></details>
+    </div>
+    <h1><span>เปลี่ยนโฉม</span> <span>หน้าปัดของคุณ</span></h1>
+    <div class="mesa">
+      <div>
+        <p class="lede">แดชบอร์ด 41 แบบ นำเข้าได้ทั้งสองแอป ปัดบนแบบไหนก็ได้เพื่อดูตอนกลางวัน แล้วแตะเพื่อดูภาพใหญ่</p>
+        <div class="cta"><a class="btn" href="#grid">ดูทั้ง 41 แบบ</a><a class="btn borde" href="../../editor/?lang=th">สร้างของฉัน</a></div>
+      </div>
+      <div class="cuadro"><div class="bisel" id="bisel"><img src="../../dashpacks/costa-sunset-mapa-noche-2x.jpg" width="1600" height="832" fetchpriority="high" alt="Costa Sunset · แผนที่บนหน้าปัด ครึ่งกลางวัน ครึ่งกลางคืน"><input type="range" id="corte" min="0" max="100" value="50" aria-label="แบ่งระหว่างกลางวันและกลางคืน"></div></div>
+    </div>
+  </div>
+  <span class="tirador" id="tirador" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+</header>
+
+<div class="cuerpo">
+  <details class="howto"><summary>วิธีนำเข้า</summary>
+    <ol>
+      <li><b>ส่งไป RideScreen</b> จะเปิดเมนูแชร์ของมือถือ เลือก RideScreen แล้วแดชบอร์ดจะถูกนำเข้า บน Android ต้องใช้เวอร์ชัน 2.6 ขึ้นไป บน iPhone ต้องเวอร์ชัน 1.3</li>
+      <li>ถ้าเบราว์เซอร์แชร์ไฟล์ไม่ได้ ไฟล์จะถูก<b>ดาวน์โหลด</b> ให้เปิดจากไฟล์ที่โหลดด้วย RideScreen</li>
+      <li>หรือทำจากในแอป: บน Android การตั้งค่า → Dashboard → สไตล์แดชบอร์ด → <b>Import…</b> บน iPhone การตั้งค่า → สไตล์ของหน้าปัด → ดีไซน์ที่นำเข้า</li>
+    </ol>
+  </details>
+
+  <div class="filters" role="group" aria-label="กรองแดชบอร์ด">
+    <button class="chip" data-filter="all" aria-pressed="true">ทั้งหมด</button>
+    <button class="chip" data-filter="map" aria-pressed="false">มีแผนที่</button>
+    <button class="chip" data-filter="ios" aria-pressed="false">สำหรับ iPhone</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <div class="modo" id="modo" role="group" aria-label="ดูทั้งหมดตอนกลางวันหรือกลางคืน"><button type="button" data-m="dia" aria-pressed="false">กลางวัน</button><button type="button" data-m="noche" aria-pressed="true">กลางคืน</button></div>
+  </div>
+
+  <main class="grid" id="grid">
+<article class="pack" data-map="0" data-ios="1" style="--df:#7FD994;--di:#102214;--nf:#0D162C;--ni:#EEBC4A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/corona-noche.jpg" alt="Christmas wreath ตอนกลางคืน" width="800" height="416">
+<img class="d" src="../../dashpacks/corona-dia.jpg" alt="Christmas wreath ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Christmas wreath: ปัดเพื่อดูโหมดกลางวัน">
+<span class="hint">ปัดเพื่อดูตอนกลางวัน</span>
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Christmas wreath</h2>
+<p>พวงหรีดต้นสน สายไฟประดับที่สว่างตามรอบเครื่อง และลูกแก้วประดับ ทั้งกลางวันและกลางคืน เลือกใช้ได้ตั้งแต่ 1 ธันวาคมถึง 6 มกราคม</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/corona.rsdash" data-name="Christmas wreath"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/corona.rsdash" download>ดาวน์โหลด <span class="size">3.5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FD9FC9;--di:#2A161F;--nf:#1A1228;--ni:#FDA3D6">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vice-neon-noche.jpg" alt="Vice Neon ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vice-neon-dia.jpg" alt="Vice Neon ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Vice Neon: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Vice Neon</h2>
+<p>เมืองอาร์ตเดโคกับไฟนีออน พระอาทิตย์ตกริมน้ำ และความเร็วสีโครเมียม ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vice-neon.rsdash" data-name="Vice Neon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/vice-neon.rsdash" download>ดาวน์โหลด <span class="size">4.1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#5AD7D7;--di:#042222;--nf:#1C1127;--ni:#FEABA4">
+<div class="cmp">
+<img class="n" src="../../dashpacks/costa-sunset-noche.jpg" alt="Costa Sunset ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/costa-sunset-dia.jpg" alt="Costa Sunset ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Costa Sunset: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Costa Sunset</h2>
+<p>เมืองริมทะเลยามอาทิตย์ตก มีต้นปาล์มและฟลามิงโก แผนที่ย่อพร้อมสามแถบ ดวงดาวที่สว่างตามรอบเครื่อง และมาตรวัดสีเขียว ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset.rsdash" data-name="Costa Sunset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/costa-sunset.rsdash" download>ดาวน์โหลด <span class="size">4.5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#DCBD7C;--di:#241C08;--nf:#0F162C;--ni:#E8BE62">
+<div class="cmp">
+<img class="n" src="../../dashpacks/escuela-magia-noche.jpg" alt="School of Magic ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/escuela-magia-dia.jpg" alt="School of Magic ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="School of Magic: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>School of Magic</h2>
+<p>ปราสาทหินใต้แสงจันทร์ แอสโตรเลบทองเหลืองที่ให้ไม้กายสิทธิ์ชี้รอบเครื่อง เทียนลอยสำหรับคันเร่ง และขวดยา กลางวันเป็นแผนที่บนกระดาษหนัง</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/escuela-magia.rsdash" data-name="School of Magic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/escuela-magia.rsdash" download>ดาวน์โหลด <span class="size">4.2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#86DA73;--di:#142111;--nf:#0D162C;--ni:#84DE70">
+<div class="cmp">
+<img class="n" src="../../dashpacks/mundo-bloques-noche.jpg" alt="Block World ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/mundo-bloques-dia.jpg" alt="Block World ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Block World: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Block World</h2>
+<p>โลกบล็อกสไตล์พิกเซลอาร์ต หัวใจแทนคันเร่ง แถบค่าประสบการณ์แทนรอบเครื่อง และช่องเก็บของที่เต็มขึ้นตามความเร็ว ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/mundo-bloques.rsdash" data-name="Block World"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/mundo-bloques.rsdash" download>ดาวน์โหลด <span class="size">0.7 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E9A7E3;--di:#261725;--nf:#1A1228;--ni:#FCA0E8">
+<div class="cmp">
+<img class="n" src="../../dashpacks/casita-gatuna-noche.jpg" alt="Kitty House ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/casita-gatuna-dia.jpg" alt="Kitty House ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Kitty House: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Kitty House</h2>
+<p>สำหรับเด็กเล็ก: สายรุ้งที่วาดเป็นหัวแมวบอกรอบเครื่อง มีรอยเท้าเล็ก ๆ และดวงดาวที่สว่างขึ้น ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/casita-gatuna.rsdash" data-name="Kitty House"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/casita-gatuna.rsdash" download>ดาวน์โหลด <span class="size">2.4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F5B33B;--di:#261B08;--nf:#0D162C;--ni:#F9B73F">
+<div class="cmp">
+<img class="n" src="../../dashpacks/original-noche.jpg" alt="Stock ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/original-dia.jpg" alt="Stock ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Stock: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">โดย Pablo</span></div>
+<h2>Stock</h2>
+<p>จาก Pablo: แถบรอบเครื่องโค้งที่เปลี่ยนเป็นสีแดงตั้งแต่ 9,000 รอบ/นาที ความเร็วตัวใหญ่ และแถบข้อมูล ใช้ได้แม้ไม่มี OBD สเกลคงที่ 0 ถึง 10,000 รอบ/นาที ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/original.rsdash" data-name="Stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/original.rsdash" download>ดาวน์โหลด <span class="size">0.5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#4FC0EE;--di:#0B2233;--nf:#25103D;--ni:#FF8F6B">
+<div class="cmp">
+<img class="n" src="../../dashpacks/costa-sunset-mapa-noche.jpg" alt="Costa Sunset · Map ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/costa-sunset-mapa-dia.jpg" alt="Costa Sunset · Map ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Costa Sunset · Map: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">มีแผนที่</span></div>
+<h2>Costa Sunset · Map</h2>
+<p>Costa Sunset ที่มีแผนที่อยู่ในแดชบอร์ด พร้อมตัวเลขรอบเครื่อง อุณหภูมิ และแรงดันไฟตัวใหญ่ ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset-mapa.rsdash" data-name="Costa Sunset · Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/costa-sunset-mapa.rsdash" download>ดาวน์โหลด <span class="size">4.4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#A1C8DB;--di:#09202A;--nf:#011929;--ni:#5EE38B">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cabina-noche.jpg" alt="Cockpit ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cabina-dia.jpg" alt="Cockpit ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Cockpit: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">มีแผนที่</span></div>
+<h2>Cockpit</h2>
+<p>ห้องนักบินเครื่องบิน: แผนที่อยู่จอกลาง คอลัมน์ความเร็วและรอบเครื่อง ข้อมูลเครื่องยนต์สีเขียว และทิศทาง ความสูง กับเวลาทางขวา ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cabina.rsdash" data-name="Cockpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/cabina.rsdash" download>ดาวน์โหลด <span class="size">4.2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#DFE2E6;--di:#17191B;--nf:#111315;--ni:#FF5566">
+<div class="cmp">
+<img class="n" src="../../dashpacks/carbono-gt-noche.jpg" alt="Carbon GT ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/carbono-gt-dia.jpg" alt="Carbon GT ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Carbon GT: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">มีแผนที่</span></div>
+<h2>Carbon GT</h2>
+<p>คาร์บอนไฟเบอร์กับอะลูมิเนียมอโนไดซ์สีแดง: มาตรวัดรอบแบบโค้ง ไฟเปลี่ยนเกียร์ ความเร็วตัวใหญ่ และแผนที่ในหน้าต่างกลาง กลางวันเป็นไทเทเนียมขัดลาย</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/carbono-gt.rsdash" data-name="Carbon GT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/carbono-gt.rsdash" download>ดาวน์โหลด <span class="size">3.4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FF4326;--di:#14110F;--nf:#1A0D0A;--ni:#FF5A3C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cartel-noche.jpg" alt="Poster ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cartel-dia.jpg" alt="Poster ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Poster: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Poster</h2>
+<p>โปสเตอร์ตัวอักษร: ความเร็วเต็มจอสีดำ มีคอลัมน์สีแดงสำหรับรอบเครื่อง อุณหภูมิ แรงดันไฟ และคันเร่ง กลางคืนเป็นแบบกลับสี</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cartel.rsdash" data-name="Poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/cartel.rsdash" download>ดาวน์โหลด <span class="size">2.5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#74CFF2;--di:#072029;--nf:#13142B;--ni:#E7BF4A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/ciudad-noche.jpg" alt="City ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/ciudad-dia.jpg" alt="City ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="City: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>City</h2>
+<p>เมืองไอโซเมตริกที่เป็นมาตรวัดรอบ: หอคอยสิบสี่หลังที่หน้าต่างสว่างขึ้นทีละบาน สามหลังสุดท้ายเป็นสีแดง ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/ciudad.rsdash" data-name="City"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/ciudad.rsdash" download>ดาวน์โหลด <span class="size">3.2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E3BE02;--di:#221D08;--nf:#1C1127;--ni:#FFA3CF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/comic-noche.jpg" alt="Comic ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/comic-dia.jpg" alt="Comic ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Comic: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Comic</h2>
+<p>หน้าการ์ตูน: ความเร็วระเบิดออกมาในบอลลูนคำพูดเหนือลำแสงและลายจุดฮาล์ฟโทน มีป้ายเอียงสี่ป้ายสำหรับข้อมูล กลางวันเป็นสีเหลือง กลางคืนเป็นสีน้ำเงินกับม่วงแดง</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/comic.rsdash" data-name="Comic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/comic.rsdash" download>ดาวน์โหลด <span class="size">4.8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#AEC4DA;--di:#101E2D;--nf:#08172B;--ni:#FEB16F">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cronografo-noche.jpg" alt="Chronograph ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cronografo-dia.jpg" alt="Chronograph ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Chronograph: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">มีแผนที่</span></div>
+<h2>Chronograph</h2>
+<p>นาฬิกาโครโนกราฟสแตนเลสสองเรือนลายกิโยเช มีหน้าปัดย่อยสำหรับอุณหภูมิ แรงดันไฟ คันเร่ง และโหลด กับแผนที่ในหน้าต่างกลาง กลางวันเป็นหน้าปัดสีเงิน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cronografo.rsdash" data-name="Chronograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/cronografo.rsdash" download>ดาวน์โหลด <span class="size">4.2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E3BA74;--di:#261B08;--nf:#15142B;--ni:#FEB34A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/orbita-noche.jpg" alt="Orbit ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/orbita-dia.jpg" alt="Orbit ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Orbit: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Orbit</h2>
+<p>ระบบสุริยะ: ความเร็วคือดวงอาทิตย์ รอบเครื่องคือดาวหางที่วิ่งตามวงโคจร และข้อมูลแต่ละอย่างคือดาวเคราะห์ กลางวันเป็นแผนที่ดาวด้วยหมึกและทอง</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/orbita.rsdash" data-name="Orbit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/orbita.rsdash" download>ดาวน์โหลด <span class="size">4.1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F6AAA4;--di:#2B1614;--nf:#011D10;--ni:#53E39C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/pulso-noche.jpg" alt="Pulse ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/pulso-dia.jpg" alt="Pulse ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Pulse: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Pulse</h2>
+<p>เครื่องยนต์บนจอมอนิเตอร์: คลื่นที่เต้นเร็วและแรงขึ้นตามรอบเครื่อง และเปลี่ยนเป็นสีแดงใกล้จุดตัดรอบ กลางวันเป็นกระดาษกราฟบันทึก</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/pulso.rsdash" data-name="Pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/pulso.rsdash" download>ดาวน์โหลด <span class="size">7.8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#6DB8EF;--di:#0D1A26;--nf:#2A1024;--ni:#FFB15C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/rally-raid-noche.jpg" alt="Rally Raid ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/rally-raid-dia.jpg" alt="Rally Raid ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Rally Raid: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Rally Raid</h2>
+<p>หอนำทางกลางเนินทราย: โรดบุ๊กพร้อมทริป ค่าเฉลี่ย และค่าสูงสุด ความเร็วตัวใหญ่ และช่องทริปมาสเตอร์หกช่อง ข้อมูลเกือบทั้งหมดมาจากมือถือ จึงใช้ได้แม้ไม่มี OBD</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/rally-raid.rsdash" data-name="Rally Raid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/rally-raid.rsdash" download>ดาวน์โหลด <span class="size">3.1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F4C21F;--di:#15130C;--nf:#16130A;--ni:#F4C21F">
+<div class="cmp">
+<img class="n" src="../../dashpacks/salidas-noche.jpg" alt="Departures ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/salidas-dia.jpg" alt="Departures ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Departures: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Departures</h2>
+<p>ป้ายแผ่นพลิกของสถานี: ความเร็วบนแผ่นใหญ่สามแผ่น และแต่ละข้อมูลมีหนึ่งแถว พร้อมหัวสีเหลือง กลางวันเป็นป้ายสีขาวตัวเลขสีดำ</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/salidas.rsdash" data-name="Departures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/salidas.rsdash" download>ดาวน์โหลด <span class="size">3.0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#D5BBA8;--di:#29190B;--nf:#0D162C;--ni:#D3C0B1">
+<div class="cmp">
+<img class="n" src="../../dashpacks/tinta-noche.jpg" alt="Ink ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/tinta-dia.jpg" alt="Ink ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Ink: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Ink</h2>
+<p>ภาพวาดสีน้ำหมึก: ภูเขาในหมอก พระอาทิตย์สีแดง และรอบเครื่องเป็นพู่กันปาดที่ขยายรอบความเร็ว กลางคืนเป็นหมึกสว่างบนกระดาษสีครามเข้ม</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/tinta.rsdash" data-name="Ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/tinta.rsdash" download>ดาวน์โหลด <span class="size">2.7 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E5B78A;--di:#28190A;--nf:#271004;--ni:#EEBB58">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vatios-noche.jpg" alt="Watts ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vatios-dia.jpg" alt="Watts ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Watts: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Watts</h2>
+<p>หน้าเครื่องขยายเสียงยุค 70: วียูมิเตอร์เข็มสองตัวสำหรับรอบเครื่องและคันเร่ง ความเร็วในจอสีเขียว อะลูมิเนียมขัดกับไม้วอลนัต ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vatios.rsdash" data-name="Watts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/vatios.rsdash" download>ดาวน์โหลด <span class="size">3.5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#8AC9F6;--di:#0C1F2C;--nf:#261101;--ni:#7FDC9A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vitral-noche.jpg" alt="Stained Glass ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vitral-dia.jpg" alt="Stained Glass ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Stained Glass: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Stained Glass</h2>
+<p>กระจกสี: บานกระจกของหน้าต่างกุหลาบสว่างขึ้นทีละบานตามรอบเครื่อง จากสีน้ำเงินไปแดง มีหน้าต่างทรงโค้งแหลมสี่บานสำหรับข้อมูล ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vitral.rsdash" data-name="Stained Glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/vitral.rsdash" download>ดาวน์โหลด <span class="size">4.2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#9BC6EC;--di:#0E1F2C;--nf:#05182B;--ni:#88CDFD">
+<div class="cmp">
+<img class="n" src="../../dashpacks/zt-alternativa-noche.jpg" alt="ZT-Alternativa ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/zt-alternativa-dia.jpg" alt="ZT-Alternativa ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="ZT-Alternativa: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">มีแผนที่</span><span class="badge">โดย Francesc</span></div>
+<h2>ZT-Alternativa</h2>
+<p>จาก Francesc: แผงกระจกที่มีหน้าต่างใหญ่สำหรับแผนที่หรือ Android Auto แบตเตอรี่มือถือ ทางเลี้ยวถัดไป และระยะทางของทริป ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/zt-alternativa.rsdash" data-name="ZT-Alternativa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/zt-alternativa.rsdash" download>ดาวน์โหลด <span class="size">0.9 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#89C8FE;--di:#0E1F2C;--nf:#11152B;--ni:#FEABA0">
+<div class="cmp">
+<img class="n" src="../../dashpacks/arcade-noche.jpg" alt="Arcade ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/arcade-dia.jpg" alt="Arcade ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Arcade: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Arcade</h2>
+<p>ตู้เกมแข่งรถ 16 บิต: ถนนแบบเพอร์สเปกทีฟที่เลื่อนตามความเร็วของคุณ แถบคะแนนด้านบน และตัวเลขพิกเซล กลางคืนมีดวงจันทร์และดวงดาว กลางวันเป็นท้องฟ้าสีฟ้า</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/arcade.rsdash" data-name="Arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/arcade.rsdash" download>ดาวน์โหลด <span class="size">0.0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#CABFB3;--di:#271A09;--nf:#261101;--ni:#9BD69C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/berlinetta-noche.jpg" alt="Berlinetta ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/berlinetta-dia.jpg" alt="Berlinetta ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Berlinetta: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Berlinetta</h2>
+<p>แกรนด์ทัวริงสไตล์อิตาลียุค 70: ฮู้ดสีดำ หน้าปัดลึกสองวงตัวเลขสีเขียวอ่อนกับเข็มสีส้ม ล้อมด้วยหนังเย็บ กลางวันเป็นหนังสีเทากับอะลูมิเนียมขัด</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/berlinetta.rsdash" data-name="Berlinetta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/berlinetta.rsdash" download>ดาวน์โหลด <span class="size">3.1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#62CF8E;--di:#0C2114;--nf:#0E150D;--ni:#7DF5AE">
+<div class="cmp">
+<img class="n" src="../../dashpacks/carguero-noche.jpg" alt="Freighter ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/carguero-dia.jpg" alt="Freighter ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Freighter: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">มีแผนที่</span></div>
+<h2>Freighter</h2>
+<p>สะพานเดินเรือของยานขนส่งอวกาศสไตล์ไซไฟยุค 70 มีแผนที่อยู่ในแดชบอร์ด: พลาสติกสีครีม ปุ่มเรืองแสง และจอหลอดภาพสำหรับความเร็ว รอบเครื่อง และข้อมูล ทั้งกลางวันและกลางคืน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/carguero.rsdash" data-name="Freighter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/carguero.rsdash" download>ดาวน์โหลด <span class="size">2.1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#C7C1AC;--di:#221D08;--nf:#1E1700;--ni:#CCC4A7">
+<div class="cmp">
+<img class="n" src="../../dashpacks/caza-1940-noche.jpg" alt="Fighter 1940 ตอนกลางคืน" width="800" height="416" loading="lazy">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">โดย Luis Gil</span></div>
+<h2>Fighter 1940</h2>
+<p>จาก Luis Gil: แผงเครื่องบินขับไล่ยุค 40 มีมาตรวัดความเร็วเข็มตัวใหญ่ และนาฬิกากลมสำหรับรอบเครื่อง อุณหภูมิ และแรงดันไฟ โหมดเดียว คือโหมดมืด</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/caza-1940.rsdash" data-name="Fighter 1940"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/caza-1940.rsdash" download>ดาวน์โหลด <span class="size">0.4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#A1CFA1;--di:#122112;--nf:#051D0C;--ni:#64E474">
+<div class="cmp">
+<img class="n" src="../../dashpacks/caza-mfd-noche.jpg" alt="Fighter MFD ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/caza-mfd-dia.jpg" alt="Fighter MFD ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Fighter MFD: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">โดย Luis Gil</span></div>
+<h2>Fighter MFD</h2>
+<p>จาก Luis Gil: จอมัลติฟังก์ชันของเครื่องบินขับไล่สีเขียว รอบเครื่องและความเร็วอยู่บนส่วนโค้งซ้อนกัน ข้อมูลเครื่องยนต์ทางซ้ายและการนำทางทางขวา กลางวันเป็นพื้นสว่างกับหมึกสีเขียว</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/caza-mfd.rsdash" data-name="Fighter MFD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/caza-mfd.rsdash" download>ดาวน์โหลด <span class="size">0.3 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FBA7A6;--di:#2B1616;--nf:#280E0F;--ni:#6DD9D5">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cinta-noche.jpg" alt="Ribbon ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cinta-dia.jpg" alt="Ribbon ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Ribbon: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Ribbon</h2>
+<p>แผงหน้าปัดอเมริกันยุค 60: แถบสีแดงเลื่อนไปตามสเกลตรงหลังกรอบโครเมียม และอีกแถบที่บางกว่าสำหรับรอบเครื่อง บนไวนิลสีแดงเลือดหมูบุนวม กลางวันเป็นหน้าปัดสีครีมตัวเลขสีดำ</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cinta.rsdash" data-name="Ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/cinta.rsdash" download>ดาวน์โหลด <span class="size">4.0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#D0C375;--di:#211D08;--nf:#201024;--ni:#D9C711">
+<div class="cmp">
+<img class="n" src="../../dashpacks/distrito-neon-noche.jpg" alt="Neon District ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/distrito-neon-dia.jpg" alt="Neon District ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Neon District: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">มีแผนที่</span></div>
+<h2>Neon District</h2>
+<p>มหานครไซเบอร์พังก์ใต้สายฝน มีแผนที่อยู่ในแดชบอร์ด: นีออนสีเหลือง ฟ้า และม่วงแดง ความเร็วตัวใหญ่มหึมาแบบภาพเหลื่อมสี และรอบเครื่องเป็นช่วงเอียง กลางวันเป็นเมืองเดิมใต้ควันหมอก</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/distrito-neon.rsdash" data-name="Neon District"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/distrito-neon.rsdash" download>ดาวน์โหลด <span class="size">3.8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#A9BFA6;--di:#0F1C16;--nf:#05130F;--ni:#3BE3CF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/fluorescente-noche.jpg" alt="Fluorescent ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/fluorescente-dia.jpg" alt="Fluorescent ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Fluorescent: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Fluorescent</h2>
+<p>ดิจิทัลยุค 80 หลังกระจกสีควัน: รอบเครื่องวาดเป็นเส้นโค้งของแท่งสีเขียวอมฟ้า 34 แท่ง และความเร็วเป็นตัวเลขเจ็ดส่วนเอียงสีอำพัน กลางวันเป็น LCD สีเขียวเทาคอนทราสต์สูง</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/fluorescente.rsdash" data-name="Fluorescent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/fluorescente.rsdash" download>ดาวน์โหลด <span class="size">1.6 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#AECBA5;--di:#152110;--nf:#051D0C;--ni:#73E269">
+<div class="cmp">
+<img class="n" src="../../dashpacks/hornetverde-noche.jpg" alt="Green fighter cockpit ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/hornetverde-dia.jpg" alt="Green fighter cockpit ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Green fighter cockpit: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">โดย Luis Gil</span></div>
+<h2>Green fighter cockpit</h2>
+<p>จาก Luis Gil: ห้องนักบินเครื่องบินขับไล่ที่มีจอมัลติฟังก์ชันสีเขียวฟอสฟอรัสสามจอ มาตรวัดรอบแบบเข็ม ความเร็วอยู่ตรงกลาง และข้อมูลเครื่องยนต์เป็นแถบ กลางวันเป็นจอสว่างกับหมึกสีเขียวเข้ม</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/hornetverde.rsdash" data-name="Green fighter cockpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/hornetverde.rsdash" download>ดาวน์โหลด <span class="size">0.5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#C9D4F2;--di:#1B2438;--nf:#070D22;--ni:#8FB0FF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/linea-noche.jpg" alt="Line ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/linea-dia.jpg" alt="Line ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Line: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Line</h2>
+<p>ต้นแบบรถไฟฟ้า: แทบไม่มีอะไรเลย มีตัวเลขบางตัวใหญ่ยักษ์ กับเส้นแสงเส้นเดียวสำหรับรอบเครื่อง ที่ปลายมีจุดสว่าง กลางวันเป็นกระดาษสีงาช้างกับตัวอักษรสีกราไฟต์</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/linea.rsdash" data-name="Line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/linea.rsdash" download>ดาวน์โหลด <span class="size">3.6 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F6B069;--di:#28190A;--nf:#151A01;--ni:#FEB16C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/lupa-noche.jpg" alt="Magnifier ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/lupa-dia.jpg" alt="Magnifier ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Magnifier: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Magnifier</h2>
+<p>สไตล์ฝรั่งเศสยุค 70: ความเร็วหมุนบนดรัมสีส้มหลังแว่นขยายอะลูมิเนียม ระหว่างหอคอยแบบเซกเมนต์สองฝั่งสำหรับรอบเครื่องและคันเร่ง กลางวันเป็นดรัมสีอำพันบนแผงสีทราย</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/lupa.rsdash" data-name="Magnifier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/lupa.rsdash" download>ดาวน์โหลด <span class="size">3.5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E3B888;--di:#271A09;--nf:#280F08;--ni:#FEAF83">
+<div class="cmp">
+<img class="n" src="../../dashpacks/magma-noche.jpg" alt="Magma ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/magma-dia.jpg" alt="Magma ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Magma: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Magma</h2>
+<p>ภูเขาไฟผ่าครึ่ง: ลาวาพุ่งขึ้นปล่องตามรอบเครื่อง และใกล้เรดไลน์จะพ่นถ่านแดงเหนือปากปล่อง ส่วนความเร็วอยู่บนแผ่นออบซิเดียน กลางวันเป็นเถ้าถ่านและสีดินเหลือง</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/magma.rsdash" data-name="Magma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/magma.rsdash" download>ดาวน์โหลด <span class="size">2.5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#BAB9FD;--di:#1B1A2D;--nf:#13142B;--ni:#BFBBFF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/moto-basic-64-noche.jpg" alt="BASIC 64 ตอนกลางคืน" width="800" height="416" loading="lazy">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">โดย Luis Gil</span></div>
+<h2>BASIC 64</h2>
+<p>จาก Luis Gil: หน้าจอสีน้ำเงินของคอมพิวเตอร์บ้าน 8 บิต ความเร็วและรอบเครื่องเป็นแถบบล็อก เหมือนโปรแกรม BASIC โหมดเดียว</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/moto-basic-64.rsdash" data-name="BASIC 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/moto-basic-64.rsdash" download>ดาวน์โหลด <span class="size">0.0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FF4FA3;--di:#22061A;--nf:#220A20;--ni:#FF6DB6">
+<div class="cmp">
+<img class="n" src="../../dashpacks/neon-noche.jpg" alt="Neon ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/neon-dia.jpg" alt="Neon ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Neon: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Neon</h2>
+<p>ป้ายหลอดนีออนบนกำแพงอิฐ: ความเร็วสีชมพู รอบเครื่องเป็นส่วนโค้งสีเหลืองที่สว่างขึ้นเป็นช่วงจนถึงสีแดง กลางวันเป็นป้ายเดิมกลางแดด</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/neon.rsdash" data-name="Neon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/neon.rsdash" download>ดาวน์โหลด <span class="size">3.4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#DDAE70;--di:#24140A;--nf:#160B05;--ni:#FF9238">
+<div class="cmp">
+<img class="n" src="../../dashpacks/nixie-noche.jpg" alt="Nixie ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/nixie-dia.jpg" alt="Nixie ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Nixie: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Nixie</h2>
+<p>หลอดแคโทดเย็นของห้องแล็บบนฐานไม้วอลนัต: ความเร็ว รอบเครื่อง และเวลาเรืองเป็นตัวเลขสีส้มในหลอดแก้ว กลางวันเป็นไม้โอ๊กอ่อนและเวิร์กช็อปที่สว่างโล่ง</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/nixie.rsdash" data-name="Nixie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/nixie.rsdash" download>ดาวน์โหลด <span class="size">3.1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#ABCBB0;--di:#102214;--nf:#0B1C07;--ni:#6CE182">
+<div class="cmp">
+<img class="n" src="../../dashpacks/refugio-noche.jpg" alt="Shelter ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/refugio-dia.jpg" alt="Shelter ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Shelter: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">มีแผนที่</span></div>
+<h2>Shelter</h2>
+<p>คอมพิวเตอร์พกพายุคอะตอม มีแผนที่อยู่ในแดชบอร์ด: ตัวเครื่องสีเขียวมะกอกมีหมุดย้ำ และจอฟอสฟอรัสสีเขียวพร้อมแท็บและแถบสถานะ กลางวันเป็นจอสีเขียวเทากับหมึกสีเข้ม</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/refugio.rsdash" data-name="Shelter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/refugio.rsdash" download>ดาวน์โหลด <span class="size">4.6 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#CBD873;--di:#171A0C;--nf:#17140A;--ni:#FFB640">
+<div class="cmp">
+<img class="n" src="../../dashpacks/superbike-90-noche.jpg" alt="Superbike 90 ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/superbike-90-dia.jpg" alt="Superbike 90 ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Superbike 90: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Superbike 90</h2>
+<p>สปอร์ตญี่ปุ่นยุค 90: มาตรวัดรอบสีขาวตัวใหญ่ที่มีเรดไลน์ ความเร็วบน LCD เจ็ดส่วน โฟมสีดำ และไฟเปลี่ยนเกียร์ กลางคืนหน้าปัดสว่างด้วยไฟหลังสีอำพัน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/superbike-90.rsdash" data-name="Superbike 90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/superbike-90.rsdash" download>ดาวน์โหลด <span class="size">1.1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E9DCC3;--di:#2E1B0E;--nf:#20140B;--ni:#F9914A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vinilo-noche.jpg" alt="Vinyl ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vinilo-dia.jpg" alt="Vinyl ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Vinyl: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Vinyl</h2>
+<p>เครื่องเล่นแผ่นเสียงมองจากด้านบน: ก้านเข็มกวาดไปบนแผ่นตามรอบเครื่อง ซึ่งอ่านได้บนวงแหวนรอบจาน และป้ายกลางแผ่นสีส้มแสดงความเร็ว กลางวันเป็นไม้เบิร์ชอ่อน</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vinilo.rsdash" data-name="Vinyl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/vinilo.rsdash" download>ดาวน์โหลด <span class="size">4.3 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#FDAA7B;--di:#2A180D;--nf:#05182B;--ni:#41D9F8">
+<div class="cmp">
+<img class="n" src="../../dashpacks/visor-noche.jpg" alt="Visor ตอนกลางคืน" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/visor-dia.jpg" alt="Visor ตอนกลางวัน" width="800" height="416">
+<span class="tag td">กลางวัน</span><span class="tag tn">กลางคืน</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Visor: ปัดเพื่อดูโหมดกลางวัน">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">มีแผนที่</span></div>
+<h2>Visor</h2>
+<p>ภายในหมวกรบแนวไซไฟ มีแผนที่เป็นเรดาร์ยุทธวิธี: แถบพลังงานโค้งสำหรับรอบเครื่อง เข็มทิศ และความเร็วในเส้นเล็ง กลางวันเป็นดาวเคราะห์ทะเลทราย</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/visor.rsdash" data-name="Visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>ส่งไป RideScreen</button><a class="btn ghost" href="../../dashpacks/visor.rsdash" download>ดาวน์โหลด <span class="size">1.4 MB</span></a></div>
+</div></article>
+  </main>
+
+  <footer class="foot"><p>แดชบอร์ดแบบหน้าปัดกลมจะตามสเกลความเร็วและรอบเครื่องของรถคุณ ยกเว้น Stock ที่สเกลคงที่ ส่วนแบบที่มี<b>แผนที่</b>จะแสดงแผนที่ไว้ในแดชบอร์ด คือ Android Auto บน Android และแผนที่ของแอปบน iPhone อยากได้ของตัวเอง? สร้างได้ใน<a href="../../editor/?lang=th">ตัวแก้ไขแดชบอร์ด</a></p></footer>
+</div>
+
+<dialog id="big" aria-label="มุมมองขยาย">
+  <button class="close" aria-label="ปิด">×</button>
+  <div id="bigcmp"></div>
+  <div class="body" id="bigbody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="application/json" id="textos">{"count_one": "แดชบอร์ด {n} แบบ", "count_many": "แดชบอร์ด {n} แบบ", "t_share": "เลือก RideScreen ในเมนูแชร์เพื่อนำเข้า “{name}”", "t_android": "ดาวน์โหลดแล้ว เปิดจากการแจ้งเตือนการดาวน์โหลดด้วย RideScreen AA", "t_ios": "ดาวน์โหลดแล้ว เปิดในแอปไฟล์ แล้วเลือก RideScreen ในเมนูแชร์", "t_pc": "ดาวน์โหลดแล้ว ย้ายไปไว้ในมือถือ แล้วเปิดด้วย RideScreen"}</script>
+<script src="../../dashpacks/tarjetas.js?v=20261218"></script>
+<script src="../../dashpacks/galeria.js?v=20261218"></script>
+</body>
+</html>

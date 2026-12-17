@@ -2,18 +2,48 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- Written by site/dashpacks/make_index.py; do not edit by hand. -->
 <style>html,body{background:#101411}</style>
+<script>
+/* Same rule as the home page: the saved language wins, then the browser's; Spanish, Galician and Basque stay here. */
+(function(){try{
+  if (window.__rsStatTest) return;
+  var L=["ca","en","it","el","ru","de","fr","pt","th"], t=null, pick=localStorage.getItem("rs_lang");
+  if (pick) { if (L.indexOf(pick)<0) return; t=pick; }
+  else {
+    if (/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent)) return;
+    var l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
+    if (!l || /^(es|gl|eu)\b/.test(l)) return;
+    t=l.slice(0,2); if (L.indexOf(t)<0 || !/^[a-z]{2}\b/.test(l)) t="en";
+  }
+  location.replace("../"+t+"/dashpacks/"+location.search+location.hash);
+}catch(e){}})();
+</script>
+<script>
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diseños para tu cuadro · RideScreen</title>
 <meta name="description" content="Diseños de cuadro (.rsdash) para RideScreen AA en Android y RideScreen en iPhone. Mira cada uno de noche y de día, envíalo a la app o descárgalo. Crea el tuyo con el editor.">
 <link rel="canonical" href="https://ridescreen.app/dashpacks/">
+<link rel="alternate" hreflang="es" href="https://ridescreen.app/dashpacks/">
+<link rel="alternate" hreflang="ca" href="https://ridescreen.app/ca/dashpacks/">
+<link rel="alternate" hreflang="en" href="https://ridescreen.app/en/dashpacks/">
+<link rel="alternate" hreflang="it" href="https://ridescreen.app/it/dashpacks/">
+<link rel="alternate" hreflang="el" href="https://ridescreen.app/el/dashpacks/">
+<link rel="alternate" hreflang="ru" href="https://ridescreen.app/ru/dashpacks/">
+<link rel="alternate" hreflang="de" href="https://ridescreen.app/de/dashpacks/">
+<link rel="alternate" hreflang="fr" href="https://ridescreen.app/fr/dashpacks/">
+<link rel="alternate" hreflang="pt" href="https://ridescreen.app/pt/dashpacks/">
+<link rel="alternate" hreflang="th" href="https://ridescreen.app/th/dashpacks/">
+<link rel="alternate" hreflang="x-default" href="https://ridescreen.app/dashpacks/">
 <meta name="theme-color" content="#25103D">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
 <link rel="stylesheet" href="../estilo.css?v=20261216">
-<link rel="stylesheet" href="galeria.css?v=20261216">
+<link rel="stylesheet" href="../dashpacks/galeria.css?v=20261218">
 </head>
 <body>
 <a class="salto" href="#grid">Ir a los diseños</a>
@@ -22,6 +52,7 @@
     <div class="top">
       <a class="marca" href="../"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
       <nav aria-label="Principal"><a href="../#apps">Android y iPhone</a><a href="../editor/">Editor</a><a class="op" href="../guia/">Guía</a></nav>
+      <details class="idioma"><summary>Español</summary><div><a href="../ca/dashpacks/" lang="ca" hreflang="ca" data-lang="ca">Català</a><a href="../en/dashpacks/" lang="en" hreflang="en" data-lang="en">English</a><a href="../it/dashpacks/" lang="it" hreflang="it" data-lang="it">Italiano</a><a href="../el/dashpacks/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a><a href="../ru/dashpacks/" lang="ru" hreflang="ru" data-lang="ru">Русский</a><a href="../de/dashpacks/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../fr/dashpacks/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../pt/dashpacks/" lang="pt" hreflang="pt" data-lang="pt">Português</a><a href="../th/dashpacks/" lang="th" hreflang="th" data-lang="th">ไทย</a></div></details>
     </div>
     <h1><span>Cambia la cara</span> <span>de tu cuadro.</span></h1>
     <div class="mesa">
@@ -40,7 +71,7 @@
     <ol>
       <li><b>Enviar a RideScreen</b> abre el menú de compartir del móvil: elige RideScreen y el diseño queda importado. En Android hace falta la versión 2.6 o posterior; en iPhone, la 1.3.</li>
       <li>Si tu navegador no deja compartir archivos, se <b>descarga</b>: ábrelo desde la descarga con RideScreen.</li>
-      <li>También desde la app: en Android, Ajustes → Dashboard → Estilo → <b>Importar…</b>; en iPhone, Ajustes → Estilo del cuadro → Diseños importados.</li>
+      <li>También desde la app: en Android, Ajustes → Dashboard → Estilo del dashboard → <b>Importar…</b>; en iPhone, Ajustes → Estilo del cuadro → Diseños importados.</li>
     </ol>
   </details>
 
@@ -53,7 +84,6 @@
   </div>
 
   <main class="grid" id="grid">
-<!-- packs:start (written by make_index.py; do not edit by hand) -->
 <article class="pack" data-map="0" data-ios="1" style="--df:#7FD994;--di:#102214;--nf:#0D162C;--ni:#EEBC4A">
 <div class="cmp">
 <img class="n" src="corona-noche.jpg" alt="Corona navideña, de noche" width="800" height="416">
@@ -582,13 +612,9 @@
 <p>El interior de un casco de combate de ciencia ficción, con el mapa como radar táctico: barra de energía curva para las revoluciones, brújula y velocidad en una retícula. De día, un planeta desértico.</p>
 <div class="actions"><button class="btn primary send" data-file="visor.rsdash" data-name="Visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="visor.rsdash" download>Descargar <span class="size">1,4 MB</span></a></div>
 </div></article>
-<!-- packs:end -->
   </main>
 
-  <footer class="foot"><p>
-    Los diseños con esfera siguen la escala de velocidad y revoluciones de tu moto, salvo Original, que es fija. Los que llevan <b>mapa</b> lo muestran dentro del diseño: Android Auto en Android y el mapa de la app en iPhone.
-    ¿Quieres el tuyo? Créalo con el <a href="../editor/">editor de diseños</a>.</p>
-  </footer>
+  <footer class="foot"><p>Los diseños con esfera siguen la escala de velocidad y revoluciones de tu moto, salvo Original, que es fija. Los que llevan <b>mapa</b> lo muestran dentro del diseño: Android Auto en Android y el mapa de la app en iPhone. ¿Quieres el tuyo? Créalo con el <a href="../editor/">editor de diseños</a>.</p></footer>
 </div>
 
 <dialog id="big" aria-label="Vista ampliada">
@@ -598,117 +624,8 @@
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  // anonymous daily counters (site/s.js; no-op when it is not loaded): id = file name without .rsdash
-  const stat = (k, file) => { try { window.rsStat && window.rsStat(k, String(file).replace(/^.*\//, '').replace(/\.rsdash$/, '')); } catch (_) {} };
-  const toast = (text) => { const t = $('#toast'); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 6000); };
-
-  // ── night/day comparison ──
-  function wire(cmp) {
-    const input = $('input', cmp);
-    if (!input) {                                               // a design with one mode only: a tap opens the big view
-      if (!cmp.closest('dialog')) cmp.addEventListener('click', () => open(cmp.closest('.pack')));
-      return;
-    }
-    const day = $('img.d', cmp);
-    const need = () => { if (day && !day.getAttribute('src') && day.dataset.src) day.src = day.dataset.src; };
-    const set = (v) => { v = Math.max(0, Math.min(100, v)); input.value = v; cmp.style.setProperty('--p', v + '%'); cmp.classList.toggle('day', v > 12); cmp.classList.toggle('medio', v > 50); cmp.classList.toggle('full', v > 88); };
-    input.addEventListener('input', () => { need(); set(+input.value); $('.hint', cmp)?.remove(); });   // keyboard
-    // The picture itself is the handle: a sideways drag moves the divider, a tap opens the big view,
-    // an up/down drag scrolls the page (touch-action: pan-y leaves that one to the browser).
-    let down = null;
-    const at = (e) => { const r = cmp.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
-    cmp.addEventListener('pointerdown', (e) => { need(); down = { x: e.clientX, y: e.clientY, t: Date.now(), drag: false }; });
-    cmp.addEventListener('pointermove', (e) => {
-      if (!down) return;
-      const dx = e.clientX - down.x, dy = e.clientY - down.y;
-      if (!down.drag && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { down.drag = true; try { cmp.setPointerCapture(e.pointerId); } catch (_) {} $('.hint', cmp)?.remove(); }
-      if (down.drag) { set(at(e)); e.preventDefault(); }
-    });
-    const end = (e) => {
-      const d = down; down = null;
-      if (!d || d.drag || e.type !== 'pointerup' || cmp.closest('dialog')) return;
-      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 7 && Date.now() - d.t < 600) open(cmp.closest('.pack'));
-    };
-    cmp.addEventListener('pointerup', end); cmp.addEventListener('pointercancel', end);
-    set(+input.value);
-  }
-  // The day pictures are fetched a little before their card scrolls into view (a picture that is wholly clipped is
-  // not something every browser loads on its own).
-  const days = $$('.cmp img.d[data-src]');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.src = en.target.dataset.src; io.unobserve(en.target); } }), { rootMargin: '800px 0px' });
-    days.forEach((d) => io.observe(d));
-  } else days.forEach((d) => (d.src = d.dataset.src));
-  $$('.cmp').forEach(wire);
-
-  // ── big view ──
-  const dlg = $('#big');
-  function open(card) {
-    const c = $('.cmp', card).cloneNode(true);
-    $('.hint', c)?.remove(); $$('img', c).forEach((i) => { i.removeAttribute('loading'); if (!i.getAttribute('src') && i.dataset.src) i.src = i.dataset.src; });
-    if ($('input', c)) $('input', c).value = 0; c.style.setProperty('--p', '0%'); c.className = 'cmp';
-    for (const i of $$('img', c)) {                                 // the sharp picture, once it has arrived
-      const big = new Image(); big.onload = () => (i.src = big.src); big.src = i.getAttribute('src').replace('.jpg', '-2x.jpg');
-    }
-    $('#bigcmp').replaceChildren(c); wire(c);
-    const b = $('.body', card).cloneNode(true); $('#bigbody').replaceChildren(...b.childNodes);
-    $$('#bigbody .send').forEach(bindSend);
-    dlg.style.cssText = card.style.cssText;   // the big view wears the colours of its design
-    dlg.showModal();
-    const sb = $('.send', card); if (sb) stat('big', sb.dataset.file);
-  }
-  $('.close', dlg).addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-
-  // ── send to the app: the system share sheet with the file, else a plain download ──
-  const cache = new Map();
-  const load = (file) => { if (!cache.has(file)) cache.set(file, fetch(file).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })); return cache.get(file); };
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), android = /Android/.test(navigator.userAgent);
-  function download(file) { const a = document.createElement('a'); a.href = file; a.download = file; document.body.append(a); a.click(); a.remove(); }
-  async function send(btn) {
-    const file = btn.dataset.file, name = btn.dataset.name;
-    btn.disabled = true;
-    try {
-      const blob = await load(file);
-      const f = new File([blob], file, { type: 'application/octet-stream' });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) {
-        await navigator.share({ files: [f], title: name });
-        stat('send', file);
-        toast('Elige RideScreen en el menú de compartir para importar «' + name + '».');
-        return;
-      }
-      throw new Error('no-share');
-    } catch (e) {
-      if (e && e.name === 'AbortError') return;                 // the rider closed the share sheet
-      download(file);
-      toast(android ? 'Descargado. Ábrelo desde la notificación de descarga con RideScreen AA.'
-        : ios ? 'Descargado. Ábrelo en Archivos y elige RideScreen en Compartir.'
-        : 'Descargado. Pásalo al móvil y ábrelo con RideScreen.');
-    } finally { btn.disabled = false; }
-  }
-  // plain download links and the fallback download() above: one delegated listener (the click of download() bubbles here too)
-  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[download]'); if (a) stat('dl', a.getAttribute('href')); });
-  function bindSend(btn) {
-    btn.addEventListener('pointerdown', () => load(btn.dataset.file).catch(() => {}), { once: true });   // start fetching before the click lands
-    btn.addEventListener('click', () => send(btn));
-  }
-  $$('.send').forEach(bindSend);
-
-  // ── filters ──
-  const cards = $$('.pack');
-  function filter(kind) {
-    let n = 0;
-    for (const c of cards) { const ok = kind === 'all' || (kind === 'map' && c.dataset.map === '1') || (kind === 'ios' && c.dataset.ios === '1'); c.hidden = !ok; if (ok) n++; }
-    $('#count').textContent = n + (n === 1 ? ' diseño' : ' diseños');
-    $$('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === kind)));
-  }
-  $$('.chip').forEach((b) => b.addEventListener('click', () => filter(b.dataset.filter)));
-  filter('all');
-})();
-</script>
-<script src="galeria.js?v=20261216"></script>
+<script type="application/json" id="textos">{"count_one": "{n} diseño", "count_many": "{n} diseños", "t_share": "Elige RideScreen en el menú de compartir para importar «{name}».", "t_android": "Descargado. Ábrelo desde la notificación de descarga con RideScreen AA.", "t_ios": "Descargado. Ábrelo en Archivos y elige RideScreen en Compartir.", "t_pc": "Descargado. Pásalo al móvil y ábrelo con RideScreen."}</script>
+<script src="../dashpacks/tarjetas.js?v=20261218"></script>
+<script src="../dashpacks/galeria.js?v=20261218"></script>
 </body>
 </html>

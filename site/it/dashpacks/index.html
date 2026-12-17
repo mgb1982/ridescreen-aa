@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="it" style="--kd:0.93;--km:1">
+<head>
+<meta charset="utf-8">
+<!-- Written by site/dashpacks/make_index.py; do not edit by hand. -->
+<style>html,body{background:#101411}</style>
+<script>
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design per il display della tua moto · RideScreen</title>
+<meta name="description" content="Design per il display (.rsdash) per RideScreen AA su Android e RideScreen su iPhone. Guardali di notte e di giorno, mandali all&#x27;app o scaricali. Crea il tuo con l&#x27;editor.">
+<link rel="canonical" href="https://ridescreen.app/it/dashpacks/">
+<link rel="alternate" hreflang="es" href="https://ridescreen.app/dashpacks/">
+<link rel="alternate" hreflang="ca" href="https://ridescreen.app/ca/dashpacks/">
+<link rel="alternate" hreflang="en" href="https://ridescreen.app/en/dashpacks/">
+<link rel="alternate" hreflang="it" href="https://ridescreen.app/it/dashpacks/">
+<link rel="alternate" hreflang="el" href="https://ridescreen.app/el/dashpacks/">
+<link rel="alternate" hreflang="ru" href="https://ridescreen.app/ru/dashpacks/">
+<link rel="alternate" hreflang="de" href="https://ridescreen.app/de/dashpacks/">
+<link rel="alternate" hreflang="fr" href="https://ridescreen.app/fr/dashpacks/">
+<link rel="alternate" hreflang="pt" href="https://ridescreen.app/pt/dashpacks/">
+<link rel="alternate" hreflang="th" href="https://ridescreen.app/th/dashpacks/">
+<link rel="alternate" hreflang="x-default" href="https://ridescreen.app/dashpacks/">
+<meta name="theme-color" content="#25103D">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=20261216">
+<link rel="stylesheet" href="../../dashpacks/galeria.css?v=20261218">
+</head>
+<body>
+<a class="salto" href="#grid">Vai ai design</a>
+<header class="hero g-hero" id="cabecera">
+  <div class="escena noche" id="noche">
+    <div class="top">
+      <a class="marca" href="../"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+      <nav aria-label="Principale"><a href="../#apps">Android e iPhone</a><a href="../../editor/?lang=it">Editor</a><a class="op" href="../guide/">Guida</a></nav>
+      <details class="idioma"><summary>Italiano</summary><div><a href="../../dashpacks/" lang="es" hreflang="es" data-lang="es">Español</a><a href="../../ca/dashpacks/" lang="ca" hreflang="ca" data-lang="ca">Català</a><a href="../../en/dashpacks/" lang="en" hreflang="en" data-lang="en">English</a><a href="../../el/dashpacks/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a><a href="../../ru/dashpacks/" lang="ru" hreflang="ru" data-lang="ru">Русский</a><a href="../../de/dashpacks/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../../fr/dashpacks/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../../pt/dashpacks/" lang="pt" hreflang="pt" data-lang="pt">Português</a><a href="../../th/dashpacks/" lang="th" hreflang="th" data-lang="th">ไทย</a></div></details>
+    </div>
+    <h1><span>Cambia la faccia</span> <span>del tuo display.</span></h1>
+    <div class="mesa">
+      <div>
+        <p class="lede">41 design da importare nelle due app. Scorri su uno qualsiasi per vederlo di giorno e toccalo per ingrandirlo.</p>
+        <div class="cta"><a class="btn" href="#grid">Vedi tutti e 41</a><a class="btn borde" href="../../editor/?lang=it">Crea il mio</a></div>
+      </div>
+      <div class="cuadro"><div class="bisel" id="bisel"><img src="../../dashpacks/costa-sunset-mapa-noche-2x.jpg" width="1600" height="832" fetchpriority="high" alt="Costa Sunset · Mappa sul display, metà giorno e metà notte"><input type="range" id="corte" min="0" max="100" value="50" aria-label="Dividi tra giorno e notte"></div></div>
+    </div>
+  </div>
+  <span class="tirador" id="tirador" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+</header>
+
+<div class="cuerpo">
+  <details class="howto"><summary>Come si importa</summary>
+    <ol>
+      <li><b>Invia a RideScreen</b> apre il menu di condivisione del telefono: scegli RideScreen e il design viene importato. Su Android serve la versione 2.6 o successiva; su iPhone, la 1.3.</li>
+      <li>Se il tuo browser non permette di condividere file, viene <b>scaricato</b>: aprilo dal download con RideScreen.</li>
+      <li>Anche dall'app: su Android, Impostazioni → Dashboard → Stile della dashboard → <b>Import…</b>; su iPhone, Impostazioni → Stile del cruscotto → Design importati.</li>
+    </ol>
+  </details>
+
+  <div class="filters" role="group" aria-label="Filtra i design">
+    <button class="chip" data-filter="all" aria-pressed="true">Tutti</button>
+    <button class="chip" data-filter="map" aria-pressed="false">Con mappa</button>
+    <button class="chip" data-filter="ios" aria-pressed="false">Per iPhone</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <div class="modo" id="modo" role="group" aria-label="Vedi tutti di giorno o di notte"><button type="button" data-m="dia" aria-pressed="false">Giorno</button><button type="button" data-m="noche" aria-pressed="true">Notte</button></div>
+  </div>
+
+  <main class="grid" id="grid">
+<article class="pack" data-map="0" data-ios="1" style="--df:#7FD994;--di:#102214;--nf:#0D162C;--ni:#EEBC4A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/corona-noche.jpg" alt="Christmas wreath, di notte" width="800" height="416">
+<img class="d" src="../../dashpacks/corona-dia.jpg" alt="Christmas wreath, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Christmas wreath: scorri per vedere la modalità giorno">
+<span class="hint">Scorri per vederlo di giorno</span>
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Christmas wreath</h2>
+<p>Corona d&#x27;abete, ghirlanda di lampadine che si accendono con i giri e palline di vetro. Di giorno e di notte. Si può scegliere dal 1 dicembre al 6 gennaio.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/corona.rsdash" data-name="Christmas wreath"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/corona.rsdash" download>Scarica <span class="size">3,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FD9FC9;--di:#2A161F;--nf:#1A1228;--ni:#FDA3D6">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vice-neon-noche.jpg" alt="Vice Neon, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vice-neon-dia.jpg" alt="Vice Neon, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Vice Neon: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Vice Neon</h2>
+<p>Città art déco con neon, tramonto sull&#x27;acqua e velocità cromata. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vice-neon.rsdash" data-name="Vice Neon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/vice-neon.rsdash" download>Scarica <span class="size">4,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#5AD7D7;--di:#042222;--nf:#1C1127;--ni:#FEABA4">
+<div class="cmp">
+<img class="n" src="../../dashpacks/costa-sunset-noche.jpg" alt="Costa Sunset, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/costa-sunset-dia.jpg" alt="Costa Sunset, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Costa Sunset: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Costa Sunset</h2>
+<p>Città costiera al tramonto con palme e fenicotteri, minimappa con le sue tre barre, stelle che si accendono con i giri e contatore verde. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset.rsdash" data-name="Costa Sunset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/costa-sunset.rsdash" download>Scarica <span class="size">4,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#DCBD7C;--di:#241C08;--nf:#0F162C;--ni:#E8BE62">
+<div class="cmp">
+<img class="n" src="../../dashpacks/escuela-magia-noche.jpg" alt="School of Magic, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/escuela-magia-dia.jpg" alt="School of Magic, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="School of Magic: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>School of Magic</h2>
+<p>Castello di pietra sotto la luna, astrolabio d&#x27;ottone dove una bacchetta segna i giri, candele sospese per l&#x27;acceleratore e boccette di pozione. Di giorno, una mappa di pergamena.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/escuela-magia.rsdash" data-name="School of Magic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/escuela-magia.rsdash" download>Scarica <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#86DA73;--di:#142111;--nf:#0D162C;--ni:#84DE70">
+<div class="cmp">
+<img class="n" src="../../dashpacks/mundo-bloques-noche.jpg" alt="Block World, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/mundo-bloques-dia.jpg" alt="Block World, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Block World: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Block World</h2>
+<p>Mondo di blocchi in pixel art: cuori per l&#x27;acceleratore, barra dell&#x27;esperienza per i giri e inventario che si riempie con la velocità. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/mundo-bloques.rsdash" data-name="Block World"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/mundo-bloques.rsdash" download>Scarica <span class="size">0,7 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E9A7E3;--di:#261725;--nf:#1A1228;--ni:#FCA0E8">
+<div class="cmp">
+<img class="n" src="../../dashpacks/casita-gatuna-noche.jpg" alt="Kitty House, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/casita-gatuna-dia.jpg" alt="Kitty House, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Kitty House: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Kitty House</h2>
+<p>Per i più piccoli: un arcobaleno che disegna la testa di un gatto segna i giri, con zampette e stelle che si accendono. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/casita-gatuna.rsdash" data-name="Kitty House"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/casita-gatuna.rsdash" download>Scarica <span class="size">2,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F5B33B;--di:#261B08;--nf:#0D162C;--ni:#F9B73F">
+<div class="cmp">
+<img class="n" src="../../dashpacks/original-noche.jpg" alt="Stock, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/original-dia.jpg" alt="Stock, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Stock: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">di Pablo</span></div>
+<h2>Stock</h2>
+<p>Di Pablo: fascia dei giri curva che diventa rossa da 9.000 giri/min, velocità grande e barra dei dati, anche senza OBD. Scala fissa da 0 a 10.000 giri/min. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/original.rsdash" data-name="Stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/original.rsdash" download>Scarica <span class="size">0,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#4FC0EE;--di:#0B2233;--nf:#25103D;--ni:#FF8F6B">
+<div class="cmp">
+<img class="n" src="../../dashpacks/costa-sunset-mapa-noche.jpg" alt="Costa Sunset · Map, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/costa-sunset-mapa-dia.jpg" alt="Costa Sunset · Map, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Costa Sunset · Map: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mappa</span></div>
+<h2>Costa Sunset · Map</h2>
+<p>Costa Sunset con la mappa dentro il design e le cifre di giri, temperatura e tensione in grande. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset-mapa.rsdash" data-name="Costa Sunset · Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/costa-sunset-mapa.rsdash" download>Scarica <span class="size">4,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#A1C8DB;--di:#09202A;--nf:#011929;--ni:#5EE38B">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cabina-noche.jpg" alt="Cockpit, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cabina-dia.jpg" alt="Cockpit, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Cockpit: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mappa</span></div>
+<h2>Cockpit</h2>
+<p>Cabina d&#x27;aereo: la mappa sullo schermo centrale, colonne di velocità e giri, dati del motore in verde e rotta, quota e ora a destra. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cabina.rsdash" data-name="Cockpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/cabina.rsdash" download>Scarica <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#DFE2E6;--di:#17191B;--nf:#111315;--ni:#FF5566">
+<div class="cmp">
+<img class="n" src="../../dashpacks/carbono-gt-noche.jpg" alt="Carbon GT, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/carbono-gt-dia.jpg" alt="Carbon GT, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Carbon GT: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mappa</span></div>
+<h2>Carbon GT</h2>
+<p>Fibra di carbonio e rosso anodizzato: contagiri ad arco, spie del cambio, velocità grande e la mappa in una finestra centrale. Di giorno, titanio spazzolato.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/carbono-gt.rsdash" data-name="Carbon GT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/carbono-gt.rsdash" download>Scarica <span class="size">3,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FF4326;--di:#14110F;--nf:#1A0D0A;--ni:#FF5A3C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cartel-noche.jpg" alt="Poster, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cartel-dia.jpg" alt="Poster, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Poster: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Poster</h2>
+<p>Un manifesto tipografico: la velocità occupa tutto lo schermo in nero, con una colonna rossa per giri, temperatura, tensione e acceleratore. Di notte, in negativo.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cartel.rsdash" data-name="Poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/cartel.rsdash" download>Scarica <span class="size">2,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#74CFF2;--di:#072029;--nf:#13142B;--ni:#E7BF4A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/ciudad-noche.jpg" alt="City, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/ciudad-dia.jpg" alt="City, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="City: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>City</h2>
+<p>Una città isometrica che è un contagiri: quattordici torri le cui finestre si accendono una dopo l&#x27;altra, le ultime tre in rosso. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/ciudad.rsdash" data-name="City"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/ciudad.rsdash" download>Scarica <span class="size">3,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E3BE02;--di:#221D08;--nf:#1C1127;--ni:#FFA3CF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/comic-noche.jpg" alt="Comic, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/comic-dia.jpg" alt="Comic, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Comic: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Comic</h2>
+<p>Pagina di fumetto: la velocità esplode in una nuvoletta su raggi e retino a puntini, con quattro riquadri inclinati per i dati. Di giorno in giallo, di notte in blu e magenta.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/comic.rsdash" data-name="Comic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/comic.rsdash" download>Scarica <span class="size">4,8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#AEC4DA;--di:#101E2D;--nf:#08172B;--ni:#FEB16F">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cronografo-noche.jpg" alt="Chronograph, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cronografo-dia.jpg" alt="Chronograph, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Chronograph: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mappa</span></div>
+<h2>Chronograph</h2>
+<p>Due quadranti da cronografo in acciaio con guilloché, sottoquadranti per temperatura, tensione, acceleratore e carico, e la mappa in una finestra centrale. Di giorno, quadranti argentati.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cronografo.rsdash" data-name="Chronograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/cronografo.rsdash" download>Scarica <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E3BA74;--di:#261B08;--nf:#15142B;--ni:#FEB34A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/orbita-noche.jpg" alt="Orbit, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/orbita-dia.jpg" alt="Orbit, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Orbit: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Orbit</h2>
+<p>Un sistema solare: la velocità è il sole, i giri una cometa che percorre la sua orbita e ogni dato un pianeta. Di giorno, un atlante di stelle a inchiostro e oro.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/orbita.rsdash" data-name="Orbit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/orbita.rsdash" download>Scarica <span class="size">4,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F6AAA4;--di:#2B1614;--nf:#011D10;--ni:#53E39C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/pulso-noche.jpg" alt="Pulse, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/pulso-dia.jpg" alt="Pulse, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Pulse: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Pulse</h2>
+<p>Il motore su un monitor: un&#x27;onda che batte più veloce e più forte man mano che salgono i giri, e diventa rossa vicino al limitatore. Di giorno, carta millimetrata da registratore.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/pulso.rsdash" data-name="Pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/pulso.rsdash" download>Scarica <span class="size">7,8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#6DB8EF;--di:#0D1A26;--nf:#2A1024;--ni:#FFB15C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/rally-raid-noche.jpg" alt="Rally Raid, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/rally-raid-dia.jpg" alt="Rally Raid, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Rally Raid: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Rally Raid</h2>
+<p>Torre di navigazione tra le dune: roadbook con parziale, media e massima, velocità grande e sei caselle da tripmaster. Quasi tutto arriva dal telefono, quindi funziona anche senza OBD.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/rally-raid.rsdash" data-name="Rally Raid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/rally-raid.rsdash" download>Scarica <span class="size">3,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F4C21F;--di:#15130C;--nf:#16130A;--ni:#F4C21F">
+<div class="cmp">
+<img class="n" src="../../dashpacks/salidas-noche.jpg" alt="Departures, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/salidas-dia.jpg" alt="Departures, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Departures: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Departures</h2>
+<p>Il tabellone a palette di una stazione: la velocità su tre palette grandi e una riga per ogni dato, con intestazione gialla. Di giorno, tabellone bianco con cifre nere.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/salidas.rsdash" data-name="Departures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/salidas.rsdash" download>Scarica <span class="size">3,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#D5BBA8;--di:#29190B;--nf:#0D162C;--ni:#D3C0B1">
+<div class="cmp">
+<img class="n" src="../../dashpacks/tinta-noche.jpg" alt="Ink, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/tinta-dia.jpg" alt="Ink, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Ink: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Ink</h2>
+<p>Pittura ad acquerello: montagne nella nebbia, sole rosso e i giri in una pennellata che cresce intorno alla velocità. Di notte, inchiostro chiaro su carta indaco.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/tinta.rsdash" data-name="Ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/tinta.rsdash" download>Scarica <span class="size">2,7 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E5B78A;--di:#28190A;--nf:#271004;--ni:#EEBB58">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vatios-noche.jpg" alt="Watts, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vatios-dia.jpg" alt="Watts, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Watts: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Watts</h2>
+<p>Frontale d&#x27;amplificatore anni &#x27;70: due VU meter a lancetta per giri e acceleratore, velocità in un visore verde, alluminio spazzolato e noce. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vatios.rsdash" data-name="Watts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/vatios.rsdash" download>Scarica <span class="size">3,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#8AC9F6;--di:#0C1F2C;--nf:#261101;--ni:#7FDC9A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vitral-noche.jpg" alt="Stained Glass, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vitral-dia.jpg" alt="Stained Glass, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Stained Glass: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Stained Glass</h2>
+<p>Una vetrata: i vetri del rosone si accendono uno a uno con i giri, dal blu al rosso, con quattro finestre ogivali per i dati. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vitral.rsdash" data-name="Stained Glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/vitral.rsdash" download>Scarica <span class="size">4,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#9BC6EC;--di:#0E1F2C;--nf:#05182B;--ni:#88CDFD">
+<div class="cmp">
+<img class="n" src="../../dashpacks/zt-alternativa-noche.jpg" alt="ZT-Alternativa, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/zt-alternativa-dia.jpg" alt="ZT-Alternativa, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="ZT-Alternativa: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mappa</span><span class="badge">di Francesc</span></div>
+<h2>ZT-Alternativa</h2>
+<p>Di Francesc: pannelli di vetro con una grande finestra per la mappa o Android Auto, la batteria del telefono, la prossima svolta e i chilometri del viaggio. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/zt-alternativa.rsdash" data-name="ZT-Alternativa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/zt-alternativa.rsdash" download>Scarica <span class="size">0,9 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#89C8FE;--di:#0E1F2C;--nf:#11152B;--ni:#FEABA0">
+<div class="cmp">
+<img class="n" src="../../dashpacks/arcade-noche.jpg" alt="Arcade, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/arcade-dia.jpg" alt="Arcade, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Arcade: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Arcade</h2>
+<p>Cabinato di corse a 16 bit: strada in prospettiva che avanza con la tua velocità, punteggio in alto e cifre a pixel. Di notte, luna e stelle; di giorno, cielo azzurro.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/arcade.rsdash" data-name="Arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/arcade.rsdash" download>Scarica <span class="size">0,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#CABFB3;--di:#271A09;--nf:#261101;--ni:#9BD69C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/berlinetta-noche.jpg" alt="Berlinetta, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/berlinetta-dia.jpg" alt="Berlinetta, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Berlinetta: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Berlinetta</h2>
+<p>Gran turismo italiana anni &#x27;70: palpebra nera, due quadranti profondi con cifre verde pallido e lancette arancioni, circondati da pelle cucita. Di giorno, pelle grigia e alluminio spazzolato.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/berlinetta.rsdash" data-name="Berlinetta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/berlinetta.rsdash" download>Scarica <span class="size">3,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#62CF8E;--di:#0C2114;--nf:#0E150D;--ni:#7DF5AE">
+<div class="cmp">
+<img class="n" src="../../dashpacks/carguero-noche.jpg" alt="Freighter, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/carguero-dia.jpg" alt="Freighter, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Freighter: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mappa</span></div>
+<h2>Freighter</h2>
+<p>Plancia di un cargo spaziale di fantascienza anni &#x27;70, con la mappa dentro il design: plastica crema, pulsanti luminosi e monitor a tubo catodico per velocità, giri e dati. Di giorno e di notte.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/carguero.rsdash" data-name="Freighter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/carguero.rsdash" download>Scarica <span class="size">2,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#C7C1AC;--di:#221D08;--nf:#1E1700;--ni:#CCC4A7">
+<div class="cmp">
+<img class="n" src="../../dashpacks/caza-1940-noche.jpg" alt="Fighter 1940, di notte" width="800" height="416" loading="lazy">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">di Luis Gil</span></div>
+<h2>Fighter 1940</h2>
+<p>Di Luis Gil: pannello di un caccia degli anni &#x27;40, con un grande anemometro a lancetta per la velocità e quadranti rotondi per giri, temperatura e tensione. Una sola modalità, scura.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/caza-1940.rsdash" data-name="Fighter 1940"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/caza-1940.rsdash" download>Scarica <span class="size">0,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#A1CFA1;--di:#122112;--nf:#051D0C;--ni:#64E474">
+<div class="cmp">
+<img class="n" src="../../dashpacks/caza-mfd-noche.jpg" alt="Fighter MFD, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/caza-mfd-dia.jpg" alt="Fighter MFD, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Fighter MFD: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">di Luis Gil</span></div>
+<h2>Fighter MFD</h2>
+<p>Di Luis Gil: schermo multifunzione di un caccia in verde, con giri e velocità ad archi concentrici, dati del motore a sinistra e navigazione a destra. Di giorno, sfondo chiaro con inchiostro verde.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/caza-mfd.rsdash" data-name="Fighter MFD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/caza-mfd.rsdash" download>Scarica <span class="size">0,3 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FBA7A6;--di:#2B1616;--nf:#280E0F;--ni:#6DD9D5">
+<div class="cmp">
+<img class="n" src="../../dashpacks/cinta-noche.jpg" alt="Ribbon, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/cinta-dia.jpg" alt="Ribbon, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Ribbon: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Ribbon</h2>
+<p>Cruscotto americano anni &#x27;60: un nastro rosso avanza su una scala dritta dietro una cornice cromata, con uno più sottile per i giri, su vinile bordeaux imbottito. Di giorno, quadrante crema con numeri neri.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cinta.rsdash" data-name="Ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/cinta.rsdash" download>Scarica <span class="size">4,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#D0C375;--di:#211D08;--nf:#201024;--ni:#D9C711">
+<div class="cmp">
+<img class="n" src="../../dashpacks/distrito-neon-noche.jpg" alt="Neon District, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/distrito-neon-dia.jpg" alt="Neon District, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Neon District: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mappa</span></div>
+<h2>Neon District</h2>
+<p>Megalopoli cyberpunk sotto la pioggia, con la mappa dentro il design: neon giallo, ciano e magenta, velocità enorme con sdoppiamento cromatico e giri in segmenti inclinati. Di giorno, la stessa città sotto lo smog.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/distrito-neon.rsdash" data-name="Neon District"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/distrito-neon.rsdash" download>Scarica <span class="size">3,8 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#A9BFA6;--di:#0F1C16;--nf:#05130F;--ni:#3BE3CF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/fluorescente-noche.jpg" alt="Fluorescent, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/fluorescente-dia.jpg" alt="Fluorescent, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Fluorescent: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Fluorescent</h2>
+<p>Digitale anni &#x27;80 dietro un vetro fumé: i giri disegnano una curva di 34 barre turchesi e la velocità è in cifre ambra inclinate a sette segmenti. Di giorno, LCD verde grigiastro ad alto contrasto.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/fluorescente.rsdash" data-name="Fluorescent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/fluorescente.rsdash" download>Scarica <span class="size">1,6 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#AECBA5;--di:#152110;--nf:#051D0C;--ni:#73E269">
+<div class="cmp">
+<img class="n" src="../../dashpacks/hornetverde-noche.jpg" alt="Green fighter cockpit, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/hornetverde-dia.jpg" alt="Green fighter cockpit, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Green fighter cockpit: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">di Luis Gil</span></div>
+<h2>Green fighter cockpit</h2>
+<p>Di Luis Gil: cabina di un caccia con tre schermi multifunzione a fosfori verdi, contagiri a lancetta, velocità al centro e dati del motore in barre. Di giorno, schermi chiari con inchiostro verde scuro.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/hornetverde.rsdash" data-name="Green fighter cockpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/hornetverde.rsdash" download>Scarica <span class="size">0,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#C9D4F2;--di:#1B2438;--nf:#070D22;--ni:#8FB0FF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/linea-noche.jpg" alt="Line, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/linea-dia.jpg" alt="Line, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Line: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Line</h2>
+<p>Prototipo elettrico: quasi niente. Una cifra sottile enorme e una sola linea di luce per i giri, con un punto brillante in punta. Di giorno, carta avorio e tipografia grafite.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/linea.rsdash" data-name="Line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/linea.rsdash" download>Scarica <span class="size">3,6 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#F6B069;--di:#28190A;--nf:#151A01;--ni:#FEB16C">
+<div class="cmp">
+<img class="n" src="../../dashpacks/lupa-noche.jpg" alt="Magnifier, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/lupa-dia.jpg" alt="Magnifier, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Magnifier: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Magnifier</h2>
+<p>Francese anni &#x27;70: la velocità gira su un tamburo arancione dietro una lente d&#x27;alluminio, tra due torri di segmenti per giri e acceleratore. Di giorno, tamburo ambra su cruscotto sabbia.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/lupa.rsdash" data-name="Magnifier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/lupa.rsdash" download>Scarica <span class="size">3,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E3B888;--di:#271A09;--nf:#280F08;--ni:#FEAF83">
+<div class="cmp">
+<img class="n" src="../../dashpacks/magma-noche.jpg" alt="Magma, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/magma-dia.jpg" alt="Magma, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Magma: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Magma</h2>
+<p>Un vulcano in sezione: la lava sale nel camino con i giri e, vicino alla zona rossa, sputa braci sul cratere; la velocità è su una lastra di ossidiana. Di giorno, cenere e ocra.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/magma.rsdash" data-name="Magma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/magma.rsdash" download>Scarica <span class="size">2,5 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#BAB9FD;--di:#1B1A2D;--nf:#13142B;--ni:#BFBBFF">
+<div class="cmp">
+<img class="n" src="../../dashpacks/moto-basic-64-noche.jpg" alt="BASIC 64, di notte" width="800" height="416" loading="lazy">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge">di Luis Gil</span></div>
+<h2>BASIC 64</h2>
+<p>Di Luis Gil: lo schermo blu di un home computer a 8 bit, con velocità e giri in barre di blocchi, come un programma in BASIC. Una sola modalità.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/moto-basic-64.rsdash" data-name="BASIC 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/moto-basic-64.rsdash" download>Scarica <span class="size">0,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#FF4FA3;--di:#22061A;--nf:#220A20;--ni:#FF6DB6">
+<div class="cmp">
+<img class="n" src="../../dashpacks/neon-noche.jpg" alt="Neon, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/neon-dia.jpg" alt="Neon, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Neon: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Neon</h2>
+<p>Insegna di tubi al neon su un muro di mattoni: la velocità in rosa, i giri su un arco giallo che si accende a tratti fino al rosso. Di giorno, la stessa insegna al sole.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/neon.rsdash" data-name="Neon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/neon.rsdash" download>Scarica <span class="size">3,4 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#DDAE70;--di:#24140A;--nf:#160B05;--ni:#FF9238">
+<div class="cmp">
+<img class="n" src="../../dashpacks/nixie-noche.jpg" alt="Nixie, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/nixie-dia.jpg" alt="Nixie, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Nixie: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Nixie</h2>
+<p>Tubi a catodo freddo da laboratorio su una base di noce: velocità, giri e ora brillano in cifre arancioni dentro ampolle di vetro. Di giorno, rovere chiaro e officina luminosa.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/nixie.rsdash" data-name="Nixie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/nixie.rsdash" download>Scarica <span class="size">3,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#ABCBB0;--di:#102214;--nf:#0B1C07;--ni:#6CE182">
+<div class="cmp">
+<img class="n" src="../../dashpacks/refugio-noche.jpg" alt="Shelter, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/refugio-dia.jpg" alt="Shelter, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Shelter: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mappa</span></div>
+<h2>Shelter</h2>
+<p>Computer portatile dell&#x27;era atomica, con la mappa dentro il design: scocca oliva con rivetti e uno schermo a fosfori verdi con schede e barre di stato. Di giorno, schermo verde grigiastro con inchiostro scuro.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/refugio.rsdash" data-name="Shelter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/refugio.rsdash" download>Scarica <span class="size">4,6 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#CBD873;--di:#171A0C;--nf:#17140A;--ni:#FFB640">
+<div class="cmp">
+<img class="n" src="../../dashpacks/superbike-90-noche.jpg" alt="Superbike 90, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/superbike-90-dia.jpg" alt="Superbike 90, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Superbike 90: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Superbike 90</h2>
+<p>Sportiva giapponese anni &#x27;90: enorme contagiri bianco con zona rossa, velocità su un LCD a sette segmenti, gommapiuma nera e spia del cambio. Di notte, il quadrante si retroillumina d&#x27;ambra.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/superbike-90.rsdash" data-name="Superbike 90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/superbike-90.rsdash" download>Scarica <span class="size">1,1 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="0" data-ios="1" style="--df:#E9DCC3;--di:#2E1B0E;--nf:#20140B;--ni:#F9914A">
+<div class="cmp">
+<img class="n" src="../../dashpacks/vinilo-noche.jpg" alt="Vinyl, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/vinilo-dia.jpg" alt="Vinyl, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Vinyl: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Vinyl</h2>
+<p>Un giradischi visto dall&#x27;alto: il braccio scorre sul disco con i giri, che si leggono su un anello attorno al piatto, e l&#x27;etichetta arancione porta la velocità. Di giorno, betulla chiara.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vinilo.rsdash" data-name="Vinyl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/vinilo.rsdash" download>Scarica <span class="size">4,3 MB</span></a></div>
+</div></article>
+<article class="pack" data-map="1" data-ios="1" style="--df:#FDAA7B;--di:#2A180D;--nf:#05182B;--ni:#41D9F8">
+<div class="cmp">
+<img class="n" src="../../dashpacks/visor-noche.jpg" alt="Visor, di notte" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/visor-dia.jpg" alt="Visor, di giorno" width="800" height="416">
+<span class="tag td">Giorno</span><span class="tag tn">Notte</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+<input type="range" min="0" max="100" value="0" aria-label="Visor: scorri per vedere la modalità giorno">
+</div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Con mappa</span></div>
+<h2>Visor</h2>
+<p>L&#x27;interno di un casco da combattimento di fantascienza, con la mappa come radar tattico: barra d&#x27;energia curva per i giri, bussola e velocità in un reticolo. Di giorno, un pianeta desertico.</p>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/visor.rsdash" data-name="Visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Invia a RideScreen</button><a class="btn ghost" href="../../dashpacks/visor.rsdash" download>Scarica <span class="size">1,4 MB</span></a></div>
+</div></article>
+  </main>
+
+  <footer class="foot"><p>I design con quadranti seguono la scala di velocità e di giri della tua moto, tranne Stock, che è fisso. Quelli con la <b>mappa</b> la mostrano dentro il design: Android Auto su Android e la mappa dell'app su iPhone. Vuoi il tuo? Crealo con l'<a href="../../editor/?lang=it">editor di design</a>.</p></footer>
+</div>
+
+<dialog id="big" aria-label="Vista ingrandita">
+  <button class="close" aria-label="Chiudi">×</button>
+  <div id="bigcmp"></div>
+  <div class="body" id="bigbody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="application/json" id="textos">{"count_one": "{n} design", "count_many": "{n} design", "t_share": "Scegli RideScreen nel menu di condivisione per importare «{name}».", "t_android": "Scaricato. Aprilo dalla notifica del download con RideScreen AA.", "t_ios": "Scaricato. Aprilo in File e scegli RideScreen in Condividi.", "t_pc": "Scaricato. Passalo al telefono e aprilo con RideScreen."}</script>
+<script src="../../dashpacks/tarjetas.js?v=20261218"></script>
+<script src="../../dashpacks/galeria.js?v=20261218"></script>
+</body>
+</html>

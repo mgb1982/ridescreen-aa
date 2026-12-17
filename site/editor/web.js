@@ -3,8 +3,9 @@
 (() => {
   "use strict";
   const raiz = document.documentElement, cv = document.getElementById("cv"), variante = document.getElementById("variant");
-  const GAL = { ca: "Galeria", en: "Gallery" }, lang = raiz.lang.slice(0, 2);
-  if (GAL[lang]) document.getElementById("w-galeria").textContent = GAL[lang];
+  const GAL = { ca: "Galeria", en: "Gallery", it: "Galleria", el: "Γκαλερί", ru: "Галерея", de: "Galerie", fr: "Galerie", pt: "Galeria", th: "แกลเลอรี" }, lang = raiz.lang.slice(0, 2);
+  const gal = document.getElementById("w-galeria");
+  if (GAL[lang]) { gal.textContent = GAL[lang]; gal.href = "../" + lang + "/dashpacks/"; document.querySelector(".w-marca").href = "../" + lang + "/"; }
 
   const W = 64, H = 26, VISIBLE = 326 / 416;               // la franja de abajo la tapa la moto
   const mini = document.createElement("canvas"); mini.width = W; mini.height = H;

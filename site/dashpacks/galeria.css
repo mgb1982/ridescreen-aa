@@ -2,7 +2,7 @@
 
 /* ───────── cabecera partida entre noche y día ───────── */
 .g-hero{--x:100%;background:#25103D}
-.g-hero .escena{--h:min(6.5vw,112px);min-height:0;padding-bottom:clamp(30px,4vw,56px)}
+.g-hero .escena{--h:calc(min(6.5vw,112px)*var(--kd,1));min-height:0;padding-bottom:clamp(30px,4vw,56px)}
 .g-hero .noche{--flood:#25103D;--ink:#FF8F6B}
 .g-hero .dia{--flood:#4FC0EE;--ink:#0B2233;position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .g-hero .mesa{margin-top:calc(var(--h)*-1.45)}
@@ -71,14 +71,14 @@ dialog .body h2{font-size:clamp(32px,3.4vw,52px)}
 .foot a,.foot b{color:var(--fg)}
 
 @media (max-width:960px){
-  .g-hero .escena{--h:min(11.6vw,96px)}
+  .g-hero .escena{--h:calc(min(11.6vw,96px)*var(--km,1))}
   .g-hero .top nav{display:flex;gap:20px}
   .g-hero .mesa{margin-top:0}
   .g-hero .cuadro{width:100%;max-width:none}
   .howto ol{grid-template-columns:1fr}
 }
 @media (max-width:600px){
-  .g-hero .escena{--h:12.3vw}
+  .g-hero .escena{--h:calc(12.3vw*var(--km,1))}
   .g-hero h1{line-height:.96}
   .g-hero .top nav a:first-child,.g-hero .top nav a.op{display:none}
   .g-hero .hero .cta{flex-wrap:nowrap}

@@ -10,14 +10,16 @@ time gets the texts in SEED below when it has them, else no description and plat
 offered on iOS after somebody has checked it by hand). Running it twice changes nothing ("updated" only moves when
 something else changed).
 
-It also writes the cards of index.html, between its two "packs" comments, from the same catalogue: the night picture,
-<id>-dia.jpg over it when the file is there (the page's night/day slider), the Spanish texts and the buttons.
+It also writes the gallery page in every language (index.html here for Spanish, ../<lang>/dashpacks/index.html for the
+others) from the same catalogue. Page texts: textos.json, one block per language. Descriptions: index.json, one per
+language, missing ones fall back to English and then Spanish. Never edit the pages by hand.
 """
 import datetime
 import hashlib
 import html
 import json
 import os
+import re
 import sys
 import zipfile
 
@@ -222,60 +224,197 @@ def build():
     return doc
 
 
-PAGE = os.path.join(HERE, "index.html")
-START, END = "<!-- packs:start", "<!-- packs:end -->"
+SITE = os.path.dirname(HERE)
+VERSION = "20261218"          # changes the address of the css and js
+LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
+NAMES = {"es": "Español", "ca": "Català", "en": "English", "it": "Italiano", "el": "Ελληνικά", "ru": "Русский", "de": "Deutsch",
+         "fr": "Français", "pt": "Português", "th": "ไทย"}
+# Headline size against the Spanish one (wide screens, phones), so each language fits.
+SIZE = {"en": (0.95, 1), "it": (0.93, 1), "el": (0.96, 1), "ru": (0.96, 1), "de": (0.8, 0.86), "fr": (0.68, 0.72)}
+# Archivo has no Greek, Cyrillic or Thai.
+FONTS = {"el": "&family=Inter+Tight:wght@400..800", "ru": "&family=Inter+Tight:wght@400..800", "th": "&family=Noto+Sans+Thai:wght@400..800"}
 ARROWS = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
           'stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>')
 SEND = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
         'stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>')
+REDIRECT = """<script>
+/* Same rule as the home page: the saved language wins, then the browser's; Spanish, Galician and Basque stay here. */
+(function(){try{
+  if (window.__rsStatTest) return;
+  var L=["ca","en","it","el","ru","de","fr","pt","th"], t=null, pick=localStorage.getItem("rs_lang");
+  if (pick) { if (L.indexOf(pick)<0) return; t=pick; }
+  else {
+    if (/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent)) return;
+    var l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
+    if (!l || /^(es|gl|eu)\\b/.test(l)) return;
+    t=l.slice(0,2); if (L.indexOf(t)<0 || !/^[a-z]{2}\\b/.test(l)) t="en";
+  }
+  location.replace("../"+t+"/dashpacks/"+location.search+location.hash);
+}catch(e){}})();
+</script>
+"""
 
 
-def card(p, first):
+def pick(texts, lang):
+    """The text for [lang]; Catalan falls back to Spanish, the others to English and then Spanish (as the iPhone app does)."""
+    return texts.get(lang) or (texts.get("en") if lang != "ca" else None) or texts.get("es", "")
+
+
+def card(p, first, lang, t, base):
     """One pack of the page: night picture with the day one over it (the slider cuts it), texts and the two buttons."""
     esc = html.escape
-    pid, name = p["id"], p["name"]["es"]
+    pid, name = p["id"], pick(p["name"], lang)
+    say = lambda k: esc(t[k].replace("{name}", name).replace("{author}", p.get("author", "")))
     day = pid + "-dia.jpg"
     has_day = os.path.exists(os.path.join(HERE, day))
     lazy = "" if first else ' loading="lazy"'
     out = ['<article class="pack" data-map="%d" data-ios="%d" style="--df:%s;--di:%s;--nf:%s;--ni:%s">'
            % ((p["hasMap"], "ios" in p["platforms"]) + tuple(COLOURS.get(pid, PLAIN)))]
     out.append('<div class="cmp">')
-    out.append('<img class="n" src="%s" alt="%s, de noche" width="800" height="416"%s>' % (p["preview"], esc(name), lazy))
+    out.append('<img class="n" src="%s" alt="%s" width="800" height="416"%s>' % (base + p["preview"], say("alt_night"), lazy))
     if has_day:
         # Only the first card carries the day picture from the start: the page's script fetches the others as they come near.
-        out.append('<img class="d" %s="%s" alt="%s, de día" width="800" height="416">' % ("src" if first else "data-src", day, esc(name)))
-        out.append('<span class="tag td">Día</span><span class="tag tn">Noche</span><span class="bar"></span>'
-                   '<span class="knob">%s</span>' % ARROWS)
-        out.append('<input type="range" min="0" max="100" value="0" aria-label="%s: deslizar para ver el modo día">' % esc(name))
+        out.append('<img class="d" %s="%s" alt="%s" width="800" height="416">' % ("src" if first else "data-src", base + day, say("alt_day")))
+        out.append('<span class="tag td">%s</span><span class="tag tn">%s</span><span class="bar"></span>'
+                   '<span class="knob">%s</span>' % (say("day"), say("night"), ARROWS))
+        out.append('<input type="range" min="0" max="100" value="0" aria-label="%s">' % say("range"))
         if first:
-            out.append('<span class="hint">Desliza para verlo de día</span>')
+            out.append('<span class="hint">%s</span>' % say("hint"))
     out.append('</div>')
     out.append('<div class="body">')
     badges = ['<span class="badge">%s</span>' % ("Android · iPhone" if "ios" in p["platforms"] else "Android")]
     if p["hasMap"]:
-        badges.append('<span class="badge map">Con mapa</span>')
+        badges.append('<span class="badge map">%s</span>' % say("badge_map"))
     if p.get("author") and p["author"] != "RideScreen":
-        badges.append('<span class="badge">de %s</span>' % esc(p["author"]))
+        badges.append('<span class="badge">%s</span>' % say("by"))
     out.append('<div class="badges">%s</div>' % "".join(badges))
     out.append('<h2>%s</h2>' % esc(name))
-    out.append('<p>%s</p>' % esc(p["description"].get("es", "")))
-    mb = ("%.1f MB" % (p["size"] / 1e6)).replace(".", ",")
-    out.append('<div class="actions"><button class="btn primary send" data-file="%s" data-name="%s">%sEnviar a RideScreen</button>'
-               '<a class="btn ghost" href="%s" download>Descargar <span class="size">%s</span></a></div>'
-               % (p["file"], esc(name), SEND, p["file"], mb))
+    out.append('<p>%s</p>' % esc(pick(p["description"], lang)))
+    mb = "%.1f MB" % (p["size"] / 1e6)
+    if lang not in ("en", "th"):
+        mb = mb.replace(".", ",")
+    out.append('<div class="actions"><button class="btn primary send" data-file="%s" data-name="%s">%s%s</button>'
+               '<a class="btn ghost" href="%s" download>%s <span class="size">%s</span></a></div>'
+               % (base + p["file"], esc(name), SEND, say("send"), base + p["file"], say("download"), mb))
     out.append('</div></article>')
     return "\n".join(out)
 
 
-def write_page(doc):
-    with open(PAGE, encoding="utf-8", newline="") as f:
-        page = f.read().replace("\r\n", "\n")
-    a = page.index(START)
-    a = page.index("\n", a) + 1
-    b = page.index(END)
-    cards = "\n".join(card(p, i == 0) for i, p in enumerate(doc["packs"]))
-    with open(PAGE, "w", encoding="utf-8", newline="\n") as f:
-        f.write(page[:a] + cards + "\n" + page[b:])
+def page(lang, t, packs):
+    n = str(len(packs))
+    e = lambda k: html.escape(t[k].replace("{n}", n), quote=False)
+    a = lambda k: html.escape(t[k].replace("{n}", n))
+    raw = lambda k: t[k]                                    # texts with <b> or <a> inside
+    root = "../" if lang == "es" else "../../"
+    home = "../"
+    base = "" if lang == "es" else "../../dashpacks/"
+    guide = home + ("guia/" if lang in ("es", "ca") else "guide/")
+    editor = root + "editor/" + ("" if lang == "es" else "?lang=" + lang)
+    url = lambda l: "https://ridescreen.app/" + ("" if l == "es" else l + "/") + "dashpacks/"
+    alternates = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, url(l)) for l in LANGS)
+    menu = "".join('<a href="%s%sdashpacks/" lang="%s" hreflang="%s" data-lang="%s">%s</a>' % (root, "" if l == "es" else l + "/", l, l, l, NAMES[l])
+                   for l in LANGS if l != lang)
+    kd, km = SIZE.get(lang, (1, 1))
+    style = ' style="--kd:%g;--km:%g"' % (kd, km) if (kd, km) != (1, 1) else ""
+    js = {k: t[k] for k in ("count_one", "count_many", "t_share", "t_android", "t_ios", "t_pc")}
+    cards = "\n".join(card(p, i == 0, lang, t, base) for i, p in enumerate(packs))
+    foot = raw("foot").replace("<a>", '<a href="%s">' % editor)
+    return f"""<!doctype html>
+<html lang="{lang}"{style}>
+<head>
+<meta charset="utf-8">
+<!-- Written by site/dashpacks/make_index.py; do not edit by hand. -->
+<style>html,body{{background:#101411}}</style>
+{REDIRECT if lang == "es" else ""}<script>
+document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){{try{{localStorage.setItem("rs_lang",a.dataset.lang)}}catch(_){{}}}}}});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e("title")}</title>
+<meta name="description" content="{a("meta")}">
+<link rel="canonical" href="{url(lang)}">
+{alternates}
+<link rel="alternate" hreflang="x-default" href="{url("es")}">
+<meta name="theme-color" content="#25103D">
+<link rel="icon" href="{root}img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800{FONTS.get(lang, "").replace("&", "&amp;")}&amp;display=swap">
+<link rel="stylesheet" href="{root}estilo.css?v=20261216">
+<link rel="stylesheet" href="{root}dashpacks/galeria.css?v={VERSION}">
+</head>
+<body>
+<a class="salto" href="#grid">{e("skip")}</a>
+<header class="hero g-hero" id="cabecera">
+  <div class="escena noche" id="noche">
+    <div class="top">
+      <a class="marca" href="{home}"><img src="{root}img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+      <nav aria-label="{a("nav_label")}"><a href="{home}#apps">{e("nav_apps")}</a><a href="{editor}">{e("nav_editor")}</a><a class="op" href="{guide}">{e("nav_guide")}</a></nav>
+      <details class="idioma"><summary>{NAMES[lang]}</summary><div>{menu}</div></details>
+    </div>
+    <h1><span>{e("h1_a")}</span> <span>{e("h1_b")}</span></h1>
+    <div class="mesa">
+      <div>
+        <p class="lede">{e("lede")}</p>
+        <div class="cta"><a class="btn" href="#grid">{e("see_all")}</a><a class="btn borde" href="{editor}">{e("make_mine")}</a></div>
+      </div>
+      <div class="cuadro"><div class="bisel" id="bisel"><img src="{base}costa-sunset-mapa-noche-2x.jpg" width="1600" height="832" fetchpriority="high" alt="{a("hero_alt")}"><input type="range" id="corte" min="0" max="100" value="50" aria-label="{a("hero_range")}"></div></div>
+    </div>
+  </div>
+  <span class="tirador" id="tirador" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+</header>
+
+<div class="cuerpo">
+  <details class="howto"><summary>{e("how")}</summary>
+    <ol>
+      <li>{raw("how1")}</li>
+      <li>{raw("how2")}</li>
+      <li>{raw("how3")}</li>
+    </ol>
+  </details>
+
+  <div class="filters" role="group" aria-label="{a("filter_label")}">
+    <button class="chip" data-filter="all" aria-pressed="true">{e("f_all")}</button>
+    <button class="chip" data-filter="map" aria-pressed="false">{e("f_map")}</button>
+    <button class="chip" data-filter="ios" aria-pressed="false">{e("f_ios")}</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <div class="modo" id="modo" role="group" aria-label="{a("mode_label")}"><button type="button" data-m="dia" aria-pressed="false">{e("day")}</button><button type="button" data-m="noche" aria-pressed="true">{e("night")}</button></div>
+  </div>
+
+  <main class="grid" id="grid">
+{cards}
+  </main>
+
+  <footer class="foot"><p>{foot}</p></footer>
+</div>
+
+<dialog id="big" aria-label="{a("big_label")}">
+  <button class="close" aria-label="{a("close")}">×</button>
+  <div id="bigcmp"></div>
+  <div class="body" id="bigbody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="application/json" id="textos">{json.dumps(js, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{root}dashpacks/tarjetas.js?v={VERSION}"></script>
+<script src="{root}dashpacks/galeria.js?v={VERSION}"></script>
+</body>
+</html>
+"""
+
+
+def write_pages(doc):
+    with open(os.path.join(HERE, "textos.json"), encoding="utf-8") as f:
+        texts = json.load(f)
+    holes = lambda v: sorted(re.findall(r"\{\w+\}|<[^>]+>", v))
+    for lang in LANGS:
+        t = texts[lang]
+        bad = sorted(set(t) ^ set(texts["es"])) + [k for k in t if k in texts["es"] and (not t[k] or holes(t[k]) != holes(texts["es"][k]))]
+        if bad:
+            sys.exit("textos.json, %s: check %s" % (lang, ", ".join(bad)))
+        folder = HERE if lang == "es" else os.path.join(SITE, lang, "dashpacks")
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(page(lang, t, doc["packs"]))
 
 
 def main():
@@ -283,8 +422,8 @@ def main():
     text = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
     with open(INDEX, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-    write_page(doc)
-    print("wrote index.json and the cards of index.html")
+    write_pages(doc)
+    print("wrote index.json and the gallery in %d languages" % len(LANGS))
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@
   const dia = noche.cloneNode(true);
   dia.className = "escena dia"; dia.inert = true; dia.setAttribute("aria-hidden", "true");
   $("input", dia).remove(); $$("[id]", dia).forEach((e) => e.removeAttribute("id")); dia.removeAttribute("id");
-  const foto = $(".bisel img", dia); foto.alt = ""; foto.src = "costa-sunset-mapa-dia-2x.jpg";
+  const foto = $(".bisel img", dia); foto.alt = ""; foto.src = foto.getAttribute("src").replace("-noche-", "-dia-");
   cab.insertBefore(dia, tirador);
 
   let p = 50, x = null, raf = 0;
