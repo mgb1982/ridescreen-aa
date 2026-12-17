@@ -1,7 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="p-ios" data-modo="dia">
 <head>
 <meta charset="utf-8">
+<style>html,body{background:#C9D4F2}html[data-modo=noche],html[data-modo=noche] body{background:#070D22}</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+</script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RideScreen for iPhone · Map and data on your motorcycle's dash</title>
@@ -11,164 +17,73 @@
 <link rel="icon" href="../../img/icon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.png" type="image/png"><link rel="apple-touch-icon" href="../../img/icon.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ridescreen.app/en/ios/"><meta property="og:title" content="RideScreen for iPhone"><meta property="og:description" content="Your bike's map and data on its dash, with the iPhone locked.">
 <meta property="og:image" content="https://ridescreen.app/img/og-ios-en.jpg"><meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#161D18">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"RideScreen","operatingSystem":"iOS 16+","softwareVersion":"1.3","applicationCategory":"NavigationApplication","description":"RideScreen for iPhone draws your motorcycle's map, navigation and data on its own dash, even with the iPhone locked. Free on the App Store, with a one-time unlock. New in 1.3: it also connects to the 368G, the 350 and the QJ bikes, the colours of your bike, imported designs and better navigation.","url":"https://ridescreen.app/en/ios/","downloadUrl":"https://apps.apple.com/app/id6837837867","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["es","ca","en"]}</script>
+<meta name="theme-color" content="#070D22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
-<style>
-/* Same palette and type as the guides (the app's own): forest green surfaces, brass accent. */
-:root {
-  --bg: #161D18; --surface: #212B24; --surface-2: #2A362E; --fg: #EEF2EA; --muted: #A9B5A6;
-  --accent: #D1A955; --accent-ink: #18211A; --line: #34423A;
-  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
-  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-    --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-  --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
-a { color: var(--accent); }
-img { max-width: 100%; height: auto; display: block; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 18px; }
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6.4vw, 62px); line-height: 1.02; letter-spacing: -.01em; }
-h1 span, h2 span { color: var(--accent); }
-h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: 1.08; }
-h3 { font-size: 19px; font-weight: 700; }
-.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-.muted { color: var(--muted); }
-
-/* top bar */
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 700; font-size: 18px; white-space: nowrap; flex-shrink: 0; }
-.brand img { width: 34px; height: 34px; border-radius: 50%; }
-.top nav { margin-left: auto; display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: flex-end; }
-.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
-.top nav a:hover { color: var(--fg); }
-
-/* hero */
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-block: 28px 56px; }
-.hero .lede { color: var(--muted); font-size: 19px; margin: 18px 0 26px; max-width: 54ch; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn.ghost { border: 2px solid var(--line); color: var(--fg); }
-.btn:hover { filter: brightness(1.06); }
-.facts { margin-top: 18px; font-size: 14px; color: var(--muted); }
-.facts.alt { margin-top: 6px; }
-.facts.alt a { color: var(--muted); text-decoration: underline; }
-.hero-media { position: relative; justify-self: center; width: min(360px, 100%); }
-.hero-media .video { border-radius: 26px; border: 3px solid var(--line); aspect-ratio: 9 / 16; object-fit: cover; width: 100%; }
-.hero-media .phone { position: absolute; width: 46%; left: -18%; bottom: -6%; border-radius: 20px; border: 3px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
-.badge { position: absolute; right: -10px; top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-
-/* sections */
-section { padding-block: 56px; border-top: 1px solid var(--line); }
-section > .eyebrow { display: block; margin-bottom: 6px; }
-.sub { color: var(--muted); max-width: 62ch; margin: 12px 0 0; }
-
-.bikes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
-.chip.main { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-.card .ic { font-size: 28px; line-height: 1; }
-.card h3 { margin-top: 12px; }
-.card p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
-.card .tag { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
-
-.shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-top: 26px; }
-.shots figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; }
-.shots img { border-radius: 18px; border: 2px solid var(--line); }
-.shots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
-
-.duo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; margin-top: 26px; align-items: center; }
-.duo .dash img { border-radius: 18px; border: 2px solid var(--line); }
-.duo .watch { display: flex; gap: 16px; justify-content: center; }
-.duo .watch img { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 0 6px #2b2b2b, 0 0 0 8px #555; }
-.caption { margin-top: 10px; color: var(--muted); font-size: 15px; text-align: center; }
-
-.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; padding: 0; list-style: none; }
-.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 20px 70px; position: relative; }
-.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--display); display: grid; place-items: center; }
-
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
-summary { cursor: pointer; font-weight: 700; }
-details p { margin: 10px 0 2px; color: var(--muted); }
-
-footer { border-top: 1px solid var(--line); padding-block: 34px 48px; color: var(--muted); font-size: 14px; }
-footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
-footer a { color: var(--fg); }
-
-@media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; gap: 34px; }
-  .hero-media { width: min(300px, 78%); margin-left: 14%; }
-  .duo { grid-template-columns: 1fr; }
-  .top nav { gap: 12px; }
-  .top nav .opt { display: none; }
-}
-.top nav a:has(.flag) { display: inline-flex; align-items: center; }
-.flag { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); display: block; }
-.top nav a:has(.flag):hover .flag { box-shadow: 0 0 0 2px var(--accent); }
-.thanks { margin: 6px 0 0 1.2em; padding: 0; color: var(--muted); columns: 2 220px; }
-.thanks li { margin: 2px 0; break-inside: avoid; }
-
-.ios-note{display:block;margin:0 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-decoration:none;color:var(--fg);font-weight:600;font-size:15px}.ios-note b{color:var(--accent)}
-
-.ios-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:28px 56px}
-.ios-hero h1{font-size:clamp(30px,5vw,50px)}
-.ios-hero .lede{color:var(--muted);font-size:19px;margin:18px 0 26px;max-width:54ch}
-.appstore{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid #6a6a6a;border-radius:14px;padding:10px 22px 10px 16px;text-decoration:none}
-.appstore svg{width:30px;height:30px;fill:#fff}.appstore small{display:block;font-size:12px;line-height:1.1;letter-spacing:.02em}.appstore b{display:block;font-size:23px;line-height:1.1;font-weight:600}
-.shots figure{flex:0 0 230px}
-.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}.cmp th,.cmp td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}.cmp th{background:var(--surface-2)}
-.ios-note{display:block;margin:0 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-decoration:none;color:var(--fg);font-weight:600;font-size:15px}.ios-note b{color:var(--accent)}
-.hero-media .phone-ios{width:min(300px,100%);border-radius:30px;border:3px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
-@media(max-width:820px){.ios-hero{grid-template-columns:1fr;gap:34px}.shots figure{flex:0 0 200px}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=20261217">
+<link rel="stylesheet" href="../../pagina.css?v=20261217">
 </head>
 <body>
-<div class="wrap">
-  <header class="top"><a class="brand" href="../"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
-    <nav><a href="#novedades" class="opt">What's new</a><a href="#funciones" class="opt">Features</a><a href="#compat" class="opt">Compatibility</a><a href="#empezar" class="opt">Getting started</a><a href="../">Android</a><a href="../../ios/" lang="es" hreflang="es" data-lang="es">Español</a><a href="../../ca/ios/" lang="ca" hreflang="ca" data-lang="ca">Català</a></nav>
-  </header>
-  <div class="ios-hero">
-    <div>
-      <div class="eyebrow">For iPhone · iOS 16 or later</div>
-      <h1>Your bike's map and data on its dash, <span>with the iPhone locked</span></h1>
-      <p class="lede">RideScreen for iPhone draws the map, navigation, speed and engine data on your motorcycle's screen, and keeps doing it with the phone in your pocket. Now it also connects to the 368G, the 350 and the QJ bikes. The colours of your bike, imported designs, lane guidance and petrol stations in navigation, speed-camera warnings, an Apple Watch app, rides with records and much more.</p>
-      <div class="cta">
-        <a class="store-badge" href="https://apps.apple.com/app/id6837837867"><img src="../../img/appstore-badge-en.svg" alt="Download on the App Store" width="144" height="48"></a>
-        <a class="btn ghost" href="#empezar">Getting started</a>
-      </div>
-      <p class="facts">Free: a compatibility test with your bike · full unlock with a single payment of €4.99, no subscription · no ads</p>
-    </div>
-    <div class="hero-media"><img class="phone-ios" src="../../img/ios/en-01.webp" alt="Your map and your data, on your bike's dash" width="540" height="1174"></div>
+<a class="salto" href="#contenido">Skip to content</a>
+<header class="entrada">
+  <div class="top">
+    <a class="marca" href="../../en/"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+    <nav aria-label="Main"><a href="../../en/#apps">Android and iPhone</a><a href="../../en/guide/">Guide</a><a href="../../en/watch/">Watch</a><a class="op" href="../../dashpacks/">Designs</a></nav>
+    <details class="idioma"><summary>English</summary><div><a href="../../ios/" lang="es" hreflang="es" data-lang="es">Español</a><a href="../../ca/ios/" lang="ca" hreflang="ca" data-lang="ca">Català</a></div></details>
   </div>
-  <section id="capturas"><span class="eyebrow">Screenshots</span><h2>What it looks like</h2><div class="shots"><figure><img src="../../img/ios/en-01.webp" alt="Your map and your data, on your bike's dash" width="540" height="1174" loading="lazy"><figcaption>Your map and your data, on your bike's dash</figcaption></figure><figure><img src="../../img/ios/en-02.webp" alt="Match the colours of your bike" width="540" height="1174" loading="lazy"><figcaption>Match the colours of your bike</figcaption></figure><figure><img src="../../img/ios/en-03.webp" alt="Dash designs: import or create your own" width="540" height="1174" loading="lazy"><figcaption>Dash designs: import or create your own</figcaption></figure><figure><img src="../../img/ios/en-04.webp" alt="Lanes, traffic and petrol stations on your route" width="540" height="1174" loading="lazy"><figcaption>Lanes, traffic and petrol stations on your route</figcaption></figure><figure><img src="../../img/ios/en-05.webp" alt="Satellite map and its own icon for each speed camera" width="540" height="1174" loading="lazy"><figcaption>Satellite map and its own icon for each speed camera</figcaption></figure></div></section>
-  <section id="novedades"><span class="eyebrow">New in 1.3</span><h2>Your bike, <span>in its own colours</span></h2><p class="sub">Version 1.3 brings a new Home, lets you give the app the colours of your bike, imports dash designs and improves navigation.</p>
-  <div class="card" style="border-color:var(--accent);margin-top:26px"><span class="tag">New in 1.3</span><h3>Now it also connects to the 368G, the 350 and the QJ bikes</h3><p>The dashes that did not connect before now work: the connection is fixed and the picture reaches the 368G, the 350 and the QJ bikes. It also connects to more dashes, even with mobile data on.</p></div>
-  <div class="shots"><figure><img src="../../img/ios/en-app-home.webp" alt="The new Home" width="390" height="844" loading="lazy"><figcaption>The new Home</figcaption></figure><figure><img src="../../img/ios/en-app-colores.webp" alt="App colours" width="390" height="844" loading="lazy"><figcaption>App colours</figcaption></figure></div>
+  <div class="cuerpo">
+    <div class="dicho">
+<h1>Your bike's map and data on its dash, <span>with the iPhone locked</span></h1>
+<p class="lede">RideScreen for iPhone draws the map, navigation, speed and engine data on your motorcycle's screen, and keeps doing it with the phone in your pocket. Now it also connects to the 368G, the 350 and the QJ bikes.</p>
+<div class="cta"><a class="insignia" href="https://apps.apple.com/app/id6837837867"><img src="../../img/appstore-badge-en.svg" width="162" height="54" alt="Download on the App Store"></a><a class="btn borde" href="#empezar">Getting started</a></div>
+<p class="facts">Free: a compatibility test with your bike · full unlock with a single payment of €4.99, no subscription · no ads</p>
+    </div>
+    <div class="asoma"><img src="../../img/ios/en-app-home.webp" alt="RideScreen home screen on iPhone, showing the dash view" width="390" height="844"></div>
+  </div>
+</header>
+
+<main class="pagina" id="contenido">
+  <section id="capturas">
+    <div class="cab"><span class="eyebrow">Screenshots</span><h2>What it looks like</h2></div>
+    <div class="cont"><div class="shots" tabindex="0"><figure><img src="../../img/ios/en-01.webp" alt="Your map and your data, on your bike's dash" width="540" height="1174" loading="lazy"></figure><figure><img src="../../img/ios/en-02.webp" alt="Match the colours of your bike" width="540" height="1174" loading="lazy"></figure><figure><img src="../../img/ios/en-03.webp" alt="Dash designs: import or create your own" width="540" height="1174" loading="lazy"></figure><figure><img src="../../img/ios/en-04.webp" alt="Lanes, traffic and petrol stations on your route" width="540" height="1174" loading="lazy"></figure><figure><img src="../../img/ios/en-05.webp" alt="Satellite map and its own icon for each speed camera" width="540" height="1174" loading="lazy"></figure></div></div>
+  </section>
+  <section id="novedades">
+    <div class="cab"><span class="eyebrow">New in 1.3</span><h2>Your bike, <span>in its own colours</span></h2><p class="sub">Version 1.3 brings a new Home, lets you give the app the colours of your bike, imports dash designs and improves navigation.</p></div>
+    <div class="cont"><div class="novedad"><h3>Now it also connects to the 368G, the 350 and the QJ bikes</h3><p>The dashes that did not connect before now work: the connection is fixed and the picture reaches the 368G, the 350 and the QJ bikes. It also connects to more dashes, even with mobile data on.</p></div>
+  <div class="shots" tabindex="0"><figure><img src="../../img/ios/en-app-home.webp" alt="The new Home" width="390" height="844" loading="lazy"><figcaption>The new Home</figcaption></figure><figure><img src="../../img/ios/en-app-colores.webp" alt="App colours" width="390" height="844" loading="lazy"><figcaption>App colours</figcaption></figure></div>
   <div class="duo"><div class="dash"><img src="../../img/ios/appcolour-sheet.webp" alt="Dash designs with lime and silver details" width="1600" height="555" loading="lazy"><p class="caption">The same designs with lime and silver details, night and day</p></div><div><h3>The colours of your bike</h3><p class="muted">In Settings → App colours, free for everyone, pick one of six combinations (matt green and gold, black and red, night blue and silver, cement grey and orange, black and lime, burgundy and gold) or mix your own: five bodywork colours and five detail colours. With “Use on the dash too”, the built-in designs take the details colour (included in full RideScreen).</p></div></div>
-  <div class="duo"><div class="dash"><img src="../../img/ios/pack-mapa-night.webp" alt="Imported design with the map in a window" width="800" height="416" loading="lazy"><p class="caption">An imported design with the map in its window</p></div><div><h3>Imported designs and editor</h3><p class="muted">In Settings → Dashboard style → Imported designs (or from Home with the Style button), tap Import… to open a .rsdash design from the designs page (today, seven designs) or from a file someone sent you. You can also create or edit your own with the editor in the app and share it. A design can carry the map inside a window, and the dials follow your bike's scale.</p><p><a href="../../dashpacks/">Designs to download</a> · <a href="../../editor/">Editor on the web</a></p></div></div>
-  <div class="grid"><div class="card"><div class="ic">🏠</div><h3>New Home</h3><p>A header in the app colour with your bike's name and its state; the dash in a big card with Style and Dash view buttons; the numbers of the day; shortcuts to Key, Park and Record ride, and one Connect button. Bike and Settings are now tidy grouped lists, and the app asks before deleting anything.</p></div><div class="card"><div class="ic">🧭</div><h3>More complete navigation</h3><p>Lane guidance at junctions, a bigger manoeuvre near roundabouts and exits, zoom that follows your speed, arrival time coloured by traffic and a prompt on the phone when a faster route appears. For motorcycles: avoid motorways, expressways or tolls, or take twisty roads.</p></div><div class="card"><div class="ic">⛽</div><h3>Petrol stations on your route</h3><p>The ones ahead, with the price of 95 or 98 (Spain only), and a stop at the one you pick.</p></div><div class="card"><div class="ic">🛰️</div><h3>Satellite map and cameras</h3><p>Satellite view for the dash map (Settings → Dash theme → Dash map) and a different icon for each kind of speed camera: fixed, average-speed section and red light.</p></div><div class="card"><div class="ic">⌚</div><h3>Apple Watch without recording</h3><p>Shows your speed while RideScreen is open on the iPhone, with no need to record a ride.</p></div><div class="card"><div class="ic">🌍</div><h3>18 languages</h3><p>The whole app in Spanish, Catalan, English, Italian, Thai, German, French, Portuguese, Dutch, Polish, Czech, Hungarian, Romanian, Bulgarian, Greek, Russian, Turkish and Korean.</p></div></div></section>
-  <section id="funciones"><span class="eyebrow">Features</span><h2>Everything it does <span>on your iPhone</span></h2><div class="grid"><div class="card"><div class="ic">🗺️</div><h3>Map with the phone locked</h3><p>Draws the Apple map, in standard or satellite view, your position, the destination and the next turn, and keeps sending it to the dash with the iPhone in your pocket.</p></div><div class="card"><div class="ic">📸</div><h3>Speed cameras and limits</h3><p>Warnings for fixed, average-speed and red-light cameras, each with its own icon, with your average speed through each section, and the road speed limit always in view. Camera warnings are not available in France, Germany and Switzerland.</p></div><div class="card"><div class="ic">🚦</div><h3>Navigation with traffic</h3><p>Routes with live traffic, alternative routes, closures and roadworks, lane guidance at junctions, arrival time coloured by traffic, motorcycle route options and petrol stations with prices in Spain. Home, work and search as you type.</p></div><div class="card"><div class="ic">⌚</div><h3>Apple Watch</h3><p>Speed, also without recording a ride, the next turn, an arrow back to your parked bike and “I'm OK” if the crash alarm goes off.</p></div><div class="card"><div class="ic">📹</div><h3>Bike dashcam</h3><p>Copies the videos from the camera some bikes carry to Photos, over the bike's Wi‑Fi.</p></div><div class="card"><div class="ic">📐</div><h3>Wide dashes</h3><p>The map fills the whole screen on wide dashes such as the 368G and 703T, and it also works on bikes that use a different Wi‑Fi network.</p></div><div class="card"><div class="ic">🎛️</div><h3>Ten dash designs</h3><p>Map, clean, LED, analog, VFD, minimal, cockpit, Pit, Classic and Focus, in day, night or automatic, with adjustable margins. And you can import designs people send you or make your own with the editor.</p></div><div class="card"><div class="ic">🖼️</div><h3>Your photo background</h3><p>Put a photo of yours behind the data, with the veil you like, and see the result before you ride.</p></div><div class="card"><div class="ic">📍</div><h3>Rides and records</h3><p>Record your routes with GPS, with a heat map, records, trophies and weekly and yearly summaries.</p></div><div class="card"><div class="ic">🧭</div><h3>Routes and GPX</h3><p>Plan a route, import or export GPX and get voice and traffic-light prompts.</p></div><div class="card"><div class="ic">⚙️</div><h3>Engine data (OBD)</h3><p>With an ELM327 adapter over Bluetooth or Wi‑Fi: revs, temperature and voltage on the dash.</p></div><div class="card"><div class="ic">🔑</div><h3>Keyless key</h3><p>Lock, unlock and open the seat and the tank from your phone. Scan the bike's information QR to set it up.</p></div><div class="card"><div class="ic">🎬</div><h3>Ride video</h3><p>A clip of yours with the route, speed and time over it, in several styles.</p></div><div class="card"><div class="ic">🔔</div><h3>Widgets and Siri</h3><p>Control the bike from the home screen or by voice, and get maintenance, battery and fall alerts.</p></div></div></section>
-  <section id="compat"><span class="eyebrow">Compatibility</span><h2>Does it work with <span>my bike</span>?</h2><p class="sub">You need a motorcycle with a TFT dash that shows a <b>QR code</b> to connect a phone (MotoPlay / EasyConnect). The app is tested daily on a Zontes 125X and also works on the Zontes 368M (JCDZ34 dash). If yours shows that QR, give it a try: the app tells you whether it is compatible. Since 1.3 it also connects to the 368G, the 350 and the QJ bikes, whose dash did not connect before.</p></section>
-  <section id="android"><span class="eyebrow">Android or iPhone</span><h2>Two apps, <span>one per system</span></h2><table class='cmp'><thead><tr><th></th><th>RideScreen AA (Android)</th><th>RideScreen (iPhone)</th></tr></thead><tbody><tr><td>What it does</td><td>Puts wireless Android Auto on the dash: Google Maps, Waze, music and the Assistant.</td><td>Draws its own picture on the dash: Apple map, navigation and bike data.</td></tr><tr><td>Other apps on the dash</td><td>Yes, those of Android Auto.</td><td>No. Only its own, because of iOS limits.</td></tr><tr><td>Price</td><td>Free, open source.</td><td>Free, with a one-time unlock on the App Store.</td></tr></tbody></table><p class="muted" style="margin-top:14px">Have an Android phone? <a href="../">RideScreen AA</a> is a different app, free and open source.</p></section>
-  <section id="empezar"><span class="eyebrow">Getting started</span><h2>Ready in <span>five minutes</span></h2><ol class="steps"><li><h3>Download it</h3><p>Install RideScreen from the App Store and open the app. Accept the Bluetooth, local network and camera permissions.</p></li><li><h3>Pair the dash</h3><p>Tap Connect and scan the QR the dash shows. Then tap «Join the dash Wi‑Fi» and accept the iOS prompt (just once).</p></li><li><h3>Connect</h3><p>Tap Connect. The picture appears on the dash, and the app records the ride meanwhile. After that it connects by itself.</p></li><li><h3>Optional: the key</h3><p>In the PKE settings, scan the bike's information QR. If the box does not answer, add the official app's Bluetooth password.</p></li></ol></section>
-  <section id="faq"><span class="eyebrow">Questions</span><h2>Frequently asked <span>questions</span></h2><details><summary>How much does it cost?</summary><p>The app is free for one thing: checking that it works with your bike. Pair, connect and the dash shows «Your bike is compatible» with the speed and the time. To really use it (designs, map, OBD, key, rides, routes, Siri…) there is the full unlock: a single payment, no subscription, valid on all your devices with the same Apple ID.</p></details><details><summary>How do I import a dash design?</summary><p>Download the .rsdash file on your iPhone, from the <a href="../../dashpacks/">designs page</a> or from whoever sent it, and in the app go to Settings → Dashboard style → Imported designs and tap Import…. To make your own, use Create… in the app or the <a href="../../editor/">editor on the web</a>.</p></details><details><summary>Can I use Waze or Google Maps on the dash?</summary><p>No. On iPhone the app can only draw its own picture with the phone locked, and that is done with the Apple map. You can paste a destination from Google Maps and it navigates it.</p></details><details><summary>The keyless key does not respond</summary><p>If the box answers but does not obey, type in the PKE settings the 6-character Bluetooth password you set when you bound the bike in the official app. Leave it empty if it already works.</p></details><details><summary>What data does it collect?</summary><p>Your rides and settings stay on your iPhone. There are no accounts or ads. Sending anonymous data is optional and never includes your location. It is all in the <a href="../privacy/">privacy policy</a>.</p></details><details><summary>Something does not work</summary><p>Settings → Anonymous data and problems → Report a problem, or write to <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a> with your bike and what happened.</p></details></section>
-</div>
-<footer><div class="wrap"><div class="links"><a href="../">Home</a><a href="../guide/">RideScreen AA guide</a><a href="../privacy/">Privacy</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div><p>RideScreen for iPhone is an independent app: it is not official and is not affiliated with any motorcycle maker. Apple, iPhone, App Store and Apple Maps are trademarks of Apple Inc. Use it responsibly: eyes always on the road.</p></div></footer>
+  <div class="duo"><div class="dash"><img src="../../img/ios/pack-mapa-night.webp" alt="Imported design with the map in a window" width="800" height="416" loading="lazy"><p class="caption">An imported design with the map in its window</p></div><div><h3>Imported designs and editor</h3><p class="muted">In Settings → Dashboard style → Imported designs (or from Home with the Style button), tap Import… to open a .rsdash design from the designs page (41 today) or from a file someone sent you. You can also create or edit your own with the editor in the app and share it. A design can carry the map inside a window, and the dials follow your bike's scale.</p><p><a href="../../dashpacks/">Designs to download</a> · <a href="../../editor/">Editor on the web</a></p></div></div>
+  <div class="grid"><div class="card"><h3>New Home</h3><p>A header in the app colour with your bike's name and its state; the dash in a big card with Style and Dash view buttons; the numbers of the day; shortcuts to Key, Park and Record ride, and one Connect button. Bike and Settings are now tidy grouped lists, and the app asks before deleting anything.</p></div><div class="card"><h3>More complete navigation</h3><p>Lane guidance at junctions, a bigger manoeuvre near roundabouts and exits, zoom that follows your speed, arrival time coloured by traffic and a prompt on the phone when a faster route appears. For motorcycles: avoid motorways, expressways or tolls, or take twisty roads.</p></div><div class="card"><h3>Petrol stations on your route</h3><p>The ones ahead, with the price of 95 or 98 (Spain only), and a stop at the one you pick.</p></div><div class="card"><h3>Satellite map and cameras</h3><p>Satellite view for the dash map (Settings → Dash theme → Dash map) and a different icon for each kind of speed camera: fixed, average-speed section and red light.</p></div><div class="card"><h3>Apple Watch without recording</h3><p>Shows your speed while RideScreen is open on the iPhone, with no need to record a ride.</p></div><div class="card"><h3>18 languages</h3><p>The whole app in Spanish, Catalan, English, Italian, Thai, German, French, Portuguese, Dutch, Polish, Czech, Hungarian, Romanian, Bulgarian, Greek, Russian, Turkish and Korean.</p></div></div></div>
+  </section>
+  <section id="funciones">
+    <div class="cab"><span class="eyebrow">Features</span><h2>Everything it does <span>on your iPhone</span></h2></div>
+    <div class="cont"><div class="grid"><div class="card"><h3>Map with the phone locked</h3><p>Draws the Apple map, in standard or satellite view, your position, the destination and the next turn, and keeps sending it to the dash with the iPhone in your pocket.</p></div><div class="card"><h3>Speed cameras and limits</h3><p>Warnings for fixed, average-speed and red-light cameras, each with its own icon, with your average speed through each section, and the road speed limit always in view. Camera warnings are not available in France, Germany and Switzerland.</p></div><div class="card"><h3>Navigation with traffic</h3><p>Routes with live traffic, alternative routes, closures and roadworks, lane guidance at junctions, arrival time coloured by traffic, motorcycle route options and petrol stations with prices in Spain. Home, work and search as you type.</p></div><div class="card"><h3>Apple Watch</h3><p>Speed, also without recording a ride, the next turn, an arrow back to your parked bike and “I'm OK” if the crash alarm goes off.</p></div><div class="card"><h3>Bike dashcam</h3><p>Copies the videos from the camera some bikes carry to Photos, over the bike's Wi‑Fi.</p></div><div class="card"><h3>Wide dashes</h3><p>The map fills the whole screen on wide dashes such as the 368G and 703T, and it also works on bikes that use a different Wi‑Fi network.</p></div><div class="card"><h3>Fifteen dash designs</h3><p>Half map, full map, clean, stock, Pit, Classic, Focus, Sport, Racing, Touring, LED, analogue, VFD, minimal and cockpit, in day, night or automatic, with adjustable margins. And you can import designs people send you or make your own with the editor.</p></div><div class="card"><h3>Your photo background</h3><p>Put a photo of yours behind the data, with the veil you like, and see the result before you ride.</p></div><div class="card"><h3>Rides and records</h3><p>Record your routes with GPS, with a heat map, records, trophies and weekly and yearly summaries.</p></div><div class="card"><h3>Routes and GPX</h3><p>Plan a route, import or export GPX and get voice and traffic-light prompts.</p></div><div class="card"><h3>Engine data (OBD)</h3><p>With an ELM327 adapter over Bluetooth or Wi‑Fi: revs, temperature and voltage on the dash.</p></div><div class="card"><h3>Keyless key</h3><p>Lock, unlock and open the seat and the tank from your phone. Scan the bike's information QR to set it up.</p></div><div class="card"><h3>Ride video</h3><p>A clip of yours with the route, speed and time over it, in several styles.</p></div><div class="card"><h3>Widgets and Siri</h3><p>Control the bike from the home screen or by voice, and get maintenance, battery and fall alerts.</p></div></div></div>
+  </section>
+  <section id="compat">
+    <div class="cab"><span class="eyebrow">Compatibility</span><h2>Does it work with <span>my bike</span>?</h2></div>
+    <div class="cont"><p class="sub">You need a motorcycle with a TFT dash that shows a <b>QR code</b> to connect a phone (MotoPlay / EasyConnect). The app is tested daily on a Zontes 125X and also works on the Zontes 368M (JCDZ34 dash). If yours shows that QR, give it a try: the app tells you whether it is compatible. Since 1.3 it also connects to the 368G, the 350 and the QJ bikes, whose dash did not connect before.</p></div>
+  </section>
+  <section id="android">
+    <div class="cab"><span class="eyebrow">Android or iPhone</span><h2>Two apps, <span>one per system</span></h2></div>
+    <div class="cont"><table class="cmp"><thead><tr><th></th><th>RideScreen AA (Android)</th><th>RideScreen (iPhone)</th></tr></thead><tbody><tr><td>What it does</td><td data-app="RideScreen AA (Android)">Puts wireless Android Auto on the dash: Google Maps, Waze, music and the Assistant.</td><td data-app="RideScreen (iPhone)">Draws its own picture on the dash: Apple map, navigation and bike data.</td></tr><tr><td>Other apps on the dash</td><td data-app="RideScreen AA (Android)">Yes, those of Android Auto.</td><td data-app="RideScreen (iPhone)">No. Only its own, because of iOS limits.</td></tr><tr><td>Price</td><td data-app="RideScreen AA (Android)">Free, open source.</td><td data-app="RideScreen (iPhone)">Free, with a one-time unlock on the App Store.</td></tr></tbody></table><p class="muted">Have an Android phone? <a href="../">RideScreen AA</a> is a different app, free and open source.</p></div>
+  </section>
+  <section id="empezar">
+    <div class="cab"><span class="eyebrow">Getting started</span><h2>Ready in <span>five minutes</span></h2></div>
+    <div class="cont"><ol class="steps"><li><h3>Download it</h3><p>Install RideScreen from the App Store and open the app. Accept the Bluetooth, local network and camera permissions.</p></li><li><h3>Pair the dash</h3><p>Tap Connect and scan the QR the dash shows. Then tap «Join the dash Wi‑Fi» and accept the iOS prompt (just once).</p></li><li><h3>Connect</h3><p>Tap Connect. The picture appears on the dash, and the app records the ride meanwhile. After that it connects by itself.</p></li><li><h3>Optional: the key</h3><p>In the PKE settings, scan the bike's information QR. If the box does not answer, add the official app's Bluetooth password.</p></li></ol></div>
+  </section>
+  <section id="faq">
+    <div class="cab"><span class="eyebrow">Questions</span><h2>Frequently asked <span>questions</span></h2></div>
+    <div class="cont"><div class="faq"><details><summary>How much does it cost?</summary><p>The app is free for one thing: checking that it works with your bike. Pair, connect and the dash shows «Your bike is compatible» with the speed and the time. To really use it (designs, map, OBD, key, rides, routes, Siri…) there is the full unlock: a single payment, no subscription, valid on all your devices with the same Apple ID.</p></details><details><summary>How do I import a dash design?</summary><p>Download the .rsdash file on your iPhone, from the <a href="../../dashpacks/">designs page</a> or from whoever sent it, and in the app go to Settings → Dashboard style → Imported designs and tap Import…. To make your own, use Create… in the app or the <a href="../../editor/">editor on the web</a>.</p></details><details><summary>Can I use Waze or Google Maps on the dash?</summary><p>No. On iPhone the app can only draw its own picture with the phone locked, and that is done with the Apple map. You can paste a destination from Google Maps and it navigates it.</p></details><details><summary>The keyless key does not respond</summary><p>If the box answers but does not obey, type in the PKE settings the 6-character Bluetooth password you set when you bound the bike in the official app. Leave it empty if it already works.</p></details><details><summary>What data does it collect?</summary><p>Your rides and settings stay on your iPhone. There are no accounts or ads. Sending anonymous data is optional and never includes your location. It is all in the <a href="../privacy/">privacy policy</a>.</p></details><details><summary>Something does not work</summary><p>Settings → Anonymous data and problems → Report a problem, or write to <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a> with your bike and what happened.</p></details></div></div>
+  </section>
+</main>
+
+<footer class="pie"><div>
+  <div class="enlaces"><a href="../../en/">RideScreen</a><a href="../../en/guide/">Guide</a><a href="../../en/ios/">iPhone</a><a href="../../en/watch/">Watch</a><a href="../../dashpacks/">Designs</a><a href="../../editor/?lang=en">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Source code</a><a href="../../en/privacy/">Privacy</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div>
+  <p>RideScreen for iPhone is an independent app: it is not official and is not affiliated with any motorcycle maker. Apple, iPhone, App Store and Apple Maps are trademarks of Apple Inc. Use it responsibly: eyes always on the road.</p>
+</div></footer>
+
 </body>
 </html>

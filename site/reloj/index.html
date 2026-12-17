@@ -1,8 +1,14 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="p-reloj" data-modo="dia">
 <head>
 <link rel="canonical" href="https://ridescreen.app/reloj/">
 <meta charset="utf-8">
+<style>html,body{background:#62CF8E}html[data-modo=noche],html[data-modo=noche] body{background:#0E150D}</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+</script>
 <script>
 /* Spanish/Galician/Basque browsers stay on this Spanish watch guide; Catalan, Italian, Greek, Russian, German, French, Portuguese and Thai
    browsers go to their matching guide; other languages go to English. A saved language choice wins.
@@ -34,169 +40,66 @@
 <link rel="alternate" hreflang="fr" href="https://ridescreen.app/fr/watch/">
 <link rel="alternate" hreflang="pt" href="https://ridescreen.app/pt/watch/">
 <link rel="alternate" hreflang="th" href="https://ridescreen.app/th/watch/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<meta name="theme-color" content="#0E150D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
-<style>
-/* Same look as the phone guide (site/guia): forest green surfaces, brass accent, dark-first.
-   Watch faces are round images; install steps use small CSS "watch screens" instead of photos. */
-:root {
-  --bg: #161D18; --surface: #212B24; --surface-2: #2A362E; --fg: #EEF2EA; --muted: #A9B5A6;
-  --accent: #D1A955; --accent-ink: #18211A; --line: #34423A; --warn: #E9C46A; --screen: #000;
-  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
-  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-    --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; --warn: #8A5A00; color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-  --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; --warn: #8A5A00; color-scheme: light;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
-.wrap { max-width: 880px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 56px; }
-h1, h2, h3 { text-wrap: balance; margin: 0; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 6vw, 46px); line-height: 1.05; }
-h1 span { color: var(--accent); }
-.lede { color: var(--muted); max-width: 62ch; margin: 12px 0 0; font-size: 17px; }
-.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin-top: 44px; }
-section > .eyebrow { margin-top: 44px; display: block; }
-section > .eyebrow + h2 { margin-top: 4px; }
-p.sub { color: var(--muted); margin: 8px 0 0; max-width: 62ch; }
-a { color: var(--accent); }
-kbd { font-family: var(--body); font-weight: 700; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
-
-.hero { display: grid; grid-template-columns: 1fr 220px; gap: 24px; align-items: center; }
-.round { width: 100%; max-width: 220px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; display: block; justify-self: center; margin-inline: auto;
-         box-shadow: 0 0 0 7px #2b2b2b, 0 0 0 9px #555; background: #000; }
-
-.check { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
-.check ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.check li { position: relative; padding-left: 26px; min-width: 0; }
-.check li::before { content: "✓"; color: var(--accent); font-weight: 700; position: absolute; left: 0; top: 0; }
-
-.gallery { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
-.gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 12px 12px; text-align: center; }
-.gallery .round { max-width: 120px; box-shadow: 0 0 0 5px #2b2b2b, 0 0 0 6px #555; }
-.gallery figcaption { margin-top: 12px; font-size: 14px; }
-.gallery figcaption b { display: block; font-size: 15px; }
-.gallery figcaption span { color: var(--muted); }
-
-.steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 18px; counter-reset: s; }
-.step { counter-increment: s; display: grid; grid-template-columns: 1fr 200px; gap: 22px; align-items: center;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
-.step .txt { min-width: 0; }
-.step h3 { font-size: 19px; font-weight: 700; display: flex; gap: 12px; align-items: baseline; }
-.step h3::before { content: counter(s); font-family: var(--display); font-weight: 400; color: var(--accent-ink); background: var(--accent);
-                   min-width: 30px; height: 30px; border-radius: 15px; display: inline-grid; place-items: center; font-size: 15px; flex: none; transform: translateY(4px); }
-.step p { margin: 10px 0 0; }
-.note { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 14.5px; }
-.note.warn { border-left: 3px solid var(--warn); }
-.cta { display: inline-block; margin-top: 12px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 700; padding: 10px 16px; border-radius: 22px; }
-.cta:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-/* CSS watch screen for the install steps (always dark, like a real watch). */
-.mock { width: 180px; aspect-ratio: 1; border-radius: 50%; background: var(--screen); color: #EDEDED; justify-self: center;
-        box-shadow: 0 0 0 7px #2b2b2b, 0 0 0 9px #555; display: grid; align-content: center; justify-items: center; gap: 6px;
-        padding: 26px; text-align: center; font-size: 12.5px; line-height: 1.3; overflow: hidden; }
-.mock .t { font-size: 11px; color: #9a9a9a; text-transform: uppercase; letter-spacing: .08em; }
-.mock .row { width: 100%; background: #1f1f1f; border-radius: 14px; padding: 7px 10px; display: flex; justify-content: space-between; gap: 6px; align-items: center; }
-.mock .row.hi { outline: 2px solid #D1A955; }
-.mock .sw { width: 26px; height: 15px; border-radius: 8px; background: #D1A955; position: relative; flex: none; }
-.mock .sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #111; }
-.mock .big { font-size: 26px; font-weight: 700; letter-spacing: .06em; color: #fff; }
-.mock .tap { color: #D1A955; font-weight: 700; }
-.mock .btn { background: #D1A955; color: #111; border-radius: 16px; padding: 6px 14px; font-weight: 700; }
-.mock .bar { width: 100%; height: 6px; background: #333; border-radius: 3px; overflow: hidden; }
-.mock .bar i { display: block; height: 100%; width: 62%; background: #D1A955; }
-
-/* Controls */
-.pad { margin-top: 18px; display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center;
-       background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
-.pad .round { max-width: 230px; }
-.keys { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.keys li { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: baseline; min-width: 0; }
-.keys .k { font-weight: 700; text-align: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 2px 4px; }
-.two { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; min-width: 0; }
-.card h3 { font-size: 18px; }
-.card p, .card ul { margin: 10px 0 0; }
-.card ul { padding-left: 20px; }
-.card svg { display: block; margin: 4px auto 0; width: 120px; height: 120px; }
-.pages { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.pages figure { margin: 0; text-align: center; }
-.pages .round { max-width: 130px; box-shadow: 0 0 0 5px #2b2b2b, 0 0 0 6px #555; }
-.pages figcaption { margin-top: 10px; font-size: 14px; }
-.pages figcaption b { display: block; }
-.pages figcaption span { color: var(--muted); }
-
-.faq { margin-top: 16px; display: grid; gap: 10px; }
-.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
-.faq summary { cursor: pointer; font-weight: 700; }
-.faq summary small { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-.faq details p, .faq details ul { margin: 10px 0 0; }
-.faq ul { padding-left: 20px; }
-.foot { margin-top: 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
-
-@media (max-width: 680px) {
-  .hero, .step, .pad, .two { grid-template-columns: 1fr; }
-  .hero .round { max-width: 180px; }
-  .pages { grid-template-columns: repeat(2, 1fr); }
-}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../estilo.css?v=20261217">
+<link rel="stylesheet" href="../pagina.css?v=20261217">
 </head>
 <body>
-<div class="wrap">
-
-  <div class="hero">
-    <div>
-      <div class="eyebrow">RideScreen AA · app del reloj · <a href="../ca/rellotge/" lang="ca" data-lang="ca">Català</a> · <a href="../en/watch/" lang="en" data-lang="en">English</a> · <a href="../it/watch/" lang="it" data-lang="it">Italiano</a> · <a href="../el/watch/" lang="el" data-lang="el">Ελληνικά</a> · <a href="../ru/watch/" lang="ru" data-lang="ru">Русский</a> · <a href="../de/watch/" lang="de" data-lang="de">Deutsch</a> · <a href="../fr/watch/" lang="fr" data-lang="fr">Français</a> · <a href="../pt/watch/" lang="pt" data-lang="pt">Português</a> · <a href="../th/watch/" lang="th" data-lang="th">ไทย</a></div>
-      <h1>Tu moto <span>en la muñeca</span></h1>
-      <p class="lede">La app de Wear OS es opcional y va con la del móvil. Muestra la velocidad y la próxima maniobra, vibra antes de cada giro, te lleva hasta la moto aparcada y te deja manejar Android Auto en el cuadro sin tocar el móvil.</p>
-      <p class="sub">¿Aún no tienes la app en el móvil? Empieza por la <a href="../guia/">guía del móvil</a>.</p>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="entrada">
+  <div class="top">
+    <a class="marca" href="../"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+    <nav aria-label="Principal"><a href="../#apps">Android y iPhone</a><a href="../guia/">Guía</a><a href="../ios/">iPhone</a><a class="op" href="../dashpacks/">Diseños</a></nav>
+    <details class="idioma"><summary>Español</summary><div><a href="../ca/rellotge/" lang="ca" hreflang="ca" data-lang="ca">Català</a><a href="../en/watch/" lang="en" hreflang="en" data-lang="en">English</a><a href="../it/watch/" lang="it" hreflang="it" data-lang="it">Italiano</a><a href="../el/watch/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a><a href="../ru/watch/" lang="ru" hreflang="ru" data-lang="ru">Русский</a><a href="../de/watch/" lang="de" hreflang="de" data-lang="de">Deutsch</a><a href="../fr/watch/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../pt/watch/" lang="pt" hreflang="pt" data-lang="pt">Português</a><a href="../th/watch/" lang="th" hreflang="th" data-lang="th">ไทย</a></div></details>
+  </div>
+  <div class="cuerpo">
+    <div class="dicho">
+<h1>Tu moto <span>en la muñeca</span></h1>
+<p class="lede">La app de Wear OS es opcional y va con la del móvil. Muestra la velocidad y la próxima maniobra, vibra antes de cada giro, te lleva hasta la moto aparcada y te deja manejar Android Auto en el cuadro sin tocar el móvil.</p>
+<p class="sub">¿Aún no tienes la app en el móvil? Empieza por la <a href="../guia/">guía del móvil</a>.</p>
+<ul class="indice"><li><a href="#s2">Antes de empezar</a></li><li><a href="#s3">Instalar la app en el reloj</a></li><li><a href="#s4">Controlar Android Auto desde el reloj</a></li><li><a href="#s5">Las páginas de la app</a></li><li><a href="#s6">Actualizar el reloj</a></li><li><a href="#s7">Problemas habituales</a></li></ul>
     </div>
     <img class="round" src="r_viaje.png" alt="Reloj mostrando 123 km/h, 48,6 km, 52:10, máxima 123 y media 56, conectado al cuadro" width="300" height="300">
   </div>
+</header>
 
-  <section>
-    <span class="eyebrow">Qué hace</span>
-    <h2>Lo que verás en el reloj</h2>
-    <div class="gallery">
+<main class="pagina" id="contenido">
+  <section id="s1">
+    <div class="cab"><span class="eyebrow">Qué hace</span><h2>Lo que verás en el reloj</h2></div>
+    <div class="cont"><div class="gallery">
       <figure><img class="round" src="r_giro.png" alt="Próxima maniobra a 120 m y velocidad 47 km/h" loading="lazy" width="300" height="300"><figcaption><b>Próxima maniobra</b><span>y vibraciones antes de cada giro</span></figcaption></figure>
       <figure><img class="round" src="r_cruceta.png" alt="Cruceta con flechas, OK, atrás, inicio, micrófono y datos" loading="lazy" width="300" height="300"><figcaption><b>Cruceta</b><span>para manejar Android Auto</span></figcaption></figure>
       <figure><img class="round" src="r_brujula.png" alt="Brújula apuntando a la moto aparcada a 350 m" loading="lazy" width="300" height="300"><figcaption><b>Brújula a tu moto</b><span>al volver al aparcamiento</span></figcaption></figure>
       <figure><img class="round" src="r_tile.png" alt="Tarjeta EN RUTA con 12,4 km, 18 min y media 41" loading="lazy" width="300" height="300"><figcaption><b>Tarjeta y complicación</b><span>el viaje de un vistazo</span></figcaption></figure>
       <figure><img class="round" src="r_viajes.png" alt="Lista de viajes con kilómetros, tiempo y velocidades" loading="lazy" width="300" height="300"><figcaption><b>Tus viajes</b><span>con su mapa al tocarlos</span></figcaption></figure>
       <figure><img class="round" src="r_caida.png" alt="Alarma ¿Te has caído? con cuenta atrás y botón ESTOY BIEN" loading="lazy" width="300" height="300"><figcaption><b>Alarma de caída</b><span>experimental, si la activas</span></figcaption></figure>
-    </div>
+    </div></div>
   </section>
 
-  <div class="check">
-    <strong>Antes de empezar</strong>
-    <ul>
+  <section id="s2">
+    <div class="cab"><h2>Antes de empezar</h2></div>
+    <div class="cont"><div class="check"><ul>
       <li>Un reloj con <strong>Wear OS 3 o posterior</strong>: Galaxy Watch 4 y siguientes, Pixel Watch y otros. Los de Huawei, Amazfit o Garmin no usan Wear OS y no sirven.</li>
       <li>El reloj ya emparejado con tu móvil, y <strong>RideScreen AA 2.2 o posterior</strong> instalada en el móvil.</li>
       <li>El móvil y el reloj en <strong>la misma red Wi‑Fi</strong> (la de casa, por ejemplo). Solo hace falta para esta instalación.</li>
       <li>Unos 10–15 minutos. Se hace <strong>una sola vez</strong>: las siguientes versiones se instalan desde el móvil.</li>
-    </ul>
-  </div>
+    </ul></div></div>
+  </section>
 
-  <section>
-    <span class="eyebrow">Parte 1 · una sola vez</span>
-    <h2>Instalar la app en el reloj</h2>
-    <p class="sub">Los relojes no abren archivos APK como el móvil, así que esta primera vez se instala con una app del móvil que habla con el reloj por Wi‑Fi (depuración inalámbrica). Suena técnico, pero son unos cuantos toques.</p>
-    <ol class="steps">
+  <section id="s3">
+    <div class="cab"><span class="eyebrow">Parte 1 · una sola vez</span><h2>Instalar la app en el reloj</h2><p class="sub">Los relojes no abren archivos APK como el móvil, así que esta primera vez se instala con una app del móvil que habla con el reloj por Wi‑Fi (depuración inalámbrica). Suena técnico, pero son unos cuantos toques.</p></div>
+    <div class="cont"><ol class="steps">
       <li class="step">
         <div class="txt">
           <h3>Descarga el APK del reloj en el móvil</h3>
           <p>Toca el botón para descargar directamente el APK del reloj (el que termina en <strong>WearOS-reloj.apk</strong>). Déjalo en la carpeta Descargas.</p>
           <p>Instala también en el móvil una de estas apps de Play Store: <strong>Wear Installer 2</strong> o <strong>Bugjaeger</strong>.</p>
-          <a class="cta" href="https://github.com/mgb1982/ridescreen-aa/releases/download/v2.5/RideScreen-AA-v2.5-WearOS-reloj.apk" data-apk="watch">Descargar el APK del reloj<span class="apk-meta"></span></a>
+          <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="watch">Descargar el APK del reloj<span class="apk-meta"></span></a>
         </div>
         <div class="mock" aria-hidden="true"><span class="t">Assets</span><div class="row">RideScreen-AA-v2.5.apk</div><div class="row hi">…-WearOS-reloj.apk <span class="tap">⬇</span></div></div>
       </li>
@@ -241,21 +144,18 @@ kbd { font-family: var(--body); font-weight: 700; background: var(--surface-2); 
           <p>Abre RideScreen AA en el reloj y acepta la <strong>ubicación</strong> (para la brújula hacia tu moto) y las <strong>notificaciones</strong>.</p>
           <p>Ya puedes desactivar la depuración inalámbrica y la depuración ADB: no hacen falta para usarla ni para actualizarla.</p>
         </div>
-        <img class="round" src="r_reposo.png" alt="Reloj con RideScreen AA abierto, sin viaje en curso" loading="lazy" width="300" height="300" style="max-width:180px">
+        <img class="round" src="r_reposo.png" alt="Reloj con RideScreen AA abierto, sin viaje en curso" loading="lazy" width="300" height="300">
       </li>
-    </ol>
+    </ol></div>
   </section>
 
-  <section>
-    <span class="eyebrow">Parte 2</span>
-    <h2>Controlar Android Auto desde el reloj</h2>
-    <p class="sub">El cuadro de la Zontes no es táctil. Con el reloj manejas Android Auto como con el mando de un coche: una rueda para moverte por la pantalla y botones para elegir, volver o hablar con el Asistente.</p>
-
-    <div class="pad">
+  <section id="s4">
+    <div class="cab"><span class="eyebrow">Parte 2</span><h2>Controlar Android Auto desde el reloj</h2><p class="sub">El cuadro de la Zontes no es táctil. Con el reloj manejas Android Auto como con el mando de un coche: una rueda para moverte por la pantalla y botones para elegir, volver o hablar con el Asistente.</p></div>
+    <div class="cont"><div class="pad">
       <img class="round" src="r_cruceta.png" alt="Página de la cruceta del reloj" loading="lazy" width="300" height="300">
       <div>
-        <h3 style="font-size:18px">La cruceta (desliza a la segunda página)</h3>
-        <ul class="keys" style="margin-top:12px">
+        <h3>La cruceta (desliza a la segunda página)</h3>
+        <ul class="keys">
           <li><span class="k">▲ ▼</span><span><strong>Toque:</strong> gira la rueda de Android Auto, salta de un elemento a otro. <strong>Mantener:</strong> flecha arriba o abajo.</span></li>
           <li><span class="k">◀ ▶</span><span>Flechas izquierda y derecha: cambiar de columna o de pestaña.</span></li>
           <li><span class="k">OK</span><span>Elegir lo que está marcado.</span></li>
@@ -273,10 +173,10 @@ kbd { font-family: var(--body); font-weight: 700; background: var(--surface-2); 
         <svg viewBox="0 0 120 120" role="img" aria-label="Reloj con bisel giratorio y flechas de giro">
           <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="8" opacity=".35"/>
           <circle cx="60" cy="60" r="40" fill="#000"/>
-          <path d="M60 6 A54 54 0 0 1 112 52" fill="none" stroke="#D1A955" stroke-width="4" stroke-linecap="round"/>
-          <path d="M108 44 L112 54 L101 51" fill="none" stroke="#D1A955" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M60 114 A54 54 0 0 1 8 68" fill="none" stroke="#D1A955" stroke-width="4" stroke-linecap="round"/>
-          <path d="M12 76 L8 66 L19 69" fill="none" stroke="#D1A955" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 6 A54 54 0 0 1 112 52" fill="none" stroke="var(--glow)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M108 44 L112 54 L101 51" fill="none" stroke="var(--glow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 114 A54 54 0 0 1 8 68" fill="none" stroke="var(--glow)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M12 76 L8 66 L19 69" fill="none" stroke="var(--glow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <h3>Con bisel giratorio o corona</h3>
         <p>Galaxy Watch Classic, Pixel Watch y relojes con corona que gira.</p>
@@ -289,11 +189,11 @@ kbd { font-family: var(--body); font-weight: 700; background: var(--surface-2); 
       <div class="card">
         <svg viewBox="0 0 120 120" role="img" aria-label="Reloj sin bisel con las flechas arriba y abajo en la pantalla">
           <circle cx="60" cy="60" r="50" fill="#000" stroke="currentColor" stroke-width="3" opacity=".9"/>
-          <circle cx="60" cy="32" r="13" fill="none" stroke="#D1A955" stroke-width="3"/>
-          <path d="M54 35 L60 27 L66 35 Z" fill="#D1A955"/>
-          <circle cx="60" cy="88" r="13" fill="none" stroke="#D1A955" stroke-width="3"/>
-          <path d="M54 85 L60 93 L66 85 Z" fill="#D1A955"/>
-          <circle cx="60" cy="60" r="11" fill="#2A362E"/>
+          <circle cx="60" cy="32" r="13" fill="none" stroke="var(--glow)" stroke-width="3"/>
+          <path d="M54 35 L60 27 L66 35 Z" fill="var(--glow)"/>
+          <circle cx="60" cy="88" r="13" fill="none" stroke="var(--glow)" stroke-width="3"/>
+          <path d="M54 85 L60 93 L66 85 Z" fill="var(--glow)"/>
+          <circle cx="60" cy="60" r="11" fill="#2B332E"/>
           <text x="60" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#EDEDED" font-family="Archivo, sans-serif">OK</text>
         </svg>
         <h3>Sin bisel</h3>
@@ -304,14 +204,12 @@ kbd { font-family: var(--body); font-weight: 700; background: var(--surface-2); 
           <li>En los Galaxy Watch con <strong>bisel táctil</strong>, puedes activarlo en los ajustes del reloj y deslizar el dedo por el borde de la pantalla como si fuera el bisel.</li>
         </ul>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <section>
-    <span class="eyebrow">Parte 3</span>
-    <h2>Las páginas de la app</h2>
-    <p class="sub">Desliza a izquierda y derecha. Los puntos de abajo indican en qué página estás.</p>
-    <div class="pages">
+  <section id="s5">
+    <div class="cab"><span class="eyebrow">Parte 3</span><h2>Las páginas de la app</h2><p class="sub">Desliza a izquierda y derecha. Los puntos de abajo indican en qué página estás.</p></div>
+    <div class="cont"><div class="pages">
       <figure><img class="round" src="r_viaje.png" alt="Página del viaje" loading="lazy" width="300" height="300"><figcaption><b>1 · Viaje</b><span>velocidad, km, tiempo, máxima y media</span></figcaption></figure>
       <figure><img class="round" src="r_cruceta.png" alt="Página de la cruceta" loading="lazy" width="300" height="300"><figcaption><b>2 · Cruceta</b><span>para manejar Android Auto</span></figcaption></figure>
       <figure><img class="round" src="r_info.png" alt="Página de información" loading="lazy" width="300" height="300"><figcaption><b>3 · Información</b><span>hora, rumbo, altitud, batería del móvil, volumen y el botón 🔒 Bloquear</span></figcaption></figure>
@@ -332,13 +230,12 @@ kbd { font-family: var(--body); font-weight: 700; background: var(--surface-2); 
         <p>En la página <strong>Información</strong>, el botón <strong>🔒 Bloquear</strong> bloquea la moto desde el reloj: toca <strong>dos veces</strong> (la segunda confirma). Solo bloquea, y la app lo rechaza si la moto se mueve. Necesitas tener la llave configurada en el móvil.</p>
         <p>Durante el viaje, el reloj mide tu <strong>pulso</strong> sin parar, incluso con la pantalla apagada, si le das el permiso de pulso. Sale en los dashboards y en el vídeo del viaje.</p>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <section>
-    <span class="eyebrow">Parte 4</span>
-    <h2>Actualizar el reloj</h2>
-    <ol class="steps" style="counter-reset: s 0">
+  <section id="s6">
+    <div class="cab"><span class="eyebrow">Parte 4</span><h2>Actualizar el reloj</h2></div>
+    <div class="cont"><ol class="steps" style="counter-reset: s 0">
       <li class="step">
         <div class="txt">
           <h3>Desde el móvil, sin ordenador</h3>
@@ -348,13 +245,12 @@ kbd { font-family: var(--body); font-weight: 700; background: var(--surface-2); 
         </div>
         <div class="mock" aria-hidden="true"><span class="t">Actualizar</span><span>Instalada: 2.2<br>Nueva: 2.3</span><span class="btn">Instalar</span></div>
       </li>
-    </ol>
+    </ol></div>
   </section>
 
-  <section>
-    <span class="eyebrow">Si algo falla</span>
-    <h2>Problemas habituales</h2>
-    <div class="faq">
+  <section id="s7">
+    <div class="cab"><span class="eyebrow">Si algo falla</span><h2>Problemas habituales</h2></div>
+    <div class="cont"><div class="faq">
       <details>
         <summary>El reloj no muestra dirección IP<small>Al activar la depuración inalámbrica</small></summary>
         <ul>
@@ -392,11 +288,14 @@ kbd { font-family: var(--body); font-weight: 700; background: var(--surface-2); 
         <summary>Nada de lo anterior<small>Cómo pedir ayuda</small></summary>
         <p>En el móvil toca <strong>❓ Ayuda → Compartir registros</strong> y mándalo al grupo diciendo el modelo de reloj y de móvil.</p>
       </details>
-    </div>
+    </div></div>
   </section>
+</main>
 
-  <p class="foot">RideScreen AA es gratuita y de código abierto, basada en OpenCfMoto de Alexandru (zanderp). No es una app oficial de Zontes ni de Google. Las pantallas son ilustrativas: los nombres exactos de los ajustes pueden variar según tu reloj. · <a href="../guia/">Guía del móvil</a></p>
-</div>
+<footer class="pie"><div>
+  <div class="enlaces"><a href="../">RideScreen</a><a href="../guia/">Guía</a><a href="../ios/">iPhone</a><a href="../reloj/">Reloj</a><a href="../dashpacks/">Diseños</a><a href="../editor/">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Código fuente</a><a href="../privacidad/">Privacidad</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div>
+  <p>RideScreen AA es gratuita y de código abierto, basada en OpenCfMoto de Alexandru (zanderp). No es una app oficial de Zontes ni de Google. Las pantallas son ilustrativas: los nombres exactos de los ajustes pueden variar según tu reloj. · <a href="../guia/">Guía del móvil</a></p>
+</div></footer>
 <script>
 /* Direct APK download: point [data-apk] links at the latest release's APK (phone or watch) and show version + size.
    Without JS, or if the GitHub API fails, they keep pointing at the release page. */

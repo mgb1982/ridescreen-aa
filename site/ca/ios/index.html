@@ -1,7 +1,13 @@
 <!doctype html>
-<html lang="ca">
+<html lang="ca" class="p-ios" data-modo="dia">
 <head>
 <meta charset="utf-8">
+<style>html,body{background:#C9D4F2}html[data-modo=noche],html[data-modo=noche] body{background:#070D22}</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+</script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RideScreen per a iPhone · Mapa i dades al quadre de la teva moto</title>
@@ -11,164 +17,73 @@
 <link rel="icon" href="../../img/icon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.png" type="image/png"><link rel="apple-touch-icon" href="../../img/icon.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ridescreen.app/ca/ios/"><meta property="og:title" content="RideScreen per a iPhone"><meta property="og:description" content="El mapa i les dades de la teva moto al seu quadre, amb l'iPhone bloquejat.">
 <meta property="og:image" content="https://ridescreen.app/img/og-ios-ca.jpg"><meta property="og:locale" content="ca_ES">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#161D18">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"RideScreen","operatingSystem":"iOS 16+","softwareVersion":"1.3","applicationCategory":"NavigationApplication","description":"RideScreen per a iPhone dibuixa el mapa, la navegació i les dades de la teva moto al seu quadre, també amb l'iPhone bloquejat. Gratis a l'App Store, amb un desbloqueig únic. Novetats de la 1.3: connecta també amb la 368G, la 350 i les QJ, els colors de la teva moto, dissenys importats i millor navegació.","url":"https://ridescreen.app/ca/ios/","downloadUrl":"https://apps.apple.com/app/id6837837867","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["es","ca","en"]}</script>
+<meta name="theme-color" content="#070D22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
-<style>
-/* Same palette and type as the guides (the app's own): forest green surfaces, brass accent. */
-:root {
-  --bg: #161D18; --surface: #212B24; --surface-2: #2A362E; --fg: #EEF2EA; --muted: #A9B5A6;
-  --accent: #D1A955; --accent-ink: #18211A; --line: #34423A;
-  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
-  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-    --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-  --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; color-scheme: light;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
-a { color: var(--accent); }
-img { max-width: 100%; height: auto; display: block; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 18px; }
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6.4vw, 62px); line-height: 1.02; letter-spacing: -.01em; }
-h1 span, h2 span { color: var(--accent); }
-h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 36px); line-height: 1.08; }
-h3 { font-size: 19px; font-weight: 700; }
-.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-.muted { color: var(--muted); }
-
-/* top bar */
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 700; font-size: 18px; white-space: nowrap; flex-shrink: 0; }
-.brand img { width: 34px; height: 34px; border-radius: 50%; }
-.top nav { margin-left: auto; display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: flex-end; }
-.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
-.top nav a:hover { color: var(--fg); }
-
-/* hero */
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-block: 28px 56px; }
-.hero .lede { color: var(--muted); font-size: 19px; margin: 18px 0 26px; max-width: 54ch; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn.ghost { border: 2px solid var(--line); color: var(--fg); }
-.btn:hover { filter: brightness(1.06); }
-.facts { margin-top: 18px; font-size: 14px; color: var(--muted); }
-.facts.alt { margin-top: 6px; }
-.facts.alt a { color: var(--muted); text-decoration: underline; }
-.hero-media { position: relative; justify-self: center; width: min(360px, 100%); }
-.hero-media .video { border-radius: 26px; border: 3px solid var(--line); aspect-ratio: 9 / 16; object-fit: cover; width: 100%; }
-.hero-media .phone { position: absolute; width: 46%; left: -18%; bottom: -6%; border-radius: 20px; border: 3px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
-.badge { position: absolute; right: -10px; top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-
-/* sections */
-section { padding-block: 56px; border-top: 1px solid var(--line); }
-section > .eyebrow { display: block; margin-bottom: 6px; }
-.sub { color: var(--muted); max-width: 62ch; margin: 12px 0 0; }
-
-.bikes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
-.chip.main { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-.card .ic { font-size: 28px; line-height: 1; }
-.card h3 { margin-top: 12px; }
-.card p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
-.card .tag { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
-
-.shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-top: 26px; }
-.shots figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; }
-.shots img { border-radius: 18px; border: 2px solid var(--line); }
-.shots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
-
-.duo { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; margin-top: 26px; align-items: center; }
-.duo .dash img { border-radius: 18px; border: 2px solid var(--line); }
-.duo .watch { display: flex; gap: 16px; justify-content: center; }
-.duo .watch img { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 0 6px #2b2b2b, 0 0 0 8px #555; }
-.caption { margin-top: 10px; color: var(--muted); font-size: 15px; text-align: center; }
-
-.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; padding: 0; list-style: none; }
-.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 20px 70px; position: relative; }
-.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--display); display: grid; place-items: center; }
-
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
-summary { cursor: pointer; font-weight: 700; }
-details p { margin: 10px 0 2px; color: var(--muted); }
-
-footer { border-top: 1px solid var(--line); padding-block: 34px 48px; color: var(--muted); font-size: 14px; }
-footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
-footer a { color: var(--fg); }
-
-@media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; gap: 34px; }
-  .hero-media { width: min(300px, 78%); margin-left: 14%; }
-  .duo { grid-template-columns: 1fr; }
-  .top nav { gap: 12px; }
-  .top nav .opt { display: none; }
-}
-.top nav a:has(.flag) { display: inline-flex; align-items: center; }
-.flag { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); display: block; }
-.top nav a:has(.flag):hover .flag { box-shadow: 0 0 0 2px var(--accent); }
-.thanks { margin: 6px 0 0 1.2em; padding: 0; color: var(--muted); columns: 2 220px; }
-.thanks li { margin: 2px 0; break-inside: avoid; }
-
-.ios-note{display:block;margin:0 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-decoration:none;color:var(--fg);font-weight:600;font-size:15px}.ios-note b{color:var(--accent)}
-
-.ios-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:28px 56px}
-.ios-hero h1{font-size:clamp(30px,5vw,50px)}
-.ios-hero .lede{color:var(--muted);font-size:19px;margin:18px 0 26px;max-width:54ch}
-.appstore{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid #6a6a6a;border-radius:14px;padding:10px 22px 10px 16px;text-decoration:none}
-.appstore svg{width:30px;height:30px;fill:#fff}.appstore small{display:block;font-size:12px;line-height:1.1;letter-spacing:.02em}.appstore b{display:block;font-size:23px;line-height:1.1;font-weight:600}
-.shots figure{flex:0 0 230px}
-.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}.cmp th,.cmp td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}.cmp th{background:var(--surface-2)}
-.ios-note{display:block;margin:0 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-decoration:none;color:var(--fg);font-weight:600;font-size:15px}.ios-note b{color:var(--accent)}
-.hero-media .phone-ios{width:min(300px,100%);border-radius:30px;border:3px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
-@media(max-width:820px){.ios-hero{grid-template-columns:1fr;gap:34px}.shots figure{flex:0 0 200px}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=20261217">
+<link rel="stylesheet" href="../../pagina.css?v=20261217">
 </head>
 <body>
-<div class="wrap">
-  <header class="top"><a class="brand" href="../"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
-    <nav><a href="#novedades" class="opt">Novetats</a><a href="#funciones" class="opt">Funcions</a><a href="#compat" class="opt">Compatibilitat</a><a href="#empezar" class="opt">Com començar</a><a href="../">Android</a><a href="../../ios/" lang="es" hreflang="es" data-lang="es">Castellano</a><a href="../../en/ios/" lang="en" hreflang="en" data-lang="en">English</a></nav>
-  </header>
-  <div class="ios-hero">
-    <div>
-      <div class="eyebrow">Per a iPhone · iOS 16 o superior</div>
-      <h1>El mapa i les dades de la teva moto al seu quadre, <span>amb l'iPhone bloquejat</span></h1>
-      <p class="lede">RideScreen per a iPhone dibuixa el mapa, la navegació, la velocitat i les dades del motor a la pantalla de la teva moto, i ho continua fent amb el mòbil a la butxaca. Ara també connecta amb la 368G, la 350 i les QJ. Colors de la teva moto, dissenys importats, carrils i benzineres a la navegació, avisos de radars, app per a l'Apple Watch, viatges amb rècords i molt més.</p>
-      <div class="cta">
-        <a class="store-badge" href="https://apps.apple.com/app/id6837837867"><img src="../../img/appstore-badge-ca.svg" alt="Descarrega-la a l'App Store" width="152" height="48"></a>
-        <a class="btn ghost" href="#empezar">Com començar</a>
-      </div>
-      <p class="facts">Gratis: prova de compatibilitat amb la teva moto · desbloqueig complet amb un únic pagament de 4,99 €, sense subscripció · sense anuncis</p>
-    </div>
-    <div class="hero-media"><img class="phone-ios" src="../../img/ios/ca-01.webp" alt="El mapa i les teves dades, al quadre de la teva moto" width="540" height="1174"></div>
+<a class="salto" href="#contenido">Vés al contingut</a>
+<header class="entrada">
+  <div class="top">
+    <a class="marca" href="../../ca/"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+    <nav aria-label="Principal"><a href="../../ca/#apps">Android i iPhone</a><a href="../../ca/guia/">Guia</a><a href="../../ca/rellotge/">Rellotge</a><a class="op" href="../../dashpacks/">Dissenys</a></nav>
+    <details class="idioma"><summary>Català</summary><div><a href="../../ios/" lang="es" hreflang="es" data-lang="es">Español</a><a href="../../en/ios/" lang="en" hreflang="en" data-lang="en">English</a></div></details>
   </div>
-  <section id="capturas"><span class="eyebrow">Captures</span><h2>Així es veu</h2><div class="shots"><figure><img src="../../img/ios/ca-01.webp" alt="El mapa i les teves dades, al quadre de la teva moto" width="540" height="1174" loading="lazy"><figcaption>El mapa i les teves dades, al quadre de la teva moto</figcaption></figure><figure><img src="../../img/ios/ca-02.webp" alt="Posa-la amb els colors de la teva moto" width="540" height="1174" loading="lazy"><figcaption>Posa-la amb els colors de la teva moto</figcaption></figure><figure><img src="../../img/ios/ca-03.webp" alt="Dissenys de quadre: importa o crea el teu" width="540" height="1174" loading="lazy"><figcaption>Dissenys de quadre: importa o crea el teu</figcaption></figure><figure><img src="../../img/ios/ca-04.webp" alt="Carrils, trànsit i benzineres a la teva ruta" width="540" height="1174" loading="lazy"><figcaption>Carrils, trànsit i benzineres a la teva ruta</figcaption></figure><figure><img src="../../img/ios/ca-05.webp" alt="Mapa satèl·lit i cada radar amb la seva icona" width="540" height="1174" loading="lazy"><figcaption>Mapa satèl·lit i cada radar amb la seva icona</figcaption></figure></div></section>
-  <section id="novedades"><span class="eyebrow">Novetats de la 1.3</span><h2>La teva moto, <span>amb els seus colors</span></h2><p class="sub">La versió 1.3 estrena l'Inici, et deixa posar a l'app els colors de la teva moto, importa dissenys de quadre i millora la navegació.</p>
-  <div class="card" style="border-color:var(--accent);margin-top:26px"><span class="tag">Novetat 1.3</span><h3>Ara també connecta amb la 368G, la 350 i les QJ</h3><p>Els quadres que abans no connectaven ja funcionen: la connexió està corregida i la imatge arriba a la 368G, a la 350 i a les QJ. També connecta amb més quadres, fins i tot amb les dades mòbils activades.</p></div>
-  <div class="shots"><figure><img src="../../img/ios/ca-app-home.webp" alt="El nou Inici" width="390" height="844" loading="lazy"><figcaption>El nou Inici</figcaption></figure><figure><img src="../../img/ios/ca-app-colores.webp" alt="Colors de l'app" width="390" height="844" loading="lazy"><figcaption>Colors de l'app</figcaption></figure></div>
+  <div class="cuerpo">
+    <div class="dicho">
+<h1>El mapa i les dades de la teva moto al seu quadre, <span>amb l'iPhone bloquejat</span></h1>
+<p class="lede">RideScreen per a iPhone dibuixa el mapa, la navegació, la velocitat i les dades del motor a la pantalla de la teva moto, i ho continua fent amb el mòbil a la butxaca. Ara també connecta amb la 368G, la 350 i les QJ.</p>
+<div class="cta"><a class="insignia" href="https://apps.apple.com/app/id6837837867"><img src="../../img/appstore-badge-ca.svg" width="162" height="54" alt="Descarrega-la a l&#x27;App Store"></a><a class="btn borde" href="#empezar">Com començar</a></div>
+<p class="facts">Gratis: prova de compatibilitat amb la teva moto · desbloqueig complet amb un únic pagament de 4,99 €, sense subscripció · sense anuncis</p>
+    </div>
+    <div class="asoma"><img src="../../img/ios/ca-app-home.webp" alt="Pantalla d&#x27;inici de RideScreen a l&#x27;iPhone, amb la vista del quadre" width="390" height="844"></div>
+  </div>
+</header>
+
+<main class="pagina" id="contenido">
+  <section id="capturas">
+    <div class="cab"><span class="eyebrow">Captures</span><h2>Així es veu</h2></div>
+    <div class="cont"><div class="shots" tabindex="0"><figure><img src="../../img/ios/ca-01.webp" alt="El mapa i les teves dades, al quadre de la teva moto" width="540" height="1174" loading="lazy"></figure><figure><img src="../../img/ios/ca-02.webp" alt="Posa-la amb els colors de la teva moto" width="540" height="1174" loading="lazy"></figure><figure><img src="../../img/ios/ca-03.webp" alt="Dissenys de quadre: importa o crea el teu" width="540" height="1174" loading="lazy"></figure><figure><img src="../../img/ios/ca-04.webp" alt="Carrils, trànsit i benzineres a la teva ruta" width="540" height="1174" loading="lazy"></figure><figure><img src="../../img/ios/ca-05.webp" alt="Mapa satèl·lit i cada radar amb la seva icona" width="540" height="1174" loading="lazy"></figure></div></div>
+  </section>
+  <section id="novedades">
+    <div class="cab"><span class="eyebrow">Novetats de la 1.3</span><h2>La teva moto, <span>amb els seus colors</span></h2><p class="sub">La versió 1.3 estrena l'Inici, et deixa posar a l'app els colors de la teva moto, importa dissenys de quadre i millora la navegació.</p></div>
+    <div class="cont"><div class="novedad"><h3>Ara també connecta amb la 368G, la 350 i les QJ</h3><p>Els quadres que abans no connectaven ja funcionen: la connexió està corregida i la imatge arriba a la 368G, a la 350 i a les QJ. També connecta amb més quadres, fins i tot amb les dades mòbils activades.</p></div>
+  <div class="shots" tabindex="0"><figure><img src="../../img/ios/ca-app-home.webp" alt="El nou Inici" width="390" height="844" loading="lazy"><figcaption>El nou Inici</figcaption></figure><figure><img src="../../img/ios/ca-app-colores.webp" alt="Colors de l'app" width="390" height="844" loading="lazy"><figcaption>Colors de l'app</figcaption></figure></div>
   <div class="duo"><div class="dash"><img src="../../img/ios/appcolour-sheet.webp" alt="Dissenys del quadre amb els detalls en llima i en plata" width="1600" height="555" loading="lazy"><p class="caption">Els mateixos dissenys amb els detalls en llima i en plata, de nit i de dia</p></div><div><h3>Els colors de la teva moto</h3><p class="muted">A Ajustos → Colors de l'app, gratis per a tothom, tria entre sis combinacions (verd mat i or, negre i vermell, blau nit i plata, gris ciment i taronja, negre i llima, burdeus i or) o barreja les teves: cinc colors de carrosseria i cinc de detalls. Amb «Usa també al quadre», els dissenys de sèrie prenen el color dels detalls (inclòs a RideScreen complet).</p></div></div>
-  <div class="duo"><div class="dash"><img src="../../img/ios/pack-mapa-night.webp" alt="Disseny importat amb el mapa en una finestra" width="800" height="416" loading="lazy"><p class="caption">Un disseny importat amb el mapa a la seva finestra</p></div><div><h3>Dissenys importats i editor</h3><p class="muted">A Ajustos → Estil del quadre → Dissenys importats (o des d'Inici, amb el botó Estil), prem Importa… per obrir un disseny .rsdash de la pàgina de dissenys (avui, set dissenys) o d'un fitxer que t'hagin passat. També pots crear o editar el teu amb l'editor de l'app i compartir-lo. Un disseny pot portar el mapa dins d'una finestra, i els dials segueixen l'escala de la teva moto.</p><p><a href="../../dashpacks/">Dissenys per descarregar</a> · <a href="../../editor/">Editor al web</a></p></div></div>
-  <div class="grid"><div class="card"><div class="ic">🏠</div><h3>Inici nou</h3><p>Capçalera amb el color de l'app, el nom de la teva moto i el seu estat; el quadre en una targeta gran amb els botons Estil i Vista del quadre; els números del dia; dreceres a Clau, Aparcar i Grava viatge, i un botó Connecta. Moto i Ajustos són ara llistes ordenades i l'app pregunta abans d'esborrar res.</p></div><div class="card"><div class="ic">🧭</div><h3>Navegació més completa</h3><p>Carrils als encreuaments, maniobra més gran a prop de rotondes i sortides, zoom que segueix la teva velocitat, hora d'arribada amb el color del trànsit i un avís al mòbil quan apareix una ruta més ràpida. Per a moto: evitar autopistes, autovies o peatges, o triar carreteres amb corbes.</p></div><div class="card"><div class="ic">⛽</div><h3>Benzineres a la teva ruta</h3><p>Les que tens al davant, amb el preu de la 95 o la 98 (només a Espanya), i una parada a la que triïs.</p></div><div class="card"><div class="ic">🛰️</div><h3>Mapa per satèl·lit i radars</h3><p>Vista per satèl·lit per al mapa del quadre (Ajustos → Tema del quadre → Mapa del quadre) i una icona diferent per a cada tipus de radar: fix, de tram i de semàfor.</p></div><div class="card"><div class="ic">⌚</div><h3>Apple Watch sense gravar</h3><p>Mostra la teva velocitat mentre RideScreen és oberta a l'iPhone, sense haver de gravar un viatge.</p></div><div class="card"><div class="ic">🌍</div><h3>18 idiomes</h3><p>Tota l'app en espanyol, català, anglès, italià, tailandès, alemany, francès, portuguès, neerlandès, polonès, txec, hongarès, romanès, búlgar, grec, rus, turc i coreà.</p></div></div></section>
-  <section id="funciones"><span class="eyebrow">Funcions</span><h2>Tot el que fa <span>al teu iPhone</span></h2><div class="grid"><div class="card"><div class="ic">🗺️</div><h3>Mapa amb el mòbil bloquejat</h3><p>Dibuixa el mapa d'Apple, en vista normal o per satèl·lit, la teva posició, el destí i la propera maniobra, i continua enviant-lo al quadre amb l'iPhone a la butxaca.</p></div><div class="card"><div class="ic">📸</div><h3>Radars i límit de velocitat</h3><p>Avisos de radars fixos, de tram i de semàfor, cadascun amb la seva icona, amb la teva velocitat mitjana als trams, i el límit de la via sempre a la vista. Els avisos de radars no estan disponibles a França, Alemanya i Suïssa.</p></div><div class="card"><div class="ic">🚦</div><h3>Navegació amb trànsit</h3><p>Rutes amb trànsit real, rutes alternatives, talls i obres, carrils als encreuaments, hora d'arribada amb el color del trànsit, opcions per a moto i benzineres amb preu a Espanya. Casa, feina i cerca mentre escrius.</p></div><div class="card"><div class="ic">⌚</div><h3>Apple Watch</h3><p>Velocitat, també sense gravar un viatge, gir següent, fletxa cap a la moto aparcada i «Estic bé» si salta l'alarma de caiguda.</p></div><div class="card"><div class="ic">📹</div><h3>Càmera de la moto</h3><p>Passa a Fotos, per la Wi‑Fi de la moto, els vídeos de la càmera que porten alguns models.</p></div><div class="card"><div class="ic">📐</div><h3>Quadres amples</h3><p>El mapa ocupa tota la pantalla en quadres amples com els de la 368G i la 703T, i també funciona en motos que fan servir una altra xarxa Wi‑Fi.</p></div><div class="card"><div class="ic">🎛️</div><h3>Deu dissenys del quadre</h3><p>Mapa, net, LED, analògic, VFD, minimal, cockpit, Pit, Classic i Focus, en dia, nit o automàtic, amb marges ajustables. I pots importar dissenys que et passin o crear els teus amb l'editor.</p></div><div class="card"><div class="ic">🖼️</div><h3>La teva foto de fons</h3><p>Posa una foto teva darrere de les dades, amb el vel que prefereixis, i veges el resultat abans de sortir.</p></div><div class="card"><div class="ic">📍</div><h3>Viatges i rècords</h3><p>Grava les teves rutes amb el GPS, amb mapa de calor, rècords, trofeus i resums de la setmana i de l'any.</p></div><div class="card"><div class="ic">🧭</div><h3>Rutes i GPX</h3><p>Planifica una ruta, importa o exporta GPX i rep avisos per veu i de semàfors.</p></div><div class="card"><div class="ic">⚙️</div><h3>Dades del motor (OBD)</h3><p>Amb un adaptador ELM327 per Bluetooth o Wi‑Fi: revolucions, temperatura i voltatge al quadre.</p></div><div class="card"><div class="ic">🔑</div><h3>Clau sense contacte</h3><p>Bloqueja, desbloqueja i obre el seient i el dipòsit des del mòbil. Escaneja el QR d'informació de la moto per configurar-ho.</p></div><div class="card"><div class="ic">🎬</div><h3>Vídeo del viatge</h3><p>Un clip teu amb la ruta, la velocitat i l'hora a sobre, en diversos estils.</p></div><div class="card"><div class="ic">🔔</div><h3>Widgets i Siri</h3><p>Controla la moto des de la pantalla d'inici o amb la veu, i rep avisos de manteniment, bateria i caigudes.</p></div></div></section>
-  <section id="compat"><span class="eyebrow">Compatibilitat</span><h2>Funciona amb <span>la meva moto</span>?</h2><p class="sub">Necessites una moto amb quadre TFT que mostri un <b>codi QR</b> per connectar el mòbil (MotoPlay / EasyConnect). L'app es prova cada dia en una Zontes 125X i també funciona a la Zontes 368M (quadre JCDZ34). Si el teu mostra aquest QR, prova-la: l'app et diu si és compatible. Des de la 1.3 també connecta amb la 368G, la 350 i les QJ, el quadre de les quals abans no connectava.</p></section>
-  <section id="android"><span class="eyebrow">Android o iPhone</span><h2>Dues apps, <span>una per sistema</span></h2><table class='cmp'><thead><tr><th></th><th>RideScreen AA (Android)</th><th>RideScreen (iPhone)</th></tr></thead><tbody><tr><td>Què fa</td><td>Posa Android Auto sense fils al quadre: Google Maps, Waze, música i l'Assistent.</td><td>Dibuixa la seva pròpia imatge al quadre: mapa d'Apple, navegació i dades de la moto.</td></tr><tr><td>Altres apps al quadre</td><td>Sí, les d'Android Auto.</td><td>No. Només el que és seu, per limitacions d'iOS.</td></tr><tr><td>Preu</td><td>Gratis, de codi obert.</td><td>Gratis, amb un desbloqueig únic a l'App Store.</td></tr></tbody></table><p class="muted" style="margin-top:14px">Tens Android? <a href="../">RideScreen AA</a> és una altra app, gratuïta i de codi obert.</p></section>
-  <section id="empezar"><span class="eyebrow">Primers passos</span><h2>A punt en <span>cinc minuts</span></h2><ol class="steps"><li><h3>Descarrega-la</h3><p>Instal·la RideScreen des de l'App Store i obre l'app. Accepta els permisos de Bluetooth, xarxa local i càmera.</p></li><li><h3>Emparella el quadre</h3><p>Prem Connecta i escaneja el QR que mostra el quadre. Després prem «Uneix-te a la Wi‑Fi del quadre» i accepta l'avís d'iOS (una sola vegada).</p></li><li><h3>Connecta</h3><p>Prem Connecta. La imatge apareix al quadre, i l'app grava el viatge mentrestant. Després connecta sola.</p></li><li><h3>Opcional: la clau</h3><p>Als ajustos del PKE, escaneja el QR d'informació de la moto. Si la caixa no respon, afegeix la contrasenya Bluetooth de l'app oficial.</p></li></ol></section>
-  <section id="faq"><span class="eyebrow">Preguntes</span><h2>Preguntes <span>freqüents</span></h2><details><summary>Quant costa?</summary><p>L'app és gratuïta per una cosa: comprovar que serveix amb la teva moto. Emparella, connecta i el quadre mostra «La teva moto és compatible» amb la velocitat i l'hora. Per fer-la servir de debò (dissenys, mapa, OBD, clau, viatges, rutes, Siri…) hi ha el desbloqueig complet: un únic pagament, sense subscripció, vàlid a tots els teus dispositius amb el mateix Apple ID.</p></details><details><summary>Com importo un disseny de quadre?</summary><p>Descarrega el fitxer .rsdash a l'iPhone, de la <a href="../../dashpacks/">pàgina de dissenys</a> o de qui te l'enviï, i a l'app ves a Ajustos → Estil del quadre → Dissenys importats i prem Importa…. Si en vols fer un de propi, fes servir Crea… a l'app o l'<a href="../../editor/">editor al web</a>.</p></details><details><summary>Puc fer servir Waze o Google Maps al quadre?</summary><p>No. A l'iPhone l'app només pot dibuixar la seva pròpia imatge amb el mòbil bloquejat, i això es fa amb el mapa d'Apple. Pots enganxar un destí de Google Maps i el navega ella.</p></details><details><summary>La clau sense contacte no respon</summary><p>Si la caixa contesta però no obeeix, escriu als ajustos del PKE la contrasenya Bluetooth de 6 caràcters que vas posar en vincular la moto a l'app oficial. Deixa-la buida si ja et funciona.</p></details><details><summary>Quines dades recull?</summary><p>Els viatges i ajustos es queden al teu iPhone. No hi ha comptes ni anuncis. L'enviament de dades anònimes és opcional i mai inclou la teva ubicació. Tot és a la <a href="../../privacidad/">política de privadesa</a>.</p></details><details><summary>Alguna cosa no funciona</summary><p>Ajustos → Dades anònimes i problemes → Informar d'un problema, o escriu a <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a> explicant la teva moto i què ha passat.</p></details></section>
-</div>
-<footer><div class="wrap"><div class="links"><a href="../">Inici</a><a href="../guia/">Guia de RideScreen AA</a><a href="../../privacidad/">Privadesa (en castellà)</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div><p>RideScreen per a iPhone és una app independent: no és oficial ni està afiliada amb cap fabricant de motos. Apple, iPhone, App Store i Apple Maps són marques d'Apple Inc. Fes-la servir amb responsabilitat: la vista, sempre a la carretera.</p></div></footer>
+  <div class="duo"><div class="dash"><img src="../../img/ios/pack-mapa-night.webp" alt="Disseny importat amb el mapa en una finestra" width="800" height="416" loading="lazy"><p class="caption">Un disseny importat amb el mapa a la seva finestra</p></div><div><h3>Dissenys importats i editor</h3><p class="muted">A Ajustos → Estil del quadre → Dissenys importats (o des d'Inici, amb el botó Estil), prem Importa… per obrir un disseny .rsdash de la pàgina de dissenys (avui, 41) o d'un fitxer que t'hagin passat. També pots crear o editar el teu amb l'editor de l'app i compartir-lo. Un disseny pot portar el mapa dins d'una finestra, i els dials segueixen l'escala de la teva moto.</p><p><a href="../../dashpacks/">Dissenys per descarregar</a> · <a href="../../editor/">Editor al web</a></p></div></div>
+  <div class="grid"><div class="card"><h3>Inici nou</h3><p>Capçalera amb el color de l'app, el nom de la teva moto i el seu estat; el quadre en una targeta gran amb els botons Estil i Vista del quadre; els números del dia; dreceres a Clau, Aparcar i Grava viatge, i un botó Connecta. Moto i Ajustos són ara llistes ordenades i l'app pregunta abans d'esborrar res.</p></div><div class="card"><h3>Navegació més completa</h3><p>Carrils als encreuaments, maniobra més gran a prop de rotondes i sortides, zoom que segueix la teva velocitat, hora d'arribada amb el color del trànsit i un avís al mòbil quan apareix una ruta més ràpida. Per a moto: evitar autopistes, autovies o peatges, o triar carreteres amb corbes.</p></div><div class="card"><h3>Benzineres a la teva ruta</h3><p>Les que tens al davant, amb el preu de la 95 o la 98 (només a Espanya), i una parada a la que triïs.</p></div><div class="card"><h3>Mapa per satèl·lit i radars</h3><p>Vista per satèl·lit per al mapa del quadre (Ajustos → Tema del quadre → Mapa del quadre) i una icona diferent per a cada tipus de radar: fix, de tram i de semàfor.</p></div><div class="card"><h3>Apple Watch sense gravar</h3><p>Mostra la teva velocitat mentre RideScreen és oberta a l'iPhone, sense haver de gravar un viatge.</p></div><div class="card"><h3>18 idiomes</h3><p>Tota l'app en espanyol, català, anglès, italià, tailandès, alemany, francès, portuguès, neerlandès, polonès, txec, hongarès, romanès, búlgar, grec, rus, turc i coreà.</p></div></div></div>
+  </section>
+  <section id="funciones">
+    <div class="cab"><span class="eyebrow">Funcions</span><h2>Tot el que fa <span>al teu iPhone</span></h2></div>
+    <div class="cont"><div class="grid"><div class="card"><h3>Mapa amb el mòbil bloquejat</h3><p>Dibuixa el mapa d'Apple, en vista normal o per satèl·lit, la teva posició, el destí i la propera maniobra, i continua enviant-lo al quadre amb l'iPhone a la butxaca.</p></div><div class="card"><h3>Radars i límit de velocitat</h3><p>Avisos de radars fixos, de tram i de semàfor, cadascun amb la seva icona, amb la teva velocitat mitjana als trams, i el límit de la via sempre a la vista. Els avisos de radars no estan disponibles a França, Alemanya i Suïssa.</p></div><div class="card"><h3>Navegació amb trànsit</h3><p>Rutes amb trànsit real, rutes alternatives, talls i obres, carrils als encreuaments, hora d'arribada amb el color del trànsit, opcions per a moto i benzineres amb preu a Espanya. Casa, feina i cerca mentre escrius.</p></div><div class="card"><h3>Apple Watch</h3><p>Velocitat, també sense gravar un viatge, gir següent, fletxa cap a la moto aparcada i «Estic bé» si salta l'alarma de caiguda.</p></div><div class="card"><h3>Càmera de la moto</h3><p>Passa a Fotos, per la Wi‑Fi de la moto, els vídeos de la càmera que porten alguns models.</p></div><div class="card"><h3>Quadres amples</h3><p>El mapa ocupa tota la pantalla en quadres amples com els de la 368G i la 703T, i també funciona en motos que fan servir una altra xarxa Wi‑Fi.</p></div><div class="card"><h3>Quinze dissenys del quadre</h3><p>Mig mapa, mapa complet, net, de sèrie, Pit, Classic, Focus, Sport, Racing, Touring, LED, analògic, VFD, mínim i cabina, en dia, nit o automàtic, amb marges ajustables. I pots importar dissenys que et passin o crear els teus amb l'editor.</p></div><div class="card"><h3>La teva foto de fons</h3><p>Posa una foto teva darrere de les dades, amb el vel que prefereixis, i veges el resultat abans de sortir.</p></div><div class="card"><h3>Viatges i rècords</h3><p>Grava les teves rutes amb el GPS, amb mapa de calor, rècords, trofeus i resums de la setmana i de l'any.</p></div><div class="card"><h3>Rutes i GPX</h3><p>Planifica una ruta, importa o exporta GPX i rep avisos per veu i de semàfors.</p></div><div class="card"><h3>Dades del motor (OBD)</h3><p>Amb un adaptador ELM327 per Bluetooth o Wi‑Fi: revolucions, temperatura i voltatge al quadre.</p></div><div class="card"><h3>Clau sense contacte</h3><p>Bloqueja, desbloqueja i obre el seient i el dipòsit des del mòbil. Escaneja el QR d'informació de la moto per configurar-ho.</p></div><div class="card"><h3>Vídeo del viatge</h3><p>Un clip teu amb la ruta, la velocitat i l'hora a sobre, en diversos estils.</p></div><div class="card"><h3>Widgets i Siri</h3><p>Controla la moto des de la pantalla d'inici o amb la veu, i rep avisos de manteniment, bateria i caigudes.</p></div></div></div>
+  </section>
+  <section id="compat">
+    <div class="cab"><span class="eyebrow">Compatibilitat</span><h2>Funciona amb <span>la meva moto</span>?</h2></div>
+    <div class="cont"><p class="sub">Necessites una moto amb quadre TFT que mostri un <b>codi QR</b> per connectar el mòbil (MotoPlay / EasyConnect). L'app es prova cada dia en una Zontes 125X i també funciona a la Zontes 368M (quadre JCDZ34). Si el teu mostra aquest QR, prova-la: l'app et diu si és compatible. Des de la 1.3 també connecta amb la 368G, la 350 i les QJ, el quadre de les quals abans no connectava.</p></div>
+  </section>
+  <section id="android">
+    <div class="cab"><span class="eyebrow">Android o iPhone</span><h2>Dues apps, <span>una per sistema</span></h2></div>
+    <div class="cont"><table class="cmp"><thead><tr><th></th><th>RideScreen AA (Android)</th><th>RideScreen (iPhone)</th></tr></thead><tbody><tr><td>Què fa</td><td data-app="RideScreen AA (Android)">Posa Android Auto sense fils al quadre: Google Maps, Waze, música i l'Assistent.</td><td data-app="RideScreen (iPhone)">Dibuixa la seva pròpia imatge al quadre: mapa d'Apple, navegació i dades de la moto.</td></tr><tr><td>Altres apps al quadre</td><td data-app="RideScreen AA (Android)">Sí, les d'Android Auto.</td><td data-app="RideScreen (iPhone)">No. Només el que és seu, per limitacions d'iOS.</td></tr><tr><td>Preu</td><td data-app="RideScreen AA (Android)">Gratis, de codi obert.</td><td data-app="RideScreen (iPhone)">Gratis, amb un desbloqueig únic a l'App Store.</td></tr></tbody></table><p class="muted">Tens Android? <a href="../">RideScreen AA</a> és una altra app, gratuïta i de codi obert.</p></div>
+  </section>
+  <section id="empezar">
+    <div class="cab"><span class="eyebrow">Primers passos</span><h2>A punt en <span>cinc minuts</span></h2></div>
+    <div class="cont"><ol class="steps"><li><h3>Descarrega-la</h3><p>Instal·la RideScreen des de l'App Store i obre l'app. Accepta els permisos de Bluetooth, xarxa local i càmera.</p></li><li><h3>Emparella el quadre</h3><p>Prem Connecta i escaneja el QR que mostra el quadre. Després prem «Uneix-te a la Wi‑Fi del quadre» i accepta l'avís d'iOS (una sola vegada).</p></li><li><h3>Connecta</h3><p>Prem Connecta. La imatge apareix al quadre, i l'app grava el viatge mentrestant. Després connecta sola.</p></li><li><h3>Opcional: la clau</h3><p>Als ajustos del PKE, escaneja el QR d'informació de la moto. Si la caixa no respon, afegeix la contrasenya Bluetooth de l'app oficial.</p></li></ol></div>
+  </section>
+  <section id="faq">
+    <div class="cab"><span class="eyebrow">Preguntes</span><h2>Preguntes <span>freqüents</span></h2></div>
+    <div class="cont"><div class="faq"><details><summary>Quant costa?</summary><p>L'app és gratuïta per una cosa: comprovar que serveix amb la teva moto. Emparella, connecta i el quadre mostra «La teva moto és compatible» amb la velocitat i l'hora. Per fer-la servir de debò (dissenys, mapa, OBD, clau, viatges, rutes, Siri…) hi ha el desbloqueig complet: un únic pagament, sense subscripció, vàlid a tots els teus dispositius amb el mateix Apple ID.</p></details><details><summary>Com importo un disseny de quadre?</summary><p>Descarrega el fitxer .rsdash a l'iPhone, de la <a href="../../dashpacks/">pàgina de dissenys</a> o de qui te l'enviï, i a l'app ves a Ajustos → Estil del quadre → Dissenys importats i prem Importa…. Si en vols fer un de propi, fes servir Crea… a l'app o l'<a href="../../editor/">editor al web</a>.</p></details><details><summary>Puc fer servir Waze o Google Maps al quadre?</summary><p>No. A l'iPhone l'app només pot dibuixar la seva pròpia imatge amb el mòbil bloquejat, i això es fa amb el mapa d'Apple. Pots enganxar un destí de Google Maps i el navega ella.</p></details><details><summary>La clau sense contacte no respon</summary><p>Si la caixa contesta però no obeeix, escriu als ajustos del PKE la contrasenya Bluetooth de 6 caràcters que vas posar en vincular la moto a l'app oficial. Deixa-la buida si ja et funciona.</p></details><details><summary>Quines dades recull?</summary><p>Els viatges i ajustos es queden al teu iPhone. No hi ha comptes ni anuncis. L'enviament de dades anònimes és opcional i mai inclou la teva ubicació. Tot és a la <a href="../../privacidad/">política de privadesa</a>.</p></details><details><summary>Alguna cosa no funciona</summary><p>Ajustos → Dades anònimes i problemes → Informar d'un problema, o escriu a <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a> explicant la teva moto i què ha passat.</p></details></div></div>
+  </section>
+</main>
+
+<footer class="pie"><div>
+  <div class="enlaces"><a href="../../ca/">RideScreen</a><a href="../../ca/guia/">Guia</a><a href="../../ca/ios/">iPhone</a><a href="../../ca/rellotge/">Rellotge</a><a href="../../dashpacks/">Dissenys</a><a href="../../editor/?lang=ca">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Codi font</a><a href="../../privacidad/">Privadesa</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div>
+  <p>RideScreen per a iPhone és una app independent: no és oficial ni està afiliada amb cap fabricant de motos. Apple, iPhone, App Store i Apple Maps són marques d'Apple Inc. Fes-la servir amb responsabilitat: la vista, sempre a la carretera.</p>
+</div></footer>
+
 </body>
 </html>

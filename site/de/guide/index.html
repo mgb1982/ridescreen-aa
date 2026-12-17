@@ -1,7 +1,13 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="p-guia" data-modo="dia">
 <head>
 <meta charset="utf-8">
+<style>html,body{background:#F4C21F}html[data-modo=noche],html[data-modo=noche] body{background:#16130A}</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+</script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,112 +24,54 @@
 <link rel="alternate" hreflang="fr" href="https://ridescreen.app/fr/guide/">
 <link rel="alternate" hreflang="pt" href="https://ridescreen.app/pt/guide/">
 <link rel="alternate" hreflang="th" href="https://ridescreen.app/th/guide/">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icon.png">
+<meta name="theme-color" content="#16130A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap">
-<style>
-/* Layout: one reading column; each step is text + phone screenshot side by side, stacked on phones.
-   Palette from the app itself: forest green surfaces, brass/gold accent. Dark-first. */
-:root {
-  --bg: #161D18;
-  --surface: #212B24;
-  --surface-2: #2A362E;
-  --fg: #EEF2EA;
-  --muted: #A9B5A6;
-  --accent: #D1A955;
-  --accent-ink: #18211A;
-  --line: #34423A;
-  --warn: #E9C46A;
-  --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
-  --body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-    --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; --warn: #8A5A00; color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #F4F2EC; --surface: #FFFFFF; --surface-2: #EDEAE1; --fg: #18211A; --muted: #5C665D;
-  --accent: #8F6A1E; --accent-ink: #FFFFFF; --line: #DCD7CB; --warn: #8A5A00; color-scheme: light;
-}
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
-.wrap { max-width: 880px; margin: 0 auto; padding-inline: 18px; padding-block: 28px 56px; }
-h1, h2, h3 { text-wrap: balance; margin: 0; }
-h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 6vw, 46px); line-height: 1.05; }
-h1 span { color: var(--accent); }
-.lede { color: var(--muted); max-width: 62ch; margin: 12px 0 0; font-size: 17px; }
-.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin-top: 44px; }
-section > .eyebrow { margin-top: 44px; display: block; }
-section > .eyebrow + h2 { margin-top: 4px; }
-
-.check { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
-.check ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.check li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; min-width: 0; }
-.check li::before { content: "✓"; color: var(--accent); font-weight: 700; }
-
-.steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 18px; counter-reset: s; }
-.step { counter-increment: s; display: grid; grid-template-columns: 1fr 230px; gap: 22px; align-items: start;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
-.step .txt { min-width: 0; }
-.step h3 { font-size: 19px; font-weight: 700; display: flex; gap: 12px; align-items: baseline; }
-.step h3::before { content: counter(s); font-family: var(--display); font-weight: 400; color: var(--accent-ink); background: var(--accent);
-                   min-width: 30px; height: 30px; border-radius: 15px; display: inline-grid; place-items: center; font-size: 15px; flex: none; transform: translateY(4px); }
-.step p { margin: 10px 0 0; }
-.step img { width: 100%; max-width: 230px; border-radius: 22px; border: 1px solid var(--line); display: block; justify-self: center; }
-.note { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 14.5px; }
-.note.warn { border-left: 3px solid var(--warn); }
-kbd { font-family: var(--body); font-weight: 700; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
-a { color: var(--accent); }
-.cta { display: inline-block; margin-top: 12px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 700;
-       padding: 10px 16px; border-radius: 22px; }
-.cta:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-.faq { margin-top: 16px; display: grid; gap: 10px; }
-.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
-.faq summary { cursor: pointer; font-weight: 700; }
-.faq summary small { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-.faq details p, .faq details ul { margin: 10px 0 0; }
-.faq ul { padding-left: 20px; }
-.foot { margin-top: 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
-
-@media (max-width: 640px) {
-  .step { grid-template-columns: 1fr; }
-  .step img { max-width: 260px; }
-}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../../estilo.css?v=20261217">
+<link rel="stylesheet" href="../../pagina.css?v=20261217">
 </head>
 <body>
+<a class="salto" href="#contenido">Zum Inhalt springen</a>
+<header class="entrada">
+  <div class="top">
+    <a class="marca" href="../../de/"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+    <nav aria-label="Hauptnavigation"><a href="../../de/#apps">Android und iPhone</a><a href="../../en/ios/">iPhone</a><a href="../../de/watch/">Uhr</a><a class="op" href="../../dashpacks/">Designs</a></nav>
+    <details class="idioma"><summary>Deutsch</summary><div><a href="../../guia/" lang="es" hreflang="es" data-lang="es">Español</a><a href="../../ca/guia/" lang="ca" hreflang="ca" data-lang="ca">Català</a><a href="../../en/guide/" lang="en" hreflang="en" data-lang="en">English</a><a href="../../it/guide/" lang="it" hreflang="it" data-lang="it">Italiano</a><a href="../../el/guide/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a><a href="../../ru/guide/" lang="ru" hreflang="ru" data-lang="ru">Русский</a><a href="../../fr/guide/" lang="fr" hreflang="fr" data-lang="fr">Français</a><a href="../../pt/guide/" lang="pt" hreflang="pt" data-lang="pt">Português</a><a href="../../th/guide/" lang="th" hreflang="th" data-lang="th">ไทย</a></div></details>
+  </div>
+  <div class="cuerpo">
+    <div class="dicho">
+<h1>Installieren und verbinden <span>in 10 Minuten</span></h1>
+<p class="lede">Android Auto im Display deiner Zontes, Schritt für Schritt. Beim ersten Mal dauert es ein paar Minuten; danach reicht ein Tippen, oder nicht einmal das.</p>
+<p class="lede">Hast du eine Wear-OS-Uhr? Mach danach mit der <a href="../watch/">Anleitung für die Uhr</a> weiter.</p>
+<ul class="indice"><li><a href="#s1">Bevor du anfängst</a></li><li><a href="#s2">App installieren</a></li><li><a href="#s3">Android Auto einrichten</a></li><li><a href="#s4">Mit dem Motorrad koppeln</a></li><li><a href="#s5">Was die App sagt und was zu tun ist</a></li></ul>
+    </div>
+    <div class="asoma"><img src="g9_listo.png" alt="RideScreen verbunden, mit Android Auto im Display" width="824" height="1829"></div>
+  </div>
+</header>
 
-
-<div class="wrap">
-  <div class="eyebrow">RideScreen AA · Handy-App · <a href="../../guia/" lang="es" data-lang="es">Español</a> · <a href="../../ca/guia/" lang="ca" data-lang="ca">Català</a> · <a href="../../en/guide/" lang="en" data-lang="en">English</a> · <a href="../../it/guide/" lang="it" data-lang="it">Italiano</a> · <a href="../../el/guide/" lang="el" data-lang="el">Ελληνικά</a> · <a href="../../ru/guide/" lang="ru" data-lang="ru">Русский</a> · <a href="../../fr/guide/" lang="fr" data-lang="fr">Français</a> · <a href="../../pt/guide/" lang="pt" data-lang="pt">Português</a> · <a href="../../th/guide/" lang="th" data-lang="th">ไทย</a></div>
-  <h1>Installieren und verbinden <span>in 10 Minuten</span></h1>
-  <p class="lede">Android Auto im Display deiner Zontes, Schritt für Schritt. Beim ersten Mal dauert es ein paar Minuten; danach reicht ein Tippen, oder nicht einmal das.</p>
-  <p class="lede" style="font-size:15px;margin-top:6px">Hast du eine Wear-OS-Uhr? Mach danach mit der <a href="../watch/">Anleitung für die Uhr</a> weiter.</p>
-
-  <div class="check">
-    <strong>Bevor du anfängst</strong>
-    <ul>
+<main class="pagina" id="contenido">
+  <section id="s1">
+    <div class="cab"><h2>Bevor du anfängst</h2></div>
+    <div class="cont"><div class="check"><ul>
       <li>Ein Handy mit Android 10 oder neuer, 64 Bit (fast jedes aus den letzten 5 Jahren).</li>
       <li>Android Auto installiert und aktuell aus dem Play Store. Öffne es einmal und akzeptiere die Bedingungen.</li>
       <li>WLAN des Handys eingeschaltet. Du musst mit keinem Netz verbunden sein.</li>
       <li><span>Wenn du die offizielle App des Motorrads hast (Zontes / EasyConnection / Carbit), schließe sie: Einstellungen → Apps → diese App → <kbd>Beenden erzwingen</kbd>.</span></li>
       <li>Das Motorrad eingeschaltet und abgestellt, für die erste Kopplung.</li>
-    </ul>
-  </div>
+    </ul></div></div>
+  </section>
 
-  <section>
-    <span class="eyebrow">Teil 1</span>
-    <h2>App installieren</h2>
-    <ol class="steps">
+  <section id="s2">
+    <div class="cab"><span class="eyebrow">Teil 1</span><h2>App installieren</h2></div>
+    <div class="cont"><ol class="steps">
       <li class="step">
         <div class="txt">
           <h3>Die Handy-APK herunterladen</h3>
           <p>Tippe auf den Button: Die neueste Version wird direkt heruntergeladen (<strong>RideScreen-AA-v2.5.apk</strong> oder die aktuelle).</p>
-          <a class="cta" href="https://github.com/mgb1982/ridescreen-aa/releases/download/v2.5/RideScreen-AA-v2.5.apk" data-apk="phone">APK herunterladen<span class="apk-meta"></span></a>
+          <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">APK herunterladen<span class="apk-meta"></span></a>
           <p>Lieber GitHub? Tippe auf der <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">Seite der neuesten Version</a> unter <strong>Assets</strong> auf die APK, die mit <strong>RideScreen-AA-v</strong> beginnt.</p>
           <div class="note warn">Lade nicht die mit <strong>WearOS-reloj</strong> markierte herunter: Sie ist für die Uhr, und auf dem Handy heißt es, das Paket sei ungültig.</div>
         </div>
@@ -154,13 +102,12 @@ a { color: var(--accent); }
         </div>
         <img src="g4_permisos.png" alt="Berechtigungsbildschirm von RideScreen mit dem Button Alle Berechtigungen erteilt" loading="lazy">
       </li>
-    </ol>
+    </ol></div>
   </section>
 
-  <section>
-    <span class="eyebrow">Teil 2</span>
-    <h2>Android Auto einrichten</h2>
-    <ol class="steps" style="counter-reset: s 4">
+  <section id="s3">
+    <div class="cab"><span class="eyebrow">Teil 2</span><h2>Android Auto einrichten</h2></div>
+    <div class="cont"><ol class="steps" style="counter-reset: s 4">
       <li class="step">
         <div class="txt">
           <h3>Entwicklermodus einschalten</h3>
@@ -177,13 +124,12 @@ a { color: var(--accent); }
         </div>
         <img src="g6_aa_servidor.png" alt="Menü von Android Auto mit hervorgehobenem Server für Infotainmentsystem starten" loading="lazy">
       </li>
-    </ol>
+    </ol></div>
   </section>
 
-  <section>
-    <span class="eyebrow">Teil 3</span>
-    <h2>Mit dem Motorrad koppeln</h2>
-    <ol class="steps" style="counter-reset: s 6">
+  <section id="s4">
+    <div class="cab"><span class="eyebrow">Teil 3</span><h2>Mit dem Motorrad koppeln</h2></div>
+    <div class="cont"><ol class="steps" style="counter-reset: s 6">
       <li class="step">
         <div class="txt">
           <h3>Den QR-Code im Display scannen</h3>
@@ -210,13 +156,12 @@ a { color: var(--accent); }
         </div>
         <img src="g9_listo.png" alt="RideScreen verbunden, mit Android Auto im Display" loading="lazy">
       </li>
-    </ol>
+    </ol></div>
   </section>
 
-  <section>
-    <span class="eyebrow">Wenn etwas schiefgeht</span>
-    <h2>Was die App sagt und was zu tun ist</h2>
-    <div class="faq">
+  <section id="s5">
+    <div class="cab"><span class="eyebrow">Wenn etwas schiefgeht</span><h2>Was die App sagt und was zu tun ist</h2></div>
+    <div class="cont"><div class="faq">
       <details>
         <summary>„App nicht installiert“ / „Paket scheint ungültig zu sein“<small>Beim Installieren der APK</small></summary>
         <ul>
@@ -277,12 +222,14 @@ a { color: var(--accent); }
         <summary>Nichts davon<small>So bekommst du Hilfe</small></summary>
         <p>Tippe in RideScreen direkt nach dem Fehler auf <strong>❓ Hilfe → Protokolle teilen</strong> und schick es an die Gruppe, mit deinem Motorrad und Handy. Die Protokolle enthalten keine Passwörter oder Seriennummern.</p>
       </details>
-    </div>
+    </div></div>
   </section>
+</main>
 
-  <p class="foot">RideScreen AA ist kostenlos und Open Source, basiert auf OpenCfMoto von Alexandru (zanderp). Es ist keine offizielle Zontes-App. Die Screenshots sind Beispiele: Die genauen Texte können auf deinem Handy abweichen.</p>
-</div>
-
+<footer class="pie"><div>
+  <div class="enlaces"><a href="../../de/">RideScreen</a><a href="../../de/guide/">Anleitung</a><a href="../../en/ios/">iPhone</a><a href="../../de/watch/">Uhr</a><a href="../../dashpacks/">Designs</a><a href="../../editor/?lang=en">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Quellcode</a><a href="../../en/privacy/">Datenschutz</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div>
+  <p>RideScreen AA ist kostenlos und Open Source, basiert auf OpenCfMoto von Alexandru (zanderp). Es ist keine offizielle Zontes-App. Die Screenshots sind Beispiele: Die genauen Texte können auf deinem Handy abweichen.</p>
+</div></footer>
 <script>
 /* Direct APK download: point [data-apk] links at the latest release's APK (phone or watch) and show version + size.
    Without JS, or if the GitHub API fails, they keep pointing at the release page. */
