@@ -88,8 +88,8 @@
   "t_android": "Baixat. Obre'l des de la notificació de baixada amb RideScreen AA.",
   "t_ios": "Baixat. Obre'l a Fitxers i tria RideScreen a Comparteix.",
   "t_pc": "Baixat. Passa'l al mòbil i obre'l amb RideScreen.",
-  "labels": "Labels",
-  "labels_label": "Language of the labels on the dash"
+  "labels": "Rètols",
+  "labels_label": "Idioma dels rètols del quadre"
  },
  "en": {
   "title": "Designs for your dash · RideScreen",
@@ -180,8 +180,8 @@
   "t_android": "Scaricato. Aprilo dalla notifica del download con RideScreen AA.",
   "t_ios": "Scaricato. Aprilo in File e scegli RideScreen in Condividi.",
   "t_pc": "Scaricato. Passalo al telefono e aprilo con RideScreen.",
-  "labels": "Labels",
-  "labels_label": "Language of the labels on the dash"
+  "labels": "Scritte",
+  "labels_label": "Lingua delle scritte sul display"
  },
  "el": {
   "title": "Dashboards για την οθόνη σου · RideScreen",
@@ -226,8 +226,8 @@
   "t_android": "Κατέβηκε. Άνοιξέ το από την ειδοποίηση λήψης με το RideScreen AA.",
   "t_ios": "Κατέβηκε. Άνοιξέ το στα Αρχεία και διάλεξε RideScreen στο Κοινή χρήση.",
   "t_pc": "Κατέβηκε. Πέρασέ το στο κινητό και άνοιξέ το με το RideScreen.",
-  "labels": "Labels",
-  "labels_label": "Language of the labels on the dash"
+  "labels": "Ετικέτες",
+  "labels_label": "Γλώσσα των ετικετών της οθόνης"
  },
  "ru": {
   "title": "Дашборды для твоего дисплея · RideScreen",
@@ -272,8 +272,8 @@
   "t_android": "Скачано. Открой из уведомления о загрузке через RideScreen AA.",
   "t_ios": "Скачано. Открой в «Файлах» и выбери RideScreen в меню «Поделиться».",
   "t_pc": "Скачано. Перекинь на телефон и открой через RideScreen.",
-  "labels": "Labels",
-  "labels_label": "Language of the labels on the dash"
+  "labels": "Надписи",
+  "labels_label": "Язык надписей на дисплее"
  },
  "de": {
   "title": "Designs für dein Display · RideScreen",
@@ -318,8 +318,8 @@
   "t_android": "Heruntergeladen. Öffne es über die Download-Benachrichtigung mit RideScreen AA.",
   "t_ios": "Heruntergeladen. Öffne es in Dateien und wähl RideScreen unter Teilen.",
   "t_pc": "Heruntergeladen. Schieb es aufs Handy und öffne es mit RideScreen.",
-  "labels": "Labels",
-  "labels_label": "Language of the labels on the dash"
+  "labels": "Texte",
+  "labels_label": "Sprache der Texte im Display"
  },
  "fr": {
   "title": "Designs pour ton tableau de bord · RideScreen",
@@ -364,8 +364,8 @@
   "t_android": "Téléchargé. Ouvre-le depuis la notification de téléchargement avec RideScreen AA.",
   "t_ios": "Téléchargé. Ouvre-le dans Fichiers et choisis RideScreen dans Partager.",
   "t_pc": "Téléchargé. Passe-le sur le téléphone et ouvre-le avec RideScreen.",
-  "labels": "Labels",
-  "labels_label": "Language of the labels on the dash"
+  "labels": "Textes",
+  "labels_label": "Langue des textes du tableau de bord"
  },
  "pt": {
   "title": "Designs para o painel da tua mota · RideScreen",
@@ -410,8 +410,8 @@
   "t_android": "Descarregado. Abre-o a partir da notificação de transferência com o RideScreen AA.",
   "t_ios": "Descarregado. Abre-o em Ficheiros e escolhe o RideScreen em Partilhar.",
   "t_pc": "Descarregado. Passa-o para o telemóvel e abre-o com o RideScreen.",
-  "labels": "Labels",
-  "labels_label": "Language of the labels on the dash"
+  "labels": "Rótulos",
+  "labels_label": "Idioma dos rótulos do painel"
  },
  "th": {
   "title": "แดชบอร์ดสำหรับหน้าปัดของคุณ · RideScreen",
@@ -456,7 +456,7 @@
   "t_android": "ดาวน์โหลดแล้ว เปิดจากการแจ้งเตือนการดาวน์โหลดด้วย RideScreen AA",
   "t_ios": "ดาวน์โหลดแล้ว เปิดในแอปไฟล์ แล้วเลือก RideScreen ในเมนูแชร์",
   "t_pc": "ดาวน์โหลดแล้ว ย้ายไปไว้ในมือถือ แล้วเปิดด้วย RideScreen",
-  "labels": "Labels",
-  "labels_label": "Language of the labels on the dash"
+  "labels": "ข้อความ",
+  "labels_label": "ภาษาของข้อความบนหน้าปัด"
  }
 }

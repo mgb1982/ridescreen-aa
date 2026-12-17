@@ -94,3 +94,10 @@ dialog .body h2{font-size:clamp(32px,3.4vw,52px)}
   .actions .btn{flex:1 1 100%;justify-content:center}
   .body{padding:18px 18px 20px}
 }
+
+/* mando de rótulos en móviles estrechos: cabe en una fila con el de día y noche */
+@media (max-width:400px){
+  .rot span{padding:0 2px 0 8px;font-size:14px}
+  .filters .modo button{padding:0 8px}
+}
+@media (max-width:345px){.rot span{display:none}}
