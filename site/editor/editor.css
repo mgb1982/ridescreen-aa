@@ -1,5 +1,6 @@
 @font-face { font-family: archivo_black; src: url(fonts/archivo_black.ttf); }
-@font-face { font-family: archivo_extrabold; src: url(fonts/archivo_extrabold.ttf); }
+/* Archivo has no Greek, Cyrillic or Thai: those fall back to the system sans, in bold. */
+@font-face { font-family: archivo_extrabold; src: url(fonts/archivo_extrabold.ttf); font-weight: 800; }
 @font-face { font-family: archivo_semibold; src: url(fonts/archivo_semibold.ttf); }
 @font-face { font-family: archivo_medium; src: url(fonts/archivo_medium.ttf); }
 @font-face { font-family: archivo_regular; src: url(fonts/archivo_regular.ttf); }
@@ -21,16 +22,16 @@ button { font: inherit; color: var(--text); background: var(--surface-high); bor
 button:disabled { opacity: .4; cursor: default; }
 button.icon { min-width: 40px; font-size: 18px; padding: 6px 10px; }
 button.small { font-size: 13px; padding: 5px 10px; }
-button.primary { background: var(--accent); color: #1b1005; font-family: archivo_extrabold; }
+button.primary { background: var(--accent); color: #1b1005; font-family: archivo_extrabold, system-ui, sans-serif; font-weight: 800; }
 button.danger { background: #4a2420; }
 input, select { font: inherit; color: var(--text); background: var(--surface-high); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-width: 0; }
 input[type=color] { padding: 0; width: 44px; height: 34px; border-radius: 8px; }
 input[type=range] { accent-color: var(--accent); }
 .top { display: flex; align-items: center; gap: 8px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--surface); position: sticky; top: 0; z-index: 5; }
-.name { flex: 1; font-family: archivo_extrabold; font-size: 17px; background: transparent; border: 0; padding: 6px 4px; }
+.name { flex: 1; font-family: archivo_extrabold, system-ui, sans-serif; font-weight: 800; font-size: 17px; background: transparent; border: 0; padding: 6px 4px; }
 .seg { display: flex; background: var(--surface-high); border-radius: 10px; padding: 2px; }
 .seg button { background: transparent; padding: 6px 12px; border-radius: 8px; }
-.seg button.on { background: var(--accent); color: #1b1005; font-family: archivo_extrabold; }
+.seg button.on { background: var(--accent); color: #1b1005; font-family: archivo_extrabold, system-ui, sans-serif; font-weight: 800; }
 .layout { flex: 1; display: flex; flex-direction: column; }
 .stage { padding: 10px 12px 0; position: sticky; top: 52px; z-index: 4; background: var(--bg); }
 .canvas-wrap { background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 18px #0008; }
@@ -42,9 +43,9 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; }
 .panel { flex: 1; padding: 0 12px 90px; }
 .tabs { display: flex; gap: 4px; position: sticky; top: 0; background: var(--bg); padding: 6px 0; }
 .tabs button { flex: 1; background: var(--surface); font-size: 14px; }
-.tabs button.on { background: var(--surface-high); box-shadow: inset 0 -2px 0 var(--accent); font-family: archivo_extrabold; }
+.tabs button.on { background: var(--surface-high); box-shadow: inset 0 -2px 0 var(--accent); font-family: archivo_extrabold, system-ui, sans-serif; font-weight: 800; }
 .tab-body { padding-top: 8px; }
-h3 { font: 12px archivo_extrabold, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); margin: 14px 0 6px; }
+h3 { font: 800 12px archivo_extrabold, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); margin: 14px 0 6px; }
 .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
 .chips button { background: var(--surface); border: 1px solid var(--line); padding: 10px 6px; font-size: 13px; }
 .layers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
