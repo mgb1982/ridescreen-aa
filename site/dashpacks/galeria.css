@@ -28,6 +28,8 @@
 .chip[aria-pressed=true]{background:var(--fg);color:#101411;box-shadow:none}
 .count{color:var(--muted);font-size:15.5px;margin:0 auto 0 10px}
 .filters .modo{--ink:var(--fg);--flood:#101411}
+.filters .rot{align-items:center}
+.rot span{padding:0 6px 0 12px;font-weight:700;font-size:15px;color:var(--muted)}
 
 .grid{background:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:20px;padding-bottom:20px;scroll-margin-top:90px}
 .pack,dialog{--flood:var(--nf);--ink:var(--ni);background:var(--flood);color:var(--ink);transition:background-color .35s,color .35s}
@@ -86,6 +88,8 @@ dialog .body h2{font-size:clamp(32px,3.4vw,52px)}
   .chip{padding:0 12px;min-height:44px;font-size:14.5px}
   .chip[data-filter=ios],.count{display:none}
   .filters .modo{margin-left:auto}
+  .filters .rot{margin-left:0;order:1}.filters #modo{order:2}
+  .filters::after{content:"";order:0;flex-basis:100%}
   .filters .modo button{padding:0 11px;height:36px}
   .actions .btn{flex:1 1 100%;justify-content:center}
   .body{padding:18px 18px 20px}

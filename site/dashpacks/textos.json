@@ -41,7 +41,9 @@
   "t_share": "Elige RideScreen en el menú de compartir para importar «{name}».",
   "t_android": "Descargado. Ábrelo desde la notificación de descarga con RideScreen AA.",
   "t_ios": "Descargado. Ábrelo en Archivos y elige RideScreen en Compartir.",
-  "t_pc": "Descargado. Pásalo al móvil y ábrelo con RideScreen."
+  "t_pc": "Descargado. Pásalo al móvil y ábrelo con RideScreen.",
+  "labels": "Rótulos",
+  "labels_label": "Idioma de los rótulos del cuadro"
  },
  "ca": {
   "title": "Dissenys per al teu quadre · RideScreen",
@@ -85,7 +87,9 @@
   "t_share": "Tria RideScreen al menú de compartir per importar «{name}».",
   "t_android": "Baixat. Obre'l des de la notificació de baixada amb RideScreen AA.",
   "t_ios": "Baixat. Obre'l a Fitxers i tria RideScreen a Comparteix.",
-  "t_pc": "Baixat. Passa'l al mòbil i obre'l amb RideScreen."
+  "t_pc": "Baixat. Passa'l al mòbil i obre'l amb RideScreen.",
+  "labels": "Labels",
+  "labels_label": "Language of the labels on the dash"
  },
  "en": {
   "title": "Designs for your dash · RideScreen",
@@ -129,7 +133,9 @@
   "t_share": "Choose RideScreen in the share menu to import “{name}”.",
   "t_android": "Downloaded. Open it from the download notification with RideScreen AA.",
   "t_ios": "Downloaded. Open it in Files and choose RideScreen under Share.",
-  "t_pc": "Downloaded. Move it to your phone and open it with RideScreen."
+  "t_pc": "Downloaded. Move it to your phone and open it with RideScreen.",
+  "labels": "Labels",
+  "labels_label": "Language of the labels on the dash"
  },
  "it": {
   "title": "Design per il display della tua moto · RideScreen",
@@ -173,7 +179,9 @@
   "t_share": "Scegli RideScreen nel menu di condivisione per importare «{name}».",
   "t_android": "Scaricato. Aprilo dalla notifica del download con RideScreen AA.",
   "t_ios": "Scaricato. Aprilo in File e scegli RideScreen in Condividi.",
-  "t_pc": "Scaricato. Passalo al telefono e aprilo con RideScreen."
+  "t_pc": "Scaricato. Passalo al telefono e aprilo con RideScreen.",
+  "labels": "Labels",
+  "labels_label": "Language of the labels on the dash"
  },
  "el": {
   "title": "Dashboards για την οθόνη σου · RideScreen",
@@ -217,7 +225,9 @@
   "t_share": "Διάλεξε RideScreen στο μενού κοινής χρήσης για να εισαγάγεις το «{name}».",
   "t_android": "Κατέβηκε. Άνοιξέ το από την ειδοποίηση λήψης με το RideScreen AA.",
   "t_ios": "Κατέβηκε. Άνοιξέ το στα Αρχεία και διάλεξε RideScreen στο Κοινή χρήση.",
-  "t_pc": "Κατέβηκε. Πέρασέ το στο κινητό και άνοιξέ το με το RideScreen."
+  "t_pc": "Κατέβηκε. Πέρασέ το στο κινητό και άνοιξέ το με το RideScreen.",
+  "labels": "Labels",
+  "labels_label": "Language of the labels on the dash"
  },
  "ru": {
   "title": "Дашборды для твоего дисплея · RideScreen",
@@ -261,7 +271,9 @@
   "t_share": "Выбери RideScreen в меню «Поделиться», чтобы импортировать «{name}».",
   "t_android": "Скачано. Открой из уведомления о загрузке через RideScreen AA.",
   "t_ios": "Скачано. Открой в «Файлах» и выбери RideScreen в меню «Поделиться».",
-  "t_pc": "Скачано. Перекинь на телефон и открой через RideScreen."
+  "t_pc": "Скачано. Перекинь на телефон и открой через RideScreen.",
+  "labels": "Labels",
+  "labels_label": "Language of the labels on the dash"
  },
  "de": {
   "title": "Designs für dein Display · RideScreen",
@@ -305,7 +317,9 @@
   "t_share": "Wähl RideScreen im Teilen-Menü, um „{name}“ zu importieren.",
   "t_android": "Heruntergeladen. Öffne es über die Download-Benachrichtigung mit RideScreen AA.",
   "t_ios": "Heruntergeladen. Öffne es in Dateien und wähl RideScreen unter Teilen.",
-  "t_pc": "Heruntergeladen. Schieb es aufs Handy und öffne es mit RideScreen."
+  "t_pc": "Heruntergeladen. Schieb es aufs Handy und öffne es mit RideScreen.",
+  "labels": "Labels",
+  "labels_label": "Language of the labels on the dash"
  },
  "fr": {
   "title": "Designs pour ton tableau de bord · RideScreen",
@@ -349,7 +363,9 @@
   "t_share": "Choisis RideScreen dans le menu de partage pour importer « {name} ».",
   "t_android": "Téléchargé. Ouvre-le depuis la notification de téléchargement avec RideScreen AA.",
   "t_ios": "Téléchargé. Ouvre-le dans Fichiers et choisis RideScreen dans Partager.",
-  "t_pc": "Téléchargé. Passe-le sur le téléphone et ouvre-le avec RideScreen."
+  "t_pc": "Téléchargé. Passe-le sur le téléphone et ouvre-le avec RideScreen.",
+  "labels": "Labels",
+  "labels_label": "Language of the labels on the dash"
  },
  "pt": {
   "title": "Designs para o painel da tua mota · RideScreen",
@@ -393,7 +409,9 @@
   "t_share": "Escolhe o RideScreen no menu de partilha para importar «{name}».",
   "t_android": "Descarregado. Abre-o a partir da notificação de transferência com o RideScreen AA.",
   "t_ios": "Descarregado. Abre-o em Ficheiros e escolhe o RideScreen em Partilhar.",
-  "t_pc": "Descarregado. Passa-o para o telemóvel e abre-o com o RideScreen."
+  "t_pc": "Descarregado. Passa-o para o telemóvel e abre-o com o RideScreen.",
+  "labels": "Labels",
+  "labels_label": "Language of the labels on the dash"
  },
  "th": {
   "title": "แดชบอร์ดสำหรับหน้าปัดของคุณ · RideScreen",
@@ -437,6 +455,8 @@
   "t_share": "เลือก RideScreen ในเมนูแชร์เพื่อนำเข้า “{name}”",
   "t_android": "ดาวน์โหลดแล้ว เปิดจากการแจ้งเตือนการดาวน์โหลดด้วย RideScreen AA",
   "t_ios": "ดาวน์โหลดแล้ว เปิดในแอปไฟล์ แล้วเลือก RideScreen ในเมนูแชร์",
-  "t_pc": "ดาวน์โหลดแล้ว ย้ายไปไว้ในมือถือ แล้วเปิดด้วย RideScreen"
+  "t_pc": "ดาวน์โหลดแล้ว ย้ายไปไว้ในมือถือ แล้วเปิดด้วย RideScreen",
+  "labels": "Labels",
+  "labels_label": "Language of the labels on the dash"
  }
 }

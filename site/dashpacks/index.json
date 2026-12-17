@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "packs": [
     {
       "id": "corona",
@@ -122,7 +122,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 2,
+          "file": "en/escuela-magia-en.rsdash",
+          "size": 4200821,
+          "sha256": "25304cc6a2725788d668df8e3ba3707ab4ea4cc1e5a1e0d6516119b56e97a21a",
+          "preview": "en/escuela-magia-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "mundo-bloques",
@@ -153,7 +162,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 2,
+          "file": "en/mundo-bloques-en.rsdash",
+          "size": 703222,
+          "sha256": "8875228375d7dec7a280aab00ff32586027d31cf31d625681e43d4fe61897b0e",
+          "preview": "en/mundo-bloques-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "casita-gatuna",
@@ -184,7 +202,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 2,
+          "file": "en/casita-gatuna-en.rsdash",
+          "size": 2438515,
+          "sha256": "73f4f64a3b99f1b71a7a962df13309f97c36eeeaf8757602a3eb3aa465817028",
+          "preview": "en/casita-gatuna-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "original",
@@ -276,7 +303,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/cabina-en.rsdash",
+          "size": 4164489,
+          "sha256": "57d5528e72eed006a0aa3e02ce8e8909164de1810c7a74ca99cb509d0087479d",
+          "preview": "en/cabina-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "carbono-gt",
@@ -307,7 +343,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/carbono-gt-en.rsdash",
+          "size": 3391948,
+          "sha256": "b93c9d4fa4073d3953fd8e5da1a56d19003e146b17999563f4c1cfcae62b230f",
+          "preview": "en/carbono-gt-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "cartel",
@@ -338,7 +383,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 2,
+          "file": "en/cartel-en.rsdash",
+          "size": 2472786,
+          "sha256": "363415693c42dabb251671c87382bde2ce2e8346e7a7e0f5d68c9bf98569d4ed",
+          "preview": "en/cartel-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "ciudad",
@@ -369,7 +423,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/ciudad-en.rsdash",
+          "size": 3201333,
+          "sha256": "e5c3015f52d1c789c06daded1a0ebfa8af3d4216c5735b1ba5f65f1744fe3fe2",
+          "preview": "en/ciudad-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "comic",
@@ -400,7 +463,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/comic-en.rsdash",
+          "size": 4780458,
+          "sha256": "f0108170b40f36c29508c1190caaa96bdf1f54b2f399dcfd55de024200080d05",
+          "preview": "en/comic-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "cronografo",
@@ -431,7 +503,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/cronografo-en.rsdash",
+          "size": 4245967,
+          "sha256": "6c409d7e6c0de1d9ee9a155ebe0689ef4fa2c3fe1de1e6848a427013afe0b93a",
+          "preview": "en/cronografo-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "orbita",
@@ -462,7 +543,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/orbita-en.rsdash",
+          "size": 4099849,
+          "sha256": "f09b28a2ce2ae01ab92322ace0434e29f521032736d97f456e6462c78cea8225",
+          "preview": "en/orbita-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "pulso",
@@ -493,7 +583,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/pulso-en.rsdash",
+          "size": 7755913,
+          "sha256": "78fcfc2f6beed3f464bbccaedacc4489c8f1fb4e534d2f93cc49766e38d3810b",
+          "preview": "en/pulso-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "rally-raid",
@@ -523,7 +622,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/rally-raid-en.rsdash",
+          "size": 3079935,
+          "sha256": "5ca301bb0faf841e82ea21ade65d43cfcb5474d51444cb406e45675e00353bc9",
+          "preview": "en/rally-raid-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "salidas",
@@ -554,7 +662,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 2,
+          "file": "en/salidas-en.rsdash",
+          "size": 3020822,
+          "sha256": "b27678ed1be0ce41eb90ed9f5105f596b6b89d5ef1e9ba37cef560674754a701",
+          "preview": "en/salidas-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "tinta",
@@ -585,7 +702,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/tinta-en.rsdash",
+          "size": 2662804,
+          "sha256": "677b1274e8f2e3099ba3e63da4fbde725fa5a9c66326de8c4315a297691138de",
+          "preview": "en/tinta-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "vatios",
@@ -616,7 +742,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/vatios-en.rsdash",
+          "size": 3505438,
+          "sha256": "a3cdb7d3432b9c33ec74a48ee8dc87fa1c990ee964ebebbaf0f153fc10416cd9",
+          "preview": "en/vatios-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "vitral",
@@ -647,7 +782,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/vitral-en.rsdash",
+          "size": 4186320,
+          "sha256": "edfe7eb821deff99dc0deedd480f66ba04f6d705fb3b82f09b93089157f6ea76",
+          "preview": "en/vitral-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "zt-alternativa",
@@ -707,7 +851,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/arcade-en.rsdash",
+          "size": 49084,
+          "sha256": "1c8986fd243667266308e47d1f8ff72884d3afe9ec3d92d77f046ffeb46564cb",
+          "preview": "en/arcade-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "berlinetta",
@@ -769,7 +922,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/carguero-en.rsdash",
+          "size": 2064167,
+          "sha256": "cc548993478b72c1cd2b9cf43d247e0c79cbff5215ce09b415aa0927c0b918c4",
+          "preview": "en/carguero-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "caza-1940",
@@ -860,7 +1022,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/cinta-en.rsdash",
+          "size": 3995528,
+          "sha256": "12544c214e597d08ab68bbc7c665c50f1a60bd58fb49bb62c5dce4ea17931eaa",
+          "preview": "en/cinta-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "distrito-neon",
@@ -922,7 +1093,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 2,
+          "file": "en/fluorescente-en.rsdash",
+          "size": 1553846,
+          "sha256": "7b84530b296348f5ed546eb62cc414524c1229eb76dbfc02044f8c0993f6c57a",
+          "preview": "en/fluorescente-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "hornetverde",
@@ -983,7 +1163,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/linea-en.rsdash",
+          "size": 3601494,
+          "sha256": "0a3d5b450549c3b656f623405e4a28c2f174c1b3a3c10faa35f87e98d97672e6",
+          "preview": "en/linea-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "lupa",
@@ -1014,7 +1203,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/lupa-en.rsdash",
+          "size": 3511305,
+          "sha256": "475f47fdea79e703b261a354b6bc854854eb6ce07b37ddb90b28fb4186a15ea6",
+          "preview": "en/lupa-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "magma",
@@ -1045,7 +1243,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/magma-en.rsdash",
+          "size": 2474906,
+          "sha256": "8b6272b8a8d534124e39414df4563a76f7f9ce4d58adf33e177b505231263e3b",
+          "preview": "en/magma-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "moto-basic-64",
@@ -1106,7 +1313,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/neon-en.rsdash",
+          "size": 3436078,
+          "sha256": "908236def360e57959f6bde28830c984491cd2ac49d301c158db6c76452ee8fe",
+          "preview": "en/neon-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "nixie",
@@ -1137,7 +1353,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/nixie-en.rsdash",
+          "size": 3125369,
+          "sha256": "f4f7f2df38c25c29735b51d4c92e55e8a401f5ca7da33a68aaf389262ce7030e",
+          "preview": "en/nixie-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "refugio",
@@ -1168,7 +1393,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/refugio-en.rsdash",
+          "size": 4612224,
+          "sha256": "015e02bc96a6c3fe9de62e1c36c122658e9bb0f8df643e409e23ed23d658f6c5",
+          "preview": "en/refugio-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "superbike-90",
@@ -1199,7 +1433,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/superbike-90-en.rsdash",
+          "size": 1095430,
+          "sha256": "03cd273a3d4449aa28391e380a59a038f1a32fc6b312ae47c8169923470c16e8",
+          "preview": "en/superbike-90-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "vinilo",
@@ -1230,7 +1473,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/vinilo-en.rsdash",
+          "size": 4303108,
+          "sha256": "ca6b0f49bda82b453a69b3f2a325d35eaf4bb95cbd69c04fe597282c1aca4cdd",
+          "preview": "en/vinilo-en-noche.jpg"
+        }
+      }
     },
     {
       "id": "visor",
@@ -1261,7 +1513,16 @@
       "platforms": [
         "android",
         "ios"
-      ]
+      ],
+      "variants": {
+        "en": {
+          "version": 1,
+          "file": "en/visor-en.rsdash",
+          "size": 1402516,
+          "sha256": "fa699344ee8b057a195a9496808a686ec705badd084de16f07a71d9c8a35b189",
+          "preview": "en/visor-en-noche.jpg"
+        }
+      }
     }
   ]
 }

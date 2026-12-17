@@ -43,7 +43,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
 <link rel="stylesheet" href="../estilo.css?v=20261216">
-<link rel="stylesheet" href="../dashpacks/galeria.css?v=20261218">
+<link rel="stylesheet" href="../dashpacks/galeria.css?v=20261218b">
 </head>
 <body>
 <a class="salto" href="#grid">Ir a los diseños</a>
@@ -80,6 +80,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <button class="chip" data-filter="map" aria-pressed="false">Con mapa</button>
     <button class="chip" data-filter="ios" aria-pressed="false">Para iPhone</button>
     <span class="count" id="count" aria-live="polite"></span>
+    <div class="modo rot" id="rotulos" role="group" aria-label="Idioma de los rótulos del cuadro"><span aria-hidden="true">Rótulos</span><button type="button" data-l="es" aria-pressed="true" aria-label="Español" title="Español">ES</button><button type="button" data-l="en" aria-pressed="false" aria-label="English" title="English">EN</button></div>
     <div class="modo" id="modo" role="group" aria-label="Ver todos de día o de noche"><button type="button" data-m="dia" aria-pressed="false">Día</button><button type="button" data-m="noche" aria-pressed="true">Noche</button></div>
   </div>
 
@@ -124,7 +125,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Ciudad costera al atardecer con palmeras y flamencos, minimapa con sus tres barras, estrellas que se encienden con las revoluciones y contador verde. De día y de noche.</p>
 <div class="actions"><button class="btn primary send" data-file="costa-sunset.rsdash" data-name="Costa Sunset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="costa-sunset.rsdash" download>Descargar <span class="size">4,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#DCBD7C;--di:#241C08;--nf:#0F162C;--ni:#E8BE62">
+<article class="pack" data-map="0" data-ios="1" data-es="escuela-magia" data-es-size="4,2 MB" data-en="en/escuela-magia-en" data-en-size="4,2 MB" style="--df:#DCBD7C;--di:#241C08;--nf:#0F162C;--ni:#E8BE62">
 <div class="cmp">
 <img class="n" src="escuela-magia-noche.jpg" alt="Escuela de Magia, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="escuela-magia-dia.jpg" alt="Escuela de Magia, de día" width="800" height="416">
@@ -137,7 +138,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Castillo de piedra bajo la luna, astrolabio de latón donde una varita marca las revoluciones, velas flotantes para el acelerador y frascos de poción. De día, un mapa de pergamino.</p>
 <div class="actions"><button class="btn primary send" data-file="escuela-magia.rsdash" data-name="Escuela de Magia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="escuela-magia.rsdash" download>Descargar <span class="size">4,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#86DA73;--di:#142111;--nf:#0D162C;--ni:#84DE70">
+<article class="pack" data-map="0" data-ios="1" data-es="mundo-bloques" data-es-size="0,7 MB" data-en="en/mundo-bloques-en" data-en-size="0,7 MB" style="--df:#86DA73;--di:#142111;--nf:#0D162C;--ni:#84DE70">
 <div class="cmp">
 <img class="n" src="mundo-bloques-noche.jpg" alt="Mundo de Bloques, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="mundo-bloques-dia.jpg" alt="Mundo de Bloques, de día" width="800" height="416">
@@ -150,7 +151,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Mundo de bloques en pixel art: corazones para el acelerador, barra de experiencia para las revoluciones e inventario que se llena con la velocidad. De día y de noche.</p>
 <div class="actions"><button class="btn primary send" data-file="mundo-bloques.rsdash" data-name="Mundo de Bloques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="mundo-bloques.rsdash" download>Descargar <span class="size">0,7 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E9A7E3;--di:#261725;--nf:#1A1228;--ni:#FCA0E8">
+<article class="pack" data-map="0" data-ios="1" data-es="casita-gatuna" data-es-size="2,4 MB" data-en="en/casita-gatuna-en" data-en-size="2,4 MB" style="--df:#E9A7E3;--di:#261725;--nf:#1A1228;--ni:#FCA0E8">
 <div class="cmp">
 <img class="n" src="casita-gatuna-noche.jpg" alt="Casita Gatuna, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="casita-gatuna-dia.jpg" alt="Casita Gatuna, de día" width="800" height="416">
@@ -189,7 +190,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Costa Sunset con el mapa dentro del diseño y las cifras de revoluciones, temperatura y voltaje en grande. De día y de noche.</p>
 <div class="actions"><button class="btn primary send" data-file="costa-sunset-mapa.rsdash" data-name="Costa Sunset · Mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="costa-sunset-mapa.rsdash" download>Descargar <span class="size">4,4 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#A1C8DB;--di:#09202A;--nf:#011929;--ni:#5EE38B">
+<article class="pack" data-map="1" data-ios="1" data-es="cabina" data-es-size="4,2 MB" data-en="en/cabina-en" data-en-size="4,2 MB" style="--df:#A1C8DB;--di:#09202A;--nf:#011929;--ni:#5EE38B">
 <div class="cmp">
 <img class="n" src="cabina-noche.jpg" alt="Cabina, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="cabina-dia.jpg" alt="Cabina, de día" width="800" height="416">
@@ -202,7 +203,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Cabina de avión: el mapa en la pantalla central, columnas de velocidad y revoluciones, datos del motor en verde y rumbo, altitud y hora a la derecha. De día y de noche.</p>
 <div class="actions"><button class="btn primary send" data-file="cabina.rsdash" data-name="Cabina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="cabina.rsdash" download>Descargar <span class="size">4,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#DFE2E6;--di:#17191B;--nf:#111315;--ni:#FF5566">
+<article class="pack" data-map="1" data-ios="1" data-es="carbono-gt" data-es-size="3,4 MB" data-en="en/carbono-gt-en" data-en-size="3,4 MB" style="--df:#DFE2E6;--di:#17191B;--nf:#111315;--ni:#FF5566">
 <div class="cmp">
 <img class="n" src="carbono-gt-noche.jpg" alt="Carbono GT, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="carbono-gt-dia.jpg" alt="Carbono GT, de día" width="800" height="416">
@@ -215,7 +216,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Fibra de carbono y rojo anodizado: cuentarrevoluciones en arco, luces de cambio, velocidad en grande y el mapa en una ventana central. De día, titanio cepillado.</p>
 <div class="actions"><button class="btn primary send" data-file="carbono-gt.rsdash" data-name="Carbono GT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="carbono-gt.rsdash" download>Descargar <span class="size">3,4 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#FF4326;--di:#14110F;--nf:#1A0D0A;--ni:#FF5A3C">
+<article class="pack" data-map="0" data-ios="1" data-es="cartel" data-es-size="2,5 MB" data-en="en/cartel-en" data-en-size="2,5 MB" style="--df:#FF4326;--di:#14110F;--nf:#1A0D0A;--ni:#FF5A3C">
 <div class="cmp">
 <img class="n" src="cartel-noche.jpg" alt="Cartel, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="cartel-dia.jpg" alt="Cartel, de día" width="800" height="416">
@@ -228,7 +229,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Un cartel tipográfico: la velocidad ocupa toda la pantalla en negro, con una columna roja para revoluciones, temperatura, voltaje y acelerador. De noche, en negativo.</p>
 <div class="actions"><button class="btn primary send" data-file="cartel.rsdash" data-name="Cartel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="cartel.rsdash" download>Descargar <span class="size">2,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#74CFF2;--di:#072029;--nf:#13142B;--ni:#E7BF4A">
+<article class="pack" data-map="0" data-ios="1" data-es="ciudad" data-es-size="3,2 MB" data-en="en/ciudad-en" data-en-size="3,2 MB" style="--df:#74CFF2;--di:#072029;--nf:#13142B;--ni:#E7BF4A">
 <div class="cmp">
 <img class="n" src="ciudad-noche.jpg" alt="Ciudad, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="ciudad-dia.jpg" alt="Ciudad, de día" width="800" height="416">
@@ -241,7 +242,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Una ciudad isométrica que es un cuentarrevoluciones: catorce torres cuyas ventanas se encienden una tras otra, las tres últimas en rojo. De día y de noche.</p>
 <div class="actions"><button class="btn primary send" data-file="ciudad.rsdash" data-name="Ciudad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="ciudad.rsdash" download>Descargar <span class="size">3,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E3BE02;--di:#221D08;--nf:#1C1127;--ni:#FFA3CF">
+<article class="pack" data-map="0" data-ios="1" data-es="comic" data-es-size="4,8 MB" data-en="en/comic-en" data-en-size="4,8 MB" style="--df:#E3BE02;--di:#221D08;--nf:#1C1127;--ni:#FFA3CF">
 <div class="cmp">
 <img class="n" src="comic-noche.jpg" alt="Cómic, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="comic-dia.jpg" alt="Cómic, de día" width="800" height="416">
@@ -254,7 +255,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Página de cómic: la velocidad estalla en un bocadillo sobre rayos y trama de puntos, con cuatro cartelas inclinadas para los datos. De día en amarillo, de noche en azul y magenta.</p>
 <div class="actions"><button class="btn primary send" data-file="comic.rsdash" data-name="Cómic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="comic.rsdash" download>Descargar <span class="size">4,8 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#AEC4DA;--di:#101E2D;--nf:#08172B;--ni:#FEB16F">
+<article class="pack" data-map="1" data-ios="1" data-es="cronografo" data-es-size="4,2 MB" data-en="en/cronografo-en" data-en-size="4,2 MB" style="--df:#AEC4DA;--di:#101E2D;--nf:#08172B;--ni:#FEB16F">
 <div class="cmp">
 <img class="n" src="cronografo-noche.jpg" alt="Cronógrafo, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="cronografo-dia.jpg" alt="Cronógrafo, de día" width="800" height="416">
@@ -267,7 +268,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Dos esferas de cronógrafo en acero con guilloché, subesferas para temperatura, voltaje, acelerador y carga, y el mapa en una ventana central. De día, esferas plateadas.</p>
 <div class="actions"><button class="btn primary send" data-file="cronografo.rsdash" data-name="Cronógrafo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="cronografo.rsdash" download>Descargar <span class="size">4,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E3BA74;--di:#261B08;--nf:#15142B;--ni:#FEB34A">
+<article class="pack" data-map="0" data-ios="1" data-es="orbita" data-es-size="4,1 MB" data-en="en/orbita-en" data-en-size="4,1 MB" style="--df:#E3BA74;--di:#261B08;--nf:#15142B;--ni:#FEB34A">
 <div class="cmp">
 <img class="n" src="orbita-noche.jpg" alt="Órbita, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="orbita-dia.jpg" alt="Órbita, de día" width="800" height="416">
@@ -280,7 +281,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Un sistema solar: la velocidad es el sol, las revoluciones un cometa que recorre su órbita y cada dato un planeta. De día, un atlas de estrellas a tinta y oro.</p>
 <div class="actions"><button class="btn primary send" data-file="orbita.rsdash" data-name="Órbita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="orbita.rsdash" download>Descargar <span class="size">4,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#F6AAA4;--di:#2B1614;--nf:#011D10;--ni:#53E39C">
+<article class="pack" data-map="0" data-ios="1" data-es="pulso" data-es-size="7,8 MB" data-en="en/pulso-en" data-en-size="7,8 MB" style="--df:#F6AAA4;--di:#2B1614;--nf:#011D10;--ni:#53E39C">
 <div class="cmp">
 <img class="n" src="pulso-noche.jpg" alt="Pulso, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="pulso-dia.jpg" alt="Pulso, de día" width="800" height="416">
@@ -293,7 +294,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>El motor en un monitor: una onda que late más rápido y más fuerte según suben las revoluciones, y se pone roja cerca del corte. De día, papel milimetrado de registro.</p>
 <div class="actions"><button class="btn primary send" data-file="pulso.rsdash" data-name="Pulso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="pulso.rsdash" download>Descargar <span class="size">7,8 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#6DB8EF;--di:#0D1A26;--nf:#2A1024;--ni:#FFB15C">
+<article class="pack" data-map="0" data-ios="1" data-es="rally-raid" data-es-size="3,1 MB" data-en="en/rally-raid-en" data-en-size="3,1 MB" style="--df:#6DB8EF;--di:#0D1A26;--nf:#2A1024;--ni:#FFB15C">
 <div class="cmp">
 <img class="n" src="rally-raid-noche.jpg" alt="Rally Raid, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="rally-raid-dia.jpg" alt="Rally Raid, de día" width="800" height="416">
@@ -306,7 +307,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Torre de navegación en las dunas: libro de ruta con parcial, media y máxima, velocidad en grande y seis casillas de tripmaster. Casi todo sale del móvil, así que luce también sin OBD.</p>
 <div class="actions"><button class="btn primary send" data-file="rally-raid.rsdash" data-name="Rally Raid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="rally-raid.rsdash" download>Descargar <span class="size">3,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#F4C21F;--di:#15130C;--nf:#16130A;--ni:#F4C21F">
+<article class="pack" data-map="0" data-ios="1" data-es="salidas" data-es-size="3,0 MB" data-en="en/salidas-en" data-en-size="3,0 MB" style="--df:#F4C21F;--di:#15130C;--nf:#16130A;--ni:#F4C21F">
 <div class="cmp">
 <img class="n" src="salidas-noche.jpg" alt="Salidas, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="salidas-dia.jpg" alt="Salidas, de día" width="800" height="416">
@@ -319,7 +320,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>El panel de palas de una estación: la velocidad en tres palas grandes y una fila para cada dato, con cabecera amarilla. De día, panel blanco con cifras negras.</p>
 <div class="actions"><button class="btn primary send" data-file="salidas.rsdash" data-name="Salidas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="salidas.rsdash" download>Descargar <span class="size">3,0 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#D5BBA8;--di:#29190B;--nf:#0D162C;--ni:#D3C0B1">
+<article class="pack" data-map="0" data-ios="1" data-es="tinta" data-es-size="2,7 MB" data-en="en/tinta-en" data-en-size="2,7 MB" style="--df:#D5BBA8;--di:#29190B;--nf:#0D162C;--ni:#D3C0B1">
 <div class="cmp">
 <img class="n" src="tinta-noche.jpg" alt="Tinta, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="tinta-dia.jpg" alt="Tinta, de día" width="800" height="416">
@@ -332,7 +333,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Pintura a la aguada: montañas entre la niebla, sol rojo y las revoluciones en una pincelada que crece alrededor de la velocidad. De noche, tinta clara sobre papel añil.</p>
 <div class="actions"><button class="btn primary send" data-file="tinta.rsdash" data-name="Tinta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="tinta.rsdash" download>Descargar <span class="size">2,7 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E5B78A;--di:#28190A;--nf:#271004;--ni:#EEBB58">
+<article class="pack" data-map="0" data-ios="1" data-es="vatios" data-es-size="3,5 MB" data-en="en/vatios-en" data-en-size="3,5 MB" style="--df:#E5B78A;--di:#28190A;--nf:#271004;--ni:#EEBB58">
 <div class="cmp">
 <img class="n" src="vatios-noche.jpg" alt="Vatios, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="vatios-dia.jpg" alt="Vatios, de día" width="800" height="416">
@@ -345,7 +346,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Frontal de amplificador de los 70: dos vúmetros de aguja para revoluciones y acelerador, velocidad en un visor verde, aluminio cepillado y nogal. De día y de noche.</p>
 <div class="actions"><button class="btn primary send" data-file="vatios.rsdash" data-name="Vatios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="vatios.rsdash" download>Descargar <span class="size">3,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#8AC9F6;--di:#0C1F2C;--nf:#261101;--ni:#7FDC9A">
+<article class="pack" data-map="0" data-ios="1" data-es="vitral" data-es-size="4,2 MB" data-en="en/vitral-en" data-en-size="4,2 MB" style="--df:#8AC9F6;--di:#0C1F2C;--nf:#261101;--ni:#7FDC9A">
 <div class="cmp">
 <img class="n" src="vitral-noche.jpg" alt="Vitral, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="vitral-dia.jpg" alt="Vitral, de día" width="800" height="416">
@@ -371,7 +372,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>De Francesc: paneles de cristal con una ventana grande para el mapa o Android Auto, la batería del móvil, el próximo giro y los kilómetros del viaje. De día y de noche.</p>
 <div class="actions"><button class="btn primary send" data-file="zt-alternativa.rsdash" data-name="ZT-Alternativa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="zt-alternativa.rsdash" download>Descargar <span class="size">0,9 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#89C8FE;--di:#0E1F2C;--nf:#11152B;--ni:#FEABA0">
+<article class="pack" data-map="0" data-ios="1" data-es="arcade" data-es-size="0,0 MB" data-en="en/arcade-en" data-en-size="0,0 MB" style="--df:#89C8FE;--di:#0E1F2C;--nf:#11152B;--ni:#FEABA0">
 <div class="cmp">
 <img class="n" src="arcade-noche.jpg" alt="Arcade, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="arcade-dia.jpg" alt="Arcade, de día" width="800" height="416">
@@ -397,7 +398,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Gran turismo italiano de los 70: capilla negra, dos esferas profundas con cifras verde pálido y agujas naranja, rodeadas de cuero cosido. De día, cuero gris y aluminio cepillado.</p>
 <div class="actions"><button class="btn primary send" data-file="berlinetta.rsdash" data-name="Berlinetta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="berlinetta.rsdash" download>Descargar <span class="size">3,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#62CF8E;--di:#0C2114;--nf:#0E150D;--ni:#7DF5AE">
+<article class="pack" data-map="1" data-ios="1" data-es="carguero" data-es-size="2,1 MB" data-en="en/carguero-en" data-en-size="2,1 MB" style="--df:#62CF8E;--di:#0C2114;--nf:#0E150D;--ni:#7DF5AE">
 <div class="cmp">
 <img class="n" src="carguero-noche.jpg" alt="Carguero, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="carguero-dia.jpg" alt="Carguero, de día" width="800" height="416">
@@ -433,7 +434,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>De Luis Gil: pantalla multifunción de caza en verde, con revoluciones y velocidad en arcos concéntricos, datos del motor a la izquierda y navegación a la derecha. De día, fondo claro con tinta verde.</p>
 <div class="actions"><button class="btn primary send" data-file="caza-mfd.rsdash" data-name="Caza MFD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="caza-mfd.rsdash" download>Descargar <span class="size">0,3 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#FBA7A6;--di:#2B1616;--nf:#280E0F;--ni:#6DD9D5">
+<article class="pack" data-map="0" data-ios="1" data-es="cinta" data-es-size="4,0 MB" data-en="en/cinta-en" data-en-size="4,0 MB" style="--df:#FBA7A6;--di:#2B1616;--nf:#280E0F;--ni:#6DD9D5">
 <div class="cmp">
 <img class="n" src="cinta-noche.jpg" alt="Cinta, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="cinta-dia.jpg" alt="Cinta, de día" width="800" height="416">
@@ -459,7 +460,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Megaciudad cyberpunk bajo la lluvia, con el mapa dentro del diseño: neón amarillo, cian y magenta, velocidad enorme con desdoblado cromático y revoluciones en segmentos inclinados. De día, la misma ciudad bajo el smog.</p>
 <div class="actions"><button class="btn primary send" data-file="distrito-neon.rsdash" data-name="Distrito Neón"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="distrito-neon.rsdash" download>Descargar <span class="size">3,8 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#A9BFA6;--di:#0F1C16;--nf:#05130F;--ni:#3BE3CF">
+<article class="pack" data-map="0" data-ios="1" data-es="fluorescente" data-es-size="1,6 MB" data-en="en/fluorescente-en" data-en-size="1,6 MB" style="--df:#A9BFA6;--di:#0F1C16;--nf:#05130F;--ni:#3BE3CF">
 <div class="cmp">
 <img class="n" src="fluorescente-noche.jpg" alt="Fluorescente, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="fluorescente-dia.jpg" alt="Fluorescente, de día" width="800" height="416">
@@ -485,7 +486,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>De Luis Gil: cabina de caza con tres pantallas multifunción de fósforo verde, cuentarrevoluciones de aguja, velocidad en el centro y los datos del motor en barras. De día, pantallas claras con tinta verde oscura.</p>
 <div class="actions"><button class="btn primary send" data-file="hornetverde.rsdash" data-name="Cockpit caza verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="hornetverde.rsdash" download>Descargar <span class="size">0,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#C9D4F2;--di:#1B2438;--nf:#070D22;--ni:#8FB0FF">
+<article class="pack" data-map="0" data-ios="1" data-es="linea" data-es-size="3,6 MB" data-en="en/linea-en" data-en-size="3,6 MB" style="--df:#C9D4F2;--di:#1B2438;--nf:#070D22;--ni:#8FB0FF">
 <div class="cmp">
 <img class="n" src="linea-noche.jpg" alt="Línea, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="linea-dia.jpg" alt="Línea, de día" width="800" height="416">
@@ -498,7 +499,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Prototipo eléctrico: casi nada. Una cifra fina enorme y una sola línea de luz para las revoluciones, con un punto brillante en la punta. De día, papel marfil con tipografía grafito.</p>
 <div class="actions"><button class="btn primary send" data-file="linea.rsdash" data-name="Línea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="linea.rsdash" download>Descargar <span class="size">3,6 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#F6B069;--di:#28190A;--nf:#151A01;--ni:#FEB16C">
+<article class="pack" data-map="0" data-ios="1" data-es="lupa" data-es-size="3,5 MB" data-en="en/lupa-en" data-en-size="3,5 MB" style="--df:#F6B069;--di:#28190A;--nf:#151A01;--ni:#FEB16C">
 <div class="cmp">
 <img class="n" src="lupa-noche.jpg" alt="Lupa, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="lupa-dia.jpg" alt="Lupa, de día" width="800" height="416">
@@ -511,7 +512,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Francés de los 70: la velocidad gira en un tambor naranja tras una lupa de aluminio, entre dos torres de segmentos para revoluciones y acelerador. De día, tambor ámbar sobre salpicadero arena.</p>
 <div class="actions"><button class="btn primary send" data-file="lupa.rsdash" data-name="Lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="lupa.rsdash" download>Descargar <span class="size">3,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E3B888;--di:#271A09;--nf:#280F08;--ni:#FEAF83">
+<article class="pack" data-map="0" data-ios="1" data-es="magma" data-es-size="2,5 MB" data-en="en/magma-en" data-en-size="2,5 MB" style="--df:#E3B888;--di:#271A09;--nf:#280F08;--ni:#FEAF83">
 <div class="cmp">
 <img class="n" src="magma-noche.jpg" alt="Magma, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="magma-dia.jpg" alt="Magma, de día" width="800" height="416">
@@ -534,7 +535,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>De Luis Gil: la pantalla azul de un ordenador doméstico de 8 bits, con la velocidad y las revoluciones en barras de bloques, como un programa en BASIC. Un solo modo.</p>
 <div class="actions"><button class="btn primary send" data-file="moto-basic-64.rsdash" data-name="BASIC 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="moto-basic-64.rsdash" download>Descargar <span class="size">0,0 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#FF4FA3;--di:#22061A;--nf:#220A20;--ni:#FF6DB6">
+<article class="pack" data-map="0" data-ios="1" data-es="neon" data-es-size="3,4 MB" data-en="en/neon-en" data-en-size="3,4 MB" style="--df:#FF4FA3;--di:#22061A;--nf:#220A20;--ni:#FF6DB6">
 <div class="cmp">
 <img class="n" src="neon-noche.jpg" alt="Neón, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="neon-dia.jpg" alt="Neón, de día" width="800" height="416">
@@ -547,7 +548,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Rótulo de tubos de neón sobre una pared de ladrillo: la velocidad en rosa, las revoluciones en un arco amarillo que se enciende por tramos hasta el rojo. De día, el mismo cartel al sol.</p>
 <div class="actions"><button class="btn primary send" data-file="neon.rsdash" data-name="Neón"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="neon.rsdash" download>Descargar <span class="size">3,4 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#DDAE70;--di:#24140A;--nf:#160B05;--ni:#FF9238">
+<article class="pack" data-map="0" data-ios="1" data-es="nixie" data-es-size="3,1 MB" data-en="en/nixie-en" data-en-size="3,1 MB" style="--df:#DDAE70;--di:#24140A;--nf:#160B05;--ni:#FF9238">
 <div class="cmp">
 <img class="n" src="nixie-noche.jpg" alt="Nixie, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="nixie-dia.jpg" alt="Nixie, de día" width="800" height="416">
@@ -560,7 +561,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Tubos de cátodo frío de laboratorio sobre una peana de nogal: velocidad, revoluciones y hora arden en cifras naranja dentro de ampollas de vidrio. De día, roble claro y taller luminoso.</p>
 <div class="actions"><button class="btn primary send" data-file="nixie.rsdash" data-name="Nixie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="nixie.rsdash" download>Descargar <span class="size">3,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#ABCBB0;--di:#102214;--nf:#0B1C07;--ni:#6CE182">
+<article class="pack" data-map="1" data-ios="1" data-es="refugio" data-es-size="4,6 MB" data-en="en/refugio-en" data-en-size="4,6 MB" style="--df:#ABCBB0;--di:#102214;--nf:#0B1C07;--ni:#6CE182">
 <div class="cmp">
 <img class="n" src="refugio-noche.jpg" alt="Refugio, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="refugio-dia.jpg" alt="Refugio, de día" width="800" height="416">
@@ -573,7 +574,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Ordenador portátil de la era atómica, con el mapa dentro del diseño: carcasa oliva con remaches y una pantalla de fósforo verde con pestañas y barras de estado. De día, pantalla verde grisácea con tinta oscura.</p>
 <div class="actions"><button class="btn primary send" data-file="refugio.rsdash" data-name="Refugio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="refugio.rsdash" download>Descargar <span class="size">4,6 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#CBD873;--di:#171A0C;--nf:#17140A;--ni:#FFB640">
+<article class="pack" data-map="0" data-ios="1" data-es="superbike-90" data-es-size="1,1 MB" data-en="en/superbike-90-en" data-en-size="1,1 MB" style="--df:#CBD873;--di:#171A0C;--nf:#17140A;--ni:#FFB640">
 <div class="cmp">
 <img class="n" src="superbike-90-noche.jpg" alt="Superbike 90, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="superbike-90-dia.jpg" alt="Superbike 90, de día" width="800" height="416">
@@ -586,7 +587,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Deportiva japonesa de los 90: cuentavueltas blanco enorme con zona roja, velocidad en un LCD de siete segmentos, espuma negra y luz de cambio. De noche, la esfera se retroilumina en ámbar.</p>
 <div class="actions"><button class="btn primary send" data-file="superbike-90.rsdash" data-name="Superbike 90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="superbike-90.rsdash" download>Descargar <span class="size">1,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E9DCC3;--di:#2E1B0E;--nf:#20140B;--ni:#F9914A">
+<article class="pack" data-map="0" data-ios="1" data-es="vinilo" data-es-size="4,3 MB" data-en="en/vinilo-en" data-en-size="4,3 MB" style="--df:#E9DCC3;--di:#2E1B0E;--nf:#20140B;--ni:#F9914A">
 <div class="cmp">
 <img class="n" src="vinilo-noche.jpg" alt="Vinilo, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="vinilo-dia.jpg" alt="Vinilo, de día" width="800" height="416">
@@ -599,7 +600,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Un tocadiscos visto desde arriba: el brazo barre el disco con las revoluciones, que se leen en un aro alrededor del plato, y la galleta naranja lleva la velocidad. De día, abedul claro.</p>
 <div class="actions"><button class="btn primary send" data-file="vinilo.rsdash" data-name="Vinilo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="vinilo.rsdash" download>Descargar <span class="size">4,3 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#FDAA7B;--di:#2A180D;--nf:#05182B;--ni:#41D9F8">
+<article class="pack" data-map="1" data-ios="1" data-es="visor" data-es-size="1,4 MB" data-en="en/visor-en" data-en-size="1,4 MB" style="--df:#FDAA7B;--di:#2A180D;--nf:#05182B;--ni:#41D9F8">
 <div class="cmp">
 <img class="n" src="visor-noche.jpg" alt="Visor, de noche" width="800" height="416" loading="lazy">
 <img class="d" data-src="visor-dia.jpg" alt="Visor, de día" width="800" height="416">
@@ -625,7 +626,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script type="application/json" id="textos">{"count_one": "{n} diseño", "count_many": "{n} diseños", "t_share": "Elige RideScreen en el menú de compartir para importar «{name}».", "t_android": "Descargado. Ábrelo desde la notificación de descarga con RideScreen AA.", "t_ios": "Descargado. Ábrelo en Archivos y elige RideScreen en Compartir.", "t_pc": "Descargado. Pásalo al móvil y ábrelo con RideScreen."}</script>
-<script src="../dashpacks/tarjetas.js?v=20261218"></script>
-<script src="../dashpacks/galeria.js?v=20261218"></script>
+<script src="../dashpacks/tarjetas.js?v=20261218b"></script>
+<script src="../dashpacks/galeria.js?v=20261218b"></script>
+<script src="../dashpacks/rotulos.js?v=20261218b"></script>
 </body>
 </html>

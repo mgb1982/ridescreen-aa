@@ -28,7 +28,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
 <link rel="stylesheet" href="../../estilo.css?v=20261216">
-<link rel="stylesheet" href="../../dashpacks/galeria.css?v=20261218">
+<link rel="stylesheet" href="../../dashpacks/galeria.css?v=20261218b">
 </head>
 <body>
 <a class="salto" href="#grid">Ves als dissenys</a>
@@ -65,6 +65,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <button class="chip" data-filter="map" aria-pressed="false">Amb mapa</button>
     <button class="chip" data-filter="ios" aria-pressed="false">Per a iPhone</button>
     <span class="count" id="count" aria-live="polite"></span>
+    <div class="modo rot" id="rotulos" role="group" aria-label="Language of the labels on the dash"><span aria-hidden="true">Labels</span><button type="button" data-l="es" aria-pressed="true" aria-label="Español" title="Español">ES</button><button type="button" data-l="en" aria-pressed="false" aria-label="English" title="English">EN</button></div>
     <div class="modo" id="modo" role="group" aria-label="Mostra tots de dia o de nit"><button type="button" data-m="dia" aria-pressed="false">Dia</button><button type="button" data-m="noche" aria-pressed="true">Nit</button></div>
   </div>
 
@@ -109,7 +110,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Ciutat costanera a la posta de sol amb palmeres i flamencs, minimapa amb les seves tres barres, estrelles que s&#x27;encenen amb les revolucions i comptador verd. De dia i de nit.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset.rsdash" data-name="Costa Sunset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/costa-sunset.rsdash" download>Baixa <span class="size">4,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#DCBD7C;--di:#241C08;--nf:#0F162C;--ni:#E8BE62">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/escuela-magia" data-es-size="4,2 MB" data-en="../../dashpacks/en/escuela-magia-en" data-en-size="4,2 MB" style="--df:#DCBD7C;--di:#241C08;--nf:#0F162C;--ni:#E8BE62">
 <div class="cmp">
 <img class="n" src="../../dashpacks/escuela-magia-noche.jpg" alt="Escola de Màgia, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/escuela-magia-dia.jpg" alt="Escola de Màgia, de dia" width="800" height="416">
@@ -122,7 +123,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Castell de pedra sota la lluna, astrolabi de llautó on una vareta marca les revolucions, espelmes flotants per a l&#x27;accelerador i flascons de poció. De dia, un mapa de pergamí.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/escuela-magia.rsdash" data-name="Escola de Màgia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/escuela-magia.rsdash" download>Baixa <span class="size">4,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#86DA73;--di:#142111;--nf:#0D162C;--ni:#84DE70">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/mundo-bloques" data-es-size="0,7 MB" data-en="../../dashpacks/en/mundo-bloques-en" data-en-size="0,7 MB" style="--df:#86DA73;--di:#142111;--nf:#0D162C;--ni:#84DE70">
 <div class="cmp">
 <img class="n" src="../../dashpacks/mundo-bloques-noche.jpg" alt="Món de Blocs, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/mundo-bloques-dia.jpg" alt="Món de Blocs, de dia" width="800" height="416">
@@ -135,7 +136,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Món de blocs en pixel art: cors per a l&#x27;accelerador, barra d&#x27;experiència per a les revolucions i inventari que s&#x27;omple amb la velocitat. De dia i de nit.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/mundo-bloques.rsdash" data-name="Món de Blocs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/mundo-bloques.rsdash" download>Baixa <span class="size">0,7 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E9A7E3;--di:#261725;--nf:#1A1228;--ni:#FCA0E8">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/casita-gatuna" data-es-size="2,4 MB" data-en="../../dashpacks/en/casita-gatuna-en" data-en-size="2,4 MB" style="--df:#E9A7E3;--di:#261725;--nf:#1A1228;--ni:#FCA0E8">
 <div class="cmp">
 <img class="n" src="../../dashpacks/casita-gatuna-noche.jpg" alt="Caseta Gatuna, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/casita-gatuna-dia.jpg" alt="Caseta Gatuna, de dia" width="800" height="416">
@@ -174,7 +175,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Costa Sunset amb el mapa dins del disseny i les xifres de revolucions, temperatura i voltatge en gran. De dia i de nit.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset-mapa.rsdash" data-name="Costa Sunset · Mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/costa-sunset-mapa.rsdash" download>Baixa <span class="size">4,4 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#A1C8DB;--di:#09202A;--nf:#011929;--ni:#5EE38B">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/cabina" data-es-size="4,2 MB" data-en="../../dashpacks/en/cabina-en" data-en-size="4,2 MB" style="--df:#A1C8DB;--di:#09202A;--nf:#011929;--ni:#5EE38B">
 <div class="cmp">
 <img class="n" src="../../dashpacks/cabina-noche.jpg" alt="Cabina, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/cabina-dia.jpg" alt="Cabina, de dia" width="800" height="416">
@@ -187,7 +188,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Cabina d&#x27;avió: el mapa a la pantalla central, columnes de velocitat i revolucions, dades del motor en verd i rumb, altitud i hora a la dreta. De dia i de nit.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/cabina.rsdash" data-name="Cabina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/cabina.rsdash" download>Baixa <span class="size">4,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#DFE2E6;--di:#17191B;--nf:#111315;--ni:#FF5566">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/carbono-gt" data-es-size="3,4 MB" data-en="../../dashpacks/en/carbono-gt-en" data-en-size="3,4 MB" style="--df:#DFE2E6;--di:#17191B;--nf:#111315;--ni:#FF5566">
 <div class="cmp">
 <img class="n" src="../../dashpacks/carbono-gt-noche.jpg" alt="Carboni GT, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/carbono-gt-dia.jpg" alt="Carboni GT, de dia" width="800" height="416">
@@ -200,7 +201,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Fibra de carboni i vermell anoditzat: comptarevolucions en arc, llums de canvi, velocitat en gran i el mapa en una finestra central. De dia, titani raspallat.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/carbono-gt.rsdash" data-name="Carboni GT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/carbono-gt.rsdash" download>Baixa <span class="size">3,4 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#FF4326;--di:#14110F;--nf:#1A0D0A;--ni:#FF5A3C">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/cartel" data-es-size="2,5 MB" data-en="../../dashpacks/en/cartel-en" data-en-size="2,5 MB" style="--df:#FF4326;--di:#14110F;--nf:#1A0D0A;--ni:#FF5A3C">
 <div class="cmp">
 <img class="n" src="../../dashpacks/cartel-noche.jpg" alt="Cartell, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/cartel-dia.jpg" alt="Cartell, de dia" width="800" height="416">
@@ -213,7 +214,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Un cartell tipogràfic: la velocitat ocupa tota la pantalla en negre, amb una columna vermella per a revolucions, temperatura, voltatge i accelerador. De nit, en negatiu.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/cartel.rsdash" data-name="Cartell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/cartel.rsdash" download>Baixa <span class="size">2,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#74CFF2;--di:#072029;--nf:#13142B;--ni:#E7BF4A">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/ciudad" data-es-size="3,2 MB" data-en="../../dashpacks/en/ciudad-en" data-en-size="3,2 MB" style="--df:#74CFF2;--di:#072029;--nf:#13142B;--ni:#E7BF4A">
 <div class="cmp">
 <img class="n" src="../../dashpacks/ciudad-noche.jpg" alt="Ciutat, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/ciudad-dia.jpg" alt="Ciutat, de dia" width="800" height="416">
@@ -226,7 +227,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Una ciutat isomètrica que és un comptarevolucions: catorze torres les finestres de les quals s&#x27;encenen una darrere l&#x27;altra, les tres últimes en vermell. De dia i de nit.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/ciudad.rsdash" data-name="Ciutat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/ciudad.rsdash" download>Baixa <span class="size">3,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E3BE02;--di:#221D08;--nf:#1C1127;--ni:#FFA3CF">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/comic" data-es-size="4,8 MB" data-en="../../dashpacks/en/comic-en" data-en-size="4,8 MB" style="--df:#E3BE02;--di:#221D08;--nf:#1C1127;--ni:#FFA3CF">
 <div class="cmp">
 <img class="n" src="../../dashpacks/comic-noche.jpg" alt="Còmic, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/comic-dia.jpg" alt="Còmic, de dia" width="800" height="416">
@@ -239,7 +240,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Pàgina de còmic: la velocitat esclata en un globus sobre raigs i trama de punts, amb quatre rètols inclinats per a les dades. De dia en groc, de nit en blau i magenta.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/comic.rsdash" data-name="Còmic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/comic.rsdash" download>Baixa <span class="size">4,8 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#AEC4DA;--di:#101E2D;--nf:#08172B;--ni:#FEB16F">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/cronografo" data-es-size="4,2 MB" data-en="../../dashpacks/en/cronografo-en" data-en-size="4,2 MB" style="--df:#AEC4DA;--di:#101E2D;--nf:#08172B;--ni:#FEB16F">
 <div class="cmp">
 <img class="n" src="../../dashpacks/cronografo-noche.jpg" alt="Cronògraf, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/cronografo-dia.jpg" alt="Cronògraf, de dia" width="800" height="416">
@@ -252,7 +253,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Dues esferes de cronògraf d&#x27;acer amb guilloché, subesferes per a temperatura, voltatge, accelerador i càrrega, i el mapa en una finestra central. De dia, esferes platejades.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/cronografo.rsdash" data-name="Cronògraf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/cronografo.rsdash" download>Baixa <span class="size">4,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E3BA74;--di:#261B08;--nf:#15142B;--ni:#FEB34A">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/orbita" data-es-size="4,1 MB" data-en="../../dashpacks/en/orbita-en" data-en-size="4,1 MB" style="--df:#E3BA74;--di:#261B08;--nf:#15142B;--ni:#FEB34A">
 <div class="cmp">
 <img class="n" src="../../dashpacks/orbita-noche.jpg" alt="Òrbita, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/orbita-dia.jpg" alt="Òrbita, de dia" width="800" height="416">
@@ -265,7 +266,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Un sistema solar: la velocitat és el sol, les revolucions un cometa que recorre la seva òrbita i cada dada un planeta. De dia, un atles d&#x27;estrelles a tinta i or.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/orbita.rsdash" data-name="Òrbita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/orbita.rsdash" download>Baixa <span class="size">4,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#F6AAA4;--di:#2B1614;--nf:#011D10;--ni:#53E39C">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/pulso" data-es-size="7,8 MB" data-en="../../dashpacks/en/pulso-en" data-en-size="7,8 MB" style="--df:#F6AAA4;--di:#2B1614;--nf:#011D10;--ni:#53E39C">
 <div class="cmp">
 <img class="n" src="../../dashpacks/pulso-noche.jpg" alt="Pols, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/pulso-dia.jpg" alt="Pols, de dia" width="800" height="416">
@@ -278,7 +279,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>El motor en un monitor: una ona que batega més ràpid i més fort a mesura que pugen les revolucions, i es posa vermella a prop del tall d&#x27;injecció. De dia, paper mil·limetrat de registre.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/pulso.rsdash" data-name="Pols"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/pulso.rsdash" download>Baixa <span class="size">7,8 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#6DB8EF;--di:#0D1A26;--nf:#2A1024;--ni:#FFB15C">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/rally-raid" data-es-size="3,1 MB" data-en="../../dashpacks/en/rally-raid-en" data-en-size="3,1 MB" style="--df:#6DB8EF;--di:#0D1A26;--nf:#2A1024;--ni:#FFB15C">
 <div class="cmp">
 <img class="n" src="../../dashpacks/rally-raid-noche.jpg" alt="Rally Raid, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/rally-raid-dia.jpg" alt="Rally Raid, de dia" width="800" height="416">
@@ -291,7 +292,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Torre de navegació a les dunes: llibre de ruta amb parcial, mitjana i màxima, velocitat en gran i sis caselles de tripmaster. Quasi tot surt del mòbil, així que llueix també sense OBD.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/rally-raid.rsdash" data-name="Rally Raid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/rally-raid.rsdash" download>Baixa <span class="size">3,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#F4C21F;--di:#15130C;--nf:#16130A;--ni:#F4C21F">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/salidas" data-es-size="3,0 MB" data-en="../../dashpacks/en/salidas-en" data-en-size="3,0 MB" style="--df:#F4C21F;--di:#15130C;--nf:#16130A;--ni:#F4C21F">
 <div class="cmp">
 <img class="n" src="../../dashpacks/salidas-noche.jpg" alt="Sortides, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/salidas-dia.jpg" alt="Sortides, de dia" width="800" height="416">
@@ -304,7 +305,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>El panell de lamel·les d&#x27;una estació: la velocitat en tres lamel·les grans i una fila per a cada dada, amb capçalera groga. De dia, panell blanc amb xifres negres.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/salidas.rsdash" data-name="Sortides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/salidas.rsdash" download>Baixa <span class="size">3,0 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#D5BBA8;--di:#29190B;--nf:#0D162C;--ni:#D3C0B1">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/tinta" data-es-size="2,7 MB" data-en="../../dashpacks/en/tinta-en" data-en-size="2,7 MB" style="--df:#D5BBA8;--di:#29190B;--nf:#0D162C;--ni:#D3C0B1">
 <div class="cmp">
 <img class="n" src="../../dashpacks/tinta-noche.jpg" alt="Tinta, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/tinta-dia.jpg" alt="Tinta, de dia" width="800" height="416">
@@ -317,7 +318,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Pintura a l&#x27;aiguada: muntanyes entre la boira, sol vermell i les revolucions en una pinzellada que creix al voltant de la velocitat. De nit, tinta clara sobre paper anyil.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/tinta.rsdash" data-name="Tinta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/tinta.rsdash" download>Baixa <span class="size">2,7 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E5B78A;--di:#28190A;--nf:#271004;--ni:#EEBB58">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/vatios" data-es-size="3,5 MB" data-en="../../dashpacks/en/vatios-en" data-en-size="3,5 MB" style="--df:#E5B78A;--di:#28190A;--nf:#271004;--ni:#EEBB58">
 <div class="cmp">
 <img class="n" src="../../dashpacks/vatios-noche.jpg" alt="Watts, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/vatios-dia.jpg" alt="Watts, de dia" width="800" height="416">
@@ -330,7 +331,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Frontal d&#x27;amplificador dels 70: dos vúmetres d&#x27;agulla per a revolucions i accelerador, velocitat en una pantalla verda, alumini raspallat i noguera. De dia i de nit.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/vatios.rsdash" data-name="Watts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/vatios.rsdash" download>Baixa <span class="size">3,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#8AC9F6;--di:#0C1F2C;--nf:#261101;--ni:#7FDC9A">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/vitral" data-es-size="4,2 MB" data-en="../../dashpacks/en/vitral-en" data-en-size="4,2 MB" style="--df:#8AC9F6;--di:#0C1F2C;--nf:#261101;--ni:#7FDC9A">
 <div class="cmp">
 <img class="n" src="../../dashpacks/vitral-noche.jpg" alt="Vitrall, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/vitral-dia.jpg" alt="Vitrall, de dia" width="800" height="416">
@@ -356,7 +357,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>De Francesc: panells de vidre amb una finestra gran per al mapa o Android Auto, la bateria del mòbil, el pròxim gir i els quilòmetres del viatge. De dia i de nit.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/zt-alternativa.rsdash" data-name="ZT-Alternativa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/zt-alternativa.rsdash" download>Baixa <span class="size">0,9 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#89C8FE;--di:#0E1F2C;--nf:#11152B;--ni:#FEABA0">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/arcade" data-es-size="0,0 MB" data-en="../../dashpacks/en/arcade-en" data-en-size="0,0 MB" style="--df:#89C8FE;--di:#0E1F2C;--nf:#11152B;--ni:#FEABA0">
 <div class="cmp">
 <img class="n" src="../../dashpacks/arcade-noche.jpg" alt="Arcade, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/arcade-dia.jpg" alt="Arcade, de dia" width="800" height="416">
@@ -382,7 +383,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Gran turisme italià dels 70: carcassa negra, dues esferes profundes amb xifres verd pàl·lid i agulles taronja, envoltades de cuir cosit. De dia, cuir gris i alumini raspallat.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/berlinetta.rsdash" data-name="Berlinetta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/berlinetta.rsdash" download>Baixa <span class="size">3,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#62CF8E;--di:#0C2114;--nf:#0E150D;--ni:#7DF5AE">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/carguero" data-es-size="2,1 MB" data-en="../../dashpacks/en/carguero-en" data-en-size="2,1 MB" style="--df:#62CF8E;--di:#0C2114;--nf:#0E150D;--ni:#7DF5AE">
 <div class="cmp">
 <img class="n" src="../../dashpacks/carguero-noche.jpg" alt="Carguer, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/carguero-dia.jpg" alt="Carguer, de dia" width="800" height="416">
@@ -418,7 +419,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>De Luis Gil: pantalla multifunció de caça en verd, amb revolucions i velocitat en arcs concèntrics, dades del motor a l&#x27;esquerra i navegació a la dreta. De dia, fons clar amb tinta verda.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/caza-mfd.rsdash" data-name="Caza MFD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/caza-mfd.rsdash" download>Baixa <span class="size">0,3 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#FBA7A6;--di:#2B1616;--nf:#280E0F;--ni:#6DD9D5">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/cinta" data-es-size="4,0 MB" data-en="../../dashpacks/en/cinta-en" data-en-size="4,0 MB" style="--df:#FBA7A6;--di:#2B1616;--nf:#280E0F;--ni:#6DD9D5">
 <div class="cmp">
 <img class="n" src="../../dashpacks/cinta-noche.jpg" alt="Cinta, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/cinta-dia.jpg" alt="Cinta, de dia" width="800" height="416">
@@ -444,7 +445,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Megaciutat cyberpunk sota la pluja, amb el mapa dins del disseny: neó groc, cian i magenta, velocitat enorme amb desdoblament cromàtic i revolucions en segments inclinats. De dia, la mateixa ciutat sota el smog.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/distrito-neon.rsdash" data-name="Districte Neó"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/distrito-neon.rsdash" download>Baixa <span class="size">3,8 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#A9BFA6;--di:#0F1C16;--nf:#05130F;--ni:#3BE3CF">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/fluorescente" data-es-size="1,6 MB" data-en="../../dashpacks/en/fluorescente-en" data-en-size="1,6 MB" style="--df:#A9BFA6;--di:#0F1C16;--nf:#05130F;--ni:#3BE3CF">
 <div class="cmp">
 <img class="n" src="../../dashpacks/fluorescente-noche.jpg" alt="Fluorescent, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/fluorescente-dia.jpg" alt="Fluorescent, de dia" width="800" height="416">
@@ -470,7 +471,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>De Luis Gil: cabina de caça amb tres pantalles multifunció de fòsfor verd, comptarevolucions d&#x27;agulla, velocitat al centre i les dades del motor en barres. De dia, pantalles clares amb tinta verda fosca.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/hornetverde.rsdash" data-name="Cockpit caza verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/hornetverde.rsdash" download>Baixa <span class="size">0,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#C9D4F2;--di:#1B2438;--nf:#070D22;--ni:#8FB0FF">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/linea" data-es-size="3,6 MB" data-en="../../dashpacks/en/linea-en" data-en-size="3,6 MB" style="--df:#C9D4F2;--di:#1B2438;--nf:#070D22;--ni:#8FB0FF">
 <div class="cmp">
 <img class="n" src="../../dashpacks/linea-noche.jpg" alt="Línia, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/linea-dia.jpg" alt="Línia, de dia" width="800" height="416">
@@ -483,7 +484,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Prototip elèctric: gairebé res. Una xifra fina enorme i una sola línia de llum per a les revolucions, amb un punt brillant a la punta. De dia, paper marfil amb tipografia grafit.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/linea.rsdash" data-name="Línia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/linea.rsdash" download>Baixa <span class="size">3,6 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#F6B069;--di:#28190A;--nf:#151A01;--ni:#FEB16C">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/lupa" data-es-size="3,5 MB" data-en="../../dashpacks/en/lupa-en" data-en-size="3,5 MB" style="--df:#F6B069;--di:#28190A;--nf:#151A01;--ni:#FEB16C">
 <div class="cmp">
 <img class="n" src="../../dashpacks/lupa-noche.jpg" alt="Lupa, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/lupa-dia.jpg" alt="Lupa, de dia" width="800" height="416">
@@ -496,7 +497,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Francès dels 70: la velocitat gira en un tambor taronja darrere una lupa d&#x27;alumini, entre dues torres de segments per a revolucions i accelerador. De dia, tambor ambre sobre tauler sorra.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/lupa.rsdash" data-name="Lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/lupa.rsdash" download>Baixa <span class="size">3,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E3B888;--di:#271A09;--nf:#280F08;--ni:#FEAF83">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/magma" data-es-size="2,5 MB" data-en="../../dashpacks/en/magma-en" data-en-size="2,5 MB" style="--df:#E3B888;--di:#271A09;--nf:#280F08;--ni:#FEAF83">
 <div class="cmp">
 <img class="n" src="../../dashpacks/magma-noche.jpg" alt="Magma, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/magma-dia.jpg" alt="Magma, de dia" width="800" height="416">
@@ -519,7 +520,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>De Luis Gil: la pantalla blava d&#x27;un ordinador domèstic de 8 bits, amb la velocitat i les revolucions en barres de blocs, com un programa en BASIC. Un sol mode.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/moto-basic-64.rsdash" data-name="BASIC 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/moto-basic-64.rsdash" download>Baixa <span class="size">0,0 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#FF4FA3;--di:#22061A;--nf:#220A20;--ni:#FF6DB6">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/neon" data-es-size="3,4 MB" data-en="../../dashpacks/en/neon-en" data-en-size="3,4 MB" style="--df:#FF4FA3;--di:#22061A;--nf:#220A20;--ni:#FF6DB6">
 <div class="cmp">
 <img class="n" src="../../dashpacks/neon-noche.jpg" alt="Neó, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/neon-dia.jpg" alt="Neó, de dia" width="800" height="416">
@@ -532,7 +533,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Rètol de tubs de neó sobre una paret de maó: la velocitat en rosa, les revolucions en un arc groc que s&#x27;encén per trams fins al vermell. De dia, el mateix rètol al sol.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/neon.rsdash" data-name="Neó"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/neon.rsdash" download>Baixa <span class="size">3,4 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#DDAE70;--di:#24140A;--nf:#160B05;--ni:#FF9238">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/nixie" data-es-size="3,1 MB" data-en="../../dashpacks/en/nixie-en" data-en-size="3,1 MB" style="--df:#DDAE70;--di:#24140A;--nf:#160B05;--ni:#FF9238">
 <div class="cmp">
 <img class="n" src="../../dashpacks/nixie-noche.jpg" alt="Nixie, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/nixie-dia.jpg" alt="Nixie, de dia" width="800" height="416">
@@ -545,7 +546,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Tubs de càtode fred de laboratori sobre una peanya de noguera: velocitat, revolucions i hora cremen en xifres taronja dins d&#x27;ampul·les de vidre. De dia, roure clar i taller lluminós.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/nixie.rsdash" data-name="Nixie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/nixie.rsdash" download>Baixa <span class="size">3,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#ABCBB0;--di:#102214;--nf:#0B1C07;--ni:#6CE182">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/refugio" data-es-size="4,6 MB" data-en="../../dashpacks/en/refugio-en" data-en-size="4,6 MB" style="--df:#ABCBB0;--di:#102214;--nf:#0B1C07;--ni:#6CE182">
 <div class="cmp">
 <img class="n" src="../../dashpacks/refugio-noche.jpg" alt="Refugi, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/refugio-dia.jpg" alt="Refugi, de dia" width="800" height="416">
@@ -558,7 +559,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Ordinador portàtil de l&#x27;era atòmica, amb el mapa dins del disseny: carcassa oliva amb reblons i una pantalla de fòsfor verd amb pestanyes i barres d&#x27;estat. De dia, pantalla verd grisenc amb tinta fosca.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/refugio.rsdash" data-name="Refugi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/refugio.rsdash" download>Baixa <span class="size">4,6 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#CBD873;--di:#171A0C;--nf:#17140A;--ni:#FFB640">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/superbike-90" data-es-size="1,1 MB" data-en="../../dashpacks/en/superbike-90-en" data-en-size="1,1 MB" style="--df:#CBD873;--di:#171A0C;--nf:#17140A;--ni:#FFB640">
 <div class="cmp">
 <img class="n" src="../../dashpacks/superbike-90-noche.jpg" alt="Superbike 90, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/superbike-90-dia.jpg" alt="Superbike 90, de dia" width="800" height="416">
@@ -571,7 +572,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Esportiva japonesa dels 90: comptarevolucions blanc enorme amb zona vermella, velocitat en un LCD de set segments, escuma negra i llum de canvi. De nit, l&#x27;esfera es retroil·lumina en ambre.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/superbike-90.rsdash" data-name="Superbike 90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/superbike-90.rsdash" download>Baixa <span class="size">1,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E9DCC3;--di:#2E1B0E;--nf:#20140B;--ni:#F9914A">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/vinilo" data-es-size="4,3 MB" data-en="../../dashpacks/en/vinilo-en" data-en-size="4,3 MB" style="--df:#E9DCC3;--di:#2E1B0E;--nf:#20140B;--ni:#F9914A">
 <div class="cmp">
 <img class="n" src="../../dashpacks/vinilo-noche.jpg" alt="Vinil, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/vinilo-dia.jpg" alt="Vinil, de dia" width="800" height="416">
@@ -584,7 +585,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Un tocadiscos vist des de dalt: el braç recorre el disc amb les revolucions, que es llegeixen en un anell al voltant del plat, i l&#x27;etiqueta central taronja porta la velocitat. De dia, bedoll clar.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/vinilo.rsdash" data-name="Vinil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Envia a RideScreen</button><a class="btn ghost" href="../../dashpacks/vinilo.rsdash" download>Baixa <span class="size">4,3 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#FDAA7B;--di:#2A180D;--nf:#05182B;--ni:#41D9F8">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/visor" data-es-size="1,4 MB" data-en="../../dashpacks/en/visor-en" data-en-size="1,4 MB" style="--df:#FDAA7B;--di:#2A180D;--nf:#05182B;--ni:#41D9F8">
 <div class="cmp">
 <img class="n" src="../../dashpacks/visor-noche.jpg" alt="Visor, de nit" width="800" height="416" loading="lazy">
 <img class="d" data-src="../../dashpacks/visor-dia.jpg" alt="Visor, de dia" width="800" height="416">
@@ -610,7 +611,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script type="application/json" id="textos">{"count_one": "{n} disseny", "count_many": "{n} dissenys", "t_share": "Tria RideScreen al menú de compartir per importar «{name}».", "t_android": "Baixat. Obre'l des de la notificació de baixada amb RideScreen AA.", "t_ios": "Baixat. Obre'l a Fitxers i tria RideScreen a Comparteix.", "t_pc": "Baixat. Passa'l al mòbil i obre'l amb RideScreen."}</script>
-<script src="../../dashpacks/tarjetas.js?v=20261218"></script>
-<script src="../../dashpacks/galeria.js?v=20261218"></script>
+<script src="../../dashpacks/tarjetas.js?v=20261218b"></script>
+<script src="../../dashpacks/galeria.js?v=20261218b"></script>
+<script src="../../dashpacks/rotulos.js?v=20261218b"></script>
 </body>
 </html>

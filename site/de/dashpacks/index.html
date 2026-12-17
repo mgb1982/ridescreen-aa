@@ -28,7 +28,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
 <link rel="stylesheet" href="../../estilo.css?v=20261216">
-<link rel="stylesheet" href="../../dashpacks/galeria.css?v=20261218">
+<link rel="stylesheet" href="../../dashpacks/galeria.css?v=20261218b">
 </head>
 <body>
 <a class="salto" href="#grid">Zu den Designs springen</a>
@@ -65,6 +65,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <button class="chip" data-filter="map" aria-pressed="false">Mit Karte</button>
     <button class="chip" data-filter="ios" aria-pressed="false">Für iPhone</button>
     <span class="count" id="count" aria-live="polite"></span>
+    <div class="modo rot" id="rotulos" role="group" aria-label="Language of the labels on the dash"><span aria-hidden="true">Labels</span><button type="button" data-l="es" aria-pressed="false" aria-label="Español" title="Español">ES</button><button type="button" data-l="en" aria-pressed="true" aria-label="English" title="English">EN</button></div>
     <div class="modo" id="modo" role="group" aria-label="Alle bei Tag oder bei Nacht ansehen"><button type="button" data-m="dia" aria-pressed="false">Tag</button><button type="button" data-m="noche" aria-pressed="true">Nacht</button></div>
   </div>
 
@@ -109,10 +110,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Küstenstadt im Abendlicht mit Palmen und Flamingos, Minikarte mit ihren drei Balken, Sterne, die mit der Drehzahl angehen, und grüner Zähler. Bei Tag und bei Nacht.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset.rsdash" data-name="Costa Sunset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/costa-sunset.rsdash" download>Herunterladen <span class="size">4,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#DCBD7C;--di:#241C08;--nf:#0F162C;--ni:#E8BE62">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/escuela-magia" data-es-size="4,2 MB" data-en="../../dashpacks/en/escuela-magia-en" data-en-size="4,2 MB" style="--df:#DCBD7C;--di:#241C08;--nf:#0F162C;--ni:#E8BE62">
 <div class="cmp">
-<img class="n" src="../../dashpacks/escuela-magia-noche.jpg" alt="School of Magic, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/escuela-magia-dia.jpg" alt="School of Magic, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/escuela-magia-en-noche.jpg" alt="School of Magic, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/escuela-magia-en-dia.jpg" alt="School of Magic, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="School of Magic: wischen, um den Tagmodus zu sehen">
 </div>
@@ -120,12 +121,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>School of Magic</h2>
 <p>Steinschloss unterm Mond, Messing-Astrolabium, in dem ein Zauberstab die Drehzahl zeigt, schwebende Kerzen fürs Gas und Zaubertrank-Fläschchen. Bei Tag eine Pergamentkarte.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/escuela-magia.rsdash" data-name="School of Magic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/escuela-magia.rsdash" download>Herunterladen <span class="size">4,2 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/escuela-magia-en.rsdash" data-name="School of Magic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/escuela-magia-en.rsdash" download>Herunterladen <span class="size">4,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#86DA73;--di:#142111;--nf:#0D162C;--ni:#84DE70">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/mundo-bloques" data-es-size="0,7 MB" data-en="../../dashpacks/en/mundo-bloques-en" data-en-size="0,7 MB" style="--df:#86DA73;--di:#142111;--nf:#0D162C;--ni:#84DE70">
 <div class="cmp">
-<img class="n" src="../../dashpacks/mundo-bloques-noche.jpg" alt="Block World, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/mundo-bloques-dia.jpg" alt="Block World, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/mundo-bloques-en-noche.jpg" alt="Block World, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/mundo-bloques-en-dia.jpg" alt="Block World, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Block World: wischen, um den Tagmodus zu sehen">
 </div>
@@ -133,12 +134,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Block World</h2>
 <p>Pixel-Art-Blockwelt: Herzen fürs Gas, Erfahrungsleiste für die Drehzahl und ein Inventar, das sich mit dem Tempo füllt. Bei Tag und bei Nacht.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/mundo-bloques.rsdash" data-name="Block World"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/mundo-bloques.rsdash" download>Herunterladen <span class="size">0,7 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/mundo-bloques-en.rsdash" data-name="Block World"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/mundo-bloques-en.rsdash" download>Herunterladen <span class="size">0,7 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E9A7E3;--di:#261725;--nf:#1A1228;--ni:#FCA0E8">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/casita-gatuna" data-es-size="2,4 MB" data-en="../../dashpacks/en/casita-gatuna-en" data-en-size="2,4 MB" style="--df:#E9A7E3;--di:#261725;--nf:#1A1228;--ni:#FCA0E8">
 <div class="cmp">
-<img class="n" src="../../dashpacks/casita-gatuna-noche.jpg" alt="Kitty House, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/casita-gatuna-dia.jpg" alt="Kitty House, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/casita-gatuna-en-noche.jpg" alt="Kitty House, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/casita-gatuna-en-dia.jpg" alt="Kitty House, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Kitty House: wischen, um den Tagmodus zu sehen">
 </div>
@@ -146,7 +147,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Kitty House</h2>
 <p>Für die Kleinen: Ein Regenbogen, der einen Katzenkopf zeichnet, zeigt die Drehzahl, dazu Pfötchen und Sterne, die angehen. Bei Tag und bei Nacht.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/casita-gatuna.rsdash" data-name="Kitty House"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/casita-gatuna.rsdash" download>Herunterladen <span class="size">2,4 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/casita-gatuna-en.rsdash" data-name="Kitty House"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/casita-gatuna-en.rsdash" download>Herunterladen <span class="size">2,4 MB</span></a></div>
 </div></article>
 <article class="pack" data-map="0" data-ios="1" style="--df:#F5B33B;--di:#261B08;--nf:#0D162C;--ni:#F9B73F">
 <div class="cmp">
@@ -174,10 +175,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Costa Sunset mit der Karte im Design und großen Zahlen für Drehzahl, Temperatur und Spannung. Bei Tag und bei Nacht.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/costa-sunset-mapa.rsdash" data-name="Costa Sunset · Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/costa-sunset-mapa.rsdash" download>Herunterladen <span class="size">4,4 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#A1C8DB;--di:#09202A;--nf:#011929;--ni:#5EE38B">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/cabina" data-es-size="4,2 MB" data-en="../../dashpacks/en/cabina-en" data-en-size="4,2 MB" style="--df:#A1C8DB;--di:#09202A;--nf:#011929;--ni:#5EE38B">
 <div class="cmp">
-<img class="n" src="../../dashpacks/cabina-noche.jpg" alt="Cockpit, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/cabina-dia.jpg" alt="Cockpit, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/cabina-en-noche.jpg" alt="Cockpit, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/cabina-en-dia.jpg" alt="Cockpit, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Cockpit: wischen, um den Tagmodus zu sehen">
 </div>
@@ -185,12 +186,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Mit Karte</span></div>
 <h2>Cockpit</h2>
 <p>Flugzeugcockpit: die Karte auf dem Mittelbildschirm, Säulen für Tempo und Drehzahl, Motordaten in Grün und rechts Kurs, Höhe und Uhrzeit. Bei Tag und bei Nacht.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cabina.rsdash" data-name="Cockpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/cabina.rsdash" download>Herunterladen <span class="size">4,2 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/cabina-en.rsdash" data-name="Cockpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/cabina-en.rsdash" download>Herunterladen <span class="size">4,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#DFE2E6;--di:#17191B;--nf:#111315;--ni:#FF5566">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/carbono-gt" data-es-size="3,4 MB" data-en="../../dashpacks/en/carbono-gt-en" data-en-size="3,4 MB" style="--df:#DFE2E6;--di:#17191B;--nf:#111315;--ni:#FF5566">
 <div class="cmp">
-<img class="n" src="../../dashpacks/carbono-gt-noche.jpg" alt="Carbon GT, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/carbono-gt-dia.jpg" alt="Carbon GT, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/carbono-gt-en-noche.jpg" alt="Carbon GT, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/carbono-gt-en-dia.jpg" alt="Carbon GT, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Carbon GT: wischen, um den Tagmodus zu sehen">
 </div>
@@ -198,12 +199,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Mit Karte</span></div>
 <h2>Carbon GT</h2>
 <p>Carbonfaser und rot eloxiert: Drehzahlmesser als Bogen, Schaltlichter, großes Tempo und die Karte in einem Fenster in der Mitte. Bei Tag gebürstetes Titan.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/carbono-gt.rsdash" data-name="Carbon GT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/carbono-gt.rsdash" download>Herunterladen <span class="size">3,4 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/carbono-gt-en.rsdash" data-name="Carbon GT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/carbono-gt-en.rsdash" download>Herunterladen <span class="size">3,4 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#FF4326;--di:#14110F;--nf:#1A0D0A;--ni:#FF5A3C">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/cartel" data-es-size="2,5 MB" data-en="../../dashpacks/en/cartel-en" data-en-size="2,5 MB" style="--df:#FF4326;--di:#14110F;--nf:#1A0D0A;--ni:#FF5A3C">
 <div class="cmp">
-<img class="n" src="../../dashpacks/cartel-noche.jpg" alt="Poster, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/cartel-dia.jpg" alt="Poster, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/cartel-en-noche.jpg" alt="Poster, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/cartel-en-dia.jpg" alt="Poster, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Poster: wischen, um den Tagmodus zu sehen">
 </div>
@@ -211,12 +212,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Poster</h2>
 <p>Ein Typo-Plakat: Das Tempo füllt in Schwarz den ganzen Bildschirm, mit einer roten Spalte für Drehzahl, Temperatur, Spannung und Gas. Bei Nacht im Negativ.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cartel.rsdash" data-name="Poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/cartel.rsdash" download>Herunterladen <span class="size">2,5 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/cartel-en.rsdash" data-name="Poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/cartel-en.rsdash" download>Herunterladen <span class="size">2,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#74CFF2;--di:#072029;--nf:#13142B;--ni:#E7BF4A">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/ciudad" data-es-size="3,2 MB" data-en="../../dashpacks/en/ciudad-en" data-en-size="3,2 MB" style="--df:#74CFF2;--di:#072029;--nf:#13142B;--ni:#E7BF4A">
 <div class="cmp">
-<img class="n" src="../../dashpacks/ciudad-noche.jpg" alt="City, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/ciudad-dia.jpg" alt="City, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/ciudad-en-noche.jpg" alt="City, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/ciudad-en-dia.jpg" alt="City, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="City: wischen, um den Tagmodus zu sehen">
 </div>
@@ -224,12 +225,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>City</h2>
 <p>Eine isometrische Stadt als Drehzahlmesser: vierzehn Türme, deren Fenster nacheinander angehen, die letzten drei in Rot. Bei Tag und bei Nacht.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/ciudad.rsdash" data-name="City"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/ciudad.rsdash" download>Herunterladen <span class="size">3,2 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/ciudad-en.rsdash" data-name="City"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/ciudad-en.rsdash" download>Herunterladen <span class="size">3,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E3BE02;--di:#221D08;--nf:#1C1127;--ni:#FFA3CF">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/comic" data-es-size="4,8 MB" data-en="../../dashpacks/en/comic-en" data-en-size="4,8 MB" style="--df:#E3BE02;--di:#221D08;--nf:#1C1127;--ni:#FFA3CF">
 <div class="cmp">
-<img class="n" src="../../dashpacks/comic-noche.jpg" alt="Comic, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/comic-dia.jpg" alt="Comic, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/comic-en-noche.jpg" alt="Comic, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/comic-en-dia.jpg" alt="Comic, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Comic: wischen, um den Tagmodus zu sehen">
 </div>
@@ -237,12 +238,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Comic</h2>
 <p>Comicseite: Das Tempo platzt in einer Sprechblase über Strahlen und Rasterpunkten, mit vier schrägen Textboxen für die Daten. Bei Tag in Gelb, bei Nacht in Blau und Magenta.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/comic.rsdash" data-name="Comic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/comic.rsdash" download>Herunterladen <span class="size">4,8 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/comic-en.rsdash" data-name="Comic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/comic-en.rsdash" download>Herunterladen <span class="size">4,8 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#AEC4DA;--di:#101E2D;--nf:#08172B;--ni:#FEB16F">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/cronografo" data-es-size="4,2 MB" data-en="../../dashpacks/en/cronografo-en" data-en-size="4,2 MB" style="--df:#AEC4DA;--di:#101E2D;--nf:#08172B;--ni:#FEB16F">
 <div class="cmp">
-<img class="n" src="../../dashpacks/cronografo-noche.jpg" alt="Chronograph, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/cronografo-dia.jpg" alt="Chronograph, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/cronografo-en-noche.jpg" alt="Chronograph, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/cronografo-en-dia.jpg" alt="Chronograph, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Chronograph: wischen, um den Tagmodus zu sehen">
 </div>
@@ -250,12 +251,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Mit Karte</span></div>
 <h2>Chronograph</h2>
 <p>Zwei Chronographen-Zifferblätter aus Stahl mit Guilloche, Hilfszifferblätter für Temperatur, Spannung, Gas und Last und die Karte in einem Fenster in der Mitte. Bei Tag silberne Zifferblätter.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cronografo.rsdash" data-name="Chronograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/cronografo.rsdash" download>Herunterladen <span class="size">4,2 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/cronografo-en.rsdash" data-name="Chronograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/cronografo-en.rsdash" download>Herunterladen <span class="size">4,2 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E3BA74;--di:#261B08;--nf:#15142B;--ni:#FEB34A">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/orbita" data-es-size="4,1 MB" data-en="../../dashpacks/en/orbita-en" data-en-size="4,1 MB" style="--df:#E3BA74;--di:#261B08;--nf:#15142B;--ni:#FEB34A">
 <div class="cmp">
-<img class="n" src="../../dashpacks/orbita-noche.jpg" alt="Orbit, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/orbita-dia.jpg" alt="Orbit, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/orbita-en-noche.jpg" alt="Orbit, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/orbita-en-dia.jpg" alt="Orbit, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Orbit: wischen, um den Tagmodus zu sehen">
 </div>
@@ -263,12 +264,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Orbit</h2>
 <p>Ein Sonnensystem: Das Tempo ist die Sonne, die Drehzahl ein Komet auf seiner Bahn und jeder Wert ein Planet. Bei Tag ein Sternatlas in Tinte und Gold.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/orbita.rsdash" data-name="Orbit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/orbita.rsdash" download>Herunterladen <span class="size">4,1 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/orbita-en.rsdash" data-name="Orbit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/orbita-en.rsdash" download>Herunterladen <span class="size">4,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#F6AAA4;--di:#2B1614;--nf:#011D10;--ni:#53E39C">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/pulso" data-es-size="7,8 MB" data-en="../../dashpacks/en/pulso-en" data-en-size="7,8 MB" style="--df:#F6AAA4;--di:#2B1614;--nf:#011D10;--ni:#53E39C">
 <div class="cmp">
-<img class="n" src="../../dashpacks/pulso-noche.jpg" alt="Pulse, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/pulso-dia.jpg" alt="Pulse, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/pulso-en-noche.jpg" alt="Pulse, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/pulso-en-dia.jpg" alt="Pulse, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Pulse: wischen, um den Tagmodus zu sehen">
 </div>
@@ -276,12 +277,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Pulse</h2>
 <p>Der Motor auf einem Monitor: eine Welle, die mit steigender Drehzahl schneller und stärker schlägt und nahe am Begrenzer rot wird. Bei Tag Millimeterpapier.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/pulso.rsdash" data-name="Pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/pulso.rsdash" download>Herunterladen <span class="size">7,8 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/pulso-en.rsdash" data-name="Pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/pulso-en.rsdash" download>Herunterladen <span class="size">7,8 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#6DB8EF;--di:#0D1A26;--nf:#2A1024;--ni:#FFB15C">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/rally-raid" data-es-size="3,1 MB" data-en="../../dashpacks/en/rally-raid-en" data-en-size="3,1 MB" style="--df:#6DB8EF;--di:#0D1A26;--nf:#2A1024;--ni:#FFB15C">
 <div class="cmp">
-<img class="n" src="../../dashpacks/rally-raid-noche.jpg" alt="Rally Raid, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/rally-raid-dia.jpg" alt="Rally Raid, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/rally-raid-en-noche.jpg" alt="Rally Raid, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/rally-raid-en-dia.jpg" alt="Rally Raid, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Rally Raid: wischen, um den Tagmodus zu sehen">
 </div>
@@ -289,12 +290,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Rally Raid</h2>
 <p>Navigationsturm in den Dünen: Roadbook mit Trip, Schnitt und Höchstwert, großes Tempo und sechs Tripmaster-Felder. Fast alles kommt vom Handy, daher macht es auch ohne OBD etwas her.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/rally-raid.rsdash" data-name="Rally Raid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/rally-raid.rsdash" download>Herunterladen <span class="size">3,1 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/rally-raid-en.rsdash" data-name="Rally Raid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/rally-raid-en.rsdash" download>Herunterladen <span class="size">3,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#F4C21F;--di:#15130C;--nf:#16130A;--ni:#F4C21F">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/salidas" data-es-size="3,0 MB" data-en="../../dashpacks/en/salidas-en" data-en-size="3,0 MB" style="--df:#F4C21F;--di:#15130C;--nf:#16130A;--ni:#F4C21F">
 <div class="cmp">
-<img class="n" src="../../dashpacks/salidas-noche.jpg" alt="Departures, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/salidas-dia.jpg" alt="Departures, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/salidas-en-noche.jpg" alt="Departures, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/salidas-en-dia.jpg" alt="Departures, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Departures: wischen, um den Tagmodus zu sehen">
 </div>
@@ -302,12 +303,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Departures</h2>
 <p>Die Anzeigetafel eines Bahnhofs: das Tempo auf drei großen Klappen und eine Zeile für jeden Wert, mit gelbem Kopf. Bei Tag eine weiße Tafel mit schwarzen Zahlen.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/salidas.rsdash" data-name="Departures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/salidas.rsdash" download>Herunterladen <span class="size">3,0 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/salidas-en.rsdash" data-name="Departures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/salidas-en.rsdash" download>Herunterladen <span class="size">3,0 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#D5BBA8;--di:#29190B;--nf:#0D162C;--ni:#D3C0B1">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/tinta" data-es-size="2,7 MB" data-en="../../dashpacks/en/tinta-en" data-en-size="2,7 MB" style="--df:#D5BBA8;--di:#29190B;--nf:#0D162C;--ni:#D3C0B1">
 <div class="cmp">
-<img class="n" src="../../dashpacks/tinta-noche.jpg" alt="Ink, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/tinta-dia.jpg" alt="Ink, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/tinta-en-noche.jpg" alt="Ink, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/tinta-en-dia.jpg" alt="Ink, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Ink: wischen, um den Tagmodus zu sehen">
 </div>
@@ -315,12 +316,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Ink</h2>
 <p>Aquarellmalerei: Berge im Nebel, rote Sonne und die Drehzahl als Pinselstrich, der um das Tempo wächst. Bei Nacht helle Tinte auf indigoblauem Papier.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/tinta.rsdash" data-name="Ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/tinta.rsdash" download>Herunterladen <span class="size">2,7 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/tinta-en.rsdash" data-name="Ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/tinta-en.rsdash" download>Herunterladen <span class="size">2,7 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E5B78A;--di:#28190A;--nf:#271004;--ni:#EEBB58">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/vatios" data-es-size="3,5 MB" data-en="../../dashpacks/en/vatios-en" data-en-size="3,5 MB" style="--df:#E5B78A;--di:#28190A;--nf:#271004;--ni:#EEBB58">
 <div class="cmp">
-<img class="n" src="../../dashpacks/vatios-noche.jpg" alt="Watts, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/vatios-dia.jpg" alt="Watts, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/vatios-en-noche.jpg" alt="Watts, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/vatios-en-dia.jpg" alt="Watts, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Watts: wischen, um den Tagmodus zu sehen">
 </div>
@@ -328,12 +329,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Watts</h2>
 <p>Verstärker-Frontplatte aus den 70ern: zwei Nadel-VU-Meter für Drehzahl und Gas, das Tempo in einem grünen Display, gebürstetes Aluminium und Nussbaum. Bei Tag und bei Nacht.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vatios.rsdash" data-name="Watts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/vatios.rsdash" download>Herunterladen <span class="size">3,5 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/vatios-en.rsdash" data-name="Watts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/vatios-en.rsdash" download>Herunterladen <span class="size">3,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#8AC9F6;--di:#0C1F2C;--nf:#261101;--ni:#7FDC9A">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/vitral" data-es-size="4,2 MB" data-en="../../dashpacks/en/vitral-en" data-en-size="4,2 MB" style="--df:#8AC9F6;--di:#0C1F2C;--nf:#261101;--ni:#7FDC9A">
 <div class="cmp">
-<img class="n" src="../../dashpacks/vitral-noche.jpg" alt="Stained Glass, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/vitral-dia.jpg" alt="Stained Glass, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/vitral-en-noche.jpg" alt="Stained Glass, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/vitral-en-dia.jpg" alt="Stained Glass, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Stained Glass: wischen, um den Tagmodus zu sehen">
 </div>
@@ -341,7 +342,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Stained Glass</h2>
 <p>Ein Kirchenfenster: Die Scheiben der Rosette gehen mit der Drehzahl einzeln an, von Blau bis Rot, mit vier Spitzbogenfenstern für die Daten. Bei Tag und bei Nacht.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vitral.rsdash" data-name="Stained Glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/vitral.rsdash" download>Herunterladen <span class="size">4,2 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/vitral-en.rsdash" data-name="Stained Glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/vitral-en.rsdash" download>Herunterladen <span class="size">4,2 MB</span></a></div>
 </div></article>
 <article class="pack" data-map="1" data-ios="1" style="--df:#9BC6EC;--di:#0E1F2C;--nf:#05182B;--ni:#88CDFD">
 <div class="cmp">
@@ -356,10 +357,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Von Francesc: Glasflächen mit einem großen Fenster für die Karte oder Android Auto, dazu Handy-Akku, nächste Abbiegung und die Kilometer der Fahrt. Bei Tag und bei Nacht.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/zt-alternativa.rsdash" data-name="ZT-Alternativa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/zt-alternativa.rsdash" download>Herunterladen <span class="size">0,9 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#89C8FE;--di:#0E1F2C;--nf:#11152B;--ni:#FEABA0">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/arcade" data-es-size="0,0 MB" data-en="../../dashpacks/en/arcade-en" data-en-size="0,0 MB" style="--df:#89C8FE;--di:#0E1F2C;--nf:#11152B;--ni:#FEABA0">
 <div class="cmp">
-<img class="n" src="../../dashpacks/arcade-noche.jpg" alt="Arcade, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/arcade-dia.jpg" alt="Arcade, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/arcade-en-noche.jpg" alt="Arcade, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/arcade-en-dia.jpg" alt="Arcade, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Arcade: wischen, um den Tagmodus zu sehen">
 </div>
@@ -367,7 +368,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Arcade</h2>
 <p>16-Bit-Rennspielautomat: Straße in Perspektive, die mit deinem Tempo vorbeizieht, Anzeige oben und Pixelzahlen. Bei Nacht Mond und Sterne, bei Tag blauer Himmel.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/arcade.rsdash" data-name="Arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/arcade.rsdash" download>Herunterladen <span class="size">0,0 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/arcade-en.rsdash" data-name="Arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/arcade-en.rsdash" download>Herunterladen <span class="size">0,0 MB</span></a></div>
 </div></article>
 <article class="pack" data-map="0" data-ios="1" style="--df:#CABFB3;--di:#271A09;--nf:#261101;--ni:#9BD69C">
 <div class="cmp">
@@ -382,10 +383,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Italienischer Gran Turismo der 70er: schwarze Instrumentenhaube, zwei tiefe Rundinstrumente mit blassgrünen Zahlen und orangen Nadeln, umgeben von genähtem Leder. Bei Tag graues Leder und gebürstetes Aluminium.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/berlinetta.rsdash" data-name="Berlinetta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/berlinetta.rsdash" download>Herunterladen <span class="size">3,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#62CF8E;--di:#0C2114;--nf:#0E150D;--ni:#7DF5AE">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/carguero" data-es-size="2,1 MB" data-en="../../dashpacks/en/carguero-en" data-en-size="2,1 MB" style="--df:#62CF8E;--di:#0C2114;--nf:#0E150D;--ni:#7DF5AE">
 <div class="cmp">
-<img class="n" src="../../dashpacks/carguero-noche.jpg" alt="Freighter, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/carguero-dia.jpg" alt="Freighter, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/carguero-en-noche.jpg" alt="Freighter, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/carguero-en-dia.jpg" alt="Freighter, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Freighter: wischen, um den Tagmodus zu sehen">
 </div>
@@ -393,7 +394,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Mit Karte</span></div>
 <h2>Freighter</h2>
 <p>Brücke eines Science-Fiction-Frachters der 70er, mit der Karte im Design: cremefarbener Kunststoff, leuchtende Knöpfe und Röhrenmonitore für Tempo, Drehzahl und Daten. Bei Tag und bei Nacht.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/carguero.rsdash" data-name="Freighter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/carguero.rsdash" download>Herunterladen <span class="size">2,1 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/carguero-en.rsdash" data-name="Freighter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/carguero-en.rsdash" download>Herunterladen <span class="size">2,1 MB</span></a></div>
 </div></article>
 <article class="pack" data-map="0" data-ios="1" style="--df:#C7C1AC;--di:#221D08;--nf:#1E1700;--ni:#CCC4A7">
 <div class="cmp">
@@ -418,10 +419,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Von Luis Gil: grünes Multifunktionsdisplay eines Jagdflugzeugs, mit Drehzahl und Tempo in konzentrischen Bögen, Motordaten links und Navigation rechts. Bei Tag heller Grund mit grüner Tinte.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/caza-mfd.rsdash" data-name="Fighter MFD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/caza-mfd.rsdash" download>Herunterladen <span class="size">0,3 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#FBA7A6;--di:#2B1616;--nf:#280E0F;--ni:#6DD9D5">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/cinta" data-es-size="4,0 MB" data-en="../../dashpacks/en/cinta-en" data-en-size="4,0 MB" style="--df:#FBA7A6;--di:#2B1616;--nf:#280E0F;--ni:#6DD9D5">
 <div class="cmp">
-<img class="n" src="../../dashpacks/cinta-noche.jpg" alt="Ribbon, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/cinta-dia.jpg" alt="Ribbon, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/cinta-en-noche.jpg" alt="Ribbon, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/cinta-en-dia.jpg" alt="Ribbon, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Ribbon: wischen, um den Tagmodus zu sehen">
 </div>
@@ -429,7 +430,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Ribbon</h2>
 <p>Amerikanisches Armaturenbrett der 60er: Ein rotes Band läuft hinter einem Chromrahmen über eine gerade Skala, ein dünneres zeigt die Drehzahl, auf gepolstertem granatrotem Vinyl. Bei Tag cremefarbenes Zifferblatt mit schwarzen Zahlen.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/cinta.rsdash" data-name="Ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/cinta.rsdash" download>Herunterladen <span class="size">4,0 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/cinta-en.rsdash" data-name="Ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/cinta-en.rsdash" download>Herunterladen <span class="size">4,0 MB</span></a></div>
 </div></article>
 <article class="pack" data-map="1" data-ios="1" style="--df:#D0C375;--di:#211D08;--nf:#201024;--ni:#D9C711">
 <div class="cmp">
@@ -444,10 +445,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Cyberpunk-Megacity im Regen, mit der Karte im Design: Neon in Gelb, Cyan und Magenta, riesiges Tempo mit Farbversatz und Drehzahl in schrägen Segmenten. Bei Tag dieselbe Stadt im Smog.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/distrito-neon.rsdash" data-name="Neon District"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/distrito-neon.rsdash" download>Herunterladen <span class="size">3,8 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#A9BFA6;--di:#0F1C16;--nf:#05130F;--ni:#3BE3CF">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/fluorescente" data-es-size="1,6 MB" data-en="../../dashpacks/en/fluorescente-en" data-en-size="1,6 MB" style="--df:#A9BFA6;--di:#0F1C16;--nf:#05130F;--ni:#3BE3CF">
 <div class="cmp">
-<img class="n" src="../../dashpacks/fluorescente-noche.jpg" alt="Fluorescent, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/fluorescente-dia.jpg" alt="Fluorescent, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/fluorescente-en-noche.jpg" alt="Fluorescent, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/fluorescente-en-dia.jpg" alt="Fluorescent, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Fluorescent: wischen, um den Tagmodus zu sehen">
 </div>
@@ -455,7 +456,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Fluorescent</h2>
 <p>Digitalanzeige der 80er hinter Rauchglas: Die Drehzahl zeichnet eine Kurve aus 34 türkisen Balken, das Tempo steht in schrägen bernsteinfarbenen Siebensegmenten. Bei Tag graugrünes LCD mit hohem Kontrast.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/fluorescente.rsdash" data-name="Fluorescent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/fluorescente.rsdash" download>Herunterladen <span class="size">1,6 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/fluorescente-en.rsdash" data-name="Fluorescent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/fluorescente-en.rsdash" download>Herunterladen <span class="size">1,6 MB</span></a></div>
 </div></article>
 <article class="pack" data-map="0" data-ios="1" style="--df:#AECBA5;--di:#152110;--nf:#051D0C;--ni:#73E269">
 <div class="cmp">
@@ -470,10 +471,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Von Luis Gil: Jagdflugzeug-Cockpit mit drei Multifunktionsdisplays in grünem Phosphor, Nadel-Drehzahlmesser, Tempo in der Mitte und Motordaten in Balken. Bei Tag helle Displays mit dunkelgrüner Tinte.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/hornetverde.rsdash" data-name="Green fighter cockpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/hornetverde.rsdash" download>Herunterladen <span class="size">0,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#C9D4F2;--di:#1B2438;--nf:#070D22;--ni:#8FB0FF">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/linea" data-es-size="3,6 MB" data-en="../../dashpacks/en/linea-en" data-en-size="3,6 MB" style="--df:#C9D4F2;--di:#1B2438;--nf:#070D22;--ni:#8FB0FF">
 <div class="cmp">
-<img class="n" src="../../dashpacks/linea-noche.jpg" alt="Line, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/linea-dia.jpg" alt="Line, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/linea-en-noche.jpg" alt="Line, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/linea-en-dia.jpg" alt="Line, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Line: wischen, um den Tagmodus zu sehen">
 </div>
@@ -481,12 +482,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Line</h2>
 <p>Elektro-Prototyp: fast nichts. Eine riesige dünne Zahl und eine einzige Lichtlinie für die Drehzahl, mit einem hellen Punkt an der Spitze. Bei Tag elfenbeinfarbenes Papier mit graphitfarbener Schrift.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/linea.rsdash" data-name="Line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/linea.rsdash" download>Herunterladen <span class="size">3,6 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/linea-en.rsdash" data-name="Line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/linea-en.rsdash" download>Herunterladen <span class="size">3,6 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#F6B069;--di:#28190A;--nf:#151A01;--ni:#FEB16C">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/lupa" data-es-size="3,5 MB" data-en="../../dashpacks/en/lupa-en" data-en-size="3,5 MB" style="--df:#F6B069;--di:#28190A;--nf:#151A01;--ni:#FEB16C">
 <div class="cmp">
-<img class="n" src="../../dashpacks/lupa-noche.jpg" alt="Magnifier, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/lupa-dia.jpg" alt="Magnifier, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/lupa-en-noche.jpg" alt="Magnifier, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/lupa-en-dia.jpg" alt="Magnifier, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Magnifier: wischen, um den Tagmodus zu sehen">
 </div>
@@ -494,12 +495,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Magnifier</h2>
 <p>Französisch, 70er: Das Tempo dreht sich auf einer orangen Trommel hinter einer Aluminiumlupe, zwischen zwei Segmenttürmen für Drehzahl und Gas. Bei Tag bernsteinfarbene Trommel auf sandfarbenem Armaturenbrett.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/lupa.rsdash" data-name="Magnifier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/lupa.rsdash" download>Herunterladen <span class="size">3,5 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/lupa-en.rsdash" data-name="Magnifier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/lupa-en.rsdash" download>Herunterladen <span class="size">3,5 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E3B888;--di:#271A09;--nf:#280F08;--ni:#FEAF83">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/magma" data-es-size="2,5 MB" data-en="../../dashpacks/en/magma-en" data-en-size="2,5 MB" style="--df:#E3B888;--di:#271A09;--nf:#280F08;--ni:#FEAF83">
 <div class="cmp">
-<img class="n" src="../../dashpacks/magma-noche.jpg" alt="Magma, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/magma-dia.jpg" alt="Magma, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/magma-en-noche.jpg" alt="Magma, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/magma-en-dia.jpg" alt="Magma, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Magma: wischen, um den Tagmodus zu sehen">
 </div>
@@ -507,7 +508,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Magma</h2>
 <p>Ein Vulkan im Schnitt: Die Lava steigt mit der Drehzahl durch den Schlot und spuckt nahe der roten Zone Glut über den Krater; das Tempo steht auf einer Obsidianplatte. Bei Tag Asche und Ocker.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/magma.rsdash" data-name="Magma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/magma.rsdash" download>Herunterladen <span class="size">2,5 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/magma-en.rsdash" data-name="Magma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/magma-en.rsdash" download>Herunterladen <span class="size">2,5 MB</span></a></div>
 </div></article>
 <article class="pack" data-map="0" data-ios="1" style="--df:#BAB9FD;--di:#1B1A2D;--nf:#13142B;--ni:#BFBBFF">
 <div class="cmp">
@@ -519,10 +520,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Von Luis Gil: der blaue Bildschirm eines 8-Bit-Heimcomputers, mit Tempo und Drehzahl in Blockbalken, wie ein BASIC-Programm. Nur ein Modus.</p>
 <div class="actions"><button class="btn primary send" data-file="../../dashpacks/moto-basic-64.rsdash" data-name="BASIC 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/moto-basic-64.rsdash" download>Herunterladen <span class="size">0,0 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#FF4FA3;--di:#22061A;--nf:#220A20;--ni:#FF6DB6">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/neon" data-es-size="3,4 MB" data-en="../../dashpacks/en/neon-en" data-en-size="3,4 MB" style="--df:#FF4FA3;--di:#22061A;--nf:#220A20;--ni:#FF6DB6">
 <div class="cmp">
-<img class="n" src="../../dashpacks/neon-noche.jpg" alt="Neon, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/neon-dia.jpg" alt="Neon, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/neon-en-noche.jpg" alt="Neon, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/neon-en-dia.jpg" alt="Neon, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Neon: wischen, um den Tagmodus zu sehen">
 </div>
@@ -530,12 +531,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Neon</h2>
 <p>Neonröhren-Schild an einer Ziegelwand: das Tempo in Pink, die Drehzahl in einem gelben Bogen, der abschnittsweise bis Rot angeht. Bei Tag dasselbe Schild in der Sonne.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/neon.rsdash" data-name="Neon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/neon.rsdash" download>Herunterladen <span class="size">3,4 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/neon-en.rsdash" data-name="Neon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/neon-en.rsdash" download>Herunterladen <span class="size">3,4 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#DDAE70;--di:#24140A;--nf:#160B05;--ni:#FF9238">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/nixie" data-es-size="3,1 MB" data-en="../../dashpacks/en/nixie-en" data-en-size="3,1 MB" style="--df:#DDAE70;--di:#24140A;--nf:#160B05;--ni:#FF9238">
 <div class="cmp">
-<img class="n" src="../../dashpacks/nixie-noche.jpg" alt="Nixie, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/nixie-dia.jpg" alt="Nixie, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/nixie-en-noche.jpg" alt="Nixie, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/nixie-en-dia.jpg" alt="Nixie, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Nixie: wischen, um den Tagmodus zu sehen">
 </div>
@@ -543,12 +544,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Nixie</h2>
 <p>Kaltkathodenröhren aus dem Labor auf einem Nussbaumsockel: Tempo, Drehzahl und Uhrzeit glühen in orangen Ziffern in Glaskolben. Bei Tag helle Eiche und eine lichte Werkstatt.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/nixie.rsdash" data-name="Nixie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/nixie.rsdash" download>Herunterladen <span class="size">3,1 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/nixie-en.rsdash" data-name="Nixie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/nixie-en.rsdash" download>Herunterladen <span class="size">3,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#ABCBB0;--di:#102214;--nf:#0B1C07;--ni:#6CE182">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/refugio" data-es-size="4,6 MB" data-en="../../dashpacks/en/refugio-en" data-en-size="4,6 MB" style="--df:#ABCBB0;--di:#102214;--nf:#0B1C07;--ni:#6CE182">
 <div class="cmp">
-<img class="n" src="../../dashpacks/refugio-noche.jpg" alt="Shelter, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/refugio-dia.jpg" alt="Shelter, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/refugio-en-noche.jpg" alt="Shelter, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/refugio-en-dia.jpg" alt="Shelter, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Shelter: wischen, um den Tagmodus zu sehen">
 </div>
@@ -556,12 +557,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Mit Karte</span></div>
 <h2>Shelter</h2>
 <p>Tragbarer Computer aus dem Atomzeitalter, mit der Karte im Design: olivgrünes Gehäuse mit Nieten und ein grüner Phosphorbildschirm mit Reitern und Statusbalken. Bei Tag graugrüner Bildschirm mit dunkler Tinte.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/refugio.rsdash" data-name="Shelter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/refugio.rsdash" download>Herunterladen <span class="size">4,6 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/refugio-en.rsdash" data-name="Shelter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/refugio-en.rsdash" download>Herunterladen <span class="size">4,6 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#CBD873;--di:#171A0C;--nf:#17140A;--ni:#FFB640">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/superbike-90" data-es-size="1,1 MB" data-en="../../dashpacks/en/superbike-90-en" data-en-size="1,1 MB" style="--df:#CBD873;--di:#171A0C;--nf:#17140A;--ni:#FFB640">
 <div class="cmp">
-<img class="n" src="../../dashpacks/superbike-90-noche.jpg" alt="Superbike 90, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/superbike-90-dia.jpg" alt="Superbike 90, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/superbike-90-en-noche.jpg" alt="Superbike 90, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/superbike-90-en-dia.jpg" alt="Superbike 90, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Superbike 90: wischen, um den Tagmodus zu sehen">
 </div>
@@ -569,12 +570,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Superbike 90</h2>
 <p>Japanische Sportmaschine der 90er: riesiger weißer Drehzahlmesser mit roter Zone, Tempo auf einem Siebensegment-LCD, schwarzer Schaumstoff und Schaltlicht. Bei Nacht leuchtet das Zifferblatt bernsteinfarben.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/superbike-90.rsdash" data-name="Superbike 90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/superbike-90.rsdash" download>Herunterladen <span class="size">1,1 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/superbike-90-en.rsdash" data-name="Superbike 90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/superbike-90-en.rsdash" download>Herunterladen <span class="size">1,1 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="0" data-ios="1" style="--df:#E9DCC3;--di:#2E1B0E;--nf:#20140B;--ni:#F9914A">
+<article class="pack" data-map="0" data-ios="1" data-es="../../dashpacks/vinilo" data-es-size="4,3 MB" data-en="../../dashpacks/en/vinilo-en" data-en-size="4,3 MB" style="--df:#E9DCC3;--di:#2E1B0E;--nf:#20140B;--ni:#F9914A">
 <div class="cmp">
-<img class="n" src="../../dashpacks/vinilo-noche.jpg" alt="Vinyl, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/vinilo-dia.jpg" alt="Vinyl, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/vinilo-en-noche.jpg" alt="Vinyl, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/vinilo-en-dia.jpg" alt="Vinyl, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Vinyl: wischen, um den Tagmodus zu sehen">
 </div>
@@ -582,12 +583,12 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span></div>
 <h2>Vinyl</h2>
 <p>Ein Plattenspieler von oben: Der Tonarm fährt mit der Drehzahl über die Platte; abzulesen ist sie auf einem Ring um den Teller, und das orange Label trägt das Tempo. Bei Tag helle Birke.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/vinilo.rsdash" data-name="Vinyl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/vinilo.rsdash" download>Herunterladen <span class="size">4,3 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/vinilo-en.rsdash" data-name="Vinyl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/vinilo-en.rsdash" download>Herunterladen <span class="size">4,3 MB</span></a></div>
 </div></article>
-<article class="pack" data-map="1" data-ios="1" style="--df:#FDAA7B;--di:#2A180D;--nf:#05182B;--ni:#41D9F8">
+<article class="pack" data-map="1" data-ios="1" data-es="../../dashpacks/visor" data-es-size="1,4 MB" data-en="../../dashpacks/en/visor-en" data-en-size="1,4 MB" style="--df:#FDAA7B;--di:#2A180D;--nf:#05182B;--ni:#41D9F8">
 <div class="cmp">
-<img class="n" src="../../dashpacks/visor-noche.jpg" alt="Visor, bei Nacht" width="800" height="416" loading="lazy">
-<img class="d" data-src="../../dashpacks/visor-dia.jpg" alt="Visor, bei Tag" width="800" height="416">
+<img class="n" src="../../dashpacks/en/visor-en-noche.jpg" alt="Visor, bei Nacht" width="800" height="416" loading="lazy">
+<img class="d" data-src="../../dashpacks/en/visor-en-dia.jpg" alt="Visor, bei Tag" width="800" height="416">
 <span class="tag td">Tag</span><span class="tag tn">Nacht</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
 <input type="range" min="0" max="100" value="0" aria-label="Visor: wischen, um den Tagmodus zu sehen">
 </div>
@@ -595,7 +596,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="badges"><span class="badge">Android · iPhone</span><span class="badge map">Mit Karte</span></div>
 <h2>Visor</h2>
 <p>Das Innere eines Science-Fiction-Kampfhelms, mit der Karte als taktischem Radar: gebogener Energiebalken für die Drehzahl, Kompass und Tempo in einem Fadenkreuz. Bei Tag ein Wüstenplanet.</p>
-<div class="actions"><button class="btn primary send" data-file="../../dashpacks/visor.rsdash" data-name="Visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/visor.rsdash" download>Herunterladen <span class="size">1,4 MB</span></a></div>
+<div class="actions"><button class="btn primary send" data-file="../../dashpacks/en/visor-en.rsdash" data-name="Visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>An RideScreen senden</button><a class="btn ghost" href="../../dashpacks/en/visor-en.rsdash" download>Herunterladen <span class="size">1,4 MB</span></a></div>
 </div></article>
   </main>
 
@@ -610,7 +611,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script type="application/json" id="textos">{"count_one": "{n} Design", "count_many": "{n} Designs", "t_share": "Wähl RideScreen im Teilen-Menü, um „{name}“ zu importieren.", "t_android": "Heruntergeladen. Öffne es über die Download-Benachrichtigung mit RideScreen AA.", "t_ios": "Heruntergeladen. Öffne es in Dateien und wähl RideScreen unter Teilen.", "t_pc": "Heruntergeladen. Schieb es aufs Handy und öffne es mit RideScreen."}</script>
-<script src="../../dashpacks/tarjetas.js?v=20261218"></script>
-<script src="../../dashpacks/galeria.js?v=20261218"></script>
+<script src="../../dashpacks/tarjetas.js?v=20261218b"></script>
+<script src="../../dashpacks/galeria.js?v=20261218b"></script>
+<script src="../../dashpacks/rotulos.js?v=20261218b"></script>
 </body>
 </html>

@@ -171,6 +171,23 @@ def read_pack(path):
     return m, len(data), hashlib.sha256(data).hexdigest()
 
 
+def variant(pid, lang):
+    """The same design with its labels in another language: <lang>/<id>-<lang>.rsdash and its pictures, or None.
+    It keeps the id, so importing one replaces the other: the rider has the design once, in the language they chose."""
+    stem = "%s/%s-%s" % (lang, pid, lang)
+    path = os.path.join(HERE, stem + ".rsdash")
+    if not os.path.exists(path):
+        return None
+    m, size, digest = read_pack(path)
+    if m["id"] != pid:
+        sys.exit("%s: its id is %r, expected %r" % (stem, m["id"], pid))
+    for v in ("noche", "noche-2x") + (("dia", "dia-2x") if "day" in m else ()):
+        if not os.path.exists(os.path.join(HERE, "%s-%s.jpg" % (stem, v))):
+            sys.exit("missing preview %s-%s.jpg" % (stem, v))
+    return {"version": max(int(m.get("version", 1)), 1), "file": stem + ".rsdash", "size": size, "sha256": digest,
+            "preview": stem + "-noche.jpg"}
+
+
 def build():
     old = {}
     if os.path.exists(INDEX):
@@ -214,6 +231,11 @@ def build():
             "hasMap": has_screen(m, "night") or has_screen(m, "day"),
             "platforms": prev.get("platforms") or seed.get("platforms") or ["android"],
         }
+        en = variant(pid, "en")
+        if en:
+            if en["version"] != found[pid]["version"]:
+                sys.exit("%s: the English labels are version %d and the main file is %d" % (pid, en["version"], found[pid]["version"]))
+            found[pid]["variants"] = {"en": en}
     ids = [i for i in (list(old) if old else ORDER) if i in found]
     ids += [i for i in ORDER if i in found and i not in ids]
     ids += [i for i in sorted(found) if i not in ids]
@@ -225,7 +247,7 @@ def build():
 
 
 SITE = os.path.dirname(HERE)
-VERSION = "20261218"          # changes the address of the css and js
+VERSION = "20261218b"         # changes the address of the css and js
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 NAMES = {"es": "Español", "ca": "Català", "en": "English", "it": "Italiano", "el": "Ελληνικά", "ru": "Русский", "de": "Deutsch",
          "fr": "Français", "pt": "Português", "th": "ไทย"}
@@ -260,18 +282,34 @@ def pick(texts, lang):
     return texts.get(lang) or (texts.get("en") if lang != "ca" else None) or texts.get("es", "")
 
 
+SPANISH_LABELS = ("es", "ca")
+
+
 def card(p, first, lang, t, base):
     """One pack of the page: night picture with the day one over it (the slider cuts it), texts and the two buttons."""
     esc = html.escape
     pid, name = p["id"], pick(p["name"], lang)
     say = lambda k: esc(t[k].replace("{name}", name).replace("{author}", p.get("author", "")))
-    day = pid + "-dia.jpg"
-    has_day = os.path.exists(os.path.join(HERE, day))
+    has_day = os.path.exists(os.path.join(HERE, pid + "-dia.jpg"))
+
+    def megas(n):
+        mb = "%.1f MB" % (n / 1e6)
+        return mb if lang in ("en", "th") else mb.replace(".", ",")
+    # Labels drawn in the design: Spanish on the Spanish and Catalan pages, English (when the design has it) on the rest.
+    stem, size, both = pid, p["size"], ""
+    en = (p.get("variants") or {}).get("en")
+    if en:
+        en_stem = en["file"][:-len(".rsdash")]
+        both = (' data-es="%s" data-es-size="%s" data-en="%s" data-en-size="%s"'
+                % (base + pid, megas(size), base + en_stem, megas(en["size"])))
+        if lang not in SPANISH_LABELS:
+            stem, size = en_stem, en["size"]
+    day = stem + "-dia.jpg"
     lazy = "" if first else ' loading="lazy"'
-    out = ['<article class="pack" data-map="%d" data-ios="%d" style="--df:%s;--di:%s;--nf:%s;--ni:%s">'
-           % ((p["hasMap"], "ios" in p["platforms"]) + tuple(COLOURS.get(pid, PLAIN)))]
+    out = ['<article class="pack" data-map="%d" data-ios="%d"%s style="--df:%s;--di:%s;--nf:%s;--ni:%s">'
+           % ((p["hasMap"], "ios" in p["platforms"], both) + tuple(COLOURS.get(pid, PLAIN)))]
     out.append('<div class="cmp">')
-    out.append('<img class="n" src="%s" alt="%s" width="800" height="416"%s>' % (base + p["preview"], say("alt_night"), lazy))
+    out.append('<img class="n" src="%s" alt="%s" width="800" height="416"%s>' % (base + stem + "-noche.jpg", say("alt_night"), lazy))
     if has_day:
         # Only the first card carries the day picture from the start: the page's script fetches the others as they come near.
         out.append('<img class="d" %s="%s" alt="%s" width="800" height="416">' % ("src" if first else "data-src", base + day, say("alt_day")))
@@ -290,12 +328,9 @@ def card(p, first, lang, t, base):
     out.append('<div class="badges">%s</div>' % "".join(badges))
     out.append('<h2>%s</h2>' % esc(name))
     out.append('<p>%s</p>' % esc(pick(p["description"], lang)))
-    mb = "%.1f MB" % (p["size"] / 1e6)
-    if lang not in ("en", "th"):
-        mb = mb.replace(".", ",")
     out.append('<div class="actions"><button class="btn primary send" data-file="%s" data-name="%s">%s%s</button>'
                '<a class="btn ghost" href="%s" download>%s <span class="size">%s</span></a></div>'
-               % (base + p["file"], esc(name), SEND, say("send"), base + p["file"], say("download"), mb))
+               % (base + stem + ".rsdash", esc(name), SEND, say("send"), base + stem + ".rsdash", say("download"), megas(size)))
     out.append('</div></article>')
     return "\n".join(out)
 
@@ -377,6 +412,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
     <button class="chip" data-filter="map" aria-pressed="false">{e("f_map")}</button>
     <button class="chip" data-filter="ios" aria-pressed="false">{e("f_ios")}</button>
     <span class="count" id="count" aria-live="polite"></span>
+    <div class="modo rot" id="rotulos" role="group" aria-label="{a("labels_label")}"><span aria-hidden="true">{e("labels")}</span><button type="button" data-l="es" aria-pressed="{str(lang in SPANISH_LABELS).lower()}" aria-label="Español" title="Español">ES</button><button type="button" data-l="en" aria-pressed="{str(lang not in SPANISH_LABELS).lower()}" aria-label="English" title="English">EN</button></div>
     <div class="modo" id="modo" role="group" aria-label="{a("mode_label")}"><button type="button" data-m="dia" aria-pressed="false">{e("day")}</button><button type="button" data-m="noche" aria-pressed="true">{e("night")}</button></div>
   </div>
 
@@ -397,6 +433,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
 <script type="application/json" id="textos">{json.dumps(js, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="{root}dashpacks/tarjetas.js?v={VERSION}"></script>
 <script src="{root}dashpacks/galeria.js?v={VERSION}"></script>
+<script src="{root}dashpacks/rotulos.js?v={VERSION}"></script>
 </body>
 </html>
 """
