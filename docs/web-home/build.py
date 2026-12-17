@@ -14,7 +14,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent.parent / "site"
-VERSION = "20261217d"         # changes the address of the css and js, so nobody mixes an old one with a new page
+VERSION = "20261217e"         # changes the address of the css and js, so nobody mixes an old one with a new page
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 APK = "https://github.com/mgb1982/ridescreen-aa/releases/latest"
 APP_STORE = "https://apps.apple.com/app/id6837837867"

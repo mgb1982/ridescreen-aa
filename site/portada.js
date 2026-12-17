@@ -20,7 +20,7 @@ var D=[
  ["nixie-en",{"es":"Nixie","ca":"Nixie","en":"Nixie"},["#DDAE70","#24140A"],["#160B05","#FF9238"]]
 ];
 var L=raiz.lang;D.forEach(function(d){d[1]=d[1][L]||(L!=="ca"&&d[1].en)||d[1].es}); /* nombre en el idioma de la página, como en la galería */
-var i=0,ocupado=false,auto=true,hasta=0;
+var i=0,ocupado=false,espera=null,auto=true,hasta=0;
 var escena=$("#escena"),cara=$("#cara"),fichas=$("#fichas");
 function ruta(n,m){return BASE+"img/hero/"+D[n][0]+"-"+m+".webp"}
 function modo(){return raiz.dataset.modo}
@@ -50,7 +50,8 @@ function cubre(t){for(var k=1;k<T.length;k++)if(t<=T[k]){var u=(t-T[k-1])/(T[k]-
 /* La escena real cambia al instante; encima queda una copia de la anterior que se va descubriendo. */
 function cambia(n,m){
  n=(n+D.length)%D.length;
- if(ocupado||(n===i&&m===modo()))return;
+ if(ocupado){espera=[n,m];return} /* un toque durante el cambio se atiende al acabar */
+ if(n===i&&m===modo())return;
  ocupado=true;
  var img=new Image();img.src=ruta(n,m);
  (img.decode?img.decode():Promise.resolve()).catch(function(){}).then(function(){
@@ -66,7 +67,7 @@ function cambia(n,m){
    if(quieto.matches)f.style.opacity=1-Math.max(0,Math.min(1,(t-t0)/dur)); /* animaciones desactivadas en el sistema: fundido, nada se desplaza */
    else f.style.clipPath=vertical?"inset("+c+"% 0 0 0)":atras?"inset(0 0 0 "+c+"%)":"inset(0 "+c+"% 0 0)";
    if(t-t0<dur)requestAnimationFrame(paso);
-   else{f.remove();ocupado=false;new Image().src=ruta((i+1)%D.length,modo())}
+   else{f.remove();ocupado=false;var e=espera;espera=null;if(e)cambia(e[0],e[1]);new Image().src=ruta((i+1)%D.length,modo())}
   })(t0);
  });
 }
@@ -84,7 +85,7 @@ function dibujaPausa(){
 pausa.addEventListener("click",function(){auto=!auto;hasta=0;dibujaPausa()});dibujaPausa();
 var alaVista=true;
 if("IntersectionObserver"in window)new IntersectionObserver(function(e){alaVista=e[e.length-1].intersectionRatio>.45},{threshold:[0,.45,.5]}).observe(escena);
-setInterval(function(){if(auto&&alaVista&&!document.hidden&&Date.now()>hasta&&!$(".idioma[open]"))cambia(i+1,modo())},4200);
+setInterval(function(){if(auto&&!ocupado&&alaVista&&!document.hidden&&Date.now()>hasta&&!$(".idioma[open]"))cambia(i+1,modo())},4200);
 
 var x0=null,y0=0,bisel=$(".bisel",escena);
 bisel.addEventListener("pointerdown",function(e){x0=e.clientX;y0=e.clientY});
