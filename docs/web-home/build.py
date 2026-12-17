@@ -14,7 +14,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent.parent / "site"
-VERSION = "20261216"          # changes the address of the css and js, so nobody mixes an old one with a new page
+VERSION = "20261217d"         # changes the address of the css and js, so nobody mixes an old one with a new page
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 APK = "https://github.com/mgb1982/ridescreen-aa/releases/latest"
 APP_STORE = "https://apps.apple.com/app/id6837837867"
@@ -53,6 +53,7 @@ def page(lang, names):
     e = lambda k: html.escape(t[k], quote=False)
     a = lambda k: html.escape(t[k])
     root = "" if lang == "es" else "../"
+    first = "Costa Sunset · Mapa" if lang in ("es", "ca") else "Costa Sunset · Map"  # same rule as site/portada.js
     url = "https://ridescreen.app/" + ("" if lang == "es" else lang + "/")
     guide = "guia/" if lang in ("es", "ca") else "guide/"
     watch = {"es": "reloj/", "ca": "rellotge/"}.get(lang, "watch/")
@@ -155,9 +156,9 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
         </div>
       </div>
       <div class="cuadro">
-        <div class="bisel"><img id="cara" src="{root}img/hero/costa-sunset-mapa-dia.webp" width="1600" height="832" decoding="sync" fetchpriority="high" alt="{html.escape(t["dash_alt_day"].replace("{name}", "Costa Sunset · Mapa"))}"></div>
+        <div class="bisel"><img id="cara" src="{root}img/hero/costa-sunset-mapa-dia.webp" width="1600" height="832" decoding="sync" fetchpriority="high" alt="{html.escape(t["dash_alt_day"].replace("{name}", first))}"></div>
         <div class="mando">
-          <button class="nombre" type="button" title="{a("design_next")}"><span id="nombre">Costa Sunset · Mapa</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l8 7-8 7-1.6-1.8L11.6 10 5.4 4.8z"/></svg></button>
+          <button class="nombre" type="button" title="{a("design_next")}"><span id="nombre">{first}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l8 7-8 7-1.6-1.8L11.6 10 5.4 4.8z"/></svg></button>
           <div class="fichas" id="fichas" role="group" aria-label="{a("design_group")}"></div>
           <button class="icono" id="pausa" type="button" aria-label="{a("pause")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d=""/></svg></button>
           <div class="modo" id="modo" role="group" aria-label="{a("light_group")}"><button type="button" data-m="dia">{e("day")}</button><button type="button" data-m="noche">{e("night")}</button></div>

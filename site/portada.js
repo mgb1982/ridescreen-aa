@@ -5,20 +5,22 @@ var BASE=document.currentScript.src.replace(/portada\.js.*$/,""),TXT=JSON.parse(
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 var raiz=document.documentElement,quieto={matches:matchMedia("(prefers-reduced-motion:reduce)").matches&&!/[?&]anima=1/.test(location.search)}; /* ?anima=1: ver el movimiento en un PC con las animaciones desactivadas */
 
-/* id, nombre, [fondo, tinta] de día, [fondo, tinta] de noche */
+/* imagen (rótulos en inglés en todos los idiomas), nombres, [fondo, tinta] de día, [fondo, tinta] de noche */
 var D=[
- ["costa-sunset-mapa","Costa Sunset · Mapa",["#4FC0EE","#0B2233"],["#25103D","#FF8F6B"]],
- ["cartel","Cartel",["#FF4326","#14110F"],["#1A0D0A","#FF5A3C"]],
- ["carbono-gt","Carbono GT",["#DFE2E6","#17191B"],["#111315","#FF5566"]],
- ["salidas","Salidas",["#F4C21F","#15130C"],["#16130A","#F4C21F"]],
- ["neon","Neón",["#FF4FA3","#22061A"],["#220A20","#FF6DB6"]],
- ["carguero","Carguero",["#62CF8E","#0C2114"],["#0E150D","#7DF5AE"]],
- ["linea","Línea",["#C9D4F2","#1B2438"],["#070D22","#8FB0FF"]],
- ["vinilo","Vinilo",["#E9DCC3","#2E1B0E"],["#20140B","#F9914A"]],
- ["fluorescente","Fluorescente",["#A9BFA6","#0F1C16"],["#05130F","#3BE3CF"]],
- ["nixie","Nixie",["#DDAE70","#24140A"],["#160B05","#FF9238"]]
+ ["costa-sunset-mapa",{"es":"Costa Sunset · Mapa","ca":"Costa Sunset · Mapa","en":"Costa Sunset · Map"},["#4FC0EE","#0B2233"],["#25103D","#FF8F6B"]],
+ ["cartel-en",{"es":"Cartel","ca":"Cartell","en":"Poster"},["#FF4326","#14110F"],["#1A0D0A","#FF5A3C"]],
+ ["mundo-bloques-en",{"es":"Mundo de Bloques","ca":"Món de Blocs","en":"Block World"},["#9BD14B","#17260A"],["#0C1230","#8BE04A"]],
+ ["carbono-gt-en",{"es":"Carbono GT","ca":"Carboni GT","en":"Carbon GT"},["#DFE2E6","#17191B"],["#111315","#FF5566"]],
+ ["salidas-en",{"es":"Salidas","ca":"Sortides","en":"Departures"},["#F4C21F","#15130C"],["#16130A","#F4C21F"]],
+ ["neon-en",{"es":"Neón","ca":"Neó","en":"Neon"},["#FF4FA3","#22061A"],["#220A20","#FF6DB6"]],
+ ["carguero-en",{"es":"Carguero","ca":"Carguer","en":"Freighter"},["#62CF8E","#0C2114"],["#0E150D","#7DF5AE"]],
+ ["linea-en",{"es":"Línea","ca":"Línia","en":"Line"},["#C9D4F2","#1B2438"],["#070D22","#8FB0FF"]],
+ ["vinilo-en",{"es":"Vinilo","ca":"Vinil","en":"Vinyl"},["#E9DCC3","#2E1B0E"],["#20140B","#F9914A"]],
+ ["fluorescente-en",{"es":"Fluorescente","ca":"Fluorescent","en":"Fluorescent"},["#A9BFA6","#0F1C16"],["#05130F","#3BE3CF"]],
+ ["nixie-en",{"es":"Nixie","ca":"Nixie","en":"Nixie"},["#DDAE70","#24140A"],["#160B05","#FF9238"]]
 ];
-var i=0,ocupado=false,auto=!quieto.matches,hasta=0;
+var L=raiz.lang;D.forEach(function(d){d[1]=d[1][L]||(L!=="ca"&&d[1].en)||d[1].es}); /* nombre en el idioma de la página, como en la galería */
+var i=0,ocupado=false,auto=true,hasta=0;
 var escena=$("#escena"),cara=$("#cara"),fichas=$("#fichas");
 function ruta(n,m){return BASE+"img/hero/"+D[n][0]+"-"+m+".webp"}
 function modo(){return raiz.dataset.modo}
@@ -53,7 +55,6 @@ function cambia(n,m){
  var img=new Image();img.src=ruta(n,m);
  (img.decode?img.decode():Promise.resolve()).catch(function(){}).then(function(){
   escena.classList.remove("entra");
-  if(quieto.matches){pinta(n,m);ocupado=false;return}
   var f=escena.cloneNode(true),viejo=getComputedStyle(raiz),vertical=m!==modo(),atras=!vertical&&n<i&&!(i===D.length-1&&n===0);
   ["--flood","--ink","--glow"].forEach(function(v){f.style.setProperty(v,viejo.getPropertyValue(v))});
   f.removeAttribute("id");$$("[id]",f).forEach(function(e){e.removeAttribute("id")});
@@ -62,7 +63,8 @@ function cambia(n,m){
   var t0=performance.now(),dur=970;
   (function paso(t){
    var c=cubre(Math.max(0,Math.min(1,(t-t0)/dur)))*100;
-   f.style.clipPath=vertical?"inset("+c+"% 0 0 0)":atras?"inset(0 0 0 "+c+"%)":"inset(0 "+c+"% 0 0)";
+   if(quieto.matches)f.style.opacity=1-Math.max(0,Math.min(1,(t-t0)/dur)); /* animaciones desactivadas en el sistema: fundido, nada se desplaza */
+   else f.style.clipPath=vertical?"inset("+c+"% 0 0 0)":atras?"inset(0 0 0 "+c+"%)":"inset(0 "+c+"% 0 0)";
    if(t-t0<dur)requestAnimationFrame(paso);
    else{f.remove();ocupado=false;new Image().src=ruta((i+1)%D.length,modo())}
   })(t0);
@@ -70,7 +72,7 @@ function cambia(n,m){
 }
 function toca(){hasta=Date.now()+9000}
 $(".nombre",escena).addEventListener("click",function(){toca();cambia(i+1,modo())});
-var ini=/[?&]d=(\d)/.exec(location.search);
+var ini=/[?&]d=(\d+)/.exec(location.search);
 pinta(ini?+ini[1]%D.length:0,modo());
 $$("#modo button").forEach(function(b){b.addEventListener("click",function(){toca();cambia(i,b.dataset.m)})});
 
