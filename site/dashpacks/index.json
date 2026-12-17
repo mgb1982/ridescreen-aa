@@ -1526,7 +1526,7 @@
     },
     {
       "id": "asfalto",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Asfalto",
         "en": "Asphalt",
@@ -1538,8 +1538,8 @@
       },
       "author": "RideScreen",
       "file": "asfalto.rsdash",
-      "size": 5273472,
-      "sha256": "f2a6df8bcce9efeb11d046b5228dc9e18f5161aa822a08fa17eac95354c0cebd",
+      "size": 5273471,
+      "sha256": "c13d90e4e9759e0bfccfad3180cd2e617044ec2cab9d1b75a885698fcecbb698",
       "preview": "asfalto-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1618,7 +1618,7 @@
     },
     {
       "id": "estarcido",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Estarcido",
         "en": "Stencil",
@@ -1630,8 +1630,8 @@
       },
       "author": "RideScreen",
       "file": "estarcido.rsdash",
-      "size": 1679798,
-      "sha256": "7f0c1b70e1805b86fa8b2e65edd7baae948d9c4e7dfc0cebe54d777298207707",
+      "size": 1679796,
+      "sha256": "9cb0d3d9d12c4d991bc8bed4a7f21c6b43f3fb89d5b16e1597c59f7bb58ffee2",
       "preview": "estarcido-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1756,7 +1756,7 @@
     },
     {
       "id": "portada",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Portada",
         "en": "Cover",
@@ -1768,8 +1768,8 @@
       },
       "author": "RideScreen",
       "file": "portada.rsdash",
-      "size": 1787079,
-      "sha256": "66e302d7e6c2f740fb8a2c78c1240e9905802646f0f5ece393664f42c35d58e9",
+      "size": 1787098,
+      "sha256": "3dfddc1bd955ffa734ea4f7276323c806d8a09c08f893047ef4b990b69b25acc",
       "preview": "portada-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1779,7 +1779,7 @@
     },
     {
       "id": "punto-cruz",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Punto de cruz",
         "en": "Cross-stitch",
@@ -1791,8 +1791,8 @@
       },
       "author": "RideScreen",
       "file": "punto-cruz.rsdash",
-      "size": 61912,
-      "sha256": "5643c3ba591b0101bf118697fb75a66e16b5d830b0260554f8a117e12f704386",
+      "size": 61911,
+      "sha256": "cc1d887f04cbd98bc802b60bf011cb75dc8a0739cec904ae2e76b86547898441",
       "preview": "punto-cruz-noche.jpg",
       "hasMap": false,
       "platforms": [
