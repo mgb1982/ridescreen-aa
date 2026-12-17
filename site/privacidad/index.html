@@ -1,39 +1,80 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="p-priva" data-modo="dia">
 <head>
 <meta charset="utf-8">
+<style>html,body{background:#E6DFCD}html[data-modo=noche],html[data-modo=noche] body{background:#161D18}
+/* Own copy of the font, so this page does not call Google Fonts. */
+@font-face{font-family:Archivo;src:url(../editor/fonts/archivo_regular.ttf);font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(../editor/fonts/archivo_medium.ttf);font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(../editor/fonts/archivo_semibold.ttf);font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(../editor/fonts/archivo_extrabold.ttf);font-weight:700 800;font-display:swap}</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Política de privacidad de RideScreen para iOS</title>
+<meta name="description" content="Qué permisos pide RideScreen para iPhone, qué datos se quedan en tu móvil y qué conexiones a internet hace. Sin cuentas, anuncios ni seguimiento.">
 <link rel="canonical" href="https://ridescreen.app/privacidad/">
 <link rel="alternate" hreflang="es" href="https://ridescreen.app/privacidad/"><link rel="alternate" hreflang="en" href="https://ridescreen.app/en/privacy/">
-<link rel="icon" href="../favicon.png">
-<style>*{box-sizing:border-box}:root{--bg:#161D18;--fg:#EEF2EA;--muted:#A9B5A6;--accent:#D1A955;--line:#34423A;--surface:#212B24;color-scheme:dark}
-@media(prefers-color-scheme:light){:root{--bg:#F4F2EC;--fg:#18211A;--muted:#5C665D;--accent:#8F6A1E;--line:#DCD7CB;--surface:#fff;color-scheme:light}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:8px 0 6px}
-h2{font-size:21px;margin:34px 0 6px}p,li{color:var(--fg)}em{color:var(--muted)}a{color:var(--accent)}ul{padding-left:20px}li{margin:4px 0}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface)}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-.nav{font-size:13px;color:var(--muted)}</style>
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" type="image/png"><link rel="apple-touch-icon" href="../img/icon.png">
+<meta name="theme-color" content="#161D18">
+<link rel="stylesheet" href="../estilo.css?v=20261217">
+<link rel="stylesheet" href="../pagina.css?v=20261218">
 </head>
-<body><div class="wrap"><div class="nav"><a href="../">RideScreen</a> · <a href="../en/privacy/" hreflang="en">English</a></div>
-<h1>Política de privacidad de RideScreen para iOS</h1>
-<p><em>Última actualización: 10 de diciembre de 2026</em></p>
-<p>RideScreen es una app para iPhone que muestra en la pantalla de tu moto la imagen del cuadro (velocidad, datos del motor, mapa y navegación) y te deja grabar trayectos. La publica Manel García (GitHub: mgb1982), a título individual. Contacto: <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></p>
-<h2>En resumen</h2>
-<ul><li><strong>No hay cuentas, ni anuncios, ni seguimiento.</strong> La app no te pide registrarte y no usa datos para publicidad.</li><li><strong>Tus datos se quedan en tu iPhone.</strong> Trayectos, rutas, ajustes y datos de la moto se guardan en el propio móvil.</li><li><strong>La app no vende tus datos.</strong> Algunas funciones envían tu ubicación a proveedores de mapas y tráfico para poder funcionar; se detallan abajo.</li><li>Las pocas conexiones a internet que hace la app están descritas abajo.</li></ul>
-<h2>Qué permisos pide y para qué</h2>
-<div class='tw'><table><thead><tr><th>Permiso</th><th>Para qué se usa</th></tr></thead><tbody><tr><td><strong>Ubicación</strong> (también en segundo plano, mientras conduces o la app está conectada al cuadro)</td><td>Grabar trayectos, calcular distancia y velocidad, guiarte en una ruta, mostrar el mapa en el cuadro y guardar dónde aparcas.</td></tr><tr><td><strong>Bluetooth</strong></td><td>Leer la batería y controlar la caja PKE de tu moto, y leer los datos del motor con un adaptador OBD, solo cuando lo solicitas.</td></tr><tr><td><strong>Red local</strong></td><td>Conectarse a la Wi‑Fi de la pantalla de la moto para enviarle la imagen, y a otro iPhone cercano en Modo pasajero.</td></tr><tr><td><strong>Cámara</strong></td><td>Leer el código QR de la pantalla de la moto y fotografiar dónde aparcas.</td></tr><tr><td><strong>Sensores de movimiento</strong></td><td>Detectar una posible caída mientras grabas un trayecto, solo si activas la detección de caída.</td></tr><tr><td><strong>Fotos (solo añadir)</strong></td><td>Guardar en Fotos el vídeo del viaje que creas. La app no lee tu fototeca. La foto de fondo del cuadro la eliges tú con el selector de Apple y se queda en tu móvil.</td></tr></tbody></table></div>
-<p>Puedes retirar cualquiera de estos permisos en Ajustes de iOS; las funciones que dependen de ellos dejarán de estar disponibles.</p>
-<h2>Datos que se guardan en tu iPhone</h2>
-<p>Perfiles de moto (nombre de la red Wi‑Fi del cuadro y su contraseña), trayectos y rutas (puntos GPS, distancia, tiempos, velocidades), aparcamientos, ajustes, la foto de fondo que elijas y un registro técnico de diagnóstico. <strong>No se envían a ningún servidor.</strong> Solo salen del móvil si tú los compartes: por ejemplo al pulsar «Enviar informe», al exportar un GPX o al guardar un vídeo. Puedes borrarlos desde la app o desinstalándola.</p>
-<h2>Conexiones a internet</h2>
-<ul><li><strong>Mapas.</strong> El mapa del cuadro y de los trayectos usa Apple Mapas (MapKit). Apple recibe las peticiones de mapa según su propia política de privacidad.</li><li><strong>Rutas y tráfico (HERE).</strong> Al navegar o proyectar en el cuadro, la app envía a HERE tu posición, el destino de la ruta y el idioma del móvil para calcular rutas, límites de velocidad y avisos de tráfico. HERE las trata según su propia política de privacidad.</li><li><strong>Radares, límites y semáforos (OpenStreetMap).</strong> La app consulta un servidor Overpass con la zona por la que circulas y descarga de ridescreen.app la lista de radares de tu país (solo se pide el país, no tu posición). Los datos descargados se guardan en el móvil. Puedes apagar los de radares y límites en Ajustes › Radares y límite.</li><li><strong>País en el que circulas.</strong> Para ocultar los avisos de radares donde la ley los restringe, la app pregunta a Apple en qué país está tu posición.</li><li><strong>Cámara de la moto y Apple Watch.</strong> Los vídeos de la cámara y los datos del reloj viajan solo entre tus dispositivos y tu moto; no pasan por ningún servidor.</li><li><strong>Gasolineras.</strong> Descarga del sitio ridescreen.app pequeños ficheros de gasolineras de la zona donde estás.</li><li><strong>Compra.</strong> El desbloqueo de pago único se gestiona con el App Store de Apple. La app no ve tus datos de pago.</li></ul>
-<h2>Funciones opcionales que usan un servidor</h2>
-<p>Estas tres funciones están <strong>desactivadas hasta que tú las actives</strong>. Usan un servicio propio de RideScreen, alojado en Cloudflare, y no hay cuentas.</p>
-<ul><li><strong>Envío anónimo de datos</strong> (Ajustes › Envío anónimo de datos). Si los activas, se envía un identificador aleatorio de la instalación, la versión de la app, la versión principal de iOS, el idioma, el número de modelo del cuadro (un número que comparten muchas motos) y si la imagen llegó al cuadro, una vez al día. Nunca se envía el nombre de la Wi‑Fi, la MAC, números de serie ni ningún identificador de tu moto. Solo si pulsas «Informar de un problema» se envía además un texto técnico con los datos personales eliminados. El servicio guarda el país desde el que llega la conexión (un código de dos letras que resuelve Cloudflare), pero no tu dirección IP ni las cabeceras de la petición, y borra los datos a los 180 días. Cloudflare, como alojamiento, guarda sus propios registros de peticiones unos días (mira «Salidas en grupo» más abajo). Puedes desactivarlos cuando quieras.</li><li><strong>Compartir ruta en directo</strong> (pestaña Rutas). Solo empieza cuando tú lo inicias. Envía el nombre que pongas, la latitud, la longitud, la velocidad y la hora, cada pocos segundos, para que quien tenga el enlace te vea en un mapa. Termina cuando la detienes o poco después de acabar el trayecto (máximo 12 horas), y el servicio borra las posiciones 24 horas después de terminar.</li><li id="grupos"><strong>Salidas en grupo.</strong> Creas un grupo, o te unes a uno con un código, y los miembros se ven en un mapa. No hay cuentas y no se envía nada hasta que creas un grupo o te unes a uno.<ul><li><strong>Qué se envía.</strong> Mientras estás en un grupo, la app envía tu posición, tu velocidad, tu rumbo y el apodo que escribas. Solo si tú eliges una, se envía también una foto pequeña tuya.</li><li><strong>Quién lo ve.</strong> Solo los demás miembros de ese grupo. Cualquiera que tenga el código puede unirse, así que compártelo solo con quien salga contigo.</li><li><strong>Cuánto se guarda.</strong> Las posiciones solo viven en la memoria del servidor; no se guarda ningún historial del recorrido. Tu apodo y tu foto se borran cuando sales del grupo, dos minutos después de que quien lo creó termine la salida, diez minutos después de que salga el último miembro y, en cualquier caso, a las 12 horas de crearse el grupo.</li><li><strong>Cómo salir.</strong> Pulsa «Salir del grupo»: se borra tu entrada y la app deja de enviar.</li><li><strong>Alojamiento.</strong> El servicio está en Cloudflare, que ve todas las peticiones. Sus propios registros pueden guardar unos 3 días la dirección web de cada petición (en los grupos incluye el código del grupo) y datos de la conexión. El código de RideScreen no escribe en ellos posiciones, apodos ni fotos. Esto vale para todas las peticiones a este servicio, también para el envío anónimo de datos.</li></ul></li></ul>
-<h2>Menores</h2>
-<p>La app no está dirigida a menores de 13 años y no recoge datos de ellos.</p>
-<h2>Cambios</h2>
-<p>Si esta política cambia, se actualizará aquí con la fecha de la última revisión.</p>
-</div></body>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="entrada">
+  <div class="top">
+    <a class="marca" href="../"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+    <nav aria-label="Principal"><a href="../#apps">Android y iPhone</a><a href="../guia/">Guía</a><a href="../reloj/">Reloj</a><a class="op" href="../dashpacks/">Diseños</a></nav>
+    <details class="idioma"><summary>Español</summary><div><a href="../en/privacy/" lang="en" hreflang="en">English</a></div></details>
+  </div>
+  <div class="cuerpo">
+    <div class="dicho">
+<h1>Política de privacidad <span>de RideScreen para iOS</span></h1>
+<p class="lede">RideScreen es una app para iPhone que muestra en la pantalla de tu moto la imagen del cuadro (velocidad, datos del motor, mapa y navegación) y te deja grabar trayectos. La publica Manel García (GitHub: mgb1982), a título individual. Contacto: <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></p>
+<p class="facts">Última actualización: 10 de diciembre de 2026</p>
+<nav aria-label="En esta página"><ul class="indice"><li><a href="#resumen">En resumen</a></li><li><a href="#permisos">Permisos</a></li><li><a href="#iphone">En tu iPhone</a></li><li><a href="#conexiones">Conexiones</a></li><li><a href="#opcionales">Funciones opcionales</a></li><li><a href="#menores">Menores</a></li><li><a href="#cambios">Cambios</a></li></ul></nav>
+    </div>
+  </div>
+</header>
+
+<main class="pagina" id="contenido">
+  <section id="resumen">
+    <div class="cab"><h2>En resumen</h2></div>
+    <div class="cont"><div class="check"><ul><li><strong>No hay cuentas, ni anuncios, ni seguimiento.</strong> La app no te pide registrarte y no usa datos para publicidad.</li><li><strong>Tus datos se quedan en tu iPhone.</strong> Trayectos, rutas, ajustes y datos de la moto se guardan en el propio móvil.</li><li><strong>La app no vende tus datos.</strong> Algunas funciones envían tu ubicación a proveedores de mapas y tráfico para poder funcionar; se detallan abajo.</li><li>Las pocas conexiones a internet que hace la app están descritas abajo.</li></ul></div></div>
+  </section>
+  <section id="permisos">
+    <div class="cab"><h2>Qué permisos pide y para qué</h2></div>
+    <div class="cont"><table class="cmp permisos"><thead><tr><th scope="col">Permiso</th><th scope="col">Para qué se usa</th></tr></thead><tbody><tr><td><strong>Ubicación</strong> (también en segundo plano, mientras conduces o la app está conectada al cuadro)</td><td>Grabar trayectos, calcular distancia y velocidad, guiarte en una ruta, mostrar el mapa en el cuadro y guardar dónde aparcas.</td></tr><tr><td><strong>Bluetooth</strong></td><td>Leer la batería y controlar la caja PKE de tu moto, y leer los datos del motor con un adaptador OBD, solo cuando lo solicitas.</td></tr><tr><td><strong>Red local</strong></td><td>Conectarse a la Wi‑Fi de la pantalla de la moto para enviarle la imagen, y a otro iPhone cercano en Modo pasajero.</td></tr><tr><td><strong>Cámara</strong></td><td>Leer el código QR de la pantalla de la moto y fotografiar dónde aparcas.</td></tr><tr><td><strong>Sensores de movimiento</strong></td><td>Detectar una posible caída mientras grabas un trayecto, solo si activas la detección de caída.</td></tr><tr><td><strong>Fotos (solo añadir)</strong></td><td>Guardar en Fotos el vídeo del viaje que creas. La app no lee tu fototeca. La foto de fondo del cuadro la eliges tú con el selector de Apple y se queda en tu móvil.</td></tr></tbody></table>
+<p>Puedes retirar cualquiera de estos permisos en Ajustes de iOS; las funciones que dependen de ellos dejarán de estar disponibles.</p></div>
+  </section>
+  <section id="iphone">
+    <div class="cab"><h2>Datos que se guardan en tu iPhone</h2></div>
+    <div class="cont"><p>Perfiles de moto (nombre de la red Wi‑Fi del cuadro y su contraseña), trayectos y rutas (puntos GPS, distancia, tiempos, velocidades), aparcamientos, ajustes, la foto de fondo que elijas y un registro técnico de diagnóstico. <strong>No se envían a ningún servidor.</strong> Solo salen del móvil si tú los compartes: por ejemplo al pulsar «Enviar informe», al exportar un GPX o al guardar un vídeo. Puedes borrarlos desde la app o desinstalándola.</p></div>
+  </section>
+  <section id="conexiones">
+    <div class="cab"><h2>Conexiones a internet</h2></div>
+    <div class="cont"><ul class="puntos titulada"><li><strong>Mapas.</strong> El mapa del cuadro y de los trayectos usa Apple Mapas (MapKit). Apple recibe las peticiones de mapa según su propia política de privacidad.</li><li><strong>Rutas y tráfico (HERE).</strong> Al navegar o proyectar en el cuadro, la app envía a HERE tu posición, el destino de la ruta y el idioma del móvil para calcular rutas, límites de velocidad y avisos de tráfico. HERE las trata según su propia política de privacidad.</li><li><strong>Radares, límites y semáforos (OpenStreetMap).</strong> La app consulta un servidor Overpass con la zona por la que circulas y descarga de ridescreen.app la lista de radares de tu país (solo se pide el país, no tu posición). Los datos descargados se guardan en el móvil. Puedes apagar los de radares y límites en Ajustes › Radares y límite.</li><li><strong>País en el que circulas.</strong> Para ocultar los avisos de radares donde la ley los restringe, la app pregunta a Apple en qué país está tu posición.</li><li><strong>Cámara de la moto y Apple Watch.</strong> Los vídeos de la cámara y los datos del reloj viajan solo entre tus dispositivos y tu moto; no pasan por ningún servidor.</li><li><strong>Gasolineras.</strong> Descarga del sitio ridescreen.app pequeños ficheros de gasolineras de la zona donde estás.</li><li><strong>Compra.</strong> El desbloqueo de pago único se gestiona con el App Store de Apple. La app no ve tus datos de pago.</li></ul></div>
+  </section>
+  <section id="opcionales">
+    <div class="cab"><h2>Funciones opcionales que usan un servidor</h2></div>
+    <div class="cont"><p>Estas tres funciones están <strong>desactivadas hasta que tú las actives</strong>. Usan un servicio propio de RideScreen, alojado en Cloudflare, y no hay cuentas.</p>
+<article class="apartado"><h3>Envío anónimo de datos</h3><p class="donde">(Ajustes › Envío anónimo de datos).</p><p>Si los activas, se envía un identificador aleatorio de la instalación, la versión de la app, la versión principal de iOS, el idioma, el número de modelo del cuadro (un número que comparten muchas motos) y si la imagen llegó al cuadro, una vez al día. Nunca se envía el nombre de la Wi‑Fi, la MAC, números de serie ni ningún identificador de tu moto. Solo si pulsas «Informar de un problema» se envía además un texto técnico con los datos personales eliminados. El servicio guarda el país desde el que llega la conexión (un código de dos letras que resuelve Cloudflare), pero no tu dirección IP ni las cabeceras de la petición, y borra los datos a los 180 días. Cloudflare, como alojamiento, guarda sus propios registros de peticiones unos días (mira «Salidas en grupo» más abajo). Puedes desactivarlos cuando quieras.</p></article><article class="apartado"><h3>Compartir ruta en directo</h3><p class="donde">(pestaña Rutas).</p><p>Solo empieza cuando tú lo inicias. Envía el nombre que pongas, la latitud, la longitud, la velocidad y la hora, cada pocos segundos, para que quien tenga el enlace te vea en un mapa. Termina cuando la detienes o poco después de acabar el trayecto (máximo 12 horas), y el servicio borra las posiciones 24 horas después de terminar.</p></article><article class="apartado" id="grupos"><h3>Salidas en grupo.</h3><p>Creas un grupo, o te unes a uno con un código, y los miembros se ven en un mapa. No hay cuentas y no se envía nada hasta que creas un grupo o te unes a uno.</p><ul class="puntos"><li><strong>Qué se envía.</strong> Mientras estás en un grupo, la app envía tu posición, tu velocidad, tu rumbo y el apodo que escribas. Solo si tú eliges una, se envía también una foto pequeña tuya.</li><li><strong>Quién lo ve.</strong> Solo los demás miembros de ese grupo. Cualquiera que tenga el código puede unirse, así que compártelo solo con quien salga contigo.</li><li><strong>Cuánto se guarda.</strong> Las posiciones solo viven en la memoria del servidor; no se guarda ningún historial del recorrido. Tu apodo y tu foto se borran cuando sales del grupo, dos minutos después de que quien lo creó termine la salida, diez minutos después de que salga el último miembro y, en cualquier caso, a las 12 horas de crearse el grupo.</li><li><strong>Cómo salir.</strong> Pulsa «Salir del grupo»: se borra tu entrada y la app deja de enviar.</li><li><strong>Alojamiento.</strong> El servicio está en Cloudflare, que ve todas las peticiones. Sus propios registros pueden guardar unos 3 días la dirección web de cada petición (en los grupos incluye el código del grupo) y datos de la conexión. El código de RideScreen no escribe en ellos posiciones, apodos ni fotos. Esto vale para todas las peticiones a este servicio, también para el envío anónimo de datos.</li></ul></article></div>
+  </section>
+  <section id="menores">
+    <div class="cab"><h2>Menores</h2></div>
+    <div class="cont"><p>La app no está dirigida a menores de 13 años y no recoge datos de ellos.</p></div>
+  </section>
+  <section id="cambios">
+    <div class="cab"><h2>Cambios</h2></div>
+    <div class="cont"><p>Si esta política cambia, se actualizará aquí con la fecha de la última revisión.</p></div>
+  </section>
+</main>
+
+<footer class="pie"><div>
+  <div class="enlaces"><a href="../">RideScreen</a><a href="../guia/">Guía</a><a href="../ios/">iPhone</a><a href="../reloj/">Reloj</a><a href="../dashpacks/">Diseños</a><a href="../editor/">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Código fuente</a><a href="../privacidad/">Privacidad</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div>
+  <p>RideScreen para iPhone es una app independiente: no es oficial ni está afiliada con ningún fabricante de motos. Apple, iPhone, App Store y Apple Maps son marcas de Apple Inc. Úsala con responsabilidad: la vista, siempre en la carretera.</p>
+</div></footer>
+
+</body>
 </html>
