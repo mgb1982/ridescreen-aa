@@ -153,6 +153,66 @@ SEED = {
     "moto-basic-64": {
         "es": "De Luis Gil: la pantalla azul de un ordenador doméstico de 8 bits, con la velocidad y las revoluciones en barras de bloques, como un programa en BASIC. Un solo modo.",
         "platforms": ["android", "ios"]},
+    "portada": {
+        "es": "Portada de revista: la velocidad enorme con un piloto recortado delante, cabecera roja y las revoluciones en un sello de oferta que se llena. De día, portada amarilla.",
+        "platforms": ["android", "ios"]},
+    "riso": {
+        "es": "Cartel de risografía a dos tintas, rosa y azul, mal registradas a propósito: cifras gigantes superpuestas y columnas de trama que se encienden con las revoluciones. De día, sobre papel crudo.",
+        "platforms": ["android", "ios"]},
+    "dorsal": {
+        "es": "Dorsal de carreras: la velocidad es el número de una placa amarilla en diagonal, con franjas, cuadros y galones que suben con las revoluciones. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "rejilla": {
+        "es": "Cartel suizo con el mapa dentro del diseño: retícula estricta, velocidad negra enorme y las revoluciones en una columna roja de abajo arriba. De noche, en negativo.",
+        "platforms": ["android", "ios"]},
+    "bitacora": {
+        "es": "Cuaderno de viaje con el mapa dentro del diseño: el mapa es una foto pegada con celo, la velocidad va escrita a mano, las revoluciones a lápiz rojo y sellos de tinta. De noche, a la luz del flexo.",
+        "platforms": ["android", "ios"]},
+    "termo": {
+        "es": "Cámara térmica: el calor sube desde abajo con las revoluciones, en paleta de hierro al rojo, con mira en el centro y escala de color. De día, en blanco y negro.",
+        "platforms": ["android", "ios"]},
+    "senal": {
+        "es": "Señal de tráfico: la velocidad dentro del disco de límite, las revoluciones en un panel de flechas de curva y los datos en carteles azules. De día, al sol.",
+        "platforms": ["android", "ios"]},
+    "papel": {
+        "es": "Papel recortado por capas con sombras: colinas en profundidad y un arcoíris de tiras que se colorea con las revoluciones. De noche en azules, de día en rosas.",
+        "platforms": ["android", "ios"]},
+    "estarcido": {
+        "es": "Plantilla de spray sobre hormigón: la velocidad pintada con sus puentes de plantilla y chorretones, y las revoluciones en una cinta de peligro. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "vhs": {
+        "es": "Cinta de vídeo de los 80: rótulos de pantalla con el borde rojo y azul, rejilla al atardecer y las revoluciones como barra de volumen. De día, la pantalla azul.",
+        "platforms": ["android", "ios"]},
+    "metro": {
+        "es": "Plano de metro con el mapa dentro del diseño: las revoluciones son una línea roja con estaciones que se iluminan y la velocidad es el intercambiador. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "vanguardia": {
+        "es": "Cartel de vanguardia de los años 20: círculo rojo, franja diagonal con la velocidad gigante y una cuña que gira con las revoluciones. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "sello": {
+        "es": "Sello de correos con el mapa como estampa: la velocidad es el valor facial y las revoluciones entintan el anillo del matasellos. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "pentagrama": {
+        "es": "Partitura: la velocidad es el tempo y las revoluciones son notas que suben por el pentagrama, las últimas en rojo. De noche, tinta clara sobre negro.",
+        "platforms": ["android", "ios"]},
+    "punto-cruz": {
+        "es": "Bordado en tela de punto de cruz: la velocidad en hilo, una cinta bordada que se llena con las revoluciones y un ribete de corazones. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "holo": {
+        "es": "Pegatina holográfica de los 2000: lámina iridiscente, la velocidad en cromo gigante y las revoluciones en franjas que destellan. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "etiqueta": {
+        "es": "Etiqueta antigua grabada, como de licor de reserva: la velocidad en el centro, cinta roja y las revoluciones en medallas que se doran. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "ticket": {
+        "es": "Ticket de caja térmico: los datos son las líneas de la compra, la velocidad es el total y las revoluciones imprimen el código de barras. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "constelacion": {
+        "es": "Carta celeste: las revoluciones encienden estrella a estrella una constelación inventada, Motocyclus, y la velocidad brilla a la izquierda. De día, atlas claro.",
+        "platforms": ["android", "ios"]},
+    "asfalto": {
+        "es": "La calzada vista desde arriba: la velocidad pintada en el carril como una marca vial y las revoluciones pintan de amarillo la línea central. De noche, asfalto mojado.",
+        "platforms": ["android", "ios"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 

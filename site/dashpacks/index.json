@@ -1523,6 +1523,466 @@
           "preview": "en/visor-en-noche.jpg"
         }
       }
+    },
+    {
+      "id": "asfalto",
+      "version": 1,
+      "name": {
+        "es": "Asfalto",
+        "en": "Asphalt",
+        "ca": "Asfalt"
+      },
+      "description": {
+        "es": "La calzada vista desde arriba: la velocidad pintada en el carril como una marca vial y las revoluciones pintan de amarillo la línea central. De noche, asfalto mojado.",
+        "en": "The road seen from above: the speed painted on the lane like a road marking and the revs turn the centre line yellow. At night, wet asphalt."
+      },
+      "author": "RideScreen",
+      "file": "asfalto.rsdash",
+      "size": 5273472,
+      "sha256": "f2a6df8bcce9efeb11d046b5228dc9e18f5161aa822a08fa17eac95354c0cebd",
+      "preview": "asfalto-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "bitacora",
+      "version": 1,
+      "name": {
+        "es": "Bitácora",
+        "en": "Logbook",
+        "ca": "Quadern de bitàcola"
+      },
+      "description": {
+        "es": "Cuaderno de viaje con el mapa dentro del diseño: el mapa es una foto pegada con celo, la velocidad va escrita a mano, las revoluciones a lápiz rojo y sellos de tinta. De noche, a la luz del flexo.",
+        "en": "Travel logbook with the map inside the design: the map is a taped-in photo, the speed handwritten, the revs in red pencil and ink stamps. At night, under a desk lamp."
+      },
+      "author": "RideScreen",
+      "file": "bitacora.rsdash",
+      "size": 3255543,
+      "sha256": "4b7297a497bbd8d1df62cc5acf292aaf4248b20036bddfcc2a1080502312f139",
+      "preview": "bitacora-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "constelacion",
+      "version": 1,
+      "name": {
+        "es": "Constelación",
+        "en": "Constellation",
+        "ca": "Constel·lació"
+      },
+      "description": {
+        "es": "Carta celeste: las revoluciones encienden estrella a estrella una constelación inventada, Motocyclus, y la velocidad brilla a la izquierda. De día, atlas claro.",
+        "en": "Star chart: the revs light an invented constellation, Motocyclus, star by star, and the speed shines on the left. By day, a pale atlas."
+      },
+      "author": "RideScreen",
+      "file": "constelacion.rsdash",
+      "size": 407925,
+      "sha256": "0515b68d762094cceac3764b27c21cb00c83431e50a855cfe355bd24afecb20a",
+      "preview": "constelacion-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "dorsal",
+      "version": 1,
+      "name": {
+        "es": "Dorsal",
+        "en": "Race Plate",
+        "ca": "Dorsal"
+      },
+      "description": {
+        "es": "Dorsal de carreras: la velocidad es el número de una placa amarilla en diagonal, con franjas, cuadros y galones que suben con las revoluciones. De día y de noche.",
+        "en": "Race plate: the speed is the number on a yellow plate on the diagonal, with stripes, checks and chevrons that climb with the revs. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "dorsal.rsdash",
+      "size": 945159,
+      "sha256": "c968101fb56b5e8830fad07838bf16296d5b99101639e0fda26ccb1541589811",
+      "preview": "dorsal-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "estarcido",
+      "version": 1,
+      "name": {
+        "es": "Estarcido",
+        "en": "Stencil",
+        "ca": "Estergit"
+      },
+      "description": {
+        "es": "Plantilla de spray sobre hormigón: la velocidad pintada con sus puentes de plantilla y chorretones, y las revoluciones en una cinta de peligro. De día y de noche.",
+        "en": "Spray stencil on concrete: the speed painted with its stencil bridges and drips, and the revs on hazard tape. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "estarcido.rsdash",
+      "size": 1679798,
+      "sha256": "7f0c1b70e1805b86fa8b2e65edd7baae948d9c4e7dfc0cebe54d777298207707",
+      "preview": "estarcido-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "etiqueta",
+      "version": 1,
+      "name": {
+        "es": "Etiqueta",
+        "en": "Label",
+        "ca": "Etiqueta"
+      },
+      "description": {
+        "es": "Etiqueta antigua grabada, como de licor de reserva: la velocidad en el centro, cinta roja y las revoluciones en medallas que se doran. De día y de noche.",
+        "en": "Old engraved label, like a reserve spirit: the speed in the centre, a red ribbon and the revs in medals that turn gold. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "etiqueta.rsdash",
+      "size": 1354728,
+      "sha256": "aaa068b1e394a670524608e35343c44061b77e3200e9f3fb5352ce1dd74ff189",
+      "preview": "etiqueta-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "holo",
+      "version": 1,
+      "name": {
+        "es": "Holo",
+        "en": "Holo",
+        "ca": "Holo"
+      },
+      "description": {
+        "es": "Pegatina holográfica de los 2000: lámina iridiscente, la velocidad en cromo gigante y las revoluciones en franjas que destellan. De día y de noche.",
+        "en": "Y2K holographic sticker: iridescent foil, the speed in giant chrome and the revs in flashing stripes. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "holo.rsdash",
+      "size": 3595177,
+      "sha256": "e5d3dc55124f15a492a38b2999ce0ed60dcb3bfa3166150eee5c3fa02e913cd8",
+      "preview": "holo-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "metro",
+      "version": 1,
+      "name": {
+        "es": "Metro",
+        "en": "Metro",
+        "ca": "Metro"
+      },
+      "description": {
+        "es": "Plano de metro con el mapa dentro del diseño: las revoluciones son una línea roja con estaciones que se iluminan y la velocidad es el intercambiador. De día y de noche.",
+        "en": "Metro map with the map inside the design: the revs are a red line whose stations light up, and the speed is the interchange. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "metro.rsdash",
+      "size": 80631,
+      "sha256": "cfc3b3d774505c1da64197254c46ef65f55c2b53e601e26868c6aadcc7444a90",
+      "preview": "metro-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "papel",
+      "version": 1,
+      "name": {
+        "es": "Papel",
+        "en": "Paper",
+        "ca": "Paper"
+      },
+      "description": {
+        "es": "Papel recortado por capas con sombras: colinas en profundidad y un arcoíris de tiras que se colorea con las revoluciones. De noche en azules, de día en rosas.",
+        "en": "Layered paper cut with real shadows: hills in depth and a rainbow of strips that colours in with the revs. Blues at night, pinks by day."
+      },
+      "author": "RideScreen",
+      "file": "papel.rsdash",
+      "size": 530447,
+      "sha256": "c5ffc6024df7b60b0fb4d704d7da2ae9f4ba6528d31155045cd298300a120897",
+      "preview": "papel-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "pentagrama",
+      "version": 1,
+      "name": {
+        "es": "Pentagrama",
+        "en": "Stave",
+        "ca": "Pentagrama"
+      },
+      "description": {
+        "es": "Partitura: la velocidad es el tempo y las revoluciones son notas que suben por el pentagrama, las últimas en rojo. De noche, tinta clara sobre negro.",
+        "en": "Sheet music: the speed is the tempo and the revs are notes climbing the stave, the last ones in red. At night, light ink on black."
+      },
+      "author": "RideScreen",
+      "file": "pentagrama.rsdash",
+      "size": 79389,
+      "sha256": "9528289ad3322d6dfa590c98d5f12c33a287b67e7687e445e85effa5921ed9b4",
+      "preview": "pentagrama-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "portada",
+      "version": 1,
+      "name": {
+        "es": "Portada",
+        "en": "Cover",
+        "ca": "Portada"
+      },
+      "description": {
+        "es": "Portada de revista: la velocidad enorme con un piloto recortado delante, cabecera roja y las revoluciones en un sello de oferta que se llena. De día, portada amarilla.",
+        "en": "Magazine cover: huge speed with a cut-out rider in front of it, red masthead and the revs filling a starburst sticker. By day, a yellow cover."
+      },
+      "author": "RideScreen",
+      "file": "portada.rsdash",
+      "size": 1787079,
+      "sha256": "66e302d7e6c2f740fb8a2c78c1240e9905802646f0f5ece393664f42c35d58e9",
+      "preview": "portada-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "punto-cruz",
+      "version": 1,
+      "name": {
+        "es": "Punto de cruz",
+        "en": "Cross-stitch",
+        "ca": "Punt de creu"
+      },
+      "description": {
+        "es": "Bordado en tela de punto de cruz: la velocidad en hilo, una cinta bordada que se llena con las revoluciones y un ribete de corazones. De día y de noche.",
+        "en": "Cross-stitch on aida cloth: the speed in thread, an embroidered band that fills with the revs and a border of hearts. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "punto-cruz.rsdash",
+      "size": 61912,
+      "sha256": "5643c3ba591b0101bf118697fb75a66e16b5d830b0260554f8a117e12f704386",
+      "preview": "punto-cruz-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "rejilla",
+      "version": 1,
+      "name": {
+        "es": "Rejilla",
+        "en": "Grid",
+        "ca": "Retícula"
+      },
+      "description": {
+        "es": "Cartel suizo con el mapa dentro del diseño: retícula estricta, velocidad negra enorme y las revoluciones en una columna roja de abajo arriba. De noche, en negativo.",
+        "en": "Swiss poster with the map inside the design: strict grid, huge black speed and the revs in a red column rising from the bottom. At night, in negative."
+      },
+      "author": "RideScreen",
+      "file": "rejilla.rsdash",
+      "size": 580284,
+      "sha256": "5ff43243b5fb953ca1a2c5954c50d9171741b87a49c745c32289f5e7b544de36",
+      "preview": "rejilla-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "riso",
+      "version": 1,
+      "name": {
+        "es": "Riso",
+        "en": "Riso",
+        "ca": "Riso"
+      },
+      "description": {
+        "es": "Cartel de risografía a dos tintas, rosa y azul, mal registradas a propósito: cifras gigantes superpuestas y columnas de trama que se encienden con las revoluciones. De día, sobre papel crudo.",
+        "en": "Two-ink risograph poster, pink and blue, deliberately misregistered: giant overprinted figures and halftone columns that light up with the revs. By day, on natural paper."
+      },
+      "author": "RideScreen",
+      "file": "riso.rsdash",
+      "size": 1478733,
+      "sha256": "e2365e95ebb9f7d7939f5cec3c435f8e4f96f06b0e529a90401bf201835a5445",
+      "preview": "riso-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "sello",
+      "version": 1,
+      "name": {
+        "es": "Sello",
+        "en": "Stamp",
+        "ca": "Segell"
+      },
+      "description": {
+        "es": "Sello de correos con el mapa como estampa: la velocidad es el valor facial y las revoluciones entintan el anillo del matasellos. De día y de noche.",
+        "en": "Postage stamp with the map as its picture: the speed is the face value and the revs ink the postmark ring. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "sello.rsdash",
+      "size": 122020,
+      "sha256": "2824876f1625876356785786680ef8417bc8941c142b68ff6cc639d3c4e0de43",
+      "preview": "sello-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "senal",
+      "version": 1,
+      "name": {
+        "es": "Señal",
+        "en": "Road Sign",
+        "ca": "Senyal"
+      },
+      "description": {
+        "es": "Señal de tráfico: la velocidad dentro del disco de límite, las revoluciones en un panel de flechas de curva y los datos en carteles azules. De día, al sol.",
+        "en": "Road sign: the speed inside the speed-limit disc, the revs on a curve-chevron board and the data on blue panels. By day, in the sun."
+      },
+      "author": "RideScreen",
+      "file": "senal.rsdash",
+      "size": 634101,
+      "sha256": "940956f07d027291bce2484b3297376da2c2e708f61133b6db8fac4f478282a5",
+      "preview": "senal-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "termo",
+      "version": 1,
+      "name": {
+        "es": "Termo",
+        "en": "Thermal",
+        "ca": "Tèrmica"
+      },
+      "description": {
+        "es": "Cámara térmica: el calor sube desde abajo con las revoluciones, en paleta de hierro al rojo, con mira en el centro y escala de color. De día, en blanco y negro.",
+        "en": "Thermal camera: the heat rises from the bottom with the revs in an iron palette, with a crosshair and a colour scale. By day, in black and white."
+      },
+      "author": "RideScreen",
+      "file": "termo.rsdash",
+      "size": 978158,
+      "sha256": "f0d0ef9d0aff63949a7f03dbb6ecf8136feb5b4c338e3eaebf6b5f94f8e78cc0",
+      "preview": "termo-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "ticket",
+      "version": 1,
+      "name": {
+        "es": "Ticket",
+        "en": "Receipt",
+        "ca": "Tiquet"
+      },
+      "description": {
+        "es": "Ticket de caja térmico: los datos son las líneas de la compra, la velocidad es el total y las revoluciones imprimen el código de barras. De día y de noche.",
+        "en": "Thermal till receipt: the data are the items, the speed is the total and the revs print the barcode. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "ticket.rsdash",
+      "size": 2203012,
+      "sha256": "841759c5197da5fdcd8ee6b8cfad37551cb4543114622662e7e03603c60e2c34",
+      "preview": "ticket-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "vanguardia",
+      "version": 1,
+      "name": {
+        "es": "Vanguardia",
+        "en": "Avant-garde",
+        "ca": "Avantguarda"
+      },
+      "description": {
+        "es": "Cartel de vanguardia de los años 20: círculo rojo, franja diagonal con la velocidad gigante y una cuña que gira con las revoluciones. De día y de noche.",
+        "en": "1920s avant-garde poster: red circle, a diagonal band with the giant speed and a wedge that turns with the revs. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "vanguardia.rsdash",
+      "size": 76252,
+      "sha256": "abe30a5d6c46b1dab1f595c619441c1ff93b18691850f214842ad37761712f2a",
+      "preview": "vanguardia-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "vhs",
+      "version": 1,
+      "name": {
+        "es": "VHS",
+        "en": "VHS",
+        "ca": "VHS"
+      },
+      "description": {
+        "es": "Cinta de vídeo de los 80: rótulos de pantalla con el borde rojo y azul, rejilla al atardecer y las revoluciones como barra de volumen. De día, la pantalla azul.",
+        "en": "1980s video tape: on-screen text with red and blue fringes, a grid sunset and the revs as a volume bar. By day, the blue screen."
+      },
+      "author": "RideScreen",
+      "file": "vhs.rsdash",
+      "size": 293340,
+      "sha256": "b29e06988c7070ed6e472f1f6ac0e006225a0117e8a74c0e1ac64035586756c9",
+      "preview": "vhs-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
     }
   ]
 }
