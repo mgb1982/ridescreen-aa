@@ -7,6 +7,17 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RejoinScheduleTest {
+    @Test fun aRequestThatRanItsTimeKeepsTheFourSecondPause() {
+        assertEquals(4_000L, RejoinSchedule.pauseBeforeFirstJoinRetry(0))
+        assertEquals(4_000L, RejoinSchedule.pauseBeforeFirstJoinRetry(1))
+    }
+    @Test fun requestsRefusedAtOnceAreSpacedOutUpToAMinute() {
+        assertEquals(8_000L, RejoinSchedule.pauseBeforeFirstJoinRetry(2))
+        assertEquals(16_000L, RejoinSchedule.pauseBeforeFirstJoinRetry(3))
+        assertEquals(32_000L, RejoinSchedule.pauseBeforeFirstJoinRetry(4))
+        assertEquals(60_000L, RejoinSchedule.pauseBeforeFirstJoinRetry(5))
+        assertEquals(60_000L, RejoinSchedule.pauseBeforeFirstJoinRetry(500))
+    }
     @Test fun firstRetryIsNearInstant() = assertEquals(300L, RejoinSchedule.pauseAfterAttempt(0, 1))
     @Test fun withinThreeMinutesKeepsTodaysBackoff() {
         assertEquals(2_500L, RejoinSchedule.pauseAfterAttempt(5_000, 2))

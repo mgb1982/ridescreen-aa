@@ -771,6 +771,8 @@ class GpxDashUi(
                     osrmRequested = true
                     statusView.text = context.getString(R.string.map_dash_routing)
                 } else if (loc != null) {
+                    // Marked as asked: the next fix used to ask a second time and "Route ready" was said twice.
+                    osrmRequested = true
                     requestOsrm(loc, "start")
                 } else {
                     statusView.text = context.getString(R.string.map_dash_gps_navigate_to, place.name)

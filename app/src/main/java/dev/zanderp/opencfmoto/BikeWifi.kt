@@ -45,6 +45,8 @@ object BikeWifi {
     @Volatile private var active = false
     @Volatile private var firstDelivered = false
     private var rejoinAttempts = 0
+    private var requestedAt = 0L
+    private var refusedInARow = 0
     /** When the bike's Wi-Fi was last lost (or the join started); 0 while we're on it. */
     @Volatile private var downSince = 0L
 
@@ -72,7 +74,6 @@ object BikeWifi {
     // immediately keeps us on the bike's network long enough for the dash to reconnect on its own.
     // Pause values (300 ms / 2.5 s steps / 15 s cap, then ~63 s after 3 min down) live in RejoinSchedule.
     /** After a failed *first* join (picker canceled / timed out), wait before re-prompting. */
-    private const val FIRST_JOIN_RETRY_MS = 4_000L
     /**
      * Must be passed to [ConnectivityManager.requestNetwork]. Without a timeout the request can
      * wait forever after the bike AP dies — none of onAvailable/onLost/onUnavailable fire — so
@@ -124,6 +125,7 @@ object BikeWifi {
         this.active = true
         this.firstDelivered = false
         this.rejoinAttempts = 0
+        this.refusedInARow = 0
         this.downSince = android.os.SystemClock.elapsedRealtime()
 
         val specifier = WifiNetworkSpecifier.Builder()
@@ -265,6 +267,7 @@ object BikeWifi {
                 // [BikeLink] / [EasyConnProber] call [rebindProcessToBike] when PXC actually starts.
                 AppHttp.ensureCellularUplink()
                 rejoinAttempts = 0
+                refusedInARow = 0
                 downSince = 0L
                 logLinkOnce(network)
                 if (!firstDelivered) {
@@ -285,8 +288,12 @@ object BikeWifi {
 
             override fun onUnavailable() {
                 val timeoutSec = (if (firstDelivered) REJOIN_TIMEOUT_MS else FIRST_JOIN_TIMEOUT_MS) / 1000
+                val tookMs = android.os.SystemClock.elapsedRealtime() - requestedAt
+                val refused = requestedAt > 0L && tookMs < RejoinSchedule.REFUSED_UNDER_MS
+                refusedInARow = if (refused) refusedInARow + 1 else 0
                 logCb?.invoke(
-                    "Wi-Fi join unavailable after ${timeoutSec}s " +
+                    if (refused) "Wi-Fi join refused by the phone at once (${tookMs} ms, $refusedInARow in a row) — will retry"
+                    else "Wi-Fi join unavailable after ${timeoutSec}s " +
                         "(bike off, out of range, declined, or system picker timed out) — will retry",
                 )
                 // First join often means the system Wi‑Fi / Nearby picker was ignored — surface it.
@@ -336,7 +343,14 @@ object BikeWifi {
                     "(do not leave it open past ${FIRST_JOIN_TIMEOUT_MS / 1000}s)",
             )
         }
-        cm.requestNetwork(req, cb, timeoutMs)
+        requestedAt = android.os.SystemClock.elapsedRealtime()
+        try {
+            cm.requestNetwork(req, cb, timeoutMs)
+        } catch (e: RuntimeException) {
+            // DeadSystemException (the phone's system restarting, crash 2cd79b23 on 2.6.1), too many requests,
+            // or a permission taken away: the app used to close here. The next Connect asks again.
+            logCb?.invoke("[WIFI] the phone did not take the Wi-Fi request: ${e.javaClass.simpleName}")
+        }
     }
 
     @Volatile private var linkLogged = false
@@ -396,7 +410,7 @@ object BikeWifi {
         // After firstDelivered, first attempt is near-instant to beat home-Wi‑Fi / dash timeout.
         // After the first 3 min down, space the requests out (RejoinSchedule).
         val sinceLossMs = if (down > 0L) android.os.SystemClock.elapsedRealtime() - down else 0L
-        val delay = if (!firstDelivered) FIRST_JOIN_RETRY_MS
+        val delay = if (!firstDelivered) RejoinSchedule.pauseBeforeFirstJoinRetry(refusedInARow)
         else RejoinSchedule.pauseAfterAttempt(sinceLossMs, rejoinAttempts)
         handler.postDelayed({
             if (!active) return@postDelayed

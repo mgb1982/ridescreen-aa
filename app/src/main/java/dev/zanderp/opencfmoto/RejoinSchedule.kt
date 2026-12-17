@@ -26,4 +26,21 @@ object RejoinSchedule {
         }
         return if (elapsedSinceLossMs < FAST_WINDOW_MS) fast else maxOf(fast, SLOW_PERIOD_MS - REQUEST_MS)
     }
+
+    /** A request the phone answered in less than this was refused, not timed out. */
+    const val REFUSED_UNDER_MS = 5_000L
+    const val FIRST_JOIN_RETRY_MS = 4_000L
+    const val MAX_REFUSED_PAUSE_MS = 60_000L
+
+    /**
+     * Pause before asking again when the bike was never joined. A request that ran its time keeps the
+     * 4 s pause; one the phone refused at once (app in the background, picker not allowed) doubles it
+     * each time up to a minute, so a bike that is not there does not get a request every 4 s.
+     * @param refusedInARow requests in a row answered in under [REFUSED_UNDER_MS], this one included.
+     */
+    fun pauseBeforeFirstJoinRetry(refusedInARow: Int): Long {
+        if (refusedInARow <= 1) return FIRST_JOIN_RETRY_MS
+        val shift = minOf(refusedInARow - 1, 5)
+        return minOf(FIRST_JOIN_RETRY_MS shl shift, MAX_REFUSED_PAUSE_MS)
+    }
 }
