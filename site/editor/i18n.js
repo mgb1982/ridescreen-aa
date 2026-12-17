@@ -109,7 +109,7 @@ const I18N = {
     pack_hint: 'Si importes un disseny amb el mateix identificador, substitueix l\'anterior.',
     f_bind: 'Dada', f_fixed: '— text fix —', f_text: 'Text', f_decimals: 'Decimals', f_div: 'Divideix per', f_unit: 'Unitat',
     f_unitSize: 'Mida de la unitat', f_missing: 'Sense dada', f_x: 'X', f_y: 'Y', f_w: 'Amplada', f_h: 'Alçada', f_size: 'Mida',
-    f_font: 'Tipus de lletra', f_align: 'Alineació', f_color: 'Color', f_gradient: 'Degradat', f_stroke: 'Contorn', f_glow: 'Resplendor',
+    f_font: 'Tipus de lletra', f_align: 'Alineació', f_color: 'Color', f_gradient: 'Degradat', f_stroke: 'Contorn', f_glow: 'Brillantor',
     f_radius: 'Radi', f_width: 'Gruix', f_skew: 'Inclinació', f_spacing: 'Espaiat', f_maxWidth: 'Amplada màxima', f_alpha: 'Opacitat',
     f_rot: 'Rotació (°)', f_min: 'Mínim', f_max: 'Màxim', f_cx: 'Centre X', f_cy: 'Centre Y', f_r: 'Radi', f_start: 'Inici (°)',
     f_sweep: 'Recorregut (°)', f_colors: 'Colors', f_track: 'Part apagada', f_cap: 'Extrems', f_core: 'Línia central', f_dot: 'Punt final',
