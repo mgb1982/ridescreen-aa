@@ -206,7 +206,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
         </div>
       </article>
       <article class="app">
-        <div class="foto movil"><img src="{root}img/ios/{lang if lang in ("es", "ca") else "en"}-app-home.webp" width="390" height="844" loading="lazy" alt="{a("i_photo_alt")}"></div>
+        <div class="foto movil"><img src="{root}img/ios/{lang if lang in ("es", "ca") else "en"}-14-home.webp" width="390" height="844" loading="lazy" alt="{a("i_photo_alt")}"></div>
         <div class="txt">
           <h3>{e("i_h")}</h3>
           <dl>

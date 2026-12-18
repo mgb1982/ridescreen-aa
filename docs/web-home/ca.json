@@ -47,7 +47,7 @@
     ],
     [
       "Rutes GPX amb parades",
-      "Obre un GPX i segueix-lo al quadre tal com ve, amb la propera parada. Si te'n surts, et porta de tornada a la línia."
+      "Obre un GPX i segueix-lo al quadre tal com ve, amb la propera parada. Si surts de la ruta, et porta de tornada a la línia."
     ]
   ],
   "new_testing": "Les sortides en grup estan en proves. Explica'ns com et van: qualsevol comentari ens ajuda.",
