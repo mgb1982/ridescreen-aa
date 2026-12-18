@@ -2031,20 +2031,20 @@
     },
     {
       "id": "neon-garage-obd",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Neon Garage OBD",
         "en": "Neon Garage OBD",
         "ca": "Neon Garage OBD"
       },
       "description": {
-        "es": "De Pol: el mismo garaje de neón con datos del motor: temperatura, voltaje y una barra de revoluciones bajo la velocidad, además de altitud, rumbo y trayecto.",
-        "en": "By Pol: the same neon garage with engine data: coolant, volts and a rev bar under the speed, plus altitude, heading and trip."
+        "es": "De Pol: el mismo garaje de neón con datos del motor: el arco del reloj marca las revoluciones, con la velocidad en grande, y además temperatura, voltaje, altitud, rumbo y trayecto.",
+        "en": "By Pol: the same neon garage with engine data: the dial arc shows the revs with the speed in big figures, plus coolant, volts, altitude, heading and trip."
       },
       "author": "Pol",
       "file": "neon-garage-obd.rsdash",
-      "size": 3327525,
-      "sha256": "35a6b83674b43e1dd5c4051347e038d40d4b265d2b85625adb26368b4bdfbc34",
+      "size": 3326536,
+      "sha256": "692b85fc9886aabae454df871697f8dc587c9d9a1ba1bdca0e701b576f5ed4c1",
       "preview": "neon-garage-obd-noche.jpg",
       "hasMap": false,
       "platforms": [
