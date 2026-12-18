@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "packs": [
     {
       "id": "corona",
@@ -1978,6 +1978,28 @@
       "size": 293340,
       "sha256": "b29e06988c7070ed6e472f1f6ac0e006225a0117e8a74c0e1ac64035586756c9",
       "preview": "vhs-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "digital-88-v10",
+      "version": 3,
+      "name": {
+        "es": "Digital 88 V10",
+        "en": "Digital 88 V10"
+      },
+      "description": {
+        "es": "De Luis Gil: cuadro digital ámbar de los 80, con barras para la velocidad y las revoluciones y cifras con los segmentos apagados a la vista; temperatura, voltaje, hora, trayecto, media, máxima y batería del móvil. De día, panel crema.",
+        "en": "By Luis Gil: an amber 1980s digital cluster with bar graphs for speed and revs and figures with their unlit segments showing; coolant, volts, clock, trip, average, maximum and phone battery. By day, a cream panel."
+      },
+      "author": "Luis Gil",
+      "file": "digital-88-v10.rsdash",
+      "size": 5053698,
+      "sha256": "42ee65f30ece83f21378b434fba4e6e79bbb759d7ed5e5b948f9b80ebde3b128",
+      "preview": "digital-88-v10-noche.jpg",
       "hasMap": false,
       "platforms": [
         "android",

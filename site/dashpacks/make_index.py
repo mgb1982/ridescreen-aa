@@ -213,6 +213,9 @@ SEED = {
     "asfalto": {
         "es": "La calzada vista desde arriba: la velocidad pintada en el carril como una marca vial y las revoluciones pintan de amarillo la línea central. De noche, asfalto mojado.",
         "platforms": ["android", "ios"]},
+    "digital-88-v10": {
+        "es": "De Luis Gil: cuadro digital ámbar de los 80, con barras para la velocidad y las revoluciones y cifras con los segmentos apagados a la vista; temperatura, voltaje, hora, trayecto, media, máxima y batería del móvil. De día, panel crema.",
+        "platforms": ["android", "ios"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 
