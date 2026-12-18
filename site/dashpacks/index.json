@@ -2005,6 +2005,75 @@
         "android",
         "ios"
       ]
+    },
+    {
+      "id": "neon-garage",
+      "version": 1,
+      "name": {
+        "es": "Neon Garage",
+        "en": "Neon Garage",
+        "ca": "Neon Garage"
+      },
+      "description": {
+        "es": "De Pol: un garaje de noche con un scooter y un reloj de velocidad en verde neón; media, máxima, altitud, rumbo y trayecto del móvil, así que funciona sin OBD.",
+        "en": "By Pol: a garage at night with a scooter and a neon-green speed dial; average, maximum, altitude, heading and trip from the phone, so it works without OBD."
+      },
+      "author": "Pol",
+      "file": "neon-garage.rsdash",
+      "size": 3326458,
+      "sha256": "703282a9377f2c73a69365d519ba360d650a2934bd28dc5de45d4fac7a581024",
+      "preview": "neon-garage-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "neon-garage-obd",
+      "version": 1,
+      "name": {
+        "es": "Neon Garage OBD",
+        "en": "Neon Garage OBD",
+        "ca": "Neon Garage OBD"
+      },
+      "description": {
+        "es": "De Pol: el mismo garaje de neón con datos del motor: temperatura, voltaje y una barra de revoluciones bajo la velocidad, además de altitud, rumbo y trayecto.",
+        "en": "By Pol: the same neon garage with engine data: coolant, volts and a rev bar under the speed, plus altitude, heading and trip."
+      },
+      "author": "Pol",
+      "file": "neon-garage-obd.rsdash",
+      "size": 3327525,
+      "sha256": "35a6b83674b43e1dd5c4051347e038d40d4b265d2b85625adb26368b4bdfbc34",
+      "preview": "neon-garage-obd-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "rider-garage-reference",
+      "version": 5,
+      "name": {
+        "es": "Rider Garage Reference",
+        "en": "Rider Garage Reference",
+        "ca": "Rider Garage Reference"
+      },
+      "description": {
+        "es": "De Pol: piloto y moto en un garaje de neón, con reloj de velocidad verde, media, máxima, altitud, rumbo y trayecto del móvil; funciona sin OBD.",
+        "en": "By Pol: a rider and bike in a neon garage, with a green speed dial, average, maximum, altitude, heading and trip from the phone; works without OBD."
+      },
+      "author": "Pol",
+      "file": "rider-garage-reference.rsdash",
+      "size": 3532927,
+      "sha256": "d29fd53981c07f5028ecbaebd37add32525b9e49c71c0a0c0f425273abc5323d",
+      "preview": "rider-garage-reference-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
     }
   ]
 }

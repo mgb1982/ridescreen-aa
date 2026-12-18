@@ -216,6 +216,15 @@ SEED = {
     "digital-88-v10": {
         "es": "De Luis Gil: cuadro digital ámbar de los 80, con barras para la velocidad y las revoluciones y cifras con los segmentos apagados a la vista; temperatura, voltaje, hora, trayecto, media, máxima y batería del móvil. De día, panel crema.",
         "platforms": ["android", "ios"]},
+    "neon-garage": {
+        "es": "De Pol: un garaje de noche con un scooter y un reloj de velocidad en verde neón; media, máxima, altitud, rumbo y trayecto del móvil, así que funciona sin OBD.",
+        "platforms": ["android", "ios"]},
+    "neon-garage-obd": {
+        "es": "De Pol: el mismo garaje de neón con datos del motor: temperatura, voltaje y una barra de revoluciones bajo la velocidad, además de altitud, rumbo y trayecto.",
+        "platforms": ["android", "ios"]},
+    "rider-garage-reference": {
+        "es": "De Pol: piloto y moto en un garaje de neón, con reloj de velocidad verde, media, máxima, altitud, rumbo y trayecto del móvil; funciona sin OBD.",
+        "platforms": ["android", "ios"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 
