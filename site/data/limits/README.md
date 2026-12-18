@@ -3,7 +3,7 @@
 The driveable roads that have a speed limit in OpenStreetMap, cut in cells of 0.05 degrees, for the limit sign of the
 Android and iPhone apps. The public Overpass servers are too unreliable to ride with.
 
-Published at `https://ridescreen.app/data/limits/`. Covered so far: **Catalonia** (1,092 cells, 7.9 MB raw).
+Published at `https://ridescreen.app/data/limits/`. Covered so far: **Spain** (mainland, Balearic and Canary Islands, Ceuta and Melilla: 12,292 cells, 39 MB raw; Geofabrik extracts `spain` and `canary-islands`, merged).
 
 Data © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). These files are a **derived
 database** of OpenStreetMap data, made available under the ODbL. Extract: Geofabrik (https://download.geofabrik.de/).
