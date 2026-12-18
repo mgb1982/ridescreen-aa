@@ -30,6 +30,28 @@
   "night": "Noite",
   "dash_alt_day": "Painel da mota com o design {name}, de dia, a 87 km/h",
   "dash_alt_night": "Painel da mota com o design {name}, de noite, a 87 km/h",
+  "new_eyebrow": "Novidade · Android 3.0 e iPhone 1.4",
+  "new_h": "A saída toda, no painel da tua mota.",
+  "new_p": "Cria uma saída com um código ou um QR, sem contas, e o grupo todo aparece no painel: quem vai à frente, quem parou e o mesmo percurso com as mesmas paragens. Android e iPhone, no mesmo grupo.",
+  "new_dash_alt": "Painel da mota numa saída em grupo: mapa com o percurso, um círculo de cor por motociclista e a distância a cada um",
+  "new_phone_alt": "Ecrã do grupo no telemóvel: código para partilhar, mapa com os motociclistas e o percurso do grupo com a próxima paragem",
+  "new_caption": "Ecrãs reais da app Android, com motociclistas simulados. Mapa © OpenStreetMap.",
+  "new_items": [
+    [
+      "Um navegador que aprende os teus percursos",
+      "Mapa e navegação próprios no painel, com voz. Quando repetes um caminho, propõe-te o que realmente te leva menos tempo."
+    ],
+    [
+      "Radares e limites",
+      "Avisos de radares fixos e de troço no teu percurso, em Espanha, Portugal e Andorra; a tua média no troço e o limite da via no ecrã."
+    ],
+    [
+      "Rotas GPX com paragens",
+      "Abre um GPX e segue-o no painel tal como vem, com a próxima paragem. Se saíres do trajeto, leva-te de volta à linha."
+    ]
+  ],
+  "new_testing": "As saídas em grupo estão em fase de testes. Conta-nos como te correm: qualquer comentário ajuda-nos.",
+  "new_price": "No Android, tudo grátis. No iPhone, criar uma saída, juntares-te a ela e vê-la no telemóvel é grátis; no painel vem com o desbloqueio.",
   "apps_h": "Duas apps, conforme o teu telemóvel.",
   "apps_p": "As duas ligam-se pelo Wi‑Fi da própria mota. O que muda é o que cada sistema deixa pôr no painel.",
   "row_see": "Vês",
@@ -37,7 +59,7 @@
   "row_need": "Precisas de",
   "a_photo_alt": "Zontes 703RR estacionada com o Google Maps no painel",
   "a_h": "Android: Android Auto, no painel",
-  "a_see": "Google Maps, Waze, a tua música e o Assistente. Ou um dos nossos designs com os teus dados.",
+  "a_see": "Google Maps, Waze, a tua música e o Assistente. Ou, sem Android Auto, o nosso mapa e navegador, com um dos nossos designs e os teus dados.",
   "a_price": "Grátis, sem anúncios e de código aberto.",
   "a_need": "Android 10 ou superior. Descarrega-se aqui, não no Google Play.",
   "a_btn": "Descarregar o APK",
@@ -46,7 +68,7 @@
   "a_link": "Guia de instalação",
   "i_photo_alt": "Ecrã inicial do RideScreen no iPhone, com a vista do painel",
   "i_h": "iPhone: o nosso mapa, com o telemóvel bloqueado",
-  "i_see": "Mapas da Apple, navegação com faixas, avisos de radares e os teus dados. Waze e Google Maps não: o iOS não o permite.",
+  "i_see": "Mapas da Apple, navegação com faixas, saídas em grupo, avisos de radares e os teus dados. Waze e Google Maps não: o iOS não o permite.",
   "i_price": "Verificar se funciona com a tua mota é grátis. O desbloqueio completo custa 4,99 €, uma só vez.",
   "i_need": "iOS 16 ou superior.",
   "i_link": "Tudo sobre a app de iPhone",
@@ -81,8 +103,8 @@
   "r4_h": "Voltas a ver o percurso",
   "r4_p": "O percurso colorido por velocidade, os teus recordes e um vídeo com os teus clips e o mapa por cima.",
   "designs_h": "87 km/h podem contar-se de muitas maneiras.",
-  "designs_p": "Há 61 designs para importar nas duas apps, quase todos com versão de dia e de noite. E um editor para fazeres o teu, com as tuas fotos e as tuas cores.",
-  "designs_btn": "Ver os 61 designs",
+  "designs_p": "Há 65 designs para importar nas duas apps, quase todos com versão de dia e de noite. E um editor para fazeres o teu, com as tuas fotos e as tuas cores.",
+  "designs_btn": "Ver os 65 designs",
   "designs_make": "Criar o meu",
   "design_alt": "Design {name}",
   "quote1": "«Hoje finalmente experimentei-a na minha Zontes 368G ETC e é uma loucura, que app criaste!!»",
@@ -105,11 +127,11 @@
     ],
     [
       "E os meus dados?",
-      "As tuas viagens, fotos e definições ficam no telemóvel: sem contas. A app envia relatórios de erros anónimos para os podermos corrigir. Está tudo na página de <a href=\"{privacy}\">privacidade</a>."
+      "As tuas viagens, fotos e definições ficam no telemóvel: sem contas. Numa saída em grupo, a tua posição, a tua alcunha e, se a escolheres, a tua foto chegam só aos do grupo e são apagadas no fim. A app envia relatórios de erros anónimos para os podermos corrigir. Está tudo na página de <a href=\"{privacy}\">privacidade</a>."
     ],
     [
       "Gasta dados móveis?",
-      "Para os mapas, a música em streaming e os postos de combustível, sim. A ligação à mota usa o Wi‑Fi da própria mota."
+      "Para os mapas, as saídas em grupo, a música em streaming e os postos de combustível, sim. A ligação à mota usa o Wi‑Fi da própria mota."
     ],
     [
       "Algo não funciona, o que faço?",

@@ -14,7 +14,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent.parent / "site"
-VERSION = "20261217e"         # changes the address of the css and js, so nobody mixes an old one with a new page
+VERSION = "20261218a"        # changes the address of the css and js, so nobody mixes an old one with a new page
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 APK = "https://github.com/mgb1982/ridescreen-aa/releases/latest"
 APP_STORE = "https://apps.apple.com/app/id6837837867"
@@ -25,8 +25,8 @@ SIZE = json.loads((HERE / "size.json").read_text(encoding="utf-8")) if (HERE / "
 # Archivo has no Greek, Cyrillic or Thai.
 FONTS = {"el": "Inter+Tight:wght@400..800", "ru": "Inter+Tight:wght@400..800", "th": "Noto+Sans+Thai:wght@400..800"}
 # Section anchors kept from the previous page, so old links still land somewhere sensible.
-IDS_ES = {"bike": "motos", "ride": "funciones", "designs": "capturas", "start": "empezar", "faq": "preguntas"}
-IDS_EN = {"bike": "bikes", "ride": "features", "designs": "screenshots", "start": "start", "faq": "faq"}
+IDS_ES = {"bike": "motos", "ride": "funciones", "designs": "capturas", "start": "empezar", "faq": "preguntas", "new": "novedades"}
+IDS_EN = {"bike": "bikes", "ride": "features", "designs": "screenshots", "start": "start", "faq": "faq", "new": "new"}
 DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg>'
 REDIRECT = """<script>
 /* Spanish/Galician/Basque browsers stay on the Spanish page; Catalan, Italian, Greek, Russian, German, French, Portuguese and Thai
@@ -80,6 +80,11 @@ def page(lang, names):
     ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RideScreen AA", "operatingSystem": "Android 10+",
           "applicationCategory": "TravelApplication", "description": head["ld"], "url": url, "downloadUrl": APK,
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": LANGS, "license": "https://www.gnu.org/licenses/agpl-3.0.html"}
+    # Group ride screenshots (real Android 3.0 screens, simulated riders): Spanish for es/ca, the Thai phone for th, English for the rest.
+    # The Thai dash still shows an untranslated "To", so Thai uses the English dash.
+    new_dash = root + "img/nuevo/cuadro-grupo-%s.webp" % ("es" if lang in ("es", "ca") else "en")
+    new_phone = root + "img/nuevo/movil-grupo-%s.webp" % ("es" if lang in ("es", "ca") else "th" if lang == "th" else "en")
+    news = "\n".join('      <article><h3>%s</h3><p>%s</p></article>' % (html.escape(x, quote=False), html.escape(y, quote=False)) for x, y in t["new_items"])
     ride = []
     for n, media in enumerate(('<img src="%s" width="540" height="1199" loading="lazy" alt="%s">' % (shot("llave"), a("r1_alt")),
                                '<video id="clip" src="%simg/noche.mp4" poster="%simg/noche.webp" width="608" height="1080" muted loop playsinline preload="none" aria-label="%s"></video>' % (root, root, a("r2_alt")),
@@ -169,6 +174,21 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
 </header>
 
 <main>
+  <section class="sec nuevo" id="{ids["new"]}">
+    <p class="eyebrow">{e("new_eyebrow")}</p>
+    <h2>{e("new_h")}</h2>
+    <p class="sub">{e("new_p")}</p>
+    <figure class="escaparate">
+      <div class="pantalla"><img src="{new_dash}" width="1600" height="660" loading="lazy" alt="{a("new_dash_alt")}"></div>
+      <div class="tel"><img src="{new_phone}" width="600" height="1050" loading="lazy" alt="{a("new_phone_alt")}"></div>
+      <figcaption>{e("new_caption")}</figcaption>
+    </figure>
+    <div class="novedades">
+{news}
+    </div>
+    <p class="pruebas"><b>{e("new_testing")}</b><span>{e("new_price")}</span></p>
+  </section>
+
   <section class="sec" id="apps">
     <h2>{e("apps_h")}</h2>
     <p class="sub">{e("apps_p")}</p>

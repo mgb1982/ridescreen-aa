@@ -30,6 +30,28 @@
   "night": "Night",
   "dash_alt_day": "Bike dash with the {name} design, by day, at 87 km/h",
   "dash_alt_night": "Bike dash with the {name} design, at night, at 87 km/h",
+  "new_eyebrow": "New · Android 3.0 and iPhone 1.4",
+  "new_h": "The whole ride, on your bike's dash.",
+  "new_p": "Start a group ride with a code or a QR, no accounts, and everyone shows up on the dash: who is ahead, who has stopped, and the same route with the same stops. Android and iPhone, in the same group.",
+  "new_dash_alt": "Bike dash on a group ride: map with the route, a coloured dot for each rider and the distance to each one",
+  "new_phone_alt": "Group screen on the phone: code to share, map with the riders and the group route with the next stop",
+  "new_caption": "Real screens from the Android app, with simulated riders. Map © OpenStreetMap.",
+  "new_items": [
+    [
+      "A navigator that learns your routes",
+      "Our own map and navigation on the dash, with voice. When you repeat a road, it suggests the one that really takes you the least time."
+    ],
+    [
+      "Speed cameras and limits",
+      "Warnings for fixed and average-speed cameras on your route, in Spain, Portugal and Andorra; your average in the section and the road's limit on screen."
+    ],
+    [
+      "GPX routes with stops",
+      "Open a GPX and follow it on the dash just as it comes, with the next stop. If you go off it, it takes you back to the line."
+    ]
+  ],
+  "new_testing": "Group rides are still being tested. Tell us how they go for you: any feedback helps.",
+  "new_price": "On Android, everything is free. On iPhone, creating a ride, joining one and seeing it on your phone is free; on the dash it comes with the unlock.",
   "apps_h": "Two apps, depending on your phone.",
   "apps_p": "Both connect over the bike's own Wi‑Fi. What changes is what each system lets you put on the dash.",
   "row_see": "You see",
@@ -37,7 +59,7 @@
   "row_need": "You need",
   "a_photo_alt": "Zontes 703RR parked with Google Maps on its dash",
   "a_h": "Android: Android Auto, on the dash",
-  "a_see": "Google Maps, Waze, your music and the Assistant. Or one of our designs with your data.",
+  "a_see": "Google Maps, Waze, your music and the Assistant. Or, without Android Auto, our own map and navigator, with one of our designs and your data.",
   "a_price": "Free, no ads and open source.",
   "a_need": "Android 10 or newer. You download it here, not on Google Play.",
   "a_btn": "Download the APK",
@@ -46,7 +68,7 @@
   "a_link": "Install guide",
   "i_photo_alt": "RideScreen home screen on iPhone, showing the dash view",
   "i_h": "iPhone: our map, with the phone locked",
-  "i_see": "Apple Maps, lane guidance, speed camera alerts and your data. Not Waze or Google Maps: iOS doesn't allow it.",
+  "i_see": "Apple Maps, lane guidance, group rides, speed camera alerts and your data. Not Waze or Google Maps: iOS doesn't allow it.",
   "i_price": "Checking whether it works with your bike is free. The full unlock is €4.99 in the euro area, one time.",
   "i_need": "iOS 16 or newer.",
   "i_link": "All about the iPhone app",
@@ -81,8 +103,8 @@
   "r4_h": "See the route again",
   "r4_p": "The route coloured by speed, your records and a video with your clips and the map on top.",
   "designs_h": "There are many ways to show 87 km/h.",
-  "designs_p": "There are 61 designs to import into both apps, almost all with a day and a night version. And an editor to make your own, with your photos and your colours.",
-  "designs_btn": "See the 61 designs",
+  "designs_p": "There are 65 designs to import into both apps, almost all with a day and a night version. And an editor to make your own, with your photos and your colours.",
+  "designs_btn": "See the 65 designs",
   "designs_make": "Make my own",
   "design_alt": "{name} design",
   "quote1": "“Today I finally tried it on my Zontes 368G ETC and it's insane, what an app you've made!!”",
@@ -105,11 +127,11 @@
     ],
     [
       "What happens to my data?",
-      "Your rides, photos and settings stay on your phone: there are no accounts. The app sends anonymous error reports so we can fix them. It's all in the <a href=\"{privacy}\">privacy</a> page."
+      "Your rides, photos and settings stay on your phone: there are no accounts. On a group ride, your position, your nickname and, if you choose one, your photo reach only the people in the group and are deleted when it ends. The app sends anonymous error reports so we can fix them. It's all in the <a href=\"{privacy}\">privacy</a> page."
     ],
     [
       "Does it use mobile data?",
-      "For maps, streaming music and petrol stations, yes. The link to the bike uses the bike's own Wi‑Fi."
+      "For maps, group rides, streaming music and petrol stations, yes. The link to the bike uses the bike's own Wi‑Fi."
     ],
     [
       "Something isn't working, what do I do?",

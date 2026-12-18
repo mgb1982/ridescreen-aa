@@ -30,6 +30,28 @@
   "night": "Nacht",
   "dash_alt_day": "Display des Motorrads mit dem Design {name}, bei Tag, bei 87 km/h",
   "dash_alt_night": "Display des Motorrads mit dem Design {name}, bei Nacht, bei 87 km/h",
+  "new_eyebrow": "Neu · Android 3.0 und iPhone 1.4",
+  "new_h": "Die ganze Ausfahrt, auf dem Display deines Motorrads.",
+  "new_p": "Starte eine Gruppenausfahrt mit einem Code oder QR, ohne Konten, und die ganze Gruppe erscheint im Display: wer vorne fährt, wer angehalten hat und dieselbe Route mit denselben Stopps. Android und iPhone, in derselben Gruppe.",
+  "new_dash_alt": "Motorrad-Display bei einer Gruppenausfahrt: Karte mit der Route, ein farbiger Punkt pro Fahrer und die Entfernung zu jedem",
+  "new_phone_alt": "Gruppenansicht auf dem Handy: Code zum Teilen, Karte mit den Fahrern und die Gruppenroute mit dem nächsten Stopp",
+  "new_caption": "Echte Bildschirme der Android-App, mit simulierten Fahrern. Karte © OpenStreetMap.",
+  "new_items": [
+    [
+      "Eine Navigation, die deine Routen lernt",
+      "Eigene Karte und Navigation im Display, mit Sprachansage. Wenn du eine Strecke wiederholst, schlägt sie dir die vor, die dich wirklich am schnellsten ans Ziel bringt."
+    ],
+    [
+      "Tempolimits auf dem Display",
+      "Das Limit der Straße, auf der du fährst, immer sichtbar im Display, und deine Geschwindigkeit wird rot, wenn du es überschreitest."
+    ],
+    [
+      "GPX-Routen mit Stopps",
+      "Öffne eine GPX-Datei und folge ihr im Display genau so, wie sie ist, mit dem nächsten Stopp. Kommst du davon ab, führt sie dich zurück auf die Linie."
+    ]
+  ],
+  "new_testing": "Die Gruppenausfahrten befinden sich noch in der Testphase. Erzähl uns, wie sie bei dir laufen: Jede Rückmeldung hilft uns.",
+  "new_price": "Auf Android ist alles kostenlos. Auf dem iPhone ist es kostenlos, eine Ausfahrt zu erstellen, beizutreten und auf dem Handy zu sehen; im Display gehört sie zur Freischaltung.",
   "apps_h": "Zwei Apps, je nach Handy.",
   "apps_p": "Beide verbinden sich über das WLAN des Motorrads selbst. Der Unterschied ist, was das jeweilige System im Display zulässt.",
   "row_see": "Du siehst",
@@ -37,7 +59,7 @@
   "row_need": "Du brauchst",
   "a_photo_alt": "Geparkte Zontes 703RR mit Google Maps im Display",
   "a_h": "Android: Android Auto im Display",
-  "a_see": "Google Maps, Waze, deine Musik und den Assistant. Oder eines unserer Designs mit deinen Daten.",
+  "a_see": "Google Maps, Waze, deine Musik und den Assistant. Oder, ohne Android Auto, unsere eigene Karte und Navigation, mit einem unserer Designs und deinen Daten.",
   "a_price": "Kostenlos, ohne Werbung und Open Source.",
   "a_need": "Android 10 oder neuer. Du lädst sie hier herunter, nicht bei Google Play.",
   "a_btn": "APK herunterladen",
@@ -46,7 +68,7 @@
   "a_link": "Installationsanleitung",
   "i_photo_alt": "RideScreen-Startbildschirm auf dem iPhone, mit der Display-Ansicht",
   "i_h": "iPhone: unsere Karte, bei gesperrtem Handy",
-  "i_see": "Apple Karten, Navigation mit Spurführung, Blitzerwarnungen und deine Daten. Waze und Google Maps nicht: iOS erlaubt es nicht.",
+  "i_see": "Apple Karten, Navigation mit Spurführung, Gruppenausfahrten und deine Daten. Waze und Google Maps nicht: iOS erlaubt es nicht.",
   "i_price": "Prüfen, ob sie zu deinem Motorrad passt, ist kostenlos. Die volle Freischaltung kostet einmalig 4,99 €.",
   "i_need": "iOS 16 oder neuer.",
   "i_link": "Alles zur iPhone-App",
@@ -81,8 +103,8 @@
   "r4_h": "Du siehst deine Route wieder",
   "r4_p": "Die Strecke nach Geschwindigkeit eingefärbt, deine Rekorde und ein Video mit deinen Clips und der Karte darüber.",
   "designs_h": "87 km/h kann man auf viele Arten zeigen.",
-  "designs_p": "61 Designs zum Importieren in beiden Apps, fast alle als Tag- und Nachtversion. Und ein Editor, um dein eigenes zu bauen, mit deinen Fotos und deinen Farben.",
-  "designs_btn": "Alle 61 Designs ansehen",
+  "designs_p": "65 Designs zum Importieren in beiden Apps, fast alle als Tag- und Nachtversion. Und ein Editor, um dein eigenes zu bauen, mit deinen Fotos und deinen Farben.",
+  "designs_btn": "Alle 65 Designs ansehen",
   "designs_make": "Mein eigenes erstellen",
   "design_alt": "Design {name}",
   "quote1": "„Heute habe ich sie endlich an meiner Zontes 368G ETC ausprobiert und es ist der Wahnsinn, was für eine App du da gebaut hast!!“",
@@ -105,11 +127,11 @@
     ],
     [
       "Was passiert mit meinen Daten?",
-      "Deine Fahrten, Fotos und Einstellungen bleiben auf deinem Handy: keine Konten. Die App sendet anonyme Fehlerberichte, damit wir Fehler beheben können. Alles steht unter <a href=\"{privacy}\">Datenschutz</a>."
+      "Deine Fahrten, Fotos und Einstellungen bleiben auf deinem Handy: keine Konten. Bei einer Gruppenausfahrt gelangen deine Position, dein Spitzname und, wenn du eines wählst, dein Foto nur an die Gruppe und werden am Ende gelöscht. Die App sendet anonyme Fehlerberichte, damit wir Fehler beheben können. Alles steht unter <a href=\"{privacy}\">Datenschutz</a>."
     ],
     [
       "Verbraucht sie mobile Daten?",
-      "Für Karten, Musik-Streaming und Tankstellen ja. Die Verbindung zum Motorrad läuft über sein eigenes WLAN."
+      "Für Karten, Gruppenausfahrten, Musik-Streaming und Tankstellen ja. Die Verbindung zum Motorrad läuft über sein eigenes WLAN."
     ],
     [
       "Etwas funktioniert nicht, was tun?",

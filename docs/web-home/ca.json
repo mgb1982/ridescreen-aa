@@ -30,6 +30,28 @@
   "night": "Nit",
   "dash_alt_day": "Quadre de la moto amb el disseny {name}, de dia, a 87 km/h",
   "dash_alt_night": "Quadre de la moto amb el disseny {name}, de nit, a 87 km/h",
+  "new_eyebrow": "Novetat · Android 3.0 i iPhone 1.4",
+  "new_h": "Tota la sortida, a la pantalla de la teva moto.",
+  "new_p": "Crea una sortida amb un codi o un QR, sense comptes, i tot el grup apareix al quadre: qui va al davant, qui s'ha aturat i la mateixa ruta amb les mateixes parades. Android i iPhone, al mateix grup.",
+  "new_dash_alt": "Quadre de la moto en una sortida en grup: mapa amb la ruta, un disc de color per motorista i la distància a cadascun",
+  "new_phone_alt": "Pantalla del grup al mòbil: codi per compartir, mapa amb els motoristes i la ruta del grup amb la propera parada",
+  "new_caption": "Pantalles reals de l'app d'Android, amb motoristes simulats. Mapa © OpenStreetMap.",
+  "new_items": [
+    [
+      "Un navegador que aprèn les teves rutes",
+      "Mapa i navegació propis al quadre, amb veu. Quan repeteixes un camí, et proposa el que de debò et porta menys temps."
+    ],
+    [
+      "Radars i límits",
+      "Avisos de radars fixos i de tram a la teva ruta, a Espanya, Portugal i Andorra; la teva mitjana al tram i el límit de la via a la pantalla."
+    ],
+    [
+      "Rutes GPX amb parades",
+      "Obre un GPX i segueix-lo al quadre tal com ve, amb la propera parada. Si te'n surts, et porta de tornada a la línia."
+    ]
+  ],
+  "new_testing": "Les sortides en grup estan en proves. Explica'ns com et van: qualsevol comentari ens ajuda.",
+  "new_price": "A Android, tot gratis. A iPhone, crear una sortida, unir-t'hi i veure-la al mòbil és gratis; al quadre va amb el desbloqueig.",
   "apps_h": "Dues apps, segons el teu mòbil.",
   "apps_p": "Totes dues es connecten pel Wi‑Fi de la mateixa moto. El que canvia és el que cada sistema deixa posar al quadre.",
   "row_see": "Es veu",
@@ -37,7 +59,7 @@
   "row_need": "Necessites",
   "a_photo_alt": "Zontes 703RR aparcada amb Google Maps al quadre",
   "a_h": "Android: Android Auto, al quadre",
-  "a_see": "Google Maps, Waze, la teva música i l'Assistent. O un dels nostres dissenys amb les teves dades.",
+  "a_see": "Google Maps, Waze, la teva música i l'Assistent. O, sense Android Auto, el nostre mapa i navegador, amb un dels nostres dissenys i les teves dades.",
   "a_price": "Gratis, sense anuncis i de codi obert.",
   "a_need": "Android 10 o superior. Es descarrega aquí, no a Google Play.",
   "a_btn": "Descarrega l'APK",
@@ -46,7 +68,7 @@
   "a_link": "Guia d'instal·lació",
   "i_photo_alt": "Pantalla d'inici de RideScreen a l'iPhone, amb la vista del quadre",
   "i_h": "iPhone: el nostre mapa, amb el mòbil bloquejat",
-  "i_see": "Mapa d'Apple, navegació amb carrils, avisos de radars i les teves dades. Waze i Google Maps no: iOS no ho permet.",
+  "i_see": "Mapa d'Apple, navegació amb carrils, sortides en grup, avisos de radars i les teves dades. Waze i Google Maps no: iOS no ho permet.",
   "i_price": "Comprovar si va amb la teva moto és gratis. El desbloqueig complet, 4,99 € un sol cop.",
   "i_need": "iOS 16 o superior.",
   "i_link": "Tot sobre la de l'iPhone",
@@ -81,8 +103,8 @@
   "r4_h": "Tornes a veure la ruta",
   "r4_p": "El recorregut acolorit per velocitat, els teus rècords i un vídeo amb els teus clips i el mapa a sobre.",
   "designs_h": "87 km/h es poden explicar de moltes maneres.",
-  "designs_p": "Hi ha 61 dissenys per importar a les dues apps, gairebé tots amb versió de dia i de nit. I un editor per fer el teu, amb les teves fotos i els teus colors.",
-  "designs_btn": "Veure els 61 dissenys",
+  "designs_p": "Hi ha 65 dissenys per importar a les dues apps, gairebé tots amb versió de dia i de nit. I un editor per fer el teu, amb les teves fotos i els teus colors.",
+  "designs_btn": "Veure els 65 dissenys",
   "designs_make": "Crear el meu",
   "design_alt": "Disseny {name}",
   "quote1": "«Avui per fi l'he provada a la meva Zontes 368G ETC i és una passada, quina app has creat!!»",
@@ -105,11 +127,11 @@
     ],
     [
       "Què passa amb les meves dades?",
-      "Els teus viatges, fotos i ajustos es queden al teu mòbil: no hi ha comptes. L'app envia informes anònims d'errors per poder arreglar-los. Ho tens tot a <a href=\"{privacy}\">privadesa</a>."
+      "Els teus viatges, fotos i ajustos es queden al teu mòbil: no hi ha comptes. En una sortida en grup, la teva posició, el teu mote i, si l'esculls, la teva foto arriben només als del grup i s'esborren en acabar. L'app envia informes anònims d'errors per poder arreglar-los. Ho tens tot a <a href=\"{privacy}\">privadesa</a>."
     ],
     [
       "Gasta dades mòbils?",
-      "Per als mapes, la música en streaming i les benzineres, sí. La connexió amb la moto va pel seu propi Wi‑Fi."
+      "Per als mapes, les sortides en grup, la música en streaming i les benzineres, sí. La connexió amb la moto va pel seu propi Wi‑Fi."
     ],
     [
       "Alguna cosa no funciona, què faig?",

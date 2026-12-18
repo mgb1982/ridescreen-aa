@@ -1,7 +1,7 @@
 {
  "es": {
   "title": "RideScreen AA · Android Auto sin cables en el cuadro de tu Zontes",
-  "description": "App gratuita y sin anuncios que pone Android Auto inalámbrico en el cuadro de tu Zontes (125X, 125V, 368G, 368K, 368E…) y otras motos con cuadro EasyConn/Carbit. Navegación, música, gasolineras, viajes, vídeos y app para el reloj.",
+  "description": "App gratuita y sin anuncios que pone Android Auto inalámbrico en el cuadro de tu Zontes (125X, 125V, 368G, 368K, 368E…) y otras motos con cuadro EasyConn/Carbit. Navegación, salidas en grupo, música, gasolineras, viajes, vídeos y app para el reloj.",
   "og_title": "RideScreen AA · Android Auto sin cables en tu Zontes",
   "og_description": "Gratis, sin anuncios y de código abierto. Google Maps, Waze, Spotify y el Asistente en el cuadro de tu moto.",
   "locale": "es_ES",
@@ -9,7 +9,7 @@
  },
  "ca": {
   "title": "RideScreen AA · Android Auto sense cables al quadre de la teva Zontes",
-  "description": "App gratuïta i sense anuncis que posa Android Auto sense fils al quadre de la teva Zontes (125X, 125V, 368G, 368K, 368E…) i altres motos amb quadre EasyConn/Carbit. Navegació, música, benzineres, viatges, vídeos i app per al rellotge.",
+  "description": "App gratuïta i sense anuncis que posa Android Auto sense fils al quadre de la teva Zontes (125X, 125V, 368G, 368K, 368E…) i altres motos amb quadre EasyConn/Carbit. Navegació, sortides en grup, música, benzineres, viatges, vídeos i app per al rellotge.",
   "og_title": "RideScreen AA · Android Auto sense cables a la teva Zontes",
   "og_description": "Gratuïta, sense anuncis i de codi obert. Google Maps, Waze, Spotify i l'Assistent al quadre de la teva moto.",
   "locale": "ca_ES",
@@ -17,7 +17,7 @@
  },
  "en": {
   "title": "RideScreen AA · Wireless Android Auto on your Zontes dash",
-  "description": "Free, ad-free app that puts wireless Android Auto on your Zontes dash (125X, 125V, 368G, 368K, 368E…) and other bikes with an EasyConn/Carbit dash. Navigation, music, fuel prices, rides, videos and a watch app.",
+  "description": "Free, ad-free app that puts wireless Android Auto on your Zontes dash (125X, 125V, 368G, 368K, 368E…) and other bikes with an EasyConn/Carbit dash. Navigation, group rides, music, fuel prices, trip logs, videos and a watch app.",
   "og_title": "RideScreen AA · Wireless Android Auto on your Zontes",
   "og_description": "Free, no ads and open source. Google Maps, Waze, Spotify and the Assistant on your bike's dash.",
   "locale": "en_GB",
@@ -25,7 +25,7 @@
  },
  "it": {
   "title": "RideScreen AA · Android Auto wireless sul display della tua Zontes",
-  "description": "App gratuita, senza pubblicità, per portare Android Auto wireless sul display della tua Zontes e di altre moto con EasyConn/Carbit. Navigazione, musica, carburante, viaggi, video e app per smartwatch.",
+  "description": "App gratuita, senza pubblicità, per portare Android Auto wireless sul display della tua Zontes e di altre moto con EasyConn/Carbit. Navigazione, uscite di gruppo, musica, carburante, viaggi, video e app per smartwatch.",
   "og_title": "RideScreen AA · Android Auto wireless sul display della tua Zontes",
   "og_description": "Gratis, senza pubblicità e open source. Google Maps, Waze, Spotify e Assistente sul display della moto.",
   "locale": "it_IT",
@@ -33,7 +33,7 @@
  },
  "el": {
   "title": "RideScreen AA · Android Auto ασύρματα στην οθόνη της Zontes",
-  "description": "Δωρεάν εφαρμογή χωρίς διαφημίσεις που φέρνει το ασύρματο Android Auto στην οθόνη της Zontes και άλλων μοτοσικλετών με EasyConn/Carbit. Πλοήγηση, μουσική, καύσιμα, διαδρομές, βίντεο και εφαρμογή ρολογιού.",
+  "description": "Δωρεάν εφαρμογή χωρίς διαφημίσεις που φέρνει το ασύρματο Android Auto στην οθόνη της Zontes και άλλων μοτοσικλετών με EasyConn/Carbit. Πλοήγηση, ομαδικές βόλτες, μουσική, καύσιμα, διαδρομές, βίντεο και εφαρμογή ρολογιού.",
   "og_title": "RideScreen AA · Ασύρματο Android Auto στην οθόνη της Zontes",
   "og_description": "Δωρεάν, χωρίς διαφημίσεις και με ανοικτό κώδικα. Google Maps, Waze, Spotify και ο Βοηθός στην οθόνη της μοτοσικλέτας.",
   "locale": "el_GR",
@@ -41,7 +41,7 @@
  },
  "ru": {
   "title": "RideScreen AA · Беспроводной Android Auto на дисплее Zontes",
-  "description": "Бесплатное приложение без рекламы для беспроводного Android Auto на дисплее Zontes и других мотоциклов с EasyConn/Carbit. Навигация, музыка, топливо, поездки, видео и приложение для часов.",
+  "description": "Бесплатное приложение без рекламы для беспроводного Android Auto на дисплее Zontes и других мотоциклов с EasyConn/Carbit. Навигация, групповые выезды, музыка, топливо, поездки, видео и приложение для часов.",
   "og_title": "RideScreen AA · Беспроводной Android Auto на дисплее Zontes",
   "og_description": "Бесплатно, без рекламы и с открытым исходным кодом. Google Maps, Waze, Spotify и Ассистент на дисплее мотоцикла.",
   "locale": "ru_RU",
@@ -49,7 +49,7 @@
  },
  "de": {
   "title": "RideScreen AA · Kabelloses Android Auto im Display deiner Zontes",
-  "description": "Kostenlose, werbefreie App, die kabelloses Android Auto ins Display deiner Zontes bringt (125X, 125V, 368G, 368K, 368E…) und anderer Motorräder mit EasyConn-/Carbit-Display. Navigation, Musik, Spritpreise, Fahrten, Videos und eine App für die Uhr.",
+  "description": "Kostenlose, werbefreie App, die kabelloses Android Auto ins Display deiner Zontes bringt (125X, 125V, 368G, 368K, 368E…) und anderer Motorräder mit EasyConn-/Carbit-Display. Navigation, Gruppenausfahrten, Musik, Spritpreise, Fahrten, Videos und eine App für die Uhr.",
   "og_title": "RideScreen AA · Kabelloses Android Auto auf deiner Zontes",
   "og_description": "Kostenlos, ohne Werbung und Open Source. Google Maps, Waze, Spotify und der Assistant im Display deines Motorrads.",
   "locale": "de_DE",
@@ -57,7 +57,7 @@
  },
  "fr": {
   "title": "RideScreen AA · Android Auto sans fil sur le tableau de bord de ta Zontes",
-  "description": "App gratuite et sans pub qui met Android Auto sans fil sur le tableau de bord de ta Zontes (125X, 125V, 368G, 368K, 368E…) et d’autres motos avec un tableau de bord EasyConn/Carbit. Navigation, musique, prix du carburant, trajets, vidéos et app pour la montre.",
+  "description": "App gratuite et sans pub qui met Android Auto sans fil sur le tableau de bord de ta Zontes (125X, 125V, 368G, 368K, 368E…) et d’autres motos avec un tableau de bord EasyConn/Carbit. Navigation, sorties en groupe, musique, prix du carburant, trajets, vidéos et app pour la montre.",
   "og_title": "RideScreen AA · Android Auto sans fil sur ta Zontes",
   "og_description": "Gratuite, sans pub et open source. Google Maps, Waze, Spotify et l’Assistant sur le tableau de bord de ta moto.",
   "locale": "fr_FR",
@@ -65,7 +65,7 @@
  },
  "pt": {
   "title": "RideScreen AA · Android Auto sem fios no painel da tua Zontes",
-  "description": "App grátis e sem anúncios que põe o Android Auto sem fios no painel da tua Zontes (125X, 125V, 368G, 368K, 368E…) e de outras motas com painel EasyConn/Carbit. Navegação, música, preços dos combustíveis, viagens, vídeos e app para o relógio.",
+  "description": "App grátis e sem anúncios que põe o Android Auto sem fios no painel da tua Zontes (125X, 125V, 368G, 368K, 368E…) e de outras motas com painel EasyConn/Carbit. Navegação, saídas em grupo, música, preços dos combustíveis, viagens, vídeos e app para o relógio.",
   "og_title": "RideScreen AA · Android Auto sem fios na tua Zontes",
   "og_description": "Grátis, sem anúncios e de código aberto. Google Maps, Waze, Spotify e o Assistente no painel da tua mota.",
   "locale": "pt_PT",
@@ -73,7 +73,7 @@
  },
  "th": {
   "title": "RideScreen AA · Android Auto ไร้สายบนหน้าปัด Zontes ของคุณ",
-  "description": "แอปฟรีไม่มีโฆษณา ที่นำ Android Auto แบบไร้สายมาไว้บนหน้าปัด Zontes ของคุณ (125X, 125V, 368G, 368K, 368E…) และรถรุ่นอื่นที่ใช้หน้าปัด EasyConn/Carbit การนำทาง เพลง ราคาน้ำมัน บันทึกการเดินทาง วิดีโอ และแอปนาฬิกา",
+  "description": "แอปฟรีไม่มีโฆษณา ที่นำ Android Auto แบบไร้สายมาไว้บนหน้าปัด Zontes ของคุณ (125X, 125V, 368G, 368K, 368E…) และรถรุ่นอื่นที่ใช้หน้าปัด EasyConn/Carbit การนำทาง ทริปกลุ่ม เพลง ราคาน้ำมัน บันทึกการเดินทาง วิดีโอ และแอปนาฬิกา",
   "og_title": "RideScreen AA · Android Auto ไร้สายบน Zontes ของคุณ",
   "og_description": "ฟรี ไม่มีโฆษณา และโอเพนซอร์ส Google Maps, Waze, Spotify และ Assistant บนหน้าปัดรถของคุณ",
   "locale": "th_TH",

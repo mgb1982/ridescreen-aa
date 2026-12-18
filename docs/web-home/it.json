@@ -30,6 +30,28 @@
   "night": "Notte",
   "dash_alt_day": "Display della moto con il design {name}, di giorno, a 87 km/h",
   "dash_alt_night": "Display della moto con il design {name}, di notte, a 87 km/h",
+  "new_eyebrow": "Novità · Android 3.0 e iPhone 1.4",
+  "new_h": "Tutta l'uscita, sul display della tua moto.",
+  "new_p": "Crea un'uscita con un codice o un QR, senza account, e tutto il gruppo compare sul display: chi è davanti, chi si è fermato e lo stesso percorso con le stesse soste. Android e iPhone, nello stesso gruppo.",
+  "new_dash_alt": "Display della moto in un'uscita di gruppo: mappa con il percorso, un pallino colorato per ogni motociclista e la distanza da ciascuno",
+  "new_phone_alt": "Schermata del gruppo sul telefono: codice da condividere, mappa con i motociclisti e il percorso del gruppo con la prossima sosta",
+  "new_caption": "Schermate reali dell'app Android, con motociclisti simulati. Mappa © OpenStreetMap.",
+  "new_items": [
+    [
+      "Un navigatore che impara i tuoi percorsi",
+      "Mappa e navigazione nostre sul display, con la voce. Quando ripeti una strada, ti propone quella che davvero ti fa risparmiare più tempo."
+    ],
+    [
+      "Autovelox e limiti",
+      "Avvisi di autovelox fissi e di tratto sul tuo percorso, in Spagna, Portogallo e Andorra; la tua media nel tratto e il limite della strada sullo schermo."
+    ],
+    [
+      "Percorsi GPX con soste",
+      "Apri un GPX e seguilo sul display così com'è, con la prossima sosta. Se esci dal percorso, ti riporta sulla linea."
+    ]
+  ],
+  "new_testing": "Le uscite di gruppo sono in fase di prova. Raccontaci come ti vanno: ogni commento ci aiuta.",
+  "new_price": "Su Android è tutto gratis. Su iPhone creare un'uscita, unirti e vederla sul telefono è gratis; sul display serve lo sblocco.",
   "apps_h": "Due app, in base al tuo telefono.",
   "apps_p": "Entrambe si collegano tramite il Wi‑Fi della moto stessa. Cambia ciò che ogni sistema ti lascia mettere sul display.",
   "row_see": "Si vede",
@@ -37,7 +59,7 @@
   "row_need": "Serve",
   "a_photo_alt": "Zontes 703RR parcheggiata con Google Maps sul display",
   "a_h": "Android: Android Auto, sul display",
-  "a_see": "Google Maps, Waze, la tua musica e l'Assistente. Oppure uno dei nostri design con i tuoi dati.",
+  "a_see": "Google Maps, Waze, la tua musica e l'Assistente. Oppure, senza Android Auto, la nostra mappa e il nostro navigatore, con uno dei nostri design e i tuoi dati.",
   "a_price": "Gratis, senza pubblicità e open source.",
   "a_need": "Android 10 o versioni successive. Si scarica da qui, non da Google Play.",
   "a_btn": "Scarica l'APK",
@@ -46,7 +68,7 @@
   "a_link": "Guida all'installazione",
   "i_photo_alt": "Schermata iniziale di RideScreen su iPhone, con la vista del display",
   "i_h": "iPhone: la nostra mappa, con il telefono bloccato",
-  "i_see": "Mappa di Apple, navigazione con corsie, avvisi autovelox e i tuoi dati. Waze e Google Maps no: iOS non lo permette.",
+  "i_see": "Mappa di Apple, navigazione con corsie, uscite di gruppo, avvisi autovelox e i tuoi dati. Waze e Google Maps no: iOS non lo permette.",
   "i_price": "Verificare se funziona con la tua moto è gratis. Lo sblocco completo costa 4,99 € una sola volta.",
   "i_need": "iOS 16 o versioni successive.",
   "i_link": "Tutto sull'app per iPhone",
@@ -81,8 +103,8 @@
   "r4_h": "Rivedi il percorso",
   "r4_p": "Il tragitto colorato per velocità, i tuoi record e un video con i tuoi filmati e la mappa sopra.",
   "designs_h": "87 km/h si possono raccontare in tanti modi.",
-  "designs_p": "Ci sono 61 design da importare in entrambe le app, quasi tutti con versione di giorno e di notte. E un editor per fare il tuo, con le tue foto e i tuoi colori.",
-  "designs_btn": "Vedi i 61 design",
+  "designs_p": "Ci sono 65 design da importare in entrambe le app, quasi tutti con versione di giorno e di notte. E un editor per fare il tuo, con le tue foto e i tuoi colori.",
+  "designs_btn": "Vedi i 65 design",
   "designs_make": "Crea il mio",
   "design_alt": "Design {name}",
   "quote1": "«Oggi finalmente l'ho provata sulla mia Zontes 368G ETC ed è pazzesca, che app hai creato!!»",
@@ -105,11 +127,11 @@
     ],
     [
       "Che cosa succede ai miei dati?",
-      "I viaggi, le foto e le impostazioni restano sul tuo telefono: non ci sono account. L'app invia segnalazioni anonime di errore per poterli risolvere. Trovi tutto nella pagina <a href=\"{privacy}\">privacy</a>."
+      "I viaggi, le foto e le impostazioni restano sul tuo telefono: non ci sono account. In un'uscita di gruppo, la tua posizione, il tuo soprannome e, se la scegli, la tua foto arrivano solo a chi è nel gruppo e vengono cancellati alla fine. L'app invia segnalazioni anonime di errore per poterli risolvere. Trovi tutto nella pagina <a href=\"{privacy}\">privacy</a>."
     ],
     [
       "Consuma dati mobili?",
-      "Per le mappe, la musica in streaming e i distributori sì. Il collegamento con la moto usa il Wi‑Fi della moto stessa."
+      "Per le mappe, le uscite di gruppo, la musica in streaming e i distributori sì. Il collegamento con la moto usa il Wi‑Fi della moto stessa."
     ],
     [
       "Qualcosa non funziona, che faccio?",

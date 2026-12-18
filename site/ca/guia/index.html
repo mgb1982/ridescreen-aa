@@ -44,7 +44,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
   <div class="cuerpo">
     <div class="dicho">
 <h1>Instal·lar i connectar <span>en 10 minuts</span></h1>
-<p class="lede">Android Auto al quadre de la teva Zontes, pas a pas. El primer cop triga uns minuts; després n'hi ha prou amb un toc, o cap.</p>
+<p class="lede">Android Auto, o el mapa de RideScreen, al quadre de la teva Zontes, pas a pas. El primer cop triga uns minuts; després n'hi ha prou amb un toc, o cap.</p>
 <p class="lede">Tens un rellotge Wear OS? Després continua amb la <a href="../rellotge/">guia del rellotge</a>.</p>
 <ul class="indice"><li><a href="#s1">Abans de començar</a></li><li><a href="#s2">Instal·lar l'app</a></li><li><a href="#s3">Preparar Android Auto</a></li><li><a href="#s4">Emparellar amb la moto</a></li><li><a href="#s5">El que diu l'app i què fer</a></li></ul>
     </div>
@@ -57,7 +57,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
     <div class="cab"><h2>Abans de començar</h2></div>
     <div class="cont"><div class="check"><ul>
       <li>Mòbil Android 10 o més recent, de 64 bits (gairebé tots els dels últims 5 anys).</li>
-      <li>Android Auto instal·lat i actualitzat des de Play Store. Obre'l un cop i accepta'n les condicions.</li>
+      <li>Android Auto instal·lat i actualitzat des de Play Store. Obre'l un cop i accepta'n les condicions. Si només faràs servir el mapa de RideScreen, no cal.</li>
       <li>El Wi‑Fi del mòbil activat. No cal estar connectat a cap xarxa.</li>
       <li><span>Si tens l'app oficial de la moto (Zontes / EasyConnection / Carbit), tanca-la: a Configuració → Aplicacions → aquella app → <kbd>Força l'aturada</kbd>.</span></li>
       <li>La moto engegada i parada, per al primer emparellament.</li>
@@ -70,7 +70,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Descarrega l'APK del mòbil</h3>
-          <p>Toca el botó: es descarrega directament l'última versió (<strong>RideScreen-AA-v2.5.apk</strong> o la que toqui).</p>
+          <p>Toca el botó: es descarrega directament l'última versió (<strong>RideScreen-AA-v3.0.apk</strong> o la que toqui).</p>
           <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">Descarregar l'APK<span class="apk-meta"></span></a>
           <p>Prefereixes GitHub? A la <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">pàgina de l'última versió</a>, a <strong>Assets</strong>, toca l'APK que comença per <strong>RideScreen-AA-v</strong>.</p>
           <div class="note warn">No descarreguis el que diu <strong>WearOS-reloj</strong>: és per al rellotge i al mòbil dona "el paquet no és vàlid".</div>
@@ -98,6 +98,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <h3>Obre RideScreen i accepta els permisos</h3>
           <p>El primer cop s'obre la Configuració. Accepta tots els permisos que demani, o toca <strong>Tot concedit</strong> per revisar-los d'un cop.</p>
           <p>Android exigeix la ubicació per unir-se al Wi‑Fi de la moto i per desar els teus viatges. L'app no et rastreja.</p>
+          <p>Si has denegat un permís del tot, el botó et porta als ajustos de l'app per activar-lo.</p>
           <p>Més endavant et demanarà, una sola vegada, la ubicació <strong>«Permet tot el temps»</strong>. És opcional, però amb ella el viatge es grava encara que la moto es connecti amb el mòbil a la butxaca.</p>
         </div>
         <img src="g4_permisos.png" alt="Pantalla de permisos de RideScreen amb el botó Tot concedit" loading="lazy">
@@ -107,7 +108,8 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
 
   <section id="s3">
     <div class="cab"><span class="eyebrow">Part 2</span><h2>Preparar Android Auto</h2></div>
-    <div class="cont"><ol class="steps" style="counter-reset: s 4">
+    <div class="cont"><div class="note" style="margin:0 0 28px">Només vols el mapa de RideScreen? Des de la 3.0, en connectar el pots triar en lloc d'Android Auto, i no necessita aquests dos passos. Per a Google Maps, Waze o la teva música al quadre, sí que calen.</div>
+    <ol class="steps" style="counter-reset: s 4">
       <li class="step">
         <div class="txt">
           <h3>Activa el mode de desenvolupador</h3>
@@ -150,6 +152,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
         <div class="txt">
           <h3>A punt: Android Auto al quadre</h3>
           <p>En pocs segons apareix Android Auto a la pantalla de la moto. Pots desar el mòbil a la butxaca.</p>
+          <p>A sobre del botó <strong>Connecta</strong> tries què va al quadre: <strong>Android Auto</strong> o el <strong>mapa de RideScreen</strong>, amb els nostres dissenys i navegació pròpia.</p>
           <p>El cop següent n'hi ha prou de tocar <strong>Connecta</strong>. Perquè es connecti sola en engegar la moto: <strong>Configuració</strong> → <strong>Connexió</strong> → <strong>Connecta quan es connecti un dispositiu Bluetooth</strong> → tria el Bluetooth del quadre (comença per "ZT") i permet <strong>Mostra sobre altres apps</strong>.</p>
           <p><strong>Truc:</strong> un cop connectada, pots passar el quadre a <strong>una altra interfície</strong> per veure el quadre original. L'app continua connectada i registrant el viatge, i en tornar a la de screen mirroring Android Auto apareix a l'instant.</p>
           <p>El primer cop que connectis, l'app et demanarà el <strong>micròfon</strong>: tria <strong>Mentre s'utilitza l'app</strong> per poder fer servir «Ok Google» i el botó de veu de l'intercomunicador.</p>
@@ -216,6 +219,15 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <li>Connecta sempre a la <strong>interfície de screen mirroring</strong> (a la 125X, la 3): és l'única en què el quadre encén el seu Wi‑Fi. Si ho intentes des d'una altra, l'app dirà que no troba el Wi‑Fi de la moto.</li>
           <li>Quan ja surti Android Auto, canvia a <strong>una altra interfície</strong> quan vulguis: l'app continua connectada, registra el viatge i Android Auto continua funcionant per darrere.</li>
           <li>Torna a la de screen mirroring i Android Auto apareix a l'instant, sense reconnectar.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sortides en grup<small>En proves</small></summary>
+        <ul>
+          <li>Les sortides en grup estan en proves. Explica'ns com et van: qualsevol comentari ens ajuda.</li>
+          <li>Necessiten dades mòbils: la posició de cadascú passa pel nostre servidor mentre dura la sortida i s'esborra en acabar.</li>
+          <li>Amb el mòbil a la butxaca i la pantalla apagada, la sortida continua mentre l'app estigui oberta: veuràs un avís fix a la barra, amb l'opció <strong>Surt</strong>. Si tanques l'app, la sortida es reprèn quan la tornis a obrir.</li>
+          <li>Si alguna cosa falla, toca <strong>❓ Ajuda → Compartir registres</strong> just després i envia-ho dient què ha passat.</li>
         </ul>
       </details>
       <details>

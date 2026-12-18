@@ -44,7 +44,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
   <div class="cuerpo">
     <div class="dicho">
 <h1>Installer et connecter <span>en 10 minutes</span></h1>
-<p class="lede">Android Auto sur le tableau de bord de ta Zontes, pas à pas. La première fois prend quelques minutes ; ensuite, un appui suffit, voire aucun.</p>
+<p class="lede">Android Auto, ou la carte RideScreen, sur le tableau de bord de ta Zontes, pas à pas. La première fois prend quelques minutes ; ensuite, un appui suffit, voire aucun.</p>
 <p class="lede">Tu as une montre Wear OS ? Continue ensuite avec le <a href="../watch/">guide de la montre</a>.</p>
 <ul class="indice"><li><a href="#s1">Avant de commencer</a></li><li><a href="#s2">Installer l’app</a></li><li><a href="#s3">Préparer Android Auto</a></li><li><a href="#s4">Associer avec la moto</a></li><li><a href="#s5">Ce que dit l’app et que faire</a></li></ul>
     </div>
@@ -57,7 +57,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
     <div class="cab"><h2>Avant de commencer</h2></div>
     <div class="cont"><div class="check"><ul>
       <li>Un téléphone Android 10 ou plus récent, 64 bits (presque tous ceux des 5 dernières années).</li>
-      <li>Android Auto installé et à jour depuis le Play Store. Ouvre-le une fois et accepte ses conditions.</li>
+      <li>Android Auto installé et à jour depuis le Play Store. Ouvre-le une fois et accepte ses conditions. Si tu n’utilises que la carte RideScreen, il n’est pas nécessaire.</li>
       <li>Wi‑Fi du téléphone activé. Pas besoin d’être connecté à un réseau.</li>
       <li><span>Si tu as l’app officielle de la moto (Zontes / EasyConnection / Carbit), ferme-la : Paramètres → Applications → cette app → <kbd>Forcer l’arrêt</kbd>.</span></li>
       <li>La moto allumée et à l’arrêt, pour la première association.</li>
@@ -70,7 +70,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Télécharge l’APK du téléphone</h3>
-          <p>Appuie sur le bouton : la dernière version se télécharge directement (<strong>RideScreen-AA-v2.5.apk</strong> ou celle du moment).</p>
+          <p>Appuie sur le bouton : la dernière version se télécharge directement (<strong>RideScreen-AA-v3.0.apk</strong> ou celle du moment).</p>
           <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">Télécharger l’APK<span class="apk-meta"></span></a>
           <p>Tu préfères GitHub ? Sur la <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">page de la dernière version</a>, sous <strong>Assets</strong>, appuie sur l’APK qui commence par <strong>RideScreen-AA-v</strong>.</p>
           <div class="note warn">Ne télécharge pas celui marqué <strong>WearOS-reloj</strong> : il est pour la montre, et sur un téléphone il indique que le paquet n’est pas valide.</div>
@@ -98,6 +98,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <h3>Ouvre RideScreen et accepte les autorisations</h3>
           <p>La première fois, les Réglages s’ouvrent. Accepte toutes les autorisations demandées, ou appuie sur <strong>Toutes les autorisations sont accordées</strong> pour les vérifier d’un coup.</p>
           <p>Android exige la localisation pour se connecter au Wi‑Fi de la moto et enregistrer tes trajets. L’app ne te suit pas.</p>
+          <p>Si tu as refusé une autorisation définitivement, le bouton t’emmène dans les réglages de l’app pour l’activer.</p>
           <p>Plus tard, l’app te demandera une seule fois la localisation <strong>« Toujours autoriser »</strong>. C’est facultatif, mais avec elle le trajet est enregistré même quand la moto se connecte alors que le téléphone est dans ta poche.</p>
         </div>
         <img src="g4_permisos.png" alt="Écran des autorisations de RideScreen avec le bouton Toutes les autorisations sont accordées" loading="lazy">
@@ -107,7 +108,8 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
 
   <section id="s3">
     <div class="cab"><span class="eyebrow">Partie 2</span><h2>Préparer Android Auto</h2></div>
-    <div class="cont"><ol class="steps" style="counter-reset: s 4">
+    <div class="cont"><div class="note" style="margin:0 0 28px">Tu veux seulement la carte RideScreen ? Depuis la 3.0, tu peux la choisir à la connexion à la place d’Android Auto, et elle n’a pas besoin de ces deux étapes. Pour Google Maps, Waze ou ta musique sur le tableau de bord, elles sont nécessaires.</div>
+    <ol class="steps" style="counter-reset: s 4">
       <li class="step">
         <div class="txt">
           <h3>Active le mode développeur</h3>
@@ -150,6 +152,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
         <div class="txt">
           <h3>C’est fait : Android Auto sur le tableau de bord</h3>
           <p>Quelques secondes plus tard, Android Auto apparaît sur l’écran de la moto. Tu peux ranger ton téléphone.</p>
+          <p>Au-dessus du bouton <strong>Connecter</strong>, tu choisis ce qui va sur le tableau de bord : <strong>Android Auto</strong> ou la <strong>carte RideScreen</strong>, avec nos designs et notre propre navigation.</p>
           <p>La prochaine fois, appuie juste sur <strong>Connecter</strong>. Pour qu’elle se connecte toute seule au démarrage de la moto : <strong>Réglages</strong> → <strong>Connexion</strong> → <strong>Se connecter lorsqu’un appareil Bluetooth se connecte</strong> → choisis le Bluetooth du tableau de bord (il commence par « ZT ») et autorise la <strong>Superposition sur d'autres applis</strong>.</p>
           <p><strong>Astuce :</strong> une fois connecté, tu peux passer le tableau de bord sur <strong>une autre interface</strong> pour voir le tableau d’origine. L’app reste connectée et continue d’enregistrer le trajet, et quand tu reviens à l’interface de recopie, Android Auto est là tout de suite.</p>
           <p>À la première connexion, l’app demande le <strong>micro</strong> : choisis <strong>Lorsque vous utilisez l'appli</strong> pour pouvoir utiliser « Ok Google » et le bouton vocal de ton intercom.</p>
@@ -216,6 +219,15 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <li>Connecte-toi toujours sur l’<strong>interface de recopie d’écran</strong> (l’écran 3 sur la 125X) : c’est la seule où le tableau de bord allume son Wi‑Fi. Si tu essaies depuis une autre, l’app dira qu’elle ne trouve pas le Wi‑Fi de la moto.</li>
           <li>Une fois Android Auto affiché, passe sur <strong>une autre interface</strong> quand tu veux : l’app reste connectée, enregistre le trajet et Android Auto continue en arrière-plan.</li>
           <li>Reviens à l’interface de recopie et Android Auto est là tout de suite, sans reconnexion.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sorties en groupe<small>En test</small></summary>
+        <ul>
+          <li>Les sorties en groupe sont encore en test. Dis-nous comment ça se passe pour toi : chaque retour nous aide.</li>
+          <li>Elles nécessitent des données mobiles : la position de chaque motard transite par notre serveur pendant la sortie et est supprimée à la fin.</li>
+          <li>Avec le téléphone dans la poche et l’écran éteint, la sortie continue tant que l’app est ouverte : tu verras une notification fixe avec l’option <strong>Quitter</strong>. Si tu fermes l’app, la sortie reprend quand tu la rouvres.</li>
+          <li>Si quelque chose ne va pas, appuie sur <strong>❓ Aide → Partager les journaux</strong> juste après et envoie-le en disant ce qui s’est passé.</li>
         </ul>
       </details>
       <details>

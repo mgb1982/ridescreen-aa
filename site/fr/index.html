@@ -16,7 +16,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RideScreen AA · Android Auto sans fil sur le tableau de bord de ta Zontes</title>
-<meta name="description" content="App gratuite et sans pub qui met Android Auto sans fil sur le tableau de bord de ta Zontes (125X, 125V, 368G, 368K, 368E…) et d’autres motos avec un tableau de bord EasyConn/Carbit. Navigation, musique, prix du carburant, trajets, vidéos et app pour la montre.">
+<meta name="description" content="App gratuite et sans pub qui met Android Auto sans fil sur le tableau de bord de ta Zontes (125X, 125V, 368G, 368K, 368E…) et d’autres motos avec un tableau de bord EasyConn/Carbit. Navigation, sorties en groupe, musique, prix du carburant, trajets, vidéos et app pour la montre.">
 <link rel="canonical" href="https://ridescreen.app/fr/">
 <link rel="alternate" hreflang="es" href="https://ridescreen.app/">
 <link rel="alternate" hreflang="ca" href="https://ridescreen.app/ca/">
@@ -46,7 +46,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
-<link rel="stylesheet" href="../estilo.css?v=20261217e">
+<link rel="stylesheet" href="../estilo.css?v=20261218a">
 </head>
 <body>
 <a class="salto" href="#apps">Aller au contenu</a>
@@ -98,6 +98,23 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </header>
 
 <main>
+  <section class="sec nuevo" id="new">
+    <p class="eyebrow">Nouveau · Android 3.0 et iPhone 1.4</p>
+    <h2>Toute la sortie, sur le tableau de bord de ta moto.</h2>
+    <p class="sub">Crée une sortie avec un code ou un QR, sans compte, et tout le groupe apparaît sur le tableau de bord : qui est devant, qui s’est arrêté et le même itinéraire avec les mêmes arrêts. Android et iPhone, dans le même groupe.</p>
+    <figure class="escaparate">
+      <div class="pantalla"><img src="../img/nuevo/cuadro-grupo-en.webp" width="1600" height="660" loading="lazy" alt="Tableau de bord de la moto lors d’une sortie en groupe : carte avec l’itinéraire, un point de couleur par motard et la distance à chacun"></div>
+      <div class="tel"><img src="../img/nuevo/movil-grupo-en.webp" width="600" height="1050" loading="lazy" alt="Écran du groupe sur le téléphone : code à partager, carte avec les motards et l’itinéraire du groupe avec le prochain arrêt"></div>
+      <figcaption>Écrans réels de l’app Android, avec des motards simulés. Carte © OpenStreetMap.</figcaption>
+    </figure>
+    <div class="novedades">
+      <article><h3>Un navigateur qui apprend tes itinéraires</h3><p>Carte et navigation à nous sur le tableau de bord, avec la voix. Quand tu refais un trajet, il te propose celui qui te fait vraiment gagner le plus de temps.</p></article>
+      <article><h3>Limitations de vitesse à l’écran</h3><p>La limite de la route où tu roules, toujours visible sur le tableau de bord, et ta vitesse passe au rouge si tu la dépasses.</p></article>
+      <article><h3>Itinéraires GPX avec arrêts</h3><p>Ouvre un GPX et suis-le sur le tableau de bord tel quel, avec le prochain arrêt. Si tu t’en écartes, il te ramène sur la ligne.</p></article>
+    </div>
+    <p class="pruebas"><b>Les sorties en groupe sont en phase de test. Dis-nous comment ça se passe pour toi : tout retour nous aide.</b><span>Sur Android, tout est gratuit. Sur iPhone, créer une sortie, la rejoindre et la voir sur le téléphone est gratuit ; sur le tableau de bord, il faut le déblocage.</span></p>
+  </section>
+
   <section class="sec" id="apps">
     <h2>Deux apps, selon ton téléphone.</h2>
     <p class="sub">Les deux se connectent par le Wi‑Fi de la moto elle‑même. Ce qui change, c’est ce que chaque système laisse afficher sur le tableau de bord.</p>
@@ -107,7 +124,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
         <div class="txt">
           <h3>Android : Android Auto, sur le tableau de bord</h3>
           <dl>
-            <dt>Tu vois</dt><dd>Google Maps, Waze, ta musique et l’Assistant. Ou l’un de nos designs avec tes données.</dd>
+            <dt>Tu vois</dt><dd>Google Maps, Waze, ta musique et l’Assistant. Ou, sans Android Auto, notre propre carte et navigateur, avec l’un de nos designs et tes données.</dd>
             <dt>Prix</dt><dd>Gratuite, sans pub et open source.</dd>
             <dt>Il te faut</dt><dd>Android 10 ou plus récent. Elle se télécharge ici, pas sur Google Play.</dd>
           </dl>
@@ -119,7 +136,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
         <div class="txt">
           <h3>iPhone : notre carte, téléphone verrouillé</h3>
           <dl>
-            <dt>Tu vois</dt><dd>Plans d’Apple, navigation avec guidage par voie, alertes radars et tes données. Pas Waze ni Google Maps : iOS ne le permet pas.</dd>
+            <dt>Tu vois</dt><dd>Plans d’Apple, navigation avec guidage par voie, sorties en groupe et tes données. Pas Waze ni Google Maps : iOS ne le permet pas.</dd>
             <dt>Prix</dt><dd>Vérifier si elle marche avec ta moto est gratuit. Le déverrouillage complet, 4,99 € en une seule fois.</dd>
             <dt>Il te faut</dt><dd>iOS 16 ou plus récent.</dd>
           </dl>
@@ -155,8 +172,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   <section id="screenshots">
     <div class="sec">
       <h2>87 km/h, ça peut se raconter de mille façons.</h2>
-      <p class="sub">61 designs à importer dans les deux apps, presque tous en version jour et nuit. Et un éditeur pour faire le tien, avec tes photos et tes couleurs.</p>
-      <div class="fila"><a class="btn" href="dashpacks/">Voir les 61 designs</a><a class="btn borde" href="../editor/?lang=fr">Créer le mien</a></div>
+      <p class="sub">65 designs à importer dans les deux apps, presque tous en version jour et nuit. Et un éditeur pour faire le tien, avec tes photos et tes couleurs.</p>
+      <div class="fila"><a class="btn" href="dashpacks/">Voir les 65 designs</a><a class="btn borde" href="../editor/?lang=fr">Créer le mien</a></div>
     </div>
     <div class="muro" id="muro"></div>
   </section>
@@ -172,8 +189,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       <details><summary>C’est une app officielle Zontes ?</summary><p>Non. C’est un projet indépendant, fait par un motard pour sa Zontes et partagé avec la communauté. Il n’est affilié ni à Zontes, ni à CFMoto, ni à Carbit, ni à Google, ni à Apple.</p></details>
       <details><summary>Pourquoi celle d’Android n’est pas sur Google Play ?</summary><p>Ça arrive. En attendant, elle se télécharge depuis ce site. Si Play Protect affiche un avertissement, c’est qu’il ne connaît pas encore l’app : Plus d’infos → Installer quand même.</p></details>
       <details><summary>Il me faut un adaptateur OBD ?</summary><p>Seulement pour voir les données du moteur, comme le régime, la température ou l’accélérateur. Sans adaptateur, tu as la carte, la vitesse GPS, l’heure et le trajet. L’app ne fait que lire, elle ne touche à rien sur la moto.</p></details>
-      <details><summary>Et mes données ?</summary><p>Tes trajets, photos et réglages restent sur ton téléphone : pas de compte. L’app envoie des rapports d’erreur anonymes pour pouvoir les corriger. Tout est dans la page <a href="../en/privacy/">confidentialité</a>.</p></details>
-      <details><summary>Il me faut des données mobiles ?</summary><p>Pour les cartes, la musique en streaming et les stations-service, oui. La liaison avec la moto passe par son propre Wi‑Fi.</p></details>
+      <details><summary>Et mes données ?</summary><p>Tes trajets, photos et réglages restent sur ton téléphone : pas de compte. Lors d’une sortie en groupe, ta position, ton pseudo et, si tu en choisis une, ta photo ne parviennent qu’aux membres du groupe et sont supprimés à la fin. L’app envoie des rapports d’erreur anonymes pour pouvoir les corriger. Tout est dans la page <a href="../en/privacy/">confidentialité</a>.</p></details>
+      <details><summary>Il me faut des données mobiles ?</summary><p>Pour les cartes, les sorties en groupe, la musique en streaming et les stations-service, oui. La liaison avec la moto passe par son propre Wi‑Fi.</p></details>
       <details><summary>Quelque chose ne marche pas, que faire ?</summary><p>Consulte le <a href="guide/">guide</a>, qui couvre les erreurs les plus fréquentes. Si ça continue, partage les journaux depuis l’app ou écris à <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>.</p></details>
     </div>
   </section>
@@ -196,6 +213,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   <p>Ce n’est pas une app officielle et elle n’est affiliée ni à Zontes, ni à CFMoto, ni à Carbit, ni à Google, ni à Apple. Android Auto est une marque de Google LLC. iPhone et App Store sont des marques d’Apple Inc. Roule prudemment : les yeux toujours sur la route.</p>
 </div></footer>
 <script type="application/json" id="textos">{"pause": "Mettre en pause le défilement des designs", "resume": "Relancer le défilement des designs", "dash_alt_day": "Tableau de bord de la moto avec le design {name}, de jour, à 87 km/h", "dash_alt_night": "Tableau de bord de la moto avec le design {name}, de nuit, à 87 km/h", "design_alt": "Design {name}", "a_btn_version": "Version {v}, {mb} Mo", "bike_start": "Voici les motos de notre liste. Elle s’allonge à chaque motard qui l’essaie et nous le dit.", "bike_none": "Elle n’est pas dans la liste, et ça ne veut pas dire non. Si ton tableau de bord affiche un QR pour connecter le téléphone, essaie‑la gratuitement.", "bike_many": "{n} modèles. Continue à écrire pour voir le tien.", "bike_generic": "est dans la liste d’Android. Sur iPhone, vérifie gratuitement : l’app te dit si ton tableau de bord est compatible.", "bike_125x": "l’app est testée tous les jours sur cette moto, sur Android et sur iPhone.", "bike_350": "marche sur Android depuis la version 2.4. Sur iPhone, depuis la 1.3.", "bike_t350x": "marche sur Android depuis la version 2.4. Sur iPhone, vérifie gratuitement.", "bike_368g": "marche sur Android. Sur iPhone, depuis la version 1.3 ; vérifie gratuitement avant de payer.", "bike_368m": "marche sur iPhone.", "bike_qj": "marche sur Android. Sur iPhone, depuis la version 1.3.", "bike_gpx": "un utilisateur en Thaïlande la fait fonctionner. Le tactile n’est pas confirmé.", "bike_place": "Zontes"}</script>
-<script src="../portada.js?v=20261217e"></script>
+<script src="../portada.js?v=20261218a"></script>
 </body>
 </html>

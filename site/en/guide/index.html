@@ -44,7 +44,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
   <div class="cuerpo">
     <div class="dicho">
 <h1>Install and connect <span>in 10 minutes</span></h1>
-<p class="lede">Android Auto on your Zontes dash, step by step. The first time takes a few minutes; after that it's one tap, or none.</p>
+<p class="lede">Android Auto, or the RideScreen map, on your Zontes dash, step by step. The first time takes a few minutes; after that it's one tap, or none.</p>
 <p class="lede">Got a Wear OS watch? Carry on with the <a href="../watch/">watch guide</a> afterwards.</p>
 <ul class="indice"><li><a href="#s1">Before you start</a></li><li><a href="#s2">Install the app</a></li><li><a href="#s3">Set up Android Auto</a></li><li><a href="#s4">Pair with the bike</a></li><li><a href="#s5">What the app says and what to do</a></li></ul>
     </div>
@@ -57,7 +57,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
     <div class="cab"><h2>Before you start</h2></div>
     <div class="cont"><div class="check"><ul>
       <li>An Android 10 or newer, 64-bit phone (almost any from the last 5 years).</li>
-      <li>Android Auto installed and up to date from the Play Store. Open it once and accept its terms.</li>
+      <li>Android Auto installed and up to date from the Play Store. Open it once and accept its terms. If you will only use the RideScreen map, you don't need it.</li>
       <li>Phone Wi‑Fi switched on. You don't need to be connected to any network.</li>
       <li><span>If you have the bike's official app (Zontes / EasyConnection / Carbit), close it: Settings → Apps → that app → <kbd>Force stop</kbd>.</span></li>
       <li>The bike switched on and parked, for the first pairing.</li>
@@ -70,7 +70,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Download the phone APK</h3>
-          <p>Tap the button: the latest version downloads directly (<strong>RideScreen-AA-v2.5.apk</strong> or whichever is current).</p>
+          <p>Tap the button: the latest version downloads directly (<strong>RideScreen-AA-v3.0.apk</strong> or whichever is current).</p>
           <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">Download the APK<span class="apk-meta"></span></a>
           <p>Prefer GitHub? On the <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">latest release page</a>, under <strong>Assets</strong>, tap the APK that starts with <strong>RideScreen-AA-v</strong>.</p>
           <div class="note warn">Don't download the one marked <strong>WearOS-reloj</strong>: it's for the watch, and on a phone it says "package appears to be invalid".</div>
@@ -98,6 +98,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <h3>Open RideScreen and accept the permissions</h3>
           <p>The first time, Settings opens. Accept every permission it asks for, or tap <strong>All granted</strong> to check them all at once.</p>
           <p>Android requires location to join the bike's Wi‑Fi and to save your rides. The app doesn't track you.</p>
+          <p>If you denied a permission for good, the button takes you to the app's settings to turn it on.</p>
           <p>Later it will ask once for the optional location <strong>«Allow all the time»</strong>. It's optional, but with it the ride is recorded even when the bike connects with the phone in your pocket.</p>
         </div>
         <img src="g4_permisos.png" alt="RideScreen permissions screen with the All granted button" loading="lazy">
@@ -107,7 +108,8 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
 
   <section id="s3">
     <div class="cab"><span class="eyebrow">Part 2</span><h2>Set up Android Auto</h2></div>
-    <div class="cont"><ol class="steps" style="counter-reset: s 4">
+    <div class="cont"><div class="note" style="margin:0 0 28px">Only want the RideScreen map? Since 3.0 you can choose it instead of Android Auto when you connect, and it doesn't need these two steps. For Google Maps, Waze or your music on the dash, you do need them.</div>
+    <ol class="steps" style="counter-reset: s 4">
       <li class="step">
         <div class="txt">
           <h3>Turn on developer mode</h3>
@@ -150,6 +152,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
         <div class="txt">
           <h3>Done: Android Auto on the dash</h3>
           <p>A few seconds later Android Auto appears on the bike's screen. You can put your phone in your pocket.</p>
+          <p>Above the <strong>Connect</strong> button you choose what goes to the dash: <strong>Android Auto</strong> or the <strong>RideScreen map</strong>, with our designs and our own navigation.</p>
           <p>Next time, just tap <strong>Connect</strong>. To have it connect by itself when you start the bike: <strong>Settings</strong> → <strong>Connection</strong> → <strong>Connect when a Bluetooth device joins</strong> → pick the dash's Bluetooth (it starts with "ZT") and allow <strong>Display over other apps</strong>.</p>
           <p><strong>Tip:</strong> once connected, you can switch the dash to <strong>another interface</strong> to see the original dash. The app stays connected and keeps logging the ride, and when you go back to the screen mirroring one Android Auto is there straight away.</p>
           <p>The first time you connect, the app asks for the <strong>microphone</strong>: choose <strong>While using the app</strong> so you can use "Ok Google" and your intercom's voice button.</p>
@@ -216,6 +219,15 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <li>Always connect on the <strong>screen mirroring interface</strong> (screen 3 on the 125X): it's the only one where the dash turns on its Wi‑Fi. If you try from another one, the app will say it can't find the bike's Wi‑Fi.</li>
           <li>Once Android Auto is showing, switch to <strong>another interface</strong> whenever you like: the app stays connected, logs the ride and Android Auto keeps running in the background.</li>
           <li>Go back to the screen mirroring interface and Android Auto is there straight away, no reconnecting.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Group rides<small>Being tested</small></summary>
+        <ul>
+          <li>Group rides are still being tested. Tell us how they go for you: any feedback helps.</li>
+          <li>They need mobile data: each rider's position goes through our server while the ride lasts and is deleted when it ends.</li>
+          <li>With the phone in your pocket and the screen off, the ride keeps going while the app is open: you'll see a fixed notification with the <strong>Leave</strong> option. If you close the app, the ride resumes when you open it again.</li>
+          <li>If something goes wrong, tap <strong>❓ Help → Share logs</strong> right after and send it saying what happened.</li>
         </ul>
       </details>
       <details>

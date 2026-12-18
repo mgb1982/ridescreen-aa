@@ -44,7 +44,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
   <div class="cuerpo">
     <div class="dicho">
 <h1>ติดตั้งและเชื่อมต่อ <span>ใน 10 นาที</span></h1>
-<p class="lede">Android Auto บนหน้าปัด Zontes ของคุณ ทีละขั้นตอน ครั้งแรกใช้เวลาไม่กี่นาที หลังจากนั้นแตะครั้งเดียว หรือไม่ต้องแตะเลย</p>
+<p class="lede">Android Auto หรือแผนที่ของ RideScreen บนหน้าปัด Zontes ของคุณ ทีละขั้นตอน ครั้งแรกใช้เวลาไม่กี่นาที หลังจากนั้นแตะครั้งเดียว หรือไม่ต้องแตะเลย</p>
 <p class="lede">มีนาฬิกา Wear OS ไหม ทำต่อด้วย<a href="../watch/">คู่มือนาฬิกา</a>หลังจากนี้</p>
 <ul class="indice"><li><a href="#s1">ก่อนเริ่ม</a></li><li><a href="#s2">ติดตั้งแอป</a></li><li><a href="#s3">ตั้งค่า Android Auto</a></li><li><a href="#s4">จับคู่กับรถ</a></li><li><a href="#s5">แอปแจ้งอะไร และต้องทำอย่างไร</a></li></ul>
     </div>
@@ -57,7 +57,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
     <div class="cab"><h2>ก่อนเริ่ม</h2></div>
     <div class="cont"><div class="check"><ul>
       <li>มือถือ Android 10 ขึ้นไป แบบ 64 บิต (เกือบทุกรุ่นใน 5 ปีหลัง)</li>
-      <li>ติดตั้ง Android Auto และอัปเดตจาก Play Store แล้ว เปิดหนึ่งครั้งและยอมรับข้อกำหนด</li>
+      <li>ติดตั้ง Android Auto และอัปเดตจาก Play Store แล้ว เปิดหนึ่งครั้งและยอมรับข้อกำหนด ถ้าจะใช้แค่แผนที่ของ RideScreen ไม่ต้องติดตั้ง</li>
       <li>เปิด Wi‑Fi ของมือถือไว้ ไม่ต้องเชื่อมต่อเครือข่ายใด</li>
       <li><span>ถ้ามีแอปทางการของรถ (Zontes / EasyConnection / Carbit) ให้ปิด: การตั้งค่า → แอป → แอปนั้น → <kbd>บังคับหยุด</kbd></span></li>
       <li>รถเปิดอยู่และจอดนิ่ง สำหรับการจับคู่ครั้งแรก</li>
@@ -70,7 +70,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>ดาวน์โหลด APK สำหรับมือถือ</h3>
-          <p>แตะปุ่ม: เวอร์ชันล่าสุดจะดาวน์โหลดทันที (<strong>RideScreen-AA-v2.5.apk</strong> หรือเวอร์ชันปัจจุบัน)</p>
+          <p>แตะปุ่ม: เวอร์ชันล่าสุดจะดาวน์โหลดทันที (<strong>RideScreen-AA-v3.0.apk</strong> หรือเวอร์ชันปัจจุบัน)</p>
           <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">ดาวน์โหลด APK<span class="apk-meta"></span></a>
           <p>ชอบ GitHub มากกว่า ที่<a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">หน้าเวอร์ชันล่าสุด</a> ใต้ <strong>Assets</strong> แตะ APK ที่ขึ้นต้นด้วย <strong>RideScreen-AA-v</strong></p>
           <div class="note warn">อย่าดาวน์โหลดไฟล์ที่มีคำว่า <strong>WearOS-reloj</strong> ไฟล์นั้นสำหรับนาฬิกา และบนมือถือจะขึ้นว่าแพ็กเกจไม่ถูกต้อง</div>
@@ -98,6 +98,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <h3>เปิด RideScreen และอนุญาตสิทธิ์</h3>
           <p>ครั้งแรกจะเปิดหน้าการตั้งค่า อนุญาตทุกสิทธิ์ที่ขอ หรือแตะ <strong>อนุญาตทั้งหมดแล้ว</strong> เพื่อตรวจทั้งหมดในครั้งเดียว</p>
           <p>Android ต้องใช้ตำแหน่งเพื่อเชื่อมต่อ Wi‑Fi ของรถและบันทึกการเดินทาง แอปไม่ได้ติดตามคุณ</p>
+          <p>ถ้าคุณปฏิเสธสิทธิ์ใดไว้ถาวร ปุ่มจะพาไปที่การตั้งค่าของแอปเพื่อเปิดสิทธิ์นั้น</p>
           <p>ภายหลังแอปจะขอสิทธิ์ตำแหน่ง <strong>«อนุญาตตลอดเวลา»</strong> ครั้งเดียว ซึ่งไม่บังคับ แต่ถ้าเปิดไว้ การเดินทางจะถูกบันทึกแม้รถจะเชื่อมต่อขณะที่มือถืออยู่ในกระเป๋า</p>
         </div>
         <img src="g4_permisos.png" alt="หน้าจอสิทธิ์ของ RideScreen พร้อมปุ่มอนุญาตทั้งหมดแล้ว" loading="lazy">
@@ -107,7 +108,8 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
 
   <section id="s3">
     <div class="cab"><span class="eyebrow">ส่วนที่ 2</span><h2>ตั้งค่า Android Auto</h2></div>
-    <div class="cont"><ol class="steps" style="counter-reset: s 4">
+    <div class="cont"><div class="note" style="margin:0 0 28px">ต้องการแค่แผนที่ของ RideScreen ใช่ไหม ตั้งแต่เวอร์ชัน 3.0 คุณเลือกใช้แผนที่นี้แทน Android Auto ได้ตอนเชื่อมต่อ และไม่ต้องทำสองขั้นตอนนี้ แต่ถ้าจะใช้ Google Maps, Waze หรือเพลงบนหน้าปัด ต้องทำ</div>
+    <ol class="steps" style="counter-reset: s 4">
       <li class="step">
         <div class="txt">
           <h3>เปิดโหมดนักพัฒนาแอป</h3>
@@ -150,6 +152,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
         <div class="txt">
           <h3>เสร็จแล้ว: Android Auto บนหน้าปัด</h3>
           <p>ไม่กี่วินาทีต่อมา Android Auto จะขึ้นบนหน้าจอรถ เก็บมือถือใส่กระเป๋าได้เลย</p>
+          <p>เหนือปุ่ม <strong>เชื่อมต่อ</strong> คุณเลือกได้ว่าจะส่งอะไรไปที่หน้าปัด: <strong>Android Auto</strong> หรือ <strong>แผนที่ RideScreen</strong> พร้อมดีไซน์และระบบนำทางของเราเอง</p>
           <p>ครั้งต่อไป แค่แตะ <strong>เชื่อมต่อ</strong> ถ้าอยากให้เชื่อมต่อเองเมื่อสตาร์ทรถ: <strong>การตั้งค่า</strong> → <strong>การเชื่อมต่อ</strong> → <strong>เชื่อมต่อเมื่ออุปกรณ์ Bluetooth เชื่อมต่อเข้ามา</strong> → เลือก Bluetooth ของหน้าปัด (ขึ้นต้นด้วย "ZT") และอนุญาต <strong>แสดงทับบนแอปอื่นๆ</strong></p>
           <p><strong>เคล็ดลับ:</strong> เมื่อเชื่อมต่อแล้ว คุณเปลี่ยนหน้าปัดไป<strong>หน้าจออื่น</strong>เพื่อดูหน้าปัดเดิมได้ แอปยังเชื่อมต่ออยู่และบันทึกการเดินทางต่อ และเมื่อกลับมาหน้าจอฉายภาพ Android Auto จะอยู่ตรงนั้นทันที</p>
           <p>ครั้งแรกที่เชื่อมต่อ แอปจะขอสิทธิ์<strong>ไมโครโฟน</strong>: เลือก <strong>ขณะใช้แอป</strong> เพื่อใช้ "Ok Google" และปุ่มสั่งงานด้วยเสียงของอินเตอร์คอม</p>
@@ -216,6 +219,15 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <li>เชื่อมต่อที่<strong>หน้าจอฉายภาพมือถือ</strong>เสมอ (หน้าจอ 3 ใน 125X): เป็นหน้าจอเดียวที่หน้าปัดเปิด Wi‑Fi ถ้าลองจากหน้าจออื่น แอปจะแจ้งว่าหา Wi‑Fi ของรถไม่เจอ</li>
           <li>เมื่อ Android Auto แสดงแล้ว เปลี่ยนไป<strong>หน้าจออื่น</strong>ได้ตามต้องการ: แอปยังเชื่อมต่ออยู่ บันทึกการเดินทาง และ Android Auto ทำงานต่อเบื้องหลัง</li>
           <li>กลับมาหน้าจอฉายภาพ Android Auto จะอยู่ตรงนั้นทันที ไม่ต้องเชื่อมต่อใหม่</li>
+        </ul>
+      </details>
+      <details>
+        <summary>ทริปกลุ่ม<small>กำลังทดสอบ</small></summary>
+        <ul>
+          <li>ทริปกลุ่มยังอยู่ระหว่างทดสอบ บอกเราหน่อยว่าใช้งานเป็นอย่างไร ความเห็นทุกอย่างช่วยเราได้</li>
+          <li>ต้องใช้อินเทอร์เน็ตมือถือ: ตำแหน่งของแต่ละคนจะผ่านเซิร์ฟเวอร์ของเราตลอดทริป และถูกลบเมื่อทริปจบ</li>
+          <li>เมื่อเก็บมือถือไว้ในกระเป๋าและปิดหน้าจอ ทริปจะทำงานต่อไปตราบที่แอปยังเปิดอยู่: คุณจะเห็นการแจ้งเตือนที่ปักหมุดไว้พร้อมตัวเลือก <strong>ออก</strong> ถ้าปิดแอป ทริปจะกลับมาต่อเมื่อเปิดแอปอีกครั้ง</li>
+          <li>ถ้ามีอะไรผิดปกติ แตะ <strong>❓ ช่วยเหลือ → แชร์บันทึก</strong> ทันทีหลังจากนั้น แล้วส่งมาพร้อมบอกว่าเกิดอะไรขึ้น</li>
         </ul>
       </details>
       <details>
