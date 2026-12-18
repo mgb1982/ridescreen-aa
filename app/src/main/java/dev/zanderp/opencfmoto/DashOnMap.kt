@@ -144,7 +144,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
             val side = (20 * k).toInt()
             banner.setPadding(side, (10 * k).toInt(), side, (12 * k).toInt())
             banner.background = android.graphics.drawable.GradientDrawable().apply {
-                setColor(0xF0101418.toInt()); cornerRadius = 14f * k; setStroke((2 * k).toInt().coerceAtLeast(1), 0xFFFFB21A.toInt())
+                setColor(0xFF101418.toInt()); cornerRadius = 14f * k; setStroke((2 * k).toInt().coerceAtLeast(1), 0xFFFFB21A.toInt())
             }
             val lp = banner.layoutParams as LayoutParams
             lp.gravity = Gravity.BOTTOM or Gravity.START
