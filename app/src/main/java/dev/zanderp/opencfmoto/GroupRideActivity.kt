@@ -167,6 +167,7 @@ class GroupRideActivity : AppCompatActivity() {
         voiceSwitch = findViewById(R.id.group_voice_switch)
         voiceBtn = findViewById(R.id.group_voice_talk)
         voiceNote = findViewById(R.id.group_voice_note)
+        if (!GroupVoice.AVAILABLE) { voiceSwitch.visibility = View.GONE; voiceNote.visibility = View.GONE }
         voiceSwitch.isChecked = GroupVoice.isOn(this)
         voiceSwitch.setOnCheckedChangeListener { _, on -> GroupVoice.setOn(this, on); renderVoice() }
         voiceBtn.setOnClickListener {

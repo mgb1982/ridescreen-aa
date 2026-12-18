@@ -89,7 +89,13 @@ object GroupVoice {
     fun removeListener(l: () -> Unit) { listeners.remove(l) }
     private fun changed() { main.post { for (l in listeners) l() } }
 
-    fun isOn(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_ON, false)
+    /**
+     * Not in 3.0: the trial stays in the code, with no switch on the screen and never on, until its second protocol
+     * version and a real server. A switch left on by a test build counts as off.
+     */
+    const val AVAILABLE = false
+
+    fun isOn(ctx: Context): Boolean = AVAILABLE && prefs(ctx).getBoolean(KEY_ON, false)
     fun setOn(ctx: Context, on: Boolean) {
         prefs(ctx).edit().putBoolean(KEY_ON, on).apply()
         sync(ctx)

@@ -6,6 +6,37 @@ Basada en [OpenCfMoto](https://github.com/zanderp/open-cfmoto) de Alexandru (zan
 >
 > 📱 [Guía del móvil](https://ridescreen.app/guia/) · ⌚ [Guía del reloj](https://ridescreen.app/reloj/)
 
+### Novedades de la v3.0
+
+**👥 Salidas en grupo (en pruebas)**
+- Crea una salida con un **código o un QR**, sin cuentas, y mira en el mapa dónde va cada uno. **Android e iPhone van en el mismo grupo.**
+- Cada motero con su **apodo**, su color y, si quiere, una foto. Quien organiza puede compartir **una ruta con sus paradas**; cada uno decide si la sigue.
+- Avisos solo de lo que importa: alguien sin señal, que se queda atrás, que se para o que se va. En el cuadro, marcadores en el mapa y un diseño «grupo».
+- Con el móvil en el bolsillo y la app abierta. Solo se comparte posición, apodo y, si lo eliges, foto, con el grupo y mientras dura la salida.
+- **Las salidas en grupo están en pruebas. Cuéntanos cómo te van: cualquier comentario nos ayuda.** Las hemos probado con motoristas simulados y dos móviles, todavía no con varias motos en carretera.
+
+**🗺️ Mapa y navegador propios**
+- Al conectar, elige el **mapa de RideScreen** en lugar de Android Auto: escribe el destino en el móvil y se ve en el cuadro, con giros por voz, hora de llegada y recálculo si te sales.
+- «Vista del cuadro» en el móvil, estilo propio de día y de noche, y **mapas sin conexión**.
+
+**🚨 Radares, tramos y límites**
+- Avisos de **radares fijos y de tramo** en tu ruta, el **límite de la vía** en pantalla y tu **media en directo** dentro de un tramo. Catálogo propio de España, Portugal y Andorra; en Francia, Alemania y Suiza no hay avisos de radar.
+- Sin GPS (un túnel), la posición sigue con la velocidad de la moto si llevas un adaptador OBD.
+- Límites de velocidad propios en Cataluña; en el resto se consulta el mapa abierto y puede fallar más.
+
+**📍 Rutas GPX con paradas**
+- Abre un GPX desde Archivos, el correo o un chat y síguelo con «**siguiente parada**» y aviso al llegar. «Mis rutas» guardadas y poder recorrerlas al revés.
+
+**🏠 Tu ruta habitual**
+- El mapa aprende **en tu móvil** los caminos que repites y te propone el que de verdad te lleva menos tiempo, contando tus semáforos. Tus viajes no se suben.
+
+**📊 Dashboards y colores**
+- Tu diseño también funciona con el mapa de RideScreen. Nuevo diseño «grupo».
+- **Colores de la app a juego con tu moto**: carrocería y detalles, con combinaciones ya hechas.
+
+**🩹 Conexión y arreglos**
+- Enlace Wi-Fi con la moto más estable, Conectar sin pedir permiso de notificaciones, QR denso del cuadro legible y varios cierres corregidos. Aún sin confirmar en ruta: cuéntanos cómo te va.
+
 ### Novedades de la v2.6.1
 
 **🪟 Diseños con ventana de Android Auto**
