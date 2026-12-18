@@ -22,7 +22,7 @@ Basada en [OpenCfMoto](https://github.com/zanderp/open-cfmoto) de Alexandru (zan
 **🚨 Radares, tramos y límites**
 - Avisos de **radares fijos y de tramo** en tu ruta, el **límite de la vía** en pantalla y tu **media en directo** dentro de un tramo. Catálogo propio de España, Portugal y Andorra; en Francia, Alemania y Suiza no hay avisos de radar.
 - Sin GPS (un túnel), la posición sigue con la velocidad de la moto si llevas un adaptador OBD.
-- Límites de velocidad propios en Cataluña; en el resto se consulta el mapa abierto y puede fallar más.
+- Límites de velocidad propios en toda España; en otros países se consulta el mapa abierto y puede fallar más. La voz del navegador habla español, catalán e inglés.
 
 **📍 Rutas GPX con paradas**
 - Abre un GPX desde Archivos, el correo o un chat y síguelo con «**siguiente parada**» y aviso al llegar. «Mis rutas» guardadas y poder recorrerlas al revés.
