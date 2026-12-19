@@ -1,6 +1,6 @@
 # OpenCfMoto — Privacy & Permissions
 
-_Last updated: [fecha de publicación de la 1.4] (shared route)_
+_Last updated: [fecha de publicación de la 3.0] (speed cameras and limits, shared group routes)_
 
 > **RideScreen AA** is a fork of OpenCfMoto maintained by Manel (GitHub: mgb1982). Everything
 > below applies to it; the only difference is **who receives the anonymous reports** — since
@@ -153,6 +153,8 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
 - **Rain alert.** When a ride starts, the app asks [Open-Meteo](https://open-meteo.com) for the
   forecast at your position **rounded to about 1 km** (two decimals). No ID, no history; Open-Meteo
   receives the request like any website would (including your IP address). Off in Setup → Ride extras.
+  The same forecast, with the position rounded the same way, feeds the weather card on the dash and the
+  warning when rain is expected over your parked bike (asked for the parking spot).
 - **Turn vibrations on the watch.** Uses the navigation instructions Android Auto sends to the dash
   (next manoeuvre and distance). They only travel from your phone to your watch.
 - **Share my ride live** (off unless you start it each time). While active, your position and speed
@@ -201,9 +203,10 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
   emergency services by itself. The detector can be wrong: it is not a certified safety device. The
   contacts and the recordings stay on the phone and are excluded from Android backups.
 - **Traffic lights and road data.** The app downloads traffic-signal positions from OpenStreetMap through
-  the public Overpass service (`overpass-api.de`, with `overpass.kumi.systems` as a fallback), one request
-  per ~5 km map cell you ride through, and caches them on the phone. Offline map areas and nearby speed
-  limits or points of interest use the same service. The requests contain the map area (or a position),
+  the public Overpass service (`overpass-api.de`, with `overpass.private.coffee` and `overpass.kumi.systems`
+  as fallbacks), one request per ~5 km map cell you ride through, and caches them on the phone. The roads of
+  offline map areas, points of interest and the speed cameras and limits (see
+  [v3.0 additions](#v30-additions)) use the same service. The requests contain the map area (or a position),
   no ID and no history; Overpass sees them like any website would, including your IP address. The street
   name of each junction shown in *Your traffic lights* is looked up on Nominatim from the junction's
   coordinates (about 1 m precision, only for the few junctions shown, then cached on the phone); the
@@ -215,9 +218,11 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
   and no exact position.
 - **Routes and place search.** When you plan a route or navigate to a place from the map, the start and
   destination coordinates go to a public routing service: Valhalla (`valhalla1.openstreetmap.de`) or the
-  OSRM demo server, or OpenRouteService if you add your own free API key. Place search sends the text you
-  type, with an approximate position to rank nearby results, to Photon (`photon.komoot.io`) and
-  Nominatim. The dash map style and tiles come from OpenFreeMap (`tiles.openfreemap.org`).
+  OSRM demo server, or OpenRouteService if you add your own free API key; the stops you add on the way go
+  too. The estimated arrival time of the arrival notice is computed with the same routing service from your
+  position and the saved destination. Place search sends the text you type, with your position to rank
+  nearby results, to Photon (`photon.komoot.io`) and Nominatim. The dash map style and tiles come from
+  OpenFreeMap (`tiles.openfreemap.org`).
 - **Trip video, maintenance, records, trophies, year in review.** Created and stored only on the phone.
 - **Updates.** The app and the watch app ask GitHub's public API (`api.github.com`) for the latest
   RideScreen AA release. GitHub receives the request like any website would, including your IP address.
@@ -230,6 +235,27 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
 - **Trip video fields.** The data fields you choose for a trip video are saved on the phone. The video is
   made and stored on the phone, and shared only when you tap Share.
 
+## v3.0 additions
+
+- **Speed cameras, average-speed sections and speed limits.** On by default; you can turn it off in the map
+  options (*Cameras and speed limit*). While it is on and the phone knows where you are, the app downloads the
+  speed cameras, average-speed sections and road speed limits around you, and asks again as you move. It asks,
+  in this order: (1) RideScreen's own files on `ridescreen.app`: `/data/limits/` (roads with their speed limit,
+  in cells of about 5 km) and `/data/cameras/` (one file per country, checked at most once a day). The server
+  sees which cells or which country you ask for, so roughly where you are, and your IP address, like any
+  website, but no ID and no exact position. (2) Where there is no file of ours, the public OpenStreetMap
+  service Overpass (`overpass-api.de`, with `overpass.private.coffee` and `overpass.kumi.systems` as
+  fallbacks), which receives a square of about 4 km around you (moved up to 1 km ahead when you ride faster
+  than 30 km/h), with no ID and no history, and sees your IP address like any website. The results are cached
+  on the phone. With the switch off, none of this is downloaded.
+- **Country.** To know which country you are in, and so whether cameras are shown there, the app asks the
+  phone's own geocoder (an Android system service) for the country of your position. On most Android phones
+  that service is provided by Google, under Google's terms.
+- **Offline maps.** The map tiles of an area you download come from OpenFreeMap (`tiles.openfreemap.org`);
+  the roads for routing without coverage come from Overpass. Both receive the area you chose, nothing else.
+- **Your usual route and the dash designs editor.** Your usual route is worked out from the trips saved on
+  the phone, and the editor runs inside the app; neither sends anything.
+
 ## Group rides
 
 An optional feature: you create a group, or join one with an 8-character code, and the riders of the group see each
@@ -238,8 +264,10 @@ other on a map. It needs no account and nothing is sent unless you create or joi
 - **What is sent.** While you are in a group, the app sends to the RideScreen server (the same Cloudflare Worker as the
   anonymous reports; code in [`telemetry/src/grp/`](telemetry/src/grp/)) your **position, speed, heading and the nickname
   you type** (at most 12 characters), about every 10 seconds (every 30 seconds when you are stopped), and receives the same
-  data from the other riders. During the ride you can change your nickname and, if you want, set a **small photo of you**
-  (a square picture of 96 × 96 pixels, about 6 KB); the photo is sent only when you choose one. If you create the group and choose to share a route, the app also sends the route's name, its line and its stops (a name and a position for each); see *Shared route* below.
+  data from the other riders. During the ride you can change your nickname and, if you want, set a **small photo**
+  (a square picture of 96 × 96 pixels, about 6 KB): one of you, or of your bike, whichever you choose (for example
+  the photo of your bike from the garage). The photo is sent only when you choose one; if it shows the bike's number
+  plate, the group will see it too. If you create the group and choose to share a route, the app also sends the route's name, its line and its stops (a name and a position for each); see *Shared route* below.
 - **Who sees it.** Only the other riders of that group, on their phones. Anyone who has the group's code can join, so share
   it only with people you ride with. Your phone holds a secret that proves to the server that you are a member; the server
   keeps only a hash of it. There is no public page, search or export for groups.
@@ -248,7 +276,7 @@ other on a map. It needs no account and nothing is sent unless you create or joi
   (your entry and your photo at once; the route stays for the others), two minutes after the creator ends the ride, ten minutes after the last rider has
   left, and in any case 12 hours after the group was created**. Nothing about a group is kept after that. The other riders'
   phones keep your photo only while the group lasts.
-- **Shared route (optional).** Only the person who created the group can share a route, and only when they decide to, after a notice that says who will see it. The route's name, its line and its stops (at most 200, a name and a position each) are sent to the other riders of the group, who are the only ones who can see it. The route is sent without its first and last 300 metres and without the stops inside them, so the place where it starts or ends (often someone's home) is not shared. It is kept only while the group lives and is deleted when whoever shared it removes it, two minutes after the creator ends the ride, ten minutes after the last rider has left and in any case 12 hours after the group was created; it is not deleted when a rider leaves. Nobody starts it for you: each rider chooses whether to follow it. A rider's phone keeps a received route only while the group lasts, unless that rider saves it to their own routes (with no sender and no group).
+- **Shared route (optional).** Only the person who created the group can share a route, and only when they decide to, after a notice that says who will see it. The route's name, its line and its stops (at most 200, a name and a position each) are sent to the other riders of the group, who are the only ones who can see it. The line is simplified (to about 20 m) before it is sent. When the route is longer than 2 km, it is sent without its first and last 300 metres and without the stops inside them, so the place where it starts or ends (often someone's home) is not shared. It is kept only while the group lives and is deleted when whoever shared it removes it, two minutes after the creator ends the ride, ten minutes after the last rider has left and in any case 12 hours after the group was created; it is not deleted when a rider leaves. Nobody starts it for you: each rider chooses whether to follow it. A rider's phone keeps a received route only while the group lasts, unless that rider saves it to their own routes (with no sender and no group).
 - **Group notices.** The notices (someone stops, falls behind, loses signal, joins or leaves, the ride ends) are worked out on each phone from the data already shared in the group; they send nothing more to the server.
 - **How to leave.** Tap *Leave group*: your entry is removed and the app stops sending. If you only close the app or lose
   coverage, the others see you as "lost" and your entry stays until the group is deleted as described above.
@@ -258,7 +286,7 @@ other on a map. It needs no account and nothing is sent unless you create or joi
   groups created per hour.
 - **Host.** The service runs on Cloudflare, which as the host sees every request to the server, including the connection
   address. Cloudflare's own Worker logs are switched on for this service and may record the web address of each request
-  (for groups it contains the group's code), request headers and connection details, for about 3 days on the plan in use.
+  (for groups it contains the group's code), request headers and connection details, for up to 7 days.
   RideScreen's code writes no positions, nicknames or photos to them. This applies to every request to this server,
   including the anonymous reports above.
 
@@ -282,6 +310,8 @@ Google's terms, not on any server of this project. After a restore you scan the 
   Android Auto or its apps send is governed by Google's and those apps' terms.
 - **Group rides:** nickname, position, optional photo and, if the creator shares it, the route (name, line and stops) go to the other riders of your group through the RideScreen server;
   see [Group rides](#group-rides).
+- **Speed cameras and limits** (on by default): the area around you goes to `ridescreen.app` and to Overpass;
+  see [v3.0 additions](#v30-additions).
 - The **bike's Wi-Fi** is a local display transport and may have no internet.
   The app keeps it separate from your normal connectivity where Android allows.
 
