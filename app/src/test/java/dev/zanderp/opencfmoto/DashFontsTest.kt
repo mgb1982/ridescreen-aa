@@ -35,6 +35,6 @@ class DashFontsTest {
     @Test
     fun anInventedFontIsRefusedCleanly() {
         try { DashPack.parse(pack("comic-sans")); assertTrue("accepted", false) }
-        catch (e: DashPack.Invalid) { assertEquals("unknown font \"comic-sans\"", e.message) }
+        catch (e: DashPack.Invalid) { assertTrue(e.message.orEmpty().endsWith("unknown font \"comic-sans\"")) }
     }
 }

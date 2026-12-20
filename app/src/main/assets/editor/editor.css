@@ -8,7 +8,7 @@
 @font-face { font-family: barlow_condensed_bold_italic; src: url(fonts/barlow_condensed_bold_italic.ttf); }
 @font-face { font-family: barlow_condensed_semibold_italic; src: url(fonts/barlow_condensed_semibold_italic.ttf); }
 @font-face { font-family: barlow_condensed_medium; src: url(fonts/barlow_condensed_medium.ttf); }
-/* 3.1 fonts. Variable ones: the single font-weight pins the wght axis (the app builds them with the same axes). Doto's rounded dots (ROND 100) need the app; a browser draws square dots. */
+/* 3.1 fonts. Variable ones: the single font-weight pins the wght axis (the app builds them with the same axes). Doto is a static Black instance with round dots (ROND 100). */
 @font-face { font-family: dseg7_classic_bold; src: url(fonts/dseg7_classic_bold.ttf); }
 @font-face { font-family: dseg7_classic_bold_italic; src: url(fonts/dseg7_classic_bold_italic.ttf); }
 @font-face { font-family: dseg14_classic_bold; src: url(fonts/dseg14_classic_bold.ttf); }

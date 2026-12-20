@@ -10,7 +10,7 @@ import androidx.core.content.res.ResourcesCompat
 
 /**
  * The fonts a dash pack can name since 3.1, same ids as the iPhone app and the web editor. Several are variable
- * fonts: [Spec.variations] fixes their axes (weight, and Doto's roundness) when the Typeface is built.
+ * fonts: [Spec.variations] fixes their axes (weight; Doto ships as a static round-dot Black instance) when the Typeface is built.
  * Glyphs a font lacks (Greek, Cyrillic, Thai...) fall back to Archivo, not to empty boxes.
  */
 object DashFonts {
@@ -21,7 +21,7 @@ object DashFonts {
         Spec("dseg7-classic-bold", R.font.dseg7_classic_bold),
         Spec("dseg7-classic-bold-italic", R.font.dseg7_classic_bold_italic),
         Spec("dseg14-classic-bold", R.font.dseg14_classic_bold),
-        Spec("doto-black", R.font.doto_black, "'wght' 900, 'ROND' 100"),
+        Spec("doto-black", R.font.doto_black),
         Spec("vt323", R.font.vt323),
         Spec("press-start-2p", R.font.press_start_2p),
         Spec("share-tech-mono", R.font.share_tech_mono),
