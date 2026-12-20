@@ -78,6 +78,17 @@ Without OBD most engine readings are missing: text shows `missing` (default `—
 (shrinks to fit), `alpha`, `rot` + `rx`, `ry` (turn round a point).
 Fonts: `archivo-black`, `archivo-extrabold`, `archivo-semibold`, `archivo-medium`, `archivo-regular`, `barlow-bold`,
 `barlow-bold-italic`, `barlow-semibold-italic`, `barlow-medium`.
+From Android version 3.1 (same ids as the iPhone app and the web editor; older versions refuse the pack with
+"unknown font"):
+- Display / digital: `dseg7-classic-bold`, `dseg7-classic-bold-italic`, `dseg14-classic-bold`, `doto-black`, `vt323`,
+  `press-start-2p`, `share-tech-mono`.
+- Handwritten: `caveat-bold`, `cabin-sketch-bold`, `permanent-marker`, `pacifico`.
+- Signs / sport: `bebas-neue`, `oswald-bold`, `big-shoulders-stencil-black`, `orbitron-black`, `russo-one`, `bangers`.
+- Print: `playfair-display-black`, `abril-fatface`, `cinzel-bold`, `eb-garamond-bold`, `courier-prime-bold`,
+  `special-elite`, `limelight`, `rye`, `unifrakturmaguntia`.
+
+Characters a font does not have (Greek, Cyrillic, Thai...) are drawn in Archivo ExtraBold. The DSEG fonts only have
+digits, a few letters and symbols.
 
 **arc**: `bind`, `min`, `max`, `cx`, `cy`, `r`, `width`, `start`, `sweep`, `color` or `colors` (spread along the
 whole sweep), `track` (static colour of the unlit part), `cap` (`round`/`butt`), `glow`, `core` `{color, width}`

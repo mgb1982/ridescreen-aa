@@ -39,7 +39,7 @@ const PR = (() => {
   const top = (l) => (l.scale ? scale[l.scale] : l.max);
   function labelStep(t) { return [1, 2, 5, 10, 20, 40, 50, 100, 200, 500, 1000].find((s) => t / s <= 7) ?? t / 7; }
 
-  function fontCss(name, size) { return `${size}px "${(DP.FONTS[name] || 'archivo_black')}"`; }
+  function fontCss(name, size) { return `${size}px "${(DP.FONTS[name] || 'archivo_black')}", "archivo_extrabold"`; }
 
   // ── layers ──────────────────────────────────────────────────────────────────────────────────────
 
