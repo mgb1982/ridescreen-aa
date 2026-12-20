@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "packs": [
     {
       "id": "corona",
@@ -2069,6 +2069,28 @@
       "size": 3532927,
       "sha256": "d29fd53981c07f5028ecbaebd37add32525b9e49c71c0a0c0f425273abc5323d",
       "preview": "rider-garage-reference-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "decimo-carretera",
+      "version": 4,
+      "name": {
+        "es": "Décimo de la carretera",
+        "en": "Road Lottery Ticket"
+      },
+      "description": {
+        "es": "De Luis Gil: un décimo de lotería en el que la velocidad es el número, con sus cinco cifras (00087), y las revoluciones son la serie; temperatura, voltaje, trayecto, media, máxima y batería del móvil. De día y de noche.",
+        "en": "By Luis Gil: a Spanish lottery ticket where the speed is the ticket number, all five figures (00087), and the revs are the series; coolant, volts, trip, average, maximum and phone battery. By day and by night."
+      },
+      "author": "Luis Gil",
+      "file": "decimo-carretera.rsdash",
+      "size": 3794435,
+      "sha256": "31bf1768686d9910e00586bde8289853387cd3f85a7a99f0ce455b052cee8f65",
+      "preview": "decimo-carretera-noche.jpg",
       "hasMap": false,
       "platforms": [
         "android",

@@ -225,6 +225,9 @@ SEED = {
     "rider-garage-reference": {
         "es": "De Pol: piloto y moto en un garaje de neón, con reloj de velocidad verde, media, máxima, altitud, rumbo y trayecto del móvil; funciona sin OBD.",
         "platforms": ["android", "ios"]},
+    "decimo-carretera": {
+        "es": "De Luis Gil: un décimo de lotería en el que la velocidad es el número, con sus cinco cifras (00087), y las revoluciones son la serie; temperatura, voltaje, trayecto, media, máxima y batería del móvil. De día y de noche.",
+        "platforms": ["android", "ios"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 
