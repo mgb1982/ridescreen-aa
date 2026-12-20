@@ -106,3 +106,11 @@ Fonts (visual test build)
   * Archivo and Archivo Black, Copyright The Archivo Project Authors, licensed
     under the SIL Open Font License 1.1 (licenses/OFL-Archivo.txt). Bundled as
     static instances in app/src/main/res/font/.
+
+  * Fonts for dash packs (3.1), bundled unmodified in app/src/main/res/font/ (variable fonts have their axes fixed
+    when the app builds the typeface); each licence text is in licenses/fonts/<id>.txt:
+    DSEG7 Classic and DSEG14 Classic (keshikan, OFL 1.1; github.com/keshikan/DSEG), Doto, VT323, Press Start 2P,
+    Share Tech Mono, Caveat, Cabin Sketch, Pacifico, Bebas Neue, Oswald, Big Shoulders Stencil, Orbitron, Russo One,
+    Bangers, Playfair Display, Abril Fatface, Cinzel, EB Garamond, Courier Prime, Limelight, Rye and
+    UnifrakturMaguntia (SIL OFL 1.1), and Permanent Marker and Special Elite (Apache License 2.0), all from
+    github.com/google/fonts.

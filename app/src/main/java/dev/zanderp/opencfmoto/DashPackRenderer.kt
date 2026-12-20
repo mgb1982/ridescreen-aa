@@ -279,6 +279,7 @@ internal object DashPackRenderer {
     }
 
     private fun font(ctx: Context, name: String): Typeface = fonts.getOrPut(name) {
+        DashFonts.typeface(ctx, name)?.let { return@getOrPut it }
         val id = when (name) {
             "archivo-black" -> R.font.archivo_black
             "archivo-extrabold" -> R.font.archivo_extrabold

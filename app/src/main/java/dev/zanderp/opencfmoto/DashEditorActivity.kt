@@ -187,7 +187,7 @@ class DashEditorActivity : AppCompatActivity() {
             "barlow_condensed_bold_italic" to R.font.barlow_condensed_bold_italic,
             "barlow_condensed_semibold_italic" to R.font.barlow_condensed_semibold_italic,
             "barlow_condensed_medium" to R.font.barlow_condensed_medium,
-        )
+        ) + DashFonts.SPECS.associate { it.id.replace('-', '_') to it.res }
 
         fun open(ctx: Context, packId: String? = null) {
             ctx.startActivity(Intent(ctx, DashEditorActivity::class.java).apply { packId?.let { putExtra(EXTRA_PACK, it) } })

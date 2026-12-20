@@ -50,11 +50,18 @@ object DashPack {
     val GROUP_BINDS = setOf("group_count", "group_last_km", "group_first_km", "group_stop_km")
     /** The newest format this app reads. Format 2 adds [GROUP_BINDS] and the "group_list" layer. */
     const val FORMAT_MAX = 2
+    /** Added in 3.1 (same ids as the iPhone app and the web editor); older apps answer "unknown font". Built by [DashFonts]. */
+    val FONTS_V31 = listOf(
+        "dseg7-classic-bold", "dseg7-classic-bold-italic", "dseg14-classic-bold", "doto-black", "vt323", "press-start-2p",
+        "share-tech-mono", "caveat-bold", "cabin-sketch-bold", "permanent-marker", "pacifico", "bebas-neue", "oswald-bold",
+        "big-shoulders-stencil-black", "orbitron-black", "russo-one", "bangers", "playfair-display-black", "abril-fatface",
+        "cinzel-bold", "eb-garamond-bold", "courier-prime-bold", "special-elite", "limelight", "rye", "unifrakturmaguntia",
+    )
     /** Fonts a pack may use: the ones the app already ships (a pack can't bring its own). */
     val FONTS = setOf(
         "archivo-black", "archivo-extrabold", "archivo-semibold", "archivo-medium", "archivo-regular",
         "barlow-bold", "barlow-bold-italic", "barlow-semibold-italic", "barlow-medium",
-    )
+    ) + FONTS_V31
 
     class Invalid(message: String) : Exception(message)
 
