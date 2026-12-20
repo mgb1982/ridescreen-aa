@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">Klíč</string>
+    <string name="hn_key_more">Více…</string>
+    <string name="hn_quick_park">Parkovat</string>
+    <string name="hn_quick_group">Skupina</string>
+    <string name="hn_quick_record">Nahrát jízdu</string>
+    <string name="hn_quick_stop">Zastavit záznam</string>
+    <string name="hn_hint_on">zobrazuje se na displeji</string>
+    <string name="hn_hint_ready">připraveno k zobrazení na displeji</string>
+    <string name="hn_hint_off">připoj motorku pro zobrazení</string>
+</resources>

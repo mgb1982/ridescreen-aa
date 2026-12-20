@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">Ключ</string>
+    <string name="hn_key_more">Ещё…</string>
+    <string name="hn_quick_park">Парковка</string>
+    <string name="hn_quick_group">Группа</string>
+    <string name="hn_quick_record">Запись поездки</string>
+    <string name="hn_quick_stop">Остановить запись</string>
+    <string name="hn_hint_on">отображается на приборной панели</string>
+    <string name="hn_hint_ready">готово к показу на приборной панели</string>
+    <string name="hn_hint_off">подключите мотоцикл для показа</string>
+</resources>

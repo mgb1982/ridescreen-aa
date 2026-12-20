@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">Schlüssel</string>
+    <string name="hn_key_more">Mehr…</string>
+    <string name="hn_quick_park">Parken</string>
+    <string name="hn_quick_group">Gruppe</string>
+    <string name="hn_quick_record">Fahrt aufzeichnen</string>
+    <string name="hn_quick_stop">Aufnahme stoppen</string>
+    <string name="hn_hint_on">wird im Cockpit angezeigt</string>
+    <string name="hn_hint_ready">bereit zur Anzeige im Cockpit</string>
+    <string name="hn_hint_off">Motorrad verbinden, um es anzuzeigen</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">Κλειδί</string>
+    <string name="hn_key_more">Περισσότερα…</string>
+    <string name="hn_quick_park">Παρκάρισμα</string>
+    <string name="hn_quick_group">Ομάδα</string>
+    <string name="hn_quick_record">Εγγραφή διαδρομής</string>
+    <string name="hn_quick_stop">Διακοπή εγγραφής</string>
+    <string name="hn_hint_on">εμφανίζεται στο ταμπλό</string>
+    <string name="hn_hint_ready">έτοιμο για εμφάνιση στο ταμπλό</string>
+    <string name="hn_hint_off">συνδέστε τη μηχανή για εμφάνιση</string>
+</resources>
