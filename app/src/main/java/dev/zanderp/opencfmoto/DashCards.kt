@@ -98,6 +98,53 @@ object DashCards {
         return bmp
     }
 
+    // ── crash countdown (v3.1): big red alert on the dash while the 60 s run; ignores the cards switch (safety)
+
+    /** Repainted every second by [CrashDetector]; each card lives 1.5 s so it vanishes by itself if updates stop. */
+    fun crashCountdown(ctx: Context, secondsLeft: Int, test: Boolean) {
+        val vp = AaVideoBridge.pipeline ?: return
+        val app = ctx.applicationContext
+        vp.showCard(1_500L) { w, h -> crashBitmap(app, w, h, secondsLeft, test) }
+    }
+
+    /** Alarm cancelled or sent: take the alert off the dash at once. */
+    fun crashClear() { AaVideoBridge.pipeline?.clearCard() }
+
+    private fun crashBitmap(ctx: Context, w: Int, h: Int, secs: Int, test: Boolean): Bitmap {
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val s = minOf(w / 800f, h / 480f)
+        c.drawColor(0xFFB00000.toInt())
+        val x = 36f * s
+        val maxW = w - 2 * x
+        val bold = font(ctx, R.font.archivo_black)
+        if (test) c.drawText(ctx.getString(R.string.crash_dash_test_tag), x, 40f * s, paint(0xFFFFE08A.toInt(), 26f * s, bold, 0.08f))
+        val title = paint(Color.WHITE, 58f * s, bold)
+        val lines = wrap(title, ctx.getString(R.string.crash_dash_title, secs), maxW)
+        var y = h * 0.30f
+        for (l in lines) { c.drawText(l, x, y, title); y += title.textSize * 1.15f }
+        val num = paint(Color.WHITE, 150f * s, bold)
+        c.drawText(secs.toString(), x, y + 120f * s, num)
+        val how = paint(0xFFFFE08A.toInt(), 30f * s, font(ctx, R.font.archivo_semibold))
+        var hy = y + 120f * s + 56f * s
+        for (l in wrap(how, ctx.getString(R.string.crash_dash_cancel), maxW)) { c.drawText(l, x, hy, how); hy += how.textSize * 1.2f }
+        return bmp
+    }
+
+    /** Greedy word wrap of [text] to [maxW] with [p] (at most 3 lines; shrinks the font if a word is too long). */
+    private fun wrap(p: Paint, text: String, maxW: Float): List<String> {
+        val words = text.split(" ")
+        val out = ArrayList<String>()
+        var cur = ""
+        for (wd in words) {
+            val t = if (cur.isEmpty()) wd else "$cur $wd"
+            if (p.measureText(t) <= maxW || cur.isEmpty()) cur = t else { out += cur; cur = wd }
+        }
+        if (cur.isNotEmpty()) out += cur
+        while (out.any { p.measureText(it) > maxW } && p.textSize > 12f) p.textSize -= 2f
+        return if (out.size <= 3) out else listOf(out[0], out[1], out.drop(2).joinToString(" "))
+    }
+
     // ── weather (one request per session start / park, cached)
 
     private data class Wx(val temp: Int, val code: Int, val rainSoon: Int, val rainTomorrow: Int, val at: Long)

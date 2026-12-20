@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Wypadek? Powiadomię twoje kontakty za %1$d s</string>
+    <string name="crash_dash_cancel">Aby anulować: dotknij „Jestem OK” w telefonie lub na zegarku albo naciśnij dowolny przycisk w motocyklu</string>
+    <string name="crash_dash_test_tag">TEST</string>
+    <string name="crash_warn_call">Zezwól na połączenia (dotknij tutaj)</string>
+</resources>

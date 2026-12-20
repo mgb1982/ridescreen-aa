@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Caiguda? Avisem els teus contactes d\'aquí a %1$d s</string>
+    <string name="crash_dash_cancel">Per cancel·lar: prem Estic bé al mòbil o al rellotge, o qualsevol botó de la moto</string>
+    <string name="crash_dash_test_tag">PROVA</string>
+    <string name="crash_warn_call">Permet les trucades (toca aquí)</string>
+</resources>

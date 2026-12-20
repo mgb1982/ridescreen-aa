@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Caduta? Avviso ai tuoi contatti tra %1$d s</string>
+    <string name="crash_dash_cancel">Per annullare: tocca Sto bene sul telefono o sull\'orologio, o premi un pulsante della moto</string>
+    <string name="crash_dash_test_tag">PROVA</string>
+    <string name="crash_warn_call">Consenti le chiamate (tocca qui)</string>
+</resources>

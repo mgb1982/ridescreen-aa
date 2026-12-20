@@ -207,6 +207,15 @@ class AaCompositor(private val log: (String) -> Unit) {
         }
     }
 
+    /** Take the current card off the dash now (crash alert cancelled / sent). */
+    fun clearCard() {
+        handler.post {
+            if (cardUntil <= android.os.SystemClock.uptimeMillis()) return@post
+            cardUntil = 0L; liveForce = true
+            if (windowSurface != EGL14.EGL_NO_SURFACE) drawFrame()
+        }
+    }
+
     /** Draws the card / live dashboard bitmap into the rect ([rx],[ry],[rw],[rh]) of the current target
      *  (GL pixels, bottom-left origin). The bike canvas is (0,0,canvasW,canvasH); the phone preview
      *  mirrors the same picture scaled into its own rect. */

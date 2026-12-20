@@ -43,9 +43,9 @@ import kotlin.math.sqrt
  * (≥ [IMPACT_G]) followed, within [CONFIRM_WINDOW_MS], by the phone lying still for [STILL_MS] with the
  * GPS speed near zero and tilted ≥ [MIN_TILT_DEG] from how it sat while riding (bike or rider down). Then a [COUNTDOWN_S] alarm (phone + watch) the rider can cancel; if nobody does,
  * an SMS with a map link goes to up to 3 contacts, and a second one with a fresh position after
- * [FOLLOW_UP_MS]. Never calls emergency services by itself (a false positive there is serious).
- * SMS needs the GitHub build (Play forbids SEND_SMS for non-messaging apps); the Play build alarms and
- * offers to call the first contact instead.
+ * [FOLLOW_UP_MS]. On the GitHub build it then also rings the first contact (speaker on) when CALL_PHONE is
+ * granted, once. Never calls emergency services by itself (a false positive there is serious).
+ * SMS needs the GitHub build (Play forbids SEND_SMS for non-messaging apps); the Play build only alarms (no SMS, no call).
  */
 object CrashDetector : SensorEventListener {
     private const val PREFS = "crash_detector"
@@ -95,6 +95,14 @@ object CrashDetector : SensorEventListener {
     @Volatile var alarmTest = false
         private set
     private var alarmEndsAt = 0L
+    private val flow = CrashFlow(COUNTDOWN_S)
+    private val dashTick = object : Runnable {
+        override fun run() {
+            if (!flow.counting) return
+            DashCards.crashCountdown(app, secondsLeft(), alarmTest)
+            main.postDelayed(this, 1000L)
+        }
+    }
     private var ringtone: Ringtone? = null
 
     // ── Settings
@@ -120,6 +128,10 @@ object CrashDetector : SensorEventListener {
 
     fun canSms(ctx: Context) = smsSupported &&
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
+
+    /** GitHub build only: CALL_PHONE is declared in its manifest, so without it (Play) nobody calls. */
+    fun canCall(ctx: Context) = smsSupported &&
+        ContextCompat.checkSelfPermission(ctx, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
 
     // ── Arming (called from RideExtras.onSession)
 
@@ -245,12 +257,14 @@ object CrashDetector : SensorEventListener {
         app = ctx.applicationContext
         main.post {
             if (alarmActive) return@post
+            if (!flow.start(SystemClock.elapsedRealtime(), test)) return@post
             alarmActive = true
             alarmTest = test
             if (test) { LogBus.log("[CRASH] simulated alarm"); BlackBox.onSimulation(app) }
             alarmEndsAt = SystemClock.elapsedRealtime() + COUNTDOWN_S * 1000L
             playAlarm()
             showAlarmUi()
+            main.post(dashTick)
             WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, "start:$COUNTDOWN_S")
             main.postDelayed(countdownEnd, COUNTDOWN_S * 1000L)
         }
@@ -265,12 +279,25 @@ object CrashDetector : SensorEventListener {
             if (!alarmActive) return@post
             alarmActive = false
             main.removeCallbacks(countdownEnd)
+            flow.cancel()
+            main.removeCallbacks(dashTick)
+            DashCards.crashClear()
             stopAlarmSound()
             dismissNotification(ctx)
             WearBridge.sendToWatches(ctx.applicationContext, WearBridge.PATH_CRASH, "stop")
             LogBus.log("[CRASH] alarm cancelled ($from)")
             CrashAlertActivity.close()
         }
+    }
+
+    /**
+     * Any press of a bike button cancels a running countdown (called by [MediaButtonBridge]).
+     *  true if it was used up here (the press must not also act on Android Auto).
+     */
+    fun cancelFromButton(ctx: Context): Boolean {
+        if (!alarmActive) return false
+        cancelAlarm(ctx, "bike button")
+        return true
     }
 
     /** "Send now" from the alert screen. */
@@ -284,6 +311,9 @@ object CrashDetector : SensorEventListener {
 
     private val countdownEnd = Runnable {
         if (!alarmActive) return@Runnable
+        if (!flow.send()) return@Runnable
+        main.removeCallbacks(dashTick)
+        DashCards.crashClear()
         alarmActive = false
         stopAlarmSound()
         WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, "sent")
@@ -291,8 +321,28 @@ object CrashDetector : SensorEventListener {
         val sent = sendAlerts(app, followUp = false, test = test)
         CrashAlertActivity.showSent(sent, test)
         if (!test && sent.isNotEmpty()) main.postDelayed({ sendAlerts(app, followUp = true, test = false) }, FOLLOW_UP_MS)
+        if (flow.takeCall(contacts(app).isNotEmpty(), canCall(app))) callFirstContact(app)
         dismissNotification(app)
         if (!test) postSentNotification(app, sent)
+    }
+
+    /**
+     * Rings the first contact once the SMS are out, speaker on, through the dialer (public API only).
+     * Needs CALL_PHONE (GitHub build); without it, or if the system refuses, nothing happens.
+     */
+    private fun callFirstContact(ctx: Context) {
+        val c = contacts(ctx).firstOrNull() ?: return
+        if (!canCall(ctx)) return
+        try {
+            val tm = ctx.getSystemService(Context.TELECOM_SERVICE) as? android.telecom.TelecomManager ?: return
+            val extras = android.os.Bundle().apply { putBoolean(android.telecom.TelecomManager.EXTRA_START_CALL_WITH_SPEAKERPHONE, true) }
+            tm.placeCall(android.net.Uri.fromParts("tel", c.number, null), extras)
+            LogBus.log("[CRASH] calling first contact (speaker on)")
+        } catch (e: SecurityException) {
+            LogBus.log("[CRASH] call not allowed: $e")
+        } catch (e: Exception) {
+            LogBus.log("[CRASH] call failed: $e")
+        }
     }
 
     private fun playAlarm() {
