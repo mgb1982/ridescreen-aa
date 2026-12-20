@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Chute ? Tes contacts seront avertis dans %1$d s</string>
+    <string name="crash_dash_cancel">Pour annuler : touche « Je vais bien » sur le téléphone ou la montre, ou appuie sur un bouton de la moto</string>
+    <string name="crash_dash_test_tag">TEST</string>
+    <string name="crash_warn_call">Autoriser les appels (toucher ici)</string>
+</resources>

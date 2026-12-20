@@ -391,6 +391,7 @@ class VideoPipeline(
 
     /** v2.4: show a card on the dash instead of Android Auto for [ms] (null build = nothing). */
     fun showCard(ms: Long, build: (Int, Int) -> android.graphics.Bitmap?) { aaCompositor?.showCard(ms, build) }
+    fun clearCard() { aaCompositor?.clearCard() }
 
     /** v2.4: custom dashboard instead of Android Auto until switched off with null. */
     fun setLiveLayer(build: ((Int, Int) -> android.graphics.Bitmap?)?, sig: (() -> Any?)? = null, window: (() -> Boolean)? = null) {

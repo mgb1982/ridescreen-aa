@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">ล้มหรือเปล่า? จะแจ้งผู้ติดต่อของคุณใน %1$d วินาที</string>
+    <string name="crash_dash_cancel">หากต้องการยกเลิก: แตะ «ฉันปลอดภัย» บนโทรศัพท์หรือนาฬิกา หรือกดปุ่มใดก็ได้บนมอเตอร์ไซค์</string>
+    <string name="crash_dash_test_tag">ทดสอบ</string>
+    <string name="crash_warn_call">อนุญาตการโทร (แตะที่นี่)</string>
+</resources>

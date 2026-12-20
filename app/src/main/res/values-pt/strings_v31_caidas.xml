@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Queda? Aviso aos teus contactos dentro de %1$d s</string>
+    <string name="crash_dash_cancel">Para cancelar: toca em «Estou bem» no telemóvel ou no relógio, ou prime qualquer botão da mota</string>
+    <string name="crash_dash_test_tag">TESTE</string>
+    <string name="crash_warn_call">Permitir chamadas (toca aqui)</string>
+</resources>

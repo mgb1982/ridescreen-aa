@@ -196,6 +196,7 @@ class CrashSettingsActivity : AppCompatActivity() {
     private fun requestNeeded() {
         val want = ArrayList<String>()
         if (CrashDetector.smsSupported && !granted(Manifest.permission.SEND_SMS)) want += Manifest.permission.SEND_SMS
+        if (CrashDetector.smsSupported && !granted(Manifest.permission.CALL_PHONE)) want += Manifest.permission.CALL_PHONE
         if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) want += Manifest.permission.POST_NOTIFICATIONS
         // Already refused once (or blocked as a restricted setting): go straight to the explanation.
         val smsAsked = getSharedPreferences("crash_detector", MODE_PRIVATE).getBoolean("sms_asked", false)
@@ -242,6 +243,7 @@ class CrashSettingsActivity : AppCompatActivity() {
         if (CrashDetector.enabled(this)) {
             if (list.isEmpty()) problems += getString(R.string.crash_warn_contacts)
             if (CrashDetector.smsSupported && !granted(Manifest.permission.SEND_SMS)) problems += getString(R.string.crash_warn_sms)
+            if (CrashDetector.smsSupported && !granted(Manifest.permission.CALL_PHONE)) problems += getString(R.string.crash_warn_call)
             if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) problems += getString(R.string.crash_warn_notif)
             if (!fullScreenOk()) problems += getString(R.string.crash_warn_fullscreen)
         }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Падение? Контакты получат оповещение через %1$d с</string>
+    <string name="crash_dash_cancel">Отмена: нажмите «Я в порядке» на телефоне или часах либо любую кнопку на мотоцикле</string>
+    <string name="crash_dash_test_tag">ТЕСТ</string>
+    <string name="crash_warn_call">Разрешите звонки (нажмите здесь)</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Πτώση; Οι επαφές σου θα ειδοποιηθούν σε %1$d δευτ.</string>
+    <string name="crash_dash_cancel">Για ακύρωση: πάτησε «Είμαι καλά» στο κινητό ή στο ρολόι ή πάτα οποιοδήποτε κουμπί της μοτοσικλέτας</string>
+    <string name="crash_dash_test_tag">ΔΟΚΙΜΗ</string>
+    <string name="crash_warn_call">Επίτρεψε τις κλήσεις (πάτησε εδώ)</string>
+</resources>

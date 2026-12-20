@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Elesés? A kapcsolattartóid %1$d másodperc múlva riasztást kapnak</string>
+    <string name="crash_dash_cancel">Megszakítás: koppints a JÓL VAGYOK gombra a telefonon vagy az órán, vagy nyomj meg egy gombot a motoron</string>
+    <string name="crash_dash_test_tag">TESZT</string>
+    <string name="crash_warn_call">Engedélyezd a hívásokat (koppints ide)</string>
+</resources>

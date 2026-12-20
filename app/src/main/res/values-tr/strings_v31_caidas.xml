@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Düşme mi? Kişilerine %1$d sn içinde haber verilecek</string>
+    <string name="crash_dash_cancel">İptal için: telefonda veya saatte „İyiyim“e dokun ya da motosikletteki herhangi bir düğmeye bas</string>
+    <string name="crash_dash_test_tag">TEST</string>
+    <string name="crash_warn_call">Aramalara izin ver (buraya dokun)</string>
+</resources>

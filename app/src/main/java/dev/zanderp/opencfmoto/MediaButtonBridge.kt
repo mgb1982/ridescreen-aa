@@ -808,6 +808,8 @@ class MediaButtonBridge(private val context: Context, private val log: (String) 
 
     /** Run whatever [ButtonMap] says this gesture should do (read per press, so changes are live). */
     private fun run(gesture: ButtonGesture) {
+        // A crash countdown is running: any bike button means "I'm OK" (and does nothing else).
+        if (CrashDetector.cancelFromButton(context)) { log("[BTN] ${gesture.label} → crash countdown cancelled"); return }
         if (!ButtonMode.isControlAa(context)) return   // media mode: leave the buttons to music
         val action = ButtonMap.get(context, gesture)
         log("[BTN] ${gesture.label} → ${action.label}")
