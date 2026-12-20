@@ -2118,6 +2118,50 @@
         "android",
         "ios"
       ]
+    },
+    {
+      "id": "azulgrana",
+      "version": 6,
+      "name": {
+        "es": "Azulgrana",
+        "en": "Azulgrana"
+      },
+      "description": {
+        "es": "De Javi: franjas azulgrana y un escudo dorado, velocímetro central con el arco de las revoluciones y una fila de luces; temperatura, voltaje, trayecto, carga, acelerador, máxima y batería del móvil.",
+        "en": "By Javi: blue and claret stripes with a gold shield, a central speedometer with a rev arc and a row of lights; coolant, volts, trip, load, throttle, maximum and phone battery."
+      },
+      "author": "Javi",
+      "file": "azulgrana.rsdash",
+      "size": 148914,
+      "sha256": "1cc5d9ae6d0473b36618bc4607e91b418fb7aa3f9cace90e145370303bb14c92",
+      "preview": "azulgrana-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "azulgrana-mapa",
+      "version": 5,
+      "name": {
+        "es": "Azulgrana con mapa",
+        "en": "Azulgrana with map"
+      },
+      "description": {
+        "es": "De Javi: el cuadro azulgrana con el mapa a la derecha, velocímetro con el arco de las revoluciones, temperatura, voltaje, trayecto, carga, acelerador, máxima y batería del móvil.",
+        "en": "By Javi: the blue and claret cluster with the map on the right, a speedometer with a rev arc, coolant, volts, trip, load, throttle, maximum and phone battery."
+      },
+      "author": "Javi",
+      "file": "azulgrana-mapa.rsdash",
+      "size": 140843,
+      "sha256": "fb664c620536cb6600dd5bad400640bff996ebacc23047c96ce0cba0165dfc09",
+      "preview": "azulgrana-mapa-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ]
     }
   ]
 }

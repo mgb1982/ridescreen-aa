@@ -225,6 +225,12 @@ SEED = {
     "rider-garage-reference": {
         "es": "De Pol: piloto y moto en un garaje de neón, con reloj de velocidad verde, media, máxima, altitud, rumbo y trayecto del móvil; funciona sin OBD.",
         "platforms": ["android", "ios"]},
+    "azulgrana": {
+        "es": "De Javi: franjas azulgrana y un escudo dorado, velocímetro central con el arco de las revoluciones y una fila de luces; temperatura, voltaje, trayecto, carga, acelerador, máxima y batería del móvil.",
+        "platforms": ["android", "ios"]},
+    "azulgrana-mapa": {
+        "es": "De Javi: el cuadro azulgrana con el mapa a la derecha, velocímetro con el arco de las revoluciones, temperatura, voltaje, trayecto, carga, acelerador, máxima y batería del móvil.",
+        "platforms": ["android", "ios"]},
     "digital-88-v11": {
         "es": "De Luis Gil: el cuadro digital ámbar de los 80 con cifras en cursiva estrecha y los ochos apagados detrás; barras para la velocidad y las revoluciones, temperatura, voltaje, hora, trayecto, media, máxima y batería del móvil. De día, panel crema.",
         "platforms": ["android", "ios"]},
