@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Διαδρομές</string>
+    <string name="rt_clear_dest">Αφαίρεση προορισμού</string>
+    <string name="rt_options">Επιλογές διαδρομής</string>
+    <string name="rt_options_next">Ισχύει για την επόμενη διαδρομή που θα υπολογίσετε</string>
+    <string name="rt_opt_fun">Διασκεδαστική διαδρομή (περισσότερες στροφές)</string>
+    <string name="rt_opt_tolls">Αποφυγή διοδίων</string>
+    <string name="rt_opt_highways">Αποφυγή αυτοκινητοδρόμων</string>
+    <string name="rt_opt_weather">Ο καιρός στη διαδρομή</string>
+    <string name="rt_wx_title">Ο καιρός στη διαδρομή</string>
+    <string name="rt_wx_loading">Έλεγχος καιρού…</string>
+    <string name="rt_wx_none">Ο καιρός δεν είναι διαθέσιμος αυτή τη στιγμή</string>
+    <string name="rt_wx_dry">Δεν αναμένεται βροχή στη διαδρομή</string>
+    <string name="rt_wx_dry_partial">Δεν αναμένεται βροχή στα σημεία με δεδομένα</string>
+    <string name="rt_wx_rain">Βροχή γύρω στις %1$s, κοντά στο χλμ %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Βροχή αμέσως μετά την αναχώρηση (%1$d %%)</string>
+    <string name="rt_wx_start">Αφετηρία</string>
+    <string name="rt_wx_dest">Προορισμός</string>
+    <string name="rt_wx_km">χλμ %1$d</string>
+    <string name="rt_wx_no_data">Χωρίς δεδομένα</string>
+    <string name="rt_my_routes">Οι διαδρομές μου</string>
+    <string name="rt_my_routes_sub">Αποθηκευμένες διαδρομές GPX για ακολούθηση, με φωνητική καθοδήγηση</string>
+    <string name="rt_planner">Σχεδιαστής διαδρομών</string>
+    <string name="rt_planner_sub">Γρήγορη, διασκεδαστική ή κυκλική</string>
+    <string name="rt_plan_fast">Γρήγορη</string>
+    <string name="rt_plan_fun">Διασκεδαστική</string>
+    <string name="rt_plan_circuit">Κυκλική</string>
+    <string name="rt_import">Εισαγωγή GPX</string>
+    <string name="rt_import_sub">Προσθέστε μια διαδρομή GPX στις Διαδρομές μου</string>
+    <string name="rt_lights_sub">Πού σταματάτε περισσότερο και πόση ώρα περιμένετε</string>
+    <string name="rt_pax_sub">Πάρτε τον προορισμό του συνεπιβάτη σας</string>
+    <string name="rt_connect_mode">Τι εμφανίζει το Connect στον πίνακα οργάνων</string>
+    <string name="rt_connect_mode_locked">Δεν μπορεί να αλλάξει κατά τη σύνδεση ή την προβολή</string>
+</resources>

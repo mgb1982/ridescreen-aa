@@ -19,6 +19,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -820,6 +821,7 @@ class MainActivity : AppCompatActivity() {
         // Icons are set here rather than in XML: in this AGP/compileSdk setup, library (res-auto)
         // attributes like app:icon don't resolve in layouts, so we assign them programmatically.
         (connectBtn as? MaterialButton)?.setIconResource(R.drawable.ic_power)
+        (connectBtn as? MaterialButton)?.cornerRadius = (16 * resources.displayMetrics.density).toInt()
         findViewById<android.widget.TextView>(R.id.brand_version).text =
             "v${BuildConfig.VERSION_NAME}"
         // v2.2 home (proposal A): "Más" row icons + the tiles (icon bubble, title, live detail).
@@ -828,6 +830,7 @@ class MainActivity : AppCompatActivity() {
         (findViewById<View>(R.id.btn_controls_more) as? MaterialButton)?.setIconResource(R.drawable.ic_tune)
         (findViewById<View>(R.id.btn_setup) as? MaterialButton)?.setIconResource(R.drawable.ic_settings)
         setupHomeTiles()
+        setupQuickRow()
 
         // All components (bike PXC, Android Auto receiver, video pipeline — including those
         // running in the foreground service) log through LogBus; mirror it into the view.
@@ -950,52 +953,26 @@ class MainActivity : AppCompatActivity() {
         destField?.setOnEditorActionListener { _, _, _ ->
             navigateToTyped(); true
         }
-        // Bike Search tap → focus this field + show the phone keyboard (Presentation has no IME).
+        // Bike Search tap → the Routes tab focuses its search field and shows the phone keyboard (Presentation has no IME).
         DashRemote.setTypeOnPhoneHandler {
             runOnUiThread {
-                val field = findViewById<android.widget.EditText>(R.id.et_destination)
-                    ?: return@runOnUiThread
                 try {
                     startActivity(
-                        Intent(this, MainActivity::class.java)
-                            .addFlags(
-                                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
-                                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                                    Intent.FLAG_ACTIVITY_NEW_TASK,
-                            ),
+                        Intent(this, RoutesHubActivity::class.java)
+                            .putExtra(RoutesHubActivity.EXTRA_FOCUS_SEARCH, true)
+                            .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_NO_ANIMATION),
                     )
                 } catch (_: Exception) {}
-                // Make the phone field scream "this is the bike search box".
-                field.hint = getString(R.string.main_bike_search_hint)
-                field.setText("")
-                field.setSelection(0)
-                try {
-                    field.setBackgroundColor(0x33FF9800)
-                    field.postDelayed({
-                        try { field.background = null } catch (_: Exception) {}
-                    }, 2500)
-                } catch (_: Exception) {}
-                field.requestFocus()
-                field.post {
-                    val imm = getSystemService(INPUT_METHOD_SERVICE)
-                        as? android.view.inputmethod.InputMethodManager
-                    imm?.showSoftInput(
-                        field,
-                        android.view.inputmethod.InputMethodManager.SHOW_FORCED,
-                    )
-                }
                 try {
                     @Suppress("DEPRECATION")
-                    (getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator)
-                        ?.vibrate(40)
+                    (getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator)?.vibrate(40)
                 } catch (_: Exception) {}
-                Toast.makeText(
-                    this,
-                    "Bike search open — type here. Results appear on the dash.",
-                    Toast.LENGTH_LONG,
-                ).show()
+                Toast.makeText(this, "Bike search open — type here. Results appear on the dash.", Toast.LENGTH_LONG).show()
             }
         }
+        // 3.1: the destination field moved to the Routes tab; the old row stays in the layout, hidden, so no id is lost.
+        (destField?.parent as? View)?.visibility = View.GONE
+        findViewById<View?>(R.id.quick_dest)?.let { (it.parent as? View)?.visibility = View.GONE }
         // Live suggestions on the dash while typing on the phone.
         destField?.addTextChangedListener(object : android.text.TextWatcher {
             private val debounce = android.os.Handler(android.os.Looper.getMainLooper())
@@ -1023,6 +1000,7 @@ class MainActivity : AppCompatActivity() {
         // Menus: tapping the bike header opens the Garage; Help lives in Settings (first row); tabs at the bottom.
         findViewById<View>(R.id.hero_card).setOnClickListener { GarageActivity.start(this) }
         BottomNav.bind(this, NavTab.HOME)
+        findViewById<View>(R.id.btn_home_settings)?.setOnClickListener { startActivity(BottomNav.settingsIntent(this)) }
         HubHooks.stopEverything = { stopEverything() }
         findViewById<View>(R.id.btn_trips_list).setOnClickListener { TripsListActivity.start(this) }
         findViewById<View>(R.id.brand_title).setOnClickListener { AboutActivity.start(this) }
@@ -1452,6 +1430,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<View?>(R.id.stat_speed_box)?.visibility = if (streaming) View.VISIBLE else View.GONE
         findViewById<View?>(R.id.stat_max_box)?.visibility = if (streaming) View.GONE else View.VISIBLE
         if (streaming) findViewById<TextView?>(R.id.stat_speed)?.text = live?.speedKmh?.toString() ?: "--"
+        renderQuickRow()
         findViewById<TextView?>(R.id.stat_clock)?.text =
             java.text.SimpleDateFormat("HH:mm", loc).format(java.util.Date())
         renderParked()
@@ -1552,7 +1531,6 @@ class MainActivity : AppCompatActivity() {
         buildTile(R.id.btn_help, R.drawable.ic_line_help, 0xFFA98BE0.toInt(), getString(R.string.home_tile_help), getString(R.string.home_tile_help_sub))
         buildTile(R.id.btn_park_photo, R.drawable.ic_line_camera, RideColors.of(this, R.color.brand_gold), getString(R.string.home_big_park), getString(R.string.home_big_park_sub), big = true)
         buildTile(R.id.btn_controls, R.drawable.ic_line_pad, 0xFF5B8DEF.toInt(), getString(R.string.home_big_pad), getString(R.string.home_big_controls_sub), big = true)
-        buildTile(R.id.btn_hud_view, R.drawable.ic_line_dash, 0xFF4FB6A6.toInt(), getString(R.string.cuadro_title), getString(R.string.home_big_hud_sub), big = true)
         buildTile(R.id.btn_trip, R.drawable.ic_line_watch, 0xFF5FD07A.toInt(), getString(R.string.home_big_trip), getString(R.string.home_big_trip_sub), big = true)
         findViewById<View>(R.id.btn_traffic_lights)?.setOnClickListener { startActivity(Intent(this, TrafficLightsActivity::class.java)) }
         findViewById<View>(R.id.parked_walk)?.setOnClickListener {
@@ -1604,21 +1582,33 @@ class MainActivity : AppCompatActivity() {
         val design = DashboardMode.design(this)
         val key = "${design.id}|${DashboardMode.isLight(this)}|${DashboardMode.accent(this)}|${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}|${DashboardMode.packKey(this)}"
         val img = findViewById<ImageView>(R.id.dash_card_preview)
+        // 3.1: the picture is drawn at the dash's own 800x416 and shown at the full width of the card, with round corners.
+        if (img.clipToOutline.not()) {
+            img.clipToOutline = true
+            img.outlineProvider = object : android.view.ViewOutlineProvider() {
+                override fun getOutline(v: View, o: android.graphics.Outline) {
+                    o.setRoundRect(0, 0, v.width, v.height, 14 * resources.displayMetrics.density)
+                }
+            }
+        }
         if (redrawPreview && key != dashCardKey) {
             dashCardKey = key
             val app = applicationContext
             Thread({
-                val bmp = try { DashboardMode.preview(app, design, 480, 250) } catch (_: Exception) { null }
+                val bmp = try { DashboardMode.preview(app, design, 800, 416) } catch (_: Exception) { null }
                 runOnUiThread { if (bmp != null && dashCardKey == key) img.setImageBitmap(bmp) }
             }, "dash-card-preview").start()
         }
         val on = DashboardMode.wanted && connected
         val designName = DashboardMode.activePack(this)?.let { DashPackUi.name(this, it) } ?: getString(DashStyleSheet.designLabelRes(design))
-        findViewById<TextView>(R.id.dash_card_sub).text = when {
-            on -> getString(R.string.home_dash_sub_on, designName)
-            connected -> getString(R.string.home_dash_sub_ready, designName)
-            else -> getString(R.string.home_dash_sub_off, designName)
-        }
+        // "design · mode · hint", like the iPhone's line under the picture.
+        val modeName = getString(if (ConnectMode.load(this) == ConnectMode.MAP) R.string.connect_mode_map else R.string.connect_mode_aa)
+        val hint = getString(when {
+            on -> R.string.hn_hint_on
+            connected -> R.string.hn_hint_ready
+            else -> R.string.hn_hint_off
+        })
+        findViewById<TextView>(R.id.dash_card_sub).text = "$designName · $modeName · $hint"
         findViewById<TextView>(R.id.dash_card_style_name).text = designName
         // One entry point: the dashboard settings (style, show / hide on the dash, open at connect).
         val open = View.OnClickListener {
@@ -1637,24 +1627,98 @@ class MainActivity : AppCompatActivity() {
      * Trips tab and took it for missing (test of 10 Dec 2026).
      */
     private fun renderGroupCard() {
-        val card = findViewById<View?>(R.id.group_home_card) ?: return
-        val on = GroupRide.active
-        if (!GroupRide.available) { card.visibility = View.GONE; return }
-        findViewById<TextView>(R.id.group_home_sub).setText(if (on) R.string.grp_entry_on else R.string.grp_entry_sub)
-        card.setOnClickListener { GroupRideActivity.start(this) }
-        card.visibility = View.VISIBLE
+        // 3.1: the card became the "Group" access of the quick row (same destination, same states).
+        renderQuickRow()
+    }
+
+    // ── 3.1: the four quick accesses under the numbers: Key, Park, Group, Record trip ───────────
+
+    private class QuickSlot(val box: LinearLayout, val icon: ImageView, val title: TextView)
+    private val quick = HashMap<String, QuickSlot>()
+
+    private fun setupQuickRow() {
+        val row = findViewById<LinearLayout?>(R.id.quick_row) ?: return
+        row.removeAllViews()
+        val dp = resources.displayMetrics.density
+        fun slot(id: String, iconRes: Int, onClick: () -> Unit) {
+            val box = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = android.view.Gravity.CENTER
+                minimumHeight = (60 * dp).toInt()
+                setPadding((4 * dp).toInt(), (8 * dp).toInt(), (4 * dp).toInt(), (8 * dp).toInt())
+                setBackgroundResource(R.drawable.bg_quick_access)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { onClick() }
+            }
+            val icon = ImageView(this).apply { setImageResource(iconRes); scaleType = ImageView.ScaleType.FIT_CENTER }
+            box.addView(icon, LinearLayout.LayoutParams((22 * dp).toInt(), (22 * dp).toInt()))
+            val title = TextView(this).apply {
+                textSize = 13f
+                gravity = android.view.Gravity.CENTER
+                maxLines = 2
+                setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
+                typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.archivo_semibold)
+                setPadding(0, (5 * dp).toInt(), 0, 0)
+            }
+            box.addView(title)
+            val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            if (row.childCount > 0) lp.marginStart = (10 * dp).toInt()
+            row.addView(box, lp)
+            quick[id] = QuickSlot(box, icon, title)
+        }
+        slot("key", R.drawable.ic_line_lock) { openPkeSheet() }
+        slot("park", R.drawable.ic_line_camera) { takeParkingPhoto(thenStop = true) }
+        slot("group", R.drawable.ic_line_people) { GroupRideActivity.start(this) }
+        slot("record", R.drawable.ic_line_watch) { TripActivity.start(this) }
+        renderQuickRow()
+    }
+
+    private fun renderQuickRow() {
+        if (quick.isEmpty()) return
+        val accent = RideColors.of(this, R.color.brand_gold)
+        val live = ContextCompat.getColor(this, R.color.status_live)
+        val danger = RideColors.of(this, R.color.status_error)
+        fun set(id: String, title: Int, color: Int) {
+            val s = quick[id] ?: return
+            s.title.setText(title)
+            s.icon.setColorFilter(color)
+        }
+        set("key", R.string.hn_quick_key, accent)
+        set("park", R.string.hn_quick_park, accent)
+        set("group", R.string.hn_quick_group, if (GroupRide.active) live else accent)
+        quick["group"]?.box?.visibility = if (GroupRide.available) View.VISIBLE else View.GONE
+        val recording = TripLogger.current?.recording == true
+        set("record", if (recording) R.string.hn_quick_stop else R.string.hn_quick_record, if (recording) danger else accent)
+        quick["record"]?.icon?.setImageResource(if (recording) R.drawable.ic_stop else R.drawable.ic_line_watch)
+    }
+
+    // ── 3.1: the keyless-box card lives in a sheet (layout sheet_pke), opened by "Key" ──────────
+
+    private val pkeSheet: LinearLayout by lazy { layoutInflater.inflate(R.layout.sheet_pke, null) as LinearLayout }
+    private fun <T : View> pkeFind(id: Int): T? = pkeSheet.findViewById(id)
+
+    private fun openPkeSheet() {
+        // Without the code set there is nothing to show here: the keyless setup menu opens instead (unchanged).
+        if (PkeBattery.code(this).length < 8) { PkeUnlockUi.show(this); return }
+        renderPkeCard()
+        (pkeSheet.parent as? android.view.ViewGroup)?.removeView(pkeSheet)
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.hn_quick_key)
+            .setView(pkeSheet)
+            .setNeutralButton(R.string.hn_key_more) { _, _ -> PkeUnlockUi.show(this) }
+            .setPositiveButton(android.R.string.ok, null)
+            .setOnDismissListener { (pkeSheet.parent as? android.view.ViewGroup)?.removeView(pkeSheet) }
+            .show()
     }
 
     private fun renderHomeMode(phase: Phase) {
         renderDashCard()
         renderGroupCard()
         val live = sessionAlive(phase)
-        findViewById<View?>(R.id.live_section)?.visibility = if (live) View.VISIBLE else View.GONE
-        findViewById<View?>(R.id.hero_card)?.let { hero ->
-            val h = ((if (live) 190 else 280) * resources.displayMetrics.density).toInt()
-            if (hero.layoutParams.height != h) { hero.layoutParams.height = h; hero.requestLayout() }
-        }
-        findViewById<TextView?>(R.id.hero_name)?.textSize = if (live) 34f else 46f
+        // 3.1: the riding tiles (park, pad, this ride) became the quick row; the section stays in the layout, hidden.
+        findViewById<View?>(R.id.live_section)?.visibility = View.GONE
+        findViewById<TextView?>(R.id.hero_name)?.textSize = if (live) 34f else 40f
         placeLiveShare(big = live)
         renderParked()
         renderPkeCard()
@@ -1836,13 +1900,13 @@ class MainActivity : AppCompatActivity() {
 
     /** Unlock / lock / seat / fuel-cap buttons: only once the PKE code and a valid McuID are set. */
     private fun renderPkeActions() {
-        val card = findViewById<View?>(R.id.pke_actions_card) ?: return
+        val card = pkeFind<View>(R.id.pke_actions_card) ?: return
         val ready = PkeBattery.code(this).length >= 8 && PkeUnlock.isValidMcuId(PkeUnlock.mcuId(this))
         card.visibility = if (ready) View.VISIBLE else View.GONE
         if (!ready) return
         val dp = resources.displayMetrics.density
         fun bind(id: Int, icon: Int, accent: Int, label: Int, action: PkeUnlock.Action) {
-            findViewById<TextView>(id).apply {
+            pkeFind<TextView>(id)!!.apply {
                 // Tinted circle + line icon on top, label below — same look as the home tiles and the widget.
                 val circle = (ContextCompat.getDrawable(this@MainActivity, icon)!!.mutate()).apply { setTint(accent) }
                 val size = (34 * dp).toInt()
@@ -1872,7 +1936,7 @@ class MainActivity : AppCompatActivity() {
     private fun renderPkeCard() {
         renderPkeActions()
         try { ControlWidget.onReading(applicationContext) } catch (_: Exception) {}
-        val card = findViewById<View?>(R.id.pke_card) ?: return
+        val card = pkeFind<View>(R.id.pke_card) ?: return
         val r = if (PkeBattery.code(this).length >= 8) PkeBattery.last(this) else null
         val now = System.currentTimeMillis()
         if (r == null || now - r.atMs > 10 * 60_000L || (r.volts == null && r.locked == null)) {
@@ -1883,7 +1947,7 @@ class MainActivity : AppCompatActivity() {
         val running = engineState() == true
         // A6: a fresh OBD voltage wins (the box's live link isn't opened for it then).
         val v = ObdLive.freshVolt()?.toFloat() ?: r.volts
-        val volts = findViewById<TextView>(R.id.pke_volts)
+        val volts = pkeFind<TextView>(R.id.pke_volts)!!
         volts.text = if (v != null) String.format(java.util.Locale.getDefault(), "%.1f", v) else "--"
         // Manel (22 Oct): orange < 11.5 V parked / < 12.1 V running; red < 11.2 V parked / < 11.8 V running.
         val red = if (running) 11.8f else 11.2f
@@ -1901,12 +1965,12 @@ class MainActivity : AppCompatActivity() {
             if (now - r.atMs < 10_000L) getString(R.string.pke_card_just_now)
             else android.text.format.DateUtils.getRelativeTimeSpanString(r.atMs, now, android.text.format.DateUtils.SECOND_IN_MILLIS),
         )
-        findViewById<TextView>(R.id.pke_sub).text = when (engineState()) {
+        pkeFind<TextView>(R.id.pke_sub)!!.text = when (engineState()) {
             true -> getString(R.string.engine_running) + " · " + readText
             false -> getString(R.string.engine_stopped) + " · " + readText
             null -> readText
         }
-        findViewById<TextView>(R.id.pke_lock).apply {
+        pkeFind<TextView>(R.id.pke_lock)!!.apply {
             when (r.locked) {
                 true -> { text = getString(R.string.pke_card_locked); visibility = View.VISIBLE }
                 false -> { text = getString(R.string.pke_card_unlocked); visibility = View.VISIBLE }
@@ -2709,107 +2773,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Home search bar — two modes depending on what's on the bike:
-     *  1) Our Map projected → Nominatim search on the dash ([DashRemote])
-     *  2) Android Auto live → hand off to Google Maps (route should appear on the dash)
-     *  3) Nothing projected → open Map hub search on the phone
-     */
+    /** Destination typed on Home (the field is hidden since 3.1; the Routes tab owns the flow): see [DestinationFlow]. */
     private fun navigateToTyped() {
-        val field = findViewById<android.widget.EditText>(R.id.et_destination)
-        val dest = field.text?.toString()?.trim().orEmpty()
-        if (dest.isEmpty()) {
-            Toast.makeText(this, R.string.main_type_place, Toast.LENGTH_SHORT).show()
-            return
-        }
-        (getSystemService(INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)
-            ?.hideSoftInputFromWindow(field.windowToken, 0)
-
-        val aaLive = AaVideoBridge.pipeline != null
-        val ourMapOnBike = GpxSession.active && DashRemote.isAvailable
-
-        // 1) Our own map is on the bike — never send AA intents (would crash/steal Maps).
-        //    The results are chosen here, on the phone: on the dash they were a list the rider could not touch
-        //    (rc7 ride, 10 Dec). The place picked goes straight to the map on the dash, with its route.
-        if (ourMapOnBike) {
-            field.setText("")
-            pickDestinationForDash(dest)
-            return
-        }
-        // 2) Android Auto is live — resolve place then navigate (free-text google.navigation often
-        //    crashes or won't let the rider pick a route on newer Maps / AA).
-        if (aaLive && !GpxSession.active) {
-            field.setText("")
-            // v2.3: Google Maps or Waze — asked the first time, optionally remembered.
-            NavApps.ensureChosen(this) { sendDestinationToAndroidAuto(dest) }
-            return
-        }
-        // Stale DashRemote with no map session: ignore and fall through.
-        if (!aaLive && DashRemote.submit(dest)) {
-            field.setText("")
-            Toast.makeText(this, getString(R.string.main_searching_dash, dest), Toast.LENGTH_SHORT).show()
-            return
-        }
-        // 3) Nothing projected → Map hub on the phone.
-        GpxActivity.startSearch(this, dest)
-    }
-
-    private fun pickDestinationForDash(dest: String) = DashDestination.pick(this, dest) { GpxActivity.startSearch(this, dest) }
-
-    /**
-     * Look up [dest] (location-biased when possible), then fire Google Maps navigation with
-     * lat/lng so Android Auto gets a clean destination instead of an ambiguous free-text query.
-     */
-    private fun sendDestinationToAndroidAuto(dest: String) {
-        Toast.makeText(this, getString(R.string.main_sent_aa, dest), Toast.LENGTH_SHORT).show()
-        log("[search] AA: looking up \"$dest\"…")
-        val near = lastKnownLatLon()
-        NominatimSearch.searchAsync(
-            query = dest,
-            nearLat = near?.first,
-            nearLon = near?.second,
-            onResult = { places ->
-                runOnUiThread {
-                    val best = places.firstOrNull()
-                    if (best != null) {
-                        // Prefer the place name (city) so Maps starts guidance to that place;
-                        // bare lat/lon with a "(label)" suffix was opening Maps with an empty search.
-                        val place = best.name.ifBlank { dest }
-                        log("[search] AA: resolved → $place (${best.lat},${best.lon})")
-                        if (!NavLauncher.navigate(this, place, ::log)) {
-                            NavLauncher.navigateLatLon(this, best.lat, best.lon, place, ::log)
-                        }
-                    } else {
-                        log("[search] AA: no geocode hit — free-text navigate \"$dest\"")
-                        NavLauncher.navigate(this, dest, ::log)
-                    }
-                }
-            },
-            onError = { err ->
-                runOnUiThread {
-                    log("[search] AA: geocode failed ($err) — free-text navigate \"$dest\"")
-                    NavLauncher.navigate(this, dest, ::log)
-                }
-            },
-        )
-    }
-
-    private fun lastKnownLatLon(): Pair<Double, Double>? {
-        return try {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED &&
-                ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED
-            ) {
-                return null
-            }
-            val lm = getSystemService(LOCATION_SERVICE) as android.location.LocationManager
-            val loc = lm.getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER)
-                ?: lm.getLastKnownLocation(android.location.LocationManager.NETWORK_PROVIDER)
-            if (loc != null) loc.latitude to loc.longitude else null
-        } catch (_: Exception) {
-            null
-        }
+        val field = findViewById<android.widget.EditText?>(R.id.et_destination) ?: return
+        DestinationFlow.go(this, field.text?.toString().orEmpty()) { field.setText("") }
     }
 
     private fun stopEverything() {

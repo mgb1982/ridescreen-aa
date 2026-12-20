@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">Ключ</string>
+    <string name="hn_key_more">Още…</string>
+    <string name="hn_quick_park">Паркиране</string>
+    <string name="hn_quick_group">Група</string>
+    <string name="hn_quick_record">Запис на пътя</string>
+    <string name="hn_quick_stop">Спри записа</string>
+    <string name="hn_hint_on">показва се на таблото</string>
+    <string name="hn_hint_ready">готово за показване на таблото</string>
+    <string name="hn_hint_off">свържи мотора, за да се покаже</string>
+</resources>

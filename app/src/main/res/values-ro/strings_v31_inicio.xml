@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">Cheie</string>
+    <string name="hn_key_more">Mai mult…</string>
+    <string name="hn_quick_park">Parchează</string>
+    <string name="hn_quick_group">Grup</string>
+    <string name="hn_quick_record">Înregistrează traseul</string>
+    <string name="hn_quick_stop">Oprește înregistrarea</string>
+    <string name="hn_hint_on">se afișează pe bord</string>
+    <string name="hn_hint_ready">gata de afișat pe bord</string>
+    <string name="hn_hint_off">conectează motocicleta pentru a afișa</string>
+</resources>

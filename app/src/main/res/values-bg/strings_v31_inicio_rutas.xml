@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Маршрути</string>
+    <string name="rt_clear_dest">Премахни дестинацията</string>
+    <string name="rt_options">Опции на маршрута</string>
+    <string name="rt_options_next">Важи за следващия маршрут, който изчислите</string>
+    <string name="rt_opt_fun">Забавен маршрут (повече завои)</string>
+    <string name="rt_opt_tolls">Избягвай платените пътища</string>
+    <string name="rt_opt_highways">Избягвай магистрали</string>
+    <string name="rt_opt_weather">Времето по маршрута</string>
+    <string name="rt_wx_title">Времето по маршрута</string>
+    <string name="rt_wx_loading">Проверка на времето…</string>
+    <string name="rt_wx_none">В момента времето не е налично</string>
+    <string name="rt_wx_dry">Не се очаква дъжд по маршрута</string>
+    <string name="rt_wx_dry_partial">Не се очаква дъжд в точките с данни</string>
+    <string name="rt_wx_rain">Дъжд около %1$s, близо до км %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Дъжд още в началото (%1$d %%)</string>
+    <string name="rt_wx_start">Начало</string>
+    <string name="rt_wx_dest">Дестинация</string>
+    <string name="rt_wx_km">км %1$d</string>
+    <string name="rt_wx_no_data">Няма данни</string>
+    <string name="rt_my_routes">Моите маршрути</string>
+    <string name="rt_my_routes_sub">Запазени GPX маршрути за следване, с гласови указания</string>
+    <string name="rt_planner">Планиране на маршрути</string>
+    <string name="rt_planner_sub">Бърз, забавен или кръгов</string>
+    <string name="rt_plan_fast">Бърз</string>
+    <string name="rt_plan_fun">Забавен</string>
+    <string name="rt_plan_circuit">Кръгов</string>
+    <string name="rt_import">Импортиране на GPX</string>
+    <string name="rt_import_sub">Добавете GPX маршрут към Моите маршрути</string>
+    <string name="rt_lights_sub">Къде спирате най-често и колко чакате</string>
+    <string name="rt_pax_sub">Вземете дестинацията на пътника си</string>
+    <string name="rt_connect_mode">Какво показва Connect на таблото</string>
+    <string name="rt_connect_mode_locked">Не може да се промени по време на свързване или проектиране</string>
+</resources>

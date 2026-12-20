@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Rotalar</string>
+    <string name="rt_clear_dest">Hedefi kaldır</string>
+    <string name="rt_options">Rota seçenekleri</string>
+    <string name="rt_options_next">Hesapladığınız bir sonraki rota için geçerlidir</string>
+    <string name="rt_opt_fun">Keyifli rota (daha çok viraj)</string>
+    <string name="rt_opt_tolls">Ücretli yollardan kaçın</string>
+    <string name="rt_opt_highways">Otoyollardan kaçın</string>
+    <string name="rt_opt_weather">Rotadaki hava durumu</string>
+    <string name="rt_wx_title">Rotadaki hava durumu</string>
+    <string name="rt_wx_loading">Hava durumu kontrol ediliyor…</string>
+    <string name="rt_wx_none">Hava durumu şu anda kullanılamıyor</string>
+    <string name="rt_wx_dry">Rotada yağmur beklenmiyor</string>
+    <string name="rt_wx_dry_partial">Verisi olan noktalarda yağmur beklenmiyor</string>
+    <string name="rt_wx_rain">Saat %1$s civarında yağmur, %2$d. km yakınında (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Daha yola çıkarken yağmur (%1$d %%)</string>
+    <string name="rt_wx_start">Başlangıç</string>
+    <string name="rt_wx_dest">Hedef</string>
+    <string name="rt_wx_km">%1$d. km</string>
+    <string name="rt_wx_no_data">Veri yok</string>
+    <string name="rt_my_routes">Rotalarım</string>
+    <string name="rt_my_routes_sub">Sesli yönlendirmeyle takip edilecek kayıtlı GPX rotaları</string>
+    <string name="rt_planner">Rota planlayıcı</string>
+    <string name="rt_planner_sub">Hızlı, keyifli veya dönüşlü tur</string>
+    <string name="rt_plan_fast">Hızlı</string>
+    <string name="rt_plan_fun">Keyifli</string>
+    <string name="rt_plan_circuit">Dönüşlü tur</string>
+    <string name="rt_import">GPX içe aktar</string>
+    <string name="rt_import_sub">Rotalarım\'a bir GPX rotası ekleyin</string>
+    <string name="rt_lights_sub">En çok nerede durduğunuz ve ne kadar beklediğiniz</string>
+    <string name="rt_pax_sub">Yolcunuzun hedefini alın</string>
+    <string name="rt_connect_mode">Connect\'in göstergede neyi gösterdiği</string>
+    <string name="rt_connect_mode_locked">Bağlanırken veya yansıtırken değiştirilemez</string>
+</resources>

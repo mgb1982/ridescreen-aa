@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Trasee</string>
+    <string name="rt_clear_dest">Elimină destinația</string>
+    <string name="rt_options">Opțiuni de traseu</string>
+    <string name="rt_options_next">Se aplică următorului traseu pe care îl calculezi</string>
+    <string name="rt_opt_fun">Traseu distractiv (mai multe curbe)</string>
+    <string name="rt_opt_tolls">Evită drumurile cu taxă</string>
+    <string name="rt_opt_highways">Evită autostrăzile</string>
+    <string name="rt_opt_weather">Vremea pe traseu</string>
+    <string name="rt_wx_title">Vremea pe traseu</string>
+    <string name="rt_wx_loading">Se verifică vremea…</string>
+    <string name="rt_wx_none">Vremea nu este disponibilă acum</string>
+    <string name="rt_wx_dry">Nu se așteaptă ploaie pe traseu</string>
+    <string name="rt_wx_dry_partial">Nu se așteaptă ploaie în punctele cu date</string>
+    <string name="rt_wx_rain">Ploaie în jurul orei %1$s, lângă km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Ploaie chiar de la plecare (%1$d %%)</string>
+    <string name="rt_wx_start">Plecare</string>
+    <string name="rt_wx_dest">Destinație</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Fără date</string>
+    <string name="rt_my_routes">Traseele mele</string>
+    <string name="rt_my_routes_sub">Trasee GPX salvate pentru a fi urmate, cu ghidare vocală</string>
+    <string name="rt_planner">Planificator de trasee</string>
+    <string name="rt_planner_sub">Rapid, distractiv sau circuit</string>
+    <string name="rt_plan_fast">Rapid</string>
+    <string name="rt_plan_fun">Distractiv</string>
+    <string name="rt_plan_circuit">Circuit</string>
+    <string name="rt_import">Importă GPX</string>
+    <string name="rt_import_sub">Adaugă un traseu GPX la Traseele mele</string>
+    <string name="rt_lights_sub">Unde te oprești cel mai des și cât aștepți</string>
+    <string name="rt_pax_sub">Preia destinația pasagerului tău</string>
+    <string name="rt_connect_mode">Ce afișează Connect pe bord</string>
+    <string name="rt_connect_mode_locked">Nu poate fi modificat în timpul conectării sau proiecției</string>
+</resources>

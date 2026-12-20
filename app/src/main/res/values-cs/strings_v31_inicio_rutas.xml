@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Trasy</string>
+    <string name="rt_clear_dest">Odebrat cíl</string>
+    <string name="rt_options">Možnosti trasy</string>
+    <string name="rt_options_next">Platí pro další trasu, kterou vypočítáte</string>
+    <string name="rt_opt_fun">Zábavná trasa (více zatáček)</string>
+    <string name="rt_opt_tolls">Vyhnout se placeným úsekům</string>
+    <string name="rt_opt_highways">Vyhnout se dálnicím</string>
+    <string name="rt_opt_weather">Počasí na trase</string>
+    <string name="rt_wx_title">Počasí na trase</string>
+    <string name="rt_wx_loading">Zjišťuji počasí…</string>
+    <string name="rt_wx_none">Počasí teď není k dispozici</string>
+    <string name="rt_wx_dry">Na trase se neočekává déšť</string>
+    <string name="rt_wx_dry_partial">V bodech s daty se neočekává déšť</string>
+    <string name="rt_wx_rain">Déšť kolem %1$s, poblíž km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Déšť hned na začátku (%1$d %%)</string>
+    <string name="rt_wx_start">Start</string>
+    <string name="rt_wx_dest">Cíl</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Žádná data</string>
+    <string name="rt_my_routes">Moje trasy</string>
+    <string name="rt_my_routes_sub">Uložené trasy GPX ke sledování s hlasovým navigováním</string>
+    <string name="rt_planner">Plánovač tras</string>
+    <string name="rt_planner_sub">Rychlá, zábavná nebo okruh</string>
+    <string name="rt_plan_fast">Rychlá</string>
+    <string name="rt_plan_fun">Zábavná</string>
+    <string name="rt_plan_circuit">Okruh</string>
+    <string name="rt_import">Importovat GPX</string>
+    <string name="rt_import_sub">Přidat trasu GPX do Mých tras</string>
+    <string name="rt_lights_sub">Kde stojíte nejčastěji a jak dlouho čekáte</string>
+    <string name="rt_pax_sub">Převzít cíl vašeho spolujezdce</string>
+    <string name="rt_connect_mode">Co Connect zobrazuje na přístrojovce</string>
+    <string name="rt_connect_mode_locked">Nelze změnit během připojování nebo promítání</string>
+</resources>

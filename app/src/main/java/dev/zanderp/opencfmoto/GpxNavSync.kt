@@ -37,6 +37,13 @@ class NavSync<P, R> {
     fun routed(from: Peer<P, R>, route: R) = others(from) { it.adoptRoute(route) }
     fun finished(from: Peer<P, R>) = others(from) { it.adoptFinish() }
 
+    /** The rider ended the navigation outside any map (the Routes tab): every live map drops it. False when none is alive. */
+    fun finishAll(): Boolean {
+        if (peers.isEmpty()) return false
+        for (p in peers) try { p.adoptFinish() } catch (e: Exception) { /* one map must not break the other */ }
+        return true
+    }
+
     /**
      * A destination picked outside any map (the search bar of the home screen): the dash map takes it, else the
      * phone's one. False when no map is alive.

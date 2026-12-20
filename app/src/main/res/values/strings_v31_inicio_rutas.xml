@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Routes</string>
+    <string name="rt_clear_dest">Remove destination</string>
+    <string name="rt_options">Route options</string>
+    <string name="rt_options_next">Applies to the next route you calculate</string>
+    <string name="rt_opt_fun">Fun route (more curves)</string>
+    <string name="rt_opt_tolls">Avoid tolls</string>
+    <string name="rt_opt_highways">Avoid motorways</string>
+    <string name="rt_opt_weather">Weather on the route</string>
+    <string name="rt_wx_title">The weather on the route</string>
+    <string name="rt_wx_loading">Checking the weather…</string>
+    <string name="rt_wx_none">The weather isn\'t available right now</string>
+    <string name="rt_wx_dry">No rain expected on the route</string>
+    <string name="rt_wx_dry_partial">No rain expected at the points with data</string>
+    <string name="rt_wx_rain">Rain around %1$s, near km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Rain right at the start (%1$d %%)</string>
+    <string name="rt_wx_start">Start</string>
+    <string name="rt_wx_dest">Destination</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">No data</string>
+    <string name="rt_my_routes">My routes</string>
+    <string name="rt_my_routes_sub">GPX routes saved to follow, with voice guidance</string>
+    <string name="rt_planner">Route planner</string>
+    <string name="rt_planner_sub">Fast, fun or round trip</string>
+    <string name="rt_plan_fast">Fast</string>
+    <string name="rt_plan_fun">Fun</string>
+    <string name="rt_plan_circuit">Round trip</string>
+    <string name="rt_import">Import GPX</string>
+    <string name="rt_import_sub">Add a GPX route to My routes</string>
+    <string name="rt_lights_sub">Where you stop most and how long you wait</string>
+    <string name="rt_pax_sub">Take your passenger\'s destination</string>
+    <string name="rt_connect_mode">What Connect shows on the dash</string>
+    <string name="rt_connect_mode_locked">It can\'t be changed while connecting or projecting</string>
+</resources>

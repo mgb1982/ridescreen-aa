@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">เส้นทาง</string>
+    <string name="rt_clear_dest">ลบจุดหมายปลายทาง</string>
+    <string name="rt_options">ตัวเลือกเส้นทาง</string>
+    <string name="rt_options_next">มีผลกับเส้นทางถัดไปที่คุณคำนวณ</string>
+    <string name="rt_opt_fun">เส้นทางสนุก (โค้งเยอะขึ้น)</string>
+    <string name="rt_opt_tolls">หลีกเลี่ยงทางด่วนเก็บค่าผ่านทาง</string>
+    <string name="rt_opt_highways">หลีกเลี่ยงมอเตอร์เวย์</string>
+    <string name="rt_opt_weather">สภาพอากาศตามเส้นทาง</string>
+    <string name="rt_wx_title">สภาพอากาศตามเส้นทาง</string>
+    <string name="rt_wx_loading">กำลังตรวจสอบสภาพอากาศ…</string>
+    <string name="rt_wx_none">ขณะนี้ยังไม่มีข้อมูลสภาพอากาศ</string>
+    <string name="rt_wx_dry">ไม่คาดว่าจะมีฝนตามเส้นทาง</string>
+    <string name="rt_wx_dry_partial">ไม่คาดว่าจะมีฝนในจุดที่มีข้อมูล</string>
+    <string name="rt_wx_rain">ฝนตกราว %1$s ใกล้กม. %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">ฝนตกตั้งแต่ออกเดินทาง (%1$d %%)</string>
+    <string name="rt_wx_start">จุดเริ่มต้น</string>
+    <string name="rt_wx_dest">จุดหมายปลายทาง</string>
+    <string name="rt_wx_km">กม. %1$d</string>
+    <string name="rt_wx_no_data">ไม่มีข้อมูล</string>
+    <string name="rt_my_routes">เส้นทางของฉัน</string>
+    <string name="rt_my_routes_sub">เส้นทาง GPX ที่บันทึกไว้เพื่อนำทาง พร้อมเสียงนำทาง</string>
+    <string name="rt_planner">วางแผนเส้นทาง</string>
+    <string name="rt_planner_sub">เร็ว สนุก หรือวนกลับจุดเดิม</string>
+    <string name="rt_plan_fast">เร็ว</string>
+    <string name="rt_plan_fun">สนุก</string>
+    <string name="rt_plan_circuit">วนกลับจุดเดิม</string>
+    <string name="rt_import">นำเข้า GPX</string>
+    <string name="rt_import_sub">เพิ่มเส้นทาง GPX ไปยังเส้นทางของฉัน</string>
+    <string name="rt_lights_sub">จุดที่คุณหยุดบ่อยที่สุดและรอนานแค่ไหน</string>
+    <string name="rt_pax_sub">ใช้จุดหมายปลายทางของผู้โดยสาร</string>
+    <string name="rt_connect_mode">สิ่งที่ Connect แสดงบนหน้าปัด</string>
+    <string name="rt_connect_mode_locked">ไม่สามารถเปลี่ยนได้ขณะเชื่อมต่อหรือฉายภาพ</string>
+</resources>

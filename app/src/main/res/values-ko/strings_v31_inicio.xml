@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">키</string>
+    <string name="hn_key_more">더보기…</string>
+    <string name="hn_quick_park">주차</string>
+    <string name="hn_quick_group">그룹</string>
+    <string name="hn_quick_record">주행 기록</string>
+    <string name="hn_quick_stop">기록 중지</string>
+    <string name="hn_hint_on">대시에 표시 중</string>
+    <string name="hn_hint_ready">대시에 표시할 준비 완료</string>
+    <string name="hn_hint_off">오토바이를 연결하면 표시됩니다</string>
+</resources>

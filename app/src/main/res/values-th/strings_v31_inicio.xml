@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">กุญแจ</string>
+    <string name="hn_key_more">เพิ่มเติม…</string>
+    <string name="hn_quick_park">จอดรถ</string>
+    <string name="hn_quick_group">กลุ่ม</string>
+    <string name="hn_quick_record">บันทึกทริป</string>
+    <string name="hn_quick_stop">หยุดบันทึก</string>
+    <string name="hn_hint_on">กำลังแสดงบนหน้าปัด</string>
+    <string name="hn_hint_ready">พร้อมแสดงบนหน้าปัด</string>
+    <string name="hn_hint_off">เชื่อมต่อมอเตอร์ไซค์เพื่อแสดง</string>
+</resources>

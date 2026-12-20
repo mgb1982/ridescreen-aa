@@ -20,6 +20,10 @@ class BikeHubActivity : HubActivity() {
         HubItem.MAINTENANCE -> HubRow(R.drawable.ic_line_maint, 0xFF4FB6A6.toInt(), getString(R.string.home_tile_maint))
         HubItem.FUEL -> HubRow(R.drawable.ic_line_fuel, 0xFFE5774E.toInt(), getString(R.string.home_tile_fuel), getString(R.string.home_tile_fuel_sub))
         HubItem.CRASH -> HubRow(R.drawable.ic_line_alert, 0xFFE05A5A.toInt(), getString(R.string.crash_title), getString(R.string.hub_sub_crash))
+        HubItem.REMOTE_PAD -> HubRow(R.drawable.ic_line_pad, 0xFF5B8DEF.toInt(), getString(R.string.home_big_pad), getString(R.string.home_big_controls_sub))
+        HubItem.HANDLEBAR -> HubRow(R.drawable.ic_tune, 0xFF5B8DEF.toInt(), getString(R.string.controls_controls))
+        HubItem.CONNECT_MODE -> HubRow(R.drawable.ic_line_dash, 0xFF4FB6A6.toInt(), getString(R.string.rt_connect_mode),
+            getString(if (ConnectMode.load(this) == ConnectMode.MAP) R.string.connect_mode_map else R.string.connect_mode_aa))
         else -> HubRow(R.drawable.ic_line_check, 0xFF5B8DEF.toInt(), item.name)
     }
 
@@ -39,7 +43,32 @@ class BikeHubActivity : HubActivity() {
             HubItem.MAINTENANCE -> MaintenanceActivity.start(this)
             HubItem.FUEL -> FuelActivity.start(this)
             HubItem.CRASH -> CrashSettingsActivity.start(this)
+            HubItem.REMOTE_PAD -> HudViewActivity.start(this, openControls = true)
+            HubItem.HANDLEBAR -> startActivity(android.content.Intent(this, ControlsActivity::class.java))
+            HubItem.CONNECT_MODE -> chooseConnectMode()
             else -> Unit
         }
+    }
+
+    /** What Connect shows on the dash (it was a toggle on Home): kept between launches, locked while linking or projecting. */
+    private fun chooseConnectMode() {
+        val phase = ConnectionState.phase
+        if (phase.busy || phase == Phase.STREAMING || phase == Phase.MIRRORING) {
+            android.widget.Toast.makeText(this, R.string.rt_connect_mode_locked, android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
+        val modes = arrayOf(ConnectMode.ANDROID_AUTO, ConnectMode.MAP)
+        val names = arrayOf(getString(R.string.connect_mode_aa), getString(R.string.connect_mode_map))
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.rt_connect_mode)
+            .setSingleChoiceItems(names, modes.indexOf(ConnectMode.load(this)).coerceAtLeast(0)) { d, i ->
+                if (modes[i] != ConnectMode.load(this)) {
+                    ConnectMode.save(this, modes[i])
+                    LogBus.log("→ Connect mode: ${modes[i].stored}")
+                }
+                d.dismiss()
+                render()
+            }
+            .show()
     }
 }

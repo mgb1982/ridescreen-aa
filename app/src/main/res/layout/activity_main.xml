@@ -26,11 +26,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Hero: the active bike's Garage photo, edge to edge. -->
+            <!-- 3.1 Home, after the iPhone's: the bike's photo with the status pill and the name, then the dash big. -->
             <FrameLayout
                 android:id="@+id/hero_card"
                 android:layout_width="match_parent"
-                android:layout_height="300dp"
+                android:layout_height="280dp"
                 android:background="?attr/rsSurfaceHigh">
 
                 <ImageView
@@ -58,7 +58,7 @@
 
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="150dp"
+                    android:layout_height="170dp"
                     android:layout_gravity="bottom"
                     android:background="@drawable/bg_hero_scrim" />
 
@@ -68,8 +68,8 @@
                     android:layout_gravity="top"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="22dp"
-                    android:paddingTop="14dp"
+                    android:paddingStart="20dp"
+                    android:paddingTop="6dp"
                     android:paddingEnd="14dp">
 
                     <LinearLayout
@@ -85,7 +85,7 @@
                             android:fontFamily="@font/archivo_black"
                             android:text="@string/brand_wordmark"
                             android:textColor="@color/text_primary"
-                            android:textSize="19sp" />
+                            android:textSize="18sp" />
 
                         <TextView
                             android:id="@+id/brand_version"
@@ -96,36 +96,98 @@
                             android:textSize="11sp"
                             tools:text="v2.0.18" />
                     </LinearLayout>
+
+                    <!-- Settings left the bottom bar; the gear lives here, like the iPhone's Home. -->
+                    <ImageView
+                        android:id="@+id/btn_home_settings"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_round_glass"
+                        android:clickable="true"
+                        android:contentDescription="@string/tab_settings"
+                        android:focusable="true"
+                        android:padding="11dp"
+                        android:src="@drawable/ic_line_gear"
+                        app:tint="@color/text_primary" />
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|start"
-                    android:layout_marginStart="22dp"
-                    android:layout_marginBottom="18dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="74dp"
                     android:orientation="vertical">
+
+                    <!-- Status pill: the dot (green projecting, amber working, grey idle) or a spinner, and the state. -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_status_pill"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="7dp">
+
+                        <ImageView
+                            android:id="@+id/status_icon"
+                            android:layout_width="9dp"
+                            android:layout_height="9dp"
+                            android:contentDescription="@string/main_connection_status"
+                            android:src="@drawable/ic_status_dot" />
+
+                        <ProgressBar
+                            android:id="@+id/status_progress"
+                            style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_marginStart="6dp"
+                            android:indeterminateTint="?attr/rsAccent"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/status_view"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/archivo_semibold"
+                            android:maxLines="1"
+                            android:text="@string/main_ready"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/hero_name"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/archivo_black"
+                        android:layout_marginTop="10dp"
                         android:ellipsize="end"
-                        android:maxLines="1"
-                        android:textColor="?attr/rsAccent"
-                        android:textSize="46sp"
+                        android:fontFamily="@font/archivo_black"
+                        android:maxLines="2"
+                        android:textColor="@color/text_primary"
+                        android:textSize="40sp"
                         tools:text="125X" />
+
+                    <TextView
+                        android:id="@+id/bike_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/archivo_medium"
+                        android:maxLines="2"
+                        android:text="@string/main_no_bike_paired_yet"
+                        android:textColor="#E6F1F4EC"
+                        android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/hero_sub"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:textColor="#E6F1F4EC"
-                        android:textSize="13sp"
-                        tools:text="ZT473788" />
+                        android:visibility="gone"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </FrameLayout>
 
@@ -134,188 +196,103 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingHorizontal="16dp"
-                android:paddingTop="6dp"
                 android:paddingBottom="16dp">
 
-                <!-- v2.2 home (proposal A): status + today's numbers in one card. -->
+                <!-- The dash, big: the preview of the chosen design (800:416, what the bike shows), where it is
+                     used, and Style / Dash view. Filled in by MainActivity.renderDashCard(). It overlaps the hero. -->
+                <LinearLayout
+                    android:id="@+id/dash_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-62dp"
+                    android:background="@drawable/bg_ride_card_dash"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:id="@+id/dash_card_preview"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:background="#000000"
+                            android:contentDescription="@string/home_dash_title"
+                            android:scaleType="fitCenter"
+                            app:layout_constraintDimensionRatio="800:416"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <TextView
+                        android:id="@+id/dash_card_sub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:maxLines="2"
+                        android:fontFamily="@font/archivo_regular"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <!-- Kept for the code that sets it; the style name is part of the line above. -->
+                    <TextView
+                        android:id="@+id/dash_card_style_name"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/dash_card_options"
+                            style="@style/Widget.OpenCfMoto.Segment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:minHeight="44dp"
+                            android:text="@string/home_dash_style"
+                            android:textSize="15sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_hud_view"
+                            style="@style/Widget.OpenCfMoto.Segment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:minHeight="44dp"
+                            android:text="@string/cuadro_title"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Today's three numbers (live speed takes the place of the top speed while projecting). -->
                 <LinearLayout
                     android:id="@+id/status_card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_stat_tile"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:id="@+id/status_icon"
-                            android:layout_width="14dp"
-                            android:layout_height="14dp"
-                            android:contentDescription="@string/main_connection_status"
-                            android:src="@drawable/ic_status_dot" />
-
-                        <TextView
-                            android:id="@+id/status_view"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/archivo_semibold"
-                            android:text="@string/main_ready"
-                            android:textColor="@color/text_primary"
-                            android:textSize="17sp" />
-
-                        <ProgressBar
-                            android:id="@+id/status_progress"
-                            style="?android:attr/progressBarStyleSmall"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:indeterminateTint="?attr/rsAccent"
-                            android:visibility="gone" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/bike_view"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="26dp"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/main_no_bike_paired_yet"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13sp" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="14dp"
-                        android:background="?attr/rsSurfaceHigh" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:baselineAligned="false"
-                        android:gravity="bottom"
-                        android:orientation="horizontal">
-
-                        <!-- v2.3: live speed while projecting (replaces "km/h máx"). -->
-                        <LinearLayout
-                            android:id="@+id/stat_speed_box"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1.3"
-                            android:orientation="vertical"
-                            android:visibility="gone">
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:baselineAligned="true"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:id="@+id/stat_speed"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:fontFamily="@font/archivo_black"
-                                    android:includeFontPadding="false"
-                                    android:text="--"
-                                    android:textColor="?attr/rsAccent"
-                                    android:textSize="44sp" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="6dp"
-                                    android:text="km/h"
-                                    android:textColor="?android:attr/textColorSecondary"
-                                    android:textSize="14sp" />
-                            </LinearLayout>
-
-                            <TextView
-                                style="@style/HeroStatLabel"
-                                android:text="@string/stat_speed_now" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/stat_km"
-                                style="@style/HeroStatValue"
-                                android:text="--" />
-
-                            <TextView
-                                style="@style/HeroStatLabel"
-                                android:text="@string/stat_km_today" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/stat_max_box"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/stat_max"
-                                style="@style/HeroStatValue"
-                                android:text="--" />
-
-                            <TextView
-                                style="@style/HeroStatLabel"
-                                android:text="@string/stat_max_today" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/stat_clock"
-                                style="@style/HeroStatValue"
-                                android:text="--" />
-
-                            <TextView
-                                android:id="@+id/stat_clock_label"
-                                style="@style/HeroStatLabel"
-                                android:text="@string/stat_clock" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- v2.3: battery + lock card from the keyless box (read only); only once the PKE code is set. -->
-                <LinearLayout
-                    android:id="@+id/pke_card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_stat_tile"
-                    android:gravity="center_vertical"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:gravity="bottom"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="12dp"
-                    android:visibility="gone">
+                    android:paddingVertical="4dp">
 
                     <LinearLayout
+                        android:id="@+id/stat_speed_box"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/HeroStatLabel"
-                            android:text="@string/pke_card_title" />
+                        android:layout_weight="1.3"
+                        android:orientation="vertical"
+                        android:visibility="gone">
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -324,70 +301,88 @@
                             android:orientation="horizontal">
 
                             <TextView
-                                android:id="@+id/pke_volts"
+                                android:id="@+id/stat_speed"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/archivo_black"
                                 android:includeFontPadding="false"
                                 android:text="--"
-                                android:textColor="@color/text_primary"
-                                android:textSize="30sp" />
+                                android:textColor="?attr/rsAccent"
+                                android:textSize="40sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="5dp"
-                                android:text="V"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="15sp" />
+                                android:layout_marginStart="6dp"
+                                android:text="km/h"
+                                android:textColor="?android:attr/textColorSecondary"
+                                android:textSize="14sp" />
                         </LinearLayout>
 
                         <TextView
-                            android:id="@+id/pke_sub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
+                            style="@style/HeroStatLabel"
+                            android:text="@string/stat_speed_now" />
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/pke_lock"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/archivo_semibold"
-                        android:gravity="center"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp" />
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/stat_km"
+                            style="@style/HeroStatValue"
+                            android:text="--" />
+
+                        <TextView
+                            style="@style/HeroStatLabel"
+                            android:text="@string/stat_km_today" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/stat_max_box"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/stat_max"
+                            style="@style/HeroStatValue"
+                            android:text="--" />
+
+                        <TextView
+                            style="@style/HeroStatLabel"
+                            android:text="@string/stat_max_today" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/stat_clock"
+                            style="@style/HeroStatValue"
+                            android:text="--" />
+
+                        <TextView
+                            android:id="@+id/stat_clock_label"
+                            style="@style/HeroStatLabel"
+                            android:text="@string/stat_clock" />
+                    </LinearLayout>
                 </LinearLayout>
 
-                <!-- v2.4: unlock / lock / seat / fuel cap from the keyless box; shown once the PKE code and McuID are set. -->
+                <!-- Four quick accesses: Key, Park, Group, Record. Built by MainActivity.setupQuickRow(). -->
                 <LinearLayout
-                    android:id="@+id/pke_actions_card"
+                    android:id="@+id/quick_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_stat_tile"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="6dp"
-                    android:visibility="gone">
-
-                    <TextView
-                        android:id="@+id/pke_act_unlock"
-                        style="@style/PkeAction" />
-
-                    <TextView
-                        android:id="@+id/pke_act_lock"
-                        style="@style/PkeAction" />
-
-                    <TextView
-                        android:id="@+id/pke_act_seat"
-                        style="@style/PkeAction" />
-
-                    <TextView
-                        android:id="@+id/pke_act_fuel"
-                        style="@style/PkeAction" />
-                </LinearLayout>
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal" />
 
                 <!-- Android Auto's head unit server isn't running (RideScreen AA v2). -->
                 <com.google.android.material.card.MaterialCardView
@@ -447,133 +442,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- 2.7: group rides, one tap from Home for somebody without a linked bike (joining a friend's group needs no
-                     bike), and whenever a group is active. Shown by MainActivity.renderGroupCard(). -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/group_home_card"
-                    style="@style/Card.OpenCfMoto"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:visibility="gone">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:layout_marginEnd="14dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_line_people"
-                            app:tint="#4FB6A6" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="@string/grp_entry"
-                                android:textColor="@color/text_primary"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/group_home_sub"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/grp_entry_sub"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="13sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- 2.6: the dashboard, one tap from Home (connected or not): preview of the chosen style,
-                     show / hide on the dash, and the style picker. Filled in by MainActivity.renderDashCard(). -->
-                <LinearLayout
-                    android:id="@+id/dash_card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_stat_tile"
-                    android:baselineAligned="false"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="12dp">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1.1"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:id="@+id/dash_card_preview"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:adjustViewBounds="true"
-                            android:contentDescription="@string/home_dash_title"
-                            android:scaleType="fitCenter" />
-
-                        <TextView
-                            android:id="@+id/dash_card_style_name"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:ellipsize="end"
-                            android:gravity="center_horizontal"
-                            android:maxLines="1"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/dash_card_title"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/home_dash_title"
-                            android:textColor="@color/text_primary"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/dash_card_sub"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:maxLines="2"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/dash_card_options"
-                            style="@style/Widget.OpenCfMoto.Segment"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:text="@string/home_dash_options"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
                 <!-- Connected: what you use while riding. Tiles are filled in by MainActivity.setupHomeTiles(). -->
                 <LinearLayout
                     android:id="@+id/live_section"
@@ -600,7 +468,6 @@
                         android:baselineAligned="false"
                         android:orientation="horizontal">
 
-                        <LinearLayout android:id="@+id/btn_hud_view" style="@style/HomeTile.Big" android:layout_marginEnd="5dp" />
                         <LinearLayout android:id="@+id/btn_trip" style="@style/HomeTile.Big" android:layout_marginStart="5dp" />
                     </LinearLayout>
 
@@ -755,7 +622,8 @@
                     <LinearLayout android:id="@+id/btn_help" style="@style/HomeTile" android:layout_marginStart="5dp" />
                 </LinearLayout>
 
-                <TextView
+                    android:id="@+id/more_title"
+                    android:visibility="gone"
                     android:id="@+id/more_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -768,6 +636,8 @@
                     android:textSize="12sp" />
 
                 <LinearLayout
+                    android:id="@+id/more_row"
+                    android:visibility="gone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
@@ -937,6 +807,7 @@
     <!-- What Connect shows on the dash: Android Auto or the app's own map. -->
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/connect_mode_group"
+        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
@@ -980,7 +851,9 @@
         android:id="@+id/btn_connect"
         style="@style/Widget.OpenCfMoto.Button.Connect"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="54dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="6dp"
         android:layout_marginBottom="14dp"

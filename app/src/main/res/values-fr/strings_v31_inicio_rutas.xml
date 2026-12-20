@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Itinéraires</string>
+    <string name="rt_clear_dest">Supprimer la destination</string>
+    <string name="rt_options">Options d\'itinéraire</string>
+    <string name="rt_options_next">S\'applique au prochain itinéraire que vous calculerez</string>
+    <string name="rt_opt_fun">Itinéraire plaisir (plus de virages)</string>
+    <string name="rt_opt_tolls">Éviter les péages</string>
+    <string name="rt_opt_highways">Éviter les autoroutes</string>
+    <string name="rt_opt_weather">Météo sur l\'itinéraire</string>
+    <string name="rt_wx_title">La météo sur l\'itinéraire</string>
+    <string name="rt_wx_loading">Consultation de la météo…</string>
+    <string name="rt_wx_none">La météo n\'est pas disponible pour le moment</string>
+    <string name="rt_wx_dry">Aucune pluie prévue sur l\'itinéraire</string>
+    <string name="rt_wx_dry_partial">Aucune pluie prévue aux points disposant de données</string>
+    <string name="rt_wx_rain">Pluie vers %1$s, près du km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Pluie dès le départ (%1$d %%)</string>
+    <string name="rt_wx_start">Départ</string>
+    <string name="rt_wx_dest">Destination</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Aucune donnée</string>
+    <string name="rt_my_routes">Mes itinéraires</string>
+    <string name="rt_my_routes_sub">Itinéraires GPX enregistrés à suivre, avec guidage vocal</string>
+    <string name="rt_planner">Planificateur d\'itinéraires</string>
+    <string name="rt_planner_sub">Rapide, plaisir ou boucle</string>
+    <string name="rt_plan_fast">Rapide</string>
+    <string name="rt_plan_fun">Plaisir</string>
+    <string name="rt_plan_circuit">Boucle</string>
+    <string name="rt_import">Importer un GPX</string>
+    <string name="rt_import_sub">Ajouter un itinéraire GPX à Mes itinéraires</string>
+    <string name="rt_lights_sub">Où vous vous arrêtez le plus et combien de temps vous attendez</string>
+    <string name="rt_pax_sub">Reprendre la destination de votre passager</string>
+    <string name="rt_connect_mode">Ce que Connect affiche sur le tableau de bord</string>
+    <string name="rt_connect_mode_locked">Impossible à modifier pendant la connexion ou la projection</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Trasy</string>
+    <string name="rt_clear_dest">Usuń cel podróży</string>
+    <string name="rt_options">Opcje trasy</string>
+    <string name="rt_options_next">Dotyczy następnej obliczanej trasy</string>
+    <string name="rt_opt_fun">Widokowa trasa (więcej zakrętów)</string>
+    <string name="rt_opt_tolls">Unikaj płatnych dróg</string>
+    <string name="rt_opt_highways">Unikaj autostrad</string>
+    <string name="rt_opt_weather">Pogoda na trasie</string>
+    <string name="rt_wx_title">Pogoda na trasie</string>
+    <string name="rt_wx_loading">Sprawdzanie pogody…</string>
+    <string name="rt_wx_none">Pogoda jest teraz niedostępna</string>
+    <string name="rt_wx_dry">Na trasie nie przewiduje się deszczu</string>
+    <string name="rt_wx_dry_partial">W punktach z danymi nie przewiduje się deszczu</string>
+    <string name="rt_wx_rain">Deszcz około %1$s, w pobliżu km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Deszcz zaraz po starcie (%1$d %%)</string>
+    <string name="rt_wx_start">Start</string>
+    <string name="rt_wx_dest">Cel</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Brak danych</string>
+    <string name="rt_my_routes">Moje trasy</string>
+    <string name="rt_my_routes_sub">Zapisane trasy GPX do przejechania, z nawigacją głosową</string>
+    <string name="rt_planner">Planer tras</string>
+    <string name="rt_planner_sub">Szybka, widokowa lub pętla</string>
+    <string name="rt_plan_fast">Szybka</string>
+    <string name="rt_plan_fun">Widokowa</string>
+    <string name="rt_plan_circuit">Pętla</string>
+    <string name="rt_import">Importuj GPX</string>
+    <string name="rt_import_sub">Dodaj trasę GPX do Moich tras</string>
+    <string name="rt_lights_sub">Gdzie stoisz najczęściej i jak długo czekasz</string>
+    <string name="rt_pax_sub">Przejmij cel swojego pasażera</string>
+    <string name="rt_connect_mode">Co Connect pokazuje na zegarach</string>
+    <string name="rt_connect_mode_locked">Nie można zmienić podczas łączenia lub projekcji</string>
+</resources>

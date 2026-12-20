@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Rotas</string>
+    <string name="rt_clear_dest">Remover destino</string>
+    <string name="rt_options">Opções de rota</string>
+    <string name="rt_options_next">Aplica-se à próxima rota que calcular</string>
+    <string name="rt_opt_fun">Rota divertida (mais curvas)</string>
+    <string name="rt_opt_tolls">Evitar portagens</string>
+    <string name="rt_opt_highways">Evitar autoestradas</string>
+    <string name="rt_opt_weather">O tempo na rota</string>
+    <string name="rt_wx_title">O tempo na rota</string>
+    <string name="rt_wx_loading">A consultar o tempo…</string>
+    <string name="rt_wx_none">O tempo não está disponível neste momento</string>
+    <string name="rt_wx_dry">Sem chuva prevista na rota</string>
+    <string name="rt_wx_dry_partial">Sem chuva prevista nos pontos com dados</string>
+    <string name="rt_wx_rain">Chuva por volta das %1$s, perto do km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Chuva logo à partida (%1$d %%)</string>
+    <string name="rt_wx_start">Partida</string>
+    <string name="rt_wx_dest">Destino</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Sem dados</string>
+    <string name="rt_my_routes">As minhas rotas</string>
+    <string name="rt_my_routes_sub">Rotas GPX guardadas para seguir, com guia por voz</string>
+    <string name="rt_planner">Planeador de rotas</string>
+    <string name="rt_planner_sub">Rápida, divertida ou circuito</string>
+    <string name="rt_plan_fast">Rápida</string>
+    <string name="rt_plan_fun">Divertida</string>
+    <string name="rt_plan_circuit">Circuito</string>
+    <string name="rt_import">Importar GPX</string>
+    <string name="rt_import_sub">Adicione uma rota GPX a As minhas rotas</string>
+    <string name="rt_lights_sub">Onde para mais e quanto tempo espera</string>
+    <string name="rt_pax_sub">Use o destino do seu passageiro</string>
+    <string name="rt_connect_mode">O que o Connect mostra no painel</string>
+    <string name="rt_connect_mode_locked">Não é possível alterar durante a ligação ou projeção</string>
+</resources>

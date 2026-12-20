@@ -300,6 +300,9 @@
             android:name=".BikeHubActivity"
             android:exported="false" />
         <activity
+            android:name=".RoutesHubActivity"
+            android:exported="false" />
+        <activity
             android:name=".ChronoActivity"
             android:exported="false" />
         <!-- Group rides: create or join a group with a code and see the riders (Worker /v2/grp). -->
