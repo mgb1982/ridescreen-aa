@@ -40,6 +40,7 @@ object MapPrefs {
     private const val KEY_ROUTE_MODE = "route_mode"
     private const val KEY_AVOID_TOLLS = "avoid_tolls"
     private const val KEY_AVOID_HIGHWAYS = "avoid_highways"
+    private const val KEY_CURVY_ROUTE = "curvy_route"
     private const val KEY_CIRCUIT_KM = "fun_circuit_km"
 
     private fun prefs(ctx: Context) =
@@ -146,6 +147,13 @@ object MapPrefs {
         prefs(ctx).edit().putBoolean(KEY_AVOID_HIGHWAYS, on).apply()
     }
 
+    /** "Ruta con curvas" (off by default): pick the curviest alternative within +30 % of the fastest time. */
+    fun curvyRoute(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_CURVY_ROUTE, false)
+
+    fun setCurvyRoute(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean(KEY_CURVY_ROUTE, on).apply()
+    }
+
     /** Target length for Fun → Create circuit (km). Clamped 20–150. */
     fun funCircuitKm(ctx: Context): Int =
         prefs(ctx).getInt(KEY_CIRCUIT_KM, 60).coerceIn(20, 150)
@@ -159,6 +167,7 @@ object MapPrefs {
         mode = routeMode(ctx),
         avoidTolls = avoidTolls(ctx),
         avoidHighways = avoidHighways(ctx),
+        curvy = curvyRoute(ctx),
         maxAlternatives = 4,
         circuitKm = funCircuitKm(ctx),
     )
@@ -169,6 +178,8 @@ data class RouteOptions(
     val mode: RouteMode = RouteMode.FAST,
     val avoidTolls: Boolean = false,
     val avoidHighways: Boolean = false,
+    /** Prefer the curviest alternative within +30 % time ([RouteCurvature]). */
+    val curvy: Boolean = false,
     /** Extra alternatives beyond the primary (OSRM `alternatives=N` → up to N+1 total). */
     val maxAlternatives: Int = 4,
     val circuitKm: Int = 60,

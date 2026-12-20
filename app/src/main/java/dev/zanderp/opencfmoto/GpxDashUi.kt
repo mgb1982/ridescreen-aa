@@ -614,6 +614,11 @@ class GpxDashUi(
                 R.id.gpx_avoid_hwy_on to true,
                 R.id.gpx_avoid_hwy_off to false,
             )
+            highlight(
+                MapPrefs.curvyRoute(context),
+                R.id.gpx_curvy_on to true,
+                R.id.gpx_curvy_off to false,
+            )
             val circuitKm = when (MapPrefs.funCircuitKm(context)) {
                 in 0..45 -> 30
                 in 46..80 -> 60
@@ -1870,6 +1875,16 @@ class GpxDashUi(
         }
         wireSeg(R.id.gpx_avoid_hwy_off) {
             MapPrefs.setAvoidHighways(context, false)
+            refreshSettingsLabels()
+            pendingPlace?.let { previewPlace(it) }
+        }
+        wireSeg(R.id.gpx_curvy_on) {
+            MapPrefs.setCurvyRoute(context, true)
+            refreshSettingsLabels()
+            pendingPlace?.let { previewPlace(it) }
+        }
+        wireSeg(R.id.gpx_curvy_off) {
+            MapPrefs.setCurvyRoute(context, false)
             refreshSettingsLabels()
             pendingPlace?.let { previewPlace(it) }
         }

@@ -72,12 +72,31 @@ object FunRoutePlanner {
         return bearings.map { brg -> destinationPoint(lat, lon, radiusKm, brg) } + LatLon(lat, lon)
     }
 
-    /** Score higher for twistier rides (more distance per minute + more steps). */
-    fun twistScore(route: OsrmRouter.Route): Double {
+    /**
+     * Score higher for twistier rides. Main metric is real curvature (degrees of heading change per km,
+     * [RouteCurvature]); the old speed/steps heuristic only breaks ties between similar curvatures.
+     */
+    fun twistScore(route: OsrmRouter.Route): Double =
+        RouteCurvature.score(route) + legacyScore(route) * 0.01
+
+    private fun legacyScore(route: OsrmRouter.Route): Double {
         val minutes = (route.durationSec / 60.0).coerceAtLeast(1.0)
         val km = route.distanceM / 1000.0
         val stepBonus = route.steps.size * 0.15
         return (km / minutes) * 8.0 + stepBonus + km * 0.05
+    }
+
+    /**
+     * The highest [twistScore] among [candidates] taking at most +30 % over the quickest of [all]
+     * (the quickest itself is a valid answer).
+     */
+    fun pickTwistiest(
+        candidates: List<OsrmRouter.Route>,
+        all: List<OsrmRouter.Route> = candidates,
+    ): OsrmRouter.Route? {
+        val fastest = all.minOfOrNull { it.durationSec } ?: return null
+        val limit = fastest * (1 + RouteCurvature.MAX_EXTRA_TIME)
+        return candidates.filter { it.durationSec <= limit }.maxByOrNull { twistScore(it) }
     }
 
     fun offsetPoint(

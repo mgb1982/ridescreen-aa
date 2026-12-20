@@ -232,6 +232,10 @@ object OfflineRouter {
     ): RouteResult {
         val opts = optsOverride ?: MapPrefs.routeOptions(ctx)
         val approxKm = FunRoutePlanner.haversineKm(fromLat, fromLon, toLat, toLon)
+        // "Ruta con curvas": ask for alternatives even for a single route, then pick the curviest within +30 %.
+        val curvy = opts.curvy && forcedVias.isEmpty()
+        val returnAlts = wantAlts
+        val wantAlts = wantAlts || curvy
         val orsKey = effectiveOrsKey(ctx)
         LogBus.log(
             "[route] request ~${approxKm.toInt()}km mode=${opts.mode} alts=$wantAlts " +
@@ -239,7 +243,7 @@ object OfflineRouter {
         )
 
         // Offline graphs can't do alternatives or avoid flags — only use them for simple single routes.
-        val allowOffline = !wantAlts && !opts.wantsAvoids && forcedVias.isEmpty()
+        val allowOffline = !wantAlts && !curvy && !opts.wantsAvoids && forcedVias.isEmpty()
         if (allowOffline) {
             val graph = runCatching {
                 OfflineRoadGraph.forRoute(ctx, fromLat, fromLon, toLat, toLon)
@@ -268,7 +272,7 @@ object OfflineRouter {
                 )
                 if (avoided.isNotEmpty()) {
                     return RouteResult(
-                        finalizeAvoid(avoided, forceLabel, wantAlts, approxKm, opts.mode),
+                        finalizeAvoid(avoided, forceLabel, returnAlts, approxKm, opts.mode, curvy),
                         avoidHonored = true,
                     )
                 }
@@ -280,7 +284,7 @@ object OfflineRouter {
             if (valhalla.isNotEmpty()) {
                 LogBus.log("[route] Valhalla avoid OK — ${valhalla.size} option(s)")
                 return RouteResult(
-                    finalizeAvoid(valhalla, forceLabel, wantAlts, approxKm, opts.mode),
+                    finalizeAvoid(valhalla, forceLabel, returnAlts, approxKm, opts.mode, curvy),
                     avoidHonored = true,
                 )
             }
@@ -314,6 +318,7 @@ object OfflineRouter {
         // ——— Normal Fast / Fun (no avoids) ———
         val routes = cloudWithoutAvoids(
             fromLat, fromLon, toLat, toLon, opts, wantAlts, forcedVias, forceLabel, orsKey,
+            returnAlts, curvy,
         )
         return RouteResult(routes, avoidHonored = true)
     }
@@ -426,12 +431,13 @@ object OfflineRouter {
         wantAlts: Boolean,
         approxKm: Double,
         mode: RouteMode,
+        curvy: Boolean = false,
     ): List<OsrmRouter.Route> {
         if (!wantAlts) {
-            val best = dedupe(routes).minByOrNull { it.durationSec } ?: return emptyList()
+            val best = pickSingle(dedupe(routes), curvy) ?: return emptyList()
             return listOf(best.withLabel(forceLabel ?: "Fast"))
         }
-        val picked = pickPreviewRoutes(routes, approxKm, mode, forceLabel)
+        val picked = pickPreviewRoutes(routes, approxKm, mode, forceLabel, curvy)
         LogBus.log(
             "[route] avoid ${picked.size} option(s): " +
                 picked.joinToString { "${it.label}/${(it.distanceM / 1000).toInt()}km/${it.durationSec.toInt()}s" },
@@ -455,6 +461,8 @@ object OfflineRouter {
         forcedVias: List<FunRoutePlanner.LatLon>,
         forceLabel: String?,
         orsKey: String,
+        returnAlts: Boolean = wantAlts,
+        curvy: Boolean = false,
     ): List<OsrmRouter.Route> {
         val merged = ArrayList<OsrmRouter.Route>()
         val approxKm = FunRoutePlanner.haversineKm(fromLat, fromLon, toLat, toLon)
@@ -506,6 +514,20 @@ object OfflineRouter {
             }.getOrDefault(emptyList()).let { merged.addAll(it) }
         }
 
+        // Curves: like iOS, also ask without motorways, where the twisty roads are.
+        if (curvy && forcedVias.isEmpty()) {
+            runCatching {
+                ValhallaRouter.routes(
+                    fromLat, fromLon, toLat, toLon,
+                    options = opts.copy(avoidTolls = false, avoidHighways = true),
+                    alternatives = 2,
+                    label = "Fast",
+                )
+            }.onFailure {
+                LogBus.log("[route] Valhalla curvy no-hwy fail: ${it.message}")
+            }.getOrDefault(emptyList()).let { merged.addAll(it) }
+        }
+
         merged.addAll(osrm(osrmAlts))
         if (merged.isEmpty()) merged.addAll(osrm(0))
 
@@ -550,7 +572,7 @@ object OfflineRouter {
             LogBus.log("[route] candidates=${merged.size} after via fill")
         }
 
-        val finalized = finalize(merged, opts, forceLabel, wantAlts, approxKm)
+        val finalized = finalize(merged, opts, forceLabel, returnAlts, approxKm, curvy)
         if (finalized.isNotEmpty()) return finalized
 
         val pin = when {
@@ -571,14 +593,15 @@ object OfflineRouter {
         forceLabel: String?,
         wantAlts: Boolean,
         approxKm: Double,
+        curvy: Boolean = false,
     ): List<OsrmRouter.Route> {
         if (!wantAlts) {
-            val best = dedupe(routes, approxKm).minByOrNull { it.durationSec } ?: return emptyList()
+            val best = pickSingle(dedupe(routes, approxKm), curvy) ?: return emptyList()
             val tag = forceLabel
                 ?: if (opts.mode == RouteMode.FUN) "Fun" else "Fast"
             return listOf(best.withLabel(tag))
         }
-        val picked = pickPreviewRoutes(routes, approxKm, opts.mode, forceLabel)
+        val picked = pickPreviewRoutes(routes, approxKm, opts.mode, forceLabel, curvy)
         LogBus.log(
             "[route] ${picked.size} option(s): " +
                 picked.joinToString { "${it.label}/${(it.distanceM / 1000).toInt()}km/${it.durationSec.toInt()}s" },
@@ -597,6 +620,7 @@ object OfflineRouter {
         approxKm: Double,
         mode: RouteMode,
         forceLabel: String?,
+        curvy: Boolean = false,
     ): List<OsrmRouter.Route> {
         val maxTotal = if (approxKm > 100.0) 5 else 3
         val distinct = dedupe(routes, approxKm).sortedBy { it.durationSec }
@@ -604,7 +628,11 @@ object OfflineRouter {
 
         val fastRaw = distinct.first()
         val rest = distinct.filter { !sameCorridor(it, fastRaw, approxKm) }
-        val funRaw = rest.maxByOrNull { FunRoutePlanner.twistScore(it) }
+        // "Ruta con curvas" on: the curviest route within +30 % time leads the list (labelled Fun).
+        val chosen = if (curvy) RouteCurvature.pickCurviest(distinct) else null
+        val curvyLeads = chosen != null && chosen !== fastRaw
+        val funRaw = if (curvyLeads) chosen else FunRoutePlanner.pickTwistiest(rest, distinct)
+        val mode = if (curvyLeads) RouteMode.FUN else mode
         val altRaw = rest
             .filter { funRaw == null || !sameCorridor(it, funRaw, approxKm) }
             .minByOrNull { it.durationSec }
@@ -637,6 +665,10 @@ object OfflineRouter {
             .map { it.withLabel("Alt") }
         return (core + extras).take(maxTotal)
     }
+
+    /** Single route: quickest, or the curviest within +30 % time when "Ruta con curvas" is on. */
+    private fun pickSingle(routes: List<OsrmRouter.Route>, curvy: Boolean): OsrmRouter.Route? =
+        (if (curvy) RouteCurvature.pickCurviest(routes) else null) ?: routes.minByOrNull { it.durationSec }
 
     private fun sameCorridor(a: OsrmRouter.Route, b: OsrmRouter.Route, approxKm: Double): Boolean {
         // Distinct if either distance or time differs meaningfully.
