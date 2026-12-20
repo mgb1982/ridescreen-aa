@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Маршруты</string>
+    <string name="rt_clear_dest">Убрать пункт назначения</string>
+    <string name="rt_options">Параметры маршрута</string>
+    <string name="rt_options_next">Применяется к следующему рассчитанному маршруту</string>
+    <string name="rt_opt_fun">Интересный маршрут (больше поворотов)</string>
+    <string name="rt_opt_tolls">Избегать платных дорог</string>
+    <string name="rt_opt_highways">Избегать автомагистралей</string>
+    <string name="rt_opt_weather">Погода на маршруте</string>
+    <string name="rt_wx_title">Погода на маршруте</string>
+    <string name="rt_wx_loading">Проверка погоды…</string>
+    <string name="rt_wx_none">Сейчас погода недоступна</string>
+    <string name="rt_wx_dry">Дождь на маршруте не ожидается</string>
+    <string name="rt_wx_dry_partial">В точках с данными дождь не ожидается</string>
+    <string name="rt_wx_rain">Дождь около %1$s, возле %2$d км (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Дождь сразу после старта (%1$d %%)</string>
+    <string name="rt_wx_start">Старт</string>
+    <string name="rt_wx_dest">Пункт назначения</string>
+    <string name="rt_wx_km">%1$d км</string>
+    <string name="rt_wx_no_data">Нет данных</string>
+    <string name="rt_my_routes">Мои маршруты</string>
+    <string name="rt_my_routes_sub">Сохранённые GPX-маршруты для следования, с голосовыми подсказками</string>
+    <string name="rt_planner">Планировщик маршрутов</string>
+    <string name="rt_planner_sub">Быстрый, интересный или круговой</string>
+    <string name="rt_plan_fast">Быстрый</string>
+    <string name="rt_plan_fun">Интересный</string>
+    <string name="rt_plan_circuit">Круговой</string>
+    <string name="rt_import">Импорт GPX</string>
+    <string name="rt_import_sub">Добавить GPX-маршрут в Мои маршруты</string>
+    <string name="rt_lights_sub">Где вы останавливаетесь чаще всего и как долго ждёте</string>
+    <string name="rt_pax_sub">Взять пункт назначения вашего пассажира</string>
+    <string name="rt_connect_mode">Что Connect показывает на приборной панели</string>
+    <string name="rt_connect_mode_locked">Нельзя изменить во время подключения или проецирования</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Percorsi</string>
+    <string name="rt_clear_dest">Rimuovi destinazione</string>
+    <string name="rt_options">Opzioni del percorso</string>
+    <string name="rt_options_next">Si applica al prossimo percorso che calcoli</string>
+    <string name="rt_opt_fun">Percorso divertente (più curve)</string>
+    <string name="rt_opt_tolls">Evita i pedaggi</string>
+    <string name="rt_opt_highways">Evita le autostrade</string>
+    <string name="rt_opt_weather">Meteo sul percorso</string>
+    <string name="rt_wx_title">Il meteo sul percorso</string>
+    <string name="rt_wx_loading">Controllo del meteo…</string>
+    <string name="rt_wx_none">Il meteo non è disponibile al momento</string>
+    <string name="rt_wx_dry">Nessuna pioggia prevista sul percorso</string>
+    <string name="rt_wx_dry_partial">Nessuna pioggia prevista nei punti con dati</string>
+    <string name="rt_wx_rain">Pioggia verso le %1$s, vicino al km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Pioggia già alla partenza (%1$d %%)</string>
+    <string name="rt_wx_start">Partenza</string>
+    <string name="rt_wx_dest">Destinazione</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Nessun dato</string>
+    <string name="rt_my_routes">I miei percorsi</string>
+    <string name="rt_my_routes_sub">Percorsi GPX salvati da seguire, con guida vocale</string>
+    <string name="rt_planner">Pianificatore di percorsi</string>
+    <string name="rt_planner_sub">Veloce, divertente o giro ad anello</string>
+    <string name="rt_plan_fast">Veloce</string>
+    <string name="rt_plan_fun">Divertente</string>
+    <string name="rt_plan_circuit">Ad anello</string>
+    <string name="rt_import">Importa GPX</string>
+    <string name="rt_import_sub">Aggiungi un percorso GPX a I miei percorsi</string>
+    <string name="rt_lights_sub">Dove ti fermi di più e quanto aspetti</string>
+    <string name="rt_pax_sub">Prendi la destinazione del tuo passeggero</string>
+    <string name="rt_connect_mode">Cosa mostra Connect sul cruscotto</string>
+    <string name="rt_connect_mode_locked">Non modificabile durante la connessione o la proiezione</string>
+</resources>

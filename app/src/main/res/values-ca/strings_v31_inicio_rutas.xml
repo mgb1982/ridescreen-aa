@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Rutes</string>
+    <string name="rt_clear_dest">Treu la destinació</string>
+    <string name="rt_options">Opcions de ruta</string>
+    <string name="rt_options_next">S\'aplica a la propera ruta que calculis</string>
+    <string name="rt_opt_fun">Ruta divertida (més corbes)</string>
+    <string name="rt_opt_tolls">Evita els peatges</string>
+    <string name="rt_opt_highways">Evita les autopistes</string>
+    <string name="rt_opt_weather">El temps a la ruta</string>
+    <string name="rt_wx_title">El temps a la ruta</string>
+    <string name="rt_wx_loading">Consultant el temps…</string>
+    <string name="rt_wx_none">El temps no està disponible ara</string>
+    <string name="rt_wx_dry">No es preveu pluja a la ruta</string>
+    <string name="rt_wx_dry_partial">No es preveu pluja als punts amb dades</string>
+    <string name="rt_wx_rain">Pluja cap a les %1$s, prop del km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Pluja just en sortir (%1$d %%)</string>
+    <string name="rt_wx_start">Sortida</string>
+    <string name="rt_wx_dest">Destinació</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Sense dades</string>
+    <string name="rt_my_routes">Les meves rutes</string>
+    <string name="rt_my_routes_sub">Rutes GPX desades per seguir, amb guia per veu</string>
+    <string name="rt_planner">Planificador de rutes</string>
+    <string name="rt_planner_sub">Ràpida, divertida o circuit</string>
+    <string name="rt_plan_fast">Ràpida</string>
+    <string name="rt_plan_fun">Divertida</string>
+    <string name="rt_plan_circuit">Circuit</string>
+    <string name="rt_import">Importa GPX</string>
+    <string name="rt_import_sub">Afegeix una ruta GPX a Les meves rutes</string>
+    <string name="rt_lights_sub">On parues més i quant esperes</string>
+    <string name="rt_pax_sub">Pren la destinació del teu passatger</string>
+    <string name="rt_connect_mode">Què mostra Connect al quadre</string>
+    <string name="rt_connect_mode_locked">No es pot canviar mentre es connecta o es projecta</string>
+</resources>

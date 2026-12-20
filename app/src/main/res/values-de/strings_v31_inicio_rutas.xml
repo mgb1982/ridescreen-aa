@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Routen</string>
+    <string name="rt_clear_dest">Ziel entfernen</string>
+    <string name="rt_options">Routenoptionen</string>
+    <string name="rt_options_next">Gilt für die nächste Route, die du berechnest</string>
+    <string name="rt_opt_fun">Kurvenreiche Route (mehr Kurven)</string>
+    <string name="rt_opt_tolls">Mautstraßen vermeiden</string>
+    <string name="rt_opt_highways">Autobahnen vermeiden</string>
+    <string name="rt_opt_weather">Wetter auf der Route</string>
+    <string name="rt_wx_title">Das Wetter auf der Route</string>
+    <string name="rt_wx_loading">Wetter wird abgerufen…</string>
+    <string name="rt_wx_none">Das Wetter ist gerade nicht verfügbar</string>
+    <string name="rt_wx_dry">Kein Regen auf der Route erwartet</string>
+    <string name="rt_wx_dry_partial">Kein Regen an den Punkten mit Daten erwartet</string>
+    <string name="rt_wx_rain">Regen gegen %1$s, bei km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Regen gleich am Start (%1$d %%)</string>
+    <string name="rt_wx_start">Start</string>
+    <string name="rt_wx_dest">Ziel</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Keine Daten</string>
+    <string name="rt_my_routes">Meine Routen</string>
+    <string name="rt_my_routes_sub">Gespeicherte GPX-Routen zum Nachfahren, mit Sprachführung</string>
+    <string name="rt_planner">Routenplaner</string>
+    <string name="rt_planner_sub">Schnell, kurvig oder Rundtour</string>
+    <string name="rt_plan_fast">Schnell</string>
+    <string name="rt_plan_fun">Kurvig</string>
+    <string name="rt_plan_circuit">Rundtour</string>
+    <string name="rt_import">GPX importieren</string>
+    <string name="rt_import_sub">Eine GPX-Route zu Meine Routen hinzufügen</string>
+    <string name="rt_lights_sub">Wo du am meisten stehst und wie lange du wartest</string>
+    <string name="rt_pax_sub">Das Ziel deines Sozius übernehmen</string>
+    <string name="rt_connect_mode">Was Connect im Cockpit anzeigt</string>
+    <string name="rt_connect_mode_locked">Während der Verbindung oder Projektion nicht änderbar</string>
+</resources>

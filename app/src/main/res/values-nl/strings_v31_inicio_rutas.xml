@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Routes</string>
+    <string name="rt_clear_dest">Bestemming verwijderen</string>
+    <string name="rt_options">Route-opties</string>
+    <string name="rt_options_next">Geldt voor de volgende route die je berekent</string>
+    <string name="rt_opt_fun">Leuke route (meer bochten)</string>
+    <string name="rt_opt_tolls">Tolwegen vermijden</string>
+    <string name="rt_opt_highways">Snelwegen vermijden</string>
+    <string name="rt_opt_weather">Weer op de route</string>
+    <string name="rt_wx_title">Het weer op de route</string>
+    <string name="rt_wx_loading">Weer ophalen…</string>
+    <string name="rt_wx_none">Het weer is nu niet beschikbaar</string>
+    <string name="rt_wx_dry">Geen regen verwacht op de route</string>
+    <string name="rt_wx_dry_partial">Geen regen verwacht op de punten met gegevens</string>
+    <string name="rt_wx_rain">Regen rond %1$s, bij km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Regen meteen bij vertrek (%1$d %%)</string>
+    <string name="rt_wx_start">Start</string>
+    <string name="rt_wx_dest">Bestemming</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Geen gegevens</string>
+    <string name="rt_my_routes">Mijn routes</string>
+    <string name="rt_my_routes_sub">Opgeslagen GPX-routes om te volgen, met gesproken navigatie</string>
+    <string name="rt_planner">Routeplanner</string>
+    <string name="rt_planner_sub">Snel, leuk of rondrit</string>
+    <string name="rt_plan_fast">Snel</string>
+    <string name="rt_plan_fun">Leuk</string>
+    <string name="rt_plan_circuit">Rondrit</string>
+    <string name="rt_import">GPX importeren</string>
+    <string name="rt_import_sub">Voeg een GPX-route toe aan Mijn routes</string>
+    <string name="rt_lights_sub">Waar je het meest stilstaat en hoe lang je wacht</string>
+    <string name="rt_pax_sub">Neem de bestemming van je duo over</string>
+    <string name="rt_connect_mode">Wat Connect op het dashboard toont</string>
+    <string name="rt_connect_mode_locked">Kan niet worden gewijzigd tijdens verbinden of projecteren</string>
+</resources>

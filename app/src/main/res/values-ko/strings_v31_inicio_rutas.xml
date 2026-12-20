@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">경로</string>
+    <string name="rt_clear_dest">목적지 삭제</string>
+    <string name="rt_options">경로 옵션</string>
+    <string name="rt_options_next">다음에 계산하는 경로에 적용됩니다</string>
+    <string name="rt_opt_fun">재미있는 경로 (커브 많음)</string>
+    <string name="rt_opt_tolls">유료 도로 피하기</string>
+    <string name="rt_opt_highways">고속도로 피하기</string>
+    <string name="rt_opt_weather">경로의 날씨</string>
+    <string name="rt_wx_title">경로의 날씨</string>
+    <string name="rt_wx_loading">날씨 확인 중…</string>
+    <string name="rt_wx_none">지금은 날씨를 확인할 수 없습니다</string>
+    <string name="rt_wx_dry">경로에 비 예보 없음</string>
+    <string name="rt_wx_dry_partial">데이터가 있는 지점에는 비 예보 없음</string>
+    <string name="rt_wx_rain">%1$s경 비, %2$d km 부근 (%3$d %%)</string>
+    <string name="rt_wx_rain_start">출발하자마자 비 (%1$d %%)</string>
+    <string name="rt_wx_start">출발</string>
+    <string name="rt_wx_dest">목적지</string>
+    <string name="rt_wx_km">%1$d km</string>
+    <string name="rt_wx_no_data">데이터 없음</string>
+    <string name="rt_my_routes">내 경로</string>
+    <string name="rt_my_routes_sub">따라갈 수 있도록 저장된 GPX 경로, 음성 안내 지원</string>
+    <string name="rt_planner">경로 플래너</string>
+    <string name="rt_planner_sub">빠른 경로, 재미있는 경로 또는 순환 코스</string>
+    <string name="rt_plan_fast">빠른 경로</string>
+    <string name="rt_plan_fun">재미있는 경로</string>
+    <string name="rt_plan_circuit">순환 코스</string>
+    <string name="rt_import">GPX 가져오기</string>
+    <string name="rt_import_sub">내 경로에 GPX 경로 추가</string>
+    <string name="rt_lights_sub">가장 많이 멈추는 곳과 대기 시간</string>
+    <string name="rt_pax_sub">동승자의 목적지 가져오기</string>
+    <string name="rt_connect_mode">Connect가 계기판에 표시하는 내용</string>
+    <string name="rt_connect_mode_locked">연결 또는 투사 중에는 변경할 수 없습니다</string>
+</resources>

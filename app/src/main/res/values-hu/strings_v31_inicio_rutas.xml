@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Útvonalak</string>
+    <string name="rt_clear_dest">Úti cél törlése</string>
+    <string name="rt_options">Útvonalbeállítások</string>
+    <string name="rt_options_next">A következő kiszámított útvonalra vonatkozik</string>
+    <string name="rt_opt_fun">Élvezetes útvonal (több kanyar)</string>
+    <string name="rt_opt_tolls">Fizetős utak elkerülése</string>
+    <string name="rt_opt_highways">Autópályák elkerülése</string>
+    <string name="rt_opt_weather">Időjárás az útvonalon</string>
+    <string name="rt_wx_title">Az időjárás az útvonalon</string>
+    <string name="rt_wx_loading">Időjárás lekérdezése…</string>
+    <string name="rt_wx_none">Az időjárás jelenleg nem érhető el</string>
+    <string name="rt_wx_dry">Nem várható eső az útvonalon</string>
+    <string name="rt_wx_dry_partial">Nem várható eső az adatokkal rendelkező pontokon</string>
+    <string name="rt_wx_rain">Eső %1$s körül, a(z) %2$d. km közelében (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Eső már az indulásnál (%1$d %%)</string>
+    <string name="rt_wx_start">Indulás</string>
+    <string name="rt_wx_dest">Úti cél</string>
+    <string name="rt_wx_km">%1$d. km</string>
+    <string name="rt_wx_no_data">Nincs adat</string>
+    <string name="rt_my_routes">Saját útvonalaim</string>
+    <string name="rt_my_routes_sub">Mentett GPX-útvonalak követéshez, hangos navigációval</string>
+    <string name="rt_planner">Útvonaltervező</string>
+    <string name="rt_planner_sub">Gyors, élvezetes vagy körút</string>
+    <string name="rt_plan_fast">Gyors</string>
+    <string name="rt_plan_fun">Élvezetes</string>
+    <string name="rt_plan_circuit">Körút</string>
+    <string name="rt_import">GPX importálása</string>
+    <string name="rt_import_sub">GPX-útvonal hozzáadása a Saját útvonalaimhoz</string>
+    <string name="rt_lights_sub">Hol állsz meg a legtöbbet, és mennyit vársz</string>
+    <string name="rt_pax_sub">Az utasod úti céljának átvétele</string>
+    <string name="rt_connect_mode">Mit mutat a Connect a műszerfalon</string>
+    <string name="rt_connect_mode_locked">Csatlakozás vagy vetítés közben nem módosítható</string>
+</resources>
