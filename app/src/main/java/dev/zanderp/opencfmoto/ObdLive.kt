@@ -3,11 +3,18 @@
 package dev.zanderp.opencfmoto
 
 import android.annotation.SuppressLint
+import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothManager
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 
 /**
@@ -71,7 +78,59 @@ object ObdLive {
     /** Set by AndroidAutoService while the bike's link is lost but Android Auto is not parked yet (grace). */
     @Volatile var linkLost = false
 
+    /** Failed links in a row to the saved address (adapter no longer paired); reset by any good link. */
+    @Volatile private var unpairedFailures = 0
+    /** The rider was already told to pair the adapter again; once per streak of failures. */
+    @Volatile private var repairWarned = false
+    private var bondRx: BroadcastReceiver? = null
+
     private fun log(s: String) = LogBus.log("[OBD] $s")
+
+    private fun warnRepair(ctx: Context) {
+        repairWarned = true
+        log("live reader: asking the rider to pair the adapter again")
+        Handler(Looper.getMainLooper()).post {
+            runCatching { Toast.makeText(ctx.applicationContext, R.string.obd_adapter_repair, Toast.LENGTH_LONG).show() }
+        }
+    }
+
+    /** Logs bond changes (state and Android's reason) of the saved adapter only, never its address. */
+    private fun watchBond(app: Context) {
+        if (bondRx != null) return
+        val rx = object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) {
+                try {
+                    val dev: BluetoothDevice = deviceFrom(i) ?: return
+                    val saved = ObdAdapterStore.address(c) ?: return
+                    if (!dev.address.equals(saved, ignoreCase = true)) return
+                    val now = i.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1)
+                    val before = i.getIntExtra(BluetoothDevice.EXTRA_PREVIOUS_BOND_STATE, -1)
+                    // EXTRA_REASON is hidden API: read by its string value, -1 when the broadcast has none.
+                    val reason = i.getIntExtra("android.bluetooth.device.extra.REASON", -1)
+                    log(ObdAdapterPolicy.bondLine(before, now, reason))
+                } catch (_: SecurityException) {} catch (_: Exception) {}
+            }
+        }
+        try {
+            ContextCompat.registerReceiver(app, rx, IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED)
+            bondRx = rx
+        } catch (_: Exception) {}
+    }
+
+    private fun deviceFrom(intent: Intent): BluetoothDevice? =
+        if (Build.VERSION.SDK_INT >= 33) {
+            intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
+        }
+
+    private fun unwatchBond() {
+        val rx = bondRx ?: return
+        bondRx = null
+        val c = appCtx ?: return
+        runCatching { c.unregisterReceiver(rx) }
+    }
 
     /** True / false while a reading under 5 s old has an RPM; null when there is no live reading. */
     fun engineRunning(): Boolean? {
@@ -101,6 +160,9 @@ object ObdLive {
         }
         stopFlag = false
         appCtx = app
+        unpairedFailures = 0
+        repairWarned = false
+        watchBond(app)
         throttleCap = AppSettings.throttleCap(app)
         throttleCapSaved = throttleCap
         throttleCapSavedAt = SystemClock.elapsedRealtime()
@@ -117,6 +179,7 @@ object ObdLive {
     fun stop(wait: Boolean = false) {
         val t = worker ?: return
         stopFlag = true
+        unwatchBond()
         t.interrupt()
         if (wait) runCatching { t.join(3_000) }
         worker = null
@@ -225,10 +288,37 @@ object ObdLive {
     private fun session(ctx: Context, adapterName: String): Boolean {
         val bt = ctx.getSystemService(BluetoothManager::class.java)?.adapter
         if (bt == null || !bt.isEnabled) return false
-        val dev = runCatching { bt.bondedDevices.firstOrNull { runCatching { it.name }.getOrNull() == adapterName } }.getOrNull()
-        if (dev == null) { log("live reader: '$adapterName' is not paired any more"); return false }
+        val paired = runCatching { bt.bondedDevices.firstOrNull { runCatching { it.name }.getOrNull() == adapterName } }.getOrNull()
+        val saved = runCatching { ObdAdapterStore.addressFor(ctx, adapterName) }.getOrNull()
+        val pick = ObdAdapterPolicy.pick(paired != null, saved)
+        // 3.1 · Android may erase the pairing of a clone adapter (Vlink on Android 17): then the saved address is tried without a bond.
+        val dev: BluetoothDevice = when (pick) {
+            ObdAdapterPolicy.Pick.PAIRED_BY_NAME -> paired!!
+            ObdAdapterPolicy.Pick.SAVED_ADDRESS ->
+                runCatching { bt.getRemoteDevice(saved!!) }.getOrNull()
+                    ?.also { log("live reader: '$adapterName' is not paired any more · trying the saved adapter") }
+            ObdAdapterPolicy.Pick.NONE -> null
+        } ?: run {
+            log("live reader: '$adapterName' is not paired any more")
+            if (ObdAdapterPolicy.shouldWarn(ObdAdapterPolicy.Pick.NONE, 0, repairWarned)) warnRepair(ctx)
+            return false
+        }
+        val bonded = pick == ObdAdapterPolicy.Pick.PAIRED_BY_NAME || runCatching { dev.bondState == BluetoothDevice.BOND_BONDED }.getOrDefault(false)
         runCatching { bt.cancelDiscovery() }
-        val socket = ObdProbe.connect(dev) ?: return false
+        val link = runCatching { ObdProbe.connectLink(dev, bonded, runCatching { ObdAdapterStore.link(ctx) }.getOrNull()) }.getOrNull()
+        if (link == null) {
+            if (pick == ObdAdapterPolicy.Pick.SAVED_ADDRESS) {
+                unpairedFailures++
+                if (ObdAdapterPolicy.shouldWarn(pick, unpairedFailures, repairWarned)) warnRepair(ctx)
+            }
+            return false
+        }
+        val socket = link.first
+        unpairedFailures = 0
+        repairWarned = false
+        try {
+            if (ObdAdapterStore.save(ctx, adapterName, dev.address, link.second)) log("saved adapter")
+        } catch (_: SecurityException) {} catch (_: Exception) {}
         val stats = ObdExtras.Stats()   // every PID read on this connection, for the closing "ranges" line
         try {
             val elm = ObdProbe.Elm(socket.inputStream, socket.outputStream)

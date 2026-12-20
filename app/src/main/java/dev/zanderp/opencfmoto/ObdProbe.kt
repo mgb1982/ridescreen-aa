@@ -136,24 +136,31 @@ object ObdProbe {
     /** Adapter address → the kind of RFCOMM link it last accepted (kept while the app lives). */
     private val workedWith = java.util.concurrent.ConcurrentHashMap<String, String>()
 
-    internal fun connect(device: BluetoothDevice): BluetoothSocket? {
-        val attempts: List<Pair<String, () -> BluetoothSocket>> = listOf(
-            "secure" to { device.createRfcommSocketToServiceRecord(SPP) },
-            "insecure" to { device.createInsecureRfcommSocketToServiceRecord(SPP) },
+    internal fun connect(device: BluetoothDevice): BluetoothSocket? = connectLink(device)?.first
+
+    /**
+     * Opens the link and also says which kind worked. [bonded] false = Android no longer has the
+     * adapter paired (3.1): only the links that need no bond are tried. [preferred] is the kind that
+     * worked in an earlier run (stored by [ObdAdapterStore]); without it the one remembered while the app lives.
+     */
+    internal fun connectLink(device: BluetoothDevice, bonded: Boolean = true, preferred: String? = null): Pair<BluetoothSocket, String>? {
+        val attempts: Map<String, () -> BluetoothSocket> = mapOf(
+            ObdAdapterPolicy.LINK_SECURE to { device.createRfcommSocketToServiceRecord(SPP) },
+            ObdAdapterPolicy.LINK_INSECURE to { device.createInsecureRfcommSocketToServiceRecord(SPP) },
             // Some cheap clones only answer on channel 1 without an SDP record.
-            "channel 1" to { device.javaClass.getMethod("createRfcommSocket", Int::class.javaPrimitiveType).invoke(device, 1) as BluetoothSocket },
+            ObdAdapterPolicy.LINK_CHANNEL_1 to { device.javaClass.getMethod("createRfcommSocket", Int::class.javaPrimitiveType).invoke(device, 1) as BluetoothSocket },
         )
         // The way that worked last time for this adapter goes first: an adapter that only takes the
         // insecure link cost seven seconds on every connection trying the secure one before.
         val address = runCatching { device.address }.getOrNull()
-        val last = address?.let { workedWith[it] }
-        val ordered = attempts.sortedBy { if (it.first == last) 0 else 1 }
-        for ((how, make) in ordered) {
+        val last = address?.let { workedWith[it] } ?: preferred
+        for (how in ObdAdapterPolicy.linkOrder(last, bonded)) {
+            val make = attempts[how] ?: continue
             val s = runCatching { make() }.getOrNull() ?: continue
             try {
                 s.connect(); log("RFCOMM link ($how)")
                 if (address != null) workedWith[address] = how
-                return s
+                return s to how
             }
             catch (e: Exception) { log("RFCOMM $how failed: ${e.message}"); runCatching { s.close() } }
         }
