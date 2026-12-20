@@ -2096,6 +2096,28 @@
         "android",
         "ios"
       ]
+    },
+    {
+      "id": "digital-88-v11",
+      "version": 3,
+      "name": {
+        "es": "Digital 88 V11",
+        "en": "Digital 88 V11"
+      },
+      "description": {
+        "es": "De Luis Gil: el cuadro digital ámbar de los 80 con cifras en cursiva estrecha y los ochos apagados detrás; barras para la velocidad y las revoluciones, temperatura, voltaje, hora, trayecto, media, máxima y batería del móvil. De día, panel crema.",
+        "en": "By Luis Gil: the amber 1980s digital cluster with narrow italic figures and unlit eights behind them; bar graphs for speed and revs, coolant, volts, clock, trip, average, maximum and phone battery. By day, a cream panel."
+      },
+      "author": "Luis Gil",
+      "file": "digital-88-v11.rsdash",
+      "size": 5057656,
+      "sha256": "e39aca77954dd76c33cdac3ab35421669096f02280022354ff1854dcf480b5d0",
+      "preview": "digital-88-v11-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
     }
   ]
 }

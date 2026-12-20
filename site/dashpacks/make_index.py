@@ -225,6 +225,9 @@ SEED = {
     "rider-garage-reference": {
         "es": "De Pol: piloto y moto en un garaje de neón, con reloj de velocidad verde, media, máxima, altitud, rumbo y trayecto del móvil; funciona sin OBD.",
         "platforms": ["android", "ios"]},
+    "digital-88-v11": {
+        "es": "De Luis Gil: el cuadro digital ámbar de los 80 con cifras en cursiva estrecha y los ochos apagados detrás; barras para la velocidad y las revoluciones, temperatura, voltaje, hora, trayecto, media, máxima y batería del móvil. De día, panel crema.",
+        "platforms": ["android", "ios"]},
     "decimo-carretera": {
         "es": "De Luis Gil: un décimo de lotería en el que la velocidad es el número, con sus cinco cifras (00087), y las revoluciones son la serie; temperatura, voltaje, trayecto, media, máxima y batería del móvil. De día y de noche.",
         "platforms": ["android", "ios"]},
