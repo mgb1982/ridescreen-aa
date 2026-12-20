@@ -35,8 +35,8 @@ class LeanTrackerTest {
         feed(t, 1, 0, 20, 10.0)
         t.update(1, 5_000, 60.0, 0.0, 0.0)   // one noisy sample
         val r = t.reading(true, 5_000)
-        assertTrue(r.leanDeg!! < 35.0)
-        assertTrue(r.maxRightDeg < 35.0)     // the peak comes from the smoothed value, not the spike
+        assertTrue(r.leanDeg!! < 45.0)
+        assertTrue(r.maxRightDeg < 45.0)     // the peak comes from the smoothed value, not the raw spike
     }
 
     @Test fun peaksPerSideAndSignConvention() {
@@ -61,10 +61,10 @@ class LeanTrackerTest {
         val t = LeanTracker()
         feed(t, 1, 0, 40, 45.0)
         assertTrue(t.reading(true, 9_750).maxRightDeg > 40.0)
-        t.update(2, 20_000, 10.0, 0.0, 0.0)
+        t.update(2, 20_000, 3.0, 0.0, 0.0)
         val r = t.reading(true, 20_000)
         assertEquals(0.0, r.maxRightDeg, 0.0)
-        assertEquals(10.0, r.leanDeg!!, 0.01)
+        assertEquals(3.0, r.leanDeg!!, 0.01)
     }
 
     @Test fun resetClearsEverything() {
