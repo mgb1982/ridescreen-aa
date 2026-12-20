@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Part of RideScreen AA (fork of OpenCfMoto). Free software under the GNU AGPL v3 or later.
+package dev.zanderp.opencfmoto
+
+import android.Manifest
+import android.app.Activity
+import android.content.Context
+import android.content.pm.PackageManager
+import android.location.LocationManager
+import android.widget.Toast
+import androidx.core.content.ContextCompat
+
+/**
+ * What happens to a destination typed or picked on the phone (moved out of MainActivity so the Routes tab and any
+ * other screen share it):
+ *  1) our own map is on the bike: the places found are chosen on the phone and the one picked goes to the dash map;
+ *  2) Android Auto is live: resolve the place, then hand it to Google Maps / Waze;
+ *  3) nothing projected: open the Map hub with the search.
+ */
+object DestinationFlow {
+    /** [onAccepted] runs when the text was taken (so the caller can clear its field). */
+    fun go(activity: Activity, dest: String, onAccepted: () -> Unit = {}) {
+        val text = dest.trim()
+        if (text.isEmpty()) {
+            Toast.makeText(activity, R.string.main_type_place, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val aaLive = AaVideoBridge.pipeline != null
+        val ourMapOnBike = GpxSession.active && DashRemote.isAvailable
+        if (ourMapOnBike) {
+            onAccepted()
+            DashDestination.pick(activity, text) { GpxActivity.startSearch(activity, text) }
+            return
+        }
+        if (aaLive && !GpxSession.active) {
+            onAccepted()
+            NavApps.ensureChosen(activity) { sendToAndroidAuto(activity, text) }
+            return
+        }
+        // Stale DashRemote with no map session: ignore and fall through.
+        if (!aaLive && DashRemote.submit(text)) {
+            onAccepted()
+            Toast.makeText(activity, activity.getString(R.string.main_searching_dash, text), Toast.LENGTH_SHORT).show()
+            return
+        }
+        GpxActivity.startSearch(activity, text)
+    }
+
+    /** Look up [dest] (location-biased when possible), then fire the navigation app with lat/lng. */
+    fun sendToAndroidAuto(activity: Activity, dest: String) {
+        Toast.makeText(activity, activity.getString(R.string.main_sent_aa, dest), Toast.LENGTH_SHORT).show()
+        LogBus.log("[search] AA: looking up \"$dest\"…")
+        val near = lastKnownLatLon(activity)
+        NominatimSearch.searchAsync(
+            query = dest, nearLat = near?.first, nearLon = near?.second,
+            onResult = { places ->
+                activity.runOnUiThread {
+                    val best = places.firstOrNull()
+                    if (best != null) {
+                        val place = best.name.ifBlank { dest }
+                        LogBus.log("[search] AA: resolved → $place (${best.lat},${best.lon})")
+                        if (!NavLauncher.navigate(activity, place, LogBus::log)) {
+                            NavLauncher.navigateLatLon(activity, best.lat, best.lon, place, LogBus::log)
+                        }
+                    } else {
+                        LogBus.log("[search] AA: no geocode hit — free-text navigate \"$dest\"")
+                        NavLauncher.navigate(activity, dest, LogBus::log)
+                    }
+                }
+            },
+            onError = { err ->
+                activity.runOnUiThread {
+                    LogBus.log("[search] AA: geocode failed ($err) — free-text navigate \"$dest\"")
+                    NavLauncher.navigate(activity, dest, LogBus::log)
+                }
+            },
+        )
+    }
+
+    fun lastKnownLatLon(ctx: Context): Pair<Double, Double>? = try {
+        val fine = ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        val coarse = ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        if (!fine && !coarse) null else {
+            val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            val loc = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER) ?: lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
+            if (loc != null) loc.latitude to loc.longitude else null
+        }
+    } catch (_: Exception) { null }
+}

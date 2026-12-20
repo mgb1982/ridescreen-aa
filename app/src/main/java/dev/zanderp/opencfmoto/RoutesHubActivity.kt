@@ -1,0 +1,481 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Part of RideScreen AA (fork of OpenCfMoto). Free software under the GNU AGPL v3 or later.
+package dev.zanderp.opencfmoto
+
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.InputType
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.ViewCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/**
+ * "Routes" tab (3.1), after the iPhone app's: the destination card (search, home / work / recents, or the destination
+ * in use with its length, the weather on the way and the route options) and simple entry cards to what the app has.
+ * The destination logic is [DestinationFlow] and [QuickDestinations], shared with Home.
+ */
+class RoutesHubActivity : AppCompatActivity() {
+    private lateinit var content: LinearLayout
+    private val ui = Handler(Looper.getMainLooper())
+
+    /** Key of what the destination card shows now; the card is only rebuilt when it changes. */
+    private var shown = ""
+    private var weatherKey = -1
+    private var weatherState: WeatherState = WeatherState.Off
+    private var weatherBox: LinearLayout? = null
+    private var searchField: EditText? = null
+    private var focusSearch = false
+
+    private sealed class WeatherState {
+        object Off : WeatherState()
+        object Loading : WeatherState()
+        object Unavailable : WeatherState()
+        class Ready(val points: List<RouteWeatherLogic.Point>) : WeatherState()
+    }
+
+    private val ticker = object : Runnable {
+        override fun run() {
+            renderDestination()
+            ui.postDelayed(this, 2_000L)
+        }
+    }
+    private lateinit var destBox: LinearLayout
+    private lateinit var entriesBox: LinearLayout
+
+    private var onContactPicked: ((ArrivalNotice.Contact) -> Unit)? = null
+    private val calendarPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { shown = ""; renderDestination() }
+    private val smsPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (!ok) Toast.makeText(this, R.string.arrive_no_sms, Toast.LENGTH_LONG).show()
+    }
+    private val contactPick = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+        val uri = res.data?.data ?: return@registerForActivityResult
+        try {
+            contentResolver.query(uri, arrayOf(android.provider.ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER), null, null, null)?.use { c ->
+                if (c.moveToFirst() && !c.getString(1).isNullOrBlank()) {
+                    onContactPicked?.invoke(ArrivalNotice.Contact(c.getString(0).orEmpty(), c.getString(1)))
+                    if (CrashDetector.smsSupported && !CrashDetector.canSms(this)) {
+                        try { smsPerm.launch(android.Manifest.permission.SEND_SMS) } catch (_: Exception) {}
+                    }
+                }
+            }
+        } catch (_: Exception) { Toast.makeText(this, R.string.open_failed, Toast.LENGTH_SHORT).show() }
+        onContactPicked = null
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(RideColors.of(this@RoutesHubActivity, R.color.bg))
+        }
+        val scroll = ScrollView(this).apply { isVerticalScrollBarEnabled = false }
+        content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(18), dp(20), dp(28))
+        }
+        scroll.addView(content)
+        root.addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(LayoutInflater.from(this).inflate(R.layout.include_bottom_nav, root, false))
+        setContentView(root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val b = insets.getInsets(SafeInsets.BARS)
+            v.setPadding(b.left, b.top, b.right, b.bottom)
+            insets
+        }
+        BottomNav.bind(this, NavTab.ROUTES)
+        content.addView(TextView(this).apply {
+            setText(R.string.tab_routes)
+            textSize = 30f
+            setTextColor(color(R.color.text_primary))
+            typeface = ResourcesCompat.getFont(this@RoutesHubActivity, R.font.archivo_black)
+            setPadding(0, 0, 0, dp(12))
+        })
+        destBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        entriesBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        content.addView(destBox, matchWrap(bottom = 10))
+        content.addView(entriesBox)
+        focusSearch = intent?.getBooleanExtra(EXTRA_FOCUS_SEARCH, false) == true
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_FOCUS_SEARCH, false)) { focusSearch = true; shown = ""; renderDestination() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        shown = ""
+        renderEntries()
+        ui.removeCallbacks(ticker)
+        ui.post(ticker)
+    }
+
+    override fun onPause() {
+        ui.removeCallbacks(ticker)
+        super.onPause()
+    }
+
+    // ── destination card ─────────────────────────────────────────────────────────────────────────
+
+    private fun activeDestination(): MapPlace? =
+        if (GpxSession.active && GpxSession.mode == GpxSession.Mode.NAV_TO) GpxSession.destination else null
+
+    private fun renderDestination() {
+        val dest = activeDestination()
+        val route = ActiveRoute.current?.takeIf { dest != null && it.name == dest.name }
+        val key = if (dest == null) "none" else "${dest.name}|${route?.revision ?: 0}|${RouteWeather.enabled(this)}"
+        if (key == shown) return
+        shown = key
+        destBox.removeAllViews()
+        weatherBox = null
+        searchField = null
+        val card = card()
+        if (dest == null) buildSearch(card) else buildActive(card, dest, route)
+        destBox.addView(card)
+        if (focusSearch) {
+            focusSearch = false
+            searchField?.let { f ->
+                f.requestFocus()
+                f.post { (getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager)?.showSoftInput(f, InputMethodManager.SHOW_IMPLICIT) }
+            }
+        }
+    }
+
+    private fun buildSearch(card: LinearLayout) {
+        val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        val field = EditText(this).apply {
+            hint = getString(R.string.main_search_a_place_or_address)
+            setHintTextColor(color(R.color.text_secondary))
+            setTextColor(color(R.color.text_primary))
+            textSize = 14f
+            maxLines = 1
+            imeOptions = EditorInfo.IME_ACTION_GO
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_POSTAL_ADDRESS
+            background = round(RideColors.of(this@RoutesHubActivity, R.color.bg), 12, 0)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+        }
+        searchField = field
+        fun go() {
+            (getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager)?.hideSoftInputFromWindow(field.windowToken, 0)
+            DestinationFlow.go(this, field.text?.toString().orEmpty()) { field.setText("") }
+        }
+        field.setOnEditorActionListener { _, _, _ -> go(); true }
+        // Live suggestions on the dash while typing (only while our own map is on the bike), as Home did.
+        field.addTextChangedListener(object : android.text.TextWatcher {
+            private val run = Runnable {
+                val q = field.text?.toString()?.trim().orEmpty()
+                if (q.length >= 2 && GpxSession.active && DashRemote.isAvailable) DashRemote.submit(q)
+            }
+            override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
+            override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) { ui.removeCallbacks(run); ui.postDelayed(run, 350) }
+        })
+        row.addView(field, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        row.addView(TextView(this).apply {
+            setText(R.string.main_go)
+            gravity = Gravity.CENTER
+            textSize = 14f
+            setTextColor(color(R.color.text_primary))
+            typeface = ResourcesCompat.getFont(this@RoutesHubActivity, R.font.archivo_semibold)
+            background = round(RideColors.of(this@RoutesHubActivity, R.color.surface_high), 12, 0)
+            setOnClickListener { go() }
+        }, LinearLayout.LayoutParams(dp(56), dp(44)).apply { marginStart = dp(8) })
+        card.addView(row)
+        val chips = LinearLayout(this)
+        card.addView(android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(chips)
+        }, matchWrap(top = 8))
+        QuickDestinations.render(this, chips, navigate = { d -> DestinationFlow.go(this, d) }, askCalendar = {
+            try { calendarPerm.launch(android.Manifest.permission.READ_CALENDAR) } catch (_: Exception) {}
+        }, pickContact = { then ->
+            onContactPicked = then
+            try {
+                contactPick.launch(Intent(Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI))
+            } catch (_: Exception) { Toast.makeText(this, R.string.open_failed, Toast.LENGTH_SHORT).show() }
+        })
+    }
+
+    private fun buildActive(card: LinearLayout, dest: MapPlace, route: ActiveRoute.Snapshot?) {
+        val top = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        top.addView(TextView(this).apply {
+            text = "📍"
+            textSize = 18f
+            setPadding(0, 0, dp(10), 0)
+        })
+        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        texts.addView(label(dest.name, 14f, R.font.archivo_semibold, R.color.text_primary).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
+        route?.let {
+            texts.addView(label(
+                ActiveRoute.summaryText(it.distanceM, it.durationSec, MapPrefs.units(this) == MapUnits.IMPERIAL),
+                12f, R.font.archivo_regular, R.color.text_secondary,
+            ))
+        }
+        top.addView(texts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        top.addView(TextView(this).apply {
+            text = "✕"
+            textSize = 20f
+            gravity = Gravity.CENTER
+            setTextColor(color(R.color.text_secondary))
+            contentDescription = getString(R.string.rt_clear_dest)
+            setOnClickListener { clearDestination() }
+        }, LinearLayout.LayoutParams(dp(44), dp(44)))
+        card.addView(top)
+        if (RouteWeather.enabled(this)) {
+            val box = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                background = round(RideColors.of(this@RoutesHubActivity, R.color.surface_high), 14, 0)
+                setPadding(dp(12), dp(12), dp(12), dp(12))
+            }
+            weatherBox = box
+            card.addView(box, matchWrap(top = 8))
+            if (route == null) weatherState = WeatherState.Loading else loadWeather(route)
+            renderWeather()
+        }
+        card.addView(optionsRow(), matchWrap(top = 8))
+    }
+
+    /** The X: every live map drops the navigation; with none alive the session is simply ended. */
+    private fun clearDestination() {
+        if (!GpxNavSync.finishAll()) GpxSession.finishToFreeRide()
+        ActiveRoute.clear()
+        shown = ""
+        renderDestination()
+    }
+
+    // ── weather ──────────────────────────────────────────────────────────────────────────────────
+
+    private fun loadWeather(route: ActiveRoute.Snapshot) {
+        if (weatherKey == route.revision && weatherState !is WeatherState.Loading) return
+        weatherKey = route.revision
+        weatherState = WeatherState.Loading
+        val app = applicationContext
+        Thread({
+            val pts = RouteWeather.load(route, System.currentTimeMillis())
+            runOnUiThread {
+                if (isFinishing || isDestroyed || weatherKey != route.revision) return@runOnUiThread
+                weatherState = if (pts == null || RouteWeatherLogic.headline(pts) == null) WeatherState.Unavailable else WeatherState.Ready(pts)
+                renderWeather()
+            }
+        }, "route-weather").start()
+    }
+
+    private fun renderWeather() {
+        val box = weatherBox ?: return
+        box.removeAllViews()
+        val accent = RideColors.of(this, R.color.brand_gold)
+        box.addView(label("⛅  " + getString(R.string.rt_wx_title), 14f, R.font.archivo_semibold, 0).apply { setTextColor(accent) })
+        val clock = SimpleDateFormat("HH:mm", Locale.getDefault())
+        when (val st = weatherState) {
+            is WeatherState.Loading, is WeatherState.Off ->
+                box.addView(label(getString(R.string.rt_wx_loading), 12f, R.font.archivo_regular, R.color.text_secondary), matchWrap(top = 8))
+            is WeatherState.Unavailable ->
+                box.addView(label(getString(R.string.rt_wx_none), 12f, R.font.archivo_regular, R.color.text_secondary), matchWrap(top = 8))
+            is WeatherState.Ready -> {
+                val hl = RouteWeatherLogic.headline(st.points)
+                val rain = hl is RouteWeatherLogic.Headline.Rain
+                val text = when (hl) {
+                    is RouteWeatherLogic.Headline.Rain ->
+                        if (hl.atStart) getString(R.string.rt_wx_rain_start, hl.chancePercent)
+                        else getString(R.string.rt_wx_rain, clock.format(Date(hl.timeMs)), hl.km, hl.chancePercent)
+                    RouteWeatherLogic.Headline.DryPartial -> getString(R.string.rt_wx_dry_partial)
+                    else -> getString(R.string.rt_wx_dry)
+                }
+                box.addView(label(text, 13f, R.font.archivo_semibold, R.color.text_primary).apply { if (rain) setTextColor(accent) }, matchWrap(top = 8))
+                for (p in st.points) box.addView(pointRow(p, clock, accent), matchWrap(top = 6))
+            }
+        }
+        box.addView(label(getString(R.string.rain_source), 11f, R.font.archivo_regular, 0).apply {
+            setTextColor(accent)
+            setPadding(0, dp(8), 0, 0)
+            setOnClickListener { HelpMenu.openUrl(this@RoutesHubActivity, RouteWeather.ATTRIBUTION_URL) }
+        })
+    }
+
+    private fun pointRow(p: RouteWeatherLogic.Point, clock: SimpleDateFormat, accent: Int): View {
+        val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        val left = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        left.addView(label(clock.format(Date(p.sample.timeMs)), 12f, R.font.archivo_semibold, R.color.text_primary))
+        val place = when {
+            p.sample.isFirst -> getString(R.string.rt_wx_start)
+            p.sample.isLast -> getString(R.string.rt_wx_dest)
+            else -> getString(R.string.rt_wx_km, RouteWeatherLogic.kilometers(p.sample.alongM))
+        }
+        left.addView(label(place, 11f, R.font.archivo_regular, R.color.text_secondary))
+        row.addView(left, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        val h = p.hour
+        if (h == null) {
+            row.addView(label(getString(R.string.rt_wx_no_data), 11f, R.font.archivo_regular, R.color.text_secondary))
+        } else {
+            val rainy = RouteWeatherLogic.isRainy(h)
+            val temp = if (h.temperatureC.isNaN()) "--" else "${Math.round(h.temperatureC)} °C"
+            row.addView(label(RouteWeatherLogic.emoji(h.code) + " " + temp, 12f, R.font.archivo_semibold, R.color.text_primary))
+            val drop = "  💧 ${RouteWeatherLogic.percent(h.chance)} %" + if (h.amountMm.isFinite() && h.amountMm >= 0.1) String.format(Locale.getDefault(), " · %.1f mm", h.amountMm) else ""
+            row.addView(label(drop, 11f, R.font.archivo_regular, R.color.text_secondary).apply { if (rainy) setTextColor(accent) })
+        }
+        return row
+    }
+
+    // ── route options (the preferences the map already has) ──────────────────────────────────────
+
+    private fun optionsRow(): View {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
+        val head = label("▸  " + getString(R.string.rt_options), 13f, R.font.archivo_semibold, R.color.text_primary)
+        head.setPadding(0, dp(10), 0, dp(10))
+        head.setOnClickListener {
+            val open = body.visibility != View.VISIBLE
+            body.visibility = if (open) View.VISIBLE else View.GONE
+            head.text = (if (open) "▾  " else "▸  ") + getString(R.string.rt_options)
+        }
+        box.addView(head)
+        fun toggle(title: Int, get: () -> Boolean, set: (Boolean) -> Unit, recalc: Boolean) {
+            body.addView(com.google.android.material.materialswitch.MaterialSwitch(this).apply {
+                setText(title)
+                textSize = 14f
+                setTextColor(color(R.color.text_primary))
+                isChecked = get()
+                setOnCheckedChangeListener { _, on ->
+                    set(on)
+                    if (recalc) Toast.makeText(this@RoutesHubActivity, R.string.rt_options_next, Toast.LENGTH_SHORT).show()
+                    else { shown = ""; renderDestination() }
+                }
+            })
+        }
+        toggle(R.string.rt_opt_fun, { MapPrefs.routeMode(this) == RouteMode.FUN }, { MapPrefs.setRouteMode(this, if (it) RouteMode.FUN else RouteMode.FAST) }, true)
+        toggle(R.string.rt_opt_tolls, { MapPrefs.avoidTolls(this) }, { MapPrefs.setAvoidTolls(this, it) }, true)
+        toggle(R.string.rt_opt_highways, { MapPrefs.avoidHighways(this) }, { MapPrefs.setAvoidHighways(this, it) }, true)
+        toggle(R.string.rt_opt_weather, { RouteWeather.enabled(this) }, { RouteWeather.setEnabled(this, it) }, false)
+        box.addView(body)
+        return box
+    }
+
+    // ── entry cards ──────────────────────────────────────────────────────────────────────────────
+
+    private fun renderEntries() {
+        entriesBox.removeAllViews()
+        for (slot in HubEntries.routes(LiveShare.available && GroupRide.available)) entriesBox.addView(entry(slot.item))
+    }
+
+    private class Row(val icon: String, val title: String, val sub: String, val value: String = "", val onClick: () -> Unit)
+
+    private fun describe(item: HubItem): Row? = when (item) {
+        HubItem.ROUTES_MY -> {
+            val n = try { GpxLibrary.list(this).size } catch (_: Exception) { 0 }
+            Row("📁", getString(R.string.rt_my_routes), getString(R.string.rt_my_routes_sub), if (n > 0) n.toString() else "") { GpxActivity.start(this) }
+        }
+        HubItem.PLANNER -> Row("🧭", getString(R.string.rt_planner), getString(R.string.rt_planner_sub)) { showPlanner() }
+        HubItem.IMPORT_GPX -> Row("⬇️", getString(R.string.rt_import), getString(R.string.rt_import_sub)) {
+            startActivity(Intent(this, GpxActivity::class.java).putExtra(GpxActivity.EXTRA_ACTION, GpxActivity.ACTION_PICK))
+        }
+        HubItem.TRAFFIC_LIGHTS -> Row("🚦", getString(R.string.home_tile_tl), getString(R.string.rt_lights_sub)) { TrafficLightsActivity.start(this) }
+        HubItem.LIVE -> Row("📡", getString(R.string.home_tile_live),
+            getString(if (LiveShare.active) R.string.home_tile_live_on else R.string.live_title)) {
+            if (LiveShare.active) {
+                LiveShare.stop()
+                Toast.makeText(this, R.string.live_stopped, Toast.LENGTH_SHORT).show()
+                renderEntries()
+            } else LiveShare.begin(this)
+        }
+        HubItem.GROUP -> Row("👥", getString(R.string.grp_entry),
+            getString(if (GroupRide.active) R.string.grp_entry_on else R.string.grp_entry_sub)) { GroupRideActivity.start(this) }
+        HubItem.PASSENGER -> Row("🧑‍🤝‍🧑", HubEntries.cleanTitle(getString(R.string.pax_entry)), getString(R.string.rt_pax_sub)) { CompanionActivity.start(this) }
+        else -> null
+    }
+
+    private fun entry(item: HubItem): View {
+        val d = describe(item) ?: return View(this)
+        val card = card().apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            isClickable = true
+            setOnClickListener { d.onClick() }
+            if (item == HubItem.LIVE) setOnLongClickListener { if (LiveShare.active) { LiveShare.shareLink(this@RoutesHubActivity); true } else false }
+        }
+        card.addView(TextView(this).apply {
+            text = d.icon
+            textSize = 17f
+            gravity = Gravity.CENTER
+            background = round(RideColors.of(this@RoutesHubActivity, R.color.surface_high), 10, 0)
+        }, LinearLayout.LayoutParams(dp(34), dp(34)))
+        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        texts.addView(label(d.title, 16f, R.font.archivo_semibold, R.color.text_primary))
+        texts.addView(label(d.sub, 13f, R.font.archivo_regular, R.color.text_secondary))
+        card.addView(texts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = dp(12) })
+        if (d.value.isNotEmpty()) card.addView(label(d.value, 13f, R.font.archivo_regular, R.color.text_secondary).apply { setPadding(dp(8), 0, dp(6), 0) })
+        card.addView(label("›", 18f, R.font.archivo_semibold, R.color.text_secondary))
+        card.layoutParams = matchWrap(bottom = 10)
+        return card
+    }
+
+    /** Fast / Fun set the route mode the map uses; Round trip opens the map hub's circuit, as its own button does. */
+    private fun showPlanner() {
+        val items = arrayOf(getString(R.string.rt_plan_fast), getString(R.string.rt_plan_fun), getString(R.string.rt_plan_circuit))
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.rt_planner)
+            .setItems(items) { _, i ->
+                when (i) {
+                    0 -> { MapPrefs.setRouteMode(this, RouteMode.FAST); GpxActivity.start(this) }
+                    1 -> { MapPrefs.setRouteMode(this, RouteMode.FUN); GpxActivity.start(this) }
+                    else -> GpxActivity.startCircuit(this)
+                }
+            }
+            .show()
+    }
+
+    // ── small view helpers ───────────────────────────────────────────────────────────────────────
+
+    private fun card(): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(16), dp(14), dp(16), dp(14))
+        background = round(RideColors.of(this@RoutesHubActivity, R.color.surface), 20, RideColors.of(this@RoutesHubActivity, R.color.outline))
+    }
+
+    private fun round(fill: Int, radiusDp: Int, stroke: Int): GradientDrawable = GradientDrawable().apply {
+        setColor(fill)
+        cornerRadius = dp(radiusDp).toFloat()
+        if (stroke != 0) setStroke(dp(1), stroke)
+    }
+
+    private fun label(t: String, size: Float, font: Int, colorRes: Int) = TextView(this).apply {
+        text = t
+        textSize = size
+        if (colorRes != 0) setTextColor(color(colorRes))
+        typeface = ResourcesCompat.getFont(this@RoutesHubActivity, font)
+    }
+
+    private fun matchWrap(top: Int = 0, bottom: Int = 0) =
+        LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+            topMargin = dp(top); bottomMargin = dp(bottom)
+        }
+
+    private fun color(id: Int) = if (id == 0) Color.WHITE else RideColors.of(this, id)
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    companion object {
+        const val EXTRA_FOCUS_SEARCH = "focus_search"
+    }
+}

@@ -950,52 +950,26 @@ class MainActivity : AppCompatActivity() {
         destField?.setOnEditorActionListener { _, _, _ ->
             navigateToTyped(); true
         }
-        // Bike Search tap → focus this field + show the phone keyboard (Presentation has no IME).
+        // Bike Search tap → the Routes tab focuses its search field and shows the phone keyboard (Presentation has no IME).
         DashRemote.setTypeOnPhoneHandler {
             runOnUiThread {
-                val field = findViewById<android.widget.EditText>(R.id.et_destination)
-                    ?: return@runOnUiThread
                 try {
                     startActivity(
-                        Intent(this, MainActivity::class.java)
-                            .addFlags(
-                                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
-                                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                                    Intent.FLAG_ACTIVITY_NEW_TASK,
-                            ),
+                        Intent(this, RoutesHubActivity::class.java)
+                            .putExtra(RoutesHubActivity.EXTRA_FOCUS_SEARCH, true)
+                            .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_NO_ANIMATION),
                     )
                 } catch (_: Exception) {}
-                // Make the phone field scream "this is the bike search box".
-                field.hint = getString(R.string.main_bike_search_hint)
-                field.setText("")
-                field.setSelection(0)
-                try {
-                    field.setBackgroundColor(0x33FF9800)
-                    field.postDelayed({
-                        try { field.background = null } catch (_: Exception) {}
-                    }, 2500)
-                } catch (_: Exception) {}
-                field.requestFocus()
-                field.post {
-                    val imm = getSystemService(INPUT_METHOD_SERVICE)
-                        as? android.view.inputmethod.InputMethodManager
-                    imm?.showSoftInput(
-                        field,
-                        android.view.inputmethod.InputMethodManager.SHOW_FORCED,
-                    )
-                }
                 try {
                     @Suppress("DEPRECATION")
-                    (getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator)
-                        ?.vibrate(40)
+                    (getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator)?.vibrate(40)
                 } catch (_: Exception) {}
-                Toast.makeText(
-                    this,
-                    "Bike search open — type here. Results appear on the dash.",
-                    Toast.LENGTH_LONG,
-                ).show()
+                Toast.makeText(this, "Bike search open — type here. Results appear on the dash.", Toast.LENGTH_LONG).show()
             }
         }
+        // 3.1: the destination field moved to the Routes tab; the old row stays in the layout, hidden, so no id is lost.
+        (destField?.parent as? View)?.visibility = View.GONE
+        findViewById<View?>(R.id.quick_dest)?.let { (it.parent as? View)?.visibility = View.GONE }
         // Live suggestions on the dash while typing on the phone.
         destField?.addTextChangedListener(object : android.text.TextWatcher {
             private val debounce = android.os.Handler(android.os.Looper.getMainLooper())
@@ -1023,6 +997,7 @@ class MainActivity : AppCompatActivity() {
         // Menus: tapping the bike header opens the Garage; Help lives in Settings (first row); tabs at the bottom.
         findViewById<View>(R.id.hero_card).setOnClickListener { GarageActivity.start(this) }
         BottomNav.bind(this, NavTab.HOME)
+        findViewById<View>(R.id.btn_home_settings)?.setOnClickListener { startActivity(BottomNav.settingsIntent(this)) }
         HubHooks.stopEverything = { stopEverything() }
         findViewById<View>(R.id.btn_trips_list).setOnClickListener { TripsListActivity.start(this) }
         findViewById<View>(R.id.brand_title).setOnClickListener { AboutActivity.start(this) }
@@ -2709,107 +2684,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Home search bar — two modes depending on what's on the bike:
-     *  1) Our Map projected → Nominatim search on the dash ([DashRemote])
-     *  2) Android Auto live → hand off to Google Maps (route should appear on the dash)
-     *  3) Nothing projected → open Map hub search on the phone
-     */
+    /** Destination typed on Home (the field is hidden since 3.1; the Routes tab owns the flow): see [DestinationFlow]. */
     private fun navigateToTyped() {
-        val field = findViewById<android.widget.EditText>(R.id.et_destination)
-        val dest = field.text?.toString()?.trim().orEmpty()
-        if (dest.isEmpty()) {
-            Toast.makeText(this, R.string.main_type_place, Toast.LENGTH_SHORT).show()
-            return
-        }
-        (getSystemService(INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)
-            ?.hideSoftInputFromWindow(field.windowToken, 0)
-
-        val aaLive = AaVideoBridge.pipeline != null
-        val ourMapOnBike = GpxSession.active && DashRemote.isAvailable
-
-        // 1) Our own map is on the bike — never send AA intents (would crash/steal Maps).
-        //    The results are chosen here, on the phone: on the dash they were a list the rider could not touch
-        //    (rc7 ride, 10 Dec). The place picked goes straight to the map on the dash, with its route.
-        if (ourMapOnBike) {
-            field.setText("")
-            pickDestinationForDash(dest)
-            return
-        }
-        // 2) Android Auto is live — resolve place then navigate (free-text google.navigation often
-        //    crashes or won't let the rider pick a route on newer Maps / AA).
-        if (aaLive && !GpxSession.active) {
-            field.setText("")
-            // v2.3: Google Maps or Waze — asked the first time, optionally remembered.
-            NavApps.ensureChosen(this) { sendDestinationToAndroidAuto(dest) }
-            return
-        }
-        // Stale DashRemote with no map session: ignore and fall through.
-        if (!aaLive && DashRemote.submit(dest)) {
-            field.setText("")
-            Toast.makeText(this, getString(R.string.main_searching_dash, dest), Toast.LENGTH_SHORT).show()
-            return
-        }
-        // 3) Nothing projected → Map hub on the phone.
-        GpxActivity.startSearch(this, dest)
-    }
-
-    private fun pickDestinationForDash(dest: String) = DashDestination.pick(this, dest) { GpxActivity.startSearch(this, dest) }
-
-    /**
-     * Look up [dest] (location-biased when possible), then fire Google Maps navigation with
-     * lat/lng so Android Auto gets a clean destination instead of an ambiguous free-text query.
-     */
-    private fun sendDestinationToAndroidAuto(dest: String) {
-        Toast.makeText(this, getString(R.string.main_sent_aa, dest), Toast.LENGTH_SHORT).show()
-        log("[search] AA: looking up \"$dest\"…")
-        val near = lastKnownLatLon()
-        NominatimSearch.searchAsync(
-            query = dest,
-            nearLat = near?.first,
-            nearLon = near?.second,
-            onResult = { places ->
-                runOnUiThread {
-                    val best = places.firstOrNull()
-                    if (best != null) {
-                        // Prefer the place name (city) so Maps starts guidance to that place;
-                        // bare lat/lon with a "(label)" suffix was opening Maps with an empty search.
-                        val place = best.name.ifBlank { dest }
-                        log("[search] AA: resolved → $place (${best.lat},${best.lon})")
-                        if (!NavLauncher.navigate(this, place, ::log)) {
-                            NavLauncher.navigateLatLon(this, best.lat, best.lon, place, ::log)
-                        }
-                    } else {
-                        log("[search] AA: no geocode hit — free-text navigate \"$dest\"")
-                        NavLauncher.navigate(this, dest, ::log)
-                    }
-                }
-            },
-            onError = { err ->
-                runOnUiThread {
-                    log("[search] AA: geocode failed ($err) — free-text navigate \"$dest\"")
-                    NavLauncher.navigate(this, dest, ::log)
-                }
-            },
-        )
-    }
-
-    private fun lastKnownLatLon(): Pair<Double, Double>? {
-        return try {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED &&
-                ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED
-            ) {
-                return null
-            }
-            val lm = getSystemService(LOCATION_SERVICE) as android.location.LocationManager
-            val loc = lm.getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER)
-                ?: lm.getLastKnownLocation(android.location.LocationManager.NETWORK_PROVIDER)
-            if (loc != null) loc.latitude to loc.longitude else null
-        } catch (_: Exception) {
-            null
-        }
+        val field = findViewById<android.widget.EditText?>(R.id.et_destination) ?: return
+        DestinationFlow.go(this, field.text?.toString().orEmpty()) { field.setText("") }
     }
 
     private fun stopEverything() {

@@ -8,7 +8,23 @@ import org.junit.Test
 
 class HubEntriesTest {
     @Test fun tabsAreInTheAgreedOrder() {
-        assertEquals(listOf(NavTab.HOME, NavTab.TRIPS, NavTab.BIKE, NavTab.SETTINGS), NavTab.values().toList())
+        assertEquals(listOf(NavTab.HOME, NavTab.TRIPS, NavTab.ROUTES, NavTab.BIKE), NavTab.values().toList())
+    }
+
+    @Test fun routesHubListsItsCardsAndHidesLiveAndGroupWithoutServer() {
+        val with = HubEntries.routes(true).map { it.item }
+        assertEquals(with.size, with.toSet().size)
+        assertEquals(HubItem.ROUTES_MY, with.first())
+        assertTrue(HubItem.LIVE in with && HubItem.GROUP in with)
+        assertEquals(with.indexOf(HubItem.LIVE) + 1, with.indexOf(HubItem.GROUP))
+        val without = HubEntries.routes(false).map { it.item }
+        assertFalse(HubItem.LIVE in without || HubItem.GROUP in without)
+        assertTrue(HubItem.PASSENGER in without && HubItem.TRAFFIC_LIGHTS in without)
+    }
+
+    @Test fun routesTabClosesItselfOnSwitchLikeTheOtherHubs() {
+        assertTrue(HubEntries.finishCurrentOnSwitch(NavTab.ROUTES, NavTab.HOME))
+        assertFalse(HubEntries.finishCurrentOnSwitch(NavTab.HOME, NavTab.ROUTES))
     }
 
     @Test fun tripsHubHasTwelveEntriesWithoutDuplicates() {
@@ -32,9 +48,10 @@ class HubEntriesTest {
         assertFalse(HubEntries.trips(false).single { it.item == HubItem.GROUP }.enabled)
     }
 
-    @Test fun bikeHubHasNineEntriesAndKeyRowsStayTogether() {
+    @Test fun bikeHubHasTwelveEntriesAndKeyRowsStayTogether() {
         val items = HubEntries.bike().map { it.item }
-        assertEquals(9, items.size)
+        assertEquals(12, items.size)
+        assertEquals(HubItem.CONNECT_MODE, items.last())
         assertEquals(items.size, items.toSet().size)
         assertEquals(items.indexOf(HubItem.PKE_BATTERY) + 1, items.indexOf(HubItem.PKE_LOCK))
         assertTrue(HubEntries.bike().all { it.enabled })

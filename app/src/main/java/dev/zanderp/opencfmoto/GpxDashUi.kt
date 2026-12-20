@@ -285,6 +285,7 @@ class GpxDashUi(
 
         fun applyRoadRoute(route: OsrmRouter.Route, name: String) {
             liveNav = GpxNav(OsrmRouter.toTrack(name, route), route.steps)
+            ActiveRoute.set(name, route)
             val pts = route.points.map { it.lat to it.lon }
             dashLocal.clearPreviewRoute()
             dashLocal.setRouteRemain(pts)

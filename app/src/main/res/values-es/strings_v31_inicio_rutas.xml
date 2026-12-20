@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Rutas</string>
+    <string name="rt_clear_dest">Quitar destino</string>
+    <string name="rt_options">Opciones de ruta</string>
+    <string name="rt_options_next">Se aplica a la próxima ruta que calcules</string>
+    <string name="rt_opt_fun">Ruta divertida (más curvas)</string>
+    <string name="rt_opt_tolls">Evitar peajes</string>
+    <string name="rt_opt_highways">Evitar autopistas</string>
+    <string name="rt_opt_weather">El tiempo en la ruta</string>
+    <string name="rt_wx_title">El tiempo en la ruta</string>
+    <string name="rt_wx_loading">Consultando el tiempo…</string>
+    <string name="rt_wx_none">El tiempo no está disponible ahora</string>
+    <string name="rt_wx_dry">Sin lluvia prevista en la ruta</string>
+    <string name="rt_wx_dry_partial">Sin lluvia prevista en los puntos con datos</string>
+    <string name="rt_wx_rain">Lluvia hacia las %1$s, cerca del km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Lluvia nada más salir (%1$d %%)</string>
+    <string name="rt_wx_start">Salida</string>
+    <string name="rt_wx_dest">Destino</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Sin datos</string>
+    <string name="rt_my_routes">Mis rutas</string>
+    <string name="rt_my_routes_sub">Rutas GPX guardadas para seguir, con guía por voz</string>
+    <string name="rt_planner">Planificador de rutas</string>
+    <string name="rt_planner_sub">Rápida, divertida o circuito</string>
+    <string name="rt_plan_fast">Rápida</string>
+    <string name="rt_plan_fun">Divertida</string>
+    <string name="rt_plan_circuit">Circuito</string>
+    <string name="rt_import">Importar GPX</string>
+    <string name="rt_import_sub">Añade una ruta GPX a Mis rutas</string>
+    <string name="rt_lights_sub">Dónde paras más y cuánto esperas</string>
+    <string name="rt_pax_sub">Toma el destino de tu pasajero</string>
+    <string name="rt_connect_mode">Qué muestra Conectar en el cuadro</string>
+    <string name="rt_connect_mode_locked">No se puede cambiar mientras conecta o proyecta</string>
+</resources>

@@ -20,8 +20,8 @@ object BottomNav {
         val ids = listOf(
             NavTab.HOME to Triple(R.id.nav_home, R.id.nav_home_icon, R.id.nav_home_label),
             NavTab.TRIPS to Triple(R.id.nav_trips, R.id.nav_trips_icon, R.id.nav_trips_label),
+            NavTab.ROUTES to Triple(R.id.nav_routes, R.id.nav_routes_icon, R.id.nav_routes_label),
             NavTab.BIKE to Triple(R.id.nav_bike, R.id.nav_bike_icon, R.id.nav_bike_label),
-            NavTab.SETTINGS to Triple(R.id.nav_settings, R.id.nav_settings_icon, R.id.nav_settings_label),
         )
         val on = RideColors.of(activity, R.color.brand_gold)
         val off = ContextCompat.getColor(activity, R.color.text_secondary)
@@ -46,9 +46,8 @@ object BottomNav {
         val intent = when (target) {
             NavTab.HOME -> Intent(activity, MainActivity::class.java)
             NavTab.TRIPS -> Intent(activity, TripsHubActivity::class.java)
+            NavTab.ROUTES -> Intent(activity, RoutesHubActivity::class.java)
             NavTab.BIKE -> Intent(activity, BikeHubActivity::class.java)
-            // SettingsHubActivity lives in another branch: by name, and SetupActivity until it exists.
-            NavTab.SETTINGS -> settingsIntent(activity)
         }
         intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_NO_ANIMATION)
         activity.startActivity(intent)

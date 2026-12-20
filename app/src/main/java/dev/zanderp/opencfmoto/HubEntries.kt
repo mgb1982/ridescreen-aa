@@ -3,7 +3,7 @@
 package dev.zanderp.opencfmoto
 
 /** Bottom bar tabs, in display order. */
-enum class NavTab { HOME, TRIPS, BIKE, SETTINGS }
+enum class NavTab { HOME, TRIPS, ROUTES, BIKE }
 
 /** Everything the Trips and Bike hubs can list. Pure ids: titles, icons and actions live in the activities. */
 enum class HubItem {
@@ -11,6 +11,10 @@ enum class HubItem {
     TRIPS_LIST, TRIP_NOW, MAP, TRAFFIC_LIGHTS, YEAR, TROPHIES, LIVE, GROUP, PASSENGER, DASHCAM, HEART_RATE, CALIBRATE_LEAN,
     // Bike
     GARAGE, PKE_BATTERY, PKE_LOCK, OBD, OBD_THROTTLE, CHRONO, MAINTENANCE, FUEL, CRASH,
+    // Bike, "More": what used to sit on Home (3.1)
+    REMOTE_PAD, HANDLEBAR, CONNECT_MODE,
+    // Routes (3.1; the others it lists are shared with Trips)
+    ROUTES_MY, PLANNER, IMPORT_GPX,
 }
 
 data class HubSlot(val item: HubItem, val enabled: Boolean = true)
@@ -43,7 +47,23 @@ object HubEntries {
         HubSlot(HubItem.MAINTENANCE),
         HubSlot(HubItem.FUEL),
         HubSlot(HubItem.CRASH),
+        HubSlot(HubItem.REMOTE_PAD),
+        HubSlot(HubItem.HANDLEBAR),
+        HubSlot(HubItem.CONNECT_MODE),
     )
+
+    /**
+     * The entry cards of the Routes tab, below the destination card. [liveAvailable]: the Worker is configured; live
+     * share and group rides are left out without it (the iPhone app hides them too), not dimmed.
+     */
+    fun routes(liveAvailable: Boolean): List<HubSlot> = buildList {
+        add(HubSlot(HubItem.ROUTES_MY))
+        add(HubSlot(HubItem.PLANNER))
+        add(HubSlot(HubItem.IMPORT_GPX))
+        add(HubSlot(HubItem.TRAFFIC_LIGHTS))
+        if (liveAvailable) { add(HubSlot(HubItem.LIVE)); add(HubSlot(HubItem.GROUP)) }
+        add(HubSlot(HubItem.PASSENGER))
+    }
 
     /** Tapping [target] while on [current]: hubs close themselves so tabs never pile up (Home stays underneath). */
     fun finishCurrentOnSwitch(current: NavTab, target: NavTab): Boolean =

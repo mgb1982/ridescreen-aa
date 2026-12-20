@@ -234,6 +234,10 @@ class GpxActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.gpx_pick).setOnClickListener {
             pickLauncher.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "*/*"))
         }
+        if (intent?.getStringExtra(EXTRA_ACTION) == ACTION_PICK) {
+            intent.removeExtra(EXTRA_ACTION)
+            findViewById<View>(R.id.gpx_pick).post { findViewById<View>(R.id.gpx_pick).performClick() }
+        }
         offlineBtn.setOnClickListener { downloadOffline() }
         // "My routes" and "Reverse", under the file line.
         (fileLabel.parent as? android.widget.LinearLayout)?.let { parent ->
@@ -1398,6 +1402,17 @@ class GpxActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_SEARCH = "search_query"
+        /** The Routes tab opens the hub straight into one action. */
+        const val EXTRA_ACTION = "action"
+        const val ACTION_PICK = "pick_gpx"
+
+        /** Same as the hub's "Create circuit" button: fun mode, a circuit asked once the map is up. */
+        fun startCircuit(ctx: Context) {
+            MapPrefs.setRouteMode(ctx, RouteMode.FUN)
+            GpxSession.pendingCircuit = true
+            GpxSession.prepareFreeRide(emptyList())
+            HudViewActivity.startGpxPreview(ctx)
+        }
 
         private val OFFLINE_SEGMENT_IDS = setOf(
             R.id.gpx_offline_detail_std,
