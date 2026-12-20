@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: the OBD adapter lost its Bluetooth pairing -->
+    <string name="obd_adapter_repair">Android ha oblidat l\'emparellament de l\'adaptador OBD i no s\'hi arriba. Posa el contacte i, si continua sense connectar, torna\'l a emparellar als ajustos Bluetooth del mòbil.</string>
+</resources>

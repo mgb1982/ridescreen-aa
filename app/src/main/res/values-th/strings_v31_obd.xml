@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: the OBD adapter lost its Bluetooth pairing -->
+    <string name="obd_adapter_repair">Android ลืมการจับคู่อะแดปเตอร์ OBD และเชื่อมต่อไม่ได้ เปิดสวิตช์กุญแจ แล้วหากยังไม่ได้ ให้จับคู่ใหม่ในการตั้งค่าบลูทูธของโทรศัพท์</string>
+</resources>

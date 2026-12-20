@@ -246,6 +246,8 @@ object AppSettings {
         prefs(ctx).getString("obd_live_adapter", null)?.takeIf { it.isNotBlank() }
 
     fun setObdLiveAdapter(ctx: Context, name: String?) {
+        // 3.1: a different adapter (or none) replaces / erases the saved address of the previous one.
+        if (name.isNullOrBlank() || ObdAdapterStore.name(ctx) != name) runCatching { ObdAdapterStore.clear(ctx) }
         prefs(ctx).edit().putString("obd_live_adapter", name?.ifBlank { null }).apply()
     }
 

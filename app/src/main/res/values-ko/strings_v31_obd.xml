@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: the OBD adapter lost its Bluetooth pairing -->
+    <string name="obd_adapter_repair">Android가 OBD 어댑터의 페어링을 잊어버려 연결할 수 없습니다. 시동(접점)을 켜고, 그래도 안 되면 휴대폰의 블루투스 설정에서 다시 페어링하세요.</string>
+</resources>
