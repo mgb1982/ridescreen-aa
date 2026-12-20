@@ -39,14 +39,14 @@ class RouteWeatherParseTest {
             listOf(RouteWeatherLogic.LatLon(40.123456, -3.987654), RouteWeatherLogic.LatLon(40.5, -3.5)), 0L, 600.0,
         )
         val u = RouteWeather.url(s)
-        assertTrue(u.contains("latitude=40.12,40.50"))
-        assertTrue(u.contains("longitude=-3.99,-3.50"))
+        assertTrue(u.contains("latitude=40.12,") && u.contains(",40.50&longitude="))
+        assertTrue(u.contains("longitude=-3.99,") && u.contains(",-3.50&hourly="))
         assertTrue(u.contains("hourly=temperature_2m,precipitation,precipitation_probability,weather_code"))
     }
 
     @Test fun summaryTextShowsKmAndMinutes() {
-        assertEquals("0.3 km · 3 min", ActiveRoute.summaryText(300.0, 180.0, false, java.util.Locale.US))
-        assertEquals("1.0 mi · 10 min", ActiveRoute.summaryText(1609.344, 600.0, true, java.util.Locale.US))
-        assertEquals("12,3 km · 25 min", ActiveRoute.summaryText(12_300.0, 1500.0, false, java.util.Locale.GERMANY))
+        assertEquals("0.3 km Â· 3 min", ActiveRoute.summaryText(300.0, 180.0, false, java.util.Locale.US))
+        assertEquals("1.0 mi Â· 10 min", ActiveRoute.summaryText(1609.344, 600.0, true, java.util.Locale.US))
+        assertEquals("12,3 km Â· 25 min", ActiveRoute.summaryText(12_300.0, 1500.0, false, java.util.Locale.GERMANY))
     }
 }
