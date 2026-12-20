@@ -622,9 +622,9 @@
                     <LinearLayout android:id="@+id/btn_help" style="@style/HomeTile" android:layout_marginStart="5dp" />
                 </LinearLayout>
 
+                <TextView
                     android:id="@+id/more_title"
                     android:visibility="gone"
-                    android:id="@+id/more_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
