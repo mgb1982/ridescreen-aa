@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Hegyi hágók</string>
+    <string name="pp_stamped_title">⛰️ Új hágó lepecsételve!</string>
+    <string name="pp_title">Hágó-útlevél</string>
+    <string name="pp_sub">Hegyi hágók, amelyeken áthajtottál</string>
+    <string name="pp_header">%2$s hágóból %1$d</string>
+    <string name="pp_highest">Legmagasabb: %1$s · %2$s</string>
+    <string name="pp_crossings">Összesen %1$d áthaladás</string>
+    <string name="pp_scan">Korábbi utak ellenőrzése… %1$d / %2$d</string>
+    <string name="pp_empty">Még nincs hágó. Hajts át egy hegyi hágón, és itt lepecsételjük.</string>
+    <string name="pp_stamped_on">Lepecsételve: %1$s</string>
+    <string name="pp_sort">Rendezés: %1$s</string>
+    <string name="pp_sort_date">Legújabb</string>
+    <string name="pp_sort_elev">Legmagasabb</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Hágóadatok © az OpenStreetMap közreműködői (ODbL)</string>
+    <string name="pp_unavailable">A hágókatalógust nem sikerült beolvasni.</string>
+</resources>

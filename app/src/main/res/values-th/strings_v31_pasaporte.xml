@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">ช่องเขา</string>
+    <string name="pp_stamped_title">⛰️ ประทับตราช่องเขาใหม่แล้ว!</string>
+    <string name="pp_title">พาสปอร์ตช่องเขา</string>
+    <string name="pp_sub">ช่องเขาที่คุณขี่ผ่านมาแล้ว</string>
+    <string name="pp_header">%1$d จาก %2$s ช่องเขา</string>
+    <string name="pp_highest">สูงสุด: %1$s · %2$s</string>
+    <string name="pp_crossings">ผ่านทั้งหมด %1$d ครั้ง</string>
+    <string name="pp_scan">กำลังตรวจสอบทริปก่อนหน้า… %1$d จาก %2$d</string>
+    <string name="pp_empty">ยังไม่มีช่องเขา ขี่ข้ามช่องเขาแล้วจะประทับตราที่นี่</string>
+    <string name="pp_stamped_on">ประทับตราเมื่อ %1$s</string>
+    <string name="pp_sort">เรียงตาม: %1$s</string>
+    <string name="pp_sort_date">ล่าสุด</string>
+    <string name="pp_sort_elev">สูงสุด</string>
+    <string name="pp_sort_name">ก–ฮ</string>
+    <string name="pp_credit">ข้อมูลช่องเขา © ผู้ร่วมพัฒนา OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">อ่านแคตตาล็อกช่องเขาไม่ได้</string>
+</resources>

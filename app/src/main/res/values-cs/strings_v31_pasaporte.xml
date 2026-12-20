@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Horské průsmyky</string>
+    <string name="pp_stamped_title">⛰️ Nový průsmyk orazítkován!</string>
+    <string name="pp_title">Pas průsmyků</string>
+    <string name="pp_sub">Horské průsmyky, které jsi projel</string>
+    <string name="pp_header">%1$d z %2$s průsmyků</string>
+    <string name="pp_highest">Nejvyšší: %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d přejezdů celkem</string>
+    <string name="pp_scan">Kontrola dřívějších jízd… %1$d z %2$d</string>
+    <string name="pp_empty">Zatím žádné průsmyky. Přejeď horský průsmyk a bude tady orazítkován.</string>
+    <string name="pp_stamped_on">Orazítkováno %1$s</string>
+    <string name="pp_sort">Řazení: %1$s</string>
+    <string name="pp_sort_date">Nejnovější</string>
+    <string name="pp_sort_elev">Nejvyšší</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Data průsmyků © přispěvatelé OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">Katalog průsmyků se nepodařilo načíst.</string>
+</resources>

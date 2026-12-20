@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Dağ geçitleri</string>
+    <string name="pp_stamped_title">⛰️ Yeni geçit damgalandı!</string>
+    <string name="pp_title">Geçit pasaportu</string>
+    <string name="pp_sub">Geçtiğin dağ geçitleri</string>
+    <string name="pp_header">%2$s geçitten %1$d</string>
+    <string name="pp_highest">En yüksek: %1$s · %2$s</string>
+    <string name="pp_crossings">Toplam %1$d geçiş</string>
+    <string name="pp_scan">Önceki sürüşler kontrol ediliyor… %1$d / %2$d</string>
+    <string name="pp_empty">Henüz geçit yok. Bir dağ geçidinden geç, burada damgalansın.</string>
+    <string name="pp_stamped_on">%1$s tarihinde damgalandı</string>
+    <string name="pp_sort">Sıralama: %1$s</string>
+    <string name="pp_sort_date">En yeni</string>
+    <string name="pp_sort_elev">En yüksek</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Geçit verileri © OpenStreetMap katkıcıları (ODbL)</string>
+    <string name="pp_unavailable">Geçit kataloğu okunamadı.</string>
+</resources>

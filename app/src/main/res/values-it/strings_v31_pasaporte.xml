@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Passi di montagna</string>
+    <string name="pp_stamped_title">⛰️ Nuovo passo timbrato!</string>
+    <string name="pp_title">Passaporto dei passi</string>
+    <string name="pp_sub">I passi di montagna che hai percorso</string>
+    <string name="pp_header">%1$d di %2$s passi</string>
+    <string name="pp_highest">Più alto: %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d attraversamenti in totale</string>
+    <string name="pp_scan">Controllo dei giri passati… %1$d di %2$d</string>
+    <string name="pp_empty">Ancora nessun passo. Attraversa un passo di montagna e verrà timbrato qui.</string>
+    <string name="pp_stamped_on">Timbrato il %1$s</string>
+    <string name="pp_sort">Ordine: %1$s</string>
+    <string name="pp_sort_date">Più recente</string>
+    <string name="pp_sort_elev">Più alto</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Dati dei passi © collaboratori di OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">Impossibile leggere il catalogo dei passi.</string>
+</resources>

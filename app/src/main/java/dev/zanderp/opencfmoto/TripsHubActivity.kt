@@ -18,6 +18,7 @@ class TripsHubActivity : HubActivity() {
         HubItem.TRAFFIC_LIGHTS -> HubRow(R.drawable.ic_line_traffic, 0xFFE05A5A.toInt(), getString(R.string.home_tile_tl))
         HubItem.YEAR -> HubRow(R.drawable.ic_line_calendar, RideColors.of(this, R.color.brand_gold), getString(R.string.hub_year), getString(R.string.hub_sub_year))
         HubItem.TROPHIES -> HubRow(R.drawable.ic_line_trophy, RideColors.of(this, R.color.brand_gold), getString(R.string.tr_screen_title))
+        HubItem.PASSPORT -> HubRow(R.drawable.ic_line_pass, 0xFF4FB6A6.toInt(), getString(R.string.pp_title), getString(R.string.pp_sub))
         HubItem.LIVE -> HubRow(
             R.drawable.ic_line_live, 0xFF5FD07A.toInt(), getString(R.string.home_tile_live),
             getString(if (LiveShare.active) R.string.home_tile_live_on else R.string.live_title),
@@ -51,6 +52,7 @@ class TripsHubActivity : HubActivity() {
             HubItem.TRAFFIC_LIGHTS -> TrafficLightsActivity.start(this)
             HubItem.YEAR -> YearInReviewActivity.start(this)
             HubItem.TROPHIES -> TrophiesActivity.start(this)
+            HubItem.PASSPORT -> PassportActivity.start(this)
             HubItem.LIVE -> {
                 // Same as MainActivity.renderLive: tap starts, or stops while sharing.
                 if (LiveShare.active) {

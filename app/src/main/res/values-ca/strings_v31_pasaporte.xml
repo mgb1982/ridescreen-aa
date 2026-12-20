@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Ports de muntanya</string>
+    <string name="pp_stamped_title">⛰️ Nou port segellat!</string>
+    <string name="pp_title">Passaport de ports</string>
+    <string name="pp_sub">Ports de muntanya que has passat</string>
+    <string name="pp_header">%1$d de %2$s ports</string>
+    <string name="pp_highest">Més alt: %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d passos en total</string>
+    <string name="pp_scan">Revisant els teus viatges anteriors… %1$d de %2$d</string>
+    <string name="pp_empty">Encara no hi ha ports. Creua un port de muntanya i es segellarà aquí.</string>
+    <string name="pp_stamped_on">Segellat el %1$s</string>
+    <string name="pp_sort">Ordre: %1$s</string>
+    <string name="pp_sort_date">Més recent</string>
+    <string name="pp_sort_elev">Més alt</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Dades de ports © col·laboradors d\'OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">No s\'ha pogut llegir el catàleg de ports.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Mountain passes</string>
+    <string name="pp_stamped_title">⛰️ New pass stamped!</string>
+    <string name="pp_title">Pass passport</string>
+    <string name="pp_sub">Mountain passes you have ridden</string>
+    <string name="pp_header">%1$d of %2$s passes</string>
+    <string name="pp_highest">Highest: %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d crossings in total</string>
+    <string name="pp_scan">Checking your past rides… %1$d of %2$d</string>
+    <string name="pp_empty">No passes yet. Ride over a mountain pass and it will be stamped here.</string>
+    <string name="pp_stamped_on">Stamped on %1$s</string>
+    <string name="pp_sort">Sort: %1$s</string>
+    <string name="pp_sort_date">Latest</string>
+    <string name="pp_sort_elev">Highest</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Pass data © OpenStreetMap contributors (ODbL)</string>
+    <string name="pp_unavailable">The pass catalogue could not be read.</string>
+</resources>

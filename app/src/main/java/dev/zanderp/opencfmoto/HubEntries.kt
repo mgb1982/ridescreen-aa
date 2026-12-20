@@ -8,7 +8,7 @@ enum class NavTab { HOME, TRIPS, ROUTES, BIKE }
 /** Everything the Trips and Bike hubs can list. Pure ids: titles, icons and actions live in the activities. */
 enum class HubItem {
     // Trips
-    TRIPS_LIST, TRIP_NOW, MAP, TRAFFIC_LIGHTS, YEAR, TROPHIES, LIVE, GROUP, PASSENGER, DASHCAM, HEART_RATE, CALIBRATE_LEAN,
+    TRIPS_LIST, TRIP_NOW, MAP, TRAFFIC_LIGHTS, YEAR, TROPHIES, PASSPORT, LIVE, GROUP, PASSENGER, DASHCAM, HEART_RATE, CALIBRATE_LEAN,
     // Bike
     GARAGE, PKE_BATTERY, PKE_LOCK, OBD, OBD_THROTTLE, CHRONO, MAINTENANCE, FUEL, CRASH,
     // Bike, "More": what used to sit on Home (3.1)
@@ -29,6 +29,7 @@ object HubEntries {
         HubSlot(HubItem.TRAFFIC_LIGHTS),
         HubSlot(HubItem.YEAR),
         HubSlot(HubItem.TROPHIES),
+        HubSlot(HubItem.PASSPORT),
         HubSlot(HubItem.LIVE, enabled = liveAvailable),
         HubSlot(HubItem.GROUP, enabled = liveAvailable),
         HubSlot(HubItem.PASSENGER),
