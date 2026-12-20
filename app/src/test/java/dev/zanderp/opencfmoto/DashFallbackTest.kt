@@ -137,8 +137,8 @@ class DashFallbackTest {
     }
 
     @Test fun phoneFieldsAreAfterTheObdOnesAndOptIn() {
-        assertEquals(10, DashFallback.PHONE_IDS.size)
-        assertEquals(DashFallback.PHONE_IDS.toSet(), phoneAll)
+        assertEquals(11, DashFallback.PHONE_IDS.size)
+        assertEquals(DashFallback.PHONE_IDS.toSet(), phoneAll + "lean")
     }
 
     // ── signature

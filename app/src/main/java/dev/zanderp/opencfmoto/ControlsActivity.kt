@@ -640,6 +640,7 @@ class ControlsActivity : AppCompatActivity() {
         getString(R.string.dash_phone_avg), getString(R.string.dash_phone_max), getString(R.string.dash_phone_battery),
         getString(R.string.dash_phone_turn), getString(R.string.dash_phone_alt),
         getString(R.string.dash_phone_heading), getString(R.string.dash_phone_outside),
+        getString(R.string.dash_phone_lean),
     )
 
     private fun showCardOrderDialog() {
