@@ -1,6 +1,6 @@
 # OpenCfMoto — Privacy & Permissions
 
-_Last updated: [fecha de publicación de la 3.0] (speed cameras and limits, shared group routes)_
+_Last updated: 2026-12-20 (speed cameras and limits, shared group routes)_
 
 > **RideScreen AA** is a fork of OpenCfMoto maintained by Manel (GitHub: mgb1982). Everything
 > below applies to it; the only difference is **who receives the anonymous reports** — since
