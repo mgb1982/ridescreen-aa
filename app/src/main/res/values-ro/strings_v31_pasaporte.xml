@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Pasuri montane</string>
+    <string name="pp_stamped_title">⛰️ Pas nou ștampilat!</string>
+    <string name="pp_title">Pașaportul pasurilor</string>
+    <string name="pp_sub">Pasurile montane pe care le-ai parcurs</string>
+    <string name="pp_header">%1$d din %2$s pasuri</string>
+    <string name="pp_highest">Cel mai înalt: %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d traversări în total</string>
+    <string name="pp_scan">Se verifică traseele vechi… %1$d din %2$d</string>
+    <string name="pp_empty">Încă niciun pas. Traversează un pas montan și va fi ștampilat aici.</string>
+    <string name="pp_stamped_on">Ștampilat pe %1$s</string>
+    <string name="pp_sort">Sortare: %1$s</string>
+    <string name="pp_sort_date">Cele mai recente</string>
+    <string name="pp_sort_elev">Cele mai înalte</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Date despre pasuri © contribuitorii OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">Catalogul de pasuri nu a putut fi citit.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Puertos de montaña</string>
+    <string name="pp_stamped_title">⛰️ ¡Nuevo puerto sellado!</string>
+    <string name="pp_title">Pasaporte de puertos</string>
+    <string name="pp_sub">Puertos de montaña que has pasado</string>
+    <string name="pp_header">%1$d de %2$s puertos</string>
+    <string name="pp_highest">Más alto: %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d pasos en total</string>
+    <string name="pp_scan">Revisando tus viajes anteriores… %1$d de %2$d</string>
+    <string name="pp_empty">Aún no hay puertos. Cruza un puerto de montaña y se sellará aquí.</string>
+    <string name="pp_stamped_on">Sellado el %1$s</string>
+    <string name="pp_sort">Orden: %1$s</string>
+    <string name="pp_sort_date">Más reciente</string>
+    <string name="pp_sort_elev">Más alto</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Datos de puertos © colaboradores de OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">No se pudo leer el catálogo de puertos.</string>
+</resources>

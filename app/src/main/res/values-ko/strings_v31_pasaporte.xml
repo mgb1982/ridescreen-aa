@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">산악 고갯길</string>
+    <string name="pp_stamped_title">⛰️ 새 고갯길 도장 완료!</string>
+    <string name="pp_title">고갯길 여권</string>
+    <string name="pp_sub">지금까지 달린 산악 고갯길</string>
+    <string name="pp_header">고갯길 %2$s개 중 %1$d개</string>
+    <string name="pp_highest">최고 고도: %1$s · %2$s</string>
+    <string name="pp_crossings">총 %1$d회 통과</string>
+    <string name="pp_scan">지난 주행 확인 중… %1$d / %2$d</string>
+    <string name="pp_empty">아직 고갯길이 없습니다. 산악 고갯길을 넘으면 여기에 도장이 찍힙니다.</string>
+    <string name="pp_stamped_on">%1$s에 도장 획득</string>
+    <string name="pp_sort">정렬: %1$s</string>
+    <string name="pp_sort_date">최신순</string>
+    <string name="pp_sort_elev">높은 순</string>
+    <string name="pp_sort_name">가나다순</string>
+    <string name="pp_credit">고갯길 데이터 © OpenStreetMap 기여자 (ODbL)</string>
+    <string name="pp_unavailable">고갯길 카탈로그를 읽을 수 없습니다.</string>
+</resources>

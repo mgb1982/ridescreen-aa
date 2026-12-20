@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Cols de montagne</string>
+    <string name="pp_stamped_title">⛰️ Nouveau col tamponné !</string>
+    <string name="pp_title">Passeport des cols</string>
+    <string name="pp_sub">Les cols de montagne que tu as franchis</string>
+    <string name="pp_header">%1$d cols sur %2$s</string>
+    <string name="pp_highest">Plus haut : %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d passages au total</string>
+    <string name="pp_scan">Analyse de tes sorties passées… %1$d sur %2$d</string>
+    <string name="pp_empty">Aucun col pour l\'instant. Franchis un col de montagne et il sera tamponné ici.</string>
+    <string name="pp_stamped_on">Tamponné le %1$s</string>
+    <string name="pp_sort">Tri : %1$s</string>
+    <string name="pp_sort_date">Plus récent</string>
+    <string name="pp_sort_elev">Plus haut</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Données des cols © contributeurs OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">Le catalogue des cols n\'a pas pu être lu.</string>
+</resources>

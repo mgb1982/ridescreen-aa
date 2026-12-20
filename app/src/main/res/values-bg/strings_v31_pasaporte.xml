@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Планински проходи</string>
+    <string name="pp_stamped_title">⛰️ Нов проход е подпечатан!</string>
+    <string name="pp_title">Паспорт на проходите</string>
+    <string name="pp_sub">Планински проходи, които си минал</string>
+    <string name="pp_header">%1$d от %2$s прохода</string>
+    <string name="pp_highest">Най-висок: %1$s · %2$s</string>
+    <string name="pp_crossings">Общо преминавания: %1$d</string>
+    <string name="pp_scan">Проверка на предишните пътувания… %1$d от %2$d</string>
+    <string name="pp_empty">Още няма проходи. Мини през планински проход и той ще бъде подпечатан тук.</string>
+    <string name="pp_stamped_on">Подпечатан на %1$s</string>
+    <string name="pp_sort">Подредба: %1$s</string>
+    <string name="pp_sort_date">Най-нови</string>
+    <string name="pp_sort_elev">Най-високи</string>
+    <string name="pp_sort_name">А–Я</string>
+    <string name="pp_credit">Данни за проходите © сътрудници на OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">Каталогът с проходи не можа да бъде прочетен.</string>
+</resources>

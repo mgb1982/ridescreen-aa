@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Przełęcze górskie</string>
+    <string name="pp_stamped_title">⛰️ Nowa przełęcz ostemplowana!</string>
+    <string name="pp_title">Paszport przełęczy</string>
+    <string name="pp_sub">Przełęcze, które przejechałeś</string>
+    <string name="pp_header">%1$d z %2$s przełęczy</string>
+    <string name="pp_highest">Najwyższa: %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d przejazdów łącznie</string>
+    <string name="pp_scan">Sprawdzanie dawnych przejazdów… %1$d z %2$d</string>
+    <string name="pp_empty">Jeszcze brak przełęczy. Przejedź przez przełęcz górską, a zostanie tu ostemplowana.</string>
+    <string name="pp_stamped_on">Ostemplowano: %1$s</string>
+    <string name="pp_sort">Sortowanie: %1$s</string>
+    <string name="pp_sort_date">Najnowsze</string>
+    <string name="pp_sort_elev">Najwyższe</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Dane przełęczy © współtwórcy OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">Nie udało się odczytać katalogu przełęczy.</string>
+</resources>

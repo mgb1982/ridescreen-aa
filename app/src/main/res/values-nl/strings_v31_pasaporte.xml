@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Bergpassen</string>
+    <string name="pp_stamped_title">⛰️ Nieuwe pas gestempeld!</string>
+    <string name="pp_title">Passenpaspoort</string>
+    <string name="pp_sub">Bergpassen die je hebt gereden</string>
+    <string name="pp_header">%1$d van %2$s passen</string>
+    <string name="pp_highest">Hoogste: %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d keer over een pas</string>
+    <string name="pp_scan">Eerdere ritten controleren… %1$d van %2$d</string>
+    <string name="pp_empty">Nog geen passen. Rijd over een bergpas en hij wordt hier gestempeld.</string>
+    <string name="pp_stamped_on">Gestempeld op %1$s</string>
+    <string name="pp_sort">Sortering: %1$s</string>
+    <string name="pp_sort_date">Nieuwste</string>
+    <string name="pp_sort_elev">Hoogste</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Pasgegevens © OpenStreetMap-bijdragers (ODbL)</string>
+    <string name="pp_unavailable">De passencatalogus kon niet worden gelezen.</string>
+</resources>

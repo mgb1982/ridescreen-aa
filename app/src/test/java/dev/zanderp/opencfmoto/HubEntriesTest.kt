@@ -11,9 +11,9 @@ class HubEntriesTest {
         assertEquals(listOf(NavTab.HOME, NavTab.TRIPS, NavTab.BIKE, NavTab.SETTINGS), NavTab.values().toList())
     }
 
-    @Test fun tripsHubHasTwelveEntriesWithoutDuplicates() {
+    @Test fun tripsHubHasThirteenEntriesWithoutDuplicates() {
         val items = HubEntries.trips(true).map { it.item }
-        assertEquals(12, items.size)
+        assertEquals(13, items.size)
         assertEquals(items.size, items.toSet().size)
         assertEquals(HubItem.TRIPS_LIST, items.first())
         assertEquals(HubItem.CALIBRATE_LEAN, items.last())

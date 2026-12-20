@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">Горные перевалы</string>
+    <string name="pp_stamped_title">⛰️ Новый перевал отмечен!</string>
+    <string name="pp_title">Паспорт перевалов</string>
+    <string name="pp_sub">Горные перевалы, которые ты проехал</string>
+    <string name="pp_header">%1$d из %2$s перевалов</string>
+    <string name="pp_highest">Самый высокий: %1$s · %2$s</string>
+    <string name="pp_crossings">Всего проездов: %1$d</string>
+    <string name="pp_scan">Проверяем прошлые поездки… %1$d из %2$d</string>
+    <string name="pp_empty">Перевалов пока нет. Проедь горный перевал, и он отметится здесь.</string>
+    <string name="pp_stamped_on">Отмечен %1$s</string>
+    <string name="pp_sort">Сортировка: %1$s</string>
+    <string name="pp_sort_date">Новые</string>
+    <string name="pp_sort_elev">Самые высокие</string>
+    <string name="pp_sort_name">А–Я</string>
+    <string name="pp_credit">Данные о перевалах © участники OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">Не удалось прочитать каталог перевалов.</string>
+</resources>

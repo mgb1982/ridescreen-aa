@@ -295,6 +295,7 @@ class TripRecorder(private val appContext: Context) : LocationListener {
                 try { TripNames.ensure(appContext, listOf(trip)) } catch (e: Exception) { LogBus.log("[trip] names failed: $e") }
                 try { Records.onTripSaved(appContext, trip) } catch (e: Exception) { LogBus.log("[trip] records failed: $e") }
                 try { Trophies.onTripSaved(appContext) } catch (e: Exception) { LogBus.log("[trip] trophies failed: $e") }
+                try { PassPassport.onTripSaved(appContext, trip.id) } catch (e: Exception) { LogBus.log("[trip] passes failed: $e") }
                 try { Maintenance.onTripSaved(appContext, trip) } catch (e: Exception) { LogBus.log("[trip] maintenance failed: $e") }
                 try { ParkingWidget.updateAll(appContext) } catch (e: Exception) { LogBus.log("[trip] parking widget failed: $e") }
             } catch (e: Throwable) {
@@ -342,6 +343,7 @@ class TripRecorder(private val appContext: Context) : LocationListener {
                     try { TripNames.ensure(app, listOf(t)) } catch (e: Exception) { LogBus.log("[trip] names failed: $e") }
                     try { Records.onTripSaved(app, t) } catch (e: Exception) { LogBus.log("[trip] records failed: $e") }
                     try { Trophies.onTripSaved(app) } catch (e: Exception) { LogBus.log("[trip] trophies failed: $e") }
+                    try { PassPassport.onTripSaved(app, t.id) } catch (e: Exception) { LogBus.log("[trip] passes failed: $e") }
                     try { Maintenance.onTripSaved(app, t) } catch (e: Exception) { LogBus.log("[trip] maintenance failed: $e") }
                 } catch (e: Exception) {
                     LogBus.log("[trip] recovery failed: ${e.message}")
