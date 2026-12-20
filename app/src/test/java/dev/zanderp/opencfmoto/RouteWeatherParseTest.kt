@@ -45,8 +45,8 @@ class RouteWeatherParseTest {
     }
 
     @Test fun summaryTextShowsKmAndMinutes() {
-        assertEquals("0.3 km Â· 3 min", ActiveRoute.summaryText(300.0, 180.0, false, java.util.Locale.US))
-        assertEquals("1.0 mi Â· 10 min", ActiveRoute.summaryText(1609.344, 600.0, true, java.util.Locale.US))
-        assertEquals("12,3 km Â· 25 min", ActiveRoute.summaryText(12_300.0, 1500.0, false, java.util.Locale.GERMANY))
+        assertEquals("0.3 km · 3 min", ActiveRoute.summaryText(300.0, 180.0, false, java.util.Locale.US))
+        assertEquals("1.0 mi · 10 min", ActiveRoute.summaryText(1609.344, 600.0, true, java.util.Locale.US))
+        assertEquals("12,3 km · 25 min", ActiveRoute.summaryText(12_300.0, 1500.0, false, java.util.Locale.GERMANY))
     }
 }
