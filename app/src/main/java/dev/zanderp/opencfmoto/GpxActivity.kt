@@ -429,6 +429,14 @@ class GpxActivity : AppCompatActivity() {
             MapPrefs.setAvoidHighways(this, false)
             refreshSettingsUi()
         }
+        findViewById<MaterialButton>(R.id.gpx_curvy_on).setOnClickListener {
+            MapPrefs.setCurvyRoute(this, true)
+            refreshSettingsUi()
+        }
+        findViewById<MaterialButton>(R.id.gpx_curvy_off).setOnClickListener {
+            MapPrefs.setCurvyRoute(this, false)
+            refreshSettingsUi()
+        }
         findViewById<MaterialButton>(R.id.gpx_circuit_30).setOnClickListener {
             MapPrefs.setFunCircuitKm(this, 30)
             refreshSettingsUi()
@@ -540,6 +548,11 @@ class GpxActivity : AppCompatActivity() {
             MapPrefs.avoidHighways(this),
             R.id.gpx_avoid_hwy_on to true,
             R.id.gpx_avoid_hwy_off to false,
+        )
+        highlight(
+            MapPrefs.curvyRoute(this),
+            R.id.gpx_curvy_on to true,
+            R.id.gpx_curvy_off to false,
         )
         highlight(
             nearestCircuitKm(MapPrefs.funCircuitKm(this)),
