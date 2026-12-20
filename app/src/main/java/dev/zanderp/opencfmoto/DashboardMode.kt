@@ -52,6 +52,8 @@ object DashboardMode {
         val altitudeM: Double? = null, val headingDeg: Double? = null,
         /** Cached outside temperature from the Home weather card. */
         val outsideC: Double? = null,
+        /** 3.1 · the Lean card ([LeanTracker]); null when the card is not shown. */
+        val lean: LeanTracker.Reading? = null,
         /** Draw the phone layout instead of the OBD one ([DashFallback.noObd]). */
         val noObd: Boolean = false,
         /** An OBD adapter is configured (the "No OBD data" notice is for those riders only). */
@@ -232,6 +234,7 @@ object DashboardMode {
             rpm = sample?.rpm ?: 1832.0, speedKmh = sample?.speedKmh ?: 0.0, speedFromGps = false, coolant = sample?.coolant ?: 94.0,
             throttle = 10.0, volt = sample?.volt ?: 14.1, load = 44.0, intake = 42.0,
             baro = 100.0, absoluteLoad = 32.0, relativeThrottle = 10.0, obdLive = true,
+            lean = SAMPLE_LEAN,
         )
         // While riding in a group the picture shows the riders there are, not an empty list.
         data.group = runCatching { GroupRide.dashData() }.getOrNull()
@@ -278,8 +281,11 @@ object DashboardMode {
         load = null, intake = null, baro = null, absoluteLoad = null, relativeThrottle = null, obdLive = false,
         clockMs = nowMs, tripKm = 12.4, tripMovingMs = (12.4 / 24.0 * 3_600_000.0).toLong(), avgKmh = 24.0, maxKmh = 88.0,
         phoneBatteryPct = 76, nextTurnM = 350, altitudeM = 312.0, headingDeg = 48.0, outsideC = 18.0,
-        noObd = true, obdConfigured = false,
+        lean = SAMPLE_LEAN, noObd = true, obdConfigured = false,
     )
+
+    /** Previews: a left-hander at 24 degrees, 0.4 G, peaks 41 left / 36 right. */
+    private val SAMPLE_LEAN = LeanTracker.Reading(true, -24.0, 41.0, 36.0, 0.4)
 
     // ── 2.5 · layout engine settings (per bike, like the fields)
 
@@ -571,6 +577,7 @@ object DashboardMode {
             maxKmh = trip?.let { it.maxSpeedMs * 3.6 },
             phoneBatteryPct = DashPhone.battery(ctx), nextTurnM = DashPhone.nextTurnM(),
             altitudeM = fix?.altitudeM, headingDeg = fix?.headingDeg, outsideC = DashPhone.outsideC(ctx),
+            lean = if ("lean" in visibleFields(ctx)) LeanLive.reading(RideMotion.isCalibrated(ctx)) else null,
             noObd = noObd, obdConfigured = configured,
         )
     }
@@ -599,6 +606,7 @@ object DashboardMode {
             r(d.nextTurnM?.toDouble(), 10.0), r(d.altitudeM, 1.0), r(d.headingDeg, 1.0),
             r(d.outsideC, 1.0), d.tripMovingMs?.div(1000L)?.div(if (d.noObd || "moving" in fields) 1L else 60L), if (d.noObd) d.clockMs?.div(1000L) else null,
             d.obdConfigured,
+            if ("lean" in fields) LeanDashMath.signature(d.lean) else null,
         ).joinToString("|")
     }
 

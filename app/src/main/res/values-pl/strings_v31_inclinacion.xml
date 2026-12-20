@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.1 · Lean card of the dashboard (dash_phone_lean: its name in the fields list; dash_lean_calibrate: shown on the dash until the lean sensor is calibrated, %1$s = the Trips tab). -->
+<resources>
+    <string name="dash_phone_lean">Pochylenie</string>
+    <string name="dash_lean_calibrate">Kalibruj w: %1$s</string>
+</resources>

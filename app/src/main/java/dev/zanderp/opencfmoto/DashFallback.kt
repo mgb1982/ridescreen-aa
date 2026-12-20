@@ -14,8 +14,9 @@ internal object DashFallback {
     const val OBD_LOST_MS = 30_000L
 
     /** Ids of the phone readings, in the order they are offered as dashboard fields (after the OBD ones). */
-    val PHONE_IDS = listOf("clock", "trip", "moving", "avg", "max", "battery", "turn", "alt", "heading", "outside")
+    val PHONE_IDS = listOf("clock", "trip", "moving", "avg", "max", "battery", "turn", "alt", "heading", "outside", "lean")
 
+    /** "lean" (3.1) is never a substitute (needs a calibration and a moving bike): it is opt-in and not in [available] or [PREFERENCE]. */
     /** Which phone reading takes the place of an OBD card first. */
     private val PREFERENCE = listOf("clock", "trip", "avg", "battery", "turn", "max", "moving", "outside", "alt", "heading")
 

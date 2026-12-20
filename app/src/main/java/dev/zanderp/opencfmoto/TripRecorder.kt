@@ -147,7 +147,9 @@ class TripRecorder(private val appContext: Context) : LocationListener {
             try {
                 if (!recording) return@scheduleWithFixedDelay
                 if (++hrBeat % HR_KEEPALIVE_TICKS == 0) WearBridge.sendToWatches(appContext, WearBridge.PATH_HR, "on")
-                val m = RideMotion.latest() ?: return@scheduleWithFixedDelay
+                val m = RideMotion.latest()
+                LeanLive.onTick(startTime, m)   // the dash's Lean card: trip maxima, reset with each trip
+                if (m == null) return@scheduleWithFixedDelay
                 val s = MotionTripSample(
                     m.atMs, m.leanDeg?.let { Math.round(it * 10) / 10.0 },
                     m.gLat?.let { Math.round(it * 100) / 100.0 }, m.gLon?.let { Math.round(it * 100) / 100.0 }, m.bpm,
@@ -165,6 +167,7 @@ class TripRecorder(private val appContext: Context) : LocationListener {
         motionTicker?.cancel(false)
         motionTicker = null
         RideMotion.release(MOTION_OWNER)
+        LeanLive.endTrip()
         WearBridge.sendToWatches(appContext, WearBridge.PATH_HR, "off")
     }
 

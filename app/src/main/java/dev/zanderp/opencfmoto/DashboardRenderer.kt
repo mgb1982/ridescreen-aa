@@ -20,6 +20,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -143,6 +144,8 @@ internal object DashboardRenderer {
         val max: Double = 100.0,
         /** Text to show instead of the number (clock "14:32", heading "NE"); [value] then only says there is data. */
         val display: String? = null,
+        /** 3.1 · the Lean card's readings (drawn by [drawLeanLive]); other designs show [display]. */
+        val lean: LeanTracker.Reading? = null,
     )
 
     private fun metrics(d: DashboardMode.Data) = listOf(
@@ -172,6 +175,7 @@ internal object DashboardRenderer {
                 "max" to ctx.getString(R.string.dash_phone_max), "battery" to ctx.getString(R.string.dash_phone_battery),
                 "turn" to ctx.getString(R.string.dash_phone_turn), "alt" to ctx.getString(R.string.dash_phone_alt),
                 "heading" to ctx.getString(R.string.dash_phone_heading), "outside" to ctx.getString(R.string.dash_phone_outside),
+                "lean" to "LEAN",   // standard abbreviation, like the OBD titles
             )
             titlesLocale = loc
         }
@@ -201,7 +205,15 @@ internal object DashboardRenderer {
                 d.headingDeg?.let { DashPhoneMath.degText(it) + "°" } ?: "°", 0.0,
                 display = d.headingDeg?.let { DashPhoneMath.compassPoint(it) }),
             Metric("outside", t.getValue("outside"), d.outsideC, "°C", 0.0),
+            leanMetric(ctx, t.getValue("lean"), d.lean),
         )
+    }
+
+    /** 3.1 · the Lean card. Not calibrated: no number, the text says where to calibrate. Other designs show [Metric.display] ("L32"). */
+    private fun leanMetric(ctx: Context, title: String, r: LeanTracker.Reading?): Metric {
+        val reading = r ?: LeanTracker.Reading(false, null, 0.0, 0.0, null)
+        return if (!reading.calibrated) Metric("lean", title, null, "", 0.0, display = ctx.getString(R.string.dash_lean_calibrate, ctx.getString(R.string.tab_trips)), lean = reading)
+        else Metric("lean", title, reading.leanDeg?.let { abs(it) }, "°", 0.0, display = LeanDashMath.compact(reading.leanDeg), lean = reading)
     }
 
     /** Fill of a dial/bar for [m], 0 when its scale is not a range (clock, trip…). */
@@ -1631,6 +1643,10 @@ internal object DashboardRenderer {
                 txt(c, m.title, t.textX, t.titleY, titleSize, p.muted, fLabel)
             }
         }
+        if (m.id == "lean" && m.lean != null) {
+            live { drawLeanLive(c, m.lean, m.display.orEmpty(), b, t, textRight, titled, p) }
+            return
+        }
         live {
             val warn = m.id == "coolant" && (m.value ?: 0.0) >= DashboardMode.COOLANT_AMBER
             if (warn) drawMetricIcon(c, m.id, t.iconX, y + h / 2f, t.iconR, p.red)
@@ -1644,6 +1660,73 @@ internal object DashboardRenderer {
             txt(c, v, t.textX, t.valueY, size, if (warn) p.red else p.fg, fValue)
             txt(c, m.unit, t.textX + vw * k + 4f * k, t.valueY, size * .58f, p.fg, fLabel)
         }
+    }
+
+    /**
+     * 3.1 · live part of the Lean card: the icon's needle tilts with the bike, "L32" / "R18" in big type, the
+     * trip's peaks ("L45 R38") and the G on the right when they fit. Not calibrated: only the hint, small.
+     */
+    private fun drawLeanLive(c: Canvas, r: LeanTracker.Reading, hint: String, b: DashLayout.Box, t: DashLayout.CardText, textRight: Float, titled: Boolean, p: Palette) {
+        val cy = b.y + b.h / 2f
+        val avail = textRight - t.textX
+        if (!r.calibrated) {
+            val msg = hint.ifEmpty { "—" }
+            val size = t.valueSize * .55f
+            text.typeface = fLabel; text.textSize = size
+            val k = DashLayout.fitScale(avail, text.measureText(msg))
+            txt(c, msg, t.textX, t.valueY, size * k, p.muted, fLabel)
+            return
+        }
+        drawLeanNeedle(c, t.iconX, cy, t.iconR, r.leanDeg, p.accent)
+        val deg = r.leanDeg
+        val side = deg?.let { LeanDashMath.side(it) }.orEmpty()
+        val num = if (deg == null) "—" else LeanDashMath.shownDeg(deg).toString()
+        // Big number with the side letter before it and the degree sign after it.
+        text.typeface = fValue; text.textSize = t.valueSize
+        val nw = text.measureText(num)
+        text.typeface = fLabel; text.textSize = t.valueSize * .58f
+        val sw = if (side.isEmpty()) 0f else text.measureText(side) + 3f
+        val uw = if (deg == null) 0f else text.measureText("°")
+        val k = DashLayout.fitScale(avail, sw + nw + 3f + uw)
+        val vs = t.valueSize * k
+        var x = t.textX
+        if (side.isNotEmpty()) { txt(c, side, x, t.valueY, vs * .58f, p.accent, fLabel); x += sw * k }
+        txt(c, num, x, t.valueY, vs, p.fg, fValue)
+        x += nw * k + 3f * k
+        if (deg != null) txt(c, "°", x, t.valueY, vs * .58f, p.fg, fLabel)
+        val used = x + uw * k - t.textX
+        // Extras only when there is room: peaks on the value row, G on the title row.
+        val small = (b.h * .24f).coerceIn(10f, 20f)
+        val peaks = if (r.maxLeftDeg >= LeanDashMath.PEAK_MIN_DEG || r.maxRightDeg >= LeanDashMath.PEAK_MIN_DEG)
+            "MAX " + LeanDashMath.maxText(r.maxLeftDeg, r.maxRightDeg) else null
+        if (peaks != null) {
+            text.typeface = fLabel; text.textSize = small
+            if (used + 8f + text.measureText(peaks) <= avail) rightText(c, peaks, textRight, t.valueY, small, p.muted, fLabel)
+        }
+        r.g?.let { g ->
+            val gt = LeanDashMath.gText(g)
+            text.typeface = fLabel; text.textSize = t.titleSize
+            val gw = text.measureText(gt)
+            // The title ("LEAN") is drawn in the still layer; keep clear of it.
+            val titleW = if (titled) text.measureText("LEAN") * 1.1f else 0f
+            val gy = if (titled) t.titleY else b.y + b.h * .3f
+            if (titleW + 8f + gw <= avail) rightText(c, gt, textRight, gy, t.titleSize, p.fg, fLabel)
+        }
+    }
+
+    /** Needle of the Lean icon: tilts with [deg] (positive = right) from the pivot under [cx], [cy]. */
+    private fun drawLeanNeedle(c: Canvas, cx: Float, cy: Float, r: Float, deg: Double?, color: Int) {
+        if (deg == null) return
+        val pivotY = cy + r * .7f
+        val a = Math.toRadians(deg.coerceIn(-65.0, 65.0))
+        val len = r * 1.25f
+        stroke.shader = null
+        stroke.color = color
+        stroke.strokeWidth = 2.6f
+        c.drawLine(cx, pivotY, cx + (len * sin(a)).toFloat(), pivotY - (len * cos(a)).toFloat(), stroke)
+        fill.shader = null
+        fill.color = color
+        c.drawCircle(cx, pivotY, 2.2f, fill)
     }
 
     // ── icons ─────────────────────────────────────────────────────────────────────────────
@@ -1753,6 +1836,14 @@ internal object DashboardRenderer {
                 c.drawLine(cx + r * .3f, cy - r, cx + r * .3f, cy + r * .3f, stroke)
                 c.drawLine(cx - r * .3f, cy - r, cx + r * .3f, cy - r, stroke)
                 c.drawCircle(cx, cy + r * .6f, r * .35f, fill)
+            }
+            "lean" -> {
+                // Dial arc over a pivot with an upright tick; the live needle ([drawLeanNeedle]) tilts across it.
+                val pivotY = cy + r * .7f
+                val len = r * 1.25f
+                box.set(cx - len, pivotY - len, cx + len, pivotY + len)
+                c.drawArc(box, 210f, 120f, false, stroke)
+                c.drawLine(cx, pivotY - len * .8f, cx, pivotY - len * 1.1f, stroke)
             }
             "intake" -> for (i in -1..1) {
                 val yy = cy + i * 4.5f
