@@ -120,7 +120,7 @@ object NavLauncher {
             try {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 context.startActivity(intent)
-                log("[NAV] → navigating to \"$label\" — phone Maps + dash (AA)")
+                log("[NAV] → navigation started — phone Maps + dash (AA)")   // not the place: logs are shared
                 return true
             } catch (_: Exception) { /* try next */ }
         }

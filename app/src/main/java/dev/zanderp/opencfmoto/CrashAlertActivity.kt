@@ -82,6 +82,10 @@ class CrashAlertActivity : AppCompatActivity() {
             topMargin = (24 * dp).toInt()
         })
         setContentView(root)
+        // Back must not close a running alarm. Android 16 no longer calls onBackPressed(), so this has to be a callback.
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() { if (!CrashDetector.alarmActive) finish() }
+        })
         if (!CrashDetector.alarmActive) finish()
     }
 
@@ -100,19 +104,17 @@ class CrashAlertActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
-    @Deprecated("Back must not dismiss a crash alarm by accident")
-    @Suppress("DEPRECATION")
-    override fun onBackPressed() { /* use "I'm OK" */ }
+    private fun renderTest(names: List<String>) {
+        renderEnd(resources.getQuantityString(R.plurals.crash_sim_done, names.size, names.size))
+        info.text = CrashDetector.messageText(this, RideExtras.lastLocation(this, 10 * 60_000L), followUp = false, test = true)
+    }
 
-    private fun renderSent(sentTo: List<String>, test: Boolean) {
+    /** After the count: what is known of the SMS, updated as the network answers. */
+    private fun renderEnd(text: String) {
         ticker.removeCallbacks(tick)
-        count.textSize = 28f
-        count.text = when {
-            test -> resources.getQuantityString(R.plurals.crash_sim_done, sentTo.size, sentTo.size)
-            sentTo.isEmpty() -> getString(R.string.crash_sent_none)
-            else -> getString(R.string.crash_sent_to, sentTo.joinToString(", "))
-        }
-        info.text = if (test) CrashDetector.messageText(this, RideExtras.lastLocation(this, 10 * 60_000L), followUp = false, test = true) else ""
+        count.textSize = 26f
+        count.text = text
+        info.text = ""
         sendBtn.visibility = android.view.View.GONE
         okBtn.text = getString(R.string.crash_close)
         okBtn.textSize = 22f
@@ -122,6 +124,7 @@ class CrashAlertActivity : AppCompatActivity() {
     companion object {
         private var current: WeakReference<CrashAlertActivity>? = null
         fun close() { current?.get()?.finish() }
-        fun showSent(sentTo: List<String>, test: Boolean) { current?.get()?.renderSent(sentTo, test) }
+        fun showTest(names: List<String>) { current?.get()?.renderTest(names) }
+        fun showStatus(text: String) { current?.get()?.renderEnd(text) }
     }
 }

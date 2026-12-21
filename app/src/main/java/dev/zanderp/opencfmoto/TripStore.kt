@@ -108,13 +108,24 @@ object TripStore {
         obj.put("obdSamples", encodeObd(trip.obdSamples))
         if (trip.motionSamples.isNotEmpty()) obj.put("motion", MotionCodec.encode(trip.motionSamples))
         try {
-            File(dir(ctx), "${trip.id}.json").writeText(obj.toString())
+            // Whole or not at all: a file cut half way would lose the ride. ".tmp" is not listed as a trip.
+            replaceWith(File(dir(ctx), "${trip.id}.json"), obj.toString())
         } catch (e: Exception) {
             LogBus.log("[trip] write failed: $e")
             return false
         }
         updateIndex(ctx) { l -> l.removeAll { it.id == trip.id }; l.add(trip.copy(points = emptyList(), obdSamples = emptyList(), motionSamples = emptyList())) }
         return true
+    }
+
+    /** Tests only: makes writing this file fail, as a full disk would. */
+    @Volatile internal var failWriting: ((File) -> Boolean)? = null
+
+    private fun replaceWith(f: File, text: String) {
+        if (failWriting?.invoke(f) == true) throw java.io.IOException("no space")
+        val tmp = File(f.path + ".tmp")
+        java.io.FileOutputStream(tmp).use { o -> o.write(text.toByteArray(Charsets.UTF_8)); o.fd.sync() }
+        java.nio.file.Files.move(tmp.toPath(), f.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
     }
 
     /** All saved trips, most recent first. */
@@ -129,10 +140,10 @@ object TripStore {
     }
 
     fun delete(ctx: Context, id: String) {
-        val merged = get(ctx, id)
+        // The originals of a merged ride come back first: cut half way, they would stay hidden with nothing to show them.
+        get(ctx, id)?.mergedFromIds?.forEach { originalId -> get(ctx, originalId)?.let { save(ctx, it.copy(archivedByMerge = false)) } }
         runCatching { File(dir(ctx), "$id.json").delete() }
         updateIndex(ctx) { l -> l.removeAll { it.id == id } }
-        merged?.mergedFromIds?.forEach { originalId -> get(ctx, originalId)?.let { save(ctx, it.copy(archivedByMerge = false)) } }
     }
 
     @Synchronized
@@ -151,16 +162,18 @@ object TripStore {
             motionSamples = originals.flatMap { it.motionSamples }.sortedBy { it.timeMs },
             mergedFromIds = originals.map { it.id },
         )
+        // First the new ride, on disk; only then are the originals put away.
+        if (!save(ctx, merged)) return null
         originals.forEach { save(ctx, it.copy(archivedByMerge = true)) }
-        save(ctx, merged)
         return merged
     }
 
     @Synchronized
     fun unmerge(ctx: Context, id: String): Boolean {
         val merged = get(ctx, id)?.takeIf { it.mergedFromIds.isNotEmpty() } ?: return false
+        val back = merged.mergedFromIds.mapNotNull { get(ctx, it) }.map { save(ctx, it.copy(archivedByMerge = false)) }
+        if (back.any { !it }) return false
         runCatching { File(dir(ctx), "$id.json").delete() }
-        merged.mergedFromIds.forEach { originalId -> get(ctx, originalId)?.let { save(ctx, it.copy(archivedByMerge = false)) } }
         updateIndex(ctx) { it.removeAll { trip -> trip.id == id } }
         return true
     }
@@ -188,18 +201,24 @@ object TripStore {
             val tmp = File(f.parentFile, f.name + ".tmp")
             tmp.writeText(obj.toString())
             if (!tmp.renameTo(f)) { f.delete(); tmp.renameTo(f) }
+            checkpointOf = trip.id
         }
     }
 
-    fun clearCheckpoint(ctx: Context) { runCatching { checkpointFile(ctx).delete() } }
+    /** The ride the checkpoint on disk belongs to, when this process wrote it. */
+    @Volatile private var checkpointOf: String? = null
 
-    /** A ride left behind by a process that died while recording, if any (and removes the file). */
-    fun takeCheckpoint(ctx: Context): Trip? {
+    /** [id]: only if the checkpoint is still that ride's (the next leg may have written its own by now). */
+    fun clearCheckpoint(ctx: Context, id: String? = null) {
+        if (id != null && checkpointOf != id) return
+        runCatching { checkpointFile(ctx).delete() }
+        checkpointOf = null
+    }
+
+    /** A ride left behind by a process that died while recording, if any. [clearCheckpoint] once it is saved. */
+    fun leftCheckpoint(ctx: Context): Trip? {
         val f = checkpointFile(ctx)
-        if (!f.isFile) return null
-        val t = parse(f)
-        f.delete()
-        return t
+        return if (f.isFile) parse(f) else null
     }
 
     private fun parse(file: File, includeObd: Boolean = true): Trip? = runCatching {

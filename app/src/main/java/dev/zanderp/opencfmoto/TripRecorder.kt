@@ -265,12 +265,12 @@ class TripRecorder(private val appContext: Context) : LocationListener {
     }
 
     private fun finalizeLeg(save: Boolean) {
-        // The leg ends here either way: its checkpoint goes (same executor, so after any pending write).
-        checkpointIo.execute { TripStore.clearCheckpoint(appContext) }
-        if (!save) return
+        val legId = startTime.toString()
+        if (!save) { checkpointIo.execute { TripStore.clearCheckpoint(appContext, legId) }; return }
         val why = TripKeep.discardReason(distanceMeters, movingTimeMs, points.size, MIN_SAVE_DISTANCE_M, MIN_SAVE_TIME_MS)
         if (why != null) {
             if (points.isNotEmpty() || distanceMeters > 0) LogBus.log("[trip] leg NOT kept: $why")
+            checkpointIo.execute { TripStore.clearCheckpoint(appContext, legId) }
             return
         }
         val trip = Trip(
@@ -291,6 +291,9 @@ class TripRecorder(private val appContext: Context) : LocationListener {
             try {
                 if (TripStore.save(appContext, trip)) {
                     LogBus.log("[trip] saved ride ${trip.distanceText()} in ${trip.durationText()}")
+                    // Only now is the copy of the ride in progress not needed (if Android kills the app before, it is
+                    // what brings the ride back).
+                    checkpointIo.execute { TripStore.clearCheckpoint(appContext, legId) }
                 } else {
                     LogBus.log("[trip] ride NOT saved")
                 }
@@ -334,16 +337,19 @@ class TripRecorder(private val appContext: Context) : LocationListener {
             val app = ctx.applicationContext
             checkpointIo.execute {
                 try {
-                    val t = TripStore.takeCheckpoint(app) ?: return@execute
+                    val t = TripStore.leftCheckpoint(app)
+                    if (t == null) { TripStore.clearCheckpoint(app); return@execute }
                     if (t.distanceMeters < MIN_SAVE_DISTANCE_M || t.movingTimeMs < MIN_SAVE_TIME_MS || t.points.size < 2) {
                         LogBus.log("[trip] left-over ride from the last session too short to keep (${t.distanceText()})")
+                        TripStore.clearCheckpoint(app)
                         return@execute
                     }
-                    if (TripStore.get(app, t.id) != null) return@execute
+                    if (TripStore.get(app, t.id) != null) { TripStore.clearCheckpoint(app); return@execute }
                     if (!TripStore.save(app, t)) {
-                        LogBus.log("[trip] recovered ride NOT saved")
+                        LogBus.log("[trip] recovered ride NOT saved — its copy stays for the next start")
                         return@execute
                     }
+                    TripStore.clearCheckpoint(app)
                     LogBus.log("[trip] RECOVERED ride ${t.distanceText()} in ${t.durationText()} — the app had closed mid-ride")
                     try { TripNames.ensure(app, listOf(t)) } catch (e: Exception) { LogBus.log("[trip] names failed: $e") }
                     try { Records.onTripSaved(app, t) } catch (e: Exception) { LogBus.log("[trip] records failed: $e") }

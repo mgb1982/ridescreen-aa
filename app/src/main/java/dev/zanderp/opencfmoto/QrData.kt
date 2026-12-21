@@ -262,9 +262,16 @@ data class QrData(
             return !t.contains("ssid=", ignoreCase = true) && !t.contains("://") && t.count { it == ';' } >= 5
         }
 
-        /** What the log may show of a scanned QR: never the keyless pairing QR's fields. */
-        fun loggableRaw(raw: String): String =
-            if (isKeylessPairingQr(raw)) "keyless pairing QR (${raw.trim().split(';').size} fields, not logged)" else raw
+        /** What the log may show of a scanned QR: never the keyless pairing QR's fields nor the dash's Wi-Fi password. */
+        fun loggableRaw(raw: String): String {
+            if (isKeylessPairingQr(raw)) return "keyless pairing QR (${raw.trim().split(';').size} fields, not logged)"
+            // Morini and Kove write the password without a "pwd=" in front, so [LogRedactor] can't tell it.
+            val pwd = parse(raw)?.pwd?.takeIf { it.isNotEmpty() } ?: return raw
+                .replace(Regex("""(?i)(Wifi=[^&#\s]+#)[^#&\s]*"""), "$1••••")
+                .replace(Regex("""(?i)(CQKY_[^\s&]+&)[^&\s]*"""), "$1••••")
+            val coded = java.net.URLEncoder.encode(pwd, "UTF-8")
+            return listOf(pwd, coded, coded.replace("+", "%20")).distinct().fold(raw) { s, p -> s.replace(p, "••••", ignoreCase = true) }
+        }
 
         /** Localized hint resource for a QR that is not the dash pairing QR, or null when unknown. */
         fun parseFailureHint(raw: String): Int? {

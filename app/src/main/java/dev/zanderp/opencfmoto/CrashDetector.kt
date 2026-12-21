@@ -24,7 +24,6 @@ import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import android.telephony.SmsManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import org.json.JSONArray
@@ -71,7 +70,7 @@ object CrashDetector : SensorEventListener {
     private const val MIN_TILT_DEG = 40.0
     private const val GRAV_ALPHA = 0.97f                // low-pass ≈ 0.6 s at SENSOR_DELAY_GAME
     private const val CHANNEL = "crash_alert"
-    const val NOTIF_ID = 4501
+    const val NOTIF_ID = 4501   // the alarm's own: nothing else may use it, or it would replace the alarm
 
     data class Contact(val name: String, val number: String)
 
@@ -109,7 +108,20 @@ object CrashDetector : SensorEventListener {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     fun enabled(ctx: Context) = prefs(ctx).getBoolean("on", false)
-    fun setEnabled(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("on", on).apply()
+    fun setEnabled(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean("on", on).apply()
+        app = ctx.applicationContext
+        // Mid-ride too: before, it waited for the next connection to the bike.
+        main.post { if (on && sessionActive) startSensor() else if (!on && !alarmActive) stopSensor() }
+    }
+
+    /** Without location there is no speed, and without speed no fall is ever detected. */
+    fun locationReady(ctx: Context): Boolean =
+        ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
+            try {
+                (ctx.getSystemService(Context.LOCATION_SERVICE) as? android.location.LocationManager)
+                    ?.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER) == true
+            } catch (_: Exception) { false }
     fun riderName(ctx: Context): String = prefs(ctx).getString("name", "").orEmpty()
     fun setRiderName(ctx: Context, name: String) = prefs(ctx).edit().putString("name", name.trim()).apply()
 
@@ -144,6 +156,7 @@ object CrashDetector : SensorEventListener {
                 if (enabled(app)) startSensor()
             } else if (sensorOn) {
                 disarmAt = SystemClock.elapsedRealtime() + AFTER_SESSION_MS
+                stayAwake(AFTER_SESSION_MS + 5_000L)   // the ride's own wake lock may be gone by now
                 main.postDelayed(::maybeDisarm, AFTER_SESSION_MS + 1000)
             }
         }
@@ -161,28 +174,70 @@ object CrashDetector : SensorEventListener {
         sensorOn = sm.registerListener(this, acc, SensorManager.SENSOR_DELAY_GAME, main)
         impactAt = 0L; stillSince = 0L; gravReady = false; ridingGravReady = false
         BlackBox.reset()
-        LogBus.log("[CRASH] detector armed (${contacts(app).size} contact(s), sms=${canSms(app)})")
+        ownFix = null
+        listenGps()
+        LogBus.log("[CRASH] detector armed (${contacts(app).size} contact(s), sms=${canSms(app)}, location=${locationReady(app)})")
     }
 
     private fun stopSensor() {
         if (!sensorOn) return
         (app.getSystemService(Context.SENSOR_SERVICE) as? SensorManager)?.unregisterListener(this)
         sensorOn = false
+        if (gpsOn) { gpsOn = false; LocationHub.unsubscribe(gpsOwner) }
         LogBus.log("[CRASH] detector disarmed")
     }
+
+    // The detector's own GPS: it used to read the trip recorder's, so with trip logging off it was blind.
+    private val gpsOwner = Any()
+    private var gpsOn = false
+    private var gpsTriedAt = 0L
+    @Volatile private var ownFix: Location? = null
+
+    private fun listenGps() {
+        if (gpsOn) return
+        gpsTriedAt = SystemClock.elapsedRealtime()
+        if (ContextCompat.checkSelfPermission(app, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) return
+        gpsOn = LocationHub.subscribe(
+            app, gpsOwner,
+            listOf(LocationFanout.Spec(android.location.LocationManager.GPS_PROVIDER, 1000L, 0f)),
+            android.location.LocationListener { l -> ownFix = l },
+        )
+    }
+
+    private fun fix(): Location? = listOfNotNull(ownFix, TripRecorder.lastSeen).maxByOrNull { it.elapsedRealtimeNanos }
+
+    // The alarm, its SMS and the second one must not wait for the phone to wake up by itself.
+    private var wake: android.os.PowerManager.WakeLock? = null
+
+    private fun stayAwake(ms: Long) {
+        try {
+            val wl = wake ?: (app.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager)
+                .newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "RideScreen:crash")
+                .apply { setReferenceCounted(false) }.also { wake = it }
+            wl.acquire(ms)
+        } catch (e: Exception) { LogBus.log("[CRASH] wake lock failed: $e") }
+    }
+
+    private fun letSleep() { try { wake?.let { if (it.isHeld) it.release() } } catch (_: Exception) {} }
 
     // ── Detection
 
     private fun speedKmh(): Float? {
-        val l = TripRecorder.lastSeen ?: return null
+        val l = fix() ?: return null
         val age = System.currentTimeMillis() - l.time
         if (age > 15_000L || !l.hasSpeed()) return null
         return l.speed * 3.6f
     }
 
+    private fun speedSinceImpact(now: Long): Float? {
+        val l = fix() ?: return null
+        return CrashRules.speedSince(impactAt, l.elapsedRealtimeNanos / 1_000_000L, if (l.hasSpeed()) l.speed * 3.6f else null, now)
+    }
+
     override fun onSensorChanged(e: SensorEvent) {
         if (alarmActive) return
         val now = SystemClock.elapsedRealtime()
+        if (!gpsOn && now - gpsTriedAt > 30_000L) listenGps()   // permission given during the ride
         val v = speedKmh()
         if (v != null && v >= ARM_SPEED_KMH) lastFastAt = now
         val mag = sqrt(e.values[0] * e.values[0] + e.values[1] * e.values[1] + e.values[2] * e.values[2])
@@ -208,9 +263,10 @@ object CrashDetector : SensorEventListener {
         // Field logs (21 and 25 Nov 2026): most "impacts" are bumps at 20-50 km/h and the rider just rides
         // on, yet each one kept the detector watching for 30 s. Riding on at speed ends the watch at once
         // (a crash can't do that), so a later stop right after a bump can't be taken for one.
-        movingSince = CrashRules.movingSince(movingSince, v, ARM_SPEED_KMH, now)
+        val vNow = speedSinceImpact(now)
+        movingSince = CrashRules.movingSince(movingSince, vNow, ARM_SPEED_KMH, now)
         if (CrashRules.rodeOn(movingSince, now, KEEP_RIDING_MS)) {
-            LogBus.log("[CRASH] impact dismissed: still riding at ${v?.toInt() ?: "?"} km/h for ${KEEP_RIDING_MS / 1000} s")
+            LogBus.log("[CRASH] impact dismissed: still riding at ${vNow?.toInt() ?: "?"} km/h for ${KEEP_RIDING_MS / 1000} s")
             BlackBox.discard()
             impactAt = 0L
             movingSince = 0L
@@ -225,7 +281,7 @@ object CrashDetector : SensorEventListener {
         val still = kotlin.math.abs(mag - SensorManager.GRAVITY_EARTH) < STILL_TOLERANCE
         if (!still) { stillSince = 0L; return }
         if (stillSince == 0L) stillSince = now
-        val stopped = (v ?: 0f) < STOPPED_KMH
+        val stopped = (vNow ?: 0f) < STOPPED_KMH
         if (now - stillSince >= STILL_MS && stopped) {
             impactAt = 0L
             val tilt = if (ridingGravReady) angleDeg(ridingGrav, grav) else null
@@ -262,6 +318,7 @@ object CrashDetector : SensorEventListener {
             alarmTest = test
             if (test) { LogBus.log("[CRASH] simulated alarm"); BlackBox.onSimulation(app) }
             alarmEndsAt = SystemClock.elapsedRealtime() + COUNTDOWN_S * 1000L
+            stayAwake(COUNTDOWN_S * 1000L + 10_000L)
             playAlarm()
             showAlarmUi()
             main.post(dashTick)
@@ -287,7 +344,31 @@ object CrashDetector : SensorEventListener {
             WearBridge.sendToWatches(ctx.applicationContext, WearBridge.PATH_CRASH, "stop")
             LogBus.log("[CRASH] alarm cancelled ($from)")
             CrashAlertActivity.close()
+            letSleep()
+            // Still armed for what is left of the minutes after the ride.
+            val rest = disarmAt - SystemClock.elapsedRealtime()
+            if (sensorOn && !sessionActive && rest > 0) stayAwake(rest + 5_000L)
+            maybeDisarm()
         }
+    }
+
+    /** "I'm OK" from the watch: it waits for an answer, so it always gets one, also when it asks twice. */
+    fun okFromWatch(ctx: Context) {
+        app = ctx.applicationContext
+        main.post {
+            if (alarmActive) cancelAlarm(ctx, "watch")
+            else WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, if (flow.phase == CrashFlow.Phase.SENT) watchState else "stop")
+        }
+    }
+
+    /** What the watch was last told after the count: "sending", "sent" or "failed". */
+    private var watchState = "sending"
+
+    private fun tellWatch(s: String) {
+        watchState = s
+        WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, s)
+        // An older watch app doesn't know "failed" and would go on buzzing; the new one keeps its text.
+        if (s == "failed") WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, "stop")
     }
 
     /**
@@ -316,14 +397,71 @@ object CrashDetector : SensorEventListener {
         DashCards.crashClear()
         alarmActive = false
         stopAlarmSound()
-        WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, "sent")
         val test = alarmTest
-        val sent = sendAlerts(app, followUp = false, test = test)
-        CrashAlertActivity.showSent(sent, test)
-        if (!test && sent.isNotEmpty()) main.postDelayed({ sendAlerts(app, followUp = true, test = false) }, FOLLOW_UP_MS)
-        if (flow.takeCall(contacts(app).isNotEmpty(), canCall(app))) callFirstContact(app)
         dismissNotification(app)
-        if (!test) postSentNotification(app, sent)
+        if (test) {
+            CrashAlertActivity.showTest(sendAlerts(app, followUp = false, test = true) {})
+            tellWatch("sent")
+            letSleep()
+            maybeDisarm()
+            return@Runnable
+        }
+        stayAwake(FOLLOW_UP_MS + 10 * 60_000L)   // the retries and the second SMS
+        tellWatch("sending")
+        val list = sendAlerts(app, followUp = false, test = false) { showSending(it) }
+        if (list.isEmpty()) {
+            val text = app.getString(R.string.crash_sent_none)
+            CrashAlertActivity.showStatus(text)
+            postSentNotification(app, text)
+            tellWatch("failed")
+            letSleep()
+        } else scheduleFollowUp(app)
+        if (flow.takeCall(contacts(app).isNotEmpty(), canCall(app))) callFirstContact(app)
+        maybeDisarm()
+    }
+
+    /** Only what the network has confirmed is called "sent". */
+    private fun showSending(b: CrashSmsBatch) {
+        val lines = ArrayList<String>()
+        if (b.sent.isNotEmpty()) lines += app.getString(R.string.crash_sent_to, b.sent.joinToString(", "))
+        if (b.failed.isNotEmpty()) lines += app.getString(R.string.crash_send_failed, b.failed.joinToString(", "))
+        if (b.waiting.isNotEmpty()) {
+            lines += app.getString(if (b.retrying) R.string.crash_send_retry else R.string.crash_sending, b.waiting.joinToString(", "))
+        }
+        val text = lines.joinToString("\n")
+        CrashAlertActivity.showStatus(text)
+        postSentNotification(app, text)
+        if (b.sent.isNotEmpty()) { if (watchState != "sent") tellWatch("sent") }
+        else if (b.done) tellWatch("failed")
+    }
+
+    // The second SMS, by two ways: the handler, and an alarm in case Android has frozen the app meanwhile. The due time
+    // is on disk, so it goes out once, also if the process died.
+    private fun scheduleFollowUp(ctx: Context) {
+        prefs(ctx).edit().putLong(KEY_FOLLOW_UP, System.currentTimeMillis() + FOLLOW_UP_MS).commit()
+        main.postDelayed({ runFollowUp(app) }, FOLLOW_UP_MS)
+        try {
+            (ctx.getSystemService(Context.ALARM_SERVICE) as android.app.AlarmManager).setAndAllowWhileIdle(
+                android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + FOLLOW_UP_MS + 5_000L,
+                PendingIntent.getBroadcast(
+                    ctx, 3, Intent(ctx, CrashActionReceiver::class.java).setAction(CrashActionReceiver.ACTION_FOLLOW_UP),
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                ),
+            )
+        } catch (e: Exception) { LogBus.log("[CRASH] second SMS alarm not set: $e") }
+    }
+
+    private const val KEY_FOLLOW_UP = "follow_up_due"
+
+    fun runFollowUp(ctx: Context) {
+        app = ctx.applicationContext
+        main.post {
+            if (prefs(app).getLong(KEY_FOLLOW_UP, 0L) == 0L) return@post
+            prefs(app).edit().remove(KEY_FOLLOW_UP).commit()
+            stayAwake(6 * 60_000L)
+            val list = sendAlerts(app, followUp = true, test = false) { if (it.done) letSleep() }
+            if (list.isEmpty()) letSleep()
+        }
     }
 
     /**
@@ -417,15 +555,14 @@ object CrashDetector : SensorEventListener {
         try { (ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIF_ID) } catch (_: Exception) {}
     }
 
-    private fun postSentNotification(ctx: Context, sentTo: List<String>) {
+    private fun postSentNotification(ctx: Context, text: String) {
         try {
             val nm = ensureChannel(ctx)
-            val text = if (sentTo.isEmpty()) ctx.getString(R.string.crash_sent_none)
-                else ctx.getString(R.string.crash_sent_to, sentTo.joinToString(", "))
             nm.notify(NOTIF_ID + 1, NotificationCompat.Builder(ctx, CHANNEL)
                 .setSmallIcon(R.drawable.ic_power)
-                .setContentTitle(ctx.getString(R.string.crash_sent_title))
+                .setContentTitle(ctx.getString(R.string.crash_channel))
                 .setContentText(text)
+                .setOnlyAlertOnce(true)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(text))
                 .build())
         } catch (_: Exception) {}
@@ -451,43 +588,41 @@ object CrashDetector : SensorEventListener {
     // is off (2.3 crash: "lateinit property app has not been initialized").
     private fun currentLocation(ctx: Context = app): Location? = RideExtras.lastLocation(ctx.applicationContext, 10 * 60_000L)
 
-    /** @return names of the contacts the SMS went to (empty if none / not possible). */
-    fun sendAlerts(ctx: Context, followUp: Boolean, test: Boolean, forceSend: Boolean = false): List<String> {
+    /**
+     * Hands the SMS to Android and follows each one: [onChange] tells what the network has confirmed so far.
+     * @return the contacts being texted (empty if none / not possible). Main thread.
+     */
+    internal fun sendAlerts(
+        ctx: Context, followUp: Boolean, test: Boolean, forceSend: Boolean = false, onChange: (CrashSmsBatch) -> Unit,
+    ): List<String> {
         val list = contacts(ctx)
-        val here = currentLocation(ctx)
-        val text = messageText(ctx, here, followUp, test)
+        val names = list.map { it.name.ifBlank { it.number } }
         if (test && !forceSend) {
-            LogBus.log("[CRASH] simulation — would send to ${list.size} contact(s): $text")
-            return list.map { it.name.ifBlank { it.number } }
+            LogBus.log("[CRASH] simulation — would send to ${list.size} contact(s)")
+            return names
         }
         if (!canSms(ctx)) {
             LogBus.log("[CRASH] SMS not possible (store=${BuildConfig.STORE}, permission=${ContextCompat.checkSelfPermission(ctx, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED})")
             return emptyList()
         }
-        val sms: SmsManager = if (Build.VERSION.SDK_INT >= 31) ctx.getSystemService(SmsManager::class.java)
-            else @Suppress("DEPRECATION") SmsManager.getDefault()
-        val sent = ArrayList<String>()
-        for (c in list) {
-            try {
-                val parts = sms.divideMessage(text)
-                sms.sendMultipartTextMessage(c.number, null, parts, null, null)
-                sent += c.name.ifBlank { c.number }
-            } catch (e: Exception) {
-                LogBus.log("[CRASH] SMS to ${c.name} failed: $e")
-            }
-        }
-        LogBus.log("[CRASH] ${if (followUp) "follow-up " else ""}SMS sent to ${sent.size}/${list.size}")
-        return sent
+        if (list.isEmpty()) return emptyList()
+        LogBus.log("[CRASH] ${if (followUp) "second " else ""}SMS to ${list.size} contact(s)")
+        CrashSmsSender(ctx.applicationContext, list, messageText(ctx, currentLocation(ctx), followUp, test), onChange).start()
+        return names
     }
 }
 
 /** Notification action "I'm OK". */
 class CrashActionReceiver : android.content.BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == ACTION_OK) CrashDetector.cancelAlarm(context, "notification")
+        when (intent.action) {
+            ACTION_OK -> CrashDetector.cancelAlarm(context, "notification")
+            ACTION_FOLLOW_UP -> CrashDetector.runFollowUp(context)
+        }
     }
 
     companion object {
         const val ACTION_OK = "dev.zanderp.opencfmoto.CRASH_OK"
+        const val ACTION_FOLLOW_UP = "dev.zanderp.opencfmoto.CRASH_FOLLOW_UP"
     }
 }

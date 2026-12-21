@@ -11,13 +11,25 @@ package dev.zanderp.opencfmoto
  */
 internal object PkeReply {
     /** True only when the reply is for [actionCode] and its result field is exactly `0`. */
-    fun rejected(reply: String?, actionCode: String): Boolean {
-        val p = reply?.trim()?.removeSuffix("#")?.split(",") ?: return false
-        if (p.firstOrNull() != "*AT") return false
+    fun rejected(reply: String?, actionCode: String): Boolean = result(reply, actionCode) == "0"
+
+    /** True only when the reply is for [actionCode] and its result field is exactly `1`. */
+    fun accepted(reply: String?, actionCode: String): Boolean = result(reply, actionCode) == "1"
+
+    private fun result(reply: String?, actionCode: String): String? {
+        val p = reply?.trim()?.removeSuffix("#")?.split(",") ?: return null
+        if (p.firstOrNull() != "*AT") return null
         val i = p.indexOf("001")
-        if (i < 1 || p.size < i + 3) return false
-        return p[i + 1] == actionCode && p[i + 2] == "0"
+        if (i < 1 || p.size < i + 3 || p[i + 1] != actionCode) return null
+        return p[i + 2]
     }
+
+    /**
+     * Nothing says the order was carried out: the write went out, but the box did not accept it and the state was not
+     * read back as asked. It must not be told as done (the bike may still be open).
+     */
+    fun unconfirmed(want: Boolean?, lockedAfter: Boolean?, accepted: Boolean, rejected: Boolean): Boolean =
+        !accepted && !rejected && (want == null || lockedAfter != want)
 
     /**
      * The bike did not end up as asked. A read-back wins when there is one (a rejected lock on a bike

@@ -135,11 +135,17 @@ object TelemetryNotice {
     private const val PREFS = "whats_new"
     private const val KEY = "telemetry_notice_seen"
 
+    fun seen(ctx: Context): Boolean = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)
+
     fun maybeShow(activity: Activity) {
         val p = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (p.getBoolean(KEY, false) || activity.isFinishing || activity.isDestroyed) return
-        p.edit().putBoolean(KEY, true).apply()
         MaterialAlertDialogBuilder(activity)
+            .setOnDismissListener {
+                // Read and answered (after the button's own action): from now on the reports may go, if still on.
+                p.edit().putBoolean(KEY, true).apply()
+                AnonymousTelemetry.onAppStart(activity.applicationContext)
+            }
             .setTitle(R.string.telemetry_notice_title)
             .setMessage(R.string.telemetry_notice_body)
             .setPositiveButton(R.string.telemetry_notice_ok, null)

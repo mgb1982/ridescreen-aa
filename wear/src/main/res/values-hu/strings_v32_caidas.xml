@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_cancelling">Megszakítás…</string>
+    <string name="crash_unconfirmed">A telefon nem válaszol. Szakítsd meg a telefonon.</string>
+    <string name="crash_sending">SMS küldése…</string>
+    <string name="crash_failed">Az SMS nem ment el. Kérj segítséget, ha kell.</string>
+</resources>

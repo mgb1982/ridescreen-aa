@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_sending">SMS gönderiliyor: %1$s…</string>
+    <string name="crash_send_retry">SMS henüz gitmedi (%1$s). Yeniden deneniyor…</string>
+    <string name="crash_send_failed">SMS doğrulanamadı (%1$s). İhtiyacın varsa yardım iste.</string>
+    <string name="crash_warn_location">Konumu aç ve uygulamaya izin ver: konum olmadan düşmeler algılanmaz (buraya dokun)</string>
+</resources>

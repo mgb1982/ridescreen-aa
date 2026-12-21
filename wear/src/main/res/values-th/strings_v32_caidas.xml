@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_cancelling">กำลังยกเลิก…</string>
+    <string name="crash_unconfirmed">โทรศัพท์ไม่ตอบ ยกเลิกบนโทรศัพท์</string>
+    <string name="crash_sending">กำลังส่ง SMS…</string>
+    <string name="crash_failed">SMS ไม่ออก ขอความช่วยเหลือหากต้องการ</string>
+</resources>

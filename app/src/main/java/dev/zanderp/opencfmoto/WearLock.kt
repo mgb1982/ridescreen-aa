@@ -45,7 +45,7 @@ object WearLock {
                     LogBus.log("[PKE-watch] send failed: $e")
                     PkeUnlock.Result(false, PkeUnlock.Failure.NO_ANSWER, PkeUnlock.Action.LOCK)
                 }
-                val ok = res.ok && !res.mismatch
+                val ok = res.done
                 reply(app, node, ok, PkeUnlockUi.resultText(app, PkeUnlock.Action.LOCK, res))
             } finally {
                 busy.set(false)

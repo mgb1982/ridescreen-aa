@@ -234,7 +234,7 @@ object YearInReview {
         )
         try {
             nm.notify(
-                4501,
+                4513,
                 NotificationCompat.Builder(ctx, "yir")
                     .setSmallIcon(R.drawable.ic_launcher_monochrome)
                     .setContentTitle(ctx.getString(R.string.yir_notif_title, year))

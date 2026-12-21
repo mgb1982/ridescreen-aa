@@ -27,6 +27,20 @@ object CameraCountryPolicy {
     val restrictedCodes: Set<String> = setOf("FR", "DE", "CH")
     /** A known country says nothing about positions farther than this from where it was resolved (m). */
     const val validWithinMeters = 50_000.0
+    /**
+     * ...and near a restricted country, no farther than this: 50 km from the last answer can already be well inside it,
+     * and offline no new answer comes at the border.
+     */
+    const val validNearRestrictedMeters = 5_000.0
+    /** Generous boxes around France (mainland, Brittany, Corsica), Germany and Switzerland: south, north, west, east. */
+    private val nearRestricted = listOf(
+        doubleArrayOf(42.2, 51.2, -1.9, 8.4), doubleArrayOf(46.3, 49.0, -5.4, -1.9), doubleArrayOf(41.2, 43.2, 8.4, 9.7),
+        doubleArrayOf(45.7, 55.2, 5.8, 15.2),
+    )
+
+    fun validMeters(latitude: Double, longitude: Double): Double =
+        if (nearRestricted.any { latitude in it[0]..it[1] && longitude in it[2]..it[3] }) validNearRestrictedMeters else validWithinMeters
+
     /** Ask again after moving this far (m)... */
     const val requeryMeters = 3_000.0
     /** ...and not sooner than this after the last request (s). */
@@ -34,7 +48,7 @@ object CameraCountryPolicy {
 
     fun camerasAllowed(known: KnownCountry?, latitude: Double, longitude: Double): Boolean {
         if (known == null || known.code.isEmpty() ||
-            distanceMeters(known.latitude, known.longitude, latitude, longitude) > validWithinMeters
+            distanceMeters(known.latitude, known.longitude, latitude, longitude) > validMeters(latitude, longitude)
         ) return false
         return known.code.uppercase(Locale.ROOT) !in restrictedCodes
     }

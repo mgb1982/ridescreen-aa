@@ -26,7 +26,7 @@ The dash shows a QR that is a URL with a query string, e.g.:
 ```
 http://www.carbit.com.cn/downsdk/657/658/_sdk?modelid=37416&sn=peTz&action=9
    &ssid=CFMOTO-f46457&pwd=59a9cddc94&auth=wpa2-psk
-   &mac=6C:09:4A:0F:6C:F8&name=CFMOTO-f46457
+   &mac=6C:xx:xx:xx:xx:xx&name=CFMOTO-f46457
 ```
 
 - `ssid` / `pwd` / `auth` / `mac` / `name` — **stable across scans** (the bike's Wi-Fi AP creds).

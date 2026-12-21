@@ -62,13 +62,13 @@ object DestinationFlow {
     fun goPlace(activity: Activity, place: MapPlace) {
         val aaLive = AaVideoBridge.pipeline != null
         if (GpxSession.active && DashRemote.isAvailable) {
-            LogBus.log("[search] phone → dash: ${place.name}")
+            LogBus.log("[search] phone → dash: a picked place")
             if (!GpxNavSync.request(place)) GpxActivity.startPlace(activity, place)
             return
         }
         if (aaLive && !GpxSession.active) {
             NavApps.ensureChosen(activity) {
-                LogBus.log("[search] AA: picked on the phone → ${place.name}")
+                LogBus.log("[search] AA: a place picked on the phone")
                 NavLauncher.navigateLatLon(activity, place.lat, place.lon, place.name, LogBus::log)
             }
             return
@@ -89,7 +89,7 @@ object DestinationFlow {
     /** Look up [dest] (location-biased when possible), then fire the navigation app with lat/lng. */
     fun sendToAndroidAuto(activity: Activity, dest: String) {
         Toast.makeText(activity, activity.getString(R.string.main_sent_aa, dest), Toast.LENGTH_SHORT).show()
-        LogBus.log("[search] AA: looking up \"$dest\"…")
+        LogBus.log("[search] AA: looking up a place (${dest.length} letters)…")   // never the place: logs are shared
         val near = lastKnownLatLon(activity)
         NominatimSearch.searchAsync(
             query = dest, nearLat = near?.first, nearLon = near?.second,
@@ -98,19 +98,19 @@ object DestinationFlow {
                     val best = places.firstOrNull()
                     if (best != null) {
                         val place = best.name.ifBlank { dest }
-                        LogBus.log("[search] AA: resolved → $place (${best.lat},${best.lon})")
+                        LogBus.log("[search] AA: resolved")
                         if (!NavLauncher.navigate(activity, place, LogBus::log)) {
                             NavLauncher.navigateLatLon(activity, best.lat, best.lon, place, LogBus::log)
                         }
                     } else {
-                        LogBus.log("[search] AA: no geocode hit — free-text navigate \"$dest\"")
+                        LogBus.log("[search] AA: no geocode hit — free-text navigate")
                         NavLauncher.navigate(activity, dest, LogBus::log)
                     }
                 }
             },
             onError = { err ->
                 activity.runOnUiThread {
-                    LogBus.log("[search] AA: geocode failed ($err) — free-text navigate \"$dest\"")
+                    LogBus.log("[search] AA: geocode failed ($err) — free-text navigate")
                     NavLauncher.navigate(activity, dest, LogBus::log)
                 }
             },

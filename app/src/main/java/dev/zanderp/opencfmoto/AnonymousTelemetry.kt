@@ -40,8 +40,11 @@ object AnonymousTelemetry {
     private val flushRunning = AtomicBoolean(false)
     @Volatile private var lastErrorEnqueueMs = 0L
 
+    /** On in Settings, and the rider has already been told: nothing leaves the phone before the notice. */
+    private fun allowed(ctx: Context) = AppSettings.anonymousTelemetry(ctx) && TelemetryNotice.seen(ctx)
+
     fun onAppStart(ctx: Context) {
-        if (!AppSettings.anonymousTelemetry(ctx)) return
+        if (!allowed(ctx)) return
         io.execute {
             try {
                 ensureUuid(ctx)
@@ -55,7 +58,7 @@ object AnonymousTelemetry {
 
     /** Queue a non-fatal connection/UI error (rate-limited). No-op when telemetry is off. */
     fun reportError(ctx: Context, detail: String, oncePerDay: Boolean = false) {
-        if (!AppSettings.anonymousTelemetry(ctx)) return
+        if (!allowed(ctx)) return
         val now = System.currentTimeMillis()
         if (oncePerDay && !firstToday(ctx, detail, now)) return
         if (now - lastErrorEnqueueMs < ERROR_COOLDOWN_MS) return
@@ -86,7 +89,7 @@ object AnonymousTelemetry {
     }
 
     fun flushSoon(ctx: Context) {
-        if (!AppSettings.anonymousTelemetry(ctx)) return
+        if (!allowed(ctx)) return
         io.execute {
             try {
                 flush(ctx)
@@ -192,7 +195,7 @@ object AnonymousTelemetry {
     private fun flush(ctx: Context) {
         if (!flushRunning.compareAndSet(false, true)) return
         try {
-            if (!AppSettings.anonymousTelemetry(ctx)) return
+            if (!allowed(ctx)) return
             val url = endpoint()
             if (url.isEmpty()) return
             val uuid = ensureUuid(ctx)

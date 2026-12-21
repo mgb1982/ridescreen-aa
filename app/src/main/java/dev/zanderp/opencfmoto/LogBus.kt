@@ -44,7 +44,7 @@ object LogBus {
         if (sb.length > MAX_BUF) sb.delete(0, sb.length - KEEP_BUF)
         // Mirror to logcat so the full diagnostic stream is capturable over adb (`adb logcat -s
         // OpenCfMoto:*`) during on-hardware debugging, not just in the in-app log view.
-        Log.i(TAG, safe)
+        try { Log.i(TAG, safe) } catch (_: RuntimeException) {}   // unit tests on the JVM have no logcat
         try { listener?.invoke(line) } catch (_: Exception) {}
     }
 

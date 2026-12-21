@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_cancelling">Anulowanie…</string>
+    <string name="crash_unconfirmed">Telefon nie odpowiada. Anuluj na telefonie.</string>
+    <string name="crash_sending">Wysyłanie SMS-a…</string>
+    <string name="crash_failed">SMS nie wyszedł. Wezwij pomoc, jeśli jej potrzebujesz.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_sending">Sending the SMS to %1$s…</string>
+    <string name="crash_send_retry">The SMS to %1$s has not gone out yet. Trying again…</string>
+    <string name="crash_send_failed">Could not confirm the SMS to %1$s. Ask for help if you need it.</string>
+    <string name="crash_warn_location">Turn on location and allow it for the app: without it, falls are not detected (tap here)</string>
+</resources>

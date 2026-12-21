@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_cancelling">正在取消…</string>
+    <string name="crash_unconfirmed">手机没有回应，请在手机上取消。</string>
+    <string name="crash_sending">正在发送短信…</string>
+    <string name="crash_failed">短信没有发出，需要时请求助。</string>
+</resources>

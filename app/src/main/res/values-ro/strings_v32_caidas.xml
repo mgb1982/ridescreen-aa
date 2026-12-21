@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_sending">Se trimite SMS-ul către %1$s…</string>
+    <string name="crash_send_retry">SMS-ul către %1$s nu a plecat încă. Se reîncearcă…</string>
+    <string name="crash_send_failed">SMS-ul către %1$s nu a fost confirmat. Cere ajutor dacă ai nevoie.</string>
+    <string name="crash_warn_location">Pornește localizarea și permite-o aplicației: fără ea căzăturile nu sunt detectate (atinge aici)</string>
+</resources>

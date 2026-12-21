@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_sending">Wysyłanie SMS-a do: %1$s…</string>
+    <string name="crash_send_retry">SMS do: %1$s jeszcze nie wyszedł. Ponawiam…</string>
+    <string name="crash_send_failed">Nie potwierdzono SMS-a do: %1$s. Wezwij pomoc, jeśli jej potrzebujesz.</string>
+    <string name="crash_warn_location">Włącz lokalizację i zezwól na nią aplikacji: bez niej upadki nie są wykrywane (dotknij tutaj)</string>
+</resources>

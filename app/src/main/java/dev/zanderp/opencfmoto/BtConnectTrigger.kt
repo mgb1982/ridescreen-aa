@@ -120,8 +120,8 @@ class BtConnectTrigger : BroadcastReceiver() {
     }
 
     /**
-     * Manel's Zontes dash is bonded twice: classic Bluetooth DC:0D:30:85:10:66 (what actually connects)
-     * and DD:0D:30:85:10:66 (same chip, other address — probably the BLE bond the official app made).
+     * Manel's Zontes dash is bonded twice: classic Bluetooth DC:xx:xx:xx:xx:xx (what actually connects)
+     * and DD:xx:xx:xx:xx:xx (same chip, other address — probably the BLE bond the official app made).
      * The picker saved the DD one, so the trigger never matched. Accept the same name, or the same
      * address apart from the first byte.
      */

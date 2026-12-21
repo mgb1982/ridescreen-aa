@@ -19,7 +19,7 @@ import java.util.Locale
 object BatteryAlertNotifier {
     private const val PREFS = "battery_alert"
     private const val CHANNEL = "bike_battery"
-    private const val NOTIF_ID = 4501
+    private const val NOTIF_ID = 4511
     private const val MAX_READING_AGE_MS = 3 * 60_000L
 
     /** Call when the bike is parked (parking saved / locked). Never throws. */

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_sending">Отправка SMS: %1$s…</string>
+    <string name="crash_send_retry">SMS ещё не ушло (%1$s). Повторяю…</string>
+    <string name="crash_send_failed">SMS не подтверждено (%1$s). Позовите на помощь, если она нужна.</string>
+    <string name="crash_warn_location">Включите геолокацию и разрешите её приложению: без неё падения не распознаются (нажмите здесь)</string>
+</resources>

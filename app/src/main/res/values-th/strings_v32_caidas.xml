@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_sending">กำลังส่ง SMS ถึง %1$s…</string>
+    <string name="crash_send_retry">SMS ถึง %1$s ยังไม่ออก กำลังลองใหม่…</string>
+    <string name="crash_send_failed">ยืนยัน SMS ถึง %1$s ไม่ได้ ขอความช่วยเหลือหากต้องการ</string>
+    <string name="crash_warn_location">เปิดตำแหน่งและอนุญาตให้แอปใช้ หากไม่มีจะตรวจจับการล้มไม่ได้ (แตะที่นี่)</string>
+</resources>

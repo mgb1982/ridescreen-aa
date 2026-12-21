@@ -167,8 +167,19 @@ class CrashSettingsActivity : AppCompatActivity() {
                 MaterialAlertDialogBuilder(this)
                     .setMessage(getString(R.string.crash_test_sms_confirm, CrashDetector.contacts(this).joinToString(", ") { it.name.ifBlank { it.number } }))
                     .setPositiveButton(R.string.crash_test_sms) { _, _ ->
-                        val sent = CrashDetector.sendAlerts(this, followUp = false, test = true, forceSend = true)
-                        Toast.makeText(this, getString(R.string.crash_sent_to, sent.joinToString(", ").ifBlank { "—" }), Toast.LENGTH_LONG).show()
+                        val app = applicationContext
+                        val names = CrashDetector.sendAlerts(this, followUp = false, test = true, forceSend = true) { b ->
+                            if (!b.done) return@sendAlerts
+                            val text = listOfNotNull(
+                                b.sent.takeIf { it.isNotEmpty() }?.let { app.getString(R.string.crash_sent_to, it.joinToString(", ")) },
+                                b.failed.takeIf { it.isNotEmpty() }?.let { app.getString(R.string.crash_send_failed, it.joinToString(", ")) },
+                            ).joinToString("\n")
+                            Toast.makeText(app, text, Toast.LENGTH_LONG).show()
+                        }
+                        Toast.makeText(
+                            this, if (names.isEmpty()) getString(R.string.crash_sent_none) else getString(R.string.crash_sending, names.joinToString(", ")),
+                            Toast.LENGTH_LONG,
+                        ).show()
                     }
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()
@@ -195,6 +206,7 @@ class CrashSettingsActivity : AppCompatActivity() {
 
     private fun requestNeeded() {
         val want = ArrayList<String>()
+        if (!granted(Manifest.permission.ACCESS_FINE_LOCATION)) want += listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
         if (CrashDetector.smsSupported && !granted(Manifest.permission.SEND_SMS)) want += Manifest.permission.SEND_SMS
         if (CrashDetector.smsSupported && !granted(Manifest.permission.CALL_PHONE)) want += Manifest.permission.CALL_PHONE
         if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) want += Manifest.permission.POST_NOTIFICATIONS
@@ -204,6 +216,7 @@ class CrashSettingsActivity : AppCompatActivity() {
             !shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS)
         ) { showRestrictedHelp(); return }
         if (want.isNotEmpty()) askPerms.launch(want.toTypedArray())
+        else if (!CrashDetector.locationReady(this)) try { startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) } catch (_: Exception) {}
         else if (!fullScreenOk()) openFullScreenSettings()
     }
 
@@ -241,6 +254,7 @@ class CrashSettingsActivity : AppCompatActivity() {
         }
         val problems = ArrayList<String>()
         if (CrashDetector.enabled(this)) {
+            if (!CrashDetector.locationReady(this)) problems += getString(R.string.crash_warn_location)
             if (list.isEmpty()) problems += getString(R.string.crash_warn_contacts)
             if (CrashDetector.smsSupported && !granted(Manifest.permission.SEND_SMS)) problems += getString(R.string.crash_warn_sms)
             if (CrashDetector.smsSupported && !granted(Manifest.permission.CALL_PHONE)) problems += getString(R.string.crash_warn_call)

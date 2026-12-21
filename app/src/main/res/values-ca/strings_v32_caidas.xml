@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_sending">Enviant l\'SMS a %1$s…</string>
+    <string name="crash_send_retry">L\'SMS a %1$s encara no ha sortit. Tornant-ho a provar…</string>
+    <string name="crash_send_failed">No s\'ha pogut confirmar l\'SMS a %1$s. Demana ajuda si la necessites.</string>
+    <string name="crash_warn_location">Activa la ubicació i dona permís a l\'app: sense ella no es detecten les caigudes (toca aquí)</string>
+</resources>

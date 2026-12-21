@@ -273,7 +273,7 @@ class TripVideoService : Service() {
         const val ACTION_CANCEL = "dev.zanderp.opencfmoto.TRIP_VIDEO_CANCEL"
         private const val CH_PROGRESS = "trip_video"
         private const val CH_DONE = "trip_video_done"
-        private const val NOTIF_PROGRESS = 4601
-        private const val NOTIF_DONE = 4602
+        private const val NOTIF_PROGRESS = 4611
+        private const val NOTIF_DONE = 4612
     }
 }

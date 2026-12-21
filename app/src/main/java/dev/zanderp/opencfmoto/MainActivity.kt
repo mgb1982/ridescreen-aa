@@ -796,6 +796,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Android gives a screen it rebuilds its first intent again: an old "Connect" (which can unlock the bike) must
+        // not run a second time without anybody tapping.
+        if (LaunchOrders.stale(savedInstanceState != null, intent?.flags ?: 0)) LaunchOrders.KEYS.forEach { intent?.removeExtra(it) }
         AppSettings.applyToHolder(this)
         DashboardMode.publishShortcut(this)
         enableEdgeToEdge()

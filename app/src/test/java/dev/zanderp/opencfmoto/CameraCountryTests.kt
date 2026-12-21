@@ -28,7 +28,9 @@ class CameraCountryTests {
 
     @Test
     fun testFarFromTheKnownPositionHidesCameras() {
-        assertTrue(CameraCountryPolicy.camerasAllowed(known("ES"), 42.4, 2.0))
+        // Going north from (42, 2) is the way to France: there the answer is good for 5 km only (audit of 22 Dec 2026).
+        assertFalse(CameraCountryPolicy.camerasAllowed(known("ES"), 42.4, 2.0))
+        assertTrue(CameraCountryPolicy.camerasAllowed(known("ES"), 41.6, 2.0))
         assertFalse(CameraCountryPolicy.camerasAllowed(known("ES"), 42.5, 2.0))
     }
 

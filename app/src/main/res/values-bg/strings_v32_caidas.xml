@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_sending">Изпращане на SMS до %1$s…</string>
+    <string name="crash_send_retry">SMS-ът до %1$s още не е тръгнал. Нов опит…</string>
+    <string name="crash_send_failed">SMS-ът до %1$s не е потвърден. Потърси помощ, ако ти трябва.</string>
+    <string name="crash_warn_location">Включи местоположението и го разреши на приложението: без него паданията не се откриват (докосни тук)</string>
+</resources>

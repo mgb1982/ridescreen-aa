@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_cancelling">취소 중…</string>
+    <string name="crash_unconfirmed">휴대폰이 응답하지 않습니다. 휴대폰에서 취소하세요.</string>
+    <string name="crash_sending">문자 보내는 중…</string>
+    <string name="crash_failed">문자가 나가지 않았습니다. 필요하면 도움을 요청하세요.</string>
+</resources>

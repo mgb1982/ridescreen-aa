@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: crash alarm, what really happened with the SMS -->
+    <string name="crash_sending">SMS küldése: %1$s…</string>
+    <string name="crash_send_retry">Az SMS még nem ment el (%1$s). Újrapróbálom…</string>
+    <string name="crash_send_failed">Az SMS nincs megerősítve (%1$s). Kérj segítséget, ha szükséged van rá.</string>
+    <string name="crash_warn_location">Kapcsold be a helymeghatározást, és engedélyezd az appnak: nélküle az esést nem észleli (koppints ide)</string>
+</resources>

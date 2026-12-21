@@ -50,7 +50,9 @@ import java.lang.ref.WeakReference
 
 /**
  * 🆘 Crash alarm on the watch: strong vibration + a full-screen "I'm OK" that cancels it on the phone.
- * Driven by the phone's /ocm/crash messages ("start:<s>", "stop", "sent").
+ * Driven by the phone's /ocm/crash messages ("start:<s>", "stop", "sending", "sent", "failed").
+ * "I'm OK" is asked for again until the phone answers: the message can get lost, and saying "cancelled" while the
+ * phone goes on counting would send the SMS all the same.
  */
 object CrashAlert {
     const val PATH = "/ocm/crash"
@@ -59,8 +61,15 @@ object CrashAlert {
 
     @Volatile var endsAt = 0L
         private set
-    @Volatile var state = "idle"   // idle | counting | sent
+    @Volatile var state = "idle"   // idle | counting | cancelling | unconfirmed | sending | sent | failed
         private set
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private var askedAt = 0L
+    private const val ASK_EVERY_MS = 2_000L
+    private const val UNCONFIRMED_AFTER_MS = 10_000L
+    private const val GIVE_UP_AFTER_MS = 5 * 60_000L
+    /** The phone's last word can get lost too: the buzzing must not go on for ever. */
+    private const val SILENT_AFTER_MS = 30_000L
 
     fun onMessage(ctx: Context, text: String) {
         when {
@@ -70,18 +79,42 @@ object CrashAlert {
                 state = "counting"
                 vibrate(ctx, true)
                 notifyAlarm(ctx)
+                val app = ctx.applicationContext
+                val mine = endsAt
+                main.postDelayed({ if (state == "counting" && endsAt == mine) end(app, "unconfirmed") }, s * 1000L + SILENT_AFTER_MS)
             }
-            text == "stop" -> { state = "idle"; vibrate(ctx, false); dismiss(ctx); CrashActivity.refresh() }
-            text == "sent" -> { state = "sent"; vibrate(ctx, false); dismiss(ctx); CrashActivity.refresh() }
+            // "failed" comes with a "stop" for older watch apps: here its text stays until the rider closes it.
+            text == "stop" -> if (state != "failed") end(ctx, "idle")
+            text == "sending" || text == "sent" || text == "failed" -> end(ctx, text)
         }
     }
 
-    fun imOk(ctx: Context) {
-        PhoneLink.send(ctx, PATH, "ok")
-        state = "idle"
+    private fun end(ctx: Context, s: String) {
+        state = s
         vibrate(ctx, false)
         dismiss(ctx)
+        CrashActivity.refresh()
     }
+
+    fun imOk(ctx: Context) {
+        val app = ctx.applicationContext
+        end(app, "cancelling")
+        askedAt = SystemClock.elapsedRealtime()
+        main.removeCallbacksAndMessages(null)
+        ask(app)
+    }
+
+    private fun ask(app: Context) {
+        if (state != "cancelling" && state != "unconfirmed") return   // the phone has answered
+        val waited = SystemClock.elapsedRealtime() - askedAt
+        if (waited >= GIVE_UP_AFTER_MS) return
+        if (state == "cancelling" && waited >= UNCONFIRMED_AFTER_MS) { state = "unconfirmed"; CrashActivity.refresh() }
+        PhoneLink.send(app, PATH, "ok")
+        main.postDelayed({ ask(app) }, ASK_EVERY_MS)
+    }
+
+    /** The rider closes the last text. */
+    fun close() { if (state != "counting" && state != "cancelling") state = "idle" }
 
     private fun vibrator(ctx: Context): Vibrator? =
         if (Build.VERSION.SDK_INT >= 31) (ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
@@ -124,7 +157,7 @@ object CrashAlert {
 
 class CrashActivity : ComponentActivity() {
     private var secs by mutableIntStateOf(0)
-    private var sent by mutableStateOf(false)
+    private var shown by mutableStateOf("counting")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -162,26 +195,37 @@ class CrashActivity : ComponentActivity() {
                         stringResource(R.string.crash_title), color = Color.White, fontSize = 16.sp,
                         textAlign = TextAlign.Center, fontWeight = FontWeight.Bold,
                     )
-                    if (sent) {
+                    val text = when (shown) {
+                        "cancelling" -> R.string.crash_cancelling
+                        "unconfirmed" -> R.string.crash_unconfirmed
+                        "sending" -> R.string.crash_sending
+                        "sent" -> R.string.crash_sent
+                        "failed" -> R.string.crash_failed
+                        else -> null
+                    }
+                    if (text != null) {
                         Text(
-                            stringResource(R.string.crash_sent), color = Color.White, fontSize = 16.sp,
+                            stringResource(text), color = Color.White, fontSize = 16.sp,
                             textAlign = TextAlign.Center,
                         )
                     } else {
                         Num(secs.toString(), 44, Color.White)
                     }
                 }
+                val counting = shown == "counting"
                 EdgeButton(
                     onClick = {
+                        // The screen stays until the phone confirms: only then is it cancelled.
                         if (CrashAlert.state == "counting") CrashAlert.imOk(this@CrashActivity)
-                        finish()
+                        else { CrashAlert.close(); finish() }
                     },
+                    enabled = shown != "cancelling",
                     modifier = Modifier.align(Alignment.BottomCenter),
                     buttonSize = EdgeButtonSize.Large,
                     colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = red),
                 ) {
                     Text(
-                        stringResource(if (sent) R.string.crash_close else R.string.crash_im_ok),
+                        stringResource(if (counting) R.string.crash_im_ok else R.string.crash_close),
                         fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1,
                     )
                 }
@@ -192,10 +236,10 @@ class CrashActivity : ComponentActivity() {
 
     private fun sync() {
         when (CrashAlert.state) {
+            "idle" -> { finish(); return }
             "counting" -> secs = ((CrashAlert.endsAt - SystemClock.elapsedRealtime()) / 1000L).coerceAtLeast(0).toInt()
-            "sent" -> sent = true
-            else -> finish()
         }
+        shown = CrashAlert.state
     }
 
     companion object {

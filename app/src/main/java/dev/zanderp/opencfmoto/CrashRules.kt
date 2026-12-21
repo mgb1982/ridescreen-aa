@@ -13,6 +13,16 @@ internal object CrashRules {
 
     /** Riding on for [keepMs] after an impact: it was a bump, not a crash. */
     fun rodeOn(since: Long, now: Long, keepMs: Long): Boolean = since > 0L && now - since >= keepMs
+
+    /** After an impact only a position taken since then, and this recent, says anything about the speed (ms). */
+    const val FRESH_FIX_MS = 3_000L
+
+    /**
+     * The speed to judge an impact with. The last position before the blow still carries the riding speed: with the
+     * GPS lost for a few seconds it looked like "riding on" and a real crash was dismissed. Null = not known.
+     */
+    fun speedSince(impactAt: Long, fixAt: Long?, kmh: Float?, now: Long): Float? =
+        if (fixAt == null || fixAt <= impactAt || now - fixAt > FRESH_FIX_MS) null else kmh
 }
 
 /**

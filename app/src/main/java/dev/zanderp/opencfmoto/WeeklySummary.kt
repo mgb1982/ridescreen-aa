@@ -24,7 +24,7 @@ object WeeklySummary {
     private const val PREFS = "weekly_summary"
     private const val KEY_ON = "on"
     private const val CHANNEL = "weekly"
-    private const val NOTIF_ID = 4501
+    private const val NOTIF_ID = 4512
     private const val HOUR = 20
 
     fun enabled(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ON, true)

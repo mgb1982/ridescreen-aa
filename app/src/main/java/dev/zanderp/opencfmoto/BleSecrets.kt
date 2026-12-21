@@ -31,7 +31,7 @@ object BleSecrets {
      * Leave null to fall back to scan-by-name / scan-by-advertised-service-UUID.
      *
      * NOTE: this is the *Bluetooth* MAC, which is usually different from the Wi-Fi MAC
-     * (6C:09:4A:0F:6C:F8) seen in the QR. Pull it from the official app's device list /
+     * (6C:xx:xx:xx:xx:xx) seen in the QR. Pull it from the official app's device list /
      * MMKV, or read it from the [BleWakeUp] scan log (every candidate is logged).
      */
     val BIKE_BLE_MAC: String? = null

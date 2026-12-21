@@ -226,9 +226,9 @@ object PkeUnlockUi {
 
     /** Toast text: "<action> ✓", the read-back warning, or why it failed. */
     internal fun resultText(ctx: Context, a: PkeUnlock.Action, res: PkeUnlock.Result): String =
-        if (res.ok && !res.mismatch) doneText(ctx, a) else message(ctx, res)
+        if (res.done) doneText(ctx, a) else message(ctx, res)
 
-    internal fun toastLength(res: PkeUnlock.Result) = if (res.ok && !res.mismatch) Toast.LENGTH_SHORT else Toast.LENGTH_LONG
+    internal fun toastLength(res: PkeUnlock.Result) = if (res.done) Toast.LENGTH_SHORT else Toast.LENGTH_LONG
 
     internal fun message(ctx: Context, res: PkeUnlock.Result): String {
         if (res.mismatch) {

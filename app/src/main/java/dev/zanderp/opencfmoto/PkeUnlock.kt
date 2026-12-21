@@ -100,7 +100,11 @@ object PkeUnlock {
         val rejected: Boolean = false,
         /** The state is still being re-checked in the background (4 s / 8 s); nothing confirmed yet. */
         val pending: Boolean = false,
+        /** The order went out but nothing came back to say it was done ([PkeReply.unconfirmed]). */
+        val unconfirmed: Boolean = false,
     ) {
+        /** Safe to tell the rider as done. */
+        val done: Boolean get() = ok && !mismatch && !unconfirmed
         val mismatch: Boolean get() =
             PkeReply.mismatch(action?.let { PkeUnlock.expectedLocked(it) }, lockedAfter, rejected)
     }
@@ -346,6 +350,11 @@ object PkeUnlock {
                 is Derived.BadMcuId -> return Result(false, Failure.BAD_MCU_ID)
                 is Derived.Failed -> return Result(false, Failure.DERIVE_FAILED)
             }
+            // Looked at when the rider tapped; finding the box and connecting can take half a minute since then.
+            if (action != Action.UNLOCK && LockEndsTrip.refusesLock(ctx)) {
+                log("${action.label} dropped at the last moment: the bike is moving now")
+                return Result(false, Failure.MOVING, action)
+            }
             val bytes = frame(pke, action, cipherHex)
             link.replies.clear()
             val ok = writeBytes(link, bytes)
@@ -358,6 +367,7 @@ object PkeUnlock {
             if (rejected) log("the box REJECTED '${action.label}' (answer 0)" +
                 if (btPassword(ctx).isEmpty()) " — no Bluetooth password set: this bike may need it" else " — check the Bluetooth password")
             log("timing: total ${SystemClock.elapsedRealtime() - t0} ms")
+            val accepted = PkeReply.accepted(reply, action.code)
             val want = expectedLocked(action)
             var after: Boolean? = null
             var unconfirmed = false
@@ -379,9 +389,17 @@ object PkeUnlock {
                     log("state after '${action.label}': link gone, can't re-check — not warning on one early read")
                     after = null
                     unconfirmed = true   // not a confirmed lock either: LockEndsTrip must not act on it
+                } else if (!accepted) {
+                    // No answer and no state: until now this passed for a lock, saved the spot and ended the ride.
+                    if (link.alive) { handedOff = true; recheckLater(ctx.applicationContext, link, pke, action, want, tWrite) }
+                    else unconfirmed = true
+                    log("'${action.label}' not confirmed by the box${if (handedOff) " yet — re-checking" else ""}")
                 }
             }
-            return Result(ok, if (ok) null else Failure.NO_ANSWER, action, after, rejected = rejected, pending = handedOff || unconfirmed)
+            return Result(
+                ok, if (ok) null else Failure.NO_ANSWER, action, after, rejected = rejected, pending = handedOff || unconfirmed,
+                unconfirmed = ok && PkeReply.unconfirmed(want, after, accepted, rejected),
+            )
         } finally {
             if (!handedOff) {
                 runCatching { link.gatt.disconnect() }; runCatching { link.gatt.close() }
