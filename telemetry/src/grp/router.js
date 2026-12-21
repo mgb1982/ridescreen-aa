@@ -37,7 +37,7 @@ async function route(request, env, url) {
   if (request.method !== "POST") return gjson({ error: "method" }, 405);
   if (!env.GROUPS) return gjson({ error: "unavailable" }, 503);
 
-  const kind = codeIn === undefined ? "create" : ["join", "pos", "leave", "end", "me", "av", "route", "route-clear", "route-get"].includes(op) ? op : null;
+  const kind = codeIn === undefined ? "create" : ["join", "pos", "leave", "end", "me", "av", "route", "route-clear", "route-get", "msg"].includes(op) ? op : null;
   if (!kind) return gjson({ error: "not_found" }, 404);
 
   const text = await readCapped(request, kind === "me" ? MAX_BODY_ME : kind === "route" ? ROUTE_MAX_BODY : MAX_BODY);
@@ -66,7 +66,7 @@ async function route(request, env, url) {
   return res;
 }
 
-const FIELDS = ["display", "lat", "lon", "spd", "hdg", "ts", "av", "id"];
+const FIELDS = ["display", "lat", "lon", "spd", "hdg", "ts", "av", "id", "k", "n"];
 function pick(b) {
   const o = {};
   for (const k of FIELDS) {

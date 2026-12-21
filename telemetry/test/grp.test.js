@@ -715,7 +715,7 @@ test("profile: a rider changes its own nickname and photo; the others see the re
   const w = mk();
   const { code, riders: [a, b] } = await ride(w, 2);
   const first = await pos(w, code, a);
-  eq(first.json.caps, ["me", "av", "rt"], "the server says what it can do");
+  eq(first.json.caps, ["me", "av", "rt", "mq"], "the server says what it can do");
   eq(first.json.members.map((m) => m.av), [null, null]);
   const me = await w.call(`/v2/grp/${code}/me`, { token: b.token, body: { display: "  Berta<b> ", av: JPG } });
   eq([me.status, me.json.n, typeof me.json.av, me.json.av.length], [200, "Bertab", "string", 8]);
@@ -1238,6 +1238,64 @@ test("route m check: 300 random honestly built routes (0.3-30 m segments, duplic
   ok(segments > 30000, "segments checked: " + segments);
 });
 
+// ------------------------------------------------------------------ quick messages (docs/GROUP-RIDES.md)
+test("msg: pure rules (kinds, fuel place, gaps, ok ends help/fuel, one fuel per group, expiry)", () => {
+  eq(core.validateMsg({ k: "beer" }, rt.cleanName), { ignore: true }, "unknown kind is ignored");
+  eq(core.validateMsg({}, rt.cleanName), { ignore: true });
+  eq(core.validateMsg({ k: "wait", lat: 41 }, rt.cleanName), { msg: { k: "wait" } }, "only fuel carries a place");
+  eq(core.validateMsg({ k: "fuel" }, rt.cleanName), { msg: { k: "fuel" } }, "fuel without a place (no coverage)");
+  eq(core.validateMsg({ k: "fuel", lat: 41.1234567, lon: 2.7654321, n: "  Repsol <b>Km 12</b> " }, rt.cleanName).msg,
+    { k: "fuel", lat: 41.12346, lon: 2.76543, n: rt.cleanName("  Repsol <b>Km 12</b> ") });
+  eq(core.validateMsg({ k: "fuel", lat: 41 }, rt.cleanName), { error: "bad_pos" }, "both or neither");
+  eq(core.validateMsg({ k: "fuel", lat: 91, lon: 2 }, rt.cleanName), { error: "bad_pos" });
+  eq(core.validateMsg({ k: "fuel", lat: "41", lon: 2 }, rt.cleanName), { error: "bad_pos" });
+  eq([core.msgTooSoon(null, "wait", 0), core.msgTooSoon(0, "wait", 19_999), core.msgTooSoon(0, "wait", 20_000)], [false, true, false]);
+  eq([core.msgTooSoon(0, "help", 9_999), core.msgTooSoon(0, "help", 10_000)], [true, false]);
+  let L = [];
+  L = core.addMsg(L, { id: "1", from: "A", k: "help", t: 0 }, 0);
+  L = core.addMsg(L, { id: "2", from: "B", k: "fuel", t: 1 }, 1);
+  L = core.addMsg(L, { id: "3", from: "A", k: "fuel", t: 2 }, 2);
+  eq(L.map((m) => m.id), ["1", "3"], "a new fuel replaces the earlier one");
+  L = core.addMsg(L, { id: "4", from: "B", k: "ok", t: 3 }, 3);
+  eq(L.map((m) => m.id), ["1", "3", "4"], "B's ok does not end A's help");
+  L = core.addMsg(L, { id: "5", from: "A", k: "ok", t: 4 }, 4);
+  eq(L.map((m) => m.id), ["4", "5"], "A's ok ends A's help and fuel");
+  L = core.addMsg(L, { id: "6", from: "C", k: "help", t: 5 }, 5);
+  L = core.addMsg(L, { id: "7", from: "C", k: "wait", t: 6 }, 6);
+  eq(core.pruneMsgs(L, 6 + 120_000).map((m) => m.id), ["6"], "wait/ok live 120 s, help 15 min");
+  eq(core.pruneMsgs(L, 5 + 15 * 60_000).map((m) => m.id), [], "help gone after 15 min");
+  let big = [];
+  for (let i = 0; i < core.MSG_KEEP + 5; i++) big = core.addMsg(big, { id: "x" + i, from: "R" + i, k: "wait", t: 100 }, 100);
+  eq([big.length, big[0].id], [core.MSG_KEEP, "x5"], "bounded, oldest dropped");
+});
+
+test("msg: end to end through the Worker; /pos carries mq; gaps; bad token; ended", async () => {
+  const w = mk();
+  const { code, riders: [a, b] } = await ride(w, 2);
+  const p0 = (await pos(w, code, b)).json;
+  ok(p0.caps.includes("mq"), "capability");
+  eq(p0.mq, [], "empty list at first");
+  const s1 = await w.call(`/v2/grp/${code}/msg`, { token: a.token, body: { k: "fuel", lat: 41.5, lon: 2.1, n: "Gasolinera", junk: { x: 1 } } });
+  eq([s1.status, typeof s1.json.id, s1.json.t], [200, "string", w.clock.t]);
+  const p1 = (await pos(w, code, b)).json;
+  eq(p1.mq, [{ id: s1.json.id, from: a.id, t: w.clock.t, k: "fuel", lat: 41.5, lon: 2.1, n: "Gasolinera" }]);
+  const again = await w.call(`/v2/grp/${code}/msg`, { token: a.token, body: { k: "wait" } });
+  eq([again.status, again.json.error], [429, "slow_down"]);
+  ok(again.json.retryMs > 0 && again.json.retryMs <= 20_000, "retry " + again.json.retryMs);
+  const unknown = await w.call(`/v2/grp/${code}/msg`, { token: b.token, body: { k: "party" } });
+  eq([unknown.status, unknown.json.ignored], [200, true]);
+  const badPlace = await w.call(`/v2/grp/${code}/msg`, { token: b.token, body: { k: "fuel", lat: 200, lon: 1 } });
+  eq([badPlace.status, badPlace.json.error], [400, "bad_pos"]);
+  w.clock.t += 20_000;
+  eq((await w.call(`/v2/grp/${code}/msg`, { token: a.token, body: { k: "ok" } })).status, 200);
+  eq((await pos(w, code, b)).json.mq.map((m) => m.k), ["ok"], "ok ended the fuel stop");
+  w.clock.t += 120_000;
+  eq((await pos(w, code, b)).json.mq, [], "expired");
+  eq((await w.call(`/v2/grp/${code}/msg`, { token: "q".repeat(32), body: { k: "ok" }, ip: "6.6.6.6" })).status, 401);
+  eq((await w.call(`/v2/grp/${code}/end`, { token: a.token, body: {} })).status, 200);
+  eq((await w.call(`/v2/grp/${code}/msg`, { token: b.token, body: { k: "ok" } })).status, 410);
+  for (const s of w.seen) ok(!s.text.includes(a.token) || s.path === "/v2/grp", "no token echoed");
+});
 export async function runAll() {
   const failures = [];
   let passed = 0;

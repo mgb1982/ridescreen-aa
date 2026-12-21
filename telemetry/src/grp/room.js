@@ -8,9 +8,10 @@
 import {
   LIMITS, CAPS, ME_MIN_GAP_MS, ME_MAX_PER_GROUP, validateAvatar, MAX_RIDERS, MAX_LIFE_MS, MAX_JOINS, KEEP_ALIVE_MS, LEFT_VISIBLE_MS, formatCode, cleanDisplay, generateRiderId, generateToken,
   sha, ctEq, bearer, validatePos, applyPos, isThrottled, statusOf, wipeAt, isAlive,
+  validateMsg, msgTooSoon, addMsg, pruneMsgs,
 } from "./core.js";
 import { gjson } from "./http.js";
-import { validateRoute, ROUTE_MIN_GAP_MS, ROUTE_MAX_CHANGES } from "./route.js";
+import { validateRoute, ROUTE_MIN_GAP_MS, ROUTE_MAX_CHANGES, cleanName } from "./route.js";
 
 export class GroupRoom {
   constructor(state, env) {
@@ -21,6 +22,8 @@ export class GroupRoom {
     this.members = new Map(); // id -> {id, n, th, joinedAt}
     this.live = new Map(); // id -> position record (memory only)
     this.left = new Map(); // id -> {n, at} (memory only, shown as "left" for a minute)
+    this.msgs = []; // quick messages {id, from, k, t, n?, lat?, lon?} (memory only, like positions)
+    this.msgAt = new Map(); // id -> time of that rider's last message (memory only)
     this.ready = state.blockConcurrencyWhile ? state.blockConcurrencyWhile(() => this.read()) : this.read();
   }
 
@@ -52,6 +55,7 @@ export class GroupRoom {
       case "route": return this.setRoute(request, b, now);
       case "route-clear": return this.clearRoute(request, now);
       case "route-get": return this.getRoute(request, now);
+      case "msg": return this.msg(request, b, now);
       default: return gjson({ error: "not_found" }, 404);
     }
   }
@@ -79,6 +83,8 @@ export class GroupRoom {
     this.live = new Map();
     this.left = new Map();
     this.routeCache = null;
+    this.msgs = [];
+    this.msgAt = new Map();
   }
 
   async newMember(display, now) {
@@ -98,6 +104,8 @@ export class GroupRoom {
     this.live = new Map();
     this.left = new Map();
     this.routeCache = null;
+    this.msgs = [];
+    this.msgAt = new Map();
     this.meta = { createdAt: now, expiresAt: now + MAX_LIFE_MS, creator: rec.id, endedAt: null, emptySince: null, joined: 1 };
     await this.state.storage.put({ meta: this.meta, ["m:" + rec.id]: rec });
     await this.state.storage.setAlarm(wipeAt(this.meta));
@@ -162,7 +170,8 @@ export class GroupRoom {
       else this.live.set(me.id, applyPos(prev, v.pos, now));
     }
     this.keepAlive();
-    const out = { members: this.view(now), you: me.id, creator: this.meta.creator, expiresAt: this.meta.expiresAt, serverTs: now, caps: CAPS, rt: this.meta.rt || null };
+    this.msgs = pruneMsgs(this.msgs, now);
+    const out = { members: this.view(now), you: me.id, creator: this.meta.creator, expiresAt: this.meta.expiresAt, serverTs: now, caps: CAPS, rt: this.meta.rt || null, mq: this.msgs };
     if (throttled) out.throttled = true;
     return gjson(out);
   }
@@ -302,6 +311,26 @@ export class GroupRoom {
     }
     if (!this.routeCache) return gjson({ rt: null, name: null, len: null, line: null, m: null, stops: [] });
     return gjson({ rt: this.meta.rt, ...this.routeCache.route });
+  }
+
+  // ---------------------------------------------------------------- quick messages (docs/GROUP-RIDES.md)
+
+  /** fuel / wait / stop / help / ok from a member; everyone gets the live list with /pos. Nothing is stored. */
+  async msg(request, b, now) {
+    if (!this.meta) return gjson({ error: "unknown_group" }, 404);
+    const me = await this.who(request);
+    if (!me) return gjson({ error: "bad_token" }, 401);
+    if (!isAlive(this.meta, now)) return gjson({ error: "ended" }, 410);
+    const v = validateMsg(b, cleanName);
+    if (v.ignore) return gjson({ ignored: true }); // a kind this server does not know: newer app, older server
+    if (v.error) return gjson({ error: v.error }, 400);
+    const last = this.msgAt.has(me.id) ? this.msgAt.get(me.id) : null;
+    if (msgTooSoon(last, v.msg.k, now)) return gjson({ error: "slow_down", retryMs: Math.max(0, (v.msg.k === "help" ? 10_000 : 20_000) - (now - last)) }, 429);
+    this.msgAt.set(me.id, now);
+    const m = { id: generateRiderId(), from: me.id, t: now, ...v.msg };
+    this.msgs = addMsg(this.msgs, m, now);
+    this.keepAlive();
+    return gjson({ id: m.id, t: now });
   }
 
   async end(request, now) {

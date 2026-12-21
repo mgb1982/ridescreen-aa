@@ -25,7 +25,7 @@ export const AV_MAX_B64 = 8000; // about 6 KB of JPEG: a 96 px face
 export const MAX_BODY_ME = AV_MAX_B64 + 512;
 export const ME_MIN_GAP_MS = 5_000; // at most one profile change per rider in this time (each one is a storage write)
 export const ME_MAX_PER_GROUP = 200; // profile changes in a group's whole life (each is 3 rows written)
-export const CAPS = ["me", "av", "rt"]; // sent with every /pos answer: what this server can do beyond phase 1
+export const CAPS = ["me", "av", "rt", "mq"]; // sent with every /pos answer: what this server can do beyond phase 1
 export const MAX_JOINS = 200; // joins per group in its whole life (join/leave loops would burn the free write quota)
 export const KEEP_ALIVE_MS = 60_000; // keep the object out of hibernation this long after the last request (positions live in memory)
 
@@ -202,6 +202,60 @@ export function statusOf(rec, now) {
   if (rec.stillSince != null && now - rec.stillSince > STOP_AFTER_MS) return "stopped";
   return "moving";
 }
+
+// ---------------------------------------------------------------- quick messages (docs/GROUP-RIDES.md, "Quick messages")
+
+// Four calls and one answer. Memory only, like positions: nothing about them is ever written to storage.
+export const MSG_KINDS = ["fuel", "wait", "stop", "help", "ok"];
+export const MSG_TTL_MS = { fuel: 30 * 60_000, help: 15 * 60_000, wait: 120_000, stop: 120_000, ok: 120_000 };
+export const MSG_GAP_MS = 20_000; // one message per rider in this time...
+export const MSG_HELP_GAP_MS = 10_000; // ...except "help", which may be repeated sooner
+export const MSG_KEEP = 60; // at most this many live messages per group (oldest dropped first)
+export const MSG_NAME_MAX = 40; // place name of a fuel stop, code points
+
+/**
+ * Body of POST /msg: {k} or {k:"fuel", n?, lat?, lon?}. Returns {ignore:true} for an unknown k (newer apps may send
+ * kinds this server does not know), {error} for a bad place, else {msg:{k, n?, lat?, lon?}}. Only "fuel" carries a
+ * place (degrees, kept to 5 decimals, both or neither) and its name.
+ */
+export function validateMsg(b, cleanPlaceName) {
+  const k = typeof b.k === "string" ? b.k : "";
+  if (!MSG_KINDS.includes(k)) return { ignore: true };
+  const msg = { k };
+  if (k !== "fuel") return { msg };
+  if (has(b.lat) || has(b.lon)) {
+    if (!num(b.lat) || !num(b.lon) || Math.abs(b.lat) > 90 || Math.abs(b.lon) > 180) return { error: "bad_pos" };
+    msg.lat = round5(b.lat);
+    msg.lon = round5(b.lon);
+    if (typeof b.n === "string") {
+      const n = cleanPlaceName(b.n);
+      if (n) msg.n = n;
+    }
+  }
+  return { msg };
+}
+
+/** Minimum gap before this rider may send `k` again, given the time of their last message (or null). */
+export function msgTooSoon(lastAt, k, now) {
+  if (lastAt == null) return false;
+  return now - lastAt < (k === "help" ? MSG_HELP_GAP_MS : MSG_GAP_MS);
+}
+
+/**
+ * The group's live list after adding `m` ({id, from, k, t, ...}): expired ones dropped; "ok" from a rider ends that
+ * rider's own open "help" and "fuel"; a new "fuel" replaces any earlier one (one temporary stop per group); at most
+ * MSG_KEEP kept.
+ */
+export function addMsg(list, m, now) {
+  let out = pruneMsgs(list, now);
+  if (m.k === "ok") out = out.filter((x) => !(x.from === m.from && (x.k === "help" || x.k === "fuel")));
+  if (m.k === "fuel") out = out.filter((x) => x.k !== "fuel");
+  out.push(m);
+  if (out.length > MSG_KEEP) out = out.slice(out.length - MSG_KEEP);
+  return out;
+}
+
+export const pruneMsgs = (list, now) => list.filter((x) => now - x.t < (MSG_TTL_MS[x.k] || 120_000));
 
 // ---------------------------------------------------------------- lifetime
 

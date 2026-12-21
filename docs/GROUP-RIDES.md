@@ -405,6 +405,52 @@ The revision `d6f8dd83` is only an illustration of the format: the real value is
 9. **Stops beyond 200 by `off`.** The cap keeps the closest to the track. Recommendation: keep; the app tells the creator that some stops were left out.
 10. **CPU in real workerd is not measured** (validation about 7.5 ms cold in Chromium, in the Durable Object, limit 30 s). Recommendation: look at the CPU time of both invocations on the first deployment; nothing to change unless the Worker's share (parse only) approaches 10 ms.
 
+## Quick messages (capability `mq`)
+
+Four calls and one answer, decided on 13 Dec 2026 (`D:\Claude\gpx-prueba-comun\grupos-escalones-comun.md`, step 0): `fuel`, `wait`, `stop`, `help`, and `ok`, which is both an answer and a way to cancel your own call. They act on the group's route. They are not free text.
+
+### `POST /v2/grp/<code>/msg`  Bearer  body `{k}` or `{k:"fuel", lat?, lon?, n?}`
+
+- `k` must be one of the five kinds. An unknown `k` answers `200 {ignored:true}` and changes nothing, so a newer app can talk to an older server.
+- Only `fuel` carries a place:
+  - `lat`/`lon` are degrees, kept to 5 decimals; send both or neither. Without coverage to search for a station, send `{k:"fuel"}` alone.
+  - `n` is the station's name, cleaned with the common clean form (at most 40 code points). Send it only where the data licence allows; it may be left out.
+- Answer: `{id, t}`, the message id and the server time.
+- Errors:
+  - `400 bad_pos`: a bad place.
+  - `429 slow_down {retryMs}`: too soon.
+  - `401`, `404` and `410` as for `/pos`.
+- Rate: one message per rider every 20 s; `help` may be repeated after 10 s.
+
+### Delivery
+
+Every `/pos` answer carries `mq`: the group's live list, oldest first, each item `{id, from, k, t, lat?, lon?, n?}`.
+
+`from` is a member id. An app shows each `id` once; an id already seen is not shown again.
+
+How long an item stays:
+- `fuel`: 30 min.
+- `help`: 15 min.
+- `wait`, `stop`, `ok`: 120 s.
+
+How items replace each other:
+- A rider's `ok` removes that rider's own open `help` and `fuel` at once.
+- A new `fuel` replaces any earlier one: there is one temporary stop per group.
+- At most 60 items are kept; the oldest go first.
+
+Everything lives in the group object's memory, like positions. It is never stored, never logged, and gone with the group. After an eviction the list is empty again; that is acceptable for messages that live 2 minutes.
+
+### What the apps do (agreed)
+
+- The cue for the rider on a `fuel` item:
+  - the app projects the place on the route as a temporary stop;
+  - the stop ends when the sender arrives (40 m), sends `ok`, or after 30 min.
+- On the dash a message is one line, e.g. "Marta: fuel · 6 km", in its own lane, shown at once. Voice goes through the intercom.
+- Sending:
+  - from the phone, only below 5 km/h;
+  - while riding, only with handlebar buttons where they exist;
+  - on the watch, from the watch screen.
+- An app that does not know `mq` ignores the extra field.
 ## Display name
 
 At most 12 visible characters (grapheme clusters), trimmed; control, bidi, zero-width, soft-hyphen and tag characters and the markup characters
