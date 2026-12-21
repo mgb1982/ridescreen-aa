@@ -182,3 +182,33 @@ html.p-priva[data-modo=noche]{--flood:#161D18;--ink:#D1A955}
   .cmp.permisos td:first-child{font-size:18px}
   .cmp.permisos td+td{color:var(--muted)}
 }
+
+/* ───────── compatibilidad ───────── */
+html.p-compat{--flood:#DCE4D3;--ink:#1C2A21;--glow:#2F7A4B}
+html.p-compat[data-modo=noche]{--flood:#161D18;--ink:#D1A955;--glow:#D1A955}
+.p-compat .entrada .cuerpo{grid-template-columns:minmax(0,1fr)}
+.p-compat .entrada .eyebrow{margin:0 0 10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:var(--glow)}
+.p-compat .entrada h1{font-size:clamp(38px,6.2vw,98px)}
+.p-compat .entrada h1 span{color:var(--glow)}
+.p-compat .entrada .lede{max-width:40em}
+.p-compat .entrada .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.p-compat .pagina section{padding-top:clamp(56px,6vw,92px)}
+.p-compat .note{max-width:44em}
+.tablewrap{overflow-x:auto}
+.cmp.compat td:first-child{color:var(--fg);width:46%;font-weight:600}
+.cmp.compat td small{display:block;color:var(--muted);font-weight:400;font-size:14.5px;margin-top:4px}
+.cmp.compat th.brandrow{padding-top:30px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--glow);border-bottom-width:1px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.st::before{content:"";width:11px;height:11px;border-radius:50%;flex:none;background:var(--muted)}
+.st.ok::before{background:#3FA866}.st.test::before{background:#D9A23B}.st.no::before{background:#D9604F}
+.st.nd{color:var(--muted);font-weight:600}.st.nd::before{opacity:.5}
+.legend{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:22px}
+.upd{margin-top:14px;color:var(--muted);font-size:15px;max-width:44em}
+@media (max-width:760px){
+  .p-compat .entrada h1{font-size:clamp(34px,10.4vw,70px)}
+  .p-compat .indice a{flex:none}
+  .cmp.compat td:first-child{font-size:18px}
+  .cmp.compat th.brandrow{display:block;padding:26px 0 6px;border:0}
+  .cmp.compat td[data-app]{display:flex;justify-content:space-between;gap:12px}
+  .cmp.compat td[data-app]::before{margin-top:0;font-weight:600;color:var(--muted)}
+}
