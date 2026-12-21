@@ -106,8 +106,8 @@ class InfoView(
     val gps: String = "--",
     val battery: String = "--",
     val volume: String = "--",
-    val batteryColor: Color = WatchColors.Gold,
-    val valueColor: Color = WatchColors.Gold,
+    val batteryColor: Color = WatchColors.Text,
+    val valueColor: Color = WatchColors.Text,
 )
 
 class ParkView(
@@ -198,15 +198,19 @@ private fun RoutePage(ui: MainUi, act: MainActions) {
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                // Design review 21 Dec: speed first (hero), its unit, then the status line, away from the time at the top.
+                Num(t.speed, 60, WatchColors.Text)
+                Text(t.unit, color = t.unitColor, fontSize = 12.sp, maxLines = 1, textAlign = TextAlign.Center)
                 Text(
-                    t.status, color = t.statusColor, fontSize = 12.sp, maxLines = 1,
-                    textAlign = TextAlign.Center, fontWeight = FontWeight.Medium,
+                    t.status, color = t.statusColor, fontSize = 13.sp, maxLines = 1,
+                    textAlign = TextAlign.Center, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 4.dp),
                 )
-                Num(t.speed, 56, WatchColors.Text)
-                Text(t.unit, color = t.unitColor, fontSize = 11.sp, maxLines = 1, textAlign = TextAlign.Center)
-                Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Pill(t.dist, t.pillColor)
-                    Pill(t.time, t.pillColor)
+                // One secondary pair (distance, time); nothing when there is no data yet.
+                if (t.dist != "--" || t.time != "--") {
+                    Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Pill(t.dist, t.pillColor)
+                        Pill(t.time, t.pillColor)
+                    }
                 }
                 val pill = ui.park.pill
                 if (pill != null) {
@@ -214,11 +218,9 @@ private fun RoutePage(ui: MainUi, act: MainActions) {
                         Modifier.padding(top = 4.dp).clip(RoundedCornerShape(12.dp))
                             .combinedClickable(onClick = act.openFind),
                     ) { Pill(pill, WatchColors.Gold, bold = true) }
-                } else {
-                    Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Pill(t.max, t.pillColor)
-                        t.avg?.let { Pill(it, t.pillColor) }
-                    }
+                } else if (t.ring is Ring.Summary) {
+                    // After a ride: the top speed too (the summary shows more than the ride page).
+                    Row(Modifier.padding(top = 4.dp)) { Pill(t.max, t.pillColor) }
                 }
                 if (t.hint) {
                     Text(
@@ -430,6 +432,7 @@ private fun InfoPage(ui: MainUi, act: MainActions) {
     val step = ui.lockStep
     ScreenScaffold(
         scrollState = state,
+        timeText = {}, // this page shows the time big itself
         edgeButton = {
             if (p.lockVisible) {
                 EdgeButton(

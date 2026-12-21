@@ -332,11 +332,17 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
             }
         }
         if (!fresh || s == null) {
-            return TripView(status, statusColor, "--", getString(R.string.unit_kmh), unitColor, "--", "--", "--", "--", pill)
+            return TripView(status, statusColor, "--", getString(R.string.unit_kmh), unitColor, "--", "--", "--", "--", pill,
+                ring = if (ambient) Ring.None else Ring.Speed(0, 0))
         }
         val km = s.distanceM / 1000.0
         // Speed ring (not in ambient: always-on draws should stay minimal).
-        val ring = if (ridingNow && !ambient && s.fix) Ring.Speed(s.speedKmh, s.maxKmh.toInt()) else Ring.None
+        // Design review 21 Dec: the empty ring stays as a frame for the speed (only ambient draws none).
+        val ring = when {
+            ambient -> Ring.None
+            ridingNow && s.fix -> Ring.Speed(s.speedKmh, s.maxKmh.toInt())
+            else -> Ring.Speed(0, 0)
+        }
         return TripView(
             status = status,
             statusColor = statusColor,
@@ -377,8 +383,9 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         renderParked(s?.session == true)
         // Hot phone (AA + GPS + sun on the mount): flag it.
         val hot = (s?.batteryTempC ?: 0.0) >= 42.0
-        val value = if (ambient) Color.White else COLOR_ACCENT
-        val batteryColor = if (ambient) Color.White else if (hot) COLOR_AMBER else COLOR_ACCENT
+        // Design review 21 Dec: values in white (gold is for actions); a hot phone battery stays amber.
+        val value = Color.White
+        val batteryColor = if (ambient) Color.White else if (hot) COLOR_AMBER else Color.White
         if (s == null) {
             ui.info = InfoView(batteryColor = batteryColor, valueColor = value)
             return
