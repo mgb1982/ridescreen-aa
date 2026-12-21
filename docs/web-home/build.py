@@ -59,7 +59,7 @@ def page(lang, names):
     watch = {"es": "reloj/", "ca": "rellotge/"}.get(lang, "watch/")
     ios = "ios/" if lang in ("es", "ca", "en") else "../en/ios/"
     privacy = {"es": "privacidad/", "ca": "../privacidad/", "en": "privacy/"}.get(lang, "../en/privacy/")
-    compat = root + {"es": "compatibilidad/", "ca": "compatibilidad/", "th": "th/compatibility/"}.get(lang, "en/compatibility/")  # page only in es, en, th
+    compat = root + {"es": "compatibilidad/", "ca": "ca/compatibilitat/", "th": "th/compatibility/"}.get(lang, "en/compatibility/")  # page only in es, ca, en, th
     editor = root + "editor/" + ("" if lang == "es" else "?lang=" + lang)
     shot = lambda n: root + "img/" + ("" if lang == "es" else lang + "/") + n + ".webp"
     ids = IDS_ES if lang in ("es", "ca") else IDS_EN

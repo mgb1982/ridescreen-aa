@@ -79,7 +79,7 @@
   "bike_start": "Aquestes són les motos de la nostra llista. Creix amb cada motorista que la prova i ens ho explica.",
   "bike_none": "No la tenim a la llista, i això no és un no. Si el teu quadre mostra un QR per connectar el mòbil, prova-la gratis.",
   "bike_many": "{n} models. Continua escrivint per veure el teu.",
-  "bike_all": "Veure tots els models (en castellà)",
+  "bike_all": "Veure tots els models",
   "bike_generic": "és a la llista d'Android. A l'iPhone, comprova-ho gratis: l'app et diu si el teu quadre és compatible.",
   "bike_125x": "l'app es prova cada dia en aquesta moto, a Android i a l'iPhone.",
   "bike_350": "funciona a Android des de la versió 2.4. A l'iPhone, des de la 1.3.",
