@@ -4,8 +4,8 @@
     <string name="hn_key_more">Mais…</string>
     <string name="hn_quick_park">Estacionar</string>
     <string name="hn_quick_group">Grupo</string>
-    <string name="hn_quick_record">Gravar viagem</string>
-    <string name="hn_quick_stop">Parar gravação</string>
+    <string name="hn_quick_record">Gravar</string>
+    <string name="hn_quick_stop">Parar</string>
     <string name="hn_hint_on">a mostrar no painel</string>
     <string name="hn_hint_ready">pronto para mostrar no painel</string>
     <string name="hn_hint_off">liga a mota para mostrar</string>

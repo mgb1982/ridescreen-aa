@@ -4,8 +4,8 @@
     <string name="hn_key_more">Altro…</string>
     <string name="hn_quick_park">Parcheggia</string>
     <string name="hn_quick_group">Gruppo</string>
-    <string name="hn_quick_record">Registra percorso</string>
-    <string name="hn_quick_stop">Interrompi registrazione</string>
+    <string name="hn_quick_record">Registra</string>
+    <string name="hn_quick_stop">Stop</string>
     <string name="hn_hint_on">visualizzato sul cruscotto</string>
     <string name="hn_hint_ready">pronto da mostrare sul cruscotto</string>
     <string name="hn_hint_off">collega la moto per mostrarlo</string>

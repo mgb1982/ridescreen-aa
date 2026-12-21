@@ -4,8 +4,8 @@
     <string name="hn_key_more">Több…</string>
     <string name="hn_quick_park">Parkolás</string>
     <string name="hn_quick_group">Csoport</string>
-    <string name="hn_quick_record">Út rögzítése</string>
-    <string name="hn_quick_stop">Rögzítés leállítása</string>
+    <string name="hn_quick_record">Rögzítés</string>
+    <string name="hn_quick_stop">Leállítás</string>
     <string name="hn_hint_on">megjelenik a műszerfalon</string>
     <string name="hn_hint_ready">készen áll a műszerfalon való megjelenítésre</string>
     <string name="hn_hint_off">csatlakoztasd a motort a megjelenítéshez</string>

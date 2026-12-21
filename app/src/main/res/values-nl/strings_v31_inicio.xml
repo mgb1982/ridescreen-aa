@@ -4,8 +4,8 @@
     <string name="hn_key_more">Meer…</string>
     <string name="hn_quick_park">Parkeren</string>
     <string name="hn_quick_group">Groep</string>
-    <string name="hn_quick_record">Rit opnemen</string>
-    <string name="hn_quick_stop">Opname stoppen</string>
+    <string name="hn_quick_record">Opnemen</string>
+    <string name="hn_quick_stop">Stoppen</string>
     <string name="hn_hint_on">wordt getoond op het dashboard</string>
     <string name="hn_hint_ready">klaar om te tonen op het dashboard</string>
     <string name="hn_hint_off">verbind de motor om het te tonen</string>

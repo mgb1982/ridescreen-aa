@@ -4,8 +4,8 @@
     <string name="hn_key_more">Daha fazla…</string>
     <string name="hn_quick_park">Park et</string>
     <string name="hn_quick_group">Grup</string>
-    <string name="hn_quick_record">Yolculuğu kaydet</string>
-    <string name="hn_quick_stop">Kaydı durdur</string>
+    <string name="hn_quick_record">Kaydet</string>
+    <string name="hn_quick_stop">Durdur</string>
     <string name="hn_hint_on">göstergede gösteriliyor</string>
     <string name="hn_hint_ready">göstergede gösterilmeye hazır</string>
     <string name="hn_hint_off">göstermek için motosikleti bağla</string>

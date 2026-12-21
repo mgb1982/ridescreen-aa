@@ -4,8 +4,8 @@
     <string name="hn_key_more">Więcej…</string>
     <string name="hn_quick_park">Parkuj</string>
     <string name="hn_quick_group">Grupa</string>
-    <string name="hn_quick_record">Nagraj trasę</string>
-    <string name="hn_quick_stop">Zatrzymaj nagrywanie</string>
+    <string name="hn_quick_record">Nagraj</string>
+    <string name="hn_quick_stop">Zatrzymaj</string>
     <string name="hn_hint_on">wyświetla się na zegarach</string>
     <string name="hn_hint_ready">gotowe do wyświetlenia na zegarach</string>
     <string name="hn_hint_off">połącz motocykl, aby wyświetlić</string>

@@ -4,8 +4,8 @@
     <string name="hn_key_more">Plus…</string>
     <string name="hn_quick_park">Garer</string>
     <string name="hn_quick_group">Groupe</string>
-    <string name="hn_quick_record">Enregistrer le trajet</string>
-    <string name="hn_quick_stop">Arrêter l\'enregistrement</string>
+    <string name="hn_quick_record">Enregistrer</string>
+    <string name="hn_quick_stop">Arrêter</string>
     <string name="hn_hint_on">affiché sur le tableau de bord</string>
     <string name="hn_hint_ready">prêt à s\'afficher sur le tableau de bord</string>
     <string name="hn_hint_off">connectez la moto pour l\'afficher</string>

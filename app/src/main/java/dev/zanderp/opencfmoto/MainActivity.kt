@@ -1656,12 +1656,16 @@ class MainActivity : AppCompatActivity() {
             val title = TextView(this).apply {
                 textSize = 13f
                 gravity = android.view.Gravity.CENTER
-                maxLines = 2
+                // One line in every tile so the four keep the same height; a long word shrinks instead of wrapping.
+                maxLines = 1
                 setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
                 typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.archivo_semibold)
                 setPadding(0, (5 * dp).toInt(), 0, 0)
+                androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                    this, 9, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP,
+                )
             }
-            box.addView(title)
+            box.addView(title, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (24 * dp).toInt()))
             val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             if (row.childCount > 0) lp.marginStart = (10 * dp).toInt()
             row.addView(box, lp)

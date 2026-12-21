@@ -4,8 +4,8 @@
     <string name="hn_key_more">Más…</string>
     <string name="hn_quick_park">Aparcar</string>
     <string name="hn_quick_group">Grupo</string>
-    <string name="hn_quick_record">Grabar viaje</string>
-    <string name="hn_quick_stop">Parar grabación</string>
+    <string name="hn_quick_record">Grabar</string>
+    <string name="hn_quick_stop">Parar</string>
     <string name="hn_hint_on">mostrándose en el cuadro</string>
     <string name="hn_hint_ready">listo para mostrar en el cuadro</string>
     <string name="hn_hint_off">conecta la moto para mostrarlo</string>

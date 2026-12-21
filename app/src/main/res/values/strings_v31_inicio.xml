@@ -4,8 +4,8 @@
     <string name="hn_key_more">More…</string>
     <string name="hn_quick_park">Park</string>
     <string name="hn_quick_group">Group</string>
-    <string name="hn_quick_record">Record trip</string>
-    <string name="hn_quick_stop">Stop recording</string>
+    <string name="hn_quick_record">Record</string>
+    <string name="hn_quick_stop">Stop</string>
     <string name="hn_hint_on">showing on the dash</string>
     <string name="hn_hint_ready">ready to show on the dash</string>
     <string name="hn_hint_off">connect the bike to show it</string>

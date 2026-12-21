@@ -4,8 +4,8 @@
     <string name="hn_key_more">Més…</string>
     <string name="hn_quick_park">Aparcar</string>
     <string name="hn_quick_group">Grup</string>
-    <string name="hn_quick_record">Gravar trajecte</string>
-    <string name="hn_quick_stop">Aturar gravació</string>
+    <string name="hn_quick_record">Gravar</string>
+    <string name="hn_quick_stop">Aturar</string>
     <string name="hn_hint_on">es mostra al quadre</string>
     <string name="hn_hint_ready">a punt per mostrar al quadre</string>
     <string name="hn_hint_off">connecta la moto per mostrar-ho</string>
