@@ -87,6 +87,8 @@
   "bike_368m": "funktioniert auf dem iPhone.",
   "bike_qj": "funktioniert auf Android. Auf dem iPhone ab Version 1.3.",
   "bike_gpx": "ein Nutzer in Thailand hat sie zum Laufen gebracht. Touch ist nicht bestätigt.",
+  "bike_900": "ihr Display verbindet sich per WLAN wie das der kompatiblen Motorräder. Auf dem iPhone prüf es kostenlos, bevor du bezahlst.",
+  "bike_trk702": "sie nutzt Carbit Ride. Unter Android koppelst du sie von Hand mit WLAN-Name und Passwort; noch in der Testphase.",
   "ride_h": "Vor, während und nach der Fahrt.",
   "ride_p": "Das alles steckt in beiden Apps. Die Screenshots sind aus der Android-App.",
   "ride_label": "Eine Fahrt mit RideScreen",
