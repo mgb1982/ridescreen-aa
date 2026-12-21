@@ -297,7 +297,9 @@ class TripRecorder(private val appContext: Context) : LocationListener {
                 // RideScreen AA v2: name it ("Sants → Zona Franca"), check records, add the km to the bike.
                 try { TripNames.ensure(appContext, listOf(trip)) } catch (e: Exception) { LogBus.log("[trip] names failed: $e") }
                 try { Records.onTripSaved(appContext, trip) } catch (e: Exception) { LogBus.log("[trip] records failed: $e") }
-                try { Trophies.onTripSaved(appContext) } catch (e: Exception) { LogBus.log("[trip] trophies failed: $e") }
+                val trophy = try { Trophies.onTripSaved(appContext) } catch (e: Exception) { LogBus.log("[trip] trophies failed: $e"); null }
+                // 3.2: summary card on the watch (a record found later by Records re-sends it with that headline).
+                try { WearBridge.sendSummary(appContext, trip, trophy) } catch (e: Exception) { LogBus.log("[trip] watch summary failed: $e") }
                 try { PassPassport.onTripSaved(appContext, trip.id) } catch (e: Exception) { LogBus.log("[trip] passes failed: $e") }
                 try { Maintenance.onTripSaved(appContext, trip) } catch (e: Exception) { LogBus.log("[trip] maintenance failed: $e") }
                 try { ParkingWidget.updateAll(appContext) } catch (e: Exception) { LogBus.log("[trip] parking widget failed: $e") }

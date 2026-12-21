@@ -150,8 +150,8 @@ object Trophies {
 
     private fun fmt(v: Int): String = String.format(Locale.getDefault(), "%,d", v)
 
-    /** After a trip is saved: announce trophies earned since last time (one notification). */
-    fun onTripSaved(ctx: Context) {
+    /** After a trip is saved: announce trophies earned since last time (one notification). Returns the first one's line (3.2: the watch's summary), or null. */
+    fun onTripSaved(ctx: Context): String? {
         val app = ctx.applicationContext
         try {
             val all = compute(TripStore.summaries(app)).filter { it.unlocked }
@@ -161,12 +161,15 @@ object Trophies {
             val fresh = all.filter { it.id !in seen }
             p.edit().putStringSet(KEY_SEEN, all.map { it.id }.toSet()).apply()
             // First time this version runs: everything already earned is "old news" — no flood.
-            if (firstRun || fresh.isEmpty()) return
+            if (firstRun || fresh.isEmpty()) return null
             LogBus.log("[TROPHY] unlocked: ${fresh.joinToString { it.id }}")
-            notify(app, fresh.map { "${it.medal} ${title(app, it)}: ${description(app, it)}" })
+            val lines = fresh.map { "${it.medal} ${title(app, it)}: ${description(app, it)}" }
+            notify(app, lines)
+            return "${fresh.first().medal} ${title(app, fresh.first())}"
         } catch (e: Exception) {
             LogBus.log("[TROPHY] check failed: ${e.message}")
         }
+        return null
     }
 
     fun unlockedCount(trips: List<Trip>): Pair<Int, Int> {

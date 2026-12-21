@@ -308,6 +308,8 @@ class MapSafety(
         }
         val hud = DashSafetyHUD.make(state, here, heading, speedKmh, tol)
         if (hud.camera?.over == true) over = true
+        // 3.2: the same answer for the watch (camera ahead, limit, over), only while the feature is on.
+        if (enabled) WearSafety.update(hud.camera?.kind?.tag, hud.camera?.distance, limit?.let { Math.round(it).toInt() }, over) else WearSafety.clear()
 
         // Markers: only when the nearest set changed.
         var pins: List<MapCameraPin>? = null

@@ -89,6 +89,8 @@ object Records {
                     .putString("badge_${trip.id}", broken.first()).apply()
                 LogBus.log("[RECORD] ${broken.joinToString(" · ")}")
                 notify(app, broken)
+                // 3.2: the watch's summary card gets the record as its headline.
+                try { WearBridge.sendSummary(app, trip, broken.first()) } catch (_: Exception) {}
             } catch (e: Exception) {
                 LogBus.log("[RECORD] check failed: ${e.message}")
             }

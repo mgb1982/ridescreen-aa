@@ -142,6 +142,7 @@ class TripMapActivity : AppCompatActivity() {
         }
 
         renderRoute(trip)
+        showSpotMarks(trip)
         setupPlayback(trip)
         compareWithUsual(trip)
         findViewById<View>(R.id.map_share).setOnClickListener { RideShare.shareTrip(this, trip) }
@@ -149,6 +150,21 @@ class TripMapActivity : AppCompatActivity() {
             visibility = View.VISIBLE
             setOnClickListener { TripVideoActivity.start(this@TripMapActivity, trip.id) }
         }
+    }
+
+    /** 3.2 · Places marked from the watch during this ride (SpotMarks), as pins with their time. */
+    private fun showSpotMarks(trip: Trip) {
+        val marks = try { SpotMarks.forTrip(this, trip.start, trip.end) } catch (_: Exception) { emptyList() }
+        if (marks.isEmpty()) return
+        val fmt = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT)
+        for (m in marks) {
+            map.overlays.add(Marker(map).apply {
+                position = GeoPoint(m.lat, m.lon)
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+                title = getString(R.string.spot_mark_title) + " · " + fmt.format(java.util.Date(m.t))
+            })
+        }
+        map.invalidate()
     }
 
     private fun setupPlayback(trip: Trip) {

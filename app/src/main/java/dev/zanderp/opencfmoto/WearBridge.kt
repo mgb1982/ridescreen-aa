@@ -48,6 +48,11 @@ object WearBridge {
     const val PATH_HR = "/ocm/hr"
     /** 🆘 Crash alarm: phone → watch "start:<s>" / "stop" / "sent"; watch → phone "ok". */
     const val PATH_CRASH = "/ocm/crash"
+    /** 3.2 · Watch → phone "mark": keep this spot (SpotMarks); phone → watch on /ocm/markres "ok" / "nofix". */
+    const val PATH_MARK = "/ocm/mark"
+    const val PATH_MARK_RES = "/ocm/markres"
+    /** 3.2 · Phone → watch after a trip is saved: {id, km, min, max, avg, head?} (shown 2 h, celebrated once). */
+    const val PATH_SUMMARY = "/ocm/summary"
     private const val TILE_EVERY_MS = 60_000L
     @Volatile private var lastTileAt = 0L
     @Volatile private var husAttemptAt = 0L
@@ -150,7 +155,34 @@ object WearBridge {
             WearTrips.PATH_TRIPS -> WearTrips.sendList(ctx.applicationContext, event.sourceNodeId, text)
             WearTrips.PATH_TRIPMAP -> WearTrips.sendMap(ctx.applicationContext, text, event.sourceNodeId)
             WearLock.PATH_LOCK -> WearLock.handle(ctx.applicationContext, event.sourceNodeId, text)
+            PATH_MARK -> markSpot(ctx.applicationContext, event.sourceNodeId)
         }
+    }
+
+    /** 3.2 · The watch marks a spot: the phone keeps its own fresh position (the watch's GPS stays off). */
+    private fun markSpot(ctx: Context, node: String) {
+        val loc = TripRecorder.lastSeen?.takeIf { System.currentTimeMillis() - it.time < 15_000L }
+        val res = if (loc == null) "nofix" else try {
+            SpotMarks.add(ctx, SpotMarks.Mark(System.currentTimeMillis(), loc.latitude, loc.longitude))
+            LogBus.log("[WEAR] spot marked")
+            "ok"
+        } catch (e: Exception) { LogBus.log("[WEAR] mark failed: ${e.message}"); "nofix" }
+        try { Wearable.getMessageClient(ctx).sendMessage(node, PATH_MARK_RES, res.toByteArray(Charsets.UTF_8)) } catch (_: Exception) {}
+    }
+
+    /**
+     * 3.2 · After a trip is saved: the watch shows its summary for 2 hours and celebrates once. [headline] is a record
+     * or a trophy, already in the rider's language; a later call for the same trip adds it.
+     */
+    fun sendSummary(ctx: Context, trip: Trip, headline: String?) {
+        val o = JSONObject()
+            .put("id", trip.id)
+            .put("km", trip.distanceKm)
+            .put("min", (trip.movingTimeMs / 60_000L).toInt())
+            .put("max", trip.maxKmh)
+            .put("avg", trip.avgKmh)
+        headline?.takeIf { it.isNotBlank() }?.let { o.put("head", it) }
+        broadcast(ctx.applicationContext, PATH_SUMMARY, o.toString())
     }
 
     /** Same routing as the phone's on-screen pad ([ControlsActivity]): map UI first, then AA. */
@@ -207,6 +239,7 @@ object WearBridge {
         o.put("clk", ClockLab.resyncInProgress())
         if (!sessionActive) lastRide?.let { o.put("last", it) }
         TurnHaptics.current()?.let { o.put("turn", it) }
+        if (sessionActive) WearSafety.put(o)
         if (!sessionActive) {
             // Re-check now and then while the watch is looking (works with the phone app closed).
             if (System.currentTimeMillis() - husAttemptAt > 15_000L) {
