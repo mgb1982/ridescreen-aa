@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">Mapa de la Xina (Tianditu)</string>
+    <string name="china_map_body">A la Xina continental el mapa de sempre té pocs detalls. Enganxa la teva clau gratuïta de Tianditu (tianditu.gov.cn, el servei de mapes nacional) i el mapa del quadre i del mòbil la farà servir mentre siguis a la Xina continental. Fora, o sense clau, es fa servir el mapa de sempre.</string>
+    <string name="china_map_hint">Clau de Tianditu (32 caràcters)</string>
+    <string name="china_map_save">Desa la clau del mapa de la Xina</string>
+    <string name="china_map_saved">Clau desada: es fa servir mentre siguis a la Xina continental</string>
+    <string name="china_map_cleared">Clau del mapa de la Xina eliminada</string>
+    <string name="china_map_bad_key">Això no és una clau de Tianditu: té 32 lletres i xifres</string>
+</resources>

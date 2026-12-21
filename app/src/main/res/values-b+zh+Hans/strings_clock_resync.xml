@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zontes clock resync. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="setup_clock_resync">重新同步仪表时钟（Zontes）</string>
+    <string name="setup_clock_resync_desc">断开连接几秒后重新连接，让仪表重新获取时间。智能：仅在仪表请求时间过晚（同步失败的迹象）时执行，最多 3 次。始终一次：仪表每次启动后的首次连接时执行。仅对 Zontes 仪表生效。</string>
+    <string name="setup_clock_resync_smart">智能</string>
+    <string name="setup_clock_resync_once">始终一次</string>
+    <string name="clock_resyncing">⏱ 正在校准仪表时钟…</string>
+</resources>

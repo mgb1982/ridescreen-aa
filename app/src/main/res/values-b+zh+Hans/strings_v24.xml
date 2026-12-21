@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v2.4: welcome / goodbye cards on the dash -->
+    <string name="dc_good_morning">早上好</string>
+    <string name="dc_good_afternoon">下午好</string>
+    <string name="dc_good_evening">晚上好</string>
+    <string name="dc_streak_days">连续天数</string>
+    <string name="dc_rain_soon">可能下雨：未来几小时 %1$d%%</string>
+    <string name="dc_wx_clear">晴</string>
+    <string name="dc_wx_cloudy">多云</string>
+    <string name="dc_wx_fog">雾</string>
+    <string name="dc_wx_rain">雨</string>
+    <string name="dc_wx_snow">雪</string>
+    <string name="dc_wx_storm">雷暴</string>
+    <string name="dc_bye_title">再见 · 今日总结</string>
+    <string name="dc_km_today">今日 km</string>
+    <string name="dc_min">分钟</string>
+    <string name="dc_kmh_avg">km/h 平均</string>
+    <string name="dc_kmh_max">km/h 最高</string>
+    <string name="dc_parked_photo">已停车 · 照片已保存</string>
+    <string name="dc_parked">已停车</string>
+    <string name="dc_rain_tomorrow">明天 8:00：降雨概率 %1$d%% · 记得带雨衣</string>
+    <string name="pke_unlock_scan_code_too">还有无钥匙（PKE）码（…%1$s）。</string>
+</resources>

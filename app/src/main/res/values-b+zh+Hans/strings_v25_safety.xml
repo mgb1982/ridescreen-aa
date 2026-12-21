@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="safe_delete_task_title">删除任务？</string>
+    <string name="safe_delete_task_msg">“%1$s”及其全部历史记录将被删除，且无法撤销。</string>
+    <string name="safe_delete_place_title">删除地点？</string>
+    <string name="safe_delete_offline_title">删除离线地图？</string>
+    <string name="safe_delete_confirm_msg">“%1$s”将被删除，且无法撤销。</string>
+</resources>

@@ -294,6 +294,22 @@ class GpxActivity : AppCompatActivity() {
         offlineTrackBtn.setOnClickListener { downloadAreaAroundTrack() }
         offlineClearRasterBtn.setOnClickListener { clearRasterCache() }
 
+        val chinaKeyEdit = findViewById<EditText>(R.id.gpx_china_key)
+        chinaKeyEdit.setText(ChinaMap.key(this))
+        findViewById<MaterialButton>(R.id.gpx_china_save).setOnClickListener {
+            val key = chinaKeyEdit.text?.toString()?.trim().orEmpty()
+            if (key.isNotEmpty() && !ChinaRegion.validKey(key)) {
+                Toast.makeText(this, R.string.china_map_bad_key, Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+            ChinaMap.setKey(this, key)
+            Toast.makeText(this, if (key.isEmpty()) R.string.china_map_cleared else R.string.china_map_saved, Toast.LENGTH_LONG).show()
+            currentFocus?.let {
+                (getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
+                    .hideSoftInputFromWindow(it.windowToken, 0)
+            }
+        }
+
         val orsKeyEdit = findViewById<EditText>(R.id.gpx_ors_key)
         orsKeyEdit.setText(MapPrefs.orsApiKey(this))
         findViewById<MaterialButton>(R.id.gpx_ors_save).setOnClickListener {

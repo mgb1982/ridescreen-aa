@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="main_settings_desc">设置</string>
+    <string name="stat_km_today">今日 km</string>
+    <string name="stat_max_today">最高 km/h</string>
+    <string name="stat_clock">仪表时钟</string>
+    <string name="stat_clock_ok">仪表时钟 ✓</string>
+    <string name="stat_clock_adjusting">校准中…</string>
+    <string name="main_trips_pill">行程</string>
+    <string name="main_more">更多</string>
+</resources>

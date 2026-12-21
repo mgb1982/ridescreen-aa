@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">车队路线</string>
+    <string name="grp_route_follow">跟随此路线</string>
+    <string name="grp_route_share">分享路线</string>
+    <string name="grp_route_stop">停止分享</string>
+    <string name="grp_route_newer">有更新的路线</string>
+    <string name="grp_route_consent">你分享的路线和停靠点对车队其他成员可见，组队骑行结束后会被删除。</string>
+    <string name="grp_route_none_saved">请先在地图中打开一个 GPX，让它出现在“我的路线”中。</string>
+    <string name="grp_route_wait">请等待 %1$d 秒后再更改路线。</string>
+    <string name="grp_route_failed">无法分享路线。</string>
+    <string name="grp_route_sent">路线已分享给车队。</string>
+    <string name="grp_route_keep">保存到我的路线</string>
+    <string name="grp_route_kept">已保存到我的路线。</string>
+    <string name="grp_route_common_stop">车队下一站：%1$s</string>
+    <string name="grp_route_common_stop_at">车队下一站：%1$s · %2$s</string>
+    <string name="grp_route_trim_note">发送时会去掉起点和终点各 300 m。</string>
+    <string name="grp_route_trim_stops">发送时会去掉起点和终点各 300 m，以及其中的 %1$d 个停靠点。</string>
+    <string name="grp_evt_last">%1$s 在最后，落后 %2$s</string>
+    <string name="grp_evt_behind_many">%1$d 人掉队，最远的落后 %2$s</string>
+</resources>

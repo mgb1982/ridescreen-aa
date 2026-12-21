@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obd_entry">🔌 OBD 读取器（试验中）</string>
+    <string name="obd_title">OBD 读取器（试验中）</string>
+    <string name="obd_no_adapter">未找到已配对的 OBD 适配器。\n\n请先在 Android → Bluetooth 中配对 ELM327（PIN 通常是 1234 或 0000），并关闭其他 OBD 应用（Torque）。当前已配对：%1$s</string>
+    <string name="obd_pick_other">从已配对列表中选择</string>
+    <string name="obd_pick_title">哪个是 OBD 适配器？</string>
+    <string name="obd_intro">通过 %1$s 读取发动机 ECU：支持哪些数据、当前数值、已存储的故障码，以及 20 秒的实时转速、车速、温度和油门。\n\n只读：不会清除故障码，也不会向摩托车发送任何内容。请打开点火开关（发动机运转时更好），并关闭 Torque。</string>
+    <string name="obd_start">开始</string>
+    <string name="obd_connecting">正在连接适配器…</string>
+    <string name="obd_fail_link">无法连接适配器。是否已配对、已通电（点火开关已打开），且没有被其他应用占用？</string>
+    <string name="obd_fail_ecu">适配器有响应，但 ECU 没有。请打开点火开关（或启动发动机）后重试。</string>
+    <string name="obd_share_hint">所有内容也会记入日志：❓ 帮助 → 分享日志。</string>
+    <string name="obd_live_on">投屏时使用此适配器</string>
+    <string name="obd_live_off">投屏时停止使用</string>
+    <string name="obd_live_enabled">投屏期间读取 %1$s：“发动机运转”状态现在来自真实转速。</string>
+    <string name="obd_live_disabled">已关闭持续读取。</string>
+</resources>

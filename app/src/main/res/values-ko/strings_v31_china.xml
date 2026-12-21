@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">중국 지도 (Tianditu)</string>
+    <string name="china_map_body">중국 본토에서는 기본 지도의 정보가 적습니다. Tianditu(tianditu.gov.cn, 국가 지도 서비스)의 무료 개인 키를 붙여 넣으면 중국 본토에 있는 동안 계기판과 휴대폰 지도에 사용됩니다. 그 밖의 지역이나 키가 없으면 기본 지도를 씁니다.</string>
+    <string name="china_map_hint">Tianditu 키 (32자)</string>
+    <string name="china_map_save">중국 지도 키 저장</string>
+    <string name="china_map_saved">키 저장됨: 중국 본토에서 사용</string>
+    <string name="china_map_cleared">중국 지도 키 삭제됨</string>
+    <string name="china_map_bad_key">Tianditu 키가 아닙니다: 영문자와 숫자 32자입니다</string>
+</resources>

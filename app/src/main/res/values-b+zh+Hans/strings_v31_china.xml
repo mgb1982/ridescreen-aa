@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">中国地图（天地图）</string>
+    <string name="china_map_body">在中国大陆，默认地图的细节较少。粘贴你自己的免费天地图密钥（tianditu.gov.cn，国家地理信息公共服务平台），在中国大陆境内时，仪表和手机上的地图都会使用天地图。在境外或未填写密钥时，使用默认地图。</string>
+    <string name="china_map_hint">天地图密钥（32 位）</string>
+    <string name="china_map_save">保存中国地图密钥</string>
+    <string name="china_map_saved">密钥已保存：在中国大陆境内时使用</string>
+    <string name="china_map_cleared">已删除中国地图密钥</string>
+    <string name="china_map_bad_key">这不是天地图密钥：密钥由 32 位字母和数字组成</string>
+</resources>

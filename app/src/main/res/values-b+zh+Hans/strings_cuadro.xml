@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cuadro_title">仪表视图</string>
+    <string name="cuadro_back_desc">返回</string>
+    <string name="cuadro_fullscreen_desc">全屏</string>
+    <string name="cuadro_mode_aa">Android Auto</string>
+    <string name="cuadro_mode_dashboard">数据仪表盘</string>
+    <string name="cuadro_mode_map">地图</string>
+    <string name="cuadro_connect_first">请先连接摩托车</string>
+    <string name="cuadro_hint_disconnected">连接摩托车后，这里会显示和仪表上一样的内容。也可以打开地图，不连车也能预览。</string>
+    <string name="cuadro_pad_handle_open">遥控 ▾</string>
+    <string name="cuadro_pad_handle_closed">遥控 ▴</string>
+    <string name="cuadro_pad_voice">🎙 语音</string>
+    <string name="cuadro_knob_back_desc">旋钮向后</string>
+    <string name="cuadro_knob_fwd_desc">旋钮向前</string>
+    <string name="cuadro_up_desc">上</string>
+    <string name="cuadro_down_desc">下</string>
+    <string name="cuadro_left_desc">左</string>
+    <string name="cuadro_right_desc">右</string>
+    <string name="cuadro_ok_desc">确定</string>
+    <string name="cuadro_bike_back_desc">返回</string>
+    <string name="cuadro_bike_home_desc">主页</string>
+    <string name="cuadro_voice_desc">语音助手</string>
+    <string name="cuadro_fullscreen_toast">全屏模式：按返回键退出</string>
+    <string name="cuadro_aa_needs_bike">Android Auto 控制需要连接摩托车</string>
+    <string name="cuadro_map_preview">地图预览</string>
+    <string name="cuadro_map_ui_failed">无法打开地图界面</string>
+    <string name="cuadro_map_load_failed">无法加载地图，请从地图中心重试</string>
+    <string name="cuadro_offline_notice">使用示例数据预览：摩托车未连接</string>
+</resources>

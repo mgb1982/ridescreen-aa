@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chr_title">0–100 计时</string>
+    <string name="chr_open">0–100 计时</string>
+    <string name="chr_state_idle">就绪。先停稳摩托车，再让计时器进入预备状态。</string>
+    <string name="chr_state_armed">就绪 · 点按“开始”</string>
+    <string name="chr_state_countdown">准备…</string>
+    <string name="chr_state_waiting">出发！等待你起步…</string>
+    <string name="chr_state_running">计时中…</string>
+    <string name="chr_state_done">完成</string>
+    <string name="chr_state_cancelled">已取消</string>
+    <string name="chr_warning">仅限封闭道路。如何骑行由你自己负责。</string>
+    <string name="chr_gps_warning">GPS 速度：精度 ±0.2 秒</string>
+    <string name="chr_btn_arm">预备</string>
+    <string name="chr_btn_go">开始</string>
+    <string name="chr_btn_cancel">取消</string>
+    <string name="chr_btn_clear">清除记录</string>
+    <string name="chr_clear_title">清除记录？</string>
+    <string name="chr_clear_msg">这会删除所有已保存的成绩和个人纪录。</string>
+    <string name="chr_clear_yes">清除</string>
+    <string name="chr_clear_no">保留</string>
+    <string name="chr_not_stopped">请先停稳摩托车（低于 1 km/h）。</string>
+    <string name="chr_no_speed">暂时没有速度数据（OBD 或 GPS）。</string>
+    <string name="chr_cancel_moved">已取消：你在开始前移动了。</string>
+    <string name="chr_cancel_rolling">已取消：不是静止起步。</string>
+    <string name="chr_cancel_timeout">已取消：未能及时达到目标速度。</string>
+    <string name="chr_cancel_user">已取消。</string>
+    <string name="chr_new_record">新纪录！</string>
+    <string name="chr_record">纪录</string>
+    <string name="chr_history">最近成绩</string>
+    <string name="chr_history_empty">还没有成绩。</string>
+    <string name="chr_source_obd">OBD</string>
+    <string name="chr_source_gps">GPS</string>
+    <string name="chr_dash_go">出发</string>
+    <string name="chr_dash_off_note">大号倒计时仅在开启时显示在仪表上。</string>
+    <string name="chr_seconds_fmt">%1$s 秒</string>
+</resources>

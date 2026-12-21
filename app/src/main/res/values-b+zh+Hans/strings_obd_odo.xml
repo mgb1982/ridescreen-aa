@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obd_odo_ask_msg">ECU 显示 %1$s。用它作为这辆摩托车的里程？</string>
+    <string name="obd_odo_yes">是，使用</string>
+    <string name="obd_odo_no">否</string>
+    <string name="obd_odo_warn_msg">ECU 里程从 %1$s 变为 %2$s。看起来不正常，所以没有应用。使用新数值？</string>
+    <string name="obd_odo_accept">使用新数值</string>
+    <string name="obd_odo_dismiss">忽略</string>
+    <string name="obd_odo_last">上次 ECU 读数：%1$s（%2$s）</string>
+    <string name="obd_odo_take">从 ECU 获取里程</string>
+    <string name="obd_odo_ask_cmp">ECU 显示 %1$s，应用中为 %2$s。用 ECU 的数值作为这辆摩托车的里程？</string>
+    <string name="obd_odo_take_confirm">ECU 显示 %1$s，低于应用中的 %2$s。用 ECU 的数值替换应用中的里程？</string>
+</resources>

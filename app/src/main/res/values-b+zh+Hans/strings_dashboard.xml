@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v2.4: custom dashboard on the dash -->
+    <string name="dash_coolant">冷却液</string>
+    <string name="dash_throttle">油门</string>
+    <string name="dash_battery">电瓶</string>
+    <string name="dash_no_obd">OBD 无数据</string>
+    <string name="dash_need_stream">请先连接摩托车：Android Auto 还没有显示在仪表上</string>
+    <string name="dash_shortcut">数据仪表盘</string>
+    <string name="controls_dash_title">数据仪表盘</string>
+    <string name="controls_dash_desc">在仪表上显示来自 OBD 适配器的转速、车速、冷却液、油门和电瓶数据，取代 Android Auto。没有 OBD 数据时，车速取自手机 GPS。</string>
+    <string name="controls_dash_show">在仪表上显示数据仪表盘</string>
+    <string name="controls_dash_hide">返回 Android Auto</string>
+    <string name="controls_dash_start">摩托车连接时先显示数据仪表盘</string>
+    <string name="controls_dash_fields">显示的字段</string>
+    <string name="controls_dash_design">数据仪表盘样式</string>
+    <string name="dash_design_sport">运动</string>
+    <string name="dash_design_racing">竞速</string>
+    <string name="dash_design_touring">旅行</string>
+    <string name="controls_dash_card_order">卡片顺序</string>
+    <string name="controls_dash_card_order_title">卡片顺序</string>
+    <string name="controls_dash_card_up">上移</string>
+    <string name="controls_dash_card_down">下移</string>
+    <string name="controls_dash_accent">强调色</string>
+    <string name="controls_dash_accent_title">强调色</string>
+    <string name="controls_dash_accent_style">样式颜色</string>
+<string-array name="dash_obd_field_names">
+        <item>转速</item><item>车速</item><item>冷却液</item><item>电压</item>
+        <item>计算负荷</item><item>进气温度</item><item>大气压力</item><item>绝对负荷</item><item>油门</item>
+    </string-array>
+    <string name="controls_dash_nav_arrow">下一转向箭头</string>
+    <string name="controls_dash_nav_arrow_hint">从 Android Auto 读取下一个转向，让数据仪表盘可以显示。下次连接时生效。</string>
+</resources>

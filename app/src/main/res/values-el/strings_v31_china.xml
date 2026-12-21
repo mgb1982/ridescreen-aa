@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">Χάρτης Κίνας (Tianditu)</string>
+    <string name="china_map_body">Στην ηπειρωτική Κίνα ο συνηθισμένος χάρτης έχει λίγες λεπτομέρειες. Επικόλλησε το δικό σου δωρεάν κλειδί Tianditu (tianditu.gov.cn, η εθνική υπηρεσία χαρτών) και ο χάρτης στο ταμπλό και στο κινητό θα το χρησιμοποιεί όσο είσαι στην ηπειρωτική Κίνα. Αλλού ή χωρίς κλειδί χρησιμοποιείται ο συνηθισμένος χάρτης.</string>
+    <string name="china_map_hint">Κλειδί Tianditu (32 χαρακτήρες)</string>
+    <string name="china_map_save">Αποθήκευση κλειδιού χάρτη Κίνας</string>
+    <string name="china_map_saved">Το κλειδί αποθηκεύτηκε: χρησιμοποιείται στην ηπειρωτική Κίνα</string>
+    <string name="china_map_cleared">Το κλειδί χάρτη Κίνας αφαιρέθηκε</string>
+    <string name="china_map_bad_key">Αυτό δεν είναι κλειδί Tianditu: έχει 32 γράμματα και ψηφία</string>
+</resources>

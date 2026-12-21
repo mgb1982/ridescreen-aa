@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pocket_dim">放进口袋时调暗屏幕</string>
+    <string name="pocket_dim_hint">当地图显示在仪表上且应用在后台运行时，手机屏幕会以最低亮度覆盖黑色，以节省电量。连点两下即可唤醒。</string>
+    <string name="pocket_dim_needs_permission">需要“显示在其他应用的上层”权限（设置）。</string>
+    <string name="pocket_hint">连点两下唤醒</string>
+</resources>

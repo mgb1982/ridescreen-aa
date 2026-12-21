@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">Карта Китая (Tianditu)</string>
+    <string name="china_map_body">В материковом Китае обычная карта бедна деталями. Вставьте свой бесплатный ключ Tianditu (tianditu.gov.cn, национальный картографический сервис), и карта на приборной панели и в телефоне будет использовать его, пока вы в материковом Китае. За его пределами или без ключа используется обычная карта.</string>
+    <string name="china_map_hint">Ключ Tianditu (32 символа)</string>
+    <string name="china_map_save">Сохранить ключ карты Китая</string>
+    <string name="china_map_saved">Ключ сохранён: используется в материковом Китае</string>
+    <string name="china_map_cleared">Ключ карты Китая удалён</string>
+    <string name="china_map_bad_key">Это не ключ Tianditu: в нём 32 буквы и цифры</string>
+</resources>

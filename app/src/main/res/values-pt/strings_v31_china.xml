@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">Mapa da China (Tianditu)</string>
+    <string name="china_map_body">Na China continental o mapa habitual tem poucos detalhes. Cola a tua chave gratuita do Tianditu (tianditu.gov.cn, o serviço de mapas nacional) e o mapa do painel e do telemóvel vai usá-la enquanto estiveres na China continental. Fora, ou sem chave, usa-se o mapa habitual.</string>
+    <string name="china_map_hint">Chave Tianditu (32 caracteres)</string>
+    <string name="china_map_save">Guardar chave do mapa da China</string>
+    <string name="china_map_saved">Chave guardada: usada enquanto estiveres na China continental</string>
+    <string name="china_map_cleared">Chave do mapa da China removida</string>
+    <string name="china_map_bad_key">Isso não é uma chave Tianditu: tem 32 letras e números</string>
+</resources>

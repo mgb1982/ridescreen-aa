@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_button">❤ 支持这个项目</string>
+    <string name="support_title">支持 RideScreen AA</string>
+    <string name="support_title_play">请我喝…</string>
+    <string name="support_body">RideScreen AA 免费且无广告。如果它让你的骑行更愉快，可以请我喝杯咖啡，帮忙分担开销（比如 Google Play 开发者账号）。谢谢！</string>
+    <string name="support_kofi">请我喝杯咖啡（Ko-fi）</string>
+    <string name="support_original">支持 OpenCfMoto 的作者</string>
+    <string name="support_later">以后再说</string>
+    <string name="support_coffee">☕ 一杯咖啡</string>
+    <string name="support_sandwich">🥪 一个三明治</string>
+    <string name="support_tank">⛽ 加满一箱油</string>
+    <string name="support_thanks">非常感谢！🙌</string>
+    <string name="support_unavailable">目前无法捐赠，请稍后再试。</string>
+    <string name="settings_support">支持 RideScreen AA</string>
+    <string name="settings_support_sub">免费、无广告、开源。一杯咖啡能帮它继续成长。</string>
+</resources>

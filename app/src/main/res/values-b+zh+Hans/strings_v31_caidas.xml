@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">摔车了？%1$d s 后通知你的联系人</string>
+    <string name="crash_dash_cancel">取消方法：在手机或手表上点“我没事”，或按摩托车上的任意按键</string>
+    <string name="crash_dash_test_tag">测试</string>
+    <string name="crash_warn_call">请允许拨打电话（点这里）</string>
+</resources>
