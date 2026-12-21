@@ -133,7 +133,7 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         )
         // Debug builds only: a sample group for screenshots and design reviews (adb: --ez demo_group true).
         if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 &&
-            intent?.getBooleanExtra("demo_group", false) == true) ui.group = demoGroup()
+            intent?.getBooleanExtra("demo_group", false) == true) { ui.group = demoGroup(); demoGroup = true }
         setContent {
             WatchTheme {
                 MainScreen(ui, actions) { page ->
@@ -281,6 +281,7 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         val s = stats
         val fresh = s != null && SystemClock.elapsedRealtime() - statsAt < (if (ambient) AMBIENT_STALE_MS else STALE_MS)
         renderInfo(if (fresh) s else null)
+        if (!demoGroup) renderGroup(if (fresh) s?.grp else null)
 
         // Not riding (and not ambient): the Garage bike photo behind, dimmed. Riding: plain black.
         val idlePhoto = !ambient && !(fresh && s != null && s.session)
@@ -300,6 +301,28 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
             return
         }
         ui.trip = tripView(fresh, s, ridingNow)
+    }
+
+    private var demoGroup = false
+    private val seenAlerts = HashSet<String>()
+
+    /** 3.2 · The group page from the phone's snapshot; a new quick message from someone else buzzes the wrist. */
+    private fun renderGroup(o: org.json.JSONObject?) {
+        val g = groupFrom(o)
+        ui.group = g
+        if (!g.active) { seenAlerts.clear(); return }
+        val fresh = g.alertIds.filter { it.first !in seenAlerts }
+        val first = seenAlerts.isEmpty() && fresh.size == g.alertIds.size
+        fresh.forEach { seenAlerts.add(it.first) }
+        // Not on the first look (old news), not for my own, never over the crash alarm.
+        if (!first && !ambient) fresh.firstOrNull { !it.second }?.let { (_, _, k) -> buzzGroup(k) }
+    }
+
+    private fun buzzGroup(k: String) {
+        if (CrashAlert.state != "idle") return
+        val v = (getSystemService(VIBRATOR_MANAGER_SERVICE) as? android.os.VibratorManager)?.defaultVibrator ?: return
+        val pattern = if (k == "help") longArrayOf(0, 300, 120, 300, 120, 300) else longArrayOf(0, 120, 100, 120)
+        try { v.vibrate(android.os.VibrationEffect.createWaveform(pattern, -1)) } catch (_: Exception) {}
     }
 
     private fun tripView(fresh: Boolean, s: RideStats?, ridingNow: Boolean): TripView {

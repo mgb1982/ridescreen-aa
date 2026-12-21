@@ -127,12 +127,17 @@ data class GroupPosResponse(
     val rtPresent: Boolean = false,
     /** Revision of the group's shared route; null (with [rtPresent]) when the group has none. */
     val rt: String? = null,
+    /** 3.2 · The live quick messages ("mq"); empty from a server without them. */
+    val mq: List<GroupMsg> = emptyList(),
 )
 
 /** The `{error, retryMs, serverTs}` of an error answer. */
 data class GroupErrorInfo(val code: String? = null, val retryMs: Long? = null, val serverTsMs: Long? = null)
 
-enum class GroupCall { CREATE, JOIN, POS, LEAVE, END, ME, AV, ROUTE, ROUTE_CLEAR, ROUTE_GET }
+enum class GroupCall { CREATE, JOIN, POS, LEAVE, END, ME, AV, ROUTE, ROUTE_CLEAR, ROUTE_GET, MSG }
+
+/** 3.2 · A quick message of the group (docs/GROUP-RIDES.md, "Quick messages"): fuel / wait / stop / help / ok. */
+data class GroupMsg(val id: String, val from: String, val k: String, val tMs: Long, val lat: Double? = null, val lon: Double? = null, val name: String? = null)
 
 /** What the client does after an answer (contract, "What to do per answer"). */
 sealed class GroupOutcome {
@@ -468,6 +473,7 @@ object GroupRideLogic {
             GroupCall.ROUTE -> "/route"
             GroupCall.ROUTE_CLEAR -> "/route-clear"
             GroupCall.ROUTE_GET -> "/route-get"
+            GroupCall.MSG -> "/msg"
             GroupCall.CREATE -> ""
         }
         return "$b/v2/grp/$clean$tail"
@@ -600,8 +606,27 @@ object GroupRideLogic {
             caps = o.optJSONArray("caps")?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? String }.toSet() } ?: emptySet(),
             rtPresent = o.has("rt"),
             rt = (o.opt("rt") as? String)?.takeIf { it.length in 1..16 },
+            mq = parseMq(o.optJSONArray("mq")),
         )
     }
+
+    /** Quick messages of a known kind with an id and a sender; anything else is skipped. */
+    fun parseMq(a: org.json.JSONArray?): List<GroupMsg> {
+        if (a == null) return emptyList()
+        val out = ArrayList<GroupMsg>()
+        for (i in 0 until minOf(a.length(), 60)) {
+            val m = a.optJSONObject(i) ?: continue
+            val id = (m.opt("id") as? String)?.takeIf { it.length in 1..16 } ?: continue
+            val from = (m.opt("from") as? String)?.takeIf { it.length in 1..16 } ?: continue
+            val k = (m.opt("k") as? String)?.takeIf { it in QUICK_KINDS } ?: continue
+            var lat = number(m, "lat"); var lon = number(m, "lon")
+            if (lat == null || lon == null || !isValidCoordinate(lat, lon)) { lat = null; lon = null }
+            out += GroupMsg(id, from, k, long(m, "t") ?: 0L, lat, lon, (m.opt("n") as? String)?.filter { !it.isISOControl() }?.trim()?.take(40)?.takeIf { it.isNotEmpty() })
+        }
+        return out
+    }
+
+    val QUICK_KINDS = setOf("fuel", "wait", "stop", "help", "ok")
 
     /** The revision in the answer of route and route-get; null when there is none. */
     fun parseRt(text: String?): String? = (parseObject(text)?.opt("rt") as? String)?.takeIf { it.length in 1..16 }

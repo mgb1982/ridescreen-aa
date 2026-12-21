@@ -53,6 +53,8 @@ object WearBridge {
     const val PATH_MARK_RES = "/ocm/markres"
     /** 3.2 · Phone → watch after a trip is saved: {id, km, min, max, avg, head?} (shown 2 h, celebrated once). */
     const val PATH_SUMMARY = "/ocm/summary"
+    /** 3.2 · Watch → phone: a quick message for the group (fuel / wait / stop / ok / help). */
+    const val PATH_MSG = "/ocm/msg"
     private const val TILE_EVERY_MS = 60_000L
     @Volatile private var lastTileAt = 0L
     @Volatile private var husAttemptAt = 0L
@@ -156,6 +158,7 @@ object WearBridge {
             WearTrips.PATH_TRIPMAP -> WearTrips.sendMap(ctx.applicationContext, text, event.sourceNodeId)
             WearLock.PATH_LOCK -> WearLock.handle(ctx.applicationContext, event.sourceNodeId, text)
             PATH_MARK -> markSpot(ctx.applicationContext, event.sourceNodeId)
+            PATH_MSG -> main.post { GroupRide.sendMsg(text) }
         }
     }
 
@@ -240,6 +243,7 @@ object WearBridge {
         if (!sessionActive) lastRide?.let { o.put("last", it) }
         TurnHaptics.current()?.let { o.put("turn", it) }
         if (sessionActive) WearSafety.put(o)
+        WearGroup.put(o)
         if (!sessionActive) {
             // Re-check now and then while the watch is looking (works with the phone app closed).
             if (System.currentTimeMillis() - husAttemptAt > 15_000L) {

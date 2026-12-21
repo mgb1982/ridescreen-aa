@@ -41,4 +41,26 @@ class WearWatchRulesTest {
         assertEquals(listOf(1000L, 5000L), SpotMarkRules.within(all, 500L, 1000L).map { it.t }) // a minute of margin at the end
         assertEquals(emptyList<SpotMarks.Mark>(), SpotMarkRules.parse(""))
     }
+
+    @Test fun quickMessagesParseAndGoToTheWatch() {
+        val a = org.json.JSONArray("""[{"id":"AB12CD","from":"R1","k":"fuel","t":1000,"lat":41.5,"lon":2.1,"n":"Repsol"},
+            {"id":"X","from":"R2","k":"party","t":2000},{"id":"Y","from":"ME","k":"ok","t":3000},{"from":"R3","k":"wait","t":1}]""")
+        val mq = GroupRideLogic.parseMq(a)
+        assertEquals(listOf("AB12CD", "Y"), mq.map { it.id })
+        assertEquals("Repsol", mq[0].name)
+        val d = GroupDashData(
+            count = 3, lastKm = null, firstKm = 0.32, stopKm = 6.234,
+            rows = listOf(GroupDashRow("R1", "MA", "Marta con un nombre largo", 0, GroupMemberState.STOPPED, 318.0, GroupSide.AHEAD)),
+        )
+        val g = WearGroupRules.json(d, mq, mapOf("R1" to "Marta"), "ME", nowMs = 5000L)
+        assertEquals(3, g.getInt("n"))
+        assertEquals(6230, g.getInt("stop"))
+        val r = g.getJSONArray("r").getJSONObject(0)
+        assertEquals(listOf("MA", "Marta con un nom", "stopped", "ahead", "320"), listOf(r.getString("i"), r.getString("n"), r.getString("st"), r.getString("d"), r.get("m").toString()))
+        val al = g.getJSONArray("al")
+        assertEquals("Y", al.getJSONObject(0).getString("id"))
+        assertEquals("", al.getJSONObject(0).getString("from"))  // mine
+        assertEquals("Marta", al.getJSONObject(1).getString("from"))
+        assertEquals(4L, al.getJSONObject(1).getLong("ago"))
+    }
 }

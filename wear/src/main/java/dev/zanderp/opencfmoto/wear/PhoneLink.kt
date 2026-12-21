@@ -260,6 +260,8 @@ data class RideStats(
     val clockResync: Boolean,
     val turn: JSONObject?,
     val husOff: Boolean,
+    /** 3.2 · The group ride (WearGroup on the phone), null when not in one. */
+    val grp: JSONObject? = null,
 ) {
     companion object {
         fun parse(json: String): RideStats? = try {
@@ -288,6 +290,7 @@ data class RideStats(
                 clockResync = o.optBoolean("clk"),
                 turn = o.optJSONObject("turn"),
                 husOff = o.has("hus") && !o.optBoolean("hus", true),
+                grp = o.optJSONObject("grp"),
             )
         } catch (_: Exception) {
             null

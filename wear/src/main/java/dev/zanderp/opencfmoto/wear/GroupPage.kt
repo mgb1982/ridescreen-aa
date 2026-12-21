@@ -59,7 +59,37 @@ class GroupView(
     val alerts: List<GroupAlert> = emptyList(),
     /** Sending a quick message is allowed (the phone says so: below 5 km/h, or always from the watch). */
     val canSend: Boolean = true,
+    /** (id, mine, kind) of the messages shown, to buzz once per new one. */
+    val alertIds: List<Triple<String, Boolean, String>> = emptyList(),
 )
+
+/** The phone's "grp" object (WearGroup on the phone) as the page's state; inactive when null. */
+fun groupFrom(o: org.json.JSONObject?): GroupView {
+    if (o == null) return GroupView()
+    val riders = ArrayList<GroupRider>()
+    val r = o.optJSONArray("r")
+    if (r != null) for (i in 0 until minOf(r.length(), 6)) {
+        val x = r.optJSONObject(i) ?: continue
+        riders += GroupRider(
+            x.optString("i").take(3), x.optString("n").take(16), x.optString("st", "moving"),
+            if (x.has("m")) x.optInt("m") else null, x.optString("d", "unknown"),
+        )
+    }
+    val alerts = ArrayList<GroupAlert>()
+    val ids = ArrayList<Triple<String, Boolean, String>>()
+    val al = o.optJSONArray("al")
+    if (al != null) for (i in 0 until minOf(al.length(), 2)) {
+        val x = al.optJSONObject(i) ?: continue
+        val k = x.optString("k").takeIf { it in QUICK_KINDS } ?: continue
+        val mine = x.optString("from").isEmpty()
+        alerts += GroupAlert(if (mine) "—" else x.optString("from"), k, x.optInt("ago"), x.optString("x").takeIf { it.isNotEmpty() })
+        ids += Triple(x.optString("id"), mine, k)
+    }
+    return GroupView(
+        active = true, count = o.optInt("n"), stopM = if (o.has("stop")) o.optInt("stop") else null,
+        riders = riders, alerts = alerts, alertIds = ids,
+    )
+}
 
 /** The five quick messages, in the order both apps show them. */
 val QUICK_KINDS = listOf("fuel", "wait", "stop", "ok", "help")

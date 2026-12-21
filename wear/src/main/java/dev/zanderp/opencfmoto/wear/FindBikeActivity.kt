@@ -242,7 +242,7 @@ private fun FindBikeScreen(
             ScreenScaffold(timeText = { TimeText() }) { _ ->
                 Box(Modifier.fillMaxSize()) {
                 Column(
-                    Modifier.fillMaxSize().padding(horizontal = 24.dp).padding(top = 26.dp, bottom = 40.dp),
+                    Modifier.fillMaxSize().padding(horizontal = 40.dp).padding(top = 30.dp, bottom = 20.dp), // round screen: narrower lines low down
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -250,14 +250,15 @@ private fun FindBikeScreen(
                         stringResource(R.string.find_title), color = WatchColors.Gold, fontSize = 11.sp,
                         fontWeight = FontWeight.Bold, maxLines = 1,
                     )
-                    Image(
+                    if (arrowVisible) Image(
                         painter = painterResource(R.drawable.ic_compass_arrow),
                         contentDescription = stringResource(R.string.find_title),
                         modifier = Modifier.padding(top = 2.dp).size(60.dp)
                             .alpha(if (arrowVisible) arrowAlpha else 0f).rotate(arrowRotation),
                     )
-                    Num(dist, 30, WatchColors.PillText)
-                    Text(sub, color = WatchColors.Secondary, fontSize = 11.sp, textAlign = TextAlign.Center, maxLines = 2)
+                    // No spot yet: no empty arrow and dash, only the sentence (design review 21 Dec: it was clipped).
+                    if (arrowVisible || dist != "--") Num(dist, 30, WatchColors.PillText)
+                    Text(sub, color = WatchColors.Secondary, fontSize = 12.sp, textAlign = TextAlign.Center, maxLines = 3, lineHeight = 14.sp)
                 }
                 if (showMaps) {
                     EdgeButton(onClick = onMaps, modifier = Modifier.align(Alignment.BottomCenter), buttonSize = EdgeButtonSize.Small) {

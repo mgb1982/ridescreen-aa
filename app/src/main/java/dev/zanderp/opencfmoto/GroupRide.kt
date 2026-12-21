@@ -57,6 +57,8 @@ object GroupRide {
     @Volatile var session: GroupSession? = null
         private set
     @Volatile var members: List<GroupMember> = emptyList()
+    /** 3.2 · The group's live quick messages, as the server last sent them (oldest first). */
+    @Volatile var msgs: List<GroupMsg> = emptyList()
         private set
     @Volatile var you: String? = null
         private set
@@ -332,6 +334,7 @@ object GroupRide {
         session = s
         you = s.riderId
         members = emptyList()
+        msgs = emptyList()
         issue = null
         persist(app, s)
         LogBus.log("[GROUP] joined")
@@ -463,6 +466,24 @@ object GroupRide {
         }
     }
 
+    /** 3.2 · A quick message (fuel / wait / stop / help / ok), from the phone or the watch. [done] gets true when sent. */
+    fun sendMsg(k: String, done: (Boolean) -> Unit = {}) {
+        val s = session ?: return done(false)
+        if (k !in GroupRideLogic.QUICK_KINDS || "mq" !in caps) return done(false)
+        val url = GroupRideLogic.url(base(), GroupCall.MSG, s.code) ?: return done(false)
+        val body = org.json.JSONObject().put("k", k).toString()
+        val gen = generation
+        io.execute {
+            val res = request(url, body, s.token)
+            main.post {
+                if (gen != generation) return@post
+                LogBus.log("[GROUP] quick message $k: ${res.status}")
+                if (res.status in 200..299) kick()
+                done(res.status in 200..299)
+            }
+        }
+    }
+
     /** The creator stops sharing. The riders who follow the route go on with the copy they have. */
     fun clearRoute(done: (RouteSent) -> Unit) {
         val s = session ?: return done(RouteSent.Failed)
@@ -488,6 +509,7 @@ object GroupRide {
         val app = appCtx
         session = null
         members = emptyList()
+        msgs = emptyList()
         you = null
         connected = false
         paused = false
@@ -605,6 +627,7 @@ object GroupRide {
                     members = pos.members
                     you = pos.you
                     caps = pos.caps
+                    msgs = pos.mq
                     syncProfile()
                     syncRoute(pos)
                     val creator = pos.creator
