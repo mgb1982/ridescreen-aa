@@ -7,7 +7,8 @@
 //   GET  /v1/live/<id>/pos        latest position + short trail (the page polls this)
 //   GET  /l/<id>                  the page people open from WhatsApp
 //
-// A session lives at most MAX_HOURS; positions are deleted DELETE_AFTER_END_H after it ends.
+// A session lives at most MAX_HOURS. Ending it deletes its positions at once; an expired one stops showing them at
+// once and the hourly cleanup deletes them. The empty session stays DELETE_AFTER_END_H, so the page can say it ended.
 
 const MAX_HOURS = 12;
 const DELETE_AFTER_END_H = 24;
@@ -30,6 +31,11 @@ export async function handleLive(request, env, url) {
 export async function cleanupLive(env) {
   const now = Date.now();
   const old = now - DELETE_AFTER_END_H * 3_600_000;
+  // Expired without an end (phone dead, no coverage): no position may stay.
+  const over = await env.DB.prepare(
+    "SELECT id FROM live WHERE (ended_at IS NOT NULL OR expires_at < ?) AND last_ts IS NOT NULL"
+  ).bind(now).all();
+  for (const r of over.results) await env.DB.batch(wipe(env, r.id));
   // Ended (or expired) sessions older than a day: drop them with their points.
   const gone = await env.DB.prepare(
     "SELECT id FROM live WHERE (ended_at IS NOT NULL AND ended_at < ?1) OR expires_at < ?1"
@@ -40,6 +46,14 @@ export async function cleanupLive(env) {
       env.DB.prepare("DELETE FROM live WHERE id = ?").bind(r.id),
     ]);
   }
+}
+
+/** Statements that delete every position of a session, keeping the session itself. */
+function wipe(env, id) {
+  return [
+    env.DB.prepare("DELETE FROM live_points WHERE id = ?").bind(id),
+    env.DB.prepare("UPDATE live SET lat = NULL, lon = NULL, spd = NULL, last_ts = NULL, last_update = NULL WHERE id = ?").bind(id),
+  ];
 }
 
 async function start(request, env, url) {
@@ -82,9 +96,12 @@ async function update(request, env, id) {
   const ts = Number.isFinite(Number(b.ts)) ? Math.min(Number(b.ts), now) : now;
   await env.DB.batch([
     env.DB.prepare(
-      "UPDATE live SET lat = ?, lon = ?, spd = ?, last_ts = ?, last_update = ? WHERE id = ?"
+      "UPDATE live SET lat = ?, lon = ?, spd = ?, last_ts = ?, last_update = ? WHERE id = ? AND ended_at IS NULL"
     ).bind(lat, lon, spd, ts, now, id),
-    env.DB.prepare("INSERT INTO live_points (id, ts, lat, lon) VALUES (?, ?, ?, ?)").bind(id, ts, lat, lon),
+    // Only while open: a position that crosses with the end on the way must not be stored again.
+    env.DB.prepare(
+      "INSERT INTO live_points (id, ts, lat, lon) SELECT id, ?, ?, ? FROM live WHERE id = ? AND ended_at IS NULL"
+    ).bind(ts, lat, lon, id),
   ]);
   return json({ ok: true, expiresAt: row.expires_at });
 }
@@ -92,7 +109,11 @@ async function update(request, env, id) {
 async function end(request, env, id) {
   const row = await auth(request, env, id);
   if (!row) return json({ error: "unknown" }, 404);
-  await env.DB.prepare("UPDATE live SET ended_at = ? WHERE id = ? AND ended_at IS NULL").bind(Date.now(), id).run();
+  // Repeatable: the apps retry until they get a 200.
+  await env.DB.batch([
+    env.DB.prepare("UPDATE live SET ended_at = ? WHERE id = ? AND ended_at IS NULL").bind(Date.now(), id),
+    ...wipe(env, id),
+  ]);
   return json({ ok: true });
 }
 
@@ -101,6 +122,8 @@ async function pos(env, id, since = 0) {
   if (!row) return json({ gone: true }, 404);
   const now = Date.now();
   const ended = !!row.ended_at || now > row.expires_at;
+  const headers = { "cache-control": "no-store", "access-control-allow-origin": "*" };
+  if (ended) return json({ name: row.name, ended: true, trail: [], last: since }, 200, headers); // no position once it is over
   // Only the points the page doesn't have yet (it sends the last ts it drew).
   const trail = await env.DB.prepare(
     "SELECT lat, lon, ts FROM live_points WHERE id = ? AND ts > ? ORDER BY ts DESC LIMIT ?"
@@ -112,12 +135,12 @@ async function pos(env, id, since = 0) {
       lon: row.lon,
       spd: row.spd,
       ts: row.last_ts,
-      ended,
+      ended: false,
       trail: trail.results.reverse().map((r) => [r.lat, r.lon]),
       last: trail.results.length ? trail.results[0].ts : since,
     },
     200,
-    { "cache-control": "no-store", "access-control-allow-origin": "*" },
+    headers,
   );
 }
 
@@ -147,25 +170,26 @@ const id=${JSON.stringify(id)};
 const map=L.map('map',{zoomControl:false}).setView([41.39,2.16],13);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const icon=L.divIcon({className:'',html:'<div class="dot"></div>',iconSize:[18,18],iconAnchor:[9,9]});
-let marker=null,line=null,first=true,timer=null,since=0,pts=[];
+let marker=null,line=null,first=true,timer=null,since=0,pts=[],done=false;
 function ago(ts){const s=Math.max(0,Math.round((Date.now()-ts)/1000));if(s<60)return 'hace '+s+' s';const m=Math.round(s/60);return m<60?'hace '+m+' min':'hace '+Math.round(m/60)+' h'}
 async function tick(){
   try{
     const r=await fetch('/v1/live/'+id+'/pos?since='+since,{cache:'no-store'});
-    if(r.status===404){who.textContent='Este enlace ya no existe';row.textContent='';stopPolling();return}
+    if(r.status===404){who.textContent='Este enlace ya no existe';row.textContent='';over();return}
     const d=await r.json();
     who.textContent=(d.name||'Motorista')+(d.ended?' ha terminado el viaje':' está en ruta');
+    if(d.ended){row.textContent='Ya no comparte su posición';over();return}
     if(d.lat==null){row.textContent='Esperando la primera posición…';return}
     const ll=[d.lat,d.lon];
     if(!marker)marker=L.marker(ll,{icon}).addTo(map);else marker.setLatLng(ll);
     if(d.trail&&d.trail.length){pts=pts.concat(d.trail).slice(-600);since=d.last||since}
     if(pts.length>1){if(!line)line=L.polyline(pts,{color:'#D1A955',weight:5,opacity:.9}).addTo(map);else line.setLatLngs(pts)}
     if(first){map.setView(ll,15);first=false}else if(!map.getBounds().pad(-0.2).contains(ll))map.panTo(ll);
-    row.innerHTML=(d.ended?'':'<span class="spd">'+d.spd+' km/h</span> · ')+'actualizado '+ago(d.ts);
-    if(d.ended)stopPolling();
+    row.innerHTML='<span class="spd">'+d.spd+' km/h</span> · actualizado '+ago(d.ts);
   }catch(e){row.textContent='Sin conexión, reintentando…'}
 }
-function startPolling(){if(!timer){tick();timer=setInterval(tick,10000)}}
+function over(){done=true;stopPolling();if(marker){marker.remove();marker=null}if(line){line.remove();line=null}pts=[]}
+function startPolling(){if(!timer&&!done){tick();timer=setInterval(tick,10000)}}
 function stopPolling(){if(timer){clearInterval(timer);timer=null}}
 document.addEventListener('visibilitychange',()=>{document.hidden?stopPolling():startPolling()});
 startPolling();

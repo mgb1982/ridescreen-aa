@@ -8,6 +8,7 @@ import { FakeNamespace, fakeDb, fakeInstallsDb } from "./mock.js";
 import * as dashes from "../src/dashes.js";
 import { webhookSecret } from "../src/index.js";
 import * as rt from "../src/grp/route.js";
+import { handleLive, cleanupLive } from "../src/live.js";
 
 const T0 = Date.UTC(2026, 11, 7, 10, 0, 0);
 const BASE = "https://t.example";
@@ -1296,6 +1297,77 @@ test("msg: end to end through the Worker; /pos carries mq; gaps; bad token; ende
   eq((await w.call(`/v2/grp/${code}/msg`, { token: b.token, body: { k: "ok" } })).status, 410);
   for (const s of w.seen) ok(!s.text.includes(a.token) || s.path === "/v2/grp", "no token echoed");
 });
+// ------------------------------------------------------------------ share my ride live (src/live.js)
+// Stand-in for the live.js statements only; the same SQL is checked against SQLite by run_live_sql.py.
+function liveDb() {
+  const live = new Map(), points = [], order = [];
+  const exec = (sql, a) => {
+    order.push(sql);
+    if (/^INSERT INTO rate/.test(sql)) return { n: 1 };
+    if (/^INSERT INTO live \(/.test(sql)) { live.set(a[0], { id: a[0], token_hash: a[1], name: a[2], created_at: a[3], expires_at: a[4], ended_at: null, lat: null, lon: null, spd: null, last_ts: null, last_update: null }); return {}; }
+    if (/^SELECT \* FROM live WHERE id/.test(sql)) return live.has(a[0]) ? { ...live.get(a[0]) } : null;
+    if (/^UPDATE live SET lat = \?/.test(sql)) { const r = live.get(a[5]); if (r && r.ended_at == null) Object.assign(r, { lat: a[0], lon: a[1], spd: a[2], last_ts: a[3], last_update: a[4] }); return {}; }
+    if (/^INSERT INTO live_points/.test(sql)) { const r = live.get(a[3]); if (r && r.ended_at == null) points.push({ id: a[3], ts: a[0], lat: a[1], lon: a[2] }); return {}; }
+    if (/^UPDATE live SET ended_at/.test(sql)) { const r = live.get(a[1]); if (r && r.ended_at == null) r.ended_at = a[0]; return {}; }
+    if (/^UPDATE live SET lat = NULL/.test(sql)) { const r = live.get(a[0]); if (r) Object.assign(r, { lat: null, lon: null, spd: null, last_ts: null, last_update: null }); return {}; }
+    if (/^DELETE FROM live_points/.test(sql)) { for (let i = points.length - 1; i >= 0; i--) if (points[i].id === a[0]) points.splice(i, 1); return {}; }
+    if (/^DELETE FROM live WHERE/.test(sql)) { live.delete(a[0]); return {}; }
+    if (/^SELECT lat, lon, ts FROM live_points/.test(sql)) return { results: points.filter((p) => p.id === a[0] && p.ts > a[1]).sort((x, y) => y.ts - x.ts).slice(0, a[2]) };
+    if (/last_ts IS NOT NULL$/.test(sql)) return { results: [...live.values()].filter((r) => (r.ended_at != null || r.expires_at < a[0]) && r.last_ts != null) };
+    if (/^SELECT id FROM live/.test(sql)) return { results: [...live.values()].filter((r) => (r.ended_at != null && r.ended_at < a[0]) || r.expires_at < a[0]) };
+    throw new Error("statement not covered: " + sql);
+  };
+  const prepare = (sql) => ({ bind: (...a) => ({ first: async () => exec(sql, a), run: async () => exec(sql, a), all: async () => exec(sql, a), go: () => exec(sql, a) }) });
+  return { live, points, prepare, batch: async (l) => l.map((s) => s.go()) };
+}
+const liveWorld = async () => {
+  const env = { DB: liveDb() };
+  const call = async (path, { method = "POST", token, body } = {}) => {
+    const u = new URL(BASE + path);
+    const r = await handleLive(new Request(u, { method, headers: token ? { authorization: "Bearer " + token } : {}, body: method === "POST" ? JSON.stringify(body || {}) : undefined }), env, u);
+    return { status: r.status, json: await r.json() };
+  };
+  const s = (await call("/v1/live", { body: { name: "Ana" } })).json;
+  const get = () => call(`/v1/live/${s.id}/pos?since=0`, { method: "GET" });
+  return { env, call, s, get, row: () => env.DB.live.get(s.id) };
+};
+
+test("live: while open the link shows the position; ending wipes it at once and can be repeated", async () => {
+  const w = await liveWorld(), at = Date.now() - 1000;
+  eq((await w.call(`/v1/live/${w.s.id}`, { token: w.s.token, body: { lat: 41.5, lon: 2.1, spd: 50, ts: at } })).status, 200);
+  const open = (await w.get()).json;
+  eq([open.lat, open.lon, open.spd, open.ts, open.ended, open.trail], [41.5, 2.1, 50, at, false, [[41.5, 2.1]]]);
+  eq((await w.call(`/v1/live/${w.s.id}/end`, { token: "x".repeat(32) })).status, 404, "a stranger cannot end it");
+  eq((await w.get()).json.ended, false);
+  for (let i = 0; i < 2; i++) eq((await w.call(`/v1/live/${w.s.id}/end`, { token: w.s.token })).status, 200, "repeatable");
+  const over = (await w.get()).json;
+  eq([over.ended, over.trail, over.name], [true, [], "Ana"]);
+  for (const k of ["lat", "lon", "spd", "ts"]) ok(!(k in over), k + " must not be sent");
+  eq([w.env.DB.points.length, w.row().lat, w.row().last_ts], [0, null, null], "nothing left stored");
+});
+
+test("live: a position that crosses with the end is not stored again", async () => {
+  const w = await liveWorld();
+  const real = w.env.DB.batch;
+  w.env.DB.batch = async (l) => { w.env.DB.batch = real; w.row().ended_at = Date.now(); return real(l); }; // the end lands after the checks
+  await w.call(`/v1/live/${w.s.id}`, { token: w.s.token, body: { lat: 41.5, lon: 2.1, ts: Date.now() } });
+  eq([w.env.DB.points.length, w.row().lat], [0, null]);
+  eq((await w.call(`/v1/live/${w.s.id}`, { token: w.s.token, body: { lat: 41, lon: 2 } })).status, 410);
+});
+
+test("live: an expired session hides its position at once; the cleanup deletes it, and a day later the session", async () => {
+  const w = await liveWorld();
+  await w.call(`/v1/live/${w.s.id}`, { token: w.s.token, body: { lat: 41.5, lon: 2.1, ts: Date.now() } });
+  w.row().expires_at = Date.now() - 1;
+  const p = (await w.get()).json;
+  eq([p.ended, "lat" in p, p.trail], [true, false, []]);
+  await cleanupLive(w.env);
+  eq([w.env.DB.points.length, w.row().lat, !!w.row()], [0, null, true]);
+  w.row().expires_at = Date.now() - 25 * 3_600_000;
+  await cleanupLive(w.env);
+  eq((await w.get()).status, 404);
+});
+
 export async function runAll() {
   const failures = [];
   let passed = 0;
