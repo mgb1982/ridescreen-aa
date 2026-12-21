@@ -79,6 +79,7 @@
   "bike_start": "These are the bikes on our list. It grows with every rider who tries it and tells us.",
   "bike_none": "It's not on our list, and that's not a no. If your dash shows a QR code to connect your phone, try it for free.",
   "bike_many": "{n} models. Keep typing to find yours.",
+  "bike_all": "See all models",
   "bike_generic": "is on the Android list. On iPhone, check it for free: the app tells you whether your dash is compatible.",
   "bike_125x": "the app is tested daily on this bike, on Android and on iPhone.",
   "bike_350": "works on Android from version 2.4. On iPhone, from 1.3.",

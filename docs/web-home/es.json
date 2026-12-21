@@ -61,6 +61,7 @@
   "bike_start": "Estas son las motos de nuestra lista. Crece con cada motero que la prueba y nos lo cuenta.",
   "bike_none": "No la tenemos en la lista, y eso no es un no. Si tu cuadro enseña un QR para conectar el móvil, pruébala gratis.",
   "bike_many": "{n} modelos. Sigue escribiendo para ver el tuyo.",
+  "bike_all": "Ver todos los modelos",
   "bike_generic": "está en la lista de Android. En iPhone, compruébalo gratis: la app te dice si tu cuadro es compatible.",
   "bike_125x": "la app se prueba a diario en esta moto, en Android y en iPhone.",
   "bike_350": "funciona en Android desde la versión 2.4. En iPhone, desde la 1.3.",

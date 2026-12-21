@@ -61,6 +61,7 @@
   "bike_start": "Voici les motos de notre liste. Elle s’allonge à chaque motard qui l’essaie et nous le dit.",
   "bike_none": "Elle n’est pas dans la liste, et ça ne veut pas dire non. Si ton tableau de bord affiche un QR pour connecter le téléphone, essaie‑la gratuitement.",
   "bike_many": "{n} modèles. Continue à écrire pour voir le tien.",
+  "bike_all": "Voir tous les modèles (en anglais)",
   "bike_generic": "est dans la liste d’Android. Sur iPhone, vérifie gratuitement : l’app te dit si ton tableau de bord est compatible.",
   "bike_125x": "l’app est testée tous les jours sur cette moto, sur Android et sur iPhone.",
   "bike_350": "marche sur Android depuis la version 2.4. Sur iPhone, depuis la 1.3.",

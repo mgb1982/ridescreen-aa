@@ -229,3 +229,4 @@ h3{font-size:clamp(24px,2.1vw,32px);line-height:1.08;letter-spacing:-.025em;font
 :lang(th){--hl:2.3}
 :lang(th) h1{line-height:1.12}:lang(th) h2,:lang(th) .cierre h2{line-height:1.18}:lang(th) h3{line-height:1.3}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.todas{margin-top:26px;font-weight:700;font-size:clamp(18px,1.7vw,22px)}.todas a{color:var(--fg);text-decoration:underline;text-underline-offset:4px}.todas a:hover{color:var(--glow)}

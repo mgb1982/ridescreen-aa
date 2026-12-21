@@ -79,6 +79,7 @@
   "bike_start": "Estas são as motas da nossa lista. Cresce com cada motociclista que a experimenta e nos conta.",
   "bike_none": "Não a temos na lista, e isso não é um não. Se o teu painel mostra um QR para ligar o telemóvel, experimenta-a grátis.",
   "bike_many": "{n} modelos. Continua a escrever para ver o teu.",
+  "bike_all": "Ver todos os modelos (em inglês)",
   "bike_generic": "está na lista do Android. No iPhone, verifica grátis: a app diz-te se o teu painel é compatível.",
   "bike_125x": "a app é testada todos os dias nesta mota, em Android e em iPhone.",
   "bike_350": "funciona em Android desde a versão 2.4. No iPhone, desde a 1.3.",

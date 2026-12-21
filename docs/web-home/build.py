@@ -14,7 +14,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent.parent / "site"
-VERSION = "20261218a"        # changes the address of the css and js, so nobody mixes an old one with a new page
+VERSION = "20261221b"        # changes the address of the css and js, so nobody mixes an old one with a new page
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 APK = "https://github.com/mgb1982/ridescreen-aa/releases/latest"
 APP_STORE = "https://apps.apple.com/app/id6837837867"
@@ -59,6 +59,7 @@ def page(lang, names):
     watch = {"es": "reloj/", "ca": "rellotge/"}.get(lang, "watch/")
     ios = "ios/" if lang in ("es", "ca", "en") else "../en/ios/"
     privacy = {"es": "privacidad/", "ca": "../privacidad/", "en": "privacy/"}.get(lang, "../en/privacy/")
+    compat = root + {"es": "compatibilidad/", "ca": "compatibilidad/", "th": "th/compatibility/"}.get(lang, "en/compatibility/")  # page only in es, en, th
     editor = root + "editor/" + ("" if lang == "es" else "?lang=" + lang)
     shot = lambda n: root + "img/" + ("" if lang == "es" else lang + "/") + n + ".webp"
     ids = IDS_ES if lang in ("es", "ca") else IDS_EN
@@ -226,6 +227,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
     <label class="busca"><span class="oculto">{e("bike_label")}</span><input id="q" type="search" placeholder="{a("bike_placeholder")}" autocomplete="off" spellcheck="false" aria-describedby="dice"></label>
     <p class="dice" id="dice" role="status"></p>
     <ul class="lista" id="lista"></ul>
+    <p class="todas"><a href="{compat}">{e("bike_all")} →</a></p>
   </section>
 
   <section class="sec" id="{ids["ride"]}">
