@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: group ride page on the watch -->
+    <string name="grp_count">그룹 %1$d명</string>
+    <string name="grp_next_stop">다음 정차 %1$s</string>
+    <string name="grp_fuel">주유</string>
+    <string name="grp_wait">기다려 주세요</string>
+    <string name="grp_stop">정차</string>
+    <string name="grp_help">도움이 필요해요</string>
+    <string name="grp_ok">괜찮아요</string>
+    <string name="grp_ago">%1$d분 전</string>
+</resources>

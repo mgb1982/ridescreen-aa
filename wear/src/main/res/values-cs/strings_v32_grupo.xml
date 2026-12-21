@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: group ride page on the watch -->
+    <string name="grp_count">%1$d ve skupině</string>
+    <string name="grp_next_stop">Další zastávka %1$s</string>
+    <string name="grp_fuel">Benzín</string>
+    <string name="grp_wait">Počkejte na mě</string>
+    <string name="grp_stop">Zastavuji</string>
+    <string name="grp_help">Potřebuji pomoc</string>
+    <string name="grp_ok">Vše v pořádku</string>
+    <string name="grp_ago">před %1$d min</string>
+</resources>

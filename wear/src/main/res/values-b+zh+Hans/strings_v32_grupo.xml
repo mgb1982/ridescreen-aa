@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: group ride page on the watch -->
+    <string name="grp_count">车队 %1$d 人</string>
+    <string name="grp_next_stop">下一停靠点 %1$s</string>
+    <string name="grp_fuel">加油</string>
+    <string name="grp_wait">等等我</string>
+    <string name="grp_stop">我停车</string>
+    <string name="grp_help">我需要帮助</string>
+    <string name="grp_ok">一切正常</string>
+    <string name="grp_ago">%1$d 分钟前</string>
+</resources>

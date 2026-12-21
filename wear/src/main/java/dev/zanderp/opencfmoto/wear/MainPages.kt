@@ -131,6 +131,8 @@ class MainUi {
     var photo by mutableStateOf<ImageBitmap?>(null)
     var trips by mutableStateOf<List<TripSummary>>(emptyList())
     var tripsMsg by mutableIntStateOf(R.string.trips_loading)
+    /** 3.2: the group ride, when the phone is in one (the page shows only then). */
+    var group by mutableStateOf(GroupView())
     /** Bumped to send the pager back to page 0 (entering ambient). */
     var resetTick by mutableIntStateOf(0)
 }
@@ -141,28 +143,37 @@ class MainActions(
     val lock: () -> Unit,
     val openFind: () -> Unit,
     val openTrip: (TripSummary) -> Unit,
+    /** 3.2: send a quick message to the group (fuel / wait / stop / ok / help). */
+    val quick: (String) -> Unit = {},
 )
 
 // ---- The pages: add one here to add a screen to the pager ----
 
-class WatchPage(val key: String, val content: @Composable (MainUi, MainActions, () -> Unit) -> Unit)
+class WatchPage(
+    val key: String,
+    /** Shown only when this says so (the group page, only in a group). */
+    val visible: (MainUi) -> Boolean = { true },
+    val content: @Composable (MainUi, MainActions, () -> Unit) -> Unit,
+)
 
 val WATCH_PAGES: List<WatchPage> = listOf(
     WatchPage("route") { ui, act, _ -> RoutePage(ui, act) },
     WatchPage("dash") { ui, act, goRoute -> DashPage(ui, act, goRoute) },
+    WatchPage("group", visible = { it.group.active }) { ui, act, _ -> GroupPage(ui, act) },
     WatchPage("info") { ui, act, _ -> InfoPage(ui, act) },
     WatchPage("trips") { ui, act, _ -> TripsPage(ui, act) },
 )
 
-/** Index of the trips page (the bezel scrolls its list instead of turning the Android Auto knob). */
-val PAGE_TRIPS: Int get() = WATCH_PAGES.indexOfFirst { it.key == "trips" }
+/** Pages whose list the bezel scrolls (instead of turning the Android Auto knob). */
+val SCROLLING_PAGES = setOf("trips", "group")
 
 @Composable
-fun MainScreen(ui: MainUi, actions: MainActions, onPage: (Int) -> Unit) {
-    val pagerState: PagerState = rememberPagerState(pageCount = { WATCH_PAGES.size })
+fun MainScreen(ui: MainUi, actions: MainActions, onPage: (String) -> Unit) {
+    val pages = WATCH_PAGES.filter { it.visible(ui) }
+    val pagerState: PagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
     LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.currentPage }.collect { onPage(it) }
+        snapshotFlow { pagerState.currentPage }.collect { onPage(pages.getOrNull(it)?.key ?: "") }
     }
     LaunchedEffect(ui.resetTick) {
         if (ui.resetTick > 0) pagerState.scrollToPage(0)
@@ -178,7 +189,7 @@ fun MainScreen(ui: MainUi, actions: MainActions, onPage: (Int) -> Unit) {
             }
             HorizontalPagerScaffold(pagerState = pagerState) {
                 HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-                    WATCH_PAGES[page].content(ui, actions) { scope.launch { pagerState.animateScrollToPage(0) } }
+                    pages[page].content(ui, actions) { scope.launch { pagerState.animateScrollToPage(0) } }
                 }
             }
         }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: group ride page on the watch -->
+    <string name="grp_count">Grupta %1$d kişi</string>
+    <string name="grp_next_stop">Sonraki mola %1$s</string>
+    <string name="grp_fuel">Benzin</string>
+    <string name="grp_wait">Beni bekleyin</string>
+    <string name="grp_stop">Duruyorum</string>
+    <string name="grp_help">Yardım lazım</string>
+    <string name="grp_ok">Her şey yolunda</string>
+    <string name="grp_ago">%1$d dk önce</string>
+</resources>

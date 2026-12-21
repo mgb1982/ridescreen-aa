@@ -18,6 +18,8 @@ import org.json.JSONObject
 /** Watch side of the protocol; see WearBridge in the phone app for the full description. */
 object PhoneLink {
     const val PATH_SUB = "/ocm/sub"
+    /** 3.2 · Watch → phone: a quick message for the group ("fuel", "wait", "stop", "ok", "help"). */
+    const val PATH_MSG = "/ocm/msg"
     const val PATH_KEY = "/ocm/key"
     const val PATH_SCROLL = "/ocm/scroll"
     const val PATH_STATS = "/ocm/stats"

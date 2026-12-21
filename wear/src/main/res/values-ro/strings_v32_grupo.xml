@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: group ride page on the watch -->
+    <string name="grp_count">%1$d în grup</string>
+    <string name="grp_next_stop">Următoarea oprire %1$s</string>
+    <string name="grp_fuel">Benzină</string>
+    <string name="grp_wait">Așteptați-mă</string>
+    <string name="grp_stop">Opresc</string>
+    <string name="grp_help">Am nevoie de ajutor</string>
+    <string name="grp_ok">Totul e bine</string>
+    <string name="grp_ago">acum %1$d min</string>
+</resources>

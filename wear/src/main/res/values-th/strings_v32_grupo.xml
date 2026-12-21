@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: group ride page on the watch -->
+    <string name="grp_count">%1$d คนในกลุ่ม</string>
+    <string name="grp_next_stop">จุดพักถัดไป %1$s</string>
+    <string name="grp_fuel">เติมน้ำมัน</string>
+    <string name="grp_wait">รอด้วย</string>
+    <string name="grp_stop">หยุดพัก</string>
+    <string name="grp_help">ต้องการความช่วยเหลือ</string>
+    <string name="grp_ok">ทุกอย่างโอเค</string>
+    <string name="grp_ago">%1$d นาทีที่แล้ว</string>
+</resources>

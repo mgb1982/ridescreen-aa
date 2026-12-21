@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: group ride page on the watch -->
+    <string name="grp_count">%1$d στην ομάδα</string>
+    <string name="grp_next_stop">Επόμενη στάση %1$s</string>
+    <string name="grp_fuel">Βενζίνη</string>
+    <string name="grp_wait">Περιμένετέ με</string>
+    <string name="grp_stop">Σταματάω</string>
+    <string name="grp_help">Χρειάζομαι βοήθεια</string>
+    <string name="grp_ok">Όλα καλά</string>
+    <string name="grp_ago">πριν από %1$d λεπ.</string>
+</resources>

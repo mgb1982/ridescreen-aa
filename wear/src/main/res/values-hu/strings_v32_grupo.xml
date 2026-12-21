@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: group ride page on the watch -->
+    <string name="grp_count">%1$d a csoportban</string>
+    <string name="grp_next_stop">Következő megálló %1$s</string>
+    <string name="grp_fuel">Tankolás</string>
+    <string name="grp_wait">Várjatok meg</string>
+    <string name="grp_stop">Megállok</string>
+    <string name="grp_help">Segítség kell</string>
+    <string name="grp_ok">Minden rendben</string>
+    <string name="grp_ago">%1$d perce</string>
+</resources>

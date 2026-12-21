@@ -43,7 +43,7 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
     private val sensorManager by lazy { getSystemService(SENSOR_SERVICE) as SensorManager }
     private var lastHeartSent = 0L
     private val ui = MainUi()
-    private var currentPage = 0
+    private var currentPage = "route"
 
     // v2.5 · lock from the watch: first tap arms, a second tap within LOCK_CONFIRM_MS sends.
     private val lockReset = Runnable { setLockStep(LockStep.IDLE) }
@@ -129,12 +129,16 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
             lock = { onLockTap() },
             openFind = { startActivity(Intent(this, FindBikeActivity::class.java)) },
             openTrip = { t -> startActivity(TripMapActivity.intent(this, t)) },
+            quick = { k -> PhoneLink.send(this, PhoneLink.PATH_MSG, k) },
         )
+        // Debug builds only: a sample group for screenshots and design reviews (adb: --ez demo_group true).
+        if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 &&
+            intent?.getBooleanExtra("demo_group", false) == true) ui.group = demoGroup()
         setContent {
             WatchTheme {
                 MainScreen(ui, actions) { page ->
                     currentPage = page
-                    if (page == PAGE_TRIPS) requestTrips()
+                    if (page == "trips") requestTrips()
                 }
             }
         }
@@ -236,7 +240,7 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
         if (ev.action == MotionEvent.ACTION_SCROLL && ev.isFromSource(InputDevice.SOURCE_ROTARY_ENCODER)) {
             // On the trips page Compose scrolls the list itself.
-            if (currentPage == PAGE_TRIPS) return super.dispatchGenericMotionEvent(ev)
+            if (currentPage in SCROLLING_PAGES) return super.dispatchGenericMotionEvent(ev)
             // Clockwise reports a negative AXIS_SCROLL; clockwise = knob forward (+1).
             rotaryAcc += -ev.getAxisValue(MotionEvent.AXIS_SCROLL)
             val steps = rotaryAcc.toInt()

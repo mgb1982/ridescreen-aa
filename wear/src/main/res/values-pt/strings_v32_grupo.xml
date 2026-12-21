@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: group ride page on the watch -->
+    <string name="grp_count">%1$d no grupo</string>
+    <string name="grp_next_stop">Próxima paragem %1$s</string>
+    <string name="grp_fuel">Gasolina</string>
+    <string name="grp_wait">Esperem por mim</string>
+    <string name="grp_stop">Vou parar</string>
+    <string name="grp_help">Preciso de ajuda</string>
+    <string name="grp_ok">Tudo bem</string>
+    <string name="grp_ago">há %1$d min</string>
+</resources>
