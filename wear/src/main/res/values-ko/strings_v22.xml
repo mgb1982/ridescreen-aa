@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">사고가 났나요?</string>
+    <string name="crash_im_ok">괜찮아요</string>
+    <string name="crash_sent">연락처로 알림을 보냈어요</string>
+    <string name="crash_close">닫기</string>
+    <string name="wupd_title">RideScreen AA 업데이트</string>
+    <string name="wupd_ready">휴대폰에서 새 버전을 받았어요 · 눌러서 설치</string>
+    <string name="wupd_install">설치</string>
+    <string name="wupd_versions">설치됨: %1$s\n새 버전: %2$s</string>
+    <string name="wupd_nothing">대기 중인 업데이트가 없어요. 휴대폰에서 보내세요: ❓ 도움말 → ⌚ 워치 앱 업데이트</string>
+    <string name="wupd_installing">설치 중… 워치에서 물으면 확인하세요</string>
+    <string name="wupd_allow_unknown">RideScreen AA의 앱 설치를 허용한 뒤 여기로 돌아오세요</string>
+    <string name="wupd_no_unknown_setting">이 워치는 앱의 업데이트 설치를 허용하지 않아요. 처음처럼 컴퓨터에서 설치하세요</string>
+    <string name="wupd_failed_signature">이 버전은 설치된 버전과 서명이 달라요. 워치 앱을 삭제하고 컴퓨터에서 다시 설치하세요</string>
+    <string name="wupd_cancelled">설치가 취소됨</string>
+    <string name="wupd_failed">설치하지 못했어요 (%1$s)</string>
+    <string name="wupd_receiving">휴대폰에서 업데이트 받는 중…</string>
+</resources>

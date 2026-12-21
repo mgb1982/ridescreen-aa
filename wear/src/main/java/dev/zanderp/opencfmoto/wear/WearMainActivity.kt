@@ -4,8 +4,9 @@
 package dev.zanderp.opencfmoto.wear
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Color
+import android.graphics.BitmapFactory
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -17,14 +18,11 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.InputDevice
-import android.view.LayoutInflater
 import android.view.MotionEvent
-import android.view.View
-import android.view.ViewGroup
-import android.widget.TextView
 import androidx.activity.ComponentActivity
-import androidx.recyclerview.widget.RecyclerView
-import androidx.viewpager2.widget.ViewPager2
+import androidx.activity.compose.setContent
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.wear.ambient.AmbientLifecycleObserver
 import com.google.android.gms.wearable.MessageClient
 import com.google.android.gms.wearable.MessageEvent
@@ -36,46 +34,21 @@ import java.util.Locale
  * Page 1: Android Auto D-pad. Page 2: clock, total ride time, altitude, heading, GPS accuracy,
  * phone battery and media volume. Page 3: recent trips (tap one for its map). The bezel/crown
  * drives the Android Auto knob, except on the trips page where it scrolls the list.
+ * The screens are Compose for Wear OS (see MainPages.kt); this class keeps the Data Layer,
+ * sensor, lock and ambient logic and feeds [MainUi].
  */
 class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedListener, SensorEventListener {
 
     private val handler = Handler(Looper.getMainLooper())
     private val sensorManager by lazy { getSystemService(SENSOR_SERVICE) as SensorManager }
     private var lastHeartSent = 0L
-    private lateinit var pager: ViewPager2
-    private lateinit var root: View
-    private lateinit var dots: TextView
-
-    private var tvStatus: TextView? = null
-    private var tvSpeed: TextView? = null
-    private var tvSpeedUnit: TextView? = null
-    private var tvDist: TextView? = null
-    private var tvTime: TextView? = null
-    private var tvMax: TextView? = null
-    private var tvAvg: TextView? = null
-    private var tvHint: TextView? = null
-    private var tvTotal: TextView? = null
-    private var tvAlt: TextView? = null
-    private var tvHeading: TextView? = null
-    private var tvGps: TextView? = null
-    private var tvBattery: TextView? = null
-    private var tvVolume: TextView? = null
-    private var tvParked: TextView? = null
-    private var tvParkedMain: TextView? = null
-    private var speedRing: SpeedRingView? = null
-    private var rowMaxAvg: View? = null
-    private var padBox: View? = null
-    private var parkPage: View? = null
-    private var parkAgo: TextView? = null
-    private var parkFind: View? = null
-    private var parkLock: TextView? = null
+    private val ui = MainUi()
+    private var currentPage = 0
 
     // v2.5 · lock from the watch: first tap arms, a second tap within LOCK_CONFIRM_MS sends.
-    private enum class LockStep { IDLE, CONFIRM, SENDING }
-    private var lockStep = LockStep.IDLE
     private val lockReset = Runnable { setLockStep(LockStep.IDLE) }
     private val lockTimeout = Runnable {
-        if (lockStep == LockStep.SENDING) {
+        if (ui.lockStep == LockStep.SENDING) {
             setLockStep(LockStep.IDLE)
             android.widget.Toast.makeText(this, R.string.lock_no_answer, android.widget.Toast.LENGTH_LONG).show()
         }
@@ -87,6 +60,8 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
     private var photoShown: Boolean? = null
     private var rotaryAcc = 0f
     private var notificationPermissionRequested = false
+    private var tripsRequestedAt = 0L
+
     private fun registerHeartRateSensor() {
         sensorManager.getDefaultSensor(Sensor.TYPE_HEART_RATE)?.let {
             sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL)
@@ -111,15 +86,17 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         object : AmbientLifecycleObserver.AmbientLifecycleCallback {
             override fun onEnterAmbient(ambientDetails: AmbientLifecycleObserver.AmbientDetails) {
                 ambient = true
+                ui.ambient = true
                 // Ambient redraws about once a minute: stop the 1 Hz stream (watch + phone battery)
                 // and ask for a single snapshot on each ambient update instead.
                 handler.removeCallbacks(subscribeTick)
-                if (::pager.isInitialized) pager.setCurrentItem(0, false)
+                ui.resetTick++   // back to page 0
                 render()
             }
 
             override fun onExitAmbient() {
                 ambient = false
+                ui.ambient = false
                 handler.removeCallbacks(subscribeTick)
                 handler.post(subscribeTick)
                 render()
@@ -146,19 +123,22 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lifecycle.addObserver(ambientObserver)
-        setContentView(R.layout.activity_main)
-        root = findViewById(R.id.root)
-        dots = findViewById(R.id.tv_dots)
-        pager = findViewById(R.id.pager)
-        pager.offscreenPageLimit = PAGES - 1
-        pager.adapter = PagesAdapter()
-        pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
-            override fun onPageSelected(position: Int) {
-                dots.text = (0 until PAGES).joinToString("  ") { if (it == position) "●" else "○" }
-                if (position == PAGE_TRIPS) requestTrips()
+        val actions = MainActions(
+            key = { code -> PhoneLink.send(this, PhoneLink.PATH_KEY, code.toString()) },
+            scroll = { step -> PhoneLink.send(this, PhoneLink.PATH_SCROLL, step.toString()) },
+            lock = { onLockTap() },
+            openFind = { startActivity(Intent(this, FindBikeActivity::class.java)) },
+            openTrip = { t -> startActivity(TripMapActivity.intent(this, t)) },
+        )
+        setContent {
+            WatchTheme {
+                MainScreen(ui, actions) { page ->
+                    currentPage = page
+                    if (page == PAGE_TRIPS) requestTrips()
+                }
             }
-        })
-
+        }
+        render()
     }
 
     override fun onResume() {
@@ -180,7 +160,6 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         }
         handler.removeCallbacks(subscribeTick)
         if (!ambient) handler.post(subscribeTick)
-        root.requestFocus()
     }
 
     override fun onPause() {
@@ -256,16 +235,16 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
 
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
         if (ev.action == MotionEvent.ACTION_SCROLL && ev.isFromSource(InputDevice.SOURCE_ROTARY_ENCODER)) {
+            // On the trips page Compose scrolls the list itself.
+            if (currentPage == PAGE_TRIPS) return super.dispatchGenericMotionEvent(ev)
             // Clockwise reports a negative AXIS_SCROLL; clockwise = knob forward (+1).
-            if (pager.currentItem == PAGE_TRIPS) {
-                tripsList?.scrollBy(0, (-ev.getAxisValue(MotionEvent.AXIS_SCROLL) * 70 *
-                    resources.displayMetrics.density).toInt())
-                return true
-            }
             rotaryAcc += -ev.getAxisValue(MotionEvent.AXIS_SCROLL)
             val steps = rotaryAcc.toInt()
             if (steps != 0) {
                 rotaryAcc -= steps
+                window.decorView.performHapticFeedback(
+                    HapticFeedbackConstants.CLOCK_TICK,
+                )
                 PhoneLink.send(this, PhoneLink.PATH_SCROLL, steps.toString())
             }
             return true
@@ -273,182 +252,157 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         return super.dispatchGenericMotionEvent(ev)
     }
 
-    // ---- Rendering ----
+    // ---- Rendering: the numbers are worked out here, the pages only draw them ----
+
+    private fun ago(ms: Long): String = android.text.format.DateUtils.getRelativeTimeSpanString(
+        ms, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS,
+    ).toString()
 
     private fun renderParked(riding: Boolean) {
-        // Shown on the main page (where you look) and on the info page; the info one alone sat
-        // below the grid, in the round screen's clipped bottom edge, and was never seen.
+        // Shown on the main page (where you look) and on the info page.
         val spot = PhoneLink.parked(this)
         val show = spot != null && !riding && !ambient
-        // D-pad page: useless without the bike, so it turns into "find my bike" until a ride starts.
-        val connected = riding
-        padBox?.visibility = if (connected) View.VISIBLE else View.GONE
-        parkPage?.visibility = if (connected) View.GONE else View.VISIBLE
-        parkAgo?.text = if (spot == null) getString(R.string.find_none) else getString(
-            R.string.find_parked_ago,
-            android.text.format.DateUtils.getRelativeTimeSpanString(
-                spot.third, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS,
-            ),
+        ui.park = ParkView(
+            spot = spot != null,
+            ago = if (spot == null) getString(R.string.find_none) else getString(R.string.find_parked_ago, ago(spot.third)),
+            // D-pad page: useless without the bike, so it turns into "find my bike" until a ride starts.
+            connected = riding,
+            // Lock ends the trip, so the button is for the ride only (info page); hidden when there is no ride.
+            lockVisible = riding && lockAvailable(),
+            pill = if (show && spot != null) getString(R.string.parked_line, ago(spot.third)) else null,
         )
-        parkFind?.visibility = if (spot == null) View.GONE else View.VISIBLE
-        // Lock ends the trip, so the button is for the ride only (info page); hidden when there is no ride.
-        parkLock?.visibility = if (riding && lockAvailable()) View.VISIBLE else View.GONE
-        // The main page has no room for one more line on a round screen (it was centred and
-        // clipped off the bottom): when idle, the parking pill takes the max/avg row's place.
-        rowMaxAvg?.visibility = if (show) View.GONE else View.VISIBLE
-        for (tv in listOfNotNull(tvParked, tvParkedMain)) {
-            if (!show || spot == null) {
-                tv.visibility = View.GONE
-                continue
-            }
-            val ago = android.text.format.DateUtils.getRelativeTimeSpanString(
-                spot.third, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS,
-            )
-            tv.text = getString(R.string.parked_line, ago)
-            tv.visibility = View.VISIBLE
-            tv.setOnClickListener { startActivity(android.content.Intent(this, FindBikeActivity::class.java)) }
-        }
     }
 
     private fun render() {
         val s = stats
         val fresh = s != null && SystemClock.elapsedRealtime() - statsAt < (if (ambient) AMBIENT_STALE_MS else STALE_MS)
         renderInfo(if (fresh) s else null)
-        val status = tvStatus ?: return
 
         // Not riding (and not ambient): the Garage bike photo behind, dimmed. Riding: plain black.
         val idlePhoto = !ambient && !(fresh && s != null && s.session)
         if (idlePhoto != photoShown) {
             photoShown = idlePhoto
-            val d = if (idlePhoto) PhoneLink.bikePhoto(this, 0.62f) else null
-            if (d != null) root.background = d else root.setBackgroundColor(Color.BLACK)
+            ui.photo = if (idlePhoto) {
+                val f = PhoneLink.bikePhotoFile(this)
+                if (f.exists()) BitmapFactory.decodeFile(f.absolutePath)?.asImageBitmap() else null
+            } else null
         }
-        dots.visibility = if (ambient) View.INVISIBLE else View.VISIBLE
 
-        // Ride over (or no phone): the last ride's summary card, from the numbers the watch kept.
         val ridingNow = fresh && s != null && s.session
+        // Ride over (or no phone): the last ride's summary card, from the numbers the watch kept.
         val last = if (ridingNow || ambient) null else RideGlance.lastRide(this)
         if (last != null && System.currentTimeMillis() - last.endMs < SUMMARY_MAX_AGE_MS) {
-            renderSummary(last)
+            ui.trip = summaryView(last)
             return
         }
-        tvAvg?.visibility = View.VISIBLE
-        tvSpeedUnit?.setText(R.string.unit_kmh)
-        // Speed ring (not in ambient: always-on draws should stay minimal).
-        speedRing?.let { ring ->
-            if (ridingNow && !ambient && s != null && s.fix) ring.setSpeed(s.speedKmh, s.maxKmh.toInt()) else ring.clear()
-        }
+        ui.trip = tripView(fresh, s, ridingNow)
+    }
 
+    private fun tripView(fresh: Boolean, s: RideStats?, ridingNow: Boolean): TripView {
+        val white = Color.White
+        val pill = if (ambient) white else COLOR_PILL
+        val unitColor = if (ambient) white else COLOR_GREY
+        var status: String
+        var statusColor: Color
         when {
-            !fresh -> {
-                status.setText(R.string.status_no_phone)
-                status.setTextColor(if (ambient) Color.WHITE else COLOR_GREY)
+            !fresh || s == null -> {
+                status = getString(R.string.status_no_phone); statusColor = if (ambient) white else COLOR_GREY
             }
-            s!!.clockResync -> {
-                status.setText(R.string.status_clock_resync)
-                status.setTextColor(if (ambient) Color.WHITE else COLOR_AMBER)
+            s.clockResync -> {
+                status = getString(R.string.status_clock_resync); statusColor = if (ambient) white else COLOR_AMBER
             }
             s.phase == "STREAMING" -> {
-                status.setText(R.string.status_streaming)
-                status.setTextColor(if (ambient) Color.WHITE else COLOR_GREEN)
+                status = getString(R.string.status_streaming); statusColor = if (ambient) white else COLOR_GREEN
             }
             s.session -> {
-                status.setText(R.string.status_reconnecting)
-                status.setTextColor(if (ambient) Color.WHITE else COLOR_AMBER)
+                status = getString(R.string.status_reconnecting); statusColor = if (ambient) white else COLOR_AMBER
             }
             s.husOff -> {
-                status.setText(R.string.status_hus_off)
-                status.setTextColor(if (ambient) Color.WHITE else COLOR_AMBER)
+                status = getString(R.string.status_hus_off); statusColor = if (ambient) white else COLOR_AMBER
             }
             else -> {
-                status.setText(R.string.status_idle)
-                status.setTextColor(if (ambient) Color.WHITE else COLOR_GREY)
+                status = getString(R.string.status_idle); statusColor = if (ambient) white else COLOR_GREY
             }
         }
-
         // Android Auto guiding: the status line becomes the next manoeuvre ("↱ 120 m").
         if (fresh && s != null && s.session) {
             PhoneLink.turnText(s.turn)?.let {
-                status.text = it
-                status.setTextColor(if (ambient) Color.WHITE else COLOR_ACCENT)
+                status = it
+                statusColor = if (ambient) white else COLOR_ACCENT
             }
         }
-
-        val accent = if (ambient) Color.WHITE else COLOR_ACCENT
-        tvSpeed?.setTextColor(Color.WHITE)
-        tvSpeedUnit?.setTextColor(if (ambient) Color.WHITE else COLOR_GREY)
-        listOf(tvDist, tvTime, tvMax, tvAvg).forEach { it?.setTextColor(if (ambient) Color.WHITE else Color.parseColor("#F1F4EC")) }
-
         if (!fresh || s == null) {
-            tvSpeed?.text = "--"
-            tvDist?.text = "--"
-            tvTime?.text = "--"
-            tvMax?.text = "--"
-            tvAvg?.text = "--"
-            tvHint?.visibility = View.GONE
-            return
+            return TripView(status, statusColor, "--", getString(R.string.unit_kmh), unitColor, "--", "--", "--", "--", pill)
         }
-        tvSpeed?.text = if (s.fix) s.speedKmh.toString() else "--"
         val km = s.distanceM / 1000.0
-        tvDist?.text = String.format(Locale.getDefault(), if (km < 100) "%.1f km" else "%.0f km", km)
-        tvTime?.text = formatDuration(s.movingMs)
-        tvMax?.text = getString(R.string.pill_max, s.maxKmh.toInt())
-        tvAvg?.text = getString(R.string.pill_avg, s.avgKmh.toInt())
-        tvHint?.visibility = if (s.session && !s.recording && !ambient) View.VISIBLE else View.GONE
+        // Speed ring (not in ambient: always-on draws should stay minimal).
+        val ring = if (ridingNow && !ambient && s.fix) Ring.Speed(s.speedKmh, s.maxKmh.toInt()) else Ring.None
+        return TripView(
+            status = status,
+            statusColor = statusColor,
+            speed = if (s.fix) s.speedKmh.toString() else "--",
+            unit = getString(R.string.unit_kmh),
+            unitColor = unitColor,
+            dist = String.format(Locale.getDefault(), if (km < 100) "%.1f km" else "%.0f km", km),
+            time = formatDuration(s.movingMs),
+            max = getString(R.string.pill_max, s.maxKmh.toInt()),
+            avg = getString(R.string.pill_avg, s.avgKmh.toInt()),
+            pillColor = pill,
+            hint = s.session && !s.recording && !ambient,
+            ring = ring,
+        )
     }
 
     /** Idle main page after a ride: km big, then time / average / top speed and how long ago. */
-    private fun renderSummary(last: RideGlance.LastRide) {
-        speedRing?.setSummary()
-        val status = tvStatus ?: return
-        status.setText(R.string.summary_title)
-        status.setTextColor(COLOR_ACCENT)
+    private fun summaryView(last: RideGlance.LastRide): TripView {
         val km = last.distanceM / 1000.0
-        tvSpeed?.text = String.format(Locale.getDefault(), if (km < 100) "%.1f" else "%.0f", km)
-        tvSpeed?.setTextColor(Color.WHITE)
-        val ago = android.text.format.DateUtils.getRelativeTimeSpanString(
-            last.endMs, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS,
+        return TripView(
+            status = getString(R.string.summary_title),
+            statusColor = COLOR_ACCENT,
+            speed = String.format(Locale.getDefault(), if (km < 100) "%.1f" else "%.0f", km),
+            unit = getString(R.string.summary_unit, ago(last.endMs)),
+            unitColor = COLOR_GREY,
+            dist = formatDuration(last.movingMs),
+            time = getString(R.string.pill_avg, last.avgKmh.toInt()),
+            max = getString(R.string.pill_max, last.maxKmh.toInt()),
+            avg = null,
+            pillColor = COLOR_PILL,
+            hint = false,
+            ring = Ring.Summary,
         )
-        tvSpeedUnit?.text = getString(R.string.summary_unit, ago)
-        tvSpeedUnit?.setTextColor(COLOR_GREY)
-        val pill = Color.parseColor("#F1F4EC")
-        tvDist?.text = formatDuration(last.movingMs)
-        tvTime?.text = getString(R.string.pill_avg, last.avgKmh.toInt())
-        tvMax?.text = getString(R.string.pill_max, last.maxKmh.toInt())
-        tvAvg?.visibility = View.GONE
-        listOf(tvDist, tvTime, tvMax).forEach { it?.setTextColor(pill) }
-        tvHint?.visibility = View.GONE
     }
 
     private fun renderInfo(s: RideStats?) {
         val loc = Locale.getDefault()
         renderParked(s?.session == true)
-        if (s == null) {
-            listOf(tvTotal, tvAlt, tvHeading, tvGps, tvBattery, tvVolume).forEach { it?.text = "--" }
-        } else {
-            tvTotal?.text = if (s.session) formatDuration(s.elapsedMs) else "--"
-            val alt = s.altitudeM
-            tvAlt?.text = if (alt == null) "--"
-                else String.format(loc, "%d", Math.round(alt).toInt()) + if (s.altitudeRaw) "*" else ""
-            val brg = s.bearing
-            tvHeading?.text = if (brg == null) "--" else compass(brg)
-            tvGps?.text = if (s.fix && s.accuracyM > 0) s.accuracyM.toString() else "--"
-            val pct = s.batteryPct
-            val temp = s.batteryTempC
-            tvBattery?.text = if (pct == null) "--" else
-                (if (s.charging) "⚡" else "") + "$pct%" +
-                    (if (temp != null) String.format(loc, " · %.0f°", temp) else "")
-            val vol = s.volume
-            val volMax = s.volumeMax
-            tvVolume?.text = if (vol == null || volMax == null) "--" else
-                "$vol/$volMax" + if (s.boost > 0) " +${s.boost}" else ""
-        }
         // Hot phone (AA + GPS + sun on the mount): flag it.
         val hot = (s?.batteryTempC ?: 0.0) >= 42.0
-        tvBattery?.setTextColor(if (ambient) Color.WHITE else if (hot) COLOR_AMBER else COLOR_ACCENT)
-        listOf(tvTotal, tvAlt, tvHeading, tvGps, tvVolume).forEach {
-            it?.setTextColor(if (ambient) Color.WHITE else COLOR_ACCENT)
+        val value = if (ambient) Color.White else COLOR_ACCENT
+        val batteryColor = if (ambient) Color.White else if (hot) COLOR_AMBER else COLOR_ACCENT
+        if (s == null) {
+            ui.info = InfoView(batteryColor = batteryColor, valueColor = value)
+            return
         }
+        val alt = s.altitudeM
+        val brg = s.bearing
+        val pct = s.batteryPct
+        val temp = s.batteryTempC
+        val vol = s.volume
+        val volMax = s.volumeMax
+        ui.info = InfoView(
+            total = if (s.session) formatDuration(s.elapsedMs) else "--",
+            alt = if (alt == null) "--"
+                else String.format(loc, "%d", Math.round(alt).toInt()) + if (s.altitudeRaw) "*" else "",
+            heading = if (brg == null) "--" else compass(brg),
+            gps = if (s.fix && s.accuracyM > 0) s.accuracyM.toString() else "--",
+            battery = if (pct == null) "--" else
+                (if (s.charging) "⚡" else "") + "$pct%" +
+                    (if (temp != null) String.format(loc, " · %.0f°", temp) else ""),
+            volume = if (vol == null || volMax == null) "--" else
+                "$vol/$volMax" + if (s.boost > 0) " +${s.boost}" else "",
+            batteryColor = batteryColor,
+            valueColor = value,
+        )
     }
 
     private fun compass(deg: Double): String {
@@ -466,56 +420,10 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         else String.format(Locale.ROOT, "%d:%02d", m, sec)
     }
 
-    // ---- Pages ----
-
-    private fun bindTrip(v: View) {
-        tvStatus = v.findViewById(R.id.tv_status)
-        tvSpeed = v.findViewById(R.id.tv_speed)
-        tvSpeedUnit = v.findViewById(R.id.tv_speed_unit)
-        tvDist = v.findViewById(R.id.tv_dist)
-        tvTime = v.findViewById(R.id.tv_time)
-        tvMax = v.findViewById(R.id.tv_max)
-        tvAvg = v.findViewById(R.id.tv_avg)
-        tvHint = v.findViewById(R.id.tv_hint)
-        tvParkedMain = v.findViewById(R.id.tv_parked_main)
-        speedRing = v.findViewById(R.id.speed_ring)
-        rowMaxAvg = v.findViewById(R.id.row_max_avg)
-        render()
-    }
-
-    private fun bindInfo(v: View) {
-        tvTotal = v.findViewById(R.id.tv_total)
-        tvAlt = v.findViewById(R.id.tv_alt)
-        tvHeading = v.findViewById(R.id.tv_heading)
-        tvGps = v.findViewById(R.id.tv_gps)
-        tvBattery = v.findViewById(R.id.tv_battery)
-        tvVolume = v.findViewById(R.id.tv_volume)
-        tvParked = v.findViewById(R.id.tv_parked)
-        parkLock = v.findViewById<TextView>(R.id.info_lock).also { b ->
-            b.setOnClickListener { onLockTap() }
-        }
-        setLockStep(lockStep)
-        render()
-    }
-
     // ---- Trips page ----
 
-    private var tripsList: RecyclerView? = null
-    private var tripsEmpty: TextView? = null
-    private val tripsAdapter = TripsAdapter { t ->
-        startActivity(TripMapActivity.intent(this, t))
-    }
-
-    private fun bindTrips(v: View) {
-        tripsList = v.findViewById<RecyclerView>(R.id.rv_trips).also {
-            it.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
-            it.adapter = tripsAdapter
-        }
-        tripsEmpty = v.findViewById(R.id.tv_trips_empty)
-    }
-
     private fun requestTrips() {
-        tripsEmpty?.let { if (tripsAdapter.itemCount == 0) it.setText(R.string.trips_loading) }
+        if (ui.trips.isEmpty()) ui.tripsMsg = R.string.trips_loading
         // Screen size lets the phone pre-render the newest trips' overview maps right away.
         PhoneLink.send(
             this, PhoneLink.PATH_TRIPS,
@@ -530,78 +438,32 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
                 .toString(),
         )
         handler.postDelayed({
-            if (tripsAdapter.itemCount == 0) tripsEmpty?.setText(R.string.trips_no_phone)
+            if (ui.trips.isEmpty()) ui.tripsMsg = R.string.trips_no_phone
         }, 6_000L)
     }
 
     private fun showTrips(list: List<TripSummary>) {
-        tripsAdapter.submit(list)
-        tripsEmpty?.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
-        if (list.isEmpty()) tripsEmpty?.setText(R.string.trips_none)
-    }
-
-    private fun bindPad(v: View) {
-        padBox = v.findViewById(R.id.pad_box)
-        parkPage = v.findViewById(R.id.park_page)
-        parkAgo = v.findViewById(R.id.park_ago)
-        parkFind = v.findViewById(R.id.park_find)
-        val openCompass = View.OnClickListener { startActivity(android.content.Intent(this, FindBikeActivity::class.java)) }
-        parkPage?.setOnClickListener(openCompass)
-        parkFind?.setOnClickListener(openCompass)
-        // ▲ / ▼ turn the Android Auto knob (that's what moves through lists and menus): watches with
-        // no bezel or crown had no way to scroll. A long press still sends the old D-pad nudge.
-        for ((id, step, code) in listOf(
-            Triple(R.id.btn_up, -1, PhoneLink.KEY_UP),
-            Triple(R.id.btn_down, 1, PhoneLink.KEY_DOWN),
-        )) {
-            v.findViewById<View>(id).apply {
-                setOnClickListener { b ->
-                    b.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                    PhoneLink.send(this@WearMainActivity, PhoneLink.PATH_SCROLL, step.toString())
-                }
-                setOnLongClickListener { b ->
-                    b.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                    PhoneLink.send(this@WearMainActivity, PhoneLink.PATH_KEY, code.toString())
-                    true
-                }
-            }
-        }
-        val keys = mapOf(
-            R.id.btn_left to PhoneLink.KEY_LEFT,
-            R.id.btn_right to PhoneLink.KEY_RIGHT,
-            R.id.btn_ok to PhoneLink.KEY_ENTER,
-            R.id.btn_back to PhoneLink.KEY_BACK,
-            R.id.btn_home to PhoneLink.KEY_HOME,
-            R.id.btn_assistant to PhoneLink.KEY_ASSISTANT,
-        )
-        v.findViewById<View>(R.id.btn_trip).setOnClickListener { b ->
-            b.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-            pager.currentItem = 0
-        }
-        for ((id, code) in keys) {
-            v.findViewById<View>(id).setOnClickListener { b ->
-                b.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                PhoneLink.send(this, PhoneLink.PATH_KEY, code.toString())
-            }
-        }
-        render()
+        ui.trips = list
+        if (list.isEmpty()) ui.tripsMsg = R.string.trips_none
     }
 
     // ---- Lock from the watch (v2.5) ----
 
     private fun lockAvailable(): Boolean = getSharedPreferences(LOCK_PREFS, MODE_PRIVATE).getBoolean("available", false)
 
+    private fun tick(kind: Int) = window.decorView.performHapticFeedback(kind)
+
     private fun onLockTap() {
-        when (lockStep) {
+        when (ui.lockStep) {
             LockStep.IDLE -> {
-                parkLock?.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                tick(HapticFeedbackConstants.VIRTUAL_KEY)
                 setLockStep(LockStep.CONFIRM)
                 handler.removeCallbacks(lockReset)
                 handler.postDelayed(lockReset, LOCK_CONFIRM_MS)
             }
             LockStep.CONFIRM -> {
                 handler.removeCallbacks(lockReset)
-                parkLock?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                tick(HapticFeedbackConstants.LONG_PRESS)
                 setLockStep(LockStep.SENDING)
                 PhoneLink.send(this, PhoneLink.PATH_LOCK, "lock")
                 handler.removeCallbacks(lockTimeout)
@@ -612,43 +474,17 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
     }
 
     private fun setLockStep(step: LockStep) {
-        lockStep = step
-        val b = parkLock ?: return
-        when (step) {
-            LockStep.IDLE -> { b.setText(R.string.lock_bike); b.setTextColor(0xFFF1F4EC.toInt()); b.isEnabled = true }
-            LockStep.CONFIRM -> { b.setText(R.string.lock_confirm); b.setTextColor(0xFFFF6B5E.toInt()); b.isEnabled = true }
-            LockStep.SENDING -> { b.setText(R.string.lock_sending); b.setTextColor(0xFF9E9E9E.toInt()); b.isEnabled = false }
-        }
+        ui.lockStep = step
     }
 
     private fun onLockResult(ok: Boolean, text: String) {
         handler.removeCallbacks(lockTimeout)
         setLockStep(LockStep.IDLE)
-        parkLock?.performHapticFeedback(if (ok) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.REJECT)
+        tick(if (ok) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.REJECT)
         if (text.isNotBlank()) android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show()
     }
 
-    private inner class PagesAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-        private val layouts = intArrayOf(R.layout.page_trip, R.layout.page_pad, R.layout.page_info, R.layout.page_trips)
-        override fun getItemCount() = layouts.size
-        override fun getItemViewType(position: Int) = position
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-            val v = LayoutInflater.from(parent.context).inflate(layouts[viewType], parent, false)
-            return object : RecyclerView.ViewHolder(v) {}
-        }
-        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-            when (position) {
-                0 -> bindTrip(holder.itemView)
-                1 -> bindPad(holder.itemView)
-                2 -> bindInfo(holder.itemView)
-                else -> bindTrips(holder.itemView)
-            }
-        }
-    }
-
     companion object {
-        private const val PAGES = 4
-        private const val PAGE_TRIPS = 3
         private const val LOCK_PREFS = "wear_lock"
         /** Second tap must come within this, or the Lock button goes back to normal. */
         private const val LOCK_CONFIRM_MS = 3_000L
@@ -658,13 +494,13 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         private const val SUMMARY_MAX_AGE_MS = 3 * 3_600_000L
         private const val SUBSCRIBE_EVERY_MS = 4_000L
         private const val STALE_MS = 6_000L
-        private val COLOR_GREEN = Color.parseColor("#66BB6A")
         /** In ambient we only get a snapshot per minute, so data stays "fresh" longer. */
         private const val AMBIENT_STALE_MS = 90_000L
-        private val COLOR_AMBER = Color.parseColor("#FFB300")
-        private val COLOR_GREY = Color.parseColor("#9E9E9E")
         private const val KEY_HEART_ASKED = "heart_permission_asked"
-        private val COLOR_ACCENT = Color.parseColor("#D1A955")
+        private val COLOR_GREEN = Color(0xFF66BB6A)
+        private val COLOR_AMBER = Color(0xFFFFB300)
+        private val COLOR_GREY = Color(0x99FFFFFF)
+        private val COLOR_PILL = Color(0xFFF1F4EC)
+        private val COLOR_ACCENT = Color(0xFFD1A955)
     }
 }
-

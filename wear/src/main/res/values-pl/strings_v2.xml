@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ TWÓJ MOTOCYKL</string>
+    <string name="find_waiting_gps">Szukanie GPS…</string>
+    <string name="find_maps">Dojazd</string>
+    <string name="find_none">Brak zapisanego miejsca parkowania</string>
+    <string name="find_parked_ago">Zaparkowano %1$s</string>
+    <string name="find_here">Jesteś na miejscu! 🏍️</string>
+    <string name="status_hus_off">⚠️ Uruchom serwer AA head unit</string>
+    <string name="tile_tap_compass">Dotknij, by go znaleźć</string>
+    <string name="park_page_find">🧭 Znajdź</string>
+</resources>

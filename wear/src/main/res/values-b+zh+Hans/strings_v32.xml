@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · dash control page. -->
+<resources>
+    <string name="pad_title">仪表控制</string>
+    <string name="pad_hint">表圈：前进 / 后退</string>
+</resources>

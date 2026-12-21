@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ 내 바이크</string>
+    <string name="find_waiting_gps">GPS 찾는 중…</string>
+    <string name="find_maps">길 안내</string>
+    <string name="find_none">저장된 주차 위치가 없어요</string>
+    <string name="find_parked_ago">%1$s 주차</string>
+    <string name="find_here">바로 여기예요! 🏍️</string>
+    <string name="status_hus_off">⚠️ AA 헤드유닛 서버를 시작하세요</string>
+    <string name="tile_tap_compass">눌러서 찾기</string>
+    <string name="park_page_find">🧭 찾기</string>
+</resources>

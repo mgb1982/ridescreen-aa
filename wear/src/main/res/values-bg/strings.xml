@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideScreen AA</string>
+    <string name="status_no_phone">Няма данни от телефона</string>
+    <string name="status_streaming">● Свързан с таблото</string>
+    <string name="status_reconnecting">● Повторно свързване…</string>
+    <string name="status_idle">Няма активно пътуване</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="label_dist">km</string>
+    <string name="label_time">в движение</string>
+    <string name="label_max">макс km/h</string>
+    <string name="label_avg">ср. km/h</string>
+    <string name="hint_logging_off">Записът на пътувания е изключен в телефона</string>
+    <string name="btn_ok">ОК</string>
+    <string name="channel_ride">Пътуване в ход</string>
+    <string name="ride_active">Пътуване в ход — докоснете за данни</string>
+    <string name="label_total">общо време</string>
+    <string name="label_alt">височина m</string>
+    <string name="label_heading">посока</string>
+    <string name="label_gps">GPS ±m</string>
+    <string name="label_battery">телефон</string>
+    <string name="label_volume">звук</string>
+    <string name="status_clock_resync">⏱ Нагласяне на часовника…</string>
+    <string name="trips_title">Пътувания</string>
+    <string name="trips_loading">Зареждане на пътувания…</string>
+    <string name="trips_none">Още няма запазени пътувания</string>
+    <string name="trips_no_phone">Телефонът не отговаря</string>
+    <string name="trip_line">%1$s · ср. %2$d · макс %3$d</string>
+    <string name="map_loading">Чертане на картата…</string>
+    <string name="map_no_phone">Още няма карта — телефонът наблизо ли е?</string>
+    <string name="map_desc">Карта на пътуването</string>
+    <string name="pill_max">макс %d</string>
+    <string name="pill_avg">ср. %d</string>
+    <string name="parked_line">🅿️ Моторът е паркиран %1$s · намери го</string>
+    <string name="parked_no_maps">Няма приложение за карти на часовника</string>
+    <string name="tile_label">Пътуване</string>
+    <string name="tile_riding">В ПЪТ</string>
+    <string name="tile_parked">🅿️ ПАРКИРАН</string>
+    <string name="tile_tap_directions">Докосни, после 🅿️ за маршрут</string>
+    <string name="tile_last_ride">ПОСЛЕДНО ПЪТУВАНЕ</string>
+    <string name="tile_no_data">Още няма пътувания</string>
+    <string name="complication_label">RideScreen · km</string>
+    <string name="complication_desc">km от пътуването</string>
+    <string name="channel_heart">Пулс</string>
+    <string name="heart_active">Пулс по време на пътуването</string>
+</resources>

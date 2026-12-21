@@ -3,11 +3,6 @@
 // Part of OpenCfMoto. Free software under the GNU AGPL v3 or later; see LICENSE and NOTICE.
 package dev.zanderp.opencfmoto.wear
 
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.TextView
-import androidx.recyclerview.widget.RecyclerView
 import org.json.JSONArray
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -55,36 +50,5 @@ data class TripSummary(
         } catch (_: Exception) {
             emptyList()
         }
-    }
-}
-
-class TripsAdapter(private val onPick: (TripSummary) -> Unit) : RecyclerView.Adapter<TripsAdapter.Holder>() {
-    private var items: List<TripSummary> = emptyList()
-
-    fun submit(list: List<TripSummary>) {
-        items = list
-        notifyDataSetChanged()
-    }
-
-    override fun getItemCount() = items.size
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =
-        Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_trip, parent, false))
-
-    override fun onBindViewHolder(holder: Holder, position: Int) {
-        val t = items[position]
-        // Named trips: the name on top, the date/time moves to the detail line (no cut-off names).
-        holder.date.text = if (t.name.isNotBlank()) t.name else "${t.dateText()} · ${t.timeRange()}"
-        holder.km.text = t.kmText()
-        holder.detail.text = holder.itemView.context.getString(
-            R.string.trip_line, t.movingText(), t.avgKmh, t.maxKmh,
-        ).let { if (t.name.isNotBlank()) "${t.dateText()} · ${t.timeRange()}\n$it" else it }
-        holder.itemView.setOnClickListener { onPick(t) }
-    }
-
-    class Holder(v: View) : RecyclerView.ViewHolder(v) {
-        val date: TextView = v.findViewById(R.id.tv_trip_date)
-        val km: TextView = v.findViewById(R.id.tv_trip_km)
-        val detail: TextView = v.findViewById(R.id.tv_trip_detail)
     }
 }

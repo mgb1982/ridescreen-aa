@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideScreen AA</string>
+    <string name="status_no_phone">Fără date de la telefon</string>
+    <string name="status_streaming">● Conectat la bord</string>
+    <string name="status_reconnecting">● Se reconectează…</string>
+    <string name="status_idle">Nu ești la drum</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="label_dist">km</string>
+    <string name="label_time">în mișcare</string>
+    <string name="label_max">max km/h</string>
+    <string name="label_avg">med km/h</string>
+    <string name="hint_logging_off">Înregistrarea traseelor e oprită pe telefon</string>
+    <string name="btn_ok">OK</string>
+    <string name="channel_ride">Cursă în desfășurare</string>
+    <string name="ride_active">Cursă în desfășurare — atinge pentru date</string>
+    <string name="label_total">timp total</string>
+    <string name="label_alt">altitudine m</string>
+    <string name="label_heading">direcție</string>
+    <string name="label_gps">GPS ±m</string>
+    <string name="label_battery">telefon</string>
+    <string name="label_volume">volum</string>
+    <string name="status_clock_resync">⏱ Se reglează ceasul bordului…</string>
+    <string name="trips_title">Trasee</string>
+    <string name="trips_loading">Se încarcă traseele…</string>
+    <string name="trips_none">Niciun traseu salvat încă</string>
+    <string name="trips_no_phone">Telefonul nu răspunde</string>
+    <string name="trip_line">%1$s · med %2$d · max %3$d</string>
+    <string name="map_loading">Se desenează harta…</string>
+    <string name="map_no_phone">Încă fără hartă — e telefonul aproape?</string>
+    <string name="map_desc">Harta traseului</string>
+    <string name="pill_max">max %d</string>
+    <string name="pill_avg">med %d</string>
+    <string name="parked_line">🅿️ Moto parcată %1$s · caut-o</string>
+    <string name="parked_no_maps">Nicio aplicație de hărți pe ceas</string>
+    <string name="tile_label">Cursă</string>
+    <string name="tile_riding">LA DRUM</string>
+    <string name="tile_parked">🅿️ PARCATĂ</string>
+    <string name="tile_tap_directions">Atinge, apoi 🅿️ pentru indicații</string>
+    <string name="tile_last_ride">ULTIMA CURSĂ</string>
+    <string name="tile_no_data">Nicio cursă încă</string>
+    <string name="complication_label">RideScreen · km</string>
+    <string name="complication_desc">km cursă</string>
+    <string name="channel_heart">Puls</string>
+    <string name="heart_active">Pulsul în cursă</string>
+</resources>

@@ -1,9 +1,15 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
 }
 
 // Wear OS companion for OpenCfMoto. It MUST keep the phone app's applicationId and signing key:
 // the Wearable Data Layer only delivers messages between apps that share both.
+// versionCode of the phone app, read from its build file (the phone's value is not touched).
+val phoneVersionCode: Int = Regex("\\bversionCode\\s*=\\s*(\\d+)")
+    .find(rootProject.file("app/build.gradle.kts").readText())?.groupValues?.get(1)?.toInt()
+    ?: error("versionCode not found in app/build.gradle.kts")
+
 android {
     namespace = "dev.zanderp.opencfmoto.wear"
     compileSdk {
@@ -16,7 +22,8 @@ android {
         applicationId = "dev.zanderp.opencfmoto"
         minSdk = 30          // Wear OS 3 (Galaxy Watch 4 and newer)
         targetSdk = 36
-        versionCode = 2
+        // Same number as the phone app (single source: app/build.gradle.kts), so the pair always matches.
+        versionCode = phoneVersionCode
         versionName = ((project.findProperty("appVersion") as String?) ?: "1") +
             ((project.findProperty("versionSuffix") as String?) ?: "-dev")
     }
@@ -45,7 +52,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("debugRelease")
         }
     }
@@ -58,8 +67,9 @@ android {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.ktx)
-    implementation(libs.androidx.viewpager2)
-    implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.wear.compose.material3)
+    implementation(libs.androidx.wear.compose.foundation)
     implementation(libs.androidx.wear)
     implementation(libs.androidx.wear.ongoing)
     implementation(libs.play.services.wearable)

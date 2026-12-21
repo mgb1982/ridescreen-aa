@@ -2,27 +2,49 @@
 // Part of RideScreen AA (fork of OpenCfMoto). Free software under the GNU AGPL v3 or later.
 package dev.zanderp.opencfmoto.wear
 
-import android.app.Activity
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import android.view.Gravity
-import android.view.ViewGroup
+import androidx.compose.ui.Modifier
 import android.view.WindowManager
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Box
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.wear.compose.material3.AppScaffold
+import androidx.wear.compose.material3.ButtonDefaults
+import androidx.wear.compose.material3.EdgeButton
+import androidx.wear.compose.material3.EdgeButtonSize
+import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.Text
+import kotlinx.coroutines.delay
 import androidx.core.app.NotificationCompat
 import java.lang.ref.WeakReference
 
@@ -100,58 +122,84 @@ object CrashAlert {
     }
 }
 
-class CrashActivity : Activity() {
-    private lateinit var count: TextView
-    private lateinit var btn: Button
-    private val h = Handler(Looper.getMainLooper())
-    private val tick = object : Runnable {
-        override fun run() { render(); if (CrashAlert.state == "counting") h.postDelayed(this, 250) }
-    }
+class CrashActivity : ComponentActivity() {
+    private var secs by mutableIntStateOf(0)
+    private var sent by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true) }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         current = WeakReference(this)
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setBackgroundColor(Color.rgb(170, 20, 20))
-        }
-        root.addView(TextView(this).apply {
-            setText(R.string.crash_title); textSize = 16f; setTextColor(Color.WHITE); gravity = Gravity.CENTER
-        })
-        count = TextView(this).apply { textSize = 36f; setTextColor(Color.WHITE); gravity = Gravity.CENTER }
-        root.addView(count)
-        btn = Button(this).apply {
-            setText(R.string.crash_im_ok)
-            textSize = 18f
-            setTextColor(Color.rgb(170, 20, 20))
-            setBackgroundColor(Color.WHITE)
-            setOnClickListener {
-                if (CrashAlert.state == "counting") CrashAlert.imOk(this@CrashActivity)
-                finish()
+        sync()
+        setContent {
+            WatchTheme {
+                // Re-read the alarm state four times a second while the screen is in front.
+                LaunchedEffect(Unit) {
+                    lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                        while (true) { sync(); delay(250) }
+                    }
+                }
+                CrashScreen()
             }
         }
-        val dp = resources.displayMetrics.density
-        root.addView(btn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, (64 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
-        setContentView(root)
     }
 
-    override fun onResume() { super.onResume(); h.post(tick) }
-    override fun onPause() { h.removeCallbacks(tick); super.onPause() }
     override fun onDestroy() { if (current?.get() === this) current = null; super.onDestroy() }
 
-    private fun render() {
+    @Composable
+    private fun CrashScreen() {
+        val red = Color(170, 20, 20)
+        Box(Modifier.fillMaxSize().background(red)) { AppScaffold {
+            ScreenScaffold { _ ->
+                Box(Modifier.fillMaxSize()) {
+                Column(
+                    Modifier.fillMaxSize().padding(horizontal = 28.dp).padding(top = 20.dp, bottom = 56.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        stringResource(R.string.crash_title), color = Color.White, fontSize = 16.sp,
+                        textAlign = TextAlign.Center, fontWeight = FontWeight.Bold,
+                    )
+                    if (sent) {
+                        Text(
+                            stringResource(R.string.crash_sent), color = Color.White, fontSize = 16.sp,
+                            textAlign = TextAlign.Center,
+                        )
+                    } else {
+                        Num(secs.toString(), 44, Color.White)
+                    }
+                }
+                EdgeButton(
+                    onClick = {
+                        if (CrashAlert.state == "counting") CrashAlert.imOk(this@CrashActivity)
+                        finish()
+                    },
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                    buttonSize = EdgeButtonSize.Large,
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = red),
+                ) {
+                    Text(
+                        stringResource(if (sent) R.string.crash_close else R.string.crash_im_ok),
+                        fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+                    )
+                }
+                }
+            }
+        } }
+    }
+
+    private fun sync() {
         when (CrashAlert.state) {
-            "counting" -> count.text = ((CrashAlert.endsAt - SystemClock.elapsedRealtime()) / 1000L).coerceAtLeast(0).toString()
-            "sent" -> { count.textSize = 16f; count.setText(R.string.crash_sent); btn.setText(R.string.crash_close) }
+            "counting" -> secs = ((CrashAlert.endsAt - SystemClock.elapsedRealtime()) / 1000L).coerceAtLeast(0).toInt()
+            "sent" -> sent = true
             else -> finish()
         }
     }
 
     companion object {
         private var current: WeakReference<CrashActivity>? = null
-        fun refresh() { current?.get()?.let { a -> a.runOnUiThread { a.render() } } }
+        fun refresh() { current?.get()?.let { a -> a.runOnUiThread { a.sync() } } }
     }
 }

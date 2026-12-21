@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">Havaroval jsi?</string>
+    <string name="crash_im_ok">JSEM OK</string>
+    <string name="crash_sent">Upozornění odesláno tvým kontaktům</string>
+    <string name="crash_close">Zavřít</string>
+    <string name="wupd_title">Aktualizace RideScreen AA</string>
+    <string name="wupd_ready">Z telefonu dorazila nová verze · klepni pro instalaci</string>
+    <string name="wupd_install">Instalovat</string>
+    <string name="wupd_versions">Nainstalováno: %1$s\nNová: %2$s</string>
+    <string name="wupd_nothing">Žádná aktualizace nečeká. Pošli ji z telefonu: ❓ Nápověda → ⌚ Aktualizovat aplikaci v hodinkách</string>
+    <string name="wupd_installing">Instalace… potvrď, pokud se hodinky zeptají</string>
+    <string name="wupd_allow_unknown">Povol RideScreen AA instalovat aplikace a vrať se sem</string>
+    <string name="wupd_no_unknown_setting">Tyto hodinky aplikacím instalaci aktualizací nedovolují. Nainstaluj ji z počítače jako poprvé</string>
+    <string name="wupd_failed_signature">Tato verze je podepsaná jinak než nainstalovaná. Odinstaluj aplikaci z hodinek a nainstaluj ji znovu z počítače</string>
+    <string name="wupd_cancelled">Instalace zrušena</string>
+    <string name="wupd_failed">Instalace se nepodařila (%1$s)</string>
+    <string name="wupd_receiving">Příjem aktualizace z telefonu…</string>
+</resources>

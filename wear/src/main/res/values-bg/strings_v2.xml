@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ МОТОРЪТ ТИ</string>
+    <string name="find_waiting_gps">Търсене на GPS…</string>
+    <string name="find_maps">Маршрут</string>
+    <string name="find_none">Още няма запазено място за паркиране</string>
+    <string name="find_parked_ago">Паркиран %1$s</string>
+    <string name="find_here">Ето го, точно тук! 🏍️</string>
+    <string name="status_hus_off">⚠️ Стартирай AA head unit сървъра</string>
+    <string name="tile_tap_compass">Докосни, за да го намериш</string>
+    <string name="park_page_find">🧭 Намери го</string>
+</resources>

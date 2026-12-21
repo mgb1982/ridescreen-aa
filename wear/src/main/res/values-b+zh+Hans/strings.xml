@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideScreen AA</string>
+    <string name="status_no_phone">手机无数据</string>
+    <string name="status_streaming">● 已连接仪表</string>
+    <string name="status_reconnecting">● 重新连接中…</string>
+    <string name="status_idle">未在骑行</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="label_dist">km</string>
+    <string name="label_time">行驶</string>
+    <string name="label_max">最高 km/h</string>
+    <string name="label_avg">平均 km/h</string>
+    <string name="hint_logging_off">手机上的行程记录已关闭</string>
+    <string name="btn_ok">确定</string>
+    <string name="channel_ride">骑行中</string>
+    <string name="ride_active">骑行中 — 点按查看行程数据</string>
+    <string name="label_total">骑行时长</string>
+    <string name="label_alt">海拔 m</string>
+    <string name="label_heading">方向</string>
+    <string name="label_gps">GPS ±m</string>
+    <string name="label_battery">手机</string>
+    <string name="label_volume">音量</string>
+    <string name="status_clock_resync">⏱ 正在校准仪表时间…</string>
+    <string name="trips_title">行程</string>
+    <string name="trips_loading">正在加载行程…</string>
+    <string name="trips_none">还没有保存的行程</string>
+    <string name="trips_no_phone">手机没有响应</string>
+    <string name="trip_line">%1$s · 平均 %2$d · 最高 %3$d</string>
+    <string name="map_loading">正在绘制地图…</string>
+    <string name="map_no_phone">暂无地图——手机在附近吗？</string>
+    <string name="map_desc">行程地图</string>
+    <string name="pill_max">最高 %d</string>
+    <string name="pill_avg">平均 %d</string>
+    <string name="parked_line">🅿️ 摩托车已停放 %1$s · 去找车</string>
+    <string name="parked_no_maps">手表上没有地图应用</string>
+    <string name="tile_label">骑行</string>
+    <string name="tile_riding">骑行中</string>
+    <string name="tile_parked">🅿️ 已停车</string>
+    <string name="tile_tap_directions">点按打开，再点 🅿️ 导航</string>
+    <string name="tile_last_ride">上次骑行</string>
+    <string name="tile_no_data">还没有骑行记录</string>
+    <string name="complication_label">RideScreen · km</string>
+    <string name="complication_desc">骑行 km</string>
+    <string name="channel_heart">心率</string>
+    <string name="heart_active">骑行心率</string>
+</resources>

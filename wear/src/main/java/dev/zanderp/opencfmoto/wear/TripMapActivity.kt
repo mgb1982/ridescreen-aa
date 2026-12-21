@@ -17,7 +17,29 @@ import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
 import android.widget.ImageView
-import android.widget.TextView
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.activity.compose.setContent
+import androidx.wear.compose.material3.AppScaffold
+import androidx.wear.compose.material3.Text
 import androidx.activity.ComponentActivity
 import com.google.android.gms.wearable.DataClient
 import com.google.android.gms.wearable.DataEvent
@@ -47,8 +69,11 @@ class TripMapActivity : ComponentActivity(), DataClient.OnDataChangedListener,
 
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var image: ImageView
-    private lateinit var loading: TextView
-    private lateinit var stats: TextView
+    private var loadingShown by mutableStateOf(true)
+    private var loadingRes by mutableIntStateOf(R.string.map_loading)
+    private var loadingAlpha by mutableFloatStateOf(1f)
+    private var statsShown by mutableStateOf(true)
+    private var statsText by mutableStateOf("")
     private lateinit var tripId: String
 
     // The view.
@@ -76,18 +101,15 @@ class TripMapActivity : ComponentActivity(), DataClient.OnDataChangedListener,
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_trip_map)
-        image = findViewById(R.id.iv_map)
-        loading = findViewById(R.id.tv_map_loading)
-        stats = findViewById(R.id.tv_map_stats)
+        image = ImageView(this)
         tripId = intent.getStringExtra(EXTRA_ID).orEmpty()
-        stats.text = intent.getStringExtra(EXTRA_LABEL).orEmpty()
+        statsText = intent.getStringExtra(EXTRA_LABEL).orEmpty()
         image.scaleType = ImageView.ScaleType.MATRIX
 
         val gestures = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent) = true
             override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
-                stats.visibility = if (stats.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+                statsShown = !statsShown
                 return true
             }
             override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
@@ -123,7 +145,7 @@ class TripMapActivity : ComponentActivity(), DataClient.OnDataChangedListener,
             }
             handled || scaling
         }
-        findViewById<View>(R.id.root_map).requestFocus()
+        setContent { WatchTheme { MapScreen() } }
     }
 
     override fun onResume() {
@@ -197,7 +219,7 @@ class TripMapActivity : ComponentActivity(), DataClient.OnDataChangedListener,
         val cu = u
         val cv = v
         val key = keyFor(z, cu, cv)
-        if (key == pendingKey && loading.visibility == View.VISIBLE) return
+        if (key == pendingKey && loadingShown) return
         pendingKey = key
         pendingParams[key] = Triple(z, cu, cv)
         if (key == WearKeys.OVERVIEW) {
@@ -206,10 +228,10 @@ class TripMapActivity : ComponentActivity(), DataClient.OnDataChangedListener,
                 BitmapFactory.decodeFile(f.path)?.let { showBitmap(it, 0.0, 0.5, 0.5); return }
             }
         }
-        loading.visibility = View.VISIBLE
-        loading.setText(R.string.map_loading)
+        loadingShown = true
+        loadingRes = R.string.map_loading
         // Keep the label readable over a blurry preview: only show it centred when there's no map.
-        loading.alpha = if (bmp == null) 1f else 0.85f
+        loadingAlpha = if (bmp == null) 1f else 0.85f
         val req = JSONObject()
             .put("id", tripId)
             .put("key", key)
@@ -220,7 +242,7 @@ class TripMapActivity : ComponentActivity(), DataClient.OnDataChangedListener,
             .put("density", resources.displayMetrics.density.toDouble())
         PhoneLink.send(this, PhoneLink.PATH_TRIPMAP, req.toString())
         handler.postDelayed({
-            if (loading.visibility == View.VISIBLE && pendingKey == key) loading.setText(R.string.map_no_phone)
+            if (loadingShown && pendingKey == key) loadingRes = R.string.map_no_phone
         }, 25_000L)
     }
 
@@ -270,7 +292,7 @@ class TripMapActivity : ComponentActivity(), DataClient.OnDataChangedListener,
         imgZ = z; imgU = cu; imgV = cv
         image.setImageBitmap(b)
         applyView()
-        loading.visibility = View.GONE
+        loadingShown = false
     }
 
     // ---- Bezel: half a zoom step per click, request once it settles ----
@@ -288,6 +310,30 @@ class TripMapActivity : ComponentActivity(), DataClient.OnDataChangedListener,
             return true
         }
         return super.dispatchGenericMotionEvent(ev)
+    }
+
+    @Composable
+    private fun MapScreen() {
+        AppScaffold {
+            Box(Modifier.fillMaxSize().background(Color.Black)) {
+                AndroidView(factory = { image }, modifier = Modifier.fillMaxSize())
+                if (loadingShown) {
+                    Text(
+                        stringResource(loadingRes), color = WatchColors.Secondary, fontSize = 13.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.align(Alignment.Center).padding(horizontal = 36.dp).alpha(loadingAlpha),
+                    )
+                }
+                if (statsShown && statsText.isNotEmpty()) {
+                    Text(
+                        statsText, color = Color.White, fontSize = 11.sp, textAlign = TextAlign.Center,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 22.dp)
+                            .background(Color(0x99000000), RoundedCornerShape(12.dp))
+                            .padding(horizontal = 12.dp, vertical = 4.dp),
+                    )
+                }
+            }
+        }
     }
 
     companion object {

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ MOTORUN</string>
+    <string name="find_waiting_gps">GPS aranıyor…</string>
+    <string name="find_maps">Yol tarifi</string>
+    <string name="find_none">Henüz kayıtlı park yeri yok</string>
+    <string name="find_parked_ago">Park edildi %1$s</string>
+    <string name="find_here">Tam yanındasın! 🏍️</string>
+    <string name="status_hus_off">⚠️ AA head unit sunucusunu başlat</string>
+    <string name="tile_tap_compass">Bulmak için dokun</string>
+    <string name="park_page_find">🧭 Bul</string>
+</resources>

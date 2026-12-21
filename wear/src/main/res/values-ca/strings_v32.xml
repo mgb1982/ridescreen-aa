@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · dash control page. -->
+<resources>
+    <string name="pad_title">Quadre</string>
+    <string name="pad_hint">Bisell: endavant / enrere</string>
+    <string name="app_name">RideScreen AA</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="btn_ok">OK</string>
+</resources>

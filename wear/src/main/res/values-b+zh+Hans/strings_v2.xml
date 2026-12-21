@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ 你的摩托车</string>
+    <string name="find_waiting_gps">正在搜索 GPS…</string>
+    <string name="find_maps">导航</string>
+    <string name="find_none">还没有保存停车位置</string>
+    <string name="find_parked_ago">停车 %1$s</string>
+    <string name="find_here">就在这里！🏍️</string>
+    <string name="status_hus_off">⚠️ 请启动车机服务器</string>
+    <string name="tile_tap_compass">点按查找</string>
+    <string name="park_page_find">🧭 找车</string>
+</resources>

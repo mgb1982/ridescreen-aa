@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.5 · lock the bike from the watch (parking page). -->
+<resources>
+    <string name="lock_bike">🔒 Kilitle</string>
+    <string name="lock_confirm">Kilitlemek için tekrar dokun</string>
+    <string name="lock_sending">Kilitleniyor…</string>
+    <string name="lock_no_answer">Telefon yanıt vermiyor. Motoru kontrol et.</string>
+</resources>

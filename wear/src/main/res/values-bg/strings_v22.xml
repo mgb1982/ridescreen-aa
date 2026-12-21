@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">Катастрофира ли?</string>
+    <string name="crash_im_ok">ДОБРЕ СЪМ</string>
+    <string name="crash_sent">Сигналът е изпратен на контактите ти</string>
+    <string name="crash_close">Затвори</string>
+    <string name="wupd_title">Обнови RideScreen AA</string>
+    <string name="wupd_ready">Получена нова версия от телефона · докосни за инсталиране</string>
+    <string name="wupd_install">Инсталирай</string>
+    <string name="wupd_versions">Инсталирана: %1$s\nНова: %2$s</string>
+    <string name="wupd_nothing">Няма чакаща актуализация. Изпрати я от телефона: ❓ Помощ → ⌚ Обнови приложението на часовника</string>
+    <string name="wupd_installing">Инсталиране… потвърди, ако часовникът поиска</string>
+    <string name="wupd_allow_unknown">Разреши на RideScreen AA да инсталира приложения, после се върни тук</string>
+    <string name="wupd_no_unknown_setting">Този часовник не позволява на приложения да инсталират актуализации. Инсталирай от компютър, както първия път</string>
+    <string name="wupd_failed_signature">Тази версия е подписана различно от инсталираната. Деинсталирай приложението на часовника и го инсталирай отново от компютър</string>
+    <string name="wupd_cancelled">Инсталирането е отменено</string>
+    <string name="wupd_failed">Неуспешна инсталация (%1$s)</string>
+    <string name="wupd_receiving">Получаване на актуализацията от телефона…</string>
+</resources>

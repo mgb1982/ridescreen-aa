@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">Balesetet szenvedtél?</string>
+    <string name="crash_im_ok">RENDBEN VAGYOK</string>
+    <string name="crash_sent">Riasztás elküldve a kapcsolataidnak</string>
+    <string name="crash_close">Bezárás</string>
+    <string name="wupd_title">RideScreen AA frissítése</string>
+    <string name="wupd_ready">Új verzió érkezett a telefonról · koppints a telepítéshez</string>
+    <string name="wupd_install">Telepítés</string>
+    <string name="wupd_versions">Telepítve: %1$s\nÚj: %2$s</string>
+    <string name="wupd_nothing">Nincs várakozó frissítés. Küldd el a telefonról: ❓ Súgó → ⌚ Óraalkalmazás frissítése</string>
+    <string name="wupd_installing">Telepítés… erősítsd meg, ha az óra kéri</string>
+    <string name="wupd_allow_unknown">Engedd, hogy a RideScreen AA alkalmazásokat telepítsen, aztán gyere vissza</string>
+    <string name="wupd_no_unknown_setting">Ez az óra nem engedi, hogy az alkalmazások frissítést telepítsenek. Telepítsd számítógépről, mint először</string>
+    <string name="wupd_failed_signature">Ez a verzió másképp van aláírva, mint a telepített. Töröld az óraalkalmazást, és telepítsd újra számítógépről</string>
+    <string name="wupd_cancelled">Telepítés megszakítva</string>
+    <string name="wupd_failed">Nem sikerült telepíteni (%1$s)</string>
+    <string name="wupd_receiving">Frissítés fogadása a telefonról…</string>
+</resources>

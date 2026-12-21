@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ JE MOTOR</string>
+    <string name="find_waiting_gps">GPS zoeken…</string>
+    <string name="find_maps">Route</string>
+    <string name="find_none">Nog geen parkeerplek opgeslagen</string>
+    <string name="find_parked_ago">Geparkeerd %1$s</string>
+    <string name="find_here">Je staat er pal naast! 🏍️</string>
+    <string name="status_hus_off">⚠️ Start de AA head unit-server</string>
+    <string name="tile_tap_compass">Tik om hem te vinden</string>
+    <string name="park_page_find">🧭 Zoek hem</string>
+</resources>

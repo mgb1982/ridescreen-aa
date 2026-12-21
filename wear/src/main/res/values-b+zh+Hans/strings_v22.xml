@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">摔车了吗？</string>
+    <string name="crash_im_ok">我没事</string>
+    <string name="crash_sent">已向你的联系人发送警报</string>
+    <string name="crash_close">关闭</string>
+    <string name="wupd_title">更新 RideScreen AA</string>
+    <string name="wupd_ready">已收到手机发来的新版本 · 点按安装</string>
+    <string name="wupd_install">安装</string>
+    <string name="wupd_versions">已安装：%1$s\n新版本：%2$s</string>
+    <string name="wupd_nothing">没有待安装的更新。请在手机上发送：❓ 帮助 → ⌚ 更新手表应用</string>
+    <string name="wupd_installing">正在安装… 如手表询问请确认</string>
+    <string name="wupd_allow_unknown">请允许 RideScreen AA 安装应用，然后返回此处</string>
+    <string name="wupd_no_unknown_setting">此手表不允许应用安装更新。请像第一次那样用电脑安装</string>
+    <string name="wupd_failed_signature">此版本的签名与已安装版本不同。请卸载手表应用，再用电脑重新安装</string>
+    <string name="wupd_cancelled">安装已取消</string>
+    <string name="wupd_failed">无法安装（%1$s）</string>
+    <string name="wupd_receiving">正在从手机接收更新…</string>
+</resources>

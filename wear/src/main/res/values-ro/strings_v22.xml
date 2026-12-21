@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">Ai avut un accident?</string>
+    <string name="crash_im_ok">SUNT BINE</string>
+    <string name="crash_sent">Alertă trimisă contactelor tale</string>
+    <string name="crash_close">Închide</string>
+    <string name="wupd_title">Actualizează RideScreen AA</string>
+    <string name="wupd_ready">Versiune nouă primită de la telefon · atinge pentru instalare</string>
+    <string name="wupd_install">Instalează</string>
+    <string name="wupd_versions">Instalată: %1$s\nNouă: %2$s</string>
+    <string name="wupd_nothing">Nicio actualizare în așteptare. Trimite-o de pe telefon: ❓ Ajutor → ⌚ Actualizează aplicația de ceas</string>
+    <string name="wupd_installing">Se instalează… confirmă dacă ceasul cere</string>
+    <string name="wupd_allow_unknown">Permite RideScreen AA să instaleze aplicații, apoi revino aici</string>
+    <string name="wupd_no_unknown_setting">Acest ceas nu lasă aplicațiile să instaleze actualizări. Instalează de pe un computer, ca prima dată</string>
+    <string name="wupd_failed_signature">Această versiune e semnată diferit față de cea instalată. Dezinstalează aplicația de ceas și instaleaz-o din nou de pe un computer</string>
+    <string name="wupd_cancelled">Instalare anulată</string>
+    <string name="wupd_failed">Nu s-a putut instala (%1$s)</string>
+    <string name="wupd_receiving">Se primește actualizarea de la telefon…</string>
+</resources>

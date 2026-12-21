@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.5 · lock the bike from the watch (parking page). -->
+<resources>
+    <string name="lock_bike">🔒 Blochează</string>
+    <string name="lock_confirm">Atinge din nou pentru a bloca</string>
+    <string name="lock_sending">Se blochează…</string>
+    <string name="lock_no_answer">Telefonul nu răspunde. Verifică moto.</string>
+</resources>

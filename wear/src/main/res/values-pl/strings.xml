@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideScreen AA</string>
+    <string name="status_no_phone">Brak danych z telefonu</string>
+    <string name="status_streaming">● Połączono z ekranem</string>
+    <string name="status_reconnecting">● Łączenie ponownie…</string>
+    <string name="status_idle">Brak jazdy</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="label_dist">km</string>
+    <string name="label_time">w ruchu</string>
+    <string name="label_max">maks. km/h</string>
+    <string name="label_avg">śr. km/h</string>
+    <string name="hint_logging_off">Zapis tras jest wyłączony w telefonie</string>
+    <string name="btn_ok">OK</string>
+    <string name="channel_ride">Jazda w toku</string>
+    <string name="ride_active">Jazda w toku — dotknij, by zobaczyć dane</string>
+    <string name="label_total">czas jazdy</string>
+    <string name="label_alt">wysokość m</string>
+    <string name="label_heading">kierunek</string>
+    <string name="label_gps">GPS ±m</string>
+    <string name="label_battery">telefon</string>
+    <string name="label_volume">głośność</string>
+    <string name="status_clock_resync">⏱ Ustawianie zegara ekranu…</string>
+    <string name="trips_title">Trasy</string>
+    <string name="trips_loading">Wczytywanie tras…</string>
+    <string name="trips_none">Brak zapisanych tras</string>
+    <string name="trips_no_phone">Telefon nie odpowiada</string>
+    <string name="trip_line">%1$s · śr. %2$d · maks. %3$d</string>
+    <string name="map_loading">Rysowanie mapy…</string>
+    <string name="map_no_phone">Brak mapy — czy telefon jest w pobliżu?</string>
+    <string name="map_desc">Mapa trasy</string>
+    <string name="pill_max">maks. %d</string>
+    <string name="pill_avg">śr. %d</string>
+    <string name="parked_line">🅿️ Motocykl zaparkowany %1$s · znajdź</string>
+    <string name="parked_no_maps">Brak aplikacji map na zegarku</string>
+    <string name="tile_label">Jazda</string>
+    <string name="tile_riding">W DRODZE</string>
+    <string name="tile_parked">🅿️ ZAPARKOWANY</string>
+    <string name="tile_tap_directions">Dotknij, potem 🅿️ po wskazówki</string>
+    <string name="tile_last_ride">OSTATNIA JAZDA</string>
+    <string name="tile_no_data">Brak jazd</string>
+    <string name="complication_label">RideScreen · km</string>
+    <string name="complication_desc">km jazdy</string>
+    <string name="channel_heart">Tętno</string>
+    <string name="heart_active">Tętno podczas jazdy</string>
+</resources>

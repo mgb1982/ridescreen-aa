@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">Czy to wypadek?</string>
+    <string name="crash_im_ok">WSZYSTKO OK</string>
+    <string name="crash_sent">Alert wysłany do Twoich kontaktów</string>
+    <string name="crash_close">Zamknij</string>
+    <string name="wupd_title">Aktualizacja RideScreen AA</string>
+    <string name="wupd_ready">Nowa wersja z telefonu · dotknij, by zainstalować</string>
+    <string name="wupd_install">Zainstaluj</string>
+    <string name="wupd_versions">Zainstalowana: %1$s\nNowa: %2$s</string>
+    <string name="wupd_nothing">Brak oczekującej aktualizacji. Wyślij ją z telefonu: ❓ Pomoc → ⌚ Aktualizuj aplikację na zegarku</string>
+    <string name="wupd_installing">Instalowanie… potwierdź, jeśli zegarek zapyta</string>
+    <string name="wupd_allow_unknown">Zezwól RideScreen AA na instalowanie aplikacji, potem wróć tutaj</string>
+    <string name="wupd_no_unknown_setting">Ten zegarek nie pozwala aplikacjom instalować aktualizacji. Zainstaluj z komputera, jak za pierwszym razem</string>
+    <string name="wupd_failed_signature">Ta wersja ma inny podpis niż zainstalowana. Odinstaluj aplikację z zegarka i zainstaluj ją ponownie z komputera</string>
+    <string name="wupd_cancelled">Instalacja anulowana</string>
+    <string name="wupd_failed">Nie udało się zainstalować (%1$s)</string>
+    <string name="wupd_receiving">Odbieranie aktualizacji z telefonu…</string>
+</resources>

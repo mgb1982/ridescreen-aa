@@ -4,7 +4,6 @@ package dev.zanderp.opencfmoto.wear
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.GeomagneticField
@@ -18,20 +17,55 @@ import android.location.LocationManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Looper
-import android.view.View
-import android.widget.ImageView
-import android.widget.TextView
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.wear.compose.material3.AppScaffold
+import androidx.wear.compose.material3.EdgeButton
+import androidx.wear.compose.material3.EdgeButtonSize
+import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.TimeText
 import java.util.Locale
 
 /**
  * "Where's my bike?" on the watch: an arrow pointing at the parked bike plus the distance, from the
  * watch's own GPS and compass (works with the phone in a bag). Tap the pill for walking directions.
  */
-class FindBikeActivity : Activity(), SensorEventListener {
+class FindBikeActivity : ComponentActivity(), SensorEventListener {
 
-    private lateinit var arrow: ImageView
-    private lateinit var dist: TextView
-    private lateinit var sub: TextView
+    // What the screen shows (Compose reads these).
+    private var distText by mutableStateOf("--")
+    private var subText by mutableStateOf("")
+    private var arrowAlpha by mutableFloatStateOf(0.3f)
+    private var arrowRotation by mutableFloatStateOf(0f)
+    private var arrowVisible by mutableStateOf(true)
+    private var hasSpot by mutableStateOf(false)
 
     private var target: Location? = null
     private var savedAt = 0L
@@ -53,40 +87,50 @@ class FindBikeActivity : Activity(), SensorEventListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_find_bike)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         // Your bike, dimmed, behind the arrow.
-        PhoneLink.bikePhoto(this, 0.68f)?.let { findViewById<View>(R.id.fb_root).background = it }
-        arrow = findViewById(R.id.fb_arrow)
-        dist = findViewById(R.id.fb_dist)
-        sub = findViewById(R.id.fb_sub)
+        val photo = PhoneLink.bikePhotoFile(this).takeIf { it.exists() }
+            ?.let { android.graphics.BitmapFactory.decodeFile(it.absolutePath) }?.asImageBitmap()
+        subText = getString(R.string.find_waiting_gps)
         val spot = PhoneLink.parked(this)
+        hasSpot = spot != null
+        setContent {
+            WatchTheme {
+                FindBikeScreen(
+                    photo = photo, dist = distText, sub = subText, arrowAlpha = arrowAlpha,
+                    arrowRotation = arrowRotation, arrowVisible = arrowVisible, showMaps = hasSpot,
+                    onMaps = { openMaps() },
+                )
+            }
+        }
         if (spot == null) {
-            dist.text = "—"
-            sub.setText(R.string.find_none)
-            arrow.visibility = View.INVISIBLE
-            findViewById<View>(R.id.fb_maps).visibility = View.GONE
+            distText = "—"
+            subText = getString(R.string.find_none)
+            arrowVisible = false
             return
         }
         target = Location("parked").apply { latitude = spot.first; longitude = spot.second }
         savedAt = spot.third
-        findViewById<View>(R.id.fb_maps).setOnClickListener {
-            val uri = Uri.parse("google.navigation:q=${spot.first},${spot.second}&mode=w")
-            try {
-                startActivity(Intent(Intent.ACTION_VIEW, uri))
-            } catch (_: Exception) {
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:${spot.first},${spot.second}?q=${spot.first},${spot.second}")))
-                } catch (_: Exception) {
-                    android.widget.Toast.makeText(this, R.string.parked_no_maps, android.widget.Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1)
         }
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    private fun openMaps() {
+        val spot = PhoneLink.parked(this) ?: return
+        val uri = Uri.parse("google.navigation:q=${spot.first},${spot.second}&mode=w")
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (_: Exception) {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:${spot.first},${spot.second}?q=${spot.first},${spot.second}")))
+            } catch (_: Exception) {
+                android.widget.Toast.makeText(this, R.string.parked_no_maps, android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         startGps()
     }
@@ -146,26 +190,26 @@ class FindBikeActivity : Activity(), SensorEventListener {
             savedAt, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS,
         )
         if (h == null) {
-            dist.text = "--"
-            sub.text = getString(R.string.find_waiting_gps) + "\n" + getString(R.string.find_parked_ago, ago)
-            arrow.alpha = 0.3f
+            distText = "--"
+            subText = getString(R.string.find_waiting_gps) + "\n" + getString(R.string.find_parked_ago, ago)
+            arrowAlpha = 0.3f
             return
         }
         val meters = h.distanceTo(t)
-        dist.text = when {
+        distText = when {
             meters < 1000 -> "${(meters / 5).toInt() * 5} m"
             else -> String.format(Locale.getDefault(), "%.1f km", meters / 1000f)
         }
         val acc = if (h.hasAccuracy()) h.accuracy.toInt() else 0
-        sub.text = when {
+        subText = when {
             meters <= maxOf(15f, acc.toFloat()) -> getString(R.string.find_here)
             else -> getString(R.string.find_parked_ago, ago) + if (acc > 0) " · ±$acc m" else ""
         }
         if (azimuth.isNaN()) {
-            arrow.alpha = 0.3f
+            arrowAlpha = 0.3f
             return
         }
-        arrow.alpha = 1f
+        arrowAlpha = 1f
         val target = (h.bearingTo(t) - azimuth + 360f) % 360f
         // Smooth the needle and take the short way round (no 359° → 1° spins).
         smoothed = if (smoothed.isNaN()) target else {
@@ -174,6 +218,54 @@ class FindBikeActivity : Activity(), SensorEventListener {
             if (d < -180) d += 360f
             (smoothed + d * 0.25f + 360f) % 360f
         }
-        arrow.rotation = smoothed
+        arrowRotation = smoothed
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun FindBikeScreen(
+    photo: androidx.compose.ui.graphics.ImageBitmap?,
+    dist: String,
+    sub: String,
+    arrowAlpha: Float,
+    arrowRotation: Float,
+    arrowVisible: Boolean,
+    showMaps: Boolean,
+    onMaps: () -> Unit,
+) {
+    AppScaffold {
+        Box(Modifier.fillMaxSize().background(Color.Black)) {
+            if (photo != null) {
+                Image(photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.68f)))
+            }
+            ScreenScaffold(timeText = { TimeText() }) { _ ->
+                Box(Modifier.fillMaxSize()) {
+                Column(
+                    Modifier.fillMaxSize().padding(horizontal = 24.dp).padding(top = 26.dp, bottom = 40.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        stringResource(R.string.find_title), color = WatchColors.Gold, fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold, maxLines = 1,
+                    )
+                    Image(
+                        painter = painterResource(R.drawable.ic_compass_arrow),
+                        contentDescription = stringResource(R.string.find_title),
+                        modifier = Modifier.padding(top = 2.dp).size(60.dp)
+                            .alpha(if (arrowVisible) arrowAlpha else 0f).rotate(arrowRotation),
+                    )
+                    Num(dist, 30, WatchColors.PillText)
+                    Text(sub, color = WatchColors.Secondary, fontSize = 11.sp, textAlign = TextAlign.Center, maxLines = 2)
+                }
+                if (showMaps) {
+                    EdgeButton(onClick = onMaps, modifier = Modifier.align(Alignment.BottomCenter), buttonSize = EdgeButtonSize.Small) {
+                        Text(stringResource(R.string.find_maps), maxLines = 1)
+                    }
+                }
+                }
+            }
+        }
     }
 }

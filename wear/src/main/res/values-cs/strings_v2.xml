@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ TVOJE MOTORKA</string>
+    <string name="find_waiting_gps">Hledání GPS…</string>
+    <string name="find_maps">Navigovat</string>
+    <string name="find_none">Zatím žádné uložené místo</string>
+    <string name="find_parked_ago">Zaparkováno %1$s</string>
+    <string name="find_here">Jsi na místě! 🏍️</string>
+    <string name="status_hus_off">⚠️ Spusť server AA head unit</string>
+    <string name="tile_tap_compass">Klepni a najdi ji</string>
+    <string name="park_page_find">🧭 Najít</string>
+</resources>

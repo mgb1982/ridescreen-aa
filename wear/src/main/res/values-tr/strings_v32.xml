@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · dash control page. -->
+<resources>
+    <string name="pad_title">Gösterge</string>
+    <string name="pad_hint">Çerçeve: ileri / geri</string>
+</resources>

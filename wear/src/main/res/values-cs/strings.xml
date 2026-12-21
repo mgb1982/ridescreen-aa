@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideScreen AA</string>
+    <string name="status_no_phone">Žádná data z telefonu</string>
+    <string name="status_streaming">● Připojeno k displeji</string>
+    <string name="status_reconnecting">● Připojování znovu…</string>
+    <string name="status_idle">Nejedete</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="label_dist">km</string>
+    <string name="label_time">za jízdy</string>
+    <string name="label_max">max km/h</string>
+    <string name="label_avg">prům. km/h</string>
+    <string name="hint_logging_off">Záznam jízd je v telefonu vypnutý</string>
+    <string name="btn_ok">OK</string>
+    <string name="channel_ride">Probíhá jízda</string>
+    <string name="ride_active">Probíhá jízda — klepni pro údaje</string>
+    <string name="label_total">čas jízdy</string>
+    <string name="label_alt">výška m</string>
+    <string name="label_heading">směr</string>
+    <string name="label_gps">GPS ±m</string>
+    <string name="label_battery">telefon</string>
+    <string name="label_volume">hlasitost</string>
+    <string name="status_clock_resync">⏱ Úprava hodin displeje…</string>
+    <string name="trips_title">Jízdy</string>
+    <string name="trips_loading">Načítání jízd…</string>
+    <string name="trips_none">Zatím žádné uložené jízdy</string>
+    <string name="trips_no_phone">Telefon neodpovídá</string>
+    <string name="trip_line">%1$s · prům. %2$d · max %3$d</string>
+    <string name="map_loading">Kreslení mapy…</string>
+    <string name="map_no_phone">Zatím žádná mapa — je telefon blízko?</string>
+    <string name="map_desc">Mapa jízdy</string>
+    <string name="pill_max">max %d</string>
+    <string name="pill_avg">prům. %d</string>
+    <string name="parked_line">🅿️ Motorka zaparkována %1$s · najít</string>
+    <string name="parked_no_maps">V hodinkách není aplikace s mapami</string>
+    <string name="tile_label">Jízda</string>
+    <string name="tile_riding">NA CESTĚ</string>
+    <string name="tile_parked">🅿️ ZAPARKOVÁNO</string>
+    <string name="tile_tap_directions">Klepni a pak 🅿️ pro navigaci</string>
+    <string name="tile_last_ride">POSLEDNÍ JÍZDA</string>
+    <string name="tile_no_data">Zatím žádné jízdy</string>
+    <string name="complication_label">RideScreen · km</string>
+    <string name="complication_desc">km jízdy</string>
+    <string name="channel_heart">Tep</string>
+    <string name="heart_active">Tep během jízdy</string>
+</resources>

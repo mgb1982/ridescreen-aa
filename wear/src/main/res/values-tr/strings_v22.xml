@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">Kaza mı geçirdin?</string>
+    <string name="crash_im_ok">İYİYİM</string>
+    <string name="crash_sent">Uyarı kişilerine gönderildi</string>
+    <string name="crash_close">Kapat</string>
+    <string name="wupd_title">RideScreen AA\'yı güncelle</string>
+    <string name="wupd_ready">Telefondan yeni sürüm geldi · yüklemek için dokun</string>
+    <string name="wupd_install">Yükle</string>
+    <string name="wupd_versions">Yüklü: %1$s\nYeni: %2$s</string>
+    <string name="wupd_nothing">Bekleyen güncelleme yok. Telefondan gönder: ❓ Yardım → ⌚ Saat uygulamasını güncelle</string>
+    <string name="wupd_installing">Yükleniyor… saat sorarsa onayla</string>
+    <string name="wupd_allow_unknown">RideScreen AA\'nın uygulama yüklemesine izin ver, sonra buraya dön</string>
+    <string name="wupd_no_unknown_setting">Bu saat uygulamaların güncelleme yüklemesine izin vermiyor. İlk seferki gibi bilgisayardan yükle</string>
+    <string name="wupd_failed_signature">Bu sürümün imzası yüklü olandan farklı. Saat uygulamasını kaldır ve bilgisayardan yeniden yükle</string>
+    <string name="wupd_cancelled">Yükleme iptal edildi</string>
+    <string name="wupd_failed">Yüklenemedi (%1$s)</string>
+    <string name="wupd_receiving">Güncelleme telefondan alınıyor…</string>
+</resources>

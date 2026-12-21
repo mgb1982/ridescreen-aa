@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.5 · lock the bike from the watch (parking page). -->
+<resources>
+    <string name="lock_bike">🔒 Zárás</string>
+    <string name="lock_confirm">Koppints újra a záráshoz</string>
+    <string name="lock_sending">Zárás…</string>
+    <string name="lock_no_answer">A telefon nem válaszol. Ellenőrizd a motort.</string>
+</resources>

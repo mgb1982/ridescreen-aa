@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ A MOTOROD</string>
+    <string name="find_waiting_gps">GPS keresése…</string>
+    <string name="find_maps">Útvonal</string>
+    <string name="find_none">Még nincs mentett parkolóhely</string>
+    <string name="find_parked_ago">Leparkolva %1$s</string>
+    <string name="find_here">Pont itt vagy! 🏍️</string>
+    <string name="status_hus_off">⚠️ Indítsd el az AA head unit szervert</string>
+    <string name="tile_tap_compass">Koppints a kereséshez</string>
+    <string name="park_page_find">🧭 Keresd meg</string>
+</resources>

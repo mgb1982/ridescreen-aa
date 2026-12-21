@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ MOTO TA</string>
+    <string name="find_waiting_gps">Se caută GPS…</string>
+    <string name="find_maps">Indicații</string>
+    <string name="find_none">Niciun loc de parcare salvat</string>
+    <string name="find_parked_ago">Parcată %1$s</string>
+    <string name="find_here">Ești chiar lângă ea! 🏍️</string>
+    <string name="status_hus_off">⚠️ Pornește serverul AA head unit</string>
+    <string name="tile_tap_compass">Atinge ca s-o găsești</string>
+    <string name="park_page_find">🧭 Caut-o</string>
+</resources>

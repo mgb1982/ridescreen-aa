@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">Gevallen?</string>
+    <string name="crash_im_ok">ALLES OK</string>
+    <string name="crash_sent">Melding verstuurd naar je contacten</string>
+    <string name="crash_close">Sluiten</string>
+    <string name="wupd_title">RideScreen AA updaten</string>
+    <string name="wupd_ready">Nieuwe versie van de telefoon ontvangen · tik om te installeren</string>
+    <string name="wupd_install">Installeren</string>
+    <string name="wupd_versions">Geïnstalleerd: %1$s\nNieuw: %2$s</string>
+    <string name="wupd_nothing">Geen update in afwachting. Stuur hem vanaf de telefoon: ❓ Help → ⌚ Horlogeapp updaten</string>
+    <string name="wupd_installing">Installeren… bevestig als het horloge erom vraagt</string>
+    <string name="wupd_allow_unknown">Sta RideScreen AA toe apps te installeren en kom dan terug</string>
+    <string name="wupd_no_unknown_setting">Dit horloge staat niet toe dat apps updates installeren. Installeer vanaf een computer, zoals de eerste keer</string>
+    <string name="wupd_failed_signature">Deze versie is anders ondertekend dan de geïnstalleerde. Verwijder de horlogeapp en installeer opnieuw vanaf een computer</string>
+    <string name="wupd_cancelled">Installatie geannuleerd</string>
+    <string name="wupd_failed">Installeren mislukt (%1$s)</string>
+    <string name="wupd_receiving">Update van de telefoon ontvangen…</string>
+</resources>

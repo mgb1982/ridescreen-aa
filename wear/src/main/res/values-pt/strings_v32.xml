@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · dash control page. -->
+<resources>
+    <string name="pad_title">Painel</string>
+    <string name="pad_hint">Moldura: frente / trás</string>
+</resources>

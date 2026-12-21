@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideScreen AA</string>
+    <string name="status_no_phone">휴대폰 데이터 없음</string>
+    <string name="status_streaming">● 계기판 연결됨</string>
+    <string name="status_reconnecting">● 다시 연결 중…</string>
+    <string name="status_idle">주행 중 아님</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="label_dist">km</string>
+    <string name="label_time">주행</string>
+    <string name="label_max">최고 km/h</string>
+    <string name="label_avg">평균 km/h</string>
+    <string name="hint_logging_off">휴대폰에서 주행 기록이 꺼져 있어요</string>
+    <string name="btn_ok">확인</string>
+    <string name="channel_ride">주행 중</string>
+    <string name="ride_active">주행 중 — 눌러서 데이터 보기</string>
+    <string name="label_total">총 시간</string>
+    <string name="label_alt">고도 m</string>
+    <string name="label_heading">방향</string>
+    <string name="label_gps">GPS ±m</string>
+    <string name="label_battery">휴대폰</string>
+    <string name="label_volume">볼륨</string>
+    <string name="status_clock_resync">⏱ 계기판 시계 맞추는 중…</string>
+    <string name="trips_title">주행 기록</string>
+    <string name="trips_loading">주행 기록 불러오는 중…</string>
+    <string name="trips_none">저장된 주행 기록이 없어요</string>
+    <string name="trips_no_phone">휴대폰이 응답하지 않아요</string>
+    <string name="trip_line">%1$s · 평균 %2$d · 최고 %3$d</string>
+    <string name="map_loading">지도 그리는 중…</string>
+    <string name="map_no_phone">아직 지도가 없어요 — 휴대폰이 근처에 있나요?</string>
+    <string name="map_desc">주행 지도</string>
+    <string name="pill_max">최고 %d</string>
+    <string name="pill_avg">평균 %d</string>
+    <string name="parked_line">🅿️ 바이크 주차 %1$s · 찾기</string>
+    <string name="parked_no_maps">워치에 지도 앱이 없어요</string>
+    <string name="tile_label">주행</string>
+    <string name="tile_riding">주행 중</string>
+    <string name="tile_parked">🅿️ 주차됨</string>
+    <string name="tile_tap_directions">눌러서 열고 🅿️로 길 안내</string>
+    <string name="tile_last_ride">최근 주행</string>
+    <string name="tile_no_data">아직 주행 기록이 없어요</string>
+    <string name="complication_label">RideScreen · km</string>
+    <string name="complication_desc">주행 km</string>
+    <string name="channel_heart">심박수</string>
+    <string name="heart_active">주행 중 심박수</string>
+</resources>

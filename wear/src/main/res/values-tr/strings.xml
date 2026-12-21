@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideScreen AA</string>
+    <string name="status_no_phone">Telefondan veri yok</string>
+    <string name="status_streaming">● Ekrana bağlı</string>
+    <string name="status_reconnecting">● Yeniden bağlanıyor…</string>
+    <string name="status_idle">Sürüş yok</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="label_dist">km</string>
+    <string name="label_time">hareket</string>
+    <string name="label_max">maks km/h</string>
+    <string name="label_avg">ort. km/h</string>
+    <string name="hint_logging_off">Telefonda yolculuk kaydı kapalı</string>
+    <string name="btn_ok">OK</string>
+    <string name="channel_ride">Sürüş devam ediyor</string>
+    <string name="ride_active">Sürüş devam ediyor — verileri görmek için dokun</string>
+    <string name="label_total">sürüş süresi</string>
+    <string name="label_alt">yükseklik m</string>
+    <string name="label_heading">yön</string>
+    <string name="label_gps">GPS ±m</string>
+    <string name="label_battery">telefon</string>
+    <string name="label_volume">ses</string>
+    <string name="status_clock_resync">⏱ Ekran saati ayarlanıyor…</string>
+    <string name="trips_title">Yolculuklar</string>
+    <string name="trips_loading">Yolculuklar yükleniyor…</string>
+    <string name="trips_none">Henüz kayıtlı yolculuk yok</string>
+    <string name="trips_no_phone">Telefon yanıt vermiyor</string>
+    <string name="trip_line">%1$s · ort. %2$d · maks. %3$d</string>
+    <string name="map_loading">Harita çiziliyor…</string>
+    <string name="map_no_phone">Henüz harita yok — telefon yakında mı?</string>
+    <string name="map_desc">Yolculuk haritası</string>
+    <string name="pill_max">maks. %d</string>
+    <string name="pill_avg">ort. %d</string>
+    <string name="parked_line">🅿️ Motor park edildi %1$s · bul</string>
+    <string name="parked_no_maps">Saatte harita uygulaması yok</string>
+    <string name="tile_label">Sürüş</string>
+    <string name="tile_riding">YOLDA</string>
+    <string name="tile_parked">🅿️ PARKTA</string>
+    <string name="tile_tap_directions">Dokun, sonra yol tarifi için 🅿️</string>
+    <string name="tile_last_ride">SON SÜRÜŞ</string>
+    <string name="tile_no_data">Henüz sürüş yok</string>
+    <string name="complication_label">RideScreen · km</string>
+    <string name="complication_desc">sürüş km</string>
+    <string name="channel_heart">Nabız</string>
+    <string name="heart_active">Sürüşün nabzı</string>
+</resources>
