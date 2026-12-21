@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">Koppints újra a küldéshez</string>
+    <string name="msg_sending">Küldés…</string>
+    <string name="msg_sent">Elküldve</string>
+    <string name="msg_wait">Várj %1$d mp-et</string>
+    <string name="msg_offline">A telefonon nincs internet</string>
+    <string name="msg_nofix">Nincs GPS</string>
+    <string name="msg_nogroup">Nem vagy csoportban</string>
+    <string name="msg_failed">Nem lett elküldve</string>
+    <string name="msg_unconfirmed">Nincs megerősítve</string>
+    <string name="mark_spot">Hely megjelölése</string>
+    <string name="mark_ok">Hely mentve</string>
+</resources>

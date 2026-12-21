@@ -86,16 +86,9 @@ class GpxNav(
         stepIndex = if (steps.isNullOrEmpty() || n == 0) {
             IntArray(0)
         } else {
-            IntArray(steps.size) { s ->
-                val sp = steps[s]
-                var bi = 0
-                var bd = Double.MAX_VALUE
-                for (i in track.points.indices) {
-                    val d = haversineM(sp.maneuverLat, sp.maneuverLon, track.points[i].lat, track.points[i].lon)
-                    if (d < bd) { bd = d; bi = i }
-                }
-                bi
-            }
+            StepPlacer.place(
+                n, steps.size, steps.map { it.distanceM }, cumDistM,
+            ) { s, i -> haversineM(steps[s].maneuverLat, steps[s].maneuverLon, track.points[i].lat, track.points[i].lon) }
         }
     }
 

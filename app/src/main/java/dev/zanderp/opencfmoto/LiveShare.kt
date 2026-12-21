@@ -60,6 +60,12 @@ object LiveShare {
     /** Asks for the name shown on the page (first time), creates the link and opens the share sheet. */
     fun begin(activity: Activity) {
         if (!available) return
+        // Without location the link would open and never show anything.
+        if (!canLocate(activity)) {
+            Toast.makeText(activity, R.string.live_need_location, Toast.LENGTH_LONG).show()
+            androidx.core.app.ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 4650)
+            return
+        }
         val p = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val input = EditText(activity).apply {
             setText(p.getString("name", ""))
@@ -89,6 +95,7 @@ object LiveShare {
                 id = o.getString("id")
                 token = o.getString("token")
                 url = o.getString("url")
+                prefs(app).edit().putString(KEY_OPEN, JSONObject().put("id", id).put("token", token).put("url", url).toString()).apply()
                 LogBus.log("[LIVE] sharing started")
                 main.post {
                     startGps(app)
@@ -120,6 +127,7 @@ object LiveShare {
     fun stop(reason: String = "user") {
         val i = id ?: return
         val t = token
+        val ctx = appCtx
         id = null
         token = null
         url = null
@@ -127,8 +135,60 @@ object LiveShare {
         main.removeCallbacks(autoEnd)
         stopGps()
         LogBus.log("[LIVE] sharing stopped ($reason)")
-        io.execute { runCatching { post("${base()}/v1/live/$i/end", "{}", t) } }
+        if (ctx == null) return
+        // On disk until the server says it is done: with no signal the link went on showing the last position.
+        prefs(ctx).edit().remove(KEY_OPEN).commit()
+        editEnds(ctx) { LiveEnds.add(it, i, t ?: "") }
+        sendEnds(ctx, 0, tell = reason == "user")
     }
+
+    /** A link already stopped here that the server has not confirmed as ended yet. */
+    fun endPending(ctx: Context): Boolean = LiveEnds.list(prefs(ctx).getString(KEY_ENDS, null)).isNotEmpty()
+
+    /** Stopping (main thread) and confirming (network thread) both write the list: one at a time. */
+    @Synchronized private fun editEnds(ctx: Context, change: (String?) -> String) {
+        prefs(ctx).edit().putString(KEY_ENDS, change(prefs(ctx).getString(KEY_ENDS, null))).commit()
+    }
+
+    private fun sendEnds(ctx: Context, tries: Int, tell: Boolean = false) {
+        io.execute {
+            for ((i, t) in LiveEnds.list(prefs(ctx).getString(KEY_ENDS, null))) {
+                val done = try { post("${base()}/v1/live/$i/end", "{}", t); true } catch (_: HttpGone) { true } catch (_: Exception) { false }
+                if (done) editEnds(ctx) { LiveEnds.remove(it, i) }
+            }
+            if (!endPending(ctx)) return@execute
+            LogBus.log("[LIVE] the server has not confirmed the end yet — trying again")
+            if (tell) main.post { Toast.makeText(ctx, R.string.live_stop_pending, Toast.LENGTH_LONG).show() }
+            main.postDelayed({ sendEnds(ctx, tries + 1) }, LiveEnds.waitMs(tries))
+        }
+    }
+
+    /**
+     * When the app starts: ends that never reached the server go out now, and a link left open because Android
+     * closed the app goes on, or ends by itself in a few minutes if there is no ride.
+     */
+    fun restore(context: Context) {
+        if (!available) return
+        val ctx = context.applicationContext
+        appCtx = ctx
+        if (endPending(ctx)) sendEnds(ctx, 0)
+        val o = prefs(ctx).getString(KEY_OPEN, null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return
+        id = o.optString("id").ifEmpty { return }
+        token = o.optString("token")
+        url = o.optString("url")
+        LogBus.log("[LIVE] link still open from before — going on")
+        main.post {
+            startGps(ctx)
+            main.removeCallbacks(tick); main.post(tick)
+            main.removeCallbacks(autoEnd); main.postDelayed(autoEnd, AUTO_END_AFTER_RIDE_MS)   // onSession(true) stops this
+        }
+    }
+
+    private const val KEY_OPEN = "open"
+    private const val KEY_ENDS = "ends"
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private fun canLocate(ctx: Context) =
+        ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
     /** Called from RideExtras.onSession: end a few minutes after the ride (not on a quick reconnect). */
     fun onSession(active: Boolean) {

@@ -20,6 +20,11 @@ object PhoneLink {
     const val PATH_SUB = "/ocm/sub"
     /** 3.2 · Watch → phone: a quick message for the group ("fuel", "wait", "stop", "ok", "help"). */
     const val PATH_MSG = "/ocm/msg"
+    /** The phone's answer: "<kind>;sent", "wait:<s>", "offline", "nofix", "nogroup" or "failed". */
+    const val PATH_MSG_RES = "/ocm/msgres"
+    const val PATH_MARK = "/ocm/mark"
+    const val PATH_MARK_RES = "/ocm/markres"
+    const val PATH_SUMMARY = "/ocm/summary"
     const val PATH_KEY = "/ocm/key"
     const val PATH_SCROLL = "/ocm/scroll"
     const val PATH_STATS = "/ocm/stats"
@@ -195,8 +200,7 @@ object PhoneLink {
         val d = t.optInt("d", -1)
         val dist = when {
             d < 0 -> ""
-            d < 1000 -> " ${(d / 10) * 10} m"
-            else -> String.format(java.util.Locale.getDefault(), " %.1f km", d / 1000.0)
+            else -> " " + Units.short(if (d < 1000) (d / 10) * 10 else d)
         }
         val arrow = when (t.optString("k")) {
             "left" -> "↰"
@@ -209,6 +213,20 @@ object PhoneLink {
             else -> return null
         }
         return arrow + dist
+    }
+
+    /** A short pattern that Android lets through with the screen off (tagged as an alarm). */
+    fun buzz(ctx: Context, pattern: LongArray) {
+        val v = vibrator(ctx) ?: return
+        val effect = android.os.VibrationEffect.createWaveform(pattern, -1)
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                v.vibrate(effect, android.os.VibrationAttributes.createForUsage(android.os.VibrationAttributes.USAGE_ALARM))
+            } else {
+                @Suppress("DEPRECATION")
+                v.vibrate(effect, android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ALARM).build())
+            }
+        } catch (_: Exception) {}
     }
 
     // ---- Parked bike (phone: Parking) ----
@@ -262,6 +280,10 @@ data class RideStats(
     val husOff: Boolean,
     /** 3.2 · The group ride (WearGroup on the phone), null when not in one. */
     val grp: JSONObject? = null,
+    /** 3.2 · Next speed camera ahead (metres) and the road limit (km/h), as on the map; null when there is none. */
+    val cameraM: Int? = null,
+    val limitKmh: Int? = null,
+    val over: Boolean = false,
 ) {
     companion object {
         fun parse(json: String): RideStats? = try {
@@ -291,6 +313,9 @@ data class RideStats(
                 turn = o.optJSONObject("turn"),
                 husOff = o.has("hus") && !o.optBoolean("hus", true),
                 grp = o.optJSONObject("grp"),
+                cameraM = if (o.has("cam")) o.optInt("camM") else null,
+                limitKmh = o.optInt("lim").takeIf { it > 0 },
+                over = o.optBoolean("over"),
             )
         } catch (_: Exception) {
             null
@@ -373,6 +398,11 @@ class SessionListenerService : WearableListenerService() {
             PhoneLink.PATH_PARKED -> {
                 PhoneLink.saveParked(this, String(messageEvent.data, Charsets.UTF_8))
                 RideGlance.refresh(this)
+                return
+            }
+            PhoneLink.PATH_SUMMARY -> {
+                Units.load(this)
+                RideGlance.saveSummary(this, String(messageEvent.data, Charsets.UTF_8))
                 return
             }
             PhoneLink.PATH_TILE -> {

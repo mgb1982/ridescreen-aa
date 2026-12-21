@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">ฉันไม่เป็นไร: แจ้งให้ทราบ</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s แจ้งว่าปลอดภัยดี ไม่ต้องกังวลกับการแจ้งเตือนก่อนหน้านี้ (%2$s)</string>
+    <string name="crash_sms_age">ตำแหน่งเมื่อ %1$d นาทีที่แล้ว</string>
+    <string name="live_stop_pending">ไม่มีการเชื่อมต่อ: ตำแหน่งของคุณจะถูกลบออกจากลิงก์ทันทีที่มีอินเทอร์เน็ต</string>
+    <string name="live_end_pending">จะสิ้นสุดเมื่อมีอินเทอร์เน็ต</string>
+    <string name="live_need_location">อนุญาตตำแหน่งเพื่อแชร์การขับขี่แบบสด</string>
+    <string name="backup_restoring">กำลังกู้คืนข้อมูลสำรอง…</string>
+</resources>

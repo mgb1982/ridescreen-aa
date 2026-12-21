@@ -12,7 +12,7 @@ internal object HeartRateStore {
     fun receive(ctx: Context, payload: String) {
         val p = payload.split(';')
         val bpm = p.getOrNull(0)?.toIntOrNull()?.takeIf { it in 30..240 } ?: return
-        val at = p.getOrNull(1)?.toLongOrNull() ?: System.currentTimeMillis()
+        val at = System.currentTimeMillis()   // this phone's clock: the watch's may be off by more than the 20 s allowed
         ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit().putInt("bpm", bpm).putLong("at", at).apply()
     }
     /** Last heart rate from the watch if it is under 20 s old, else null. */

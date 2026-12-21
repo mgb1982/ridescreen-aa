@@ -1067,19 +1067,19 @@ class GpxActivity : AppCompatActivity() {
             setTextColor(ContextCompat.getColor(this@GpxActivity, R.color.text_secondary))
         })
         val near = lastKnown()
-        val offline = OfflinePoiIndex.search(this, q, near?.first, near?.second)
+        // Reading the downloaded areas takes seconds on a big one: only if the servers fail, and never on this thread.
+        fun offline(orElse: () -> Unit) = Thread({
+            val found = try { OfflinePoiIndex.search(this, q, near?.first, near?.second) } catch (_: Exception) { emptyList() }
+            runOnUiThread { if (found.isNotEmpty()) showResults(found) else orElse() }
+        }, "offline-search").start()
         // Prefer online location-biased results (Photon) so "Plo"/"Cons" surface major cities.
         NominatimSearch.searchAsync(
             q, near?.first, near?.second,
             onResult = { list -> runOnUiThread {
-                showResults(if (list.isNotEmpty()) list else offline)
+                if (list.isNotEmpty()) showResults(list) else offline { showResults(list) }
             } },
             onError = { err -> runOnUiThread {
-                if (offline.isNotEmpty()) {
-                    showResults(offline)
-                } else {
-                    showSearchError(err) { runSearch() }
-                }
+                offline { showSearchError(err) { runSearch() } }
             } },
         )
     }
@@ -1104,19 +1104,16 @@ class GpxActivity : AppCompatActivity() {
                     .filter { it.isNotBlank() }.joinToString(" · ")
                 p.copy(category = chip.label, subtitle = sub)
             }.sortedBy { OverpassClient.approxMetres(near.first, near.second, it.lat, it.lon) }
-        val offline = OfflinePoiIndex.nearbyCategory(
-            this, chip.label, near.first, near.second,
-        )
-        if (offline.isNotEmpty()) {
-            showResults(withDistance(offline))
-            return
-        }
-        // Real "around me" tag search (nearest first), not a text search for the word.
-        OverpassClient.nearbyByTagAsync(
-            chip.query, near.first, near.second,
-            onResult = { list -> runOnUiThread { showResults(withDistance(list)) } },
-            onError = { err -> runOnUiThread { showSearchError(err) { runPoi(chip) } } },
-        )
+        Thread({
+            val offline = try { OfflinePoiIndex.nearbyCategory(this, chip.label, near.first, near.second) } catch (_: Exception) { emptyList() }
+            if (offline.isNotEmpty()) { runOnUiThread { showResults(withDistance(offline)) }; return@Thread }
+            // Real "around me" tag search (nearest first), not a text search for the word.
+            OverpassClient.nearbyByTagAsync(
+                chip.query, near.first, near.second,
+                onResult = { list -> runOnUiThread { showResults(withDistance(list)) } },
+                onError = { err -> runOnUiThread { showSearchError(err) { runPoi(chip) } } },
+            )
+        }, "offline-poi").start()
     }
 
     private fun showResults(list: List<MapPlace>) {

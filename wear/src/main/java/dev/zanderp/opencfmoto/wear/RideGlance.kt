@@ -40,6 +40,8 @@ object RideGlance {
 
     fun save(ctx: Context, json: String) {
         val o = try { JSONObject(json) } catch (_: Exception) { return }
+        Units.load(ctx)
+        Units.take(ctx, o)
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         // The phone remembers the last finished ride's numbers ("last"): keep them for the summary card.
         o.optJSONObject("last")?.let { l ->
@@ -69,15 +71,38 @@ object RideGlance {
         refresh(ctx)
     }
 
+    /** The ride just saved on the phone, with its record or trophy if there is one (buzzes once for it). */
+    fun saveSummary(ctx: Context, json: String) {
+        val o = try { JSONObject(json) } catch (_: Exception) { return }
+        val km = o.optDouble("km", 0.0)
+        if (km <= 0.0) return
+        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val head = o.optString("head")
+        val same = p.getString("lr_id", "") == o.optString("id")
+        val e = p.edit().putString("lr_id", o.optString("id"))
+            .putFloat("lr_dist", (km * 1000.0).toFloat()).putLong("lr_mov", o.optLong("min") * 60_000L)
+            .putFloat("lr_avg", o.optDouble("avg", 0.0).toFloat()).putFloat("lr_max", o.optDouble("max", 0.0).toFloat())
+        if (!same) e.putLong("lr_end", System.currentTimeMillis()).remove("lr_head")
+        if (head.isNotBlank()) e.putString("lr_head", head.take(60))
+        e.apply()
+        if (head.isNotBlank() && !(same && p.getString("lr_buzzed", "") == o.optString("id"))) {
+            p.edit().putString("lr_buzzed", o.optString("id")).apply()
+            PhoneLink.buzz(ctx, longArrayOf(0, 90, 90, 90, 90, 260))
+        }
+        refresh(ctx)
+    }
+
     /** The last finished ride, for the summary card on the main page. */
-    data class LastRide(val distanceM: Double, val movingMs: Long, val avgKmh: Double, val maxKmh: Double, val endMs: Long)
+    data class LastRide(
+        val distanceM: Double, val movingMs: Long, val avgKmh: Double, val maxKmh: Double, val endMs: Long, val headline: String? = null,
+    )
 
     fun lastRide(ctx: Context): LastRide? {
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val end = p.getLong("lr_end", 0)
         val dist = p.getFloat("lr_dist", 0f).toDouble()
         if (end <= 0L || dist <= 0.0) return null
-        return LastRide(dist, p.getLong("lr_mov", 0), p.getFloat("lr_avg", 0f).toDouble(), p.getFloat("lr_max", 0f).toDouble(), end)
+        return LastRide(dist, p.getLong("lr_mov", 0), p.getFloat("lr_avg", 0f).toDouble(), p.getFloat("lr_max", 0f).toDouble(), end, p.getString("lr_head", null))
     }
 
     fun load(ctx: Context): State? {
@@ -102,7 +127,7 @@ object RideGlance {
         }
     }
 
-    fun km(m: Double): String = String.format(Locale.getDefault(), if (m < 100_000) "%.1f" else "%.0f", m / 1000.0)
+    fun km(m: Double): String = String.format(Locale.getDefault(), if (Units.dist(m) < 100) "%.1f" else "%.0f", Units.dist(m))
 
     fun duration(ms: Long): String {
         val s = ms / 1000
@@ -141,13 +166,14 @@ class RideTileService : TileService() {
         }
 
     private fun layout(): LayoutElementBuilders.LayoutElement {
+        Units.load(this)
         val s = RideGlance.load(this)
         val parked = PhoneLink.parked(this)
         val (head, big, sub) = when {
             s != null && s.riding -> Triple(
                 getString(R.string.tile_riding),
-                "${RideGlance.km(s.distanceM)} km",
-                "${RideGlance.duration(s.movingMs)} · ${getString(R.string.pill_avg, s.avgKmh.toInt())}",
+                Units.long(s.distanceM),
+                "${RideGlance.duration(s.movingMs)} · ${getString(R.string.pill_avg, Units.speed(s.avgKmh))}",
             )
             parked != null -> Triple(
                 getString(R.string.tile_parked),
@@ -158,8 +184,8 @@ class RideTileService : TileService() {
             )
             s != null -> Triple(
                 getString(R.string.tile_last_ride),
-                "${RideGlance.km(s.distanceM)} km",
-                "${RideGlance.duration(s.movingMs)} · ${getString(R.string.pill_avg, s.avgKmh.toInt())}",
+                Units.long(s.distanceM),
+                "${RideGlance.duration(s.movingMs)} · ${getString(R.string.pill_avg, Units.speed(s.avgKmh))}",
             )
             else -> Triple("RideScreen AA", "—", getString(R.string.tile_no_data))
         }
@@ -229,12 +255,13 @@ class RideComplicationService : ComplicationDataSourceService() {
 
     private fun build(type: ComplicationType, s: RideGlance.State?): ComplicationData? {
         if (type != ComplicationType.SHORT_TEXT) return null
+        Units.load(this)
         val value = s?.let { RideGlance.km(it.distanceM) } ?: "--"
         return ShortTextComplicationData.Builder(
             PlainComplicationText.Builder(value).build(),
             PlainComplicationText.Builder(getString(R.string.complication_desc)).build(),
         )
-            .setTitle(PlainComplicationText.Builder(Units.km()).build())
+            .setTitle(PlainComplicationText.Builder(Units.unit()).build())
             .setTapAction(RideGlance.openApp(this))
             .build()
     }

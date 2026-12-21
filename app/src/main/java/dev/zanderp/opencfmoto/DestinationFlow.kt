@@ -99,8 +99,9 @@ object DestinationFlow {
                     if (best != null) {
                         val place = best.name.ifBlank { dest }
                         LogBus.log("[search] AA: resolved")
-                        if (!NavLauncher.navigate(activity, place, LogBus::log)) {
-                            NavLauncher.navigateLatLon(activity, best.lat, best.lon, place, LogBus::log)
+                        // By its coordinates: the name alone ("Calle Mayor 3") took Maps or Waze to another town.
+                        if (!NavLauncher.navigateLatLon(activity, best.lat, best.lon, place, LogBus::log)) {
+                            NavLauncher.navigate(activity, dest, LogBus::log)
                         }
                     } else {
                         LogBus.log("[search] AA: no geocode hit — free-text navigate")

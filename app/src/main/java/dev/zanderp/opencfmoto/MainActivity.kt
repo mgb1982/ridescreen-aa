@@ -1426,13 +1426,17 @@ class MainActivity : AppCompatActivity() {
         val km = savedTodayKm + (live?.distanceMeters ?: 0.0) / 1000.0
         val max = maxOf(savedTodayMax, ((live?.maxSpeedMs ?: 0f) * 3.6f).toInt())
         val loc = java.util.Locale.getDefault()
-        findViewById<TextView?>(R.id.stat_km)?.text = String.format(loc, "%.1f", km)
-        findViewById<TextView?>(R.id.stat_max)?.text = if (max > 0) max.toString() else "--"
+        val imperial = Fmt.imperial(this)
+        findViewById<TextView?>(R.id.stat_km)?.text = String.format(loc, "%.1f", FmtCore.distanceValue(km * 1000.0, imperial))
+        findViewById<TextView?>(R.id.stat_km_label)?.text = FmtCore.relabel(getString(R.string.stat_km_today), imperial)
+        findViewById<TextView?>(R.id.stat_max)?.text = if (max > 0) FmtCore.speedValue(max.toDouble(), imperial).toString() else "--"
+        findViewById<TextView?>(R.id.stat_max_label)?.text = FmtCore.relabel(getString(R.string.stat_max_today), imperial)
+        findViewById<TextView?>(R.id.stat_speed_unit)?.text = FmtCore.speedUnit(imperial)
         // v2.3: while projecting, the current speed takes the place of today's top speed.
         val streaming = ConnectionState.phase == Phase.STREAMING
         findViewById<View?>(R.id.stat_speed_box)?.visibility = if (streaming) View.VISIBLE else View.GONE
         findViewById<View?>(R.id.stat_max_box)?.visibility = if (streaming) View.GONE else View.VISIBLE
-        if (streaming) findViewById<TextView?>(R.id.stat_speed)?.text = live?.speedKmh?.toString() ?: "--"
+        if (streaming) findViewById<TextView?>(R.id.stat_speed)?.text = live?.speedKmh?.let { FmtCore.speedValue(it.toDouble(), imperial).toString() } ?: "--"
         renderQuickRow()
         findViewById<TextView?>(R.id.stat_clock)?.text =
             java.text.SimpleDateFormat("HH:mm", loc).format(java.util.Date())
@@ -2019,7 +2023,7 @@ class MainActivity : AppCompatActivity() {
             }
             box.setOnLongClickListener { LiveShare.shareLink(this); true }
         } else {
-            setTileSub(R.id.btn_live, null)
+            setTileSub(R.id.btn_live, if (LiveShare.endPending(this)) getString(R.string.live_end_pending) else null)
             box.setOnClickListener { LiveShare.begin(this) }
             box.setOnLongClickListener(null)
         }
@@ -2037,7 +2041,7 @@ class MainActivity : AppCompatActivity() {
         )
         val dist = Parking.distanceFromHere(this, spot)
         findViewById<TextView>(R.id.parked_title).text =
-            if (dist != null) getString(R.string.home_parked_title_dist, Parking.distanceText(dist)) else getString(R.string.home_parked_title)
+            if (dist != null) getString(R.string.home_parked_title_dist, Parking.distanceText(this, dist)) else getString(R.string.home_parked_title)
         findViewById<TextView>(R.id.parked_sub).text = getString(R.string.home_parked_sub, ago)
         val hasPhoto = Parking.hasPhoto(this)
         val thumb = findViewById<android.widget.ImageView>(R.id.parked_thumb)

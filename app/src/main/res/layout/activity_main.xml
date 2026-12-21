@@ -314,6 +314,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:id="@+id/stat_speed_unit"
                                 android:layout_marginStart="6dp"
                                 android:text="km/h"
                                 android:textColor="?android:attr/textColorSecondary"
@@ -338,6 +339,7 @@
 
                         <TextView
                             style="@style/HeroStatLabel"
+                            android:id="@+id/stat_km_label"
                             android:text="@string/stat_km_today" />
                     </LinearLayout>
 
@@ -355,6 +357,7 @@
 
                         <TextView
                             style="@style/HeroStatLabel"
+                            android:id="@+id/stat_max_label"
                             android:text="@string/stat_max_today" />
                     </LinearLayout>
 

@@ -401,6 +401,10 @@ class AaCompositor(private val log: (String) -> Unit) {
                 )
                 previewW = w; previewH = h
                 computePreviewRect()
+                // Never wait for the phone's screen: a swap that blocks here (screen busy or going off) also held
+                // back the bike's picture, which is drawn on this same thread.
+                EGL14.eglMakeCurrent(eglDisplay, previewSurface, previewSurface, eglContext)
+                EGL14.eglSwapInterval(eglDisplay, 0)
                 log("[COMPOSITOR] preview attached ${w}x$h → draw rect=${ppW}x$ppH @($ppX,$ppY)")
                 if (hasContent) drawFrame()
             } catch (e: Exception) {
@@ -422,7 +426,7 @@ class AaCompositor(private val log: (String) -> Unit) {
      *  caller (surfaceDestroyed) can safely let Android release the underlying Surface afterwards. */
     fun clearPreview() {
         val latch = java.util.concurrent.CountDownLatch(1)
-        handler.post {
+        val posted = handler.post {
             try {
                 if (previewSurface != EGL14.EGL_NO_SURFACE) {
                     EGL14.eglMakeCurrent(eglDisplay, pbuffer, pbuffer, eglContext)
@@ -436,6 +440,7 @@ class AaCompositor(private val log: (String) -> Unit) {
                 latch.countDown()
             }
         }
+        if (!posted) return   // already released, and the preview with it
         try { latch.await(1, java.util.concurrent.TimeUnit.SECONDS) } catch (_: Exception) {}
     }
 

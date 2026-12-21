@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">İyiyim: haber ver</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s iyi olduğunu bildiriyor. Önceki uyarı (%2$s) için endişelenmeyin.</string>
+    <string name="crash_sms_age">%1$d dk önceki konum</string>
+    <string name="live_stop_pending">Bağlantı yok: internet gelir gelmez konumun bağlantıdan silinecek</string>
+    <string name="live_end_pending">İnternet gelince kapanacak</string>
+    <string name="live_need_location">Sürüşünü canlı paylaşmak için konuma izin ver</string>
+    <string name="backup_restoring">Yedek geri yükleniyor…</string>
+</resources>

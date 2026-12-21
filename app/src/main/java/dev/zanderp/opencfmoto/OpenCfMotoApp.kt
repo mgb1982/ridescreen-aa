@@ -11,6 +11,8 @@ import org.maplibre.android.MapLibre
 class OpenCfMotoApp : Application() {
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
+        // Before anything reads a setting: a backup being restored goes in here.
+        try { FullBackup.applyPending(java.io.File(base.applicationInfo.dataDir)) } catch (_: Throwable) {}
         try { EarlyCrash.install(base) } catch (_: Throwable) {}
     }
 
@@ -32,6 +34,7 @@ class OpenCfMotoApp : Application() {
         AppVisibility.init(this)
         // Throwable: a failure while loading the group classes is an Error, and it must never keep the app from opening.
         try { GroupRide.init(this) } catch (e: Throwable) { LogBus.log("[GROUP] init failed: $e") }
+        try { LiveShare.restore(this) } catch (e: Throwable) { LogBus.log("[LIVE] restore failed: $e") }
         CrashGuard.hydrateLogBus(this)
         TriggerTrace.init(this)
         DiskLog.init(this)

@@ -201,7 +201,11 @@ class EasyConnProber(
         dumpEnvironment(network)
 
         val myIp = bindIpOverride ?: pickBikeInterfaceIp(network)
-        if (myIp == null) { log("could not resolve our IPv4 on the bike network; aborting"); return }
+        if (myIp == null) {
+            log("could not resolve our IPv4 on the bike network; aborting")
+            ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_bike_wifi_not_found))
+            return
+        }
         val bikeIp = gatewayOverride ?: resolveGateway(network)
         if (bikeIp == null) {
             log(
@@ -209,6 +213,7 @@ class EasyConnProber(
                     (if (network != null) " — if Wi‑Fi is up, open MotoPlay / show the pairing QR on the dash"
                     else ""),
             )
+            ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_easyconn_offline))
             return
         }
         this.myIp = myIp
@@ -506,6 +511,7 @@ class EasyConnProber(
                 log("!! probe never reached the bike; an internet VPN is also active " +
                     "(${BikeWifi.vpnNetworksSummary(context)}). If this keeps happening, turn the VPN " +
                     "off or allow LAN — not treating as hard VPN error (bind still works).")
+                ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_easyconn_offline))
             } else {
                 log(
                     "!! bike link is up (Wi‑Fi or Wi‑Fi Direct) but EasyConn never answered (NSD empty, :$BIKE_PROBE_PORT " +
@@ -790,11 +796,11 @@ class EasyConnProber(
             return
         }
         reprobing = true
-        if (controlOnlySessions == 0) ConnectionState.set(Phase.RECONNECTING, "attempt ${reconnectAttempts + 1}")
         thread(name = "ec-reprobe", isDaemon = true) {
             try {
-                while (running && liveConns.get() == 0 && reconnectAttempts < MAX_RECONNECT_ATTEMPTS) {
+                while (ReprobePolicy.goOn(running, liveConns.get(), yunmo != null, reconnectAttempts, MAX_RECONNECT_ATTEMPTS)) {
                     reconnectAttempts++
+                    if (controlOnlySessions == 0) ConnectionState.set(Phase.RECONNECTING, "attempt $reconnectAttempts")
                     // Faster early retries (1s, 1.5s, 2s…) then cap — don't burn the budget on long waits.
                     val backoff = minOf(500L + 500L * reconnectAttempts, 4_000L)
                     log("[reconnect] link lost — re-probing (attempt $reconnectAttempts/$MAX_RECONNECT_ATTEMPTS) in ${backoff}ms")
@@ -813,10 +819,15 @@ class EasyConnProber(
                         if (ep != null) probeTarget(ep.host, ep.port, mi, network, attempts = 2)
                     }
                     if (!probed && running && liveConns.get() == 0) {
-                        tryYunmoFallback(bi, network)
+                        // Linked over Yunmo: it has no sockets in liveConns, and another lap would cut the picture.
+                        if (tryYunmoFallback(bi, network)) return@thread
                     }
                     // Give the dash a moment to connect back before deciding to try again.
                     try { Thread.sleep(2500) } catch (_: InterruptedException) { return@thread }
+                }
+                if (ReprobePolicy.gaveUp(running, liveConns.get(), yunmo != null, reconnectAttempts, MAX_RECONNECT_ATTEMPTS)) {
+                    log("[reconnect] gave up after $reconnectAttempts attempts — tap Connect to retry")
+                    ConnectionState.set(Phase.ERROR, "lost bike link")
                 }
             } finally {
                 reprobing = false

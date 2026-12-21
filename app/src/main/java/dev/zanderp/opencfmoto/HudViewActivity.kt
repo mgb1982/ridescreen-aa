@@ -61,7 +61,8 @@ class HudViewActivity : AppCompatActivity() {
     private var downY = 0f
     private var dashMoved = false
     private val lastSrc = HashMap<Int, Pair<Int, Int>>()
-    private var attached = false
+    /** The pipeline that draws on [surface]. Android Auto can start, or be rebuilt, with this screen already open. */
+    private var attachedPipe: VideoPipeline? = null
     private var noSessionToastAt = 0L
     private var fullscreen = false
     private var gpxPreview = false
@@ -210,24 +211,13 @@ class HudViewActivity : AppCompatActivity() {
         surface.holder.addCallback(object : SurfaceHolder.Callback {
             override fun surfaceCreated(holder: SurfaceHolder) {}
             override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-                if (gpxPreview) return
-                val pipe = AaVideoBridge.pipeline
-                if (pipe == null) {
-                    LogBus.log("[HUD] no AA pipeline — preview will show once Android Auto is live")
-                    return
-                }
-                if (!attached) {
-                    pipe.setPreviewSurface(holder.surface, width, height)
-                    attached = true
-                    LogBus.log("[HUD] preview surface attached ${width}x$height")
-                } else {
-                    pipe.updatePreviewSize(width, height)
-                }
+                if (attachedPipe != null && attachedPipe === AaVideoBridge.pipeline) attachedPipe?.updatePreviewSize(width, height)
+                else attachPreview()
             }
             override fun surfaceDestroyed(holder: SurfaceHolder) {
-                if (attached) {
-                    AaVideoBridge.pipeline?.clearPreviewSurface()
-                    attached = false
+                if (attachedPipe != null) {
+                    attachedPipe?.clearPreviewSurface()
+                    attachedPipe = null
                     LogBus.log("[HUD] preview surface detached")
                 }
             }
@@ -280,7 +270,10 @@ class HudViewActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        shownLive = AaVideoBridge.pipeline != null
         refreshMode(forceReload = false)
+        surface.removeCallbacks(previewWatch)
+        surface.post(previewWatch)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -352,6 +345,7 @@ class HudViewActivity : AppCompatActivity() {
     }
 
     override fun onPause() {
+        surface.removeCallbacks(previewWatch)
         stopDashMirror()
         if (isFinishing) stopGpxPreview()
         super.onPause()
@@ -398,6 +392,32 @@ class HudViewActivity : AppCompatActivity() {
             controlsPanel.visibility = if (fullscreen) View.GONE else View.VISIBLE
             titleView.setText(R.string.cuadro_title)
             syncModeSelector()
+        }
+    }
+
+    /** Puts the phone preview on the pipeline that is live now, letting go of the one before. */
+    private fun attachPreview() {
+        if (gpxPreview) return
+        val pipe = AaVideoBridge.pipeline
+        if (pipe === attachedPipe) return
+        attachedPipe?.clearPreviewSurface()
+        attachedPipe = null
+        val s = surface.holder.surface
+        val frame = surface.holder.surfaceFrame
+        if (pipe == null || s == null || !s.isValid || frame.width() <= 0) return
+        pipe.setPreviewSurface(s, frame.width(), frame.height()) ?: return   // no compositor yet: next second
+        attachedPipe = pipe
+        LogBus.log("[HUD] preview surface attached ${frame.width()}x${frame.height()}")
+    }
+
+    /** While the screen is open: Android Auto starting, stopping or being rebuilt reaches the preview by itself. */
+    private var shownLive = false
+    private val previewWatch = object : Runnable {
+        override fun run() {
+            val live = AaVideoBridge.pipeline != null
+            if (live != shownLive) { shownLive = live; refreshMode(forceReload = false) }
+            attachPreview()
+            surface.postDelayed(this, 1000)
         }
     }
 

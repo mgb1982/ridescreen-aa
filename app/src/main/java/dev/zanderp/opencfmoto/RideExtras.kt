@@ -180,8 +180,7 @@ object Parking {
         return out[0].toInt()
     }
 
-    fun distanceText(meters: Int): String =
-        if (meters < 1000) "$meters m" else String.format(Locale.getDefault(), "%.1f km", meters / 1000.0)
+    fun distanceText(ctx: Context, meters: Int): String = FmtCore.short(meters, Fmt.imperial(ctx), Locale.getDefault())
 
     /** Google Maps (or any maps app) walking directions to the bike. */
     fun walkIntent(spot: Spot): Intent = Intent(

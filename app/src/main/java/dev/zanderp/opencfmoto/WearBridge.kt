@@ -55,6 +55,10 @@ object WearBridge {
     const val PATH_SUMMARY = "/ocm/summary"
     /** 3.2 · Watch → phone: a quick message for the group (fuel / wait / stop / ok / help). */
     const val PATH_MSG = "/ocm/msg"
+    /** 3.2 · Phone → watch, what became of it: "<kind>;<answer>" (see GroupRideLogic.quickAnswer). */
+    const val PATH_MSG_RES = "/ocm/msgres"
+    /** A spot is marked only with a position this recent: at 100 km/h, 15 s were 400 m. */
+    private const val MARK_FIX_MS = 10_000L
     private const val TILE_EVERY_MS = 60_000L
     @Volatile private var lastTileAt = 0L
     @Volatile private var husAttemptAt = 0L
@@ -158,13 +162,20 @@ object WearBridge {
             WearTrips.PATH_TRIPMAP -> WearTrips.sendMap(ctx.applicationContext, text, event.sourceNodeId)
             WearLock.PATH_LOCK -> WearLock.handle(ctx.applicationContext, event.sourceNodeId, text)
             PATH_MARK -> markSpot(ctx.applicationContext, event.sourceNodeId)
-            PATH_MSG -> main.post { GroupRide.sendMsg(text) }
+            PATH_MSG -> main.post {
+                GroupRide.sendMsg(text) { answer ->
+                    try {
+                        Wearable.getMessageClient(ctx.applicationContext)
+                            .sendMessage(event.sourceNodeId, PATH_MSG_RES, "$text;$answer".toByteArray(Charsets.UTF_8))
+                    } catch (_: Exception) {}
+                }
+            }
         }
     }
 
     /** 3.2 · The watch marks a spot: the phone keeps its own fresh position (the watch's GPS stays off). */
     private fun markSpot(ctx: Context, node: String) {
-        val loc = TripRecorder.lastSeen?.takeIf { System.currentTimeMillis() - it.time < 15_000L }
+        val loc = TripRecorder.lastSeen?.takeIf { System.currentTimeMillis() - it.time <= MARK_FIX_MS }
         val res = if (loc == null) "nofix" else try {
             SpotMarks.add(ctx, SpotMarks.Mark(System.currentTimeMillis(), loc.latitude, loc.longitude))
             LogBus.log("[WEAR] spot marked")
@@ -229,6 +240,7 @@ object WearBridge {
         val o = JSONObject()
         o.put("phase", ConnectionState.phase.name)
         o.put("session", sessionActive)
+        o.put("imp", Fmt.imperial(ctx))
         o.put("rec", s?.recording == true)
         o.put("fix", s?.hasFix == true)
         o.put("spd", s?.speedKmh ?: 0)

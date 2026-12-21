@@ -42,5 +42,17 @@ internal object FmtCore {
     fun speed(kmh: Double, imperial: Boolean): String =
         "${speedValue(kmh, imperial)} ${speedUnit(imperial)}"
 
+    /** "850 m", "1,2 km"; "300 ft", "0.8 mi". */
+    fun short(meters: Int, imperial: Boolean, locale: Locale): String = when {
+        !imperial -> if (meters < 1000) "$meters m" else decimal(meters / 1000.0, 1, locale) + " " + distanceUnit(false, locale.language)
+        meters < 161 -> "${(meters * 3.28084 / 10).roundToInt() * 10} ft"
+        else -> decimal(meters / METERS_PER_MILE, 1, locale) + " mi"
+    }
+
+    /** A translated label with its unit inside ("km today", "max km/h", "maks. km/sa", "км/ч") for a rider on miles. */
+    fun relabel(text: String, imperial: Boolean): String =
+        if (!imperial) text
+        else text.replace(Regex("км/ч|км/год|km/h|km/sa|km/u"), "mph").replace(Regex("(?<!\\p{L})(km|км|χλμ)(?!\\p{L})"), "mi")
+
     fun rpm(n: Int, locale: Locale): String = grouped(n, locale) + " rpm"
 }

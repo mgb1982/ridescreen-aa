@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">다시 탭하면 전송</string>
+    <string name="msg_sending">전송 중…</string>
+    <string name="msg_sent">전송됨</string>
+    <string name="msg_wait">%1$d초 기다리세요</string>
+    <string name="msg_offline">휴대폰에 인터넷 없음</string>
+    <string name="msg_nofix">GPS 없음</string>
+    <string name="msg_nogroup">그룹에 없음</string>
+    <string name="msg_failed">전송 안 됨</string>
+    <string name="msg_unconfirmed">확인되지 않음</string>
+    <string name="mark_spot">이 위치 표시</string>
+    <string name="mark_ok">위치 저장됨</string>
+</resources>

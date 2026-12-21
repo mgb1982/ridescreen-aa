@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">Jsem v pořádku: dát vědět</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s hlásí, že je v pořádku. Předchozího upozornění (%2$s) se není třeba obávat.</string>
+    <string name="crash_sms_age">poloha před %1$d min</string>
+    <string name="live_stop_pending">Bez připojení: tvoje poloha se z odkazu smaže, jakmile bude internet</string>
+    <string name="live_end_pending">Skončí, jakmile bude internet</string>
+    <string name="live_need_location">Povol polohu, abys mohl sdílet jízdu živě</string>
+    <string name="backup_restoring">Obnovuje se záloha…</string>
+</resources>

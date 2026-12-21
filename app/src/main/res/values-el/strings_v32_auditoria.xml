@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">Είμαι καλά: ειδοποίηση</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s λέει ότι είναι καλά. Μην ανησυχείτε για την προηγούμενη ειδοποίηση (%2$s).</string>
+    <string name="crash_sms_age">θέση πριν από %1$d λεπτά</string>
+    <string name="live_stop_pending">Χωρίς σύνδεση: η θέση σου θα διαγραφεί από τον σύνδεσμο μόλις υπάρξει ίντερνετ</string>
+    <string name="live_end_pending">Θα κλείσει μόλις υπάρξει ίντερνετ</string>
+    <string name="live_need_location">Επίτρεψε την τοποθεσία για να μοιραστείς τη διαδρομή ζωντανά</string>
+    <string name="backup_restoring">Επαναφορά αντιγράφου…</string>
+</resources>

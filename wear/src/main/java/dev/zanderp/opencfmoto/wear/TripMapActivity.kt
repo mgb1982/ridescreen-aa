@@ -348,7 +348,7 @@ class TripMapActivity : ComponentActivity(), DataClient.OnDataChangedListener,
                 .putExtra(
                     EXTRA_LABEL,
                     "${t.timeRange()} · ${t.kmText()}\n" +
-                        ctx.getString(R.string.trip_line, t.movingText(), t.avgKmh, t.maxKmh),
+                        ctx.getString(R.string.trip_line, t.movingText(), Units.speed(t.avgKmh.toDouble()), Units.speed(t.maxKmh.toDouble())),
                 )
     }
 }

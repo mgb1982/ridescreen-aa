@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">Πάτα ξανά για αποστολή</string>
+    <string name="msg_sending">Αποστολή…</string>
+    <string name="msg_sent">Στάλθηκε</string>
+    <string name="msg_wait">Περίμενε %1$d δ.</string>
+    <string name="msg_offline">Το κινητό δεν έχει ίντερνετ</string>
+    <string name="msg_nofix">Χωρίς GPS</string>
+    <string name="msg_nogroup">Δεν είσαι σε ομάδα</string>
+    <string name="msg_failed">Δεν στάλθηκε</string>
+    <string name="msg_unconfirmed">Δεν επιβεβαιώθηκε</string>
+    <string name="mark_spot">Σημείωσε το μέρος</string>
+    <string name="mark_ok">Το μέρος αποθηκεύτηκε</string>
+</resources>

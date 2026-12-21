@@ -486,7 +486,7 @@ internal object DashPackRenderer {
 
     private fun ticks(ctx: Context, c: Canvas, l: DashPack.Layer.Ticks) {
         val max = (if (l.scale == DashPack.Scale.SPEED) speedMax else rpmMax) / l.div
-        val step = if (l.every > 0) l.every else DashPack.labelStep(max)
+        val step = DashPack.tickStep(max, l.every)
         val n = (max / step + 1e-6).toInt()
         fun angle(v: Double) = Math.toRadians((l.start + l.sweep * (v / max)).toDouble())
         fun mark(m: DashPack.Layer.Mark, v: Double) {

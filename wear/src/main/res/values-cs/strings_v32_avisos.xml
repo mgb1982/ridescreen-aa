@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">Klepni znovu pro odeslání</string>
+    <string name="msg_sending">Odesílání…</string>
+    <string name="msg_sent">Odesláno</string>
+    <string name="msg_wait">Počkej %1$d s</string>
+    <string name="msg_offline">Telefon nemá internet</string>
+    <string name="msg_nofix">Bez GPS</string>
+    <string name="msg_nogroup">Nejsi ve skupině</string>
+    <string name="msg_failed">Neodesláno</string>
+    <string name="msg_unconfirmed">Nepotvrzeno</string>
+    <string name="mark_spot">Označit místo</string>
+    <string name="mark_ok">Místo uloženo</string>
+</resources>

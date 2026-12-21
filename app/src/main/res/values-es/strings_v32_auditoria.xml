@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">Estoy bien: avisar</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s dice que está bien. No hay que preocuparse por el aviso anterior (%2$s).</string>
+    <string name="crash_sms_age">posición de hace %1$d min</string>
+    <string name="live_stop_pending">Sin conexión: tu posición se borrará del enlace en cuanto haya internet</string>
+    <string name="live_end_pending">Se cerrará cuando haya internet</string>
+    <string name="live_need_location">Permite la ubicación para compartir tu ruta en vivo</string>
+    <string name="backup_restoring">Restaurando la copia…</string>
+</resources>

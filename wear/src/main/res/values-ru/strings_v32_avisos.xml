@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">Нажми ещё раз для отправки</string>
+    <string name="msg_sending">Отправка…</string>
+    <string name="msg_sent">Отправлено</string>
+    <string name="msg_wait">Подожди %1$d с</string>
+    <string name="msg_offline">На телефоне нет интернета</string>
+    <string name="msg_nofix">Нет GPS</string>
+    <string name="msg_nogroup">Ты не в группе</string>
+    <string name="msg_failed">Не отправлено</string>
+    <string name="msg_unconfirmed">Не подтверждено</string>
+    <string name="mark_spot">Отметить место</string>
+    <string name="mark_ok">Место сохранено</string>
+</resources>

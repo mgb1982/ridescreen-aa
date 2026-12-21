@@ -78,9 +78,15 @@ class SetupActivity : AppCompatActivity() {
             .setMessage(getString(R.string.backup_restore_message, made, manifest.optString("appVersion")))
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.backup_restore_confirm) { _, _ ->
-                val result = try { FullBackup.restore(this, uri) } catch (e: Exception) { FullBackup.Result(false, "Restore failed: ${e.message}") }
-                Toast.makeText(this, result.message, Toast.LENGTH_LONG).show()
-                if (result.ok) window.decorView.postDelayed({ FullBackup.restart(this) }, 1_500)
+                val wait = AlertDialog.Builder(this).setMessage(R.string.backup_restoring).setCancelable(false).show()
+                Thread {
+                    val result = try { FullBackup.restore(this, uri) } catch (e: Exception) { FullBackup.Result(false, "Restore failed: ${e.message}") }
+                    runOnUiThread {
+                        if (!isDestroyed) runCatching { wait.dismiss() }
+                        Toast.makeText(this, result.message, Toast.LENGTH_LONG).show()
+                        if (result.ok) window.decorView.postDelayed({ FullBackup.restart(this) }, 1_500)
+                    }
+                }.start()
             }
             .show()
     }

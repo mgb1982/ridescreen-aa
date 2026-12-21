@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">Sunt bine: anunță</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s spune că este bine. Nu vă faceți griji pentru alerta anterioară (%2$s).</string>
+    <string name="crash_sms_age">poziție de acum %1$d min</string>
+    <string name="live_stop_pending">Fără conexiune: poziția ta va fi ștearsă din link imediat ce există internet</string>
+    <string name="live_end_pending">Se încheie când există internet</string>
+    <string name="live_need_location">Permite locația ca să îți distribui traseul în direct</string>
+    <string name="backup_restoring">Se restaurează copia…</string>
+</resources>

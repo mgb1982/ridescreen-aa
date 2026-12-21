@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">Jól vagyok: értesítés</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s jelzi, hogy jól van. Az előző riasztás (%2$s) miatt nem kell aggódni.</string>
+    <string name="crash_sms_age">%1$d perccel ezelőtti helyzet</string>
+    <string name="live_stop_pending">Nincs kapcsolat: a helyzeted törlődik a linkről, amint lesz internet</string>
+    <string name="live_end_pending">Befejeződik, amint lesz internet</string>
+    <string name="live_need_location">Engedélyezd a helyadatokat az út élő megosztásához</string>
+    <string name="backup_restoring">Mentés visszaállítása…</string>
+</resources>

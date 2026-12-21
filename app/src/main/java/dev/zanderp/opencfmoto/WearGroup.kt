@@ -15,7 +15,7 @@ object WearGroup {
     fun put(o: JSONObject, nowMs: Long = System.currentTimeMillis()) {
         val d = GroupRide.dashData() ?: return
         val names = GroupRide.members.associate { it.id to it.name }
-        o.put("grp", WearGroupRules.json(d, GroupRide.msgs, names, GroupRide.you, nowMs))
+        o.put("grp", WearGroupRules.json(d, GroupRide.msgs, names, GroupRide.you, nowMs + GroupRide.skewMs))
     }
 }
 

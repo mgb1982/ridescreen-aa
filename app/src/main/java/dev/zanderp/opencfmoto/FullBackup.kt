@@ -85,38 +85,78 @@ object FullBackup {
     } catch (e: Exception) { null to "Can't read the backup: ${e.message}" }
 
     /**
-     * Replaces the app's settings, files and databases with the backup's, then the caller restarts
-     * the process right away (in-memory preferences would otherwise write old values back).
+     * Unpacks the whole backup aside; nothing of the app changes yet, so a broken or cut zip leaves it as it was.
+     * The caller restarts the app, and [applyPending] puts everything in place before any setting is read.
+     * Off the main thread.
      */
     fun restore(ctx: Context, uri: Uri): Result {
         val data = File(ctx.applicationInfo.dataDir).canonicalFile
         val (manifest, error) = inspect(ctx, uri)
         if (manifest == null) return Result(false, error ?: "Not a backup")
+        val files = ctx.contentResolver.openInputStream(uri).use { input ->
+            stage(input ?: return Result(false, "Can't open the file"), data)
+        }
+        LogBus.log("[BACKUP] full backup ready to restore: $files files (from ${manifest.optString("appVersion")})")
+        return Result(true, "Restored $files files from the backup of ${manifest.optString("appVersion")}. The app restarts now.")
+    }
+
+    private const val STAGE = "restore_new"
+    private const val READY = "READY"
+
+    /** Unpacks the zip next to the app's data and marks it as complete. Throws, leaving nothing, if anything fails. */
+    internal fun stage(input: java.io.InputStream, data: File): Int {
+        val dir = File(data, STAGE)
+        dir.deleteRecursively()
         var files = 0
-        ctx.contentResolver.openInputStream(uri).use { input ->
-            ZipInputStream((input ?: return Result(false, "Can't open the file")).buffered()).use { zip ->
+        try {
+            ZipInputStream(input.buffered()).use { zip ->
                 var e = zip.nextEntry
                 while (e != null) {
                     val name = e.name
-                    val allowed = !e.isDirectory && ROOTS.any { name.startsWith("$it/") }
-                    if (allowed) {
-                        val target = File(data, name).canonicalFile
-                        // Never write outside the app's own data folder.
-                        if (target.path.startsWith(data.path + File.separator)) {
+                    if (!e.isDirectory && ROOTS.any { name.startsWith("$it/") }) {
+                        val target = File(dir, name).canonicalFile
+                        // Never write outside the folder.
+                        if (target.path.startsWith(dir.canonicalPath + File.separator)) {
                             target.parentFile?.mkdirs()
-                            val tmp = File(target.path + ".restoring")
-                            tmp.outputStream().use { zip.copyTo(it) }
-                            if (!tmp.renameTo(target)) { target.delete(); tmp.renameTo(target) }
+                            target.outputStream().use { zip.copyTo(it) }
                             files++
                         }
                     }
                     e = zip.nextEntry
                 }
             }
+            if (files == 0) throw java.io.IOException("empty backup")
+            File(dir, READY).writeText("1")
+        } catch (e: Exception) {
+            dir.deleteRecursively()
+            throw e
         }
-        LogBus.log("[BACKUP] full backup restored: $files files (from ${manifest.optString("appVersion")})")
-        return Result(true, "Restored $files files from the backup of ${manifest.optString("appVersion")}. The app restarts now.")
+        return files
     }
+
+    /**
+     * At the start of the app, before any setting is read: puts a complete unpacked backup in place, file by file.
+     * If the phone dies half way, the next start goes on with the files that are left.
+     */
+    fun applyPending(data: File) {
+        val dir = File(data, STAGE)
+        if (!dir.isDirectory) return
+        if (!File(dir, READY).exists()) { dir.deleteRecursively(); return }
+        for (root in ROOTS) File(dir, root).walkTopDown().filter { it.isFile }.toList().forEach { f ->
+            val target = File(data, f.relativeTo(dir).path)
+            target.parentFile?.mkdirs()
+            // The journal of the database being replaced must not be applied to the new one.
+            if (root == "databases" && SIDE.none { f.name.endsWith(it) }) {
+                for (x in SIDE) if (!File(f.path + x).exists()) File(target.path + x).delete()
+            }
+            if (root == "shared_prefs") File(target.path + ".bak").delete()
+            java.nio.file.Files.move(f.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+        File(dir, READY).delete()
+        dir.deleteRecursively()
+    }
+
+    private val SIDE = listOf("-wal", "-shm", "-journal")
 
     /** Restart cleanly so every screen and service reads the restored data. */
     fun restart(ctx: Context) {

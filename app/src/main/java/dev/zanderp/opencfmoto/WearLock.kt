@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 object WearLock {
     const val PATH_LOCK = "/ocm/lock"
     const val PATH_RESULT = "/ocm/lockres"
-    private const val WAKE_MS = 30_000L
+    private const val WAKE_MS = 45_000L
 
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "wear-lock").apply { isDaemon = true } }
     private val busy = AtomicBoolean(false)

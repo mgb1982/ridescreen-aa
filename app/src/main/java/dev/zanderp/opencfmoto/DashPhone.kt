@@ -99,6 +99,8 @@ internal object DashPhone {
         val now = SystemClock.elapsedRealtime()
         if (wxAt == 0L || now - wxAt >= WX_POLL_MS) {
             wxAt = now
+            // Asked again on the way (every 20 min at most): it used to be the temperature of the start.
+            try { DashCards.refreshWeather(ctx.applicationContext) } catch (_: Exception) {}
             wxTemp = try { DashCards.cachedTempC(ctx.applicationContext) } catch (_: Exception) { null }
         }
         return wxTemp?.toDouble()

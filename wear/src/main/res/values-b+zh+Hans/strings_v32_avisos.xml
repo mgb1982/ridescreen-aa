@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">再点一次发送</string>
+    <string name="msg_sending">发送中…</string>
+    <string name="msg_sent">已发送</string>
+    <string name="msg_wait">请等待 %1$d 秒</string>
+    <string name="msg_offline">手机没有网络</string>
+    <string name="msg_nofix">无 GPS</string>
+    <string name="msg_nogroup">不在车队中</string>
+    <string name="msg_failed">未发送</string>
+    <string name="msg_unconfirmed">未确认</string>
+    <string name="mark_spot">标记此处</string>
+    <string name="mark_ok">地点已保存</string>
+</resources>

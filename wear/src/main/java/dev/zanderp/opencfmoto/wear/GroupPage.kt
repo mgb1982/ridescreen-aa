@@ -91,6 +91,35 @@ fun groupFrom(o: org.json.JSONObject?): GroupView {
     )
 }
 
+/** A message still counts as news when it reaches the watch this old (in ambient the watch asks once a minute). */
+const val NEWS_S = 90
+
+/**
+ * The message to buzz for, or null: not seen, from someone else and recent. A message already there when the page
+ * first looks is news too if it is recent: the first one of every ride never buzzed.
+ */
+fun newsKind(g: GroupView, seen: Set<String>): String? =
+    g.alertIds.indices.firstOrNull { i ->
+        val (id, mine, _) = g.alertIds[i]
+        id !in seen && !mine && g.alerts[i].agoS <= NEWS_S
+    }?.let { g.alertIds[it].third }
+
+/** What a quick-message button shows: armed by the first tap, then what the phone answered. */
+class QuickState(val kind: String = "", val step: String = "idle")
+
+@Composable
+fun quickText(s: QuickState): String = when {
+    s.step == "armed" -> stringResource(R.string.msg_tap_again)
+    s.step == "sending" -> stringResource(R.string.msg_sending)
+    s.step == "sent" -> stringResource(R.string.msg_sent)
+    s.step.startsWith("wait:") -> stringResource(R.string.msg_wait, s.step.removePrefix("wait:").toIntOrNull() ?: 10)
+    s.step == "offline" -> stringResource(R.string.msg_offline)
+    s.step == "nofix" -> stringResource(R.string.msg_nofix)
+    s.step == "nogroup" -> stringResource(R.string.msg_nogroup)
+    s.step == "unconfirmed" -> stringResource(R.string.msg_unconfirmed)
+    else -> stringResource(R.string.msg_failed)
+}
+
 /** The five quick messages, in the order both apps show them. */
 val QUICK_KINDS = listOf("fuel", "wait", "stop", "ok", "help")
 
@@ -105,8 +134,7 @@ object GroupUiColors {
 
 fun distanceLabel(m: Int?): String = when {
     m == null -> "--"
-    m < 1000 -> "$m m"
-    else -> String.format(java.util.Locale.getDefault(), "%.1f km", m / 1000.0)
+    else -> Units.short(m)
 }
 
 @Composable
@@ -164,8 +192,9 @@ fun GroupPage(ui: MainUi, act: MainActions) {
                                 containerColor = WatchColors.Red, contentColor = Color.White,
                             ) else ButtonDefaults.filledTonalButtonColors(),
                         ) {
+                            val q = ui.quick
                             Text(
-                                "${kindIcon(k)}  ${kindLabel(k)}", fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                                "${kindIcon(k)}  " + if (q.kind == k && q.step != "idle") quickText(q) else kindLabel(k), fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                             )
                         }

@@ -115,10 +115,19 @@ class CrashAlertActivity : AppCompatActivity() {
         count.textSize = 26f
         count.text = text
         info.text = ""
-        sendBtn.visibility = android.view.View.GONE
-        okBtn.text = getString(R.string.crash_close)
         okBtn.textSize = 22f
-        okBtn.setOnClickListener { finish() }
+        okBtn.isEnabled = true
+        if (CrashDetector.followUpPending(this)) {
+            // A second SMS goes out in 5 minutes: the rider who is fine calls it off here.
+            okBtn.text = getString(R.string.crash_fine_button)
+            okBtn.setOnClickListener { okBtn.isEnabled = false; CrashDetector.imFine(this) }
+            sendBtn.text = getString(R.string.crash_close)
+            sendBtn.setOnClickListener { finish() }
+        } else {
+            sendBtn.visibility = android.view.View.GONE
+            okBtn.text = getString(R.string.crash_close)
+            okBtn.setOnClickListener { finish() }
+        }
     }
 
     companion object {

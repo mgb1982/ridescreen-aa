@@ -100,6 +100,10 @@ object DashPack {
     fun labelStep(top: Double): Double =
         listOf(1.0, 2.0, 5.0, 10.0, 20.0, 40.0, 50.0, 100.0, 200.0, 500.0, 1000.0).firstOrNull { top / it <= 7.0 } ?: (top / 7.0)
 
+    /** The step a dial draws: the design's own, unless it asks for so many marks that drawing them would stop the dash. */
+    fun tickStep(top: Double, every: Double): Double = if (every > 0 && top / every <= MAX_TICKS) every else labelStep(top)
+    const val MAX_TICKS = 60
+
     /** A text or bar drawn turned by [deg] round ([x], [y]) (a tilted label). */
     data class Turn(val deg: Float, val x: Float, val y: Float)
 

@@ -197,8 +197,7 @@ class FindBikeActivity : ComponentActivity(), SensorEventListener {
         }
         val meters = h.distanceTo(t)
         distText = when {
-            meters < 1000 -> "${(meters / 5).toInt() * 5} m"
-            else -> String.format(Locale.getDefault(), "%.1f km", meters / 1000f)
+            else -> Units.short(if (meters < 1000) (meters / 5).toInt() * 5 else meters.toInt())
         }
         val acc = if (h.hasAccuracy()) h.accuracy.toInt() else 0
         subText = when {

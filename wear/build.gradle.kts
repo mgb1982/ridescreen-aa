@@ -65,6 +65,8 @@ android {
 }
 
 dependencies {
+    testImplementation(libs.junit)
+    testImplementation("org.json:json:20240303") // real org.json for JVM unit tests, as in :app
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.activity.compose)

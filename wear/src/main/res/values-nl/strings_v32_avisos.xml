@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">Tik nogmaals om te sturen</string>
+    <string name="msg_sending">Versturen…</string>
+    <string name="msg_sent">Verstuurd</string>
+    <string name="msg_wait">Wacht %1$d s</string>
+    <string name="msg_offline">Telefoon heeft geen internet</string>
+    <string name="msg_nofix">Geen gps</string>
+    <string name="msg_nogroup">Niet in een groep</string>
+    <string name="msg_failed">Niet verstuurd</string>
+    <string name="msg_unconfirmed">Niet bevestigd</string>
+    <string name="mark_spot">Plek markeren</string>
+    <string name="mark_ok">Plek opgeslagen</string>
+</resources>

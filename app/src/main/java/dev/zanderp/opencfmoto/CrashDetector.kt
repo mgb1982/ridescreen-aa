@@ -254,6 +254,7 @@ object CrashDetector : SensorEventListener {
                 impactAt = now
                 stillSince = 0L
                 movingSince = 0L
+                stillStats.reset()
                 lastImpactKmh = v
                 BlackBox.onImpact(app, mag / SensorManager.GRAVITY_EARTH, v)
                 LogBus.log("[CRASH] impact ${"%.1f".format(mag / SensorManager.GRAVITY_EARTH)} g at ${v?.toInt() ?: "?"} km/h — watching for stillness")
@@ -273,12 +274,13 @@ object CrashDetector : SensorEventListener {
             return
         }
         if (now - impactAt > CONFIRM_WINDOW_MS) {
-            LogBus.log("[CRASH] impact not confirmed (rider moving again) — ignored")
+            LogBus.log("[CRASH] impact not confirmed (rider moving again) — ignored (${stillStats.text()}, speed ${vNow?.toInt() ?: "?"} km/h)")
             BlackBox.discard()
             impactAt = 0L
             return
         }
         val still = kotlin.math.abs(mag - SensorManager.GRAVITY_EARTH) < STILL_TOLERANCE
+        stillStats.add(now, mag - SensorManager.GRAVITY_EARTH, STILL_TOLERANCE)
         if (!still) { stillSince = 0L; return }
         if (stillSince == 0L) stillSince = now
         val stopped = (vNow ?: 0f) < STOPPED_KMH
@@ -295,6 +297,9 @@ object CrashDetector : SensorEventListener {
             startAlarm(app, test = false)
         }
     }
+
+    /** Only for the log: does the engine's vibration keep a stopped bike from counting as still? */
+    private val stillStats = StillStats()
 
     private fun angleDeg(a: FloatArray, b: FloatArray): Double {
         val dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -408,14 +413,16 @@ object CrashDetector : SensorEventListener {
         }
         stayAwake(FOLLOW_UP_MS + 10 * 60_000L)   // the retries and the second SMS
         tellWatch("sending")
+        scheduleFollowUp(app)   // before the screen is drawn: it offers to call it off
         val list = sendAlerts(app, followUp = false, test = false) { showSending(it) }
         if (list.isEmpty()) {
+            prefs(app).edit().remove(KEY_FOLLOW_UP).commit()
             val text = app.getString(R.string.crash_sent_none)
             CrashAlertActivity.showStatus(text)
             postSentNotification(app, text)
             tellWatch("failed")
             letSleep()
-        } else scheduleFollowUp(app)
+        }
         if (flow.takeCall(contacts(app).isNotEmpty(), canCall(app))) callFirstContact(app)
         maybeDisarm()
     }
@@ -452,6 +459,27 @@ object CrashDetector : SensorEventListener {
     }
 
     private const val KEY_FOLLOW_UP = "follow_up_due"
+
+    /** The alert went out and the second SMS is still to come: the rider can call it off with [imFine]. */
+    fun followUpPending(ctx: Context): Boolean = prefs(ctx).getLong(KEY_FOLLOW_UP, 0L) != 0L
+
+    /** After the alert: the rider is fine. No second SMS, and the contacts are told. */
+    fun imFine(ctx: Context) {
+        app = ctx.applicationContext
+        main.post {
+            if (!followUpPending(app)) return@post
+            prefs(app).edit().remove(KEY_FOLLOW_UP).commit()
+            LogBus.log("[CRASH] the rider is fine — second SMS called off")
+            stayAwake(6 * 60_000L)
+            val list = sendAlerts(app, followUp = false, test = false, fine = true) { showSending(it); if (it.done) letSleep() }
+            if (list.isEmpty()) letSleep()
+        }
+    }
+
+    private fun fineText(ctx: Context): String = ctx.getString(
+        R.string.crash_sms_fine, riderName(ctx).ifBlank { ctx.getString(R.string.crash_sms_someone) },
+        SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date()),
+    )
 
     fun runFollowUp(ctx: Context) {
         app = ctx.applicationContext
@@ -564,6 +592,12 @@ object CrashDetector : SensorEventListener {
                 .setContentText(text)
                 .setOnlyAlertOnce(true)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+                .apply {
+                    if (followUpPending(ctx)) addAction(0, ctx.getString(R.string.crash_fine_button), PendingIntent.getBroadcast(
+                        ctx, 4, Intent(ctx, CrashActionReceiver::class.java).setAction(CrashActionReceiver.ACTION_FINE),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    ))
+                }
                 .build())
         } catch (_: Exception) {}
     }
@@ -573,8 +607,11 @@ object CrashDetector : SensorEventListener {
     fun messageText(ctx: Context, here: Location?, followUp: Boolean, test: Boolean): String {
         val name = riderName(ctx).ifBlank { ctx.getString(R.string.crash_sms_someone) }
         val where = if (here != null) {
-            val acc = if (here.hasAccuracy()) " (±${here.accuracy.toInt()} m)" else ""
-            "https://maps.google.com/?q=%.6f,%.6f".format(Locale.US, here.latitude, here.longitude) + acc
+            val china = try {
+                (ctx.getSystemService(Context.TELEPHONY_SERVICE) as? android.telephony.TelephonyManager)?.networkCountryIso.equals("cn", true)
+            } catch (_: Exception) { false }
+            CrashPlace.text(here.latitude, here.longitude, if (here.hasAccuracy()) here.accuracy.toInt() else null, china) +
+                (CrashPlace.ageMinutes(here.time, System.currentTimeMillis())?.let { ", " + ctx.getString(R.string.crash_sms_age, it) } ?: "")
         } else ctx.getString(R.string.crash_sms_no_location)
         val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
         val body = ctx.getString(
@@ -593,7 +630,7 @@ object CrashDetector : SensorEventListener {
      * @return the contacts being texted (empty if none / not possible). Main thread.
      */
     internal fun sendAlerts(
-        ctx: Context, followUp: Boolean, test: Boolean, forceSend: Boolean = false, onChange: (CrashSmsBatch) -> Unit,
+        ctx: Context, followUp: Boolean, test: Boolean, forceSend: Boolean = false, fine: Boolean = false, onChange: (CrashSmsBatch) -> Unit,
     ): List<String> {
         val list = contacts(ctx)
         val names = list.map { it.name.ifBlank { it.number } }
@@ -606,8 +643,9 @@ object CrashDetector : SensorEventListener {
             return emptyList()
         }
         if (list.isEmpty()) return emptyList()
-        LogBus.log("[CRASH] ${if (followUp) "second " else ""}SMS to ${list.size} contact(s)")
-        CrashSmsSender(ctx.applicationContext, list, messageText(ctx, currentLocation(ctx), followUp, test), onChange).start()
+        LogBus.log("[CRASH] ${if (fine) "all-clear " else if (followUp) "second " else ""}SMS to ${list.size} contact(s)")
+        val text = if (fine) fineText(ctx) else messageText(ctx, currentLocation(ctx), followUp, test)
+        CrashSmsSender(ctx.applicationContext, list, text, onChange).start()
         return names
     }
 }
@@ -618,11 +656,13 @@ class CrashActionReceiver : android.content.BroadcastReceiver() {
         when (intent.action) {
             ACTION_OK -> CrashDetector.cancelAlarm(context, "notification")
             ACTION_FOLLOW_UP -> CrashDetector.runFollowUp(context)
+            ACTION_FINE -> CrashDetector.imFine(context)
         }
     }
 
     companion object {
         const val ACTION_OK = "dev.zanderp.opencfmoto.CRASH_OK"
+        const val ACTION_FINE = "dev.zanderp.opencfmoto.CRASH_FINE"
         const val ACTION_FOLLOW_UP = "dev.zanderp.opencfmoto.CRASH_FOLLOW_UP"
     }
 }

@@ -123,13 +123,15 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lifecycle.addObserver(ambientObserver)
+        Units.load(this)
         val actions = MainActions(
             key = { code -> PhoneLink.send(this, PhoneLink.PATH_KEY, code.toString()) },
             scroll = { step -> PhoneLink.send(this, PhoneLink.PATH_SCROLL, step.toString()) },
             lock = { onLockTap() },
             openFind = { startActivity(Intent(this, FindBikeActivity::class.java)) },
             openTrip = { t -> startActivity(TripMapActivity.intent(this, t)) },
-            quick = { k -> PhoneLink.send(this, PhoneLink.PATH_MSG, k) },
+            quick = { k -> onQuickTap(k) },
+            mark = { markSpot() },
         )
         // Debug builds only: a sample group for screenshots and design reviews (adb: --ez demo_group true).
         if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 &&
@@ -204,6 +206,16 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
             runOnUiThread { onLockResult(o.optBoolean("ok"), o.optString("text")) }
             return
         }
+        if (event.path == PhoneLink.PATH_MSG_RES) {
+            val (k, answer) = String(event.data, Charsets.UTF_8).split(';', limit = 2).let { it[0] to it.getOrElse(1) { "failed" } }
+            runOnUiThread { if (ui.quick.kind == k && ui.quick.step in setOf("sending", "unconfirmed")) showQuick(k, answer) }
+            return
+        }
+        if (event.path == PhoneLink.PATH_MARK_RES) {
+            val ok = String(event.data, Charsets.UTF_8).trim() == "ok"
+            runOnUiThread { if (marking) markDone(if (ok) R.string.mark_ok else R.string.msg_nofix, ok) }
+            return
+        }
         if (event.path != PhoneLink.PATH_STATS) return
         PhoneLink.rememberPhone(event.sourceNodeId)
         val raw = String(event.data, Charsets.UTF_8)
@@ -211,6 +223,7 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         // one-off /ocm/parked message was missed.
         try {
             val o = org.json.JSONObject(raw)
+            Units.take(this, o)
             // Every snapshot (ride or idle) says whether the phone has the keyless lock set up; keep the last answer.
             if (o.has("lock")) {
                 val avail = o.optBoolean("lock")
@@ -306,23 +319,78 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
     private var demoGroup = false
     private val seenAlerts = HashSet<String>()
 
+    // ---- Quick messages: two taps, and what the phone says became of it ----
+
+    private val quickReset = Runnable { ui.quick = QuickState() }
+    private val quickTimeout = Runnable { if (ui.quick.step == "sending") showQuick(ui.quick.kind, "unconfirmed") }
+
+    private fun onQuickTap(k: String) {
+        val q = ui.quick
+        if (q.step == "sending") return   // one at a time
+        handler.removeCallbacks(quickReset)
+        if (q.kind == k && q.step == "armed") {
+            tick(HapticFeedbackConstants.LONG_PRESS)
+            ui.quick = QuickState(k, "sending")
+            PhoneLink.send(this, PhoneLink.PATH_MSG, k)
+            handler.removeCallbacks(quickTimeout)
+            handler.postDelayed(quickTimeout, ANSWER_MS)
+        } else {
+            tick(HapticFeedbackConstants.VIRTUAL_KEY)
+            ui.quick = QuickState(k, "armed")
+            handler.postDelayed(quickReset, LOCK_CONFIRM_MS)
+        }
+    }
+
+    private fun showQuick(k: String, step: String) {
+        handler.removeCallbacks(quickTimeout)
+        ui.quick = QuickState(k, step)
+        tick(if (step == "sent") HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.REJECT)
+        handler.removeCallbacks(quickReset)
+        handler.postDelayed(quickReset, 5_000L)
+    }
+
+    // ---- Mark this spot: button, long press on the ride page, or the watch's second button ----
+
+    private var marking = false
+    private val markTimeout = Runnable { if (marking) markDone(R.string.msg_unconfirmed, false) }
+
+    private fun markSpot() {
+        if (marking || stats?.session != true) return
+        marking = true
+        tick(HapticFeedbackConstants.LONG_PRESS)
+        PhoneLink.send(this, PhoneLink.PATH_MARK, "mark")
+        handler.postDelayed(markTimeout, ANSWER_MS)
+    }
+
+    private fun markDone(text: Int, ok: Boolean) {
+        marking = false
+        handler.removeCallbacks(markTimeout)
+        tick(if (ok) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.REJECT)
+        android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_SHORT).show()
+    }
+
+    /** Watches that give apps their extra button (many keep it for the system): it marks the spot during a ride. */
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent?): Boolean {
+        if (keyCode in android.view.KeyEvent.KEYCODE_STEM_1..android.view.KeyEvent.KEYCODE_STEM_3 && stats?.session == true) {
+            if (event?.repeatCount == 0) markSpot()
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
     /** 3.2 · The group page from the phone's snapshot; a new quick message from someone else buzzes the wrist. */
     private fun renderGroup(o: org.json.JSONObject?) {
         val g = groupFrom(o)
         ui.group = g
         if (!g.active) { seenAlerts.clear(); return }
-        val fresh = g.alertIds.filter { it.first !in seenAlerts }
-        val first = seenAlerts.isEmpty() && fresh.size == g.alertIds.size
-        fresh.forEach { seenAlerts.add(it.first) }
-        // Not on the first look (old news), not for my own, never over the crash alarm.
-        if (!first && !ambient) fresh.firstOrNull { !it.second }?.let { (_, _, k) -> buzzGroup(k) }
+        val news = newsKind(g, seenAlerts)
+        g.alertIds.forEach { seenAlerts.add(it.first) }
+        news?.let { buzzGroup(it) }   // never over the crash alarm
     }
 
     private fun buzzGroup(k: String) {
         if (CrashAlert.state != "idle") return
-        val v = (getSystemService(VIBRATOR_MANAGER_SERVICE) as? android.os.VibratorManager)?.defaultVibrator ?: return
-        val pattern = if (k == "help") longArrayOf(0, 300, 120, 300, 120, 300) else longArrayOf(0, 120, 100, 120)
-        try { v.vibrate(android.os.VibrationEffect.createWaveform(pattern, -1)) } catch (_: Exception) {}
+        PhoneLink.buzz(this, if (k == "help") longArrayOf(0, 300, 120, 300, 120, 300) else longArrayOf(0, 120, 100, 120))
     }
 
     private fun tripView(fresh: Boolean, s: RideStats?, ridingNow: Boolean): TripView {
@@ -358,11 +426,16 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
                 statusColor = if (ambient) white else COLOR_ACCENT
             }
         }
+        // A speed camera close ahead goes before the turn.
+        if (fresh && s != null && s.session) s.cameraM?.takeIf { it in 1..CAMERA_SHOW_M }?.let {
+            status = "📷 " + Units.short(it)
+            statusColor = if (ambient) white else COLOR_AMBER
+        }
+        val speedUnit = if (Units.imperial) "mph" else getString(R.string.unit_kmh)
         if (!fresh || s == null) {
-            return TripView(status, statusColor, "--", getString(R.string.unit_kmh), unitColor, "--", "--", "--", "--", pill,
+            return TripView(status, statusColor, "--", speedUnit, unitColor, "--", "--", "--", "--", pill,
                 ring = if (ambient) Ring.None else Ring.Speed(0, 0))
         }
-        val km = s.distanceM / 1000.0
         // Speed ring (not in ambient: always-on draws should stay minimal).
         // Design review 21 Dec: the empty ring stays as a frame for the speed (only ambient draws none).
         val ring = when {
@@ -373,31 +446,32 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         return TripView(
             status = status,
             statusColor = statusColor,
-            speed = if (s.fix) s.speedKmh.toString() else "--",
-            unit = getString(R.string.unit_kmh),
+            speed = if (s.fix) Units.speed(s.speedKmh.toDouble()).toString() else "--",
+            unit = speedUnit,
             unitColor = unitColor,
-            dist = String.format(Locale.getDefault(), if (km < 100) "%.1f km" else "%.0f km", km),
+            dist = Units.long(s.distanceM),
             time = formatDuration(s.movingMs),
-            max = getString(R.string.pill_max, s.maxKmh.toInt()),
-            avg = getString(R.string.pill_avg, s.avgKmh.toInt()),
+            max = getString(R.string.pill_max, Units.speed(s.maxKmh)),
+            avg = getString(R.string.pill_avg, Units.speed(s.avgKmh)),
             pillColor = pill,
             hint = s.session && !s.recording && !ambient,
             ring = ring,
+            limit = s.limitKmh?.takeIf { ridingNow && !ambient }?.let { if (Units.imperial) Math.round(it * 0.621371).toInt() else it },
+            over = s.over && ridingNow && !ambient,
         )
     }
 
     /** Idle main page after a ride: km big, then time / average / top speed and how long ago. */
     private fun summaryView(last: RideGlance.LastRide): TripView {
-        val km = last.distanceM / 1000.0
         return TripView(
-            status = getString(R.string.summary_title),
+            status = last.headline ?: getString(R.string.summary_title),
             statusColor = COLOR_ACCENT,
-            speed = String.format(Locale.getDefault(), if (km < 100) "%.1f" else "%.0f", km),
-            unit = getString(R.string.summary_unit, ago(last.endMs)),
+            speed = RideGlance.km(last.distanceM),
+            unit = if (Units.imperial) "mi · ${ago(last.endMs)}" else getString(R.string.summary_unit, ago(last.endMs)),
             unitColor = COLOR_GREY,
             dist = formatDuration(last.movingMs),
-            time = getString(R.string.pill_avg, last.avgKmh.toInt()),
-            max = getString(R.string.pill_max, last.maxKmh.toInt()),
+            time = getString(R.string.pill_avg, Units.speed(last.avgKmh)),
+            max = getString(R.string.pill_max, Units.speed(last.maxKmh)),
             avg = null,
             pillColor = COLOR_PILL,
             hint = false,
@@ -456,7 +530,16 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
 
     // ---- Trips page ----
 
-    private fun requestTrips() {
+    private var tripsTry = 0
+    private val tripsTimeout = Runnable {
+        // The first message is lost when the phone was out of reach for a moment: three tries before giving up.
+        if (ui.trips.isEmpty() && currentPage == "trips" && tripsTry < 3) { tripsTry++; askTrips() }
+        else if (ui.trips.isEmpty()) ui.tripsMsg = R.string.trips_no_phone
+    }
+
+    private fun requestTrips() { tripsTry = 1; askTrips() }
+
+    private fun askTrips() {
         if (ui.trips.isEmpty()) ui.tripsMsg = R.string.trips_loading
         // Screen size lets the phone pre-render the newest trips' overview maps right away.
         PhoneLink.send(
@@ -471,12 +554,12 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
                 })
                 .toString(),
         )
-        handler.postDelayed({
-            if (ui.trips.isEmpty()) ui.tripsMsg = R.string.trips_no_phone
-        }, 6_000L)
+        handler.removeCallbacks(tripsTimeout)
+        handler.postDelayed(tripsTimeout, 4_000L)
     }
 
     private fun showTrips(list: List<TripSummary>) {
+        handler.removeCallbacks(tripsTimeout)
         ui.trips = list
         if (list.isEmpty()) ui.tripsMsg = R.string.trips_none
     }
@@ -522,8 +605,11 @@ class WearMainActivity : ComponentActivity(), MessageClient.OnMessageReceivedLis
         private const val LOCK_PREFS = "wear_lock"
         /** Second tap must come within this, or the Lock button goes back to normal. */
         private const val LOCK_CONFIRM_MS = 3_000L
-        /** The phone needs up to ~15 s to find the box and confirm the lock. */
-        private const val LOCK_ANSWER_MS = 25_000L
+        /** The phone can take about 35 s to find the box and confirm the lock. */
+        private const val LOCK_ANSWER_MS = 40_000L
+        /** A quick message or a marked spot without an answer from the phone by then: "not confirmed". */
+        private const val ANSWER_MS = 10_000L
+        private const val CAMERA_SHOW_M = 1_000
         /** How long the last-ride card stays up after the ride ended. */
         private const val SUMMARY_MAX_AGE_MS = 3 * 3_600_000L
         private const val SUBSCRIBE_EVERY_MS = 4_000L

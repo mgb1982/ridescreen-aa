@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,6 +28,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -97,6 +99,9 @@ class TripView(
     val pillColor: Color = WatchColors.PillText,
     val hint: Boolean = false,
     val ring: Ring = Ring.None,
+    /** Road limit for the round sign, already in the rider's units; [over] = above it. */
+    val limit: Int? = null,
+    val over: Boolean = false,
 )
 
 class InfoView(
@@ -133,6 +138,7 @@ class MainUi {
     var tripsMsg by mutableIntStateOf(R.string.trips_loading)
     /** 3.2: the group ride, when the phone is in one (the page shows only then). */
     var group by mutableStateOf(GroupView())
+    var quick by mutableStateOf(QuickState())
     /** Bumped to send the pager back to page 0 (entering ambient). */
     var resetTick by mutableIntStateOf(0)
 }
@@ -145,6 +151,8 @@ class MainActions(
     val openTrip: (TripSummary) -> Unit,
     /** 3.2: send a quick message to the group (fuel / wait / stop / ok / help). */
     val quick: (String) -> Unit = {},
+    /** 3.2: keep this spot on the phone (also with a long press on the ride page or the second physical button). */
+    val mark: () -> Unit = {},
 )
 
 // ---- The pages: add one here to add a screen to the pager ----
@@ -172,8 +180,11 @@ fun MainScreen(ui: MainUi, actions: MainActions, onPage: (String) -> Unit) {
     val pages = WATCH_PAGES.filter { it.visible(ui) }
     val pagerState: PagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
+    // The list changes when the group appears or goes: always the current one, or the page of the group was taken for
+    // another and the bezel moved Android Auto instead of the list.
+    val pagesNow by rememberUpdatedState(pages)
     LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.currentPage }.collect { onPage(pages.getOrNull(it)?.key ?: "") }
+        snapshotFlow { pagesNow.getOrNull(pagerState.currentPage)?.key ?: "" }.collect { onPage(it) }
     }
     LaunchedEffect(ui.resetTick) {
         if (ui.resetTick > 0) pagerState.scrollToPage(0)
@@ -188,8 +199,8 @@ fun MainScreen(ui: MainUi, actions: MainActions, onPage: (String) -> Unit) {
                 Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.62f)))
             }
             HorizontalPagerScaffold(pagerState = pagerState) {
-                HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-                    pages[page].content(ui, actions) { scope.launch { pagerState.animateScrollToPage(0) } }
+                HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize(), key = { pages.getOrNull(it)?.key ?: it }) { page ->
+                    pages.getOrNull(page)?.content?.invoke(ui, actions) { scope.launch { pagerState.animateScrollToPage(0) } }
                 }
             }
         }
@@ -202,15 +213,20 @@ fun MainScreen(ui: MainUi, actions: MainActions, onPage: (String) -> Unit) {
 private fun RoutePage(ui: MainUi, act: MainActions) {
     val t = ui.trip
     ScreenScaffold { _ ->
-        Box(Modifier.fillMaxSize()) {
+        Box(
+            Modifier.fillMaxSize().combinedClickable(
+                interactionSource = null, indication = null, onLongClick = { if (ui.park.connected) act.mark() }, onClick = {},
+            ),
+        ) {
             SpeedRing(t.ring, Modifier.fillMaxSize())
+            t.limit?.let { LimitSign(it, Modifier.align(Alignment.CenterEnd).padding(end = 20.dp)) }
             Column(
                 modifier = Modifier.fillMaxSize().padding(start = 28.dp, end = 28.dp, top = 24.dp, bottom = 30.dp),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 // Design review 21 Dec: speed first (hero), its unit, then the status line, away from the time at the top.
-                Num(t.speed, 60, WatchColors.Text)
+                Num(t.speed, 60, if (t.over) WatchColors.Red else WatchColors.Text)
                 Text(t.unit, color = t.unitColor, fontSize = 12.sp, maxLines = 1, textAlign = TextAlign.Center)
                 Text(
                     t.status, color = t.statusColor, fontSize = 13.sp, maxLines = 1,
@@ -241,6 +257,14 @@ private fun RoutePage(ui: MainUi, act: MainActions) {
                 }
             }
         }
+    }
+}
+
+/** The road limit, as the sign: white, red ring, black number. */
+@Composable
+private fun LimitSign(limit: Int, modifier: Modifier) {
+    Box(modifier.size(34.dp).background(WatchColors.Red, CircleShape).padding(4.dp).background(Color.White, CircleShape), contentAlignment = Alignment.Center) {
+        Text(limit.toString(), color = Color.Black, fontSize = if (limit > 99) 11.sp else 13.sp, fontWeight = FontWeight.Black, maxLines = 1)
     }
 }
 
@@ -491,6 +515,13 @@ private fun InfoPage(ui: MainUi, act: MainActions) {
                     InfoCell(i.volume, stringResource(R.string.label_volume), i.valueColor, Modifier.weight1())
                 }
             }
+            if (p.connected) {
+                item {
+                    Box(Modifier.clip(RoundedCornerShape(12.dp)).combinedClickable(onClick = act.mark).padding(8.dp)) {
+                        Pill("📍 " + stringResource(R.string.mark_spot), WatchColors.Gold, bold = true)
+                    }
+                }
+            }
             if (p.pill != null) {
                 item {
                     Box(Modifier.clip(RoundedCornerShape(12.dp)).combinedClickable(onClick = act.openFind)) {
@@ -529,7 +560,7 @@ private fun TripsPage(ui: MainUi, act: MainActions) {
             items(ui.trips.size, key = { ui.trips[it].id }) { n ->
                 val t = ui.trips[n]
                 val title = if (t.name.isNotBlank()) t.name else "${t.dateText()} · ${t.timeRange()}"
-                val line = stringResource(R.string.trip_line, t.movingText(), t.avgKmh, t.maxKmh)
+                val line = stringResource(R.string.trip_line, t.movingText(), Units.speed(t.avgKmh.toDouble()), Units.speed(t.maxKmh.toDouble()))
                 val detail = if (t.name.isNotBlank()) "${t.dateText()} · ${t.timeRange()}\n$line" else line
                 Card(
                     onClick = { act.openTrip(t) },

@@ -231,7 +231,7 @@ object OverpassClient {
         }
         if (s.endsWith("mph")) {
             val n = s.removeSuffix("mph").trim().toDoubleOrNull() ?: return null
-            return (n * 1.60934).toInt()
+            return Math.round(n * 1.609344).toInt()
         }
         val digits = s.takeWhile { it.isDigit() || it == '.' }
         return digits.toDoubleOrNull()?.toInt()
@@ -242,7 +242,7 @@ object OverpassClient {
         val kmh = limit.kmh ?: return "—"
         return when (units) {
             MapUnits.METRIC -> "$kmh"
-            MapUnits.IMPERIAL -> "${(kmh * 0.621371).toInt()}"
+            MapUnits.IMPERIAL -> "${Math.round(kmh * 0.621371)}"   // 30 mph is 48 km/h, and it must read 30 again
         }
     }
 

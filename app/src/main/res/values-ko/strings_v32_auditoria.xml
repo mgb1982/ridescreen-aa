@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">괜찮아요: 알리기</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s 님이 괜찮다고 알렸습니다. 이전 알림(%2$s)은 걱정하지 않으셔도 됩니다.</string>
+    <string name="crash_sms_age">%1$d분 전 위치</string>
+    <string name="live_stop_pending">연결 없음: 인터넷이 연결되는 대로 링크에서 내 위치가 삭제됩니다</string>
+    <string name="live_end_pending">인터넷이 연결되면 종료됩니다</string>
+    <string name="live_need_location">주행을 실시간으로 공유하려면 위치를 허용하세요</string>
+    <string name="backup_restoring">백업 복원 중…</string>
+</resources>

@@ -31,7 +31,11 @@ object DashCards {
     private const val PREFS = "dash_cards"
     private const val WELCOME_MS = 3_000L
     private const val FAREWELL_MS = 5_000L
-    private const val WX_MAX_AGE_MS = 8 * 3_600_000L
+    /** The cards speak of the next hours: a forecast from this morning is no use in the evening. */
+    private const val WX_MAX_AGE_MS = 3 * 3_600_000L
+    /** The temperature on the dash reads as "now". */
+    private const val WX_EVERY_MS = 20 * 60_000L
+    private const val WX_RETRY_MS = 5 * 60_000L
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "dash-cards").apply { isDaemon = true } }
     private val main = Handler(Looper.getMainLooper())
@@ -158,12 +162,12 @@ object DashCards {
         } catch (_: Exception) { null }
     }
 
-    /** Cached outside temperature in °C (at most 8 h old), or null: lets the dashboard show it without its own request. */
-    fun cachedTempC(ctx: Context): Int? = wx(ctx)?.temp
+    /** Cached outside temperature in °C (at most one hour old), or null: lets the dashboard show it without its own request. */
+    fun cachedTempC(ctx: Context): Int? = wx(ctx)?.takeIf { tempIsCurrent(it.at, System.currentTimeMillis()) }?.temp
 
     fun refreshWeather(ctx: Context) {
         val now = System.currentTimeMillis()
-        if (now - lastWxAt < 20 * 60_000L) return
+        if (now - lastWxAt < WX_EVERY_MS) return
         lastWxAt = now
         val app = ctx.applicationContext
         io.execute {
@@ -194,7 +198,7 @@ object DashCards {
                 prefs(app).edit().putString("wx", o.toString()).apply()
                 LogBus.log("[CARD] weather cached: ${o.getInt("t")}° code=${o.getInt("c")} rain≤3h=$soon% tomorrow8=$tom%")
             } catch (e: Exception) {
-                lastWxAt = 0L
+                lastWxAt = now - WX_EVERY_MS + WX_RETRY_MS
                 LogBus.log("[CARD] weather failed: ${e.message}")
             }
         }
@@ -390,3 +394,6 @@ object DashCards {
         return bmp
     }
 }
+
+/** An outside temperature is shown for one hour at most; after that it is an old forecast, not the temperature. */
+internal fun tempIsCurrent(at: Long, now: Long): Boolean = now - at in 0..60 * 60_000L

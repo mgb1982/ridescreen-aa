@@ -95,6 +95,14 @@ class ParkingWidget : AppWidgetProvider() {
             Thread({ render(ctx.applicationContext, mgr, ids) }, "parking-widget").start()
         }
 
+        /** "avg 62 · max 118 km/h", or in mph. */
+        private fun speeds(ctx: Context, avgKmh: Int, maxKmh: Int): String {
+            val mi = Fmt.imperial(ctx)
+            return FmtCore.relabel(
+                ctx.getString(R.string.widget_last_ride_sub, FmtCore.speedValue(avgKmh.toDouble(), mi), FmtCore.speedValue(maxKmh.toDouble(), mi)), mi,
+            )
+        }
+
         private fun render(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
             val v = RemoteViews(ctx.packageName, R.layout.widget_parking)
             val spot = Parking.get(ctx)
@@ -105,8 +113,7 @@ class ParkingWidget : AppWidgetProvider() {
             val last = runCatching { TripStore.summaries(ctx).firstOrNull() }.getOrNull()
             val lastLine = last?.let {
                 ctx.getString(R.string.widget_last_ride) + ": " +
-                    String.format(Locale.getDefault(), "%.1f km", it.distanceKm) + " · " +
-                    ctx.getString(R.string.widget_last_ride_sub, it.avgKmh, it.maxKmh)
+                    Fmt.distance(ctx, it.distanceKm * 1000.0, 1) + " · " + speeds(ctx, it.avgKmh, it.maxKmh)
             }
             if (spot != null) {
                 // Parked: distance from the phone (as of the last redraw) and when, then the last ride.
@@ -119,7 +126,7 @@ class ParkingWidget : AppWidgetProvider() {
                     (if (System.currentTimeMillis() - spot.time > week) DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH else 0)
                 val at = DateUtils.formatDateTime(ctx, spot.time, flags)
                 v.setTextViewText(R.id.w_title, ctx.getString(R.string.widget_parked))
-                v.setTextViewText(R.id.w_main, dist?.let { Parking.distanceText(it) } ?: at)
+                v.setTextViewText(R.id.w_main, dist?.let { Parking.distanceText(ctx, it) } ?: at)
                 v.setTextViewText(R.id.w_sub, if (dist != null) at else ctx.getString(R.string.widget_tap_directions))
                 v.setTextViewText(R.id.w_ride, lastLine ?: "")
                 v.setViewVisibility(R.id.w_ride, if (lastLine != null) android.view.View.VISIBLE else android.view.View.GONE)
@@ -129,11 +136,11 @@ class ParkingWidget : AppWidgetProvider() {
                 v.setTextViewText(R.id.w_title, ctx.getString(R.string.widget_last_ride))
                 v.setTextViewText(
                     R.id.w_main,
-                    last?.let { String.format(Locale.getDefault(), "%.1f km", it.distanceKm) } ?: "—",
+                    last?.let { Fmt.distance(ctx, it.distanceKm * 1000.0, 1) } ?: "—",
                 )
                 v.setTextViewText(
                     R.id.w_sub,
-                    last?.let { TripNames.cached(ctx, it) ?: ctx.getString(R.string.widget_last_ride_sub, it.avgKmh, it.maxKmh) }
+                    last?.let { TripNames.cached(ctx, it) ?: speeds(ctx, it.avgKmh, it.maxKmh) }
                         ?: ctx.getString(R.string.widget_no_rides),
                 )
                 v.setViewVisibility(R.id.w_ride, android.view.View.GONE)

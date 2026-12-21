@@ -244,24 +244,16 @@ object OfflineRouter {
 
         // Offline graphs can't do alternatives or avoid flags — only use them for simple single routes.
         val allowOffline = !wantAlts && !curvy && !opts.wantsAvoids && forcedVias.isEmpty()
-        if (allowOffline) {
+        fun offline(): OsrmRouter.Route? {
+            if (forcedVias.isNotEmpty()) return null
             val graph = runCatching {
                 OfflineRoadGraph.forRoute(ctx, fromLat, fromLon, toLat, toLon)
-            }.getOrNull()
-            if (graph != null) {
-                val offline = runCatching { graph.route(fromLat, fromLon, toLat, toLon) }.getOrNull()
-                if (offline != null && offline.points.size >= 2) {
-                    LogBus.log("[route] offline graph ${offline.points.size} pts")
-                    return RouteResult(
-                        listOf(
-                            offline.withLabel(
-                                forceLabel ?: if (opts.mode == RouteMode.FUN) "Fun" else "Fast",
-                            ),
-                        ),
-                    )
-                }
-            }
+            }.getOrNull() ?: return null
+            val r = runCatching { graph.route(fromLat, fromLon, toLat, toLon) }.getOrNull()?.takeIf { it.points.size >= 2 }
+            if (r != null) LogBus.log("[route] offline graph ${r.points.size} pts")
+            return r?.withLabel(forceLabel ?: if (opts.mode == RouteMode.FUN) "Fun" else "Fast")
         }
+        if (allowOffline) offline()?.let { return RouteResult(listOf(it)) }
 
         // ——— Avoid highways / tolls ———
         if (opts.wantsAvoids) {
@@ -312,7 +304,7 @@ object OfflineRouter {
                 forceLabel = forceLabel ?: "Fast",
                 orsKey = orsKey,
             )
-            return RouteResult(fallback, avoidHonored = false, warning = msg)
+            return RouteResult(roadOrOffline(fallback, ::offline), avoidHonored = false, warning = msg)
         }
 
         // ——— Normal Fast / Fun (no avoids) ———
@@ -320,8 +312,15 @@ object OfflineRouter {
             fromLat, fromLon, toLat, toLon, opts, wantAlts, forcedVias, forceLabel, orsKey,
             returnAlts, curvy,
         )
-        return RouteResult(routes, avoidHonored = true)
+        return RouteResult(roadOrOffline(routes, ::offline), avoidHonored = true)
     }
+
+    /**
+     * No server answered (only the straight line came back): the downloaded roads, which were only used for a
+     * single plain route. The screen with alternatives drew a straight line with the map of the area downloaded.
+     */
+    internal fun roadOrOffline(routes: List<OsrmRouter.Route>, offline: () -> OsrmRouter.Route?): List<OsrmRouter.Route> =
+        if (routes.any { !it.straight }) routes else offline()?.let { listOf(it) } ?: routes
 
     private fun tryOfflineAvoid(
         ctx: Context,

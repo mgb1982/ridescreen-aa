@@ -636,6 +636,16 @@ object GroupRideLogic {
         return GroupErrorInfo(code = o.opt("error") as? String, retryMs = long(o, "retryMs"), serverTsMs = long(o, "serverTs"))
     }
 
+    /** What the watch is told about a quick message (agreed with iOS): sent, wait:<s>, offline, nofix, nogroup, failed. */
+    fun quickAnswer(status: Int, code: String?, retryMs: Long?): String = when {
+        status in 200..299 -> "sent"
+        status == 0 -> "offline"
+        status == 429 -> "wait:${((retryMs ?: 10_000L) + 999L) / 1000L}"
+        code == "no_position" || code == "no_fix" -> "nofix"
+        status == 401 || status == 404 || status == 410 -> "nogroup"
+        else -> "failed"
+    }
+
     /** Every status and error code of the contract mapped to what the client does. `status` 0 = no answer (network). */
     fun outcome(call: GroupCall, status: Int, body: String?): GroupOutcome {
         if (status in 200..299) return GroupOutcome.Ok

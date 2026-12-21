@@ -1153,17 +1153,22 @@ class GpxDashUi(
             val nearLon = lastLoc?.longitude
             // Always hit online (Photon/Nominatim) for place names so big nearby cities
             // rank above offline pack hits / tiny name collisions. Offline is fallback only.
-            val offline = OfflinePoiIndex.search(context, q, nearLat, nearLon)
+            fun offline(orElse: () -> Unit) = Thread({
+                val found = try { OfflinePoiIndex.search(context, q, nearLat, nearLon) } catch (_: Exception) { emptyList() }
+                main.post {
+                    if (!isAlive() || released) return@post
+                    if (found.isNotEmpty()) showSearchResults(found) else orElse()
+                }
+            }, "offline-search").start()
             NominatimSearch.searchAsync(
                 q, nearLat, nearLon,
                 onResult = { list -> main.post {
                     if (!isAlive() || released) return@post
-                    showSearchResults(if (list.isNotEmpty()) list else offline)
+                    if (list.isNotEmpty()) showSearchResults(list) else offline { showSearchResults(list) }
                 } },
                 onError = { err -> main.post {
                     if (!isAlive() || released) return@post
-                    if (offline.isNotEmpty()) showSearchResults(offline)
-                    else searchStatus.text = err
+                    offline { searchStatus.text = err }
                 } },
             )
         }
@@ -1185,12 +1190,14 @@ class GpxDashUi(
             searchResults.removeAllViews()
             // Offline area first (instant, no data). Then a real Overpass "around me" tag search —
             // actual fuel stations / cafes near you, sorted by distance, not a name search.
-            val offline = OfflinePoiIndex.nearbyCategory(
-                context, chip.label, loc.latitude, loc.longitude,
-            )
+            // Both off the main thread: reading a big downloaded area froze the map.
+            Thread({
+            val offline = try {
+                OfflinePoiIndex.nearbyCategory(context, chip.label, loc.latitude, loc.longitude)
+            } catch (_: Exception) { emptyList() }
             if (offline.isNotEmpty()) {
-                showSearchResults(withDistance(offline, loc, chip.label))
-                return
+                main.post { if (isAlive() && !released) showSearchResults(withDistance(offline, loc, chip.label)) }
+                return@Thread
             }
             OverpassClient.nearbyByTagAsync(
                 chip.query, loc.latitude, loc.longitude,
@@ -1210,6 +1217,7 @@ class GpxDashUi(
                     searchStatus.text = err
                 } },
             )
+            }, "offline-poi").start()
         }
 
         muteBtn.text = if (voiceOn) context.getString(R.string.map_dash_voice_on) else context.getString(R.string.map_dash_voice_muted)

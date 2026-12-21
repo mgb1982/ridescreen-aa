@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">Het gaat goed: laat weten</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s laat weten dat alles goed gaat. Geen zorgen over de eerdere melding (%2$s).</string>
+    <string name="crash_sms_age">positie van %1$d min geleden</string>
+    <string name="live_stop_pending">Geen verbinding: je positie wordt uit de link gewist zodra er internet is</string>
+    <string name="live_end_pending">Stopt zodra er internet is</string>
+    <string name="live_need_location">Sta locatie toe om je rit live te delen</string>
+    <string name="backup_restoring">Back-up terugzetten…</string>
+</resources>

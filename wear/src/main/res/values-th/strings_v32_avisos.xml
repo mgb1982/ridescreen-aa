@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">แตะอีกครั้งเพื่อส่ง</string>
+    <string name="msg_sending">กำลังส่ง…</string>
+    <string name="msg_sent">ส่งแล้ว</string>
+    <string name="msg_wait">รอ %1$d วิ</string>
+    <string name="msg_offline">โทรศัพท์ไม่มีอินเทอร์เน็ต</string>
+    <string name="msg_nofix">ไม่มี GPS</string>
+    <string name="msg_nogroup">ไม่ได้อยู่ในกลุ่ม</string>
+    <string name="msg_failed">ส่งไม่สำเร็จ</string>
+    <string name="msg_unconfirmed">ยังไม่ยืนยัน</string>
+    <string name="mark_spot">ทำเครื่องหมายจุดนี้</string>
+    <string name="mark_ok">บันทึกจุดแล้ว</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">Atinge din nou ca să trimiți</string>
+    <string name="msg_sending">Se trimite…</string>
+    <string name="msg_sent">Trimis</string>
+    <string name="msg_wait">Așteaptă %1$d s</string>
+    <string name="msg_offline">Telefonul nu are internet</string>
+    <string name="msg_nofix">Fără GPS</string>
+    <string name="msg_nogroup">Nu ești într-un grup</string>
+    <string name="msg_failed">Netrimis</string>
+    <string name="msg_unconfirmed">Neconfirmat</string>
+    <string name="mark_spot">Marchează locul</string>
+    <string name="mark_ok">Loc salvat</string>
+</resources>

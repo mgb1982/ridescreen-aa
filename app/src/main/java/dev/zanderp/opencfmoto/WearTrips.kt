@@ -143,8 +143,15 @@ object WearTrips {
                 done()
                 return@Thread
             }
-            val pts = downsample(trip.points.map { LatLng(it.lat, it.lon) }, 600)
-            val bounds = frame(pts, job.z, job.u, job.v, outPx.toDouble() / job.px)
+            // A bad point in one ride threw here: the app closed, and no other map was ever sent.
+            val (pts, bounds) = try {
+                val p = downsample(trip.points.filter { it.lat in -90.0..90.0 && it.lon in -180.0..180.0 }.map { LatLng(it.lat, it.lon) }, 600)
+                p to frame(p, job.z, job.u, job.v, outPx.toDouble() / job.px)
+            } catch (e: Exception) {
+                LogBus.log("[WEAR] map for trip ${job.id} failed: $e")
+                done()
+                return@Thread
+            }
             main.post { render(job.ctx.applicationContext, job.id, job.key, outPx, job.density, pts, bounds, job.node) }
         }, "wear-tripmap").start()
     }
@@ -160,15 +167,18 @@ object WearTrips {
             done = true
             val renderMs = android.os.SystemClock.elapsedRealtime() - t0
             Thread({
-                val bmp = if (base != null && project != null) {
-                    base.copy(Bitmap.Config.ARGB_8888, true).also { drawTrack(it, pts, project, density) }
-                } else {
-                    plainTrack(px, pts, bounds, density)
-                }
-                publish(ctx, id, key, bmp, withMap, renderMs, node)
-                // Up to ~4 MB each: give them back now rather than waiting for GC.
-                bmp.recycle()
-                done()
+                try {
+                    val bmp = if (base != null && project != null) {
+                        base.copy(Bitmap.Config.ARGB_8888, true).also { drawTrack(it, pts, project, density) }
+                    } else {
+                        plainTrack(px, pts, bounds, density)
+                    }
+                    publish(ctx, id, key, bmp, withMap, renderMs, node)
+                    // Up to ~4 MB each: give them back now rather than waiting for GC.
+                    bmp.recycle()
+                } catch (e: Throwable) {   // out of memory too
+                    LogBus.log("[WEAR] map for trip $id not drawn: $e")
+                } finally { done() }
             }, "wear-tripmap-draw").start()
         }
 

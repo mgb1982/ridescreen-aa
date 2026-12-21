@@ -48,6 +48,7 @@ object GroupRide {
     private const val AA_CARD_NAMED = 2             // events named on one card; the rest are counted
 
     private val main = Handler(Looper.getMainLooper())
+    private val msgIo = Executors.newSingleThreadExecutor { r -> Thread(r, "group-msg").apply { isDaemon = true } }
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "group-ride").apply { isDaemon = true } }
     private val listeners = CopyOnWriteArraySet<() -> Unit>()
 
@@ -75,7 +76,9 @@ object GroupRide {
     @Volatile var paused = false
         private set
 
-    @Volatile private var skewMs = 0L
+    /** Server clock minus this phone's. */
+    @Volatile var skewMs = 0L
+        private set
     @Volatile private var failures = 0
     @Volatile private var extraWaitMs = 0L
     @Volatile private var resynced = false
@@ -466,20 +469,22 @@ object GroupRide {
         }
     }
 
-    /** 3.2 · A quick message (fuel / wait / stop / help / ok), from the phone or the watch. [done] gets true when sent. */
-    fun sendMsg(k: String, done: (Boolean) -> Unit = {}) {
-        val s = session ?: return done(false)
-        if (k !in GroupRideLogic.QUICK_KINDS || "mq" !in caps) return done(false)
-        val url = GroupRideLogic.url(base(), GroupCall.MSG, s.code) ?: return done(false)
+    /** 3.2 · A quick message (fuel / wait / stop / help / ok), from the phone or the watch. [done] gets what became of it (GroupRideLogic.quickAnswer). */
+    fun sendMsg(k: String, done: (String) -> Unit = {}) {
+        val s = session ?: return done("nogroup")
+        if (k !in GroupRideLogic.QUICK_KINDS || "mq" !in caps) return done("failed")
+        val url = GroupRideLogic.url(base(), GroupCall.MSG, s.code) ?: return done("failed")
         val body = org.json.JSONObject().put("k", k).toString()
         val gen = generation
-        io.execute {
+        // Its own thread: a call for help waited behind a slow position post.
+        msgIo.execute {
             val res = request(url, body, s.token)
+            val err = GroupRideLogic.parseError(res.body)
             main.post {
-                if (gen != generation) return@post
-                LogBus.log("[GROUP] quick message $k: ${res.status}")
-                if (res.status in 200..299) kick()
-                done(res.status in 200..299)
+                val answer = if (gen != generation) "nogroup" else GroupRideLogic.quickAnswer(res.status, err.code, err.retryMs)
+                LogBus.log("[GROUP] quick message $k: ${res.status} → $answer")
+                if (answer == "sent") kick()
+                done(answer)
             }
         }
     }

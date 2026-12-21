@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: answers to the quick messages and to marking a spot -->
+    <string name="msg_tap_again">Tap again to send</string>
+    <string name="msg_sending">Sending…</string>
+    <string name="msg_sent">Sent</string>
+    <string name="msg_wait">Wait %1$d s</string>
+    <string name="msg_offline">Phone has no internet</string>
+    <string name="msg_nofix">No GPS</string>
+    <string name="msg_nogroup">Not in a group</string>
+    <string name="msg_failed">Not sent</string>
+    <string name="msg_unconfirmed">Not confirmed</string>
+    <string name="mark_spot">Mark this spot</string>
+    <string name="mark_ok">Spot saved</string>
+</resources>

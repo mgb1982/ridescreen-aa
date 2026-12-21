@@ -69,6 +69,7 @@
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/turn" />
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/parked" />
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/tile" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/summary" />
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/crash" />
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/hr" />
             </intent-filter>

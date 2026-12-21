@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: audit fixes -->
+    <string name="crash_fine_button">Добре съм: съобщи</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s съобщава, че е добре. Не се тревожете за предишния сигнал (%2$s).</string>
+    <string name="crash_sms_age">позиция отпреди %1$d мин</string>
+    <string name="live_stop_pending">Няма връзка: позицията ти ще бъде изтрита от линка, щом има интернет</string>
+    <string name="live_end_pending">Ще приключи, щом има интернет</string>
+    <string name="live_need_location">Разреши местоположението, за да споделяш пътуването на живо</string>
+    <string name="backup_restoring">Възстановяване на копието…</string>
+</resources>
