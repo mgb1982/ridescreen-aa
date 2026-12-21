@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Part of RideScreen AA (fork of OpenCfMoto). Free software under the GNU AGPL v3 or later.
+package dev.zanderp.opencfmoto
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class DestinationCoordsTest {
+    @Test fun readsPlainCoordinates() {
+        assertEquals(40.416775 to -3.70379, DestinationFlow.coords("40.416775,-3.703790"))
+        assertEquals(41.0 to 2.0, DestinationFlow.coords(" 41 , 2 "))
+    }
+
+    @Test fun leavesAddressesAlone() {
+        assertNull(DestinationFlow.coords("Calle Mayor 5, Madrid"))
+        assertNull(DestinationFlow.coords("28001"))
+    }
+
+    @Test fun rejectsOutOfRange() {
+        assertNull(DestinationFlow.coords("95.0,10.0"))
+        assertNull(DestinationFlow.coords("10.0,190.0"))
+        assertNull(DestinationFlow.coords("40,416775"))
+    }
+}

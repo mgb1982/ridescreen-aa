@@ -36,6 +36,8 @@ object NominatimSearch {
         query: String,
         nearLat: Double? = null,
         nearLon: Double? = null,
+        /** Search-as-you-type: Photon only, never Nominatim (its usage policy forbids autocomplete). */
+        liveOnly: Boolean = false,
         onResult: (List<MapPlace>) -> Unit,
         onError: (String) -> Unit,
     ) {
@@ -44,7 +46,7 @@ object NominatimSearch {
         val ticket = latest.next()
         thread(name = "place-search") {
             try {
-                val found = search(query, nearLat, nearLon) { latest.isLatest(ticket) }
+                val found = search(query, nearLat, nearLon, liveOnly) { latest.isLatest(ticket) }
                 if (latest.isLatest(ticket)) onResult(found)
             } catch (e: Exception) {
                 if (latest.isLatest(ticket)) onError(e.message ?: "Search failed")
@@ -56,7 +58,8 @@ object NominatimSearch {
     private const val PHOTON_TIMEOUT_MS = 5_000
 
     fun search(
-        query: String, nearLat: Double? = null, nearLon: Double? = null, wanted: () -> Boolean = { true },
+        query: String, nearLat: Double? = null, nearLon: Double? = null, liveOnly: Boolean = false,
+        wanted: () -> Boolean = { true },
     ): List<MapPlace> {
         val q = query.trim()
         if (q.isEmpty()) return emptyList()
@@ -76,7 +79,7 @@ object NominatimSearch {
             // A street with its number: Photon often answers with the street alone. Nominatim knows the door
             // when it is mapped, so its answer goes first.
             var doors = 0
-            if (number != null && photon.none { PlaceSearchLogic.sameNumber(it.houseNumber, number) }) {
+            if (!liveOnly && number != null && photon.none { PlaceSearchLogic.sameNumber(it.houseNumber, number) }) {
                 val exact = runCatching { searchNominatim(q, nearLat, nearLon) }.getOrDefault(emptyList())
                     .filter { PlaceSearchLogic.sameNumber(it.houseNumber, number) }
                 doors = exact.size
@@ -84,12 +87,15 @@ object NominatimSearch {
             }
             LogBus.log("[search] ${q.length} letters${if (number != null) ", house number ($doors doors from Nominatim)" else ""}: " +
                 "${photon.size} results in ${System.currentTimeMillis() - t0} ms")
-            if (photon.isNotEmpty()) rankScored(photon, q, nearLat, nearLon)
+            if (photon.isNotEmpty() || liveOnly) rankScored(photon, q, nearLat, nearLon)
             else rankScored(searchNominatim(q, nearLat, nearLon), q, nearLat, nearLon)
+        } else if (liveOnly) {
+            emptyList()
         } else {
             rankScored(searchNominatim(q, nearLat, nearLon), q, nearLat, nearLon)
         }
-        if (result.isNotEmpty()) cachePut(cacheKey, result)
+        // A live (Photon-only) answer is not kept: the full search may add the exact door from Nominatim.
+        if (result.isNotEmpty() && !liveOnly) cachePut(cacheKey, result)
         return result
     }
 

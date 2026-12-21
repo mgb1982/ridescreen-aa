@@ -164,6 +164,88 @@ class RoutesHubActivity : AppCompatActivity() {
         }
     }
 
+    private var liveSearch = Runnable {}
+    /** Bumped on every new search or clear, so an answer to older letters never fills the list. */
+    private var searchSeq = 0
+
+    /**
+     * Search [q] and list up to 6 places under the field: name, address and a button to keep it as Home or Work.
+     * While typing only Photon is asked (it allows search-as-you-type); without a location there is no live list,
+     * since the fallback (Nominatim) must not be used that way. "Go" keeps doing the full search.
+     */
+    private fun searchOnPhone(q: String, results: LinearLayout, goButton: TextView, pick: (MapPlace) -> Unit) {
+        val near = DestinationFlow.lastKnownLatLon(this)
+        if (q.length < 3 || near == null) { searchSeq++; results.removeAllViews(); return }
+        val seq = ++searchSeq
+        goButton.text = "…"
+        NominatimSearch.searchAsync(
+            query = q, nearLat = near.first, nearLon = near.second, liveOnly = true,
+            onResult = { places -> runOnUiThread {
+                if (seq != searchSeq || isFinishing || isDestroyed) return@runOnUiThread
+                goButton.setText(R.string.main_go)
+                results.removeAllViews()
+                if (places.isEmpty()) {
+                    results.addView(label(getString(R.string.gpx_no_results), 12f, R.font.archivo_regular, R.color.text_secondary)
+                        .apply { setPadding(dp(4), dp(10), 0, dp(2)) })
+                }
+                for (p in places.take(6)) results.addView(resultRow(p, pick), matchWrap(top = 6))
+            } },
+            onError = { runOnUiThread {
+                if (seq != searchSeq) return@runOnUiThread
+                goButton.setText(R.string.main_go)
+                results.removeAllViews()
+            } },
+        )
+    }
+
+    private fun resultRow(p: MapPlace, pick: (MapPlace) -> Unit): View {
+        val row = LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            background = round(RideColors.of(this@RoutesHubActivity, R.color.bg), 10, 0)
+            setPadding(dp(12), dp(10), dp(4), dp(10))
+            isClickable = true
+            setOnClickListener { pick(p) }
+        }
+        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        texts.addView(label(p.name, 14f, R.font.archivo_semibold, R.color.text_primary).apply {
+            maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        if (p.subtitle.isNotBlank()) {
+            texts.addView(label(p.subtitle, 12f, R.font.archivo_regular, R.color.text_secondary).apply {
+                maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
+            })
+        }
+        row.addView(texts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        row.addView(TextView(this).apply {
+            text = "☆"
+            textSize = 18f
+            gravity = Gravity.CENTER
+            setTextColor(color(R.color.text_secondary))
+            contentDescription = getString(R.string.dest_save_place)
+            setOnClickListener { v -> saveAs(v, p) }
+        }, LinearLayout.LayoutParams(dp(40), dp(40)))
+        return row
+    }
+
+    /** Keep a found place as Home or Work (its coordinates, so it is exactly this one). */
+    private fun saveAs(anchor: View, p: MapPlace) {
+        val menu = android.widget.PopupMenu(this, anchor)
+        menu.menu.add(0, QuickDestinations.SLOT_HOME, 0, "🏠 " + getString(R.string.dest_home))
+        menu.menu.add(0, QuickDestinations.SLOT_WORK, 1, "💼 " + getString(R.string.dest_work))
+        menu.setOnMenuItemClickListener { item ->
+            val slot = item.itemId
+            val name = getString(if (slot == QuickDestinations.SLOT_HOME) R.string.dest_home else R.string.dest_work)
+            SavedPlaces.set(this, slot, name, String.format(Locale.US, "%.6f,%.6f", p.lat, p.lon))
+            Toast.makeText(this, getString(R.string.dest_saved_as, name), Toast.LENGTH_SHORT).show()
+            val q = searchField?.text?.toString().orEmpty()
+            shown = ""
+            renderDestination()
+            searchField?.setText(q)
+            true
+        }
+        menu.show()
+    }
+
     private fun buildSearch(card: LinearLayout) {
         val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         val field = EditText(this).apply {
@@ -178,32 +260,52 @@ class RoutesHubActivity : AppCompatActivity() {
             setPadding(dp(12), dp(12), dp(12), dp(12))
         }
         searchField = field
-        fun go() {
-            (getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager)?.hideSoftInputFromWindow(field.windowToken, 0)
-            DestinationFlow.go(this, field.text?.toString().orEmpty()) { field.setText("") }
-        }
-        field.setOnEditorActionListener { _, _, _ -> go(); true }
-        // Live suggestions on the dash while typing (only while our own map is on the bike), as Home did.
-        field.addTextChangedListener(object : android.text.TextWatcher {
-            private val run = Runnable {
-                val q = field.text?.toString()?.trim().orEmpty()
-                if (q.length >= 2 && GpxSession.active && DashRemote.isAvailable) DashRemote.submit(q)
-            }
-            override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
-            override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) {}
-            override fun afterTextChanged(s: android.text.Editable?) { ui.removeCallbacks(run); ui.postDelayed(run, 350) }
-        })
-        row.addView(field, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        row.addView(TextView(this).apply {
+        val goButton = TextView(this).apply {
             setText(R.string.main_go)
             gravity = Gravity.CENTER
             textSize = 14f
             setTextColor(color(R.color.text_primary))
             typeface = ResourcesCompat.getFont(this@RoutesHubActivity, R.font.archivo_semibold)
             background = round(RideColors.of(this@RoutesHubActivity, R.color.surface_high), 12, 0)
-            setOnClickListener { go() }
-        }, LinearLayout.LayoutParams(dp(56), dp(44)).apply { marginStart = dp(8) })
+        }
+        // Places found while typing, listed on the phone (as on the iPhone): tap one to go there.
+        val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        fun hideKeyboard() =
+            (getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager)?.hideSoftInputFromWindow(field.windowToken, 0)
+        fun go() {
+            hideKeyboard()
+            ui.removeCallbacks(liveSearch)
+            searchSeq++
+            results.removeAllViews()
+            goButton.setText(R.string.main_go)
+            DestinationFlow.go(this, field.text?.toString().orEmpty()) { field.setText("") }
+        }
+        goButton.setOnClickListener { go() }
+        field.setOnEditorActionListener { _, _, _ -> go(); true }
+        liveSearch = Runnable {
+            val q = field.text?.toString()?.trim().orEmpty()
+            // Live suggestions on the dash while typing (only while our own map is on the bike), as Home did.
+            if (q.length >= 2 && GpxSession.active && DashRemote.isAvailable) DashRemote.submit(q)
+            searchOnPhone(q, results, goButton) { place ->
+                hideKeyboard()
+                field.setText("")
+                results.removeAllViews()
+                DestinationFlow.goPlace(this, place)
+            }
+        }
+        field.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
+            override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                ui.removeCallbacks(liveSearch)
+                if (s.isNullOrBlank()) { searchSeq++; results.removeAllViews(); goButton.setText(R.string.main_go); return }
+                ui.postDelayed(liveSearch, 350)
+            }
+        })
+        row.addView(field, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        row.addView(goButton, LinearLayout.LayoutParams(dp(56), dp(44)).apply { marginStart = dp(8) })
         card.addView(row)
+        card.addView(results, matchWrap())
         val chips = LinearLayout(this)
         card.addView(android.widget.HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false

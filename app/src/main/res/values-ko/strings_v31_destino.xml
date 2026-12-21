@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: search results listed on the phone in the Routes tab -->
+    <string name="dest_save_place">장소 저장</string>
+    <string name="dest_saved_as">%1$s(으)로 저장됨</string>
+</resources>

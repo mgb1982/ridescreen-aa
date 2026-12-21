@@ -25,6 +25,14 @@ object DestinationFlow {
             Toast.makeText(activity, R.string.main_type_place, Toast.LENGTH_SHORT).show()
             return
         }
+        // Coordinates (e.g. Home kept from a search result) are a place already: no search.
+        coords(text)?.let { (lat, lon) ->
+            val name = (0 until SavedPlaces.COUNT).firstOrNull { SavedPlaces.query(activity, it).trim() == text }
+                ?.let { SavedPlaces.name(activity, it) }?.takeIf { it.isNotBlank() } ?: text
+            onAccepted()
+            goPlace(activity, MapPlace(name, lat, lon))
+            return
+        }
         val aaLive = AaVideoBridge.pipeline != null
         val ourMapOnBike = GpxSession.active && DashRemote.isAvailable
         if (ourMapOnBike) {
@@ -44,6 +52,38 @@ object DestinationFlow {
             return
         }
         GpxActivity.startSearch(activity, text)
+    }
+
+    /**
+     * A place already chosen on the phone (a search result, or coordinates): our map on the bike takes it straight
+     * away; with Android Auto live it goes to the chosen navigation app by its coordinates; otherwise the Map hub
+     * opens with this one place listed, to start from there.
+     */
+    fun goPlace(activity: Activity, place: MapPlace) {
+        val aaLive = AaVideoBridge.pipeline != null
+        if (GpxSession.active && DashRemote.isAvailable) {
+            LogBus.log("[search] phone → dash: ${place.name}")
+            if (!GpxNavSync.request(place)) GpxActivity.startPlace(activity, place)
+            return
+        }
+        if (aaLive && !GpxSession.active) {
+            NavApps.ensureChosen(activity) {
+                LogBus.log("[search] AA: picked on the phone → ${place.name}")
+                NavLauncher.navigateLatLon(activity, place.lat, place.lon, place.name, LogBus::log)
+            }
+            return
+        }
+        GpxActivity.startPlace(activity, place)
+    }
+
+    private val COORDS = Regex("""^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$""")
+
+    /** "lat,lon" with a dot as decimal mark, in range; null for anything else. */
+    fun coords(text: String): Pair<Double, Double>? {
+        val m = COORDS.matchEntire(text) ?: return null
+        val lat = m.groupValues[1].toDoubleOrNull() ?: return null
+        val lon = m.groupValues[2].toDoubleOrNull() ?: return null
+        return if (lat in -90.0..90.0 && lon in -180.0..180.0) lat to lon else null
     }
 
     /** Look up [dest] (location-biased when possible), then fire the navigation app with lat/lng. */

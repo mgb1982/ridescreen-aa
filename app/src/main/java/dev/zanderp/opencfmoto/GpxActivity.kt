@@ -338,6 +338,14 @@ class GpxActivity : AppCompatActivity() {
             searchEdit.setText(q)
             searchEdit.post { runSearch() }
         }
+        intent.getStringExtra(EXTRA_PLACE_NAME)?.takeIf { intent.hasExtra(EXTRA_PLACE_LAT) }?.let { name ->
+            val place = MapPlace(
+                name, intent.getDoubleExtra(EXTRA_PLACE_LAT, 0.0), intent.getDoubleExtra(EXTRA_PLACE_LON, 0.0),
+                subtitle = intent.getStringExtra(EXTRA_PLACE_SUB).orEmpty(),
+            )
+            searchEdit.setText(name)
+            searchEdit.post { showResults(listOf(place)) }
+        }
     }
 
     private fun wireSettingsSegments() {
@@ -1415,6 +1423,22 @@ class GpxActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_SEARCH = "search_query"
+        /** One place already chosen elsewhere (name, lat, lon, subtitle): listed alone, ready to start. */
+        const val EXTRA_PLACE_NAME = "place_name"
+        const val EXTRA_PLACE_LAT = "place_lat"
+        const val EXTRA_PLACE_LON = "place_lon"
+        const val EXTRA_PLACE_SUB = "place_sub"
+
+        fun startPlace(ctx: Context, place: MapPlace) {
+            ctx.startActivity(
+                Intent(ctx, GpxActivity::class.java)
+                    .putExtra(EXTRA_PLACE_NAME, place.name)
+                    .putExtra(EXTRA_PLACE_LAT, place.lat)
+                    .putExtra(EXTRA_PLACE_LON, place.lon)
+                    .putExtra(EXTRA_PLACE_SUB, place.subtitle),
+            )
+        }
+
         /** The Routes tab opens the hub straight into one action. */
         const val EXTRA_ACTION = "action"
         const val ACTION_PICK = "pick_gpx"
