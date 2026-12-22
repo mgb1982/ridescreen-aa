@@ -155,7 +155,7 @@ const needText = (...variants) => {
 const formatFor = (...variants) => (variants.some((L) => (L || []).some(usesGroup)) ? 2 : 1);
 /** Height of a row of a group list. */
 const groupRowH = (l) => (l.h - (l.gap ?? DP.GROUP_GAP) * (l.rows - 1)) / l.rows;
-/** The same in 32-bit floats, as the app checks it: a row of exactly 24 must not pass here and fail there. */
+/** The same in 32-bit floats. Android checks it like this and iPhone apps up to 1.4 in 64 bits: a design must pass both. */
 const groupRowH32 = (l) => { const f = Math.fround; return f(f(f(l.h) - f(f(l.gap ?? DP.GROUP_GAP) * (l.rows - 1))) / l.rows); };
 /** Every picture a layer names (what has to be saved with it). */
 const layerPictures = (l) => [l.src, ...(l.items || []).flatMap((it) => [it.on, it.off]),
@@ -234,7 +234,7 @@ function checkPack(m, pictureNames) {
         case 'group_list':
           num('x'); num('y'); posn('w'); posn('h'); num('gap', false);
           if (!Number.isInteger(l.rows) || l.rows < 1 || l.rows > DP.MAX_GROUP_ROWS) bad(`${T('f_rows')}: 1–${DP.MAX_GROUP_ROWS}`);
-          else if (groupRowH32(l) < DP.MIN_GROUP_ROW) bad(T('err_group_row'));
+          else if (Math.min(groupRowH(l), groupRowH32(l)) < DP.MIN_GROUP_ROW) bad(T('err_group_row'));
           if (l.gap < 0) bad('"gap" ≥ 0');
           if (l.w < DP.MIN_GROUP_W) bad(`"w" ≥ ${DP.MIN_GROUP_W}`);
           for (const k of ['font', 'numFont']) if (has(l, k) && !DP.FONTS[l[k]]) bad(T('err_font'));
