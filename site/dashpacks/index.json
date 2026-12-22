@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "packs": [
     {
       "id": "corona",
@@ -2158,6 +2158,443 @@
       "sha256": "fb664c620536cb6600dd5bad400640bff996ebacc23047c96ce0cba0165dfc09",
       "preview": "azulgrana-mapa-noche.jpg",
       "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "abisal",
+      "version": 1,
+      "name": {
+        "es": "Abisal",
+        "en": "Abyss",
+        "ca": "Abissal"
+      },
+      "description": {
+        "es": "Una medusa cruza el fondo del mar: las revoluciones bajan por sus tentáculos como luz fría y, si las apuras, aparece un rape a ver qué brilla. De día y de noche.",
+        "en": "A jellyfish crosses the deep sea: the revs run down its tentacles as cold light and, if you push them, an anglerfish comes to see what is shining. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "abisal.rsdash",
+      "size": 2032710,
+      "sha256": "c22711a7cd091d48771f6af3fdfe016b7b69e2aeacc98e1df4b9b2b256051147",
+      "preview": "abisal-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "calavera",
+      "version": 1,
+      "name": {
+        "es": "Calavera",
+        "en": "Sugar Skull",
+        "ca": "Calavera"
+      },
+      "description": {
+        "es": "Una calavera de azúcar del Día de Muertos: las revoluciones hacen florecer la corona de cempasúchil, la temperatura y el voltaje van en los ojos y en la zona roja se encienden. De día y de noche.",
+        "en": "A Day of the Dead sugar skull: the revs bloom its crown of marigolds, coolant and volts sit in the eyes, and at the redline they catch fire. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "calavera.rsdash",
+      "size": 1660068,
+      "sha256": "859b4a5b1a4c57649a5f1bec9490924a2aa87ea5782cd464fc6fecb5d731ff55",
+      "preview": "calavera-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "cara-a",
+      "version": 1,
+      "name": {
+        "es": "Cara A",
+        "en": "Side A",
+        "ca": "Cara A"
+      },
+      "description": {
+        "es": "Un tocadiscos y su amplificador: el disco gira con la velocidad, el brazo avanza por los surcos con las revoluciones y el vúmetro se pone en rojo contigo. De día y de noche.",
+        "en": "A turntable and its amplifier: the record turns with the speed, the arm travels along the grooves with the revs and the level meter goes red with you. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "cara-a.rsdash",
+      "size": 1964661,
+      "sha256": "8496894a1b4c5a20683f29154fd3c2bf0484d7a3ec2c5dd62f2f150d680373aa",
+      "preview": "cara-a-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "cosmonauta",
+      "version": 1,
+      "name": {
+        "es": "Cosmonauta",
+        "en": "Cosmonaut",
+        "ca": "Cosmonauta"
+      },
+      "description": {
+        "es": "El casco de un cosmonauta con la velocidad en la visera dorada: las revoluciones encienden el aro de luces y el fuego del despegue sube por el reflejo. De día y de noche.",
+        "en": "A cosmonaut's helmet with the speed on the golden visor: the revs light the ring of lamps and the launch fire climbs up the reflection. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "cosmonauta.rsdash",
+      "size": 1139931,
+      "sha256": "d34e2d9b17c3c25b835c4f9a6cc90bf5d1124f172eafec8c0dd211775a152367",
+      "preview": "cosmonauta-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "diafragma",
+      "version": 1,
+      "name": {
+        "es": "Diafragma",
+        "en": "Aperture",
+        "ca": "Diafragma"
+      },
+      "description": {
+        "es": "El objetivo de una cámara: las revoluciones abren el diafragma pala a pala, el anillo de enfoque gira con la velocidad y los datos salen en el visor. De día y de noche.",
+        "en": "A camera lens: the revs open the aperture blade by blade, the focus ring turns with the speed and the readings show in the viewfinder. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "diafragma.rsdash",
+      "size": 4500926,
+      "sha256": "ad6ad97eb484c93e9d0e8456a13a8b07744f467e80853eb6698124179807b512",
+      "preview": "diafragma-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "dragon",
+      "version": 1,
+      "name": {
+        "es": "Dragón",
+        "en": "Dragon",
+        "ca": "Drac"
+      },
+      "description": {
+        "es": "Un dragón enroscado en laca y oro (de día, en porcelana azul): las revoluciones le encienden las escamas de la cola a la cabeza y en la zona roja escupe fuego.",
+        "en": "A coiled dragon in lacquer and gold (blue porcelain by day): the revs light its scales from tail to head and at the redline it breathes fire."
+      },
+      "author": "RideScreen",
+      "file": "dragon.rsdash",
+      "size": 2450943,
+      "sha256": "4a225000e9ae087cf754a5fbf2a20c92269a0349e9f131d075924d4ede5b3831",
+      "preview": "dragon-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "eclipse",
+      "version": 1,
+      "name": {
+        "es": "Eclipse",
+        "en": "Eclipse",
+        "ca": "Eclipsi"
+      },
+      "description": {
+        "es": "Las revoluciones empujan la luna por delante del sol: la corona crece según se cierra y en la zona roja salta el anillo de diamante. De día y de noche.",
+        "en": "The revs push the moon across the sun: the corona grows as it closes and the diamond ring flashes at the redline. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "eclipse.rsdash",
+      "size": 2035411,
+      "sha256": "a2bd5cdeea1479037febb7e1d4c2bee1f85c5bd079b0403e6b7360fc206793e4",
+      "preview": "eclipse-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "estanque",
+      "version": 1,
+      "name": {
+        "es": "Estanque",
+        "en": "Koi Pond",
+        "ca": "Estany"
+      },
+      "description": {
+        "es": "Un estanque visto desde arriba: la carpa roja nada alrededor de la velocidad con las revoluciones, la dorada es la brújula y los datos flotan en hojas de nenúfar. De día y de noche.",
+        "en": "A pond seen from above: the red koi swims round the speed with the revs, the golden one is the compass and the readings float on lily pads. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "estanque.rsdash",
+      "size": 500679,
+      "sha256": "ba00d4a8119182d65c6d7b6420cf94c6490ac2428d2e4d599bc3ede6bd4c0982",
+      "preview": "estanque-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "faro",
+      "version": 1,
+      "name": {
+        "es": "Faro",
+        "en": "Lighthouse",
+        "ca": "Far"
+      },
+      "description": {
+        "es": "Un faro en su roca: el haz de luz es la aguja del cuentarrevoluciones, la luna cruza el cielo con la hora y la zona roja trae la tormenta. De día y de noche.",
+        "en": "A lighthouse on its rock: the beam is the rev needle, the moon crosses the sky with the time and the redline brings the storm. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "faro.rsdash",
+      "size": 1309784,
+      "sha256": "1096e8ee87ce60a56db89a630b32dd071b8ce2c81706478cd5cd6e171106cb5a",
+      "preview": "faro-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "fin-de-trayecto",
+      "version": 1,
+      "name": {
+        "es": "Fin de trayecto",
+        "en": "End of the Line",
+        "ca": "Final de trajecte"
+      },
+      "description": {
+        "es": "El plano de metro de tu ruta: las revoluciones recorren la línea roja parada a parada, del ralentí al final de trayecto. De día y de noche.",
+        "en": "The underground map of your ride: the revs travel the red line stop by stop, from idle to the end of the line. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "fin-de-trayecto.rsdash",
+      "size": 720301,
+      "sha256": "f79bc4636af76fbf1c1c686060313aebb893a47de2767064afbc4c789f44617f",
+      "preview": "fin-de-trayecto-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "kintsugi",
+      "version": 1,
+      "name": {
+        "es": "Kintsugi",
+        "en": "Kintsugi",
+        "ca": "Kintsugi"
+      },
+      "description": {
+        "es": "Una bandeja de cerámica rota y reparada con oro: las revoluciones vierten el oro por las grietas desde el golpe hacia fuera y las últimas quedan en laca roja. De día y de noche.",
+        "en": "A broken ceramic tray mended with gold: the revs pour the gold along the cracks from the impact outwards, and the last ones stay in red lacquer. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "kintsugi.rsdash",
+      "size": 1444381,
+      "sha256": "136239e066f423b4e91469b5cfc6df566a5ce57d4bececd2a4be9a4ca570ff40",
+      "preview": "kintsugi-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "lobo",
+      "version": 1,
+      "name": {
+        "es": "Lobo",
+        "en": "Wolf",
+        "ca": "Llop"
+      },
+      "description": {
+        "es": "Un lobo de papel plegado: las revoluciones lo colorean cara a cara desde el pecho y en la zona roja abre los ojos. De día y de noche.",
+        "en": "A folded paper wolf: the revs colour it facet by facet from the chest up and at the redline it opens its eyes. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "lobo.rsdash",
+      "size": 1574319,
+      "sha256": "5f6ca53721566aa5dd28643f825902e7080cf2a08c6f4c786d2c76cd42bfe25c",
+      "preview": "lobo-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "moire",
+      "version": 1,
+      "name": {
+        "es": "Moaré",
+        "en": "Moiré",
+        "ca": "Moiré"
+      },
+      "description": {
+        "es": "Dos tramas impresas, una quieta y otra que gira con las revoluciones: el dibujo que se mueve no existe, lo crea la interferencia entre las dos. De día y de noche.",
+        "en": "Two printed patterns, one still and one turning with the revs: the moving figure isn't there, the interference between them makes it. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "moire.rsdash",
+      "size": 2256117,
+      "sha256": "fad3e409d6d2c83e6313b45021c0629478e65c19709d51687fff019f78e9f02d",
+      "preview": "moire-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "noria",
+      "version": 1,
+      "name": {
+        "es": "Noria",
+        "en": "Big Wheel",
+        "ca": "Nòria"
+      },
+      "description": {
+        "es": "Una feria: la noria gira con la velocidad, sus bombillas se encienden con las revoluciones y, si las apuras, empiezan los fuegos artificiales. De día y de noche.",
+        "en": "A funfair: the big wheel turns with the speed, its bulbs light up with the revs and, if you push them, the fireworks begin. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "noria.rsdash",
+      "size": 903443,
+      "sha256": "76ceddb400ae1565a81b7387abd75fb59e31d0ddc096c153a6de19babbd5220e",
+      "preview": "noria-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "ola",
+      "version": 1,
+      "name": {
+        "es": "La gran ola",
+        "en": "The Great Wave",
+        "ca": "La gran onada"
+      },
+      "description": {
+        "es": "Una estampa japonesa: la ola se levanta del mar con las revoluciones junto al monte Fuji y rompe en la zona roja; la velocidad va en el sol. De día y de noche.",
+        "en": "A Japanese woodblock print: the wave rises out of the sea with the revs beside Mount Fuji and breaks at the redline; the speed sits in the sun. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "ola.rsdash",
+      "size": 2326288,
+      "sha256": "a56d0afb9132335c6c596a5aa77fc4366ba660fafd23f46de6a94a8f4e37afe0",
+      "preview": "ola-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "pasaporte",
+      "version": 1,
+      "name": {
+        "es": "Pasaporte",
+        "en": "Passport",
+        "ca": "Passaport"
+      },
+      "description": {
+        "es": "Un pasaporte abierto: según suben las revoluciones se estampan los sellos de trece destinos míticos, y en la zona roja, el de entrada denegada. De noche se ve bajo luz ultravioleta.",
+        "en": "An open passport: as the revs climb it is stamped at thirteen legendary destinations, and at the redline, entry denied. At night it is seen under ultraviolet light."
+      },
+      "author": "RideScreen",
+      "file": "pasaporte.rsdash",
+      "size": 1973218,
+      "sha256": "225bd54b18f2c32e668bc831deeb7a2bbc6e92c28c760f27af5fb5c2947e3dc0",
+      "preview": "pasaporte-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "sakura",
+      "version": 1,
+      "name": {
+        "es": "Sakura",
+        "en": "Sakura",
+        "ca": "Sakura"
+      },
+      "description": {
+        "es": "Un cerezo viejo delante de la luna: las revoluciones lo florecen rama a rama y en la zona roja se levanta una tormenta de pétalos. De día y de noche.",
+        "en": "An old cherry tree in front of the moon: the revs open its blossom branch by branch and the redline raises a storm of petals. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "sakura.rsdash",
+      "size": 3461862,
+      "sha256": "da894d5b818151b7e506bd793e928022a0fd7424c7c2bd09b7e58ae2c6ac3c35",
+      "preview": "sakura-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "tourbillon",
+      "version": 1,
+      "name": {
+        "es": "Tourbillon",
+        "en": "Tourbillon",
+        "ca": "Tourbillon"
+      },
+      "description": {
+        "es": "Un reloj esqueleto con los engranajes a la vista: las revoluciones mueven ruedas que engranan de verdad y el volante oscila con el gas. De día y de noche.",
+        "en": "A skeleton watch with its gears on show: the revs drive wheels that really mesh and the balance swings with the throttle. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "tourbillon.rsdash",
+      "size": 1793661,
+      "sha256": "0d709de04cb48735816a41bed3910343ef83d157efcb3cb36dfbebb6a79182c7",
+      "preview": "tourbillon-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "volcan",
+      "version": 1,
+      "name": {
+        "es": "Volcán",
+        "en": "Volcano",
+        "ca": "Volcà"
+      },
+      "description": {
+        "es": "Un volcán partido por la mitad: las revoluciones hacen subir el magma por la chimenea y en la zona roja entra en erupción, con un dinosaurio que ya se lo olía. De día y de noche.",
+        "en": "A volcano cut in half: the revs push the magma up the vent and at the redline it erupts, with a dinosaur that saw it coming. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "volcan.rsdash",
+      "size": 1695369,
+      "sha256": "28bf1504bb34fe6786279560ea2947e8ad9818854e39b816474e417474d6780b",
+      "preview": "volcan-noche.jpg",
+      "hasMap": false,
       "platforms": [
         "android",
         "ios"

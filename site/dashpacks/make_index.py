@@ -237,6 +237,63 @@ SEED = {
     "decimo-carretera": {
         "es": "De Luis Gil: un décimo de lotería en el que la velocidad es el número, con sus cinco cifras (00087), y las revoluciones son la serie; temperatura, voltaje, trayecto, media, máxima y batería del móvil. De día y de noche.",
         "platforms": ["android", "ios"]},
+    "kintsugi": {
+        "es": "Una bandeja de cerámica rota y reparada con oro: las revoluciones vierten el oro por las grietas desde el golpe hacia fuera y las últimas quedan en laca roja. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "estanque": {
+        "es": "Un estanque visto desde arriba: la carpa roja nada alrededor de la velocidad con las revoluciones, la dorada es la brújula y los datos flotan en hojas de nenúfar. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "diafragma": {
+        "es": "El objetivo de una cámara: las revoluciones abren el diafragma pala a pala, el anillo de enfoque gira con la velocidad y los datos salen en el visor. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "moire": {
+        "es": "Dos tramas impresas, una quieta y otra que gira con las revoluciones: el dibujo que se mueve no existe, lo crea la interferencia entre las dos. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "abisal": {
+        "es": "Una medusa cruza el fondo del mar: las revoluciones bajan por sus tentáculos como luz fría y, si las apuras, aparece un rape a ver qué brilla. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "cosmonauta": {
+        "es": "El casco de un cosmonauta con la velocidad en la visera dorada: las revoluciones encienden el aro de luces y el fuego del despegue sube por el reflejo. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "noria": {
+        "es": "Una feria: la noria gira con la velocidad, sus bombillas se encienden con las revoluciones y, si las apuras, empiezan los fuegos artificiales. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "faro": {
+        "es": "Un faro en su roca: el haz de luz es la aguja del cuentarrevoluciones, la luna cruza el cielo con la hora y la zona roja trae la tormenta. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "pasaporte": {
+        "es": "Un pasaporte abierto: según suben las revoluciones se estampan los sellos de trece destinos míticos, y en la zona roja, el de entrada denegada. De noche se ve bajo luz ultravioleta.",
+        "platforms": ["android", "ios"]},
+    "eclipse": {
+        "es": "Las revoluciones empujan la luna por delante del sol: la corona crece según se cierra y en la zona roja salta el anillo de diamante. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "ola": {
+        "es": "Una estampa japonesa: la ola se levanta del mar con las revoluciones junto al monte Fuji y rompe en la zona roja; la velocidad va en el sol. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "sakura": {
+        "es": "Un cerezo viejo delante de la luna: las revoluciones lo florecen rama a rama y en la zona roja se levanta una tormenta de pétalos. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "dragon": {
+        "es": "Un dragón enroscado en laca y oro (de día, en porcelana azul): las revoluciones le encienden las escamas de la cola a la cabeza y en la zona roja escupe fuego.",
+        "platforms": ["android", "ios"]},
+    "calavera": {
+        "es": "Una calavera de azúcar del Día de Muertos: las revoluciones hacen florecer la corona de cempasúchil, la temperatura y el voltaje van en los ojos y en la zona roja se encienden. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "lobo": {
+        "es": "Un lobo de papel plegado: las revoluciones lo colorean cara a cara desde el pecho y en la zona roja abre los ojos. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "volcan": {
+        "es": "Un volcán partido por la mitad: las revoluciones hacen subir el magma por la chimenea y en la zona roja entra en erupción, con un dinosaurio que ya se lo olía. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "tourbillon": {
+        "es": "Un reloj esqueleto con los engranajes a la vista: las revoluciones mueven ruedas que engranan de verdad y el volante oscila con el gas. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "cara-a": {
+        "es": "Un tocadiscos y su amplificador: el disco gira con la velocidad, el brazo avanza por los surcos con las revoluciones y el vúmetro se pone en rojo contigo. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "fin-de-trayecto": {
+        "es": "El plano de metro de tu ruta: las revoluciones recorren la línea roja parada a parada, del ralentí al final de trayecto. De día y de noche.",
+        "platforms": ["android", "ios"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 
