@@ -33,8 +33,16 @@ internal object ChronoOverlay {
     ) {
         if (!active(state)) return
         // Visible zone: y < 326, and right of x = 676 only down to y = 284. Stay inside the left block.
-        val right = minOf(w, DashboardRenderer.VIS_RIGHT_STEP_X.toInt()).toFloat()
-        val bottom = minOf(h.toFloat(), DashboardRenderer.VIS_BOTTOM)
+        // A portrait dash shows the whole picture: the block below is made 560 wide and scaled to it.
+        if (TallLayout.isTall(w, h)) {
+            val k = w / TALL_W
+            c.save(); c.scale(k, k); block(c, TALL_W, h / k, state, imperial, labels); c.restore()
+        } else block(c, minOf(w, DashboardRenderer.VIS_RIGHT_STEP_X.toInt()).toFloat(), minOf(h.toFloat(), DashboardRenderer.VIS_BOTTOM), state, imperial, labels)
+    }
+
+    private const val TALL_W = 560f
+
+    private fun block(c: Canvas, right: Float, bottom: Float, state: ChronoState, imperial: Boolean, labels: ChronoLabels) {
         val cx = right / 2f
         val cy = bottom / 2f
         // Running: nothing on top, the rider needs the speed. Armed: only a small banner, not the whole dash.

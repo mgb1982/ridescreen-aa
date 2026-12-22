@@ -319,9 +319,16 @@ internal object DashboardRenderer {
             .mapNotNull { all[it] ?: phone[it] }
         // WINDOW draws in real canvas pixels (AaWindowLayout); the others in the virtual 800x416 space.
         val real = design == DashboardMode.Design.WINDOW && pack == null
-        val scale = if (real) 1f else minOf(w / W, h / H)
-        val dx = if (real) 0f else (w - W * scale) / 2f
-        val dy = if (real) 0f else (h - H * scale) / 2f
+        // 3.2 · on a portrait dash the built-in designs are laid out again over the whole height ([drawTall]);
+        // an imported design is one fixed picture and stays whole, centred.
+        val tallGroup = GroupDashPack.tall(pack, w, h)
+        val tall = !real && (pack == null || tallGroup) && TallLayout.isTall(w, h)
+        val scale = if (real) 1f else if (tall) w / TallLayout.W else minOf(w / W, h / H)
+        val dx = if (real || tall) 0f else (w - W * scale) / 2f
+        val dy = if (real || tall) 0f else (h - H * scale) / 2f
+        val spaceW = if (tall) TallLayout.W else W
+        val spaceH = if (tall) TallLayout.height(w, h) else H
+        fun face(cv: Canvas) = if (tall) drawTall(ctx, cv, d, p, design, all, cards, spaceH) else drawFace(ctx, cv, d, p, design, all, cards)
 
         val key = "${design.id}|$light|${w}x$h|$speedMax|$rpmMax|${visible.sorted().joinToString(",")}|" +
             "${cards.joinToString(",") { it.id }}|$accent|$standalone|${plan?.key}|${bg.key()}|${pack?.stamp}"
@@ -337,18 +344,19 @@ internal object DashboardRenderer {
                     // A crest with transparent pixels: the original background shows through it.
                     lc.save(); lc.translate(dx, dy); lc.scale(scale, scale)
                     pass = Pass.STATIC
-                    drawBackground(lc, p, design)
+                    drawBackground(lc, p, design, spaceW, spaceH)
                     lc.restore()
                 }
                 lc.drawBitmap(img, 0f, 0f, null)
                 lc.drawColor(alpha(p.bg, DashBackground.veilAlpha(bg.veil)))
             }
             imageBg = img != null
-            if (pack != null) DashPackRenderer.bleed(lc, pack, w, h, day = light)
+            if (pack != null && !tallGroup) DashPackRenderer.bleed(lc, pack, w, h, day = light)
             lc.save(); lc.translate(dx, dy); lc.scale(scale, scale)
             pass = Pass.STATIC
-            if (pack != null) DashPackRenderer.draw(ctx, lc, pack, d, day = light, still = true, speedMax = speedMax, rpmMax = rpmMax)
-            else drawFace(ctx, lc, d, p, design, all, cards)
+            if (tallGroup) DashPackRenderer.drawTallGroup(ctx, lc, pack!!, d, light, still = true, spaceH, speedMax, rpmMax)
+            else if (pack != null) DashPackRenderer.draw(ctx, lc, pack, d, day = light, still = true, speedMax = speedMax, rpmMax = rpmMax)
+            else face(lc)
             lc.restore()
             layer = layerBmp
             layerKey = key
@@ -357,9 +365,10 @@ internal object DashboardRenderer {
         c.save(); c.translate(dx, dy); c.scale(scale, scale)
         pass = Pass.LIVE
         if (pack != null) {
-            DashPackRenderer.draw(ctx, c, pack, d, day = light, still = false, speedMax = speedMax, rpmMax = rpmMax)
+            if (tallGroup) DashPackRenderer.drawTallGroup(ctx, c, pack, d, light, still = false, spaceH, speedMax, rpmMax)
+            else DashPackRenderer.draw(ctx, c, pack, d, day = light, still = false, speedMax = speedMax, rpmMax = rpmMax)
             if (DashFallback.showWarning(d.obdConfigured, d.obdLive)) txt(c, ctx.getString(R.string.dash_no_obd), 24f, 22f, 13f, p.muted, fLabel)
-        } else drawFace(ctx, c, d, p, design, all, cards)
+        } else face(c)
         c.restore()
         return target!!
     }
@@ -452,7 +461,7 @@ internal object DashboardRenderer {
             }
             return
         }
-        if (!imageBg) still { drawBackground(c, p, design) }
+        if (!imageBg) still { drawBackground(c, p, design, W, H) }
         // No header: the dash's own clock bar sits right above the frame.
         // Pit has its own wide RPM bar instead of the shift lights.
         // Without OBD there is no RPM to light them.
@@ -472,6 +481,133 @@ internal object DashboardRenderer {
         live {
             if (DashFallback.showWarning(d.obdConfigured, d.obdLive)) txt(c, ctx.getString(R.string.dash_no_obd), 24f, 22f, 13f, p.muted, fLabel)
         }
+    }
+
+    // ── portrait dash (3.2) ───────────────────────────────────────────────────────────────
+
+    /** [design] on a portrait dash: its own pieces in rows, the cards under them ([TallLayout]), in a space 400 units wide and [h] high. */
+    private fun drawTall(
+        ctx: Context, c: Canvas, d: DashboardMode.Data, p: Palette,
+        design: DashboardMode.Design, all: Map<String, Metric>, cards: List<Metric>, h: Float,
+    ) {
+        if (design == DashboardMode.Design.MAP) { drawFullMapTall(c, d, p, h); return }
+        val skin = design in DashSkins.DESIGNS
+        val frame = DashSkins.Frame(c, d, all, day = !night, still = pass == Pass.STATIC, drawBg = !imageBg,
+            speedMax = speedMax, rpmMax = rpmMax, plan = fb, accent = skinAccent)
+        if (skin) DashSkins.background(design, frame, TallLayout.W, h)
+        else if (!imageBg) still { drawBackground(c, p, design, TallLayout.W, h) }
+        if (!skin && design != DashboardMode.Design.PIT && !d.noObd) live {
+            c.save(); c.translate(40f, 2f); c.scale(.8f, .8f); c.translate(-200f, 0f)
+            drawShiftLights(c, d.rpm, p, design)
+            c.restore()
+        }
+        val rows = (if (skin) DashSkins.tall(design, frame, h >= TALL_ROOMY) else tallRows(c, d, p, design, all)).filter { it.isNotEmpty() }
+        val shown = when (design) {
+            DashboardMode.Design.SPORT, DashboardMode.Design.RACING, DashboardMode.Design.TOURING -> cards
+            DashboardMode.Design.PIT -> cards.take(4)
+            DashboardMode.Design.CLEAN -> listOfNotNull(all["coolant"], all["volt"], all["throttle"])
+            DashboardMode.Design.CLASSIC -> listOfNotNull(all["coolant"], all["volt"])
+            else -> emptyList()
+        }
+        val place = TallLayout.solve(rows.map { r -> r.map { TallLayout.Size(it.w, it.h) } }, shown.size, h, if (skin) 24f else TallLayout.BOTTOM)
+        rows.forEachIndexed { i, r ->
+            r.forEachIndexed { j, piece ->
+                val s = place.rows[i][j]
+                c.save(); c.translate(s.x, s.y); c.scale(s.k, s.k); c.translate(-piece.x, -piece.y)
+                piece.draw()
+                c.restore()
+            }
+        }
+        place.cards.forEachIndexed { i, b ->
+            drawCard(c, shown[i], b, p, when (design) {
+                DashboardMode.Design.RACING -> if (b.w >= 280f) CardLook.RACING_WIDE else CardLook.RACING
+                DashboardMode.Design.TOURING -> CardLook.TOURING
+                else -> CardLook.SPORT
+            })
+        }
+        live {
+            if (DashFallback.showWarning(d.obdConfigured, d.obdLive)) txt(c, ctx.getString(R.string.dash_no_obd), if (skin) 34f else 12f, 23f, 13f, p.muted, fLabel)
+        }
+    }
+
+    /** From this height (in 400-unit space) a portrait dash gives every bar of the photo-real faces its own row. */
+    private const val TALL_ROOMY = 560f
+
+    /** The pieces of the drawn designs, each at the coordinates it has in 800×416 (bars: made for 400 units). */
+    private fun tallRows(c: Canvas, d: DashboardMode.Data, p: Palette, design: DashboardMode.Design, a: Map<String, Metric>): List<List<DashPiece>> {
+        val gps = d.speedFromGps
+        val plan = fb
+        return when (design) {
+            DashboardMode.Design.SPORT -> listOf(
+                listOfNotNull(a["speed"]?.let { DashPiece(14f, 10f, 328f, 330f) { drawSportSpeed(c, it, 178f, 172f, 152f, p, gps) } }),
+                listOfNotNull(
+                    if (plan?.clockDial == true) DashPiece(-80f, -78f, 160f, 160f) { drawAnalogClock(c, d, 0f, 0f, 74f, p) }
+                    else a["rpm"]?.let { DashPiece(-80f, -78f, 160f, 160f) { scaled(c, 1.2f) { drawSmallDial(c, it, 0f, 0f, 62f, p, rpm = true) } } },
+                    a["throttle"]?.let { DashPiece(-80f, -78f, 160f, 160f) { scaled(c, 1.2f) { drawSmallDial(c, it, 0f, 0f, 62f, p, rpm = false) } } },
+                ),
+            )
+            DashboardMode.Design.RACING -> listOf(
+                listOfNotNull(a["rpm"]?.takeIf { plan == null }?.let { DashPiece(0f, -4f, 376f, 76f) { drawRacingTach(c, it, p, 2f, 0f, 372f, 46f) } }),
+                listOfNotNull(a["speed"]?.let { DashPiece(-2f, -4f, 376f, 158f) { drawSpeedPlate(c, it, gps, p, 0f, 0f, 372f, 150f, 1.5f) } }),
+                listOfNotNull(
+                    a["throttle"]?.let { DashPiece(428f, 104f, 200f, 106f) { drawRacingThrottle(c, it, 528f, 204f, 98f, p) } },
+                    DashPiece(652f, 118f, 117f, 76f) { still { drawCheckers(c, 652f, 124f, p) } },
+                ),
+            )
+            DashboardMode.Design.TOURING -> listOf(
+                listOf(DashPiece(25f, 14f, 376f, 214f) { still { drawLandscape(c, p) }; drawTouringSpeed(c, a["speed"], 205f, 190f, 168f, p, gps) }),
+                listOfNotNull(
+                    a["rpm"]?.takeIf { plan == null }?.let { DashPiece(424f, 12f, 86f, 194f) { drawTouringRpm(c, it, p, 432f, 58f, 48f, 142f) } },
+                    when {
+                        plan == null -> a["throttle"]?.let { DashPiece(558f, 24f, 188f, 190f) { drawTouringThrottle(c, it, 652f, 118f, 88f, p) } }
+                        plan.compass -> DashPiece(558f, 24f, 188f, 190f) { drawCompass(c, d, 652f, 118f, 88f, p) }
+                        plan.touringClock -> DashPiece(558f, 24f, 188f, 190f) { drawAnalogClock(c, d, 652f, 118f, 88f, p) }
+                        else -> null
+                    },
+                ),
+            )
+            DashboardMode.Design.CLEAN -> listOf(listOf(DashPiece(236f, 10f, 328f, 300f) { drawCleanDial(c, p, a) }))
+            DashboardMode.Design.PIT -> listOf(
+                if ("rpm" in a) listOf(DashPiece(0f, 0f, 372f, 84f) { drawPitBar(c, p, a["rpm"], 0f, 372f, 4f, 40f, 2f) }) else emptyList(),
+                if ("speed" in a) listOf(DashPiece(32f, 104f, 292f, 200f) { drawPitSpeed(c, p, a["speed"]) }) else emptyList(),
+            )
+            DashboardMode.Design.CLASSIC -> listOf(
+                listOfNotNull(a["speed"]?.let { DashPiece(54f, 22f, 292f, 292f) { drawClassicDial(c, it, 200f, 165f, p, DashDesignMath.speedScale(speedMax), false, "KM/H") } }),
+                listOfNotNull(
+                    if (plan?.clockDial == true) DashPiece(-115f, -115f, 230f, 230f) { drawAnalogClock(c, d, 0f, 0f, 108f, p) }
+                    else a["rpm"]?.let { DashPiece(-115f, -115f, 230f, 230f) { scaled(c, .8f) { drawClassicDial(c, it, 0f, 0f, p, DashDesignMath.rpmScale(rpmK), true, "×1000 RPM") } } },
+                ),
+            )
+            DashboardMode.Design.FOCUS -> listOf(
+                listOf(DashPiece(240f, 16f, 320f, 284f) { drawFocusHero(c, d, p, a) }),
+                listOf(DashPiece(0f, 0f, 372f, 12f) { drawFocusBar(c, d, p, a, 0f, 372f, 0f, 12f) }),
+                listOf(DashPiece(0f, 0f, 372f, 34f) { scaled(c, 1.3f) { drawFocusCorners(c, d, p, a, 0f, 286f, 20f) } }),
+            )
+            else -> emptyList()
+        }
+    }
+
+    private inline fun scaled(c: Canvas, k: Float, block: () -> Unit) { c.save(); c.scale(k, k); block(); c.restore() }
+
+    /** [DashboardMode.Design.MAP] in the pictures of the phone on a portrait dash: the map on top, the panel under it. */
+    private fun drawFullMapTall(c: Canvas, d: DashboardMode.Data, p: Palette, h: Float) {
+        val top = h - 198f
+        still {
+            drawPreviewMap(c, AaWindowLayout.Box(0, 0, TallLayout.W.toInt(), top.toInt()), p, 1f, card = false)
+            fill.shader = null
+            fill.color = p.bg
+            c.drawRect(0f, top, TallLayout.W, h, fill)
+            stroke.shader = null; stroke.color = p.fg; stroke.strokeWidth = 11f
+            mapPath.reset(); mapPath.moveTo(36f, top + 80f); mapPath.lineTo(36f, top + 46f); mapPath.lineTo(70f, top + 46f); c.drawPath(mapPath, stroke)
+            mapPath.reset(); mapPath.moveTo(58f, top + 26f); mapPath.lineTo(80f, top + 46f); mapPath.lineTo(58f, top + 66f); c.drawPath(mapPath, stroke)
+            txt(c, "350 m", 106f, top + 72f, 50f, p.fg, fValue)
+            fill.shader = null
+            fill.color = 0xFFE53935.toInt(); c.drawCircle(348f, h - 54f, 38f, fill)
+            fill.color = WHITE; c.drawCircle(348f, h - 54f, 29f, fill)
+            centerText(c, "50", 348f, h - 42f, 32f, 0xFF111111.toInt(), fValue)
+            txt(c, "km/h", 150f, h - 28f, 20f, p.muted, fLabel)
+        }
+        live { txt(c, d.speedKmh?.let { Math.round(it).toString() } ?: "—", 20f, h - 28f, 84f, p.fg, fValue) }
     }
 
     // ── effects ───────────────────────────────────────────────────────────────────────────
@@ -567,11 +703,11 @@ internal object DashboardRenderer {
 
     // ── background, header, shift lights ──────────────────────────────────────────────────
 
-    private fun drawBackground(c: Canvas, p: Palette, design: DashboardMode.Design) {
+    private fun drawBackground(c: Canvas, p: Palette, design: DashboardMode.Design, W: Float, H: Float) {
         resetFx()
         val center = if (night) lighten(p.bg, .07f) else lighten(p.bg, .5f)
         val edge = if (night) darken(p.bg, .6f) else darken(p.bg, .06f)
-        fx.shader = RadialGradient(W * .42f, H * .45f, W * .75f, intArrayOf(center, p.bg, edge),
+        fx.shader = RadialGradient(W * .42f, H * .45f, maxOf(W, H) * .75f, intArrayOf(center, p.bg, edge),
             floatArrayOf(0f, .6f, 1f), Shader.TileMode.CLAMP)
         c.drawRect(0f, 0f, W, H, fx)
         // Fine texture: carbon weave for Sport/Racing, a faint hex mesh for Touring.
@@ -1130,8 +1266,9 @@ internal object DashboardRenderer {
         val w = c.width; val h = c.height
         val win = AaWindowLayout.window(w, h)
         val col = AaWindowLayout.column(w, h)
-        val rows = AaColumnLayout.rows(col, cards.size.coerceAtMost(AaColumnLayout.MAX_CARDS))
-        val k = h / H // text scale: the other designs are tuned for 416 px of height
+        val rows = AaColumnLayout.rows(col, cards.size.coerceAtMost(AaColumnLayout.MAX_CARDS), TallLayout.isTall(w, h))
+        // Text scale: the other designs are tuned for 416 px of height (or 400 of width on a portrait dash).
+        val k = if (TallLayout.isTall(w, h)) w / TallLayout.W else h / H
         still {
             // Background is already p.bg; a thin frame marks where Android Auto goes.
             stroke.shader = null
@@ -1223,7 +1360,7 @@ internal object DashboardRenderer {
         live { centerText(c, d.speedKmh?.let { Math.round(it).toString() } ?: "—", 650f, 354f, 46f, WHITE, fValue) }
     }
 
-    private fun drawPreviewMap(c: Canvas, win: AaWindowLayout.Box, p: Palette, k: Float) {
+    private fun drawPreviewMap(c: Canvas, win: AaWindowLayout.Box, p: Palette, k: Float, card: Boolean = true) {
         val x = win.x.toFloat(); val y = win.y.toFloat(); val w = win.w.toFloat(); val h = win.h.toFloat()
         val radius = 8f * k
         c.save()
@@ -1272,6 +1409,7 @@ internal object DashboardRenderer {
         fill.color = p.accent
         c.drawCircle(px, py, 7.5f * k, fill)
         c.restore()
+        if (!card) return
         // Manoeuvre card: right-turn arrow and a fixed distance.
         val cw = 138f * k; val ch = 58f * k
         val cx0 = x + 14f * k; val cy0 = y + 14f * k
@@ -1302,6 +1440,12 @@ internal object DashboardRenderer {
 
     // CLEAN: huge speed, thin 270 degree RPM arc, three small readings.
     private fun drawClean(c: Canvas, d: DashboardMode.Data, p: Palette, a: Map<String, Metric>) {
+        drawCleanDial(c, p, a)
+        smallCards(c, p, listOf(a["coolant"], a["volt"]), 26f, 96f, 150f, 70f, 14f)
+        smallCards(c, p, listOf(a["throttle"]), 624f, 120f, 150f, 70f, 14f)
+    }
+
+    private fun drawCleanDial(c: Canvas, p: Palette, a: Map<String, Metric>) {
         val cx = 400f; val cy = 172f; val r = 150f
         val redFrom = DashDesignMath.redFraction(DashboardMode.RPM_RED, rpmMax.toDouble())
         box.set(cx - r, cy - r, cx + r, cy + r)
@@ -1342,18 +1486,21 @@ internal object DashboardRenderer {
             still { centerText(c, "KM/H", cx, 262f, 24f, p.muted, fLabel) }
             live { textWithGlow(c, value(speed), cx, 222f, 170f, p.fg, fValue, if (night) p.accent else null, center = true) }
         }
-        smallCards(c, p, listOf(a["coolant"], a["volt"]), 26f, 96f, 150f, 70f, 14f)
-        smallCards(c, p, listOf(a["throttle"]), 624f, 120f, 150f, 70f, 14f)
     }
 
     // PIT: wide 24 segment RPM bar with a scale, big speed on the left, up to four cards in a grid.
     private fun drawPit(c: Canvas, d: DashboardMode.Data, p: Palette, a: Map<String, Metric>, cards: List<Metric>) {
-        val n = 24; val gap = 4f
-        val x0 = 30f; val bw = 740f; val y0 = 26f; val bh = 36f
+        drawPitBar(c, p, a["rpm"], 30f, 740f, 26f, 36f, 4f)
+        drawPitSpeed(c, p, a["speed"])
+        val shown = cards.take(4)
+        DashLayout.cards(DashLayout.PIT, shown.size).forEachIndexed { i, b -> drawCard(c, shown[i], b, p, CardLook.SPORT) }
+    }
+
+    private fun drawPitBar(c: Canvas, p: Palette, rpm: Metric?, x0: Float, bw: Float, y0: Float, bh: Float, gap: Float) {
+        val n = 24
         val sw = (bw - gap * (n - 1)) / n
         val redFrom = DashDesignMath.redFraction(DashboardMode.RPM_RED, rpmMax.toDouble())
         val firstRed = DashDesignMath.firstRedSegment(n, redFrom)
-        val rpm = a["rpm"]
         if (rpm != null) {
             still {
                 for (i in 0 until n) {
@@ -1362,8 +1509,8 @@ internal object DashboardRenderer {
                     fill.color = if (i >= firstRed) alpha(p.red, 0x40) else p.track
                     c.drawRoundRect(box, 3f, 3f, fill)
                 }
-                for ((f, label) in DashDesignMath.barLabels(rpmK)) centerText(c, label, x0 + bw * f, 84f, 15f, p.muted, fSemi)
-                txt(c, "rpm ×1000", x0, 108f, 14f, p.muted, fLabel)
+                for ((f, label) in DashDesignMath.barLabels(rpmK)) centerText(c, label, x0 + bw * f, y0 + bh + 22f, 15f, p.muted, fSemi)
+                txt(c, "rpm ×1000", x0, y0 + bh + 46f, 14f, p.muted, fLabel)
             }
             live {
                 val lit = DashDesignMath.litSegments(DashDesignMath.fraction(rpm.value, rpm.max), n)
@@ -1382,13 +1529,13 @@ internal object DashboardRenderer {
                 }
             }
         }
-        val speed = a["speed"]
+    }
+
+    private fun drawPitSpeed(c: Canvas, p: Palette, speed: Metric?) {
         if (speed != null) {
             still { txt(c, "KM/H", 52f, 296f, 24f, p.muted, fLabel) }
             live { textWithGlow(c, value(speed), 40f, 262f, 210f, p.fg, fValue, if (night) p.accent else null) }
         }
-        val shown = cards.take(4)
-        DashLayout.cards(DashLayout.PIT, shown.size).forEachIndexed { i, b -> drawCard(c, shown[i], b, p, CardLook.SPORT) }
     }
 
     // CLASSIC: two round dials with needles, a small centre panel with coolant and voltage.
@@ -1446,15 +1593,12 @@ internal object DashboardRenderer {
 
     // FOCUS: one huge reading; the hero follows the situation (see FocusHero), the rest is dimmed.
     private fun drawFocus(c: Canvas, d: DashboardMode.Data, p: Palette, a: Map<String, Metric>) {
-        val dim = alpha(p.muted, 0xCC)
-        val redFrom = DashDesignMath.redFraction(DashboardMode.RPM_RED, rpmMax.toDouble())
-        val bx = 170f; val bw = 460f; val by = 306f; val bh = 6f
-        still {
-            box.set(bx, by, bx + bw, by + bh)
-            fill.shader = null
-            fill.color = p.track
-            c.drawRoundRect(box, 3f, 3f, fill)
-        }
+        drawFocusHero(c, d, p, a)
+        drawFocusCorners(c, d, p, a, 40f, 760f, 60f)
+        drawFocusBar(c, d, p, a, 170f, 460f, 306f, 6f)
+    }
+
+    private fun drawFocusHero(c: Canvas, d: DashboardMode.Data, p: Palette, a: Map<String, Metric>) {
         live {
             val (label, v, unit, color) = when (hero) {
                 FocusHero.Hero.COOLANT -> HeroView("COOLANT", whole(d.coolant), "°C", when (DashboardMode.coolantLevel(d.coolant ?: 0.0)) {
@@ -1473,26 +1617,44 @@ internal object DashboardRenderer {
             }
             textWithGlow(c, v, 400f, 262f, 232f, color, fValue, if (night) color else null, center = true)
             centerText(c, unit, 400f, 292f, 24f, p.muted, fLabel)
-            // Dimmed corners: RPM left, coolant right (the speed instead while coolant is the hero).
+        }
+    }
+
+    /** Dimmed readings: RPM at [xl], coolant ending at [xr] (the speed instead while coolant is the hero). */
+    private fun drawFocusCorners(c: Canvas, d: DashboardMode.Data, p: Palette, a: Map<String, Metric>, xl: Float, xr: Float, y: Float) {
+        val dim = alpha(p.muted, 0xCC)
+        live {
             if (fb != null) {
                 // Phone layout: the time on the left, the first substitute on the right (the speed while coolant is the hero).
                 if (fb?.clockDial == true || "clock" in a) d.clockMs?.let {
-                    txt(c, DashPhoneMath.clockText(it, TimeZone.getDefault().getOffset(it)), 40f, 60f, 22f, dim, fSemi)
+                    txt(c, DashPhoneMath.clockText(it, TimeZone.getDefault().getOffset(it)), xl, y, 22f, dim, fSemi)
                 }
-            } else if ("rpm" in a) txt(c, whole(d.rpm) + " rpm", 40f, 60f, 22f, dim, fSemi)
+            } else if ("rpm" in a) txt(c, whole(d.rpm) + " rpm", xl, y, 22f, dim, fSemi)
             if (hero == FocusHero.Hero.COOLANT) {
-                if ("speed" in a) rightText(c, whole(d.speedKmh) + " km/h", 760f, 60f, 22f, dim, fSemi)
+                if ("speed" in a) rightText(c, whole(d.speedKmh) + " km/h", xr, y, 22f, dim, fSemi)
             } else if (fb != null) {
-                a["coolant"]?.let { m -> rightText(c, value(m) + (if (m.unit.isEmpty()) "" else " " + m.unit), 760f, 60f, 22f, dim, fSemi) }
+                a["coolant"]?.let { m -> rightText(c, value(m) + (if (m.unit.isEmpty()) "" else " " + m.unit), xr, y, 22f, dim, fSemi) }
             } else if ("coolant" in a) {
-                rightText(c, whole(d.coolant) + " °C", 760f, 60f, 22f, dim, fSemi)
+                rightText(c, whole(d.coolant) + " °C", xr, y, 22f, dim, fSemi)
             }
+        }
+    }
+
+    private fun drawFocusBar(c: Canvas, d: DashboardMode.Data, p: Palette, a: Map<String, Metric>, bx: Float, bw: Float, by: Float, bh: Float) {
+        val redFrom = DashDesignMath.redFraction(DashboardMode.RPM_RED, rpmMax.toDouble())
+        still {
+            box.set(bx, by, bx + bw, by + bh)
+            fill.shader = null
+            fill.color = p.track
+            c.drawRoundRect(box, bh / 2f, bh / 2f, fill)
+        }
+        live {
             if ("rpm" in a && fb == null) {
                 val f = DashDesignMath.fill(DashDesignMath.fraction(d.rpm, rpmMax.toDouble()), redFrom)
                 fun seg(from: Float, to: Float, color: Int) {
                     box.set(bx + bw * from, by, bx + bw * to, by + bh)
                     fill.color = color
-                    c.drawRoundRect(box, 3f, 3f, fill)
+                    c.drawRoundRect(box, bh / 2f, bh / 2f, fill)
                 }
                 if (f.accentTo > 0f) seg(0f, f.accentTo, p.accent)
                 if (f.hasRed) seg(f.redFrom, f.redTo, p.red)

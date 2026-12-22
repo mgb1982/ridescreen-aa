@@ -27,10 +27,12 @@ internal object GroupDashOverlay {
 
     internal fun draw(c: Canvas, w: Int, h: Int, line: String) {
         // Visible zone of the dash: left block, above y = 326 (see ChronoOverlay).
-        val right = minOf(w, DashboardRenderer.VIS_RIGHT_STEP_X.toInt()).toFloat()
-        val bottom = minOf(h.toFloat(), DashboardRenderer.VIS_BOTTOM)
+        val tall = TallLayout.isTall(w, h)   // a portrait dash shows the whole picture
+        val right = if (tall) w.toFloat() else minOf(w, DashboardRenderer.VIS_RIGHT_STEP_X.toInt()).toFloat()
+        val bottom = if (tall) h.toFloat() else minOf(h.toFloat(), DashboardRenderer.VIS_BOTTOM)
         val cx = right / 2f
         text.textSize = 26f
+        text.textSize *= DashLayout.fitScale(right - 60f, text.measureText(line))
         val half = minOf(text.measureText(line) / 2f + 22f, right / 2f - 8f)
         val top = bottom - 52f
         c.drawRoundRect(cx - half, top, cx + half, top + 40f, 20f, 20f, shade)

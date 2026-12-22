@@ -439,14 +439,14 @@ class HudViewActivity : AppCompatActivity() {
         host.postDelayed(offlineWatch, 1000)
         val design = DashboardMode.design(this)
         val key = "${design.id}|${DashboardMode.isLight(this)}|${DashboardMode.accent(this)}|" +
-            "${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}|${DashboardMode.packKey(this)}"
+            "${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}|${DashboardMode.packKey(this)}|${DashboardMode.previewSize(this)}"
         if (key == offlineKey) return
         offlineKey = key
         val img = findViewById<ImageView>(R.id.hud_offline_img)
         val app = applicationContext
         Thread({
             val bmp = try {
-                DashboardMode.preview(app, design, CuadroLogic.PREVIEW_W, CuadroLogic.PREVIEW_H)
+                DashboardMode.previewSize(app).let { (w, h) -> DashboardMode.preview(app, design, w, h) }
             } catch (_: Exception) { null }
             runOnUiThread {
                 if (bmp != null && offlineKey == key && !isFinishing) img.setImageBitmap(bmp)

@@ -31,6 +31,8 @@ class DashLabActivity : Activity() {
     private val out by lazy { File(filesDir, "lab").apply { deleteRecursively(); mkdirs() } }
     private var vp: VideoPipeline? = null
     @Volatile private var pulling = false
+    private var dashW = 800
+    private var dashH = 416
     private var lat = 41.3851
     private var lon = 2.1734
     private var course = 90f
@@ -58,7 +60,7 @@ class DashLabActivity : Activity() {
         ui {
             val r = GroupRide.sharedRoute
             if (onRoute != null && r != null) GpxSession.prepareShared(r, GroupRide.sharedRev, r.name ?: "lab") else GpxSession.prepareFreeRide()
-            vp = VideoPipeline(applicationContext, 800, 416, LogBus::log).also { it.start() }
+            vp = VideoPipeline(applicationContext, dashW, dashH, LogBus::log).also { it.start() }
         }
         pulling = true
         Thread({ var n = 0; val t0 = SystemClock.elapsedRealtime(); vp?.onBikeDataStart(); while (pulling) { if (vp?.pollFrame(700) != null) n++ }; say("fotogramas servidos: $n en ${(SystemClock.elapsedRealtime() - t0) / 1000} s") }, "lab-dash").start()
@@ -123,7 +125,7 @@ class DashLabActivity : Activity() {
         val p = VideoPipeline::class.java.getDeclaredField("presentation").apply { isAccessible = true }.get(vp) as? Presentation
         val w = p?.window
         if (w == null) { say("$name: nada en el cuadro"); return }
-        val bmp = Bitmap.createBitmap(800, 416, Bitmap.Config.ARGB_8888)
+        val bmp = Bitmap.createBitmap(dashW, dashH, Bitmap.Config.ARGB_8888)
         val done = java.util.concurrent.CountDownLatch(1)
         var res = -1
         PixelCopy.request(w, bmp, { res = it; done.countDown() }, Handler(shotThread.looper))
@@ -182,7 +184,7 @@ class DashLabActivity : Activity() {
             s.startsWith("nav") -> {
                 down()
                 main.post { GpxSession.prepareNavTo(MapPlace(name = "Plaça d'Espanya", lat = 41.3751, lon = 2.1491)) }; Thread.sleep(300)
-                ui { vp = VideoPipeline(applicationContext, 800, 416, LogBus::log).also { it.start() } }
+                ui { vp = VideoPipeline(applicationContext, dashW, dashH, LogBus::log).also { it.start() } }
                 pulling = true
                 val p = vp
                 Thread({ p?.onBikeDataStart(); while (pulling) p?.pollFrame(700) }, "lab-dash").start()
@@ -218,12 +220,14 @@ class DashLabActivity : Activity() {
             }
             // at:41.41286/2.19961/45 puts the bike there, heading that way (a straight road with a known limit).
             s.startsWith("at:") -> s.removePrefix("at:").split("/").let { lat = it[0].toDouble(); lon = it[1].toDouble(); course = it[2].toFloat() }
+            // size:480x736 is another dash from here on (a portrait one).
+            s.startsWith("size:") -> { down(); s.removePrefix("size:").split("x").let { dashW = it[0].toInt(); dashH = it[1].toInt() } }
             s.startsWith("wait:") -> ride(s.removePrefix("wait:").toDouble())
             s == "down" -> down()
             s.startsWith("design:") -> ui { DashboardMode.setDesign(applicationContext, DashboardMode.Design.byId(s.removePrefix("design:"))) }
             s == "on" || s == "off" -> { up(); dash(s == "on") }
             s.startsWith("preview:") -> {
-                val b = DashboardMode.preview(applicationContext, DashboardMode.Design.byId(s.removePrefix("preview:")), 800, 416)
+                val b = DashboardMode.preview(applicationContext, DashboardMode.Design.byId(s.removePrefix("preview:")), dashW, dashH)
                 File(out, "preview.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
             }
             else -> say("no sé qué es")

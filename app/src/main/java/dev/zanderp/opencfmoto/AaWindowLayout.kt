@@ -10,6 +10,8 @@ package dev.zanderp.opencfmoto
 object AaWindowLayout {
     /** Share of the canvas width the window takes (left side); the data column gets the rest. */
     const val WINDOW_SHARE = 0.64f
+    /** Share of the height it takes on a portrait dash. */
+    const val TALL_WINDOW_SHARE = 0.62f
 
     class Box(val x: Int, val y: Int, val w: Int, val h: Int)
 
@@ -23,8 +25,9 @@ object AaWindowLayout {
 
     private fun scale(canvasW: Int, canvasH: Int) = minOf(canvasW / DESIGN_W, canvasH / DESIGN_H)
 
-    /** Lowest visible canvas row in the left and centre part of the dash. */
+    /** Lowest visible canvas row in the left and centre part of the dash. A portrait dash lays no strip over the picture. */
     fun visibleBottom(canvasW: Int, canvasH: Int): Int {
+        if (TallLayout.isTall(canvasW, canvasH)) return canvasH
         val k = scale(canvasW, canvasH)
         val dy = (canvasH - DESIGN_H * k) / 2f
         return minOf(canvasH.toFloat(), dy + DashboardRenderer.VIS_BOTTOM * k).toInt()
@@ -32,6 +35,7 @@ object AaWindowLayout {
 
     /** Lowest visible row right of [visibleStepX], where the dash's strip steps up. */
     fun visibleBottomRight(canvasW: Int, canvasH: Int): Int {
+        if (TallLayout.isTall(canvasW, canvasH)) return canvasH
         val k = scale(canvasW, canvasH)
         val dy = (canvasH - DESIGN_H * k) / 2f
         return minOf(canvasH.toFloat(), dy + DashboardRenderer.VIS_BOTTOM_RIGHT * k).toInt()
@@ -47,9 +51,12 @@ object AaWindowLayout {
      * The Android Auto window, left side. It ends above the dash's own bottom strip: before, it ran the
      * full canvas height, so the picture was centred in a box that reached under the strip, sat low with
      * a dead band on top and had its bottom row hidden (tester photos, 22 Nov 2026).
+     * 3.2 · on a portrait dash it goes on top, over the whole width, with the data under it.
      */
     fun window(canvasW: Int, canvasH: Int): Box {
         val m = margin(canvasH)
+        if (TallLayout.isTall(canvasW, canvasH))
+            return Box(m, m, maxOf(1, canvasW - 2 * m), maxOf(1, (canvasH * TALL_WINDOW_SHARE).toInt() - m))
         val w = (canvasW * WINDOW_SHARE).toInt() - m
         return Box(m, m, maxOf(1, w - m), maxOf(1, visibleBottom(canvasW, canvasH) - 2 * m))
     }
@@ -73,12 +80,16 @@ object AaWindowLayout {
         return Box(x0, y0, x1 - x0, y1 - y0)
     }
 
+    /** The design in use is the group's: on a portrait dash it has its own layout ([TallGroup]). Set by [DashboardMode.aaWindow]. */
+    @Volatile var group = false
+
     /** The map on the whole dash ([DashboardMode.Design.MAP]). Set by [DashboardMode.aaWindow]. */
     @Volatile var whole = false
 
     /** Where Android Auto goes right now: the whole dash, the imported design's rectangle, or the built-in window. */
     fun active(canvasW: Int, canvasH: Int): Box = when {
         whole -> Box(0, 0, canvasW, canvasH)
+        group && packScreen != null && TallLayout.isTall(canvasW, canvasH) -> TallGroup.window(canvasW, canvasH)
         else -> packScreen?.let { fromDesign(it, canvasW, canvasH) } ?: window(canvasW, canvasH)
     }
 
@@ -91,10 +102,14 @@ object AaWindowLayout {
         return Cover(left, right)
     }
 
-    /** The data column to the right of the window; its lower edge clears the strip's raised part too. */
+    /** The data column to the right of the window (under it on a portrait dash); its lower edge clears the strip's raised part too. */
     fun column(canvasW: Int, canvasH: Int): Box {
         val m = margin(canvasH)
         val win = window(canvasW, canvasH)
+        if (TallLayout.isTall(canvasW, canvasH)) {
+            val top = win.y + win.h + 2 * m
+            return Box(m, top, win.w, maxOf(1, canvasH - m - top))
+        }
         val x = win.x + win.w + 2 * m
         val w = maxOf(1, canvasW - m - x)
         val bottom = if (x + w > visibleStepX(canvasW, canvasH)) visibleBottomRight(canvasW, canvasH)

@@ -66,6 +66,67 @@ internal object DashPackRenderer {
     }
 
     /**
+     * 3.2 · the group's design on a portrait dash ([TallGroup]), in a space 400 wide and [h] high: the same picture and
+     * the same layers, each block moved to its new place.
+     */
+    fun drawTallGroup(
+        ctx: Context, c: Canvas, inst: DashPackStore.Installed, d: DashboardMode.Data, day: Boolean, still: Boolean, h: Float,
+        speedMax: Int, rpmMax: Int,
+    ) {
+        this.speedMax = speedMax
+        this.rpmMax = rpmMax
+        val p = TallGroup.place(h)
+        val w = TallLayout.W
+        val headX = 10f
+        val chipX = floatArrayOf(w * .25f + 4f - TallGroup.LAST[2] / 2f, w * .75f - 4f - TallGroup.STOP[2] / 2f)
+        val layers = inst.pack.layers(day)
+        if (still) {
+            val bg = with(DashPack) { inst.pack.backdrop(day) } ?: return
+            val src = bitmap(inst, bg.src) ?: return
+            val kx = src.width / bg.w; val ky = src.height / bg.h
+            fun piece(sx: Float, sy: Float, sw: Float, sh: Float, x: Float, y: Float, dw: Float, dh: Float) {
+                val from = android.graphics.Rect(
+                    ((sx - bg.x) * kx).toInt().coerceIn(0, src.width - 1), ((sy - bg.y) * ky).toInt().coerceIn(0, src.height - 1),
+                    ((sx + sw - bg.x) * kx).toInt().coerceIn(1, src.width), ((sy + sh - bg.y) * ky).toInt().coerceIn(1, src.height),
+                )
+                rect.set(x, y, x + dw, y + dh)
+                c.drawBitmap(src, from, rect, paint)
+            }
+            reset()
+            // The ground: the plain texture at the left of the frame, repeated at its own size.
+            var y = 0f
+            while (y < h) { var x = 0f; while (x < w) { piece(-100f, 120f, 80f, 80f, x, y, 80f, 80f); x += 80f }; y += 80f }
+            // The window's frame keeps its corners and stretches its sides.
+            val (wx, wy, ww, wh) = TallGroup.WINDOW
+            val k = 30f
+            val sx = floatArrayOf(wx, wx + k, wx + ww - k); val sw = floatArrayOf(k, ww - 2 * k, k)
+            val sy = floatArrayOf(wy, wy + k, wy + wh - k); val sh = floatArrayOf(k, wh - 2 * k, k)
+            val dw = w - 2f
+            val dx = floatArrayOf(1f, 1f + k, 1f + dw - k); val dws = floatArrayOf(k, dw - 2 * k, k)
+            val dy = floatArrayOf(4f, 4f + k, 4f + p.windowH - k); val dhs = floatArrayOf(k, p.windowH - 2 * k, k)
+            for (i in 0..2) for (j in 0..2) piece(sx[i], sy[j], sw[i], sh[j], dx[i], dy[j], dws[i], dhs[j])
+            TallGroup.HEADER.let { piece(it[0], it[1], it[2], it[3], headX, p.headerY, it[2], it[3]) }
+            TallGroup.LIST.let { piece(it[0], it[1], it[2], it[3], headX, p.listY, it[2], p.listH) }
+            TallGroup.LAST.let { piece(it[0], it[1], it[2], it[3], chipX[0], p.footerY, it[2], it[3]) }
+            TallGroup.STOP.let { piece(it[0], it[1], it[2], it[3], chipX[1], p.footerY, it[2], it[3]) }
+        }
+        for (layer in layers) {
+            fun at(from: FloatArray, x: Float, y: Float, draw: () -> Unit) { c.save(); c.translate(x - from[0], y - from[1]); draw(); c.restore() }
+            when (layer) {
+                is DashPack.Layer.Text -> if (still != layer.live) when {
+                    layer.y < TallGroup.LIST[1] -> at(TallGroup.HEADER, headX, p.headerY) { text(ctx, c, layer, d) }
+                    layer.x < TallGroup.STOP[0] -> at(TallGroup.LAST, chipX[0], p.footerY) { text(ctx, c, layer, d) }
+                    else -> at(TallGroup.STOP, chipX[1], p.footerY) { text(ctx, c, layer, d) }
+                }
+                is DashPack.Layer.Bar -> at(TallGroup.HEADER, headX, p.headerY) { bar(c, inst, layer, d, still) }
+                is DashPack.Layer.GroupList -> if (!still)
+                    groupList(ctx, c, inst, layer.copy(x = headX + 2f, y = p.listY + 4f, w = 376f, h = p.listH - 8f, rows = p.rows, gap = p.rowGap), d)
+                else -> {}
+            }
+        }
+    }
+
+    /**
      * A dash wider (or taller) than 800×416 shows the design centred. Instead of plain bars, the sides carry on the
      * pack's full background: its outer edge (a 3% strip) stretched over the bar and softened through a tiny
      * bitmap, so sky, sea or snow just continue. Static pass, real canvas pixels.

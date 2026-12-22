@@ -37,8 +37,9 @@ import kotlin.math.sin
  * right of [DashboardRenderer.VIS_RIGHT_STEP_X]): the Zontes dash lays its own strip over the bottom.
  */
 internal object DashSkins {
-    private const val W = 800f
-    private const val H = 416f
+    /** Space the background fills: 800×416, or the portrait one while [background] runs. */
+    private var W = 800f
+    private var H = 416f
 
     val DESIGNS = setOf(
         DashboardMode.Design.LED, DashboardMode.Design.ANALOG, DashboardMode.Design.VFD,
@@ -79,6 +80,43 @@ internal object DashSkins {
         }
         reset()
     }
+
+    // ───────────────────────── portrait dash (3.2)
+
+    /** The background of [design] over a [w]×[h] space (portrait dash); the pieces go on top ([tall]). */
+    fun background(design: DashboardMode.Design, f: Frame, w: Float, h: Float) {
+        if (!f.still || !f.drawBg) return
+        val w0 = W; val h0 = H
+        W = w; H = h
+        reset()
+        try {
+            when (design) {
+                DashboardMode.Design.LED -> ledBg(f)
+                DashboardMode.Design.ANALOG -> analogBg(f)
+                DashboardMode.Design.VFD -> { vfdBg(f); vfdGlass(f) }
+                DashboardMode.Design.MINIMAL -> minimalBg(f)
+                DashboardMode.Design.COCKPIT -> cockpitBg(f)
+                else -> Unit
+            }
+        } finally { W = w0; H = h0; reset() }
+    }
+
+    /** The face of [design] in rows of pieces for a portrait dash ([TallLayout] places them). [roomy]: a long dash, one bar per row. */
+    fun tall(design: DashboardMode.Design, f: Frame, roomy: Boolean): List<List<DashPiece>> {
+        reset()
+        return when (design) {
+            DashboardMode.Design.LED -> ledTall(f, roomy)
+            DashboardMode.Design.ANALOG -> analogTall(f)
+            DashboardMode.Design.VFD -> vfdTall(f, roomy)
+            DashboardMode.Design.MINIMAL -> minimalTall(f)
+            DashboardMode.Design.COCKPIT -> cockpitTall(f)
+            else -> emptyList()
+        }
+    }
+
+    /** Bars that exist, one per row or two. */
+    private fun barRows(f: Frame, ids: List<String>, perRow: Int, piece: (DashboardRenderer.Metric) -> DashPiece): List<List<DashPiece>> =
+        ids.mapNotNull { f.a[it] }.map(piece).chunked(perRow)
 
     // ───────────────────────── shared helpers
 
@@ -134,7 +172,7 @@ internal object DashSkins {
     }
 
     private fun vignette(c: Canvas, a: Float) {
-        fill.shader = RadialGradient(400f, 208f, 560f, intArrayOf(0, 0, alpha(Color.BLACK, a)), floatArrayOf(0f, .21f, 1f), Shader.TileMode.CLAMP)
+        fill.shader = RadialGradient(W / 2f, H / 2f, maxOf(W, H) * .7f, intArrayOf(0, 0, alpha(Color.BLACK, a)), floatArrayOf(0f, .21f, 1f), Shader.TileMode.CLAMP)
         c.drawRect(0f, 0f, W, H, fill); fill.shader = null
     }
 
@@ -159,7 +197,7 @@ internal object DashSkins {
         c.drawLine(x - 4f, y + 1.5f, x + 4f, y - 1.5f, stroke)
     }
 
-    private fun screws(c: Canvas) { screw(c, 24f, 24f); screw(c, W - 24f, 24f); screw(c, 24f, H - 24f); screw(c, W - 24f, H - 24f) }
+    private fun screws(c: Canvas) { val m = if (H > W) 15f else 24f; screw(c, m, m); screw(c, W - m, m); screw(c, m, H - m); screw(c, W - m, H - m) }
 
     /** A round LED: socket, ring and dark lens in the static pass; the lit lens and its glow in the live one. */
     private fun led(c: Canvas, x: Float, y: Float, r: Float, on: Boolean, col: Int, still: Boolean) {
@@ -262,6 +300,35 @@ internal object DashSkins {
         val red = if (day) 0xFFD4190D.toInt() else 0xFFFF4A3A.toInt()
         val sub = if (day) 0xFF4D5055.toInt() else 0xFF9C9A96.toInt()
         val ledCol = if (f.accent != 0) f.accent else RED
+        ledBg(f)
+        ledArc(f, 400f, 250f, 352f, 196f, 44, 7f, 83f)
+        ledReadout(f, 290f, 106f)
+        ledLamps(f, 530f, 128f)
+        // bar meters
+        val bw2 = 206f
+        ledBar(f, 50f, 258f, bw2, f.a["throttle"], ledCol, num, numSh, red)
+        ledBar(f, 50f, 304f, bw2, f.a["coolant"], ledCol, num, numSh, red)
+        ledBar(f, 458f, 258f, bw2, f.a["load"], ledCol, num, numSh, red)
+        ledBar(f, 458f, 304f, bw2, f.a["volt"], ledCol, num, numSh, red)
+    }
+
+    private fun ledTall(f: Frame, roomy: Boolean): List<List<DashPiece>> {
+        val day = f.day
+        val num = if (day) 0xFF1B1C1F.toInt() else 0xFFE9E6E1.toInt()
+        val numSh = if (day) alpha(Color.WHITE, .8f) else alpha(Color.BLACK, .8f)
+        val red = if (day) 0xFFD4190D.toInt() else 0xFFFF4A3A.toInt()
+        val ledCol = if (f.accent != 0) f.accent else RED
+        val bw = if (roomy) 356f else 172f
+        return listOf(
+            listOf(DashPiece(8f, 0f, 384f, 142f) { ledArc(f, 200f, 158f, 152f, 126f, 34, 4.6f, 92f) }),
+            listOf(DashPiece(280f, 96f, 240f, 124f) { ledReadout(f, 290f, 106f) }, DashPiece(527f, 125f, 76f, 62f) { ledLamps(f, 530f, 128f) }),
+        ) + barRows(f, listOf("throttle", "load", "coolant", "volt"), if (roomy) 1 else 2) { m ->
+            DashPiece(0f, 0f, bw, 34f) { ledBar(f, 0f, 24f, bw, m, ledCol, num, numSh, red) }
+        }
+    }
+
+    private fun ledBg(f: Frame) {
+        val c = f.c; val day = f.day
         if (f.still && f.drawBg) {
             if (day) vertical(c, 0xFFDFE1E4.toInt(), 0xFFC6C9CD.toInt(), 0xFFA7AAAF.toInt())
             else vertical(c, 0xFF2A2C30.toInt(), 0xFF1A1B1E.toInt(), 0xFF0E0F11.toInt())
@@ -279,10 +346,19 @@ internal object DashSkins {
                 else intArrayOf(0xFF77797E.toInt(), 0xFF3A3C40.toInt(), 0xFF1B1C1E.toInt(), 0xFF55575B.toInt()))
             screws(c)
         }
-        // arc of LEDs: RPM, or (without RPM) the speed
+    }
+
+    /** Arc of [n] LEDs: RPM, or (without RPM) the speed. */
+    private fun ledArc(f: Frame, cx: Float, cy: Float, rx: Float, ry: Float, n: Int, r: Float, captionY: Float) {
+        val c = f.c; val day = f.day
+        val num = if (day) 0xFF1B1C1F.toInt() else 0xFFE9E6E1.toInt()
+        val numSh = if (day) alpha(Color.WHITE, .8f) else alpha(Color.BLACK, .8f)
+        val red = if (day) 0xFFD4190D.toInt() else 0xFFFF4A3A.toInt()
+        val sub = if (day) 0xFF4D5055.toInt() else 0xFF9C9A96.toInt()
+        val ledCol = if (f.accent != 0) f.accent else RED
         val sec = DashSkinMath.secondary(DashboardMode.Design.LED, f.d.noObd, "rpm" in f.a, f.plan)
         val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax)
-        val cx = 400f; val cy = 250f; val rx = 352f; val ry = 196f; val a0 = 192f; val a1 = 348f; val n = 44
+        val a0 = 192f; val a1 = 348f
         fun px(t: Float, dr: Float) = cx + (rx + dr) * cos(Math.toRadians((a0 + (a1 - a0) * t).toDouble())).toFloat()
         fun py(t: Float, dr: Float) = cy + (ry + dr * .7f) * sin(Math.toRadians((a0 + (a1 - a0) * t).toDouble())).toFloat()
         if (f.still) {
@@ -298,16 +374,20 @@ internal object DashSkins {
                 stroke.color = if (hot) red else if (day) 0xFF35373B.toInt() else 0xFFBDBAB5.toInt(); stroke.strokeWidth = 2f
                 c.drawLine(px(t, -12f), py(t, -12f), px(t, -22f), py(t, -22f), stroke)
             }
-            txt(c, arc.caption, 400f, 83f, 11f, sub, MONO)
+            txt(c, arc.caption, cx, captionY, 11f, sub, MONO)
         }
         val frac = DashSkinMath.secondaryFraction(sec, f.d, f.a, arc)
         for (i in 0 until n) {
             val t = i / (n - 1f)
             val hot = t >= arc.redFrom
-            led(c, px(t, 0f), py(t, 0f), if (hot) 8f else 7f, frac > 0f && t <= frac, if (hot) 0xFFFF1428.toInt() else ledCol, f.still)
+            led(c, px(t, 0f), py(t, 0f), if (hot) r * 8f / 7f else r, frac > 0f && t <= frac, if (hot) 0xFFFF1428.toInt() else ledCol, f.still)
         }
-        // speed read-out
-        val bx = 290f; val by = 106f; val bw = 220f; val bh = 104f
+    }
+
+    /** Seven-segment speed read-out. */
+    private fun ledReadout(f: Frame, bx: Float, by: Float) {
+        val c = f.c
+        val bw = 220f; val bh = 104f
         if (f.still) {
             fill.color = 0xFF2B2D31.toInt(); fill.setShadowLayer(7f, 0f, 4f, alpha(Color.BLACK, .9f))
             round(c, bx - 8f, by - 8f, bw + 16f, bh + 16f, 8f, fill); fill.clearShadowLayer()
@@ -324,19 +404,18 @@ internal object DashSkins {
             fill.shader = LinearGradient(bx, by, bx + bw * .6f, by + bh, intArrayOf(alpha(Color.WHITE, .13f), alpha(Color.WHITE, .04f), 0), floatArrayOf(0f, .45f, .46f), Shader.TileMode.CLAMP)
             c.drawRect(rect, fill); fill.shader = null; c.restore()
         }
-        val ux = bx + bw + 20f; val uy = by + 22f; val uw = 70f; val uh = 34f
+    }
+
+    /** The km/h plate and the OBD / GPS lamps. */
+    private fun ledLamps(f: Frame, ux: Float, uy: Float) {
+        val c = f.c
+        val uw = 70f; val uh = 34f
         if (f.still) {
             fill.color = 0xFF55575B.toInt(); round(c, ux - 3f, uy - 3f, uw + 6f, uh + 6f, 4f, fill)
             fill.color = 0xFF071A0B.toInt(); round(c, ux, uy, uw, uh, 3f, fill)
             txt(c, "KM/H", ux + uw / 2f, uy + uh / 2f, 20f, 0xFF46F06A.toInt(), Typeface.create(MONO, Typeface.BOLD_ITALIC), glow = 4f)
         }
         sourceChips(f, ux, uy + uh + 14f)
-        // bar meters
-        val bw2 = 206f
-        ledBar(f, 50f, 258f, bw2, f.a["throttle"], ledCol, num, numSh, red)
-        ledBar(f, 50f, 304f, bw2, f.a["coolant"], ledCol, num, numSh, red)
-        ledBar(f, 458f, 258f, bw2, f.a["load"], ledCol, num, numSh, red)
-        ledBar(f, 458f, 304f, bw2, f.a["volt"], ledCol, num, numSh, red)
     }
 
     /** OBD / GPS lamps: which source the speed comes from. */
@@ -380,6 +459,30 @@ internal object DashSkins {
     )
 
     private fun analog(f: Frame) {
+        analogBg(f)
+        analogSpeed(f)
+        analogSecond(f)
+        smallDial(f, 400f, 104f, f.a["coolant"])
+        smallDial(f, 400f, 240f, f.a["volt"])
+        analogSource(f)
+    }
+
+    private fun analogTall(f: Frame): List<List<DashPiece>> {
+        val second = "rpm" in f.a || DashSkinMath.secondary(DashboardMode.Design.ANALOG, f.d.noObd, false, f.plan) == DashSkinMath.Secondary.CLOCK
+        fun small(id: String) = f.a[id]?.let { m -> DashPiece(-46f, -46f, 92f, 96f) { smallDial(f, 0f, 0f, m) } }
+        return listOf(
+            listOfNotNull(f.a["speed"]?.let { DashPiece(69f, 32f, 292f, 292f) { analogSpeed(f) } }),
+            // The second dial is drawn a little smaller, with the small ones at its sides.
+            listOfNotNull(small("coolant"),
+                if (second) DashPiece(0f, 0f, 190f, 190f) {
+                    val k = 190f / 292f
+                    f.c.save(); f.c.scale(k, k); f.c.translate(-439f, -32f); analogSecond(f); f.c.restore()
+                } else null,
+                small("volt")),
+        )
+    }
+
+    private fun analogBg(f: Frame) {
         val c = f.c; val day = f.day
         if (f.still && f.drawBg) {
             if (day) { vertical(c, 0xFFCFD2D6.toInt(), 0xFFBCBFC3.toInt(), 0xFFA9ACB1.toInt()); brushed(c, 5000, .06f); vignette(c, .25f) }
@@ -392,12 +495,18 @@ internal object DashSkins {
             }
             screws(c)
         }
+    }
+
+    private fun analogSpeed(f: Frame) {
         val speed = f.a["speed"]
         if (speed != null) {
             val step = if (f.speedMax > 160) 40.0 else 20.0
             dial(f, 215f, 178f, 120f, 12f, Dial(0.0, f.speedMax.toDouble(), step, step / 4, { it.toInt().toString() }, title = "KM/H"),
                 speed.value, speed.value?.let { String.format(Locale.US, "%.0f", it) } ?: "—")
         }
+    }
+
+    private fun analogSecond(f: Frame) {
         val sec = DashSkinMath.secondary(DashboardMode.Design.ANALOG, f.d.noObd, "rpm" in f.a, f.plan)
         if (sec == DashSkinMath.Secondary.CLOCK) chromeClock(f, 585f, 178f, 120f, 12f)
         else f.a["rpm"]?.let { rpm ->
@@ -407,10 +516,11 @@ internal object DashSkins {
                 zones = listOf(Triple(red, k, 0xFFD4190D.toInt())), redFrom = red, title = "×1000 r/min"),
                 rpm.value?.div(1000.0), rpm.value?.let { String.format(Locale.US, "%.1f", it / 1000.0) } ?: "—")
         }
-        smallDial(f, 400f, 104f, f.a["coolant"])
-        smallDial(f, 400f, 240f, f.a["volt"])
-        if (f.still && speed != null) txt(c, if (f.d.speedFromGps || f.d.noObd) "GPS" else "OBD", 400f, 172f, 10f,
-            if (day) 0xFF2B6B35.toInt() else 0xFF46E06A.toInt(), MONO)
+    }
+
+    private fun analogSource(f: Frame) {
+        if (f.still && f.a["speed"] != null) txt(f.c, if (f.d.speedFromGps || f.d.noObd) "GPS" else "OBD", 400f, 172f, 10f,
+            if (f.day) 0xFF2B6B35.toInt() else 0xFF46E06A.toInt(), MONO)
     }
 
     private fun smallDial(f: Frame, cx: Float, cy: Float, m: DashboardRenderer.Metric?) {
@@ -568,50 +678,87 @@ internal object DashSkins {
     // ───────────────────────── VFD
 
     private fun vfd(f: Frame) {
-        val c = f.c; val day = f.day
+        vfdBg(f)
+        vfdTach(f, 40f, 50, 14.4f)
+        vfdDigits(f)
+        for ((x, y, id) in listOf(Triple(40f, 138f, "throttle"), Triple(40f, 206f, "load"), Triple(560f, 138f, "coolant"), Triple(560f, 206f, "volt")))
+            vfdBar(f, x, y, f.a[id])
+        vfdSource(f, 590f, 262f)
+        vfdGlass(f)
+    }
+
+    private fun vfdTall(f: Frame, roomy: Boolean): List<List<DashPiece>> {
+        val k = if (roomy) 1.8f else .9f
+        return listOf(
+            listOf(DashPiece(0f, 16f, 372f, 72f) { vfdTach(f, 4f, 26, 14.4f) }),
+            listOfNotNull(if (f.a["speed"] != null) DashPiece(262f, 104f, 282f, 196f) { vfdDigits(f); vfdSource(f, 456f, 288f) } else null),
+        ) + barRows(f, listOf("throttle", "load", "coolant", "volt"), if (roomy) 1 else 2) { m ->
+            // Two sizes of bar: stretched to the width on a long dash, two per row on a shorter one.
+            DashPiece(0f, 0f, 198f * k, 34f) { vfdBar(f, 0f, 8f, m, k) }
+        }
+    }
+
+    private class Vfd(day: Boolean) {
         val on = if (day) 0xFF1A56C8.toInt() else 0xFF5CFFE2.toInt()
         val dim = if (day) alpha(0xFF1A56C8.toInt(), .12f) else alpha(0xFF28786E.toInt(), .3f)
         val label = if (day) 0xFF33507A.toInt() else 0xFF3FCDB7.toInt()
         val hot = if (day) 0xFFD4190D.toInt() else 0xFFFF5A3C.toInt()
         val warn = if (day) 0xFFC98A00.toInt() else 0xFFFFC23C.toInt()
+    }
+
+    private fun vfdBg(f: Frame) {
+        val c = f.c; val day = f.day
         if (f.still && f.drawBg) {
             if (day) vertical(c, 0xFFD8DBDE.toInt(), 0xFFC8CCD0.toInt(), 0xFFB9BDC2.toInt())
             else vertical(c, 0xFF06100F.toInt(), 0xFF040C0B.toInt(), 0xFF020707.toInt())
             if (!day) {
-                fill.shader = RadialGradient(400f, 200f, 520f, alpha(0xFF28C8B4.toInt(), .1f), 0, Shader.TileMode.CLAMP)
+                fill.shader = RadialGradient(W / 2f, H * 200f / 416f, maxOf(W, H) * .65f, alpha(0xFF28C8B4.toInt(), .1f), 0, Shader.TileMode.CLAMP)
                 c.drawRect(0f, 0f, W, H, fill); fill.shader = null
             }
             stroke.strokeWidth = 1f; stroke.color = if (day) alpha(Color.BLACK, .04f) else alpha(0xFF3CFFDC.toInt(), .05f)
             var x = 0f; while (x < W) { c.drawLine(x, 0f, x, H, stroke); x += 3f }
             var y = 0f; while (y < H) { c.drawLine(0f, y, W, y, stroke); y += 3f }
         }
+    }
+
+    /** Row of [n] segments [step] apart, with its scale: RPM, or the speed. */
+    private fun vfdTach(f: Frame, x0: Float, n: Int, step: Float) {
+        val c = f.c; val v = Vfd(f.day)
         val sec = DashSkinMath.secondary(DashboardMode.Design.VFD, f.d.noObd, "rpm" in f.a, f.plan)
         val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax)
-        val n = 50
         if (f.still) {
-            txt(c, arc.caption.uppercase(Locale.US), 40f, 26f, 11f, label, MONO, Paint.Align.LEFT)
-            for ((t, s) in arc.labels) txt(c, s, 40f + t * ((n - 1) * 14.4f) + 5f, 80f, 12f, if (t >= arc.redFrom) hot else label, MONO)
+            txt(c, arc.caption.uppercase(Locale.US), x0, 26f, 11f, v.label, MONO, Paint.Align.LEFT)
+            for ((t, s) in arc.labels) txt(c, s, x0 + t * ((n - 1) * step) + 5f, 80f, 12f, if (t >= arc.redFrom) v.hot else v.label, MONO)
         }
         val frac = DashSkinMath.secondaryFraction(sec, f.d, f.a, arc)
         for (i in 0 until n) {
             val t = i / (n - 1f)
             val red = t >= arc.redFrom
-            barSeg(c, 40f + i * 14.4f, 38f, 10f, 26f, if (red) hot else on, frac > 0f && t <= frac, f.still, flat = true)
+            barSeg(c, x0 + i * step, 38f, 10f, 26f, if (red) v.hot else v.on, frac > 0f && t <= frac, f.still, flat = true)
         }
+    }
+
+    private fun vfdDigits(f: Frame) {
+        val c = f.c; val v = Vfd(f.day)
         val digits = DashSkinMath.speedDigits(f.a["speed"]?.value)
         if (f.a["speed"] != null) {
-            for (i in 0..2) seg7(c, 274f + i * 86f, 112f, 70f, 150f, digits[i], on, dim, 12f, f.still)
-            if (f.still) txt(c, "KM/H", 400f, 288f, 18f, on, MONO)
+            for (i in 0..2) seg7(c, 274f + i * 86f, 112f, 70f, 150f, digits[i], v.on, v.dim, 12f, f.still)
+            if (f.still) txt(c, "KM/H", 400f, 288f, 18f, v.on, MONO)
         }
-        vfdBar(f, 40f, 138f, f.a["throttle"], on, dim, label, hot, warn)
-        vfdBar(f, 40f, 206f, f.a["load"], on, dim, label, hot, warn)
-        vfdBar(f, 560f, 138f, f.a["coolant"], on, dim, label, hot, warn)
-        vfdBar(f, 560f, 206f, f.a["volt"], on, dim, label, hot, warn)
+    }
+
+    /** Which source the speed comes from. */
+    private fun vfdSource(f: Frame, x: Float, y: Float) {
+        val c = f.c; val v = Vfd(f.day)
         if (f.a["speed"] != null) {
             val gps = f.d.speedFromGps || f.d.noObd
-            if (f.still) { txt(c, "OBD", 590f, 262f, 11f, dim, MONO, Paint.Align.LEFT); txt(c, "GPS", 640f, 262f, 11f, dim, MONO, Paint.Align.LEFT) }
-            else txt(c, if (gps) "GPS" else "OBD", if (gps) 640f else 590f, 262f, 11f, on, MONO, Paint.Align.LEFT, glow = 3f)
+            if (f.still) { txt(c, "OBD", x, y, 11f, v.dim, MONO, Paint.Align.LEFT); txt(c, "GPS", x + 50f, y, 11f, v.dim, MONO, Paint.Align.LEFT) }
+            else txt(c, if (gps) "GPS" else "OBD", if (gps) x + 50f else x, y, 11f, v.on, MONO, Paint.Align.LEFT, glow = 3f)
         }
+    }
+
+    private fun vfdGlass(f: Frame) {
+        val c = f.c; val day = f.day
         if (f.still && f.drawBg) {
             fill.shader = LinearGradient(0f, 0f, W * .6f, H, intArrayOf(alpha(Color.WHITE, .06f), alpha(Color.WHITE, .015f), 0), floatArrayOf(0f, .4f, .41f), Shader.TileMode.CLAMP)
             c.drawRect(0f, 0f, W, H, fill); fill.shader = null
@@ -623,40 +770,60 @@ internal object DashSkins {
         }
     }
 
-    private fun vfdBar(f: Frame, x: Float, y: Float, m: DashboardRenderer.Metric?, on: Int, dim: Int, label: Int, hot: Int, warn: Int) {
+    private fun vfdBar(f: Frame, x: Float, y: Float, m: DashboardRenderer.Metric?, k: Float = 1f) {
         m ?: return
-        val c = f.c
+        val c = f.c; val v = Vfd(f.day)
         val title = m.title.uppercase(Locale.getDefault())
-        if (f.still) txt(c, title, x, y, fitSize(title, MONO, 13f, 120f), label, MONO, Paint.Align.LEFT)
-        else txt(c, valueUnit(m), x + 196f, y, 13f, on, MONO, Paint.Align.RIGHT, glow = 2.5f)
+        if (f.still) txt(c, title, x, y, fitSize(title, MONO, 13f, 120f * k), v.label, MONO, Paint.Align.LEFT)
+        else txt(c, valueUnit(m), x + 196f * k, y, 13f, v.on, MONO, Paint.Align.RIGHT, glow = 2.5f)
         val range = DashSkinMath.barRange(m.id, m.max) ?: return
         val fr = DashSkinMath.barFraction(m.value, range)
         for (i in 0 until 14) {
             val t = (i + .5f) / 14
             val col = when (DashSkinMath.zone(m.id, range.first + t * (range.second - range.first))) {
-                DashSkinMath.Zone.ALERT -> hot; DashSkinMath.Zone.WARN -> warn; else -> on
+                DashSkinMath.Zone.ALERT -> v.hot; DashSkinMath.Zone.WARN -> v.warn; else -> v.on
             }
-            if (f.still) { fill.color = dim; round(c, x + i * 14.3f, y + 10f, 11f, 14f, 1f, fill) }
-            else barSeg(c, x + i * 14.3f, y + 10f, 11f, 14f, col, m.value != null && t <= fr, false, flat = true)
+            if (f.still) { fill.color = v.dim; round(c, x + i * 14.3f * k, y + 10f, 11f * k, 14f, 1f, fill) }
+            else barSeg(c, x + i * 14.3f * k, y + 10f, 11f * k, 14f, col, m.value != null && t <= fr, false, flat = true)
         }
     }
 
     // ───────────────────────── MINIMAL
 
     private fun minimal(f: Frame) {
+        minimalBg(f)
+        minimalHero(f, 400f, 272f, 362f, 228f, 84f, 190f, 200f, 282f)
+        // one line of readings
+        val chips = MINIMAL_CHIPS.mapNotNull { f.a[it] }
+        if (chips.isEmpty()) return
+        val slot = 560f / chips.size
+        for ((i, m) in chips.withIndex()) minimalChip(f, m, 120f + i * slot, 312f, slot, 1f)
+    }
+
+    private fun minimalTall(f: Frame): List<List<DashPiece>> =
+        listOf(listOf(DashPiece(10f, 8f, 380f, 296f) { minimalHero(f, 200f, 196f, 162f, 158f, 74f, 178f, 178f, 284f) })) +
+            barRows(f, MINIMAL_CHIPS, 2) { m -> DashPiece(0f, 0f, 176f, 34f) { minimalChip(f, m, 0f, 17f, 176f, 1.45f) } }
+
+    private val MINIMAL_CHIPS = listOf("coolant", "volt", "throttle", "load")
+
+    private fun minimalBg(f: Frame) {
+        if (f.still && f.drawBg) {
+            fill.color = if (f.day) 0xFFF4F4F1.toInt() else 0xFF040405.toInt(); f.c.drawRect(0f, 0f, W, H, fill)
+            vignette(f.c, if (f.day) .12f else .5f)
+        }
+    }
+
+    /** The thin arc (RPM, or the speed) with the big speed under it. */
+    private fun minimalHero(f: Frame, cx: Float, cy: Float, rx: Float, ry: Float, captionY: Float, speedY: Float, speedSize: Float, unitY: Float) {
         val c = f.c; val day = f.day
         val ink = if (day) 0xFF111214.toInt() else 0xFFF6F6F4.toInt()
         val muted = if (day) 0xFF6E7076.toInt() else 0xFF8D8F95.toInt()
         val track = if (day) 0xFFD9DADD.toInt() else 0xFF1D1E22.toInt()
         val acc = if (f.accent != 0) f.accent else if (day) 0xFFF08A00.toInt() else 0xFFFFA21A.toInt()
         val hot = if (day) 0xFFD4190D.toInt() else 0xFFFF5A44.toInt()
-        if (f.still && f.drawBg) {
-            fill.color = if (day) 0xFFF4F4F1.toInt() else 0xFF040405.toInt(); c.drawRect(0f, 0f, W, H, fill)
-            vignette(c, if (day) .12f else .5f)
-        }
         val sec = DashSkinMath.secondary(DashboardMode.Design.MINIMAL, f.d.noObd, "rpm" in f.a, f.plan)
         val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax)
-        val cx = 400f; val cy = 272f; val rx = 362f; val ry = 228f; val a0 = 200f; val a1 = 340f
+        val a0 = 200f; val a1 = 340f
         fun px(t: Float, dr: Float) = cx + (rx + dr) * cos(Math.toRadians((a0 + (a1 - a0) * t).toDouble())).toFloat()
         fun py(t: Float, dr: Float) = cy + (ry + dr * .6f) * sin(Math.toRadians((a0 + (a1 - a0) * t).toDouble())).toFloat()
         fun arcPath(t0: Float, t1: Float) {
@@ -673,8 +840,8 @@ internal object DashSkins {
                 txt(c, s, px(t, 24f), py(t, 24f), 14f, if (red) hot else muted, SANS)
                 stroke.color = if (red) hot else muted; c.drawLine(px(t, -8f), py(t, -8f), px(t, -16f), py(t, -16f), stroke)
             }
-            txt(c, arc.caption, 400f, 84f, 12f, muted, SANS_LIGHT)
-            if (f.a["speed"] != null) txt(c, "km/h", 400f, 282f, 20f, acc, SANS)
+            txt(c, arc.caption, cx, captionY, 12f, muted, SANS_LIGHT)
+            if (f.a["speed"] != null) txt(c, "km/h", cx, unitY, 20f, acc, SANS)
         } else {
             val frac = DashSkinMath.secondaryFraction(sec, f.d, f.a, arc)
             if (frac > 0f) {
@@ -684,51 +851,92 @@ internal object DashSkins {
             }
             f.a["speed"]?.let { s ->
                 val v = s.value?.let { String.format(Locale.US, "%.0f", it) } ?: "—"
-                txt(c, v, 400f, 190f, 200f, ink, SANS, glow = if (day) 0f else 11f)
+                txt(c, v, cx, speedY, speedSize, ink, SANS, glow = if (day) 0f else 11f)
             }
         }
         stroke.strokeCap = Paint.Cap.BUTT
-        // one line of readings
-        val chips = listOf("coolant", "volt", "throttle", "load").mapNotNull { f.a[it] }
-        if (chips.isEmpty()) return
-        val slot = 560f / chips.size
-        for ((i, m) in chips.withIndex()) {
-            val x = 120f + i * slot
-            val title = m.title.uppercase(Locale.getDefault())
-            val ts = fitSize(title, SANS_LIGHT, 11f, slot * .45f)
-            text.typeface = SANS_LIGHT; text.textSize = ts
-            val tw = text.measureText(title)
-            if (f.still) txt(c, title, x, 312f, ts, muted, SANS_LIGHT, Paint.Align.LEFT)
-            else {
-                val col = when (DashSkinMath.zone(m.id, m.value ?: 0.0)) {
-                    DashSkinMath.Zone.ALERT -> hot; DashSkinMath.Zone.WARN -> if (day) 0xFFC98A00.toInt() else 0xFFFFC23C.toInt(); else -> ink
-                }
-                val v = valueUnit(m)
-                txt(c, v, x + tw + 6f, 312f, fitSize(v, SANS, 15f, slot - tw - 14f), if (m.value == null) muted else col, SANS, Paint.Align.LEFT)
+    }
+
+    /** One reading, title and value in a line [slot] wide; [k] makes the text bigger. */
+    private fun minimalChip(f: Frame, m: DashboardRenderer.Metric, x: Float, y: Float, slot: Float, k: Float) {
+        val c = f.c; val day = f.day
+        val ink = if (day) 0xFF111214.toInt() else 0xFFF6F6F4.toInt()
+        val muted = if (day) 0xFF6E7076.toInt() else 0xFF8D8F95.toInt()
+        val hot = if (day) 0xFFD4190D.toInt() else 0xFFFF5A44.toInt()
+        val title = m.title.uppercase(Locale.getDefault())
+        val ts = fitSize(title, SANS_LIGHT, 11f * k, slot * .45f)
+        text.typeface = SANS_LIGHT; text.textSize = ts
+        val tw = text.measureText(title)
+        if (f.still) txt(c, title, x, y, ts, muted, SANS_LIGHT, Paint.Align.LEFT)
+        else {
+            val col = when (DashSkinMath.zone(m.id, m.value ?: 0.0)) {
+                DashSkinMath.Zone.ALERT -> hot; DashSkinMath.Zone.WARN -> if (day) 0xFFC98A00.toInt() else 0xFFFFC23C.toInt(); else -> ink
             }
+            val v = valueUnit(m)
+            txt(c, v, x + tw + 6f * k, y, fitSize(v, SANS, 15f * k, slot - tw - 14f), if (m.value == null) muted else col, SANS, Paint.Align.LEFT)
         }
     }
 
     // ───────────────────────── COCKPIT
 
-    private fun cockpit(f: Frame) {
-        val c = f.c; val day = f.day
+    private class Hud(day: Boolean) {
         val g = if (day) 0xFFFFB020.toInt() else 0xFF3DFF7A.toInt()
         val dg = if (day) 0xFF5E4410.toInt() else 0xFF14582E.toInt()
         val soft = if (day) 0xFFD08F1A.toInt() else 0xFF2FBF5E.toInt()
         val amb = if (day) 0xFFFFE070.toInt() else 0xFFFFC23C.toInt()
         val rd = 0xFFFF4A3A.toInt()
+    }
+
+    private fun cockpit(f: Frame) {
+        val h = Hud(f.day)
+        cockpitBg(f)
+        cockpitTape(f)
+        cockpitSpeed(f)
+        hbar(f, 262f, f.a["throttle"], h.g, h.dg, h.soft, h.amb, h.rd)
+        hbar(f, 300f, f.a["load"], h.g, h.dg, h.soft, h.amb, h.rd)
+        cockpitBars(f)
+    }
+
+    private fun cockpitTall(f: Frame): List<List<DashPiece>> {
+        val h = Hud(f.day)
+        fun wide(id: String, y: Float) = f.a[id]?.let { m ->
+            // Drawn 1.38 times as big: the bar takes the width of the speed box above it.
+            listOf(DashPiece(0f, 0f, 368f, 50f) {
+                f.c.save(); f.c.scale(368f / 268f, 368f / 268f); f.c.translate(-266f, -y + 20f); hbar(f, y, m, h.g, h.dg, h.soft, h.amb, h.rd); f.c.restore()
+            })
+        }
+        val bars = listOf("coolant", "volt", "intake").any { it in f.a }
+        return listOfNotNull(
+            if (f.a["speed"] != null) listOf(DashPiece(0f, 0f, 372f, 200f) {
+                f.c.save(); f.c.scale(372f / 268f, 372f / 268f); f.c.translate(-266f, -84f); cockpitSpeed(f); f.c.restore()
+            }) else null,
+            listOfNotNull(DashPiece(44f, 20f, 156f, 298f) { cockpitTape(f) },
+                if (bars) DashPiece(566f, 26f, 188f, 254f) { cockpitBars(f) } else null),
+            wide("throttle", 262f), wide("load", 300f),
+        )
+    }
+
+    private fun cockpitBg(f: Frame) {
+        val c = f.c; val day = f.day
+        val (g, dg) = Hud(day).let { it.g to it.dg }
         if (f.still && f.drawBg) {
             fill.color = if (day) 0xFF080603.toInt() else 0xFF020804.toInt(); c.drawRect(0f, 0f, W, H, fill)
-            fill.shader = RadialGradient(400f, 200f, 520f, alpha(g, .07f), 0, Shader.TileMode.CLAMP); c.drawRect(0f, 0f, W, H, fill); fill.shader = null
+            fill.shader = RadialGradient(W / 2f, H * 200f / 416f, maxOf(W, H) * .65f, alpha(g, .07f), 0, Shader.TileMode.CLAMP); c.drawRect(0f, 0f, W, H, fill); fill.shader = null
             fill.color = alpha(Color.BLACK, .25f); var y = 0f; while (y < H) { c.drawRect(0f, y, W, y + 1f, fill); y += 3f }
             stroke.color = dg; stroke.strokeWidth = 1.4f
-            for ((x, y0) in listOf(24f to 24f, W - 24f to 24f, 24f to H - 24f, W - 24f to H - 24f)) {
+            val m = if (H > W) 8f else 24f
+            for ((x, y0) in listOf(m to m, W - m to m, m to H - m, W - m to H - m)) {
                 val sx = if (x < W / 2) 1f else -1f; val sy = if (y0 < H / 2) 1f else -1f
                 path.reset(); path.moveTo(x, y0 + sy * 22f); path.lineTo(x, y0); path.lineTo(x + sx * 22f, y0); c.drawPath(path, stroke)
             }
         }
-        // left tape: RPM, or the speed / altitude without OBD
+    }
+
+    /** Left tape: RPM, or the speed / altitude without OBD. */
+    private fun cockpitTape(f: Frame) {
+        val c = f.c
+        val (g, dg) = Hud(f.day).let { it.g to it.dg }
+        val rd = Hud(f.day).rd
         val sec = DashSkinMath.secondary(DashboardMode.Design.COCKPIT, f.d.noObd, "rpm" in f.a, f.plan)
         if (sec == DashSkinMath.Secondary.ALTITUDE) altitudeTape(f, g, dg)
         else {
@@ -754,7 +962,11 @@ internal object DashSkins {
                 txt(c, readout, 170f, y, 14f, g, MONO, Paint.Align.LEFT, glow = 3f)
             }
         }
-        // speed box
+    }
+
+    private fun cockpitSpeed(f: Frame) {
+        val c = f.c
+        val (g, soft) = Hud(f.day).let { it.g to it.soft }
         val speed = f.a["speed"]
         if (speed != null) {
             if (f.still) {
@@ -768,11 +980,16 @@ internal object DashSkins {
                 txt(c, v, 400f, 168f, 112f, g, MONO, glow = 7f)
             }
         }
-        hbar(f, 262f, f.a["throttle"], g, dg, soft, amb, rd)
-        hbar(f, 300f, f.a["load"], g, dg, soft, amb, rd)
-        vbar(f, 600f, f.a["coolant"], g, dg, soft, amb, rd)
-        vbar(f, 660f, f.a["volt"], g, dg, soft, amb, rd)
-        vbar(f, 720f, f.a["intake"], g, dg, soft, amb, rd)
+    }
+
+    /** The three column gauges and the source line under them. */
+    private fun cockpitBars(f: Frame) {
+        val c = f.c
+        val h = Hud(f.day)
+        val g = h.g; val amb = h.amb
+        vbar(f, 600f, f.a["coolant"], g, h.dg, h.soft, amb, h.rd)
+        vbar(f, 660f, f.a["volt"], g, h.dg, h.soft, amb, h.rd)
+        vbar(f, 720f, f.a["intake"], g, h.dg, h.soft, amb, h.rd)
         if (!f.still) {
             val (s, col) = when {
                 f.d.obdLive -> "OBD LIVE" to g
@@ -861,6 +1078,9 @@ internal object DashSkins {
         DashSkinMath.Zone.ALERT -> rd; DashSkinMath.Zone.WARN -> amb; else -> g
     }
 }
+
+/** One piece of a face on a portrait dash: the rectangle it occupies in its own coordinates, and how to draw it there. */
+internal class DashPiece(val x: Float, val y: Float, val w: Float, val h: Float, val draw: () -> Unit)
 
 /** Pure decisions of [DashSkins] (unit tested). */
 internal object DashSkinMath {

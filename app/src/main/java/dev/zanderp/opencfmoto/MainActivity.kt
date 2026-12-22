@@ -1587,9 +1587,9 @@ class MainActivity : AppCompatActivity() {
         val card = findViewById<View?>(R.id.dash_card) ?: return
         val connected = AaVideoBridge.pipeline != null && ConnectionState.phase == Phase.STREAMING
         val design = DashboardMode.design(this)
-        val key = "${design.id}|${DashboardMode.isLight(this)}|${DashboardMode.accent(this)}|${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}|${DashboardMode.packKey(this)}"
+        val key = "${design.id}|${DashboardMode.isLight(this)}|${DashboardMode.accent(this)}|${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}|${DashboardMode.packKey(this)}|${DashboardMode.previewSize(this)}"
         val img = findViewById<ImageView>(R.id.dash_card_preview)
-        // 3.1: the picture is drawn at the dash's own 800x416 and shown at the full width of the card, with round corners.
+        // 3.1: the picture is drawn at the dash's own 800x416 (or the size of a portrait dash) and shown at the full width of the card, with round corners.
         if (img.clipToOutline.not()) {
             img.clipToOutline = true
             img.outlineProvider = object : android.view.ViewOutlineProvider() {
@@ -1601,8 +1601,14 @@ class MainActivity : AppCompatActivity() {
         if (redrawPreview && key != dashCardKey) {
             dashCardKey = key
             val app = applicationContext
+            val (pw, ph) = DashboardMode.previewSize(this)
+            // A portrait dash gets a square box: at the full width it would fill the whole screen.
+            (img.layoutParams as? androidx.constraintlayout.widget.ConstraintLayout.LayoutParams)?.let { lp ->
+                val ratio = if (TallLayout.isTall(pw, ph)) "1:1" else "800:416"
+                if (lp.dimensionRatio != ratio) { lp.dimensionRatio = ratio; img.layoutParams = lp }
+            }
             Thread({
-                val bmp = try { DashboardMode.preview(app, design, 800, 416) } catch (_: Exception) { null }
+                val bmp = try { DashboardMode.preview(app, design, pw, ph) } catch (_: Exception) { null }
                 runOnUiThread { if (bmp != null && dashCardKey == key) img.setImageBitmap(bmp) }
             }, "dash-card-preview").start()
         }

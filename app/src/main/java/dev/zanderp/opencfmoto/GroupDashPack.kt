@@ -14,6 +14,10 @@ internal object GroupDashPack {
     private const val ASSET = "dashpacks/grupo.rsdash"
     /** Raise when the bundled design changes, so the copy already installed is replaced. */
     private const val BUNDLED_VERSION = 1
+    /** 3.2 · the bundled design has its own portrait layout ([TallGroup]); one the rider imported with that id, no. */
+    fun tall(inst: DashPackStore.Installed?, w: Int, h: Int): Boolean =
+        inst != null && inst.pack.id == ID && inst.pack.version == BUNDLED_VERSION && TallLayout.isTall(w, h)
+
     private const val RETRY_MS = 30_000L
     @Volatile private var triedAt = 0L
     @Volatile private var busy = false

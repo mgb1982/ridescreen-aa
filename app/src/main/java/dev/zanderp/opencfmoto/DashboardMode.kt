@@ -218,6 +218,7 @@ object DashboardMode {
         // 2.6.1 · an imported design with a "screen" layer shows Android Auto in its own rectangle (day and night may differ).
         val screen = pack?.pack?.screen(isLight(ctx))
         AaWindowLayout.packScreen = screen?.let { AaWindowLayout.PackScreen(it.x, it.y, it.w, it.h, it.cover) }
+        AaWindowLayout.group = pack != null && GroupDashPack.tall(pack, 1, 2)
         val own = if (pack == null) design(ctx) else null
         AaWindowLayout.whole = own == Design.MAP
         return if (pack != null) screen != null else own == Design.WINDOW || own == Design.MAP
@@ -226,6 +227,10 @@ object DashboardMode {
     /** Sample snapshot for the style picker; copied because the renderer reuses its live bitmap. */
     /** The style sheet's sample sliders (speed, rpm, coolant, volts), like the iPhone app's. */
     class Sample(val speedKmh: Double, val rpm: Double, val coolant: Double, val volt: Double)
+
+    /** Size the pictures of the phone are drawn at: this bike's own dash when it is a portrait one, else 800×416. */
+    fun previewSize(ctx: Context): Pair<Int, Int> =
+        VideoPrefs.detectedPanelSize(ctx)?.takeIf { (w, h) -> w in 200..2000 && h in 200..2000 && TallLayout.isTall(w, h) } ?: (800 to 416)
 
     fun preview(ctx: Context, design: Design, width: Int, height: Int, sample: Sample? = null): android.graphics.Bitmap {
         // A rider without an adapter sees the phone layout (what their bike will show); the others, the OBD one.

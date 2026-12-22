@@ -25,11 +25,6 @@ class CuadroLogicTest {
         assertFalse(CuadroLogic.showOfflinePreview(connected = true, mapPreviewActive = true))
     }
 
-    @Test fun previewKeepsDashRatio() {
-        assertEquals(800, CuadroLogic.PREVIEW_W)
-        assertEquals(416, CuadroLogic.PREVIEW_H)
-    }
-
     @Test fun targetFromHit() {
         assertEquals(CuadroLogic.Target.LEGACY, CuadroLogic.target(false, false))
         assertEquals(CuadroLogic.Target.LEGACY, CuadroLogic.target(false, true))

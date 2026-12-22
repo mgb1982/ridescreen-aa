@@ -92,11 +92,17 @@ object DashCards {
     private fun groupBitmap(ctx: Context, w: Int, h: Int, text: String): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
-        val s = minOf(w / 800f, h / 480f)
+        val s = scale(w, h)
         background(ctx, c, w, h, photo = false)
         val x = 44f * s
         c.drawText(ctx.getString(R.string.grp_title).uppercase(), x, 62f * s, paint(GOLD, 24f * s, font(ctx, R.font.archivo_semibold), 0.08f))
         val p = paint(WHITE, 52f * s, font(ctx, R.font.archivo_black))
+        if (TallLayout.isTall(w, h)) {
+            val lines = wrap(p, text, w - 2 * x)
+            var y = h / 2f + p.textSize / 3f - (lines.size - 1) * p.textSize * .6f
+            for (l in lines) { c.drawText(l, x, y, p); y += p.textSize * 1.2f }
+            return bmp
+        }
         fit(p, text, w - 2 * x)
         c.drawText(text, x, h / 2f + p.textSize / 3f, p)
         return bmp
@@ -117,36 +123,46 @@ object DashCards {
     private fun crashBitmap(ctx: Context, w: Int, h: Int, secs: Int, test: Boolean): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
-        val s = minOf(w / 800f, h / 480f)
         c.drawColor(0xFFB00000.toInt())
-        val x = 36f * s
-        val maxW = w - 2 * x
+        // How to cancel is the last line and has to be read: everything ends above the strip the bike's dash lays over the
+        // bottom of a landscape picture (3.2: on 800×416 the second line of it was cut off).
+        val limit = AaWindowLayout.visibleBottom(w, h) - 8f
         val bold = font(ctx, R.font.archivo_black)
-        if (test) c.drawText(ctx.getString(R.string.crash_dash_test_tag), x, 40f * s, paint(0xFFFFE08A.toInt(), 26f * s, bold, 0.08f))
-        val title = paint(Color.WHITE, 58f * s, bold)
-        val lines = wrap(title, ctx.getString(R.string.crash_dash_title, secs), maxW)
-        var y = h * 0.30f
-        for (l in lines) { c.drawText(l, x, y, title); y += title.textSize * 1.15f }
-        val num = paint(Color.WHITE, 150f * s, bold)
-        c.drawText(secs.toString(), x, y + 120f * s, num)
-        val how = paint(0xFFFFE08A.toInt(), 30f * s, font(ctx, R.font.archivo_semibold))
-        var hy = y + 120f * s + 56f * s
-        for (l in wrap(how, ctx.getString(R.string.crash_dash_cancel), maxW)) { c.drawText(l, x, hy, how); hy += how.textSize * 1.2f }
-        return bmp
+        val semi = font(ctx, R.font.archivo_semibold)
+        var s = scale(w, h)
+        while (true) {
+            val x = 36f * s
+            val maxW = w - 2 * x
+            val title = paint(Color.WHITE, 58f * s, bold)
+            val lines = wrap(title, ctx.getString(R.string.crash_dash_title, secs), maxW)
+            val how = paint(0xFFFFE08A.toInt(), 30f * s, semi)
+            val howLines = wrap(how, ctx.getString(R.string.crash_dash_cancel), maxW)
+            val top = maxOf(52f * s + title.textSize, if (TallLayout.isTall(w, h)) h * 0.24f else 0f)
+            val numY = top + lines.size * title.textSize * 1.15f + 100f * s
+            val howY = numY + 52f * s
+            if (howY + (howLines.size - 1) * how.textSize * 1.2f > limit && s > .3f) { s *= .96f; continue }
+            if (test) c.drawText(ctx.getString(R.string.crash_dash_test_tag), x, 40f * s, paint(0xFFFFE08A.toInt(), 26f * s, bold, 0.08f))
+            lines.forEachIndexed { i, l -> c.drawText(l, x, top + i * title.textSize * 1.15f, title) }
+            c.drawText(secs.toString(), x, numY, paint(Color.WHITE, 150f * s, bold))
+            howLines.forEachIndexed { i, l -> c.drawText(l, x, howY + i * how.textSize * 1.2f, how) }
+            return bmp
+        }
     }
 
-    /** Greedy word wrap of [text] to [maxW] with [p] (at most 3 lines; shrinks the font if a word is too long). */
+    /** Greedy word wrap of [text] to [maxW] with [p]; the font shrinks until it is 3 lines at most and every one fits. */
     private fun wrap(p: Paint, text: String, maxW: Float): List<String> {
         val words = text.split(" ")
-        val out = ArrayList<String>()
-        var cur = ""
-        for (wd in words) {
-            val t = if (cur.isEmpty()) wd else "$cur $wd"
-            if (p.measureText(t) <= maxW || cur.isEmpty()) cur = t else { out += cur; cur = wd }
+        while (true) {
+            val out = ArrayList<String>()
+            var cur = ""
+            for (wd in words) {
+                val t = if (cur.isEmpty()) wd else "$cur $wd"
+                if (p.measureText(t) <= maxW || cur.isEmpty()) cur = t else { out += cur; cur = wd }
+            }
+            if (cur.isNotEmpty()) out += cur
+            if ((out.size <= 3 && out.all { p.measureText(it) <= maxW }) || p.textSize <= 12f) return out
+            p.textSize -= 2f
         }
-        if (cur.isNotEmpty()) out += cur
-        while (out.any { p.measureText(it) > maxW } && p.textSize > 12f) p.textSize -= 2f
-        return if (out.size <= 3) out else listOf(out[0], out[1], out.drop(2).joinToString(" "))
     }
 
     // ── weather (one request per session start / park, cached)
@@ -216,6 +232,9 @@ object DashCards {
 
     // ── drawing
 
+    /** The cards are made for 800×480; on a portrait dash they use the width they have, with the texts wrapped ([TallLayout.noticeScale]). */
+    private fun scale(w: Int, h: Int) = if (TallLayout.isTall(w, h)) TallLayout.noticeScale(w, h) else minOf(w / 800f, h / 480f)
+
     private fun font(ctx: Context, id: Int): Typeface = ResourcesCompat.getFont(ctx, id) ?: Typeface.DEFAULT
 
     private fun paint(color: Int, size: Float, tf: Typeface, spacing: Float = 0f) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -252,7 +271,7 @@ object DashCards {
     private fun welcomeBitmap(ctx: Context, w: Int, h: Int): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
-        val s = minOf(w / 800f, h / 480f)
+        val s = scale(w, h)
         background(ctx, c, w, h, photo = true)
         val x = 44f * s
         var y = 62f * s
@@ -260,7 +279,8 @@ object DashCards {
         val greet = ctx.getString(when { hour < 6 || hour >= 21 -> R.string.dc_good_evening; hour < 14 -> R.string.dc_good_morning; else -> R.string.dc_good_afternoon })
         c.drawText(greet.uppercase(), x, y, paint(GOLD, 24f * s, font(ctx, R.font.archivo_semibold), 0.08f))
         val name = BikeMemory.selected(ctx)?.name.orEmpty().ifBlank { "RideScreen AA" }
-        val maxW = w * 0.62f
+        val tall = TallLayout.isTall(w, h)
+        val maxW = if (tall) w - 2 * x else w * 0.62f
         val sp = name.indexOf(' ')
         val lines = if (sp > 0) listOf(name.substring(0, sp) to WHITE, name.substring(sp + 1) to GOLD) else listOf(name to WHITE)
         for ((text, col) in lines) {
@@ -283,13 +303,16 @@ object DashCards {
         val streak = try { Trophies.currentStreak(TripStore.summaries(ctx)) } catch (_: Exception) { 0 }
         if (streak >= 2) {
             val t = "$streak"
+            if (tall && cx > x) { cx = x; y += 96f * s }   // no room beside the weather: under it
             c.drawText(t, cx, y, big)
             c.drawText("🔥 ${ctx.getString(R.string.dc_streak_days)}", cx, y + 30f * s, small)
         }
         var lineY = y + 84f * s
         val accent = paint(GOLD, 24f * s, font(ctx, R.font.archivo_semibold))
         wx(ctx)?.takeIf { it.rainSoon >= 60 }?.let {
-            c.drawText("☔ " + ctx.getString(R.string.dc_rain_soon, it.rainSoon), x, lineY, accent)
+            val rain = "☔ " + ctx.getString(R.string.dc_rain_soon, it.rainSoon)
+            fit(accent, rain, w - x - 24f * s)
+            c.drawText(rain, x, lineY, accent)
             lineY += 40f * s
         }
         maintenanceLine(ctx)?.let { t ->
@@ -341,7 +364,7 @@ object DashCards {
     private fun farewellBitmap(ctx: Context, w: Int, h: Int): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
-        val s = minOf(w / 800f, h / 480f)
+        val s = scale(w, h)
         background(ctx, c, w, h, photo = false)
         val x = 44f * s
         c.drawText(ctx.getString(R.string.dc_bye_title).uppercase(), x, 62f * s, paint(GOLD, 24f * s, font(ctx, R.font.archivo_semibold), 0.08f))
@@ -364,14 +387,18 @@ object DashCards {
         )
         var cx = x
         val y0 = 160f * s
+        val tall = TallLayout.isTall(w, h)
         for ((i, it) in items.withIndex()) {
             val p = if (i == 0) bigGold else big
-            c.drawText(it.first, cx, y0, p)
+            // Two by two on a portrait dash.
+            val yi = if (tall) y0 + (i / 2) * 130f * s else y0
+            if (tall) cx = if (i % 2 == 0) x else w / 2f
+            c.drawText(it.first, cx, yi, p)
             val label = ctx.getString(it.second)
-            c.drawText(label, cx, y0 + 32f * s, small)
+            c.drawText(label, cx, yi + 32f * s, small)
             cx += maxOf(p.measureText(it.first), small.measureText(label)) + 40f * s
         }
-        var y = y0 + 110f * s
+        var y = y0 + (if (tall) 240f else 110f) * s
         val record = try { recordLine(ctx, TripStore.summaries(ctx), since) } catch (_: Exception) { null }
         if (record != null) {
             val rp = paint(GOLD, 28f * s, font(ctx, R.font.archivo_semibold))

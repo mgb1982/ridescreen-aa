@@ -405,14 +405,17 @@ class DashStyleSheet : BottomSheetDialogFragment() {
     /** Big preview, drawn off the UI thread; a newer key makes an older result be dropped. */
     private fun drawPreview(ctx: Context) {
         val design = DashboardMode.design(ctx)
-        val key = DashStyleRows.previewKey(design.id, DashboardMode.isLight(ctx), DashboardMode.accent(ctx), 800, 416,
+        val (pw, ph) = DashboardMode.previewSize(ctx)
+        // A portrait dash: not taller than this, or the list of settings under it would not be seen.
+        previewView.maxHeight = if (TallLayout.isTall(pw, ph)) (300 * resources.displayMetrics.density).toInt() else Int.MAX_VALUE
+        val key = DashStyleRows.previewKey(design.id, DashboardMode.isLight(ctx), DashboardMode.accent(ctx), pw, ph,
             DashboardMode.background(ctx).key() + "|" + DashboardMode.packKey(ctx) + "|$sampleSpeed|$sampleRpm|$sampleCoolant|$sampleVolt")
         if (key == previewKey) return
         previewKey = key
         val app = ctx.applicationContext
         Thread({
             val sample = DashboardMode.Sample(sampleSpeed, sampleRpm, sampleCoolant, sampleVolt)
-            val bmp = try { DashboardMode.preview(app, design, 800, 416, sample) } catch (_: Exception) { null }
+            val bmp = try { DashboardMode.preview(app, design, pw, ph, sample) } catch (_: Exception) { null }
             activity?.runOnUiThread {
                 if (bmp != null && isAdded && previewKey == key) previewView.setImageBitmap(bmp)
             }
