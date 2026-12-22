@@ -4,6 +4,7 @@
 package dev.zanderp.opencfmoto
 
 import android.content.Context
+import android.content.res.Configuration
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -11,9 +12,20 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 
 /**
+ * [context] with its texts in the language the prompts are spoken in ([MapPhrases.speechLocale]). The voice speaks
+ * English when the phone's language has no phrases of its own: a text taken from the screen's language (Ukrainian,
+ * German...) would be read by an English voice, and a camera warning would not be understood.
+ */
+fun spokenTexts(context: Context): Context {
+    val cfg = Configuration(context.resources.configuration)
+    cfg.setLocale(MapPhrases.current().speechLocale)
+    return context.createConfigurationContext(cfg)
+}
+
+/**
  * Spoken cues for Map / GPX — turns, waypoints, off-track.
  */
-class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
+class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var ready = false
     /** True while another map does the talking (the phone's preview while the dash map is alive). */
@@ -122,6 +134,9 @@ class GpxVoice(context: Context) : TextToSpeech.OnInitListener {
         val dist = GpxNav.formatDistance(offTrackM, units)
         speak("${GpxNav.joinRouteSpeak(dir).replaceFirstChar { it.uppercase() }}, $dist")
     }
+
+    /** Speaks a text of the app, in the voice's language (see [spokenTexts]). */
+    fun say(textId: Int, vararg args: Any) = speak(spokenTexts(context).getString(textId, *args))
 
     fun speak(text: String) {
         if (!ready || muted()) return

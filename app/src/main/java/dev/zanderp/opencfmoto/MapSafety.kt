@@ -273,7 +273,7 @@ class MapSafety(
         }
         if (speedKmh != null && limitAlert.exceeded(speedKmh, limit, tol.percent, tol.minimumKmh, now) && talk) {
             LimitBeep.play()
-            if (service.voiceSlowDown()) speak(app.getString(R.string.map_safety_voice_limit_exceeded))
+            if (service.voiceSlowDown()) speak(spokenTexts(app).getString(R.string.map_safety_voice_limit_exceeded))
             log("[SAFETY] limit exceeded")
         }
 
@@ -293,17 +293,18 @@ class MapSafety(
                     log("[SAFETY] camera ${w.camera.kind.tag} announced at ${MapSafetyText.logDistance(w.distance)} m (${w.camera.id})")
                     if (service.voiceCameras()) {
                         val (n, metres) = MapSafetyText.spokenDistance(w.distance, u)
-                        val dist = app.getString(if (metres) R.string.map_safety_voice_metres else R.string.map_safety_voice_feet, n)
+                        val texts = spokenTexts(app)
+                        val dist = texts.getString(if (metres) R.string.map_safety_voice_metres else R.string.map_safety_voice_feet, n)
                         val res = when (w.camera.kind) {
                             SpeedCamera.Kind.AVERAGE -> R.string.map_safety_voice_section_radar
                             SpeedCamera.Kind.RED_LIGHT -> R.string.map_safety_voice_red_light
                             else -> R.string.map_safety_voice_radar
                         }
-                        speak(app.getString(res, dist))
+                        speak(texts.getString(res, dist))
                     }
                 }
                 SpeedCameraWarning.Phase.CLOSER ->
-                    if (service.voiceSlowDown()) speak(app.getString(R.string.map_safety_voice_slow_down))
+                    if (service.voiceSlowDown()) speak(spokenTexts(app).getString(R.string.map_safety_voice_slow_down))
             }
         }
         val hud = DashSafetyHUD.make(state, here, heading, speedKmh, tol)

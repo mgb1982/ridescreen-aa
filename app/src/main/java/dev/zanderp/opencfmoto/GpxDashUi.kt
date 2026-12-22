@@ -338,9 +338,9 @@ class GpxDashUi(
                         // Don't announce a "ready" trip that's basically already the pin.
                         val worthAnnounce = route.distanceM >= 150.0
                         if (voiceOn && reason == "recalc" && worthAnnounce) {
-                            voiceLocal.speak(context.getString(R.string.map_dash_voice_route_updated))
+                            voiceLocal.say(R.string.map_dash_voice_route_updated)
                         } else if (voiceOn && reason == "start" && worthAnnounce) {
-                            voiceLocal.speak(context.getString(R.string.map_dash_voice_route_ready))
+                            voiceLocal.say(R.string.map_dash_voice_route_ready)
                         }
                         log(
                             "[GPX] route $reason ${route.points.size} pts " +
@@ -369,7 +369,7 @@ class GpxDashUi(
             arriveCard?.visibility = View.VISIBLE
             root.findViewById<View>(R.id.gpx_preview_card)?.visibility = View.GONE
         }
-        fun finishToFreeRideUi(spoken: String, offerParking: Boolean = false) {
+        fun finishToFreeRideUi(message: Int, offerParking: Boolean = false) {
             if (liveMode == GpxSession.Mode.FREE_RIDE && !offerParking) return
             val arrivedName = liveDest?.name
             GpxSession.finishToFreeRide()
@@ -389,8 +389,8 @@ class GpxDashUi(
             wEta.text = "—"
             statusView.setTextColor(statusColorNormal)
             refreshTitle()
-            statusView.text = spoken
-            if (voiceOn && spoken != context.getString(R.string.map_dash_already_nearby)) voiceLocal.speak(spoken)
+            statusView.text = context.getString(message)
+            if (voiceOn && message != R.string.map_dash_already_nearby) voiceLocal.say(message)
             log("[GPX] finished → free ride")
             if (offerParking) showArriveCard(arrivedName) else hideArriveCard()
             // Drop nav chrome immediately (refreshChrome is declared later in bind()).
@@ -413,7 +413,7 @@ class GpxDashUi(
                     log("[GPX] near dest at nav start (${distM.toInt()}m) — no Arrived sheet")
                     main.post {
                         if (!isAlive() || released) return@post
-                        finishToFreeRideUi(context.getString(R.string.map_dash_already_nearby), offerParking = false)
+                        finishToFreeRideUi(R.string.map_dash_already_nearby, offerParking = false)
                     }
                     return false
                 }
@@ -685,7 +685,7 @@ class GpxDashUi(
                 if (!DashRemote.requestTypeOnPhone()) {
                     searchStatus.text = context.getString(R.string.map_dash_open_app_on_phone)
                 } else if (voiceOn) {
-                    try { voiceLocal.speak(context.getString(R.string.map_dash_voice_type_on_phone)) } catch (_: Exception) {}
+                    try { voiceLocal.say(R.string.map_dash_voice_type_on_phone) } catch (_: Exception) {}
                 }
             } else {
                 searchInput.hint = context.getString(R.string.map_dash_search_hint)
@@ -793,7 +793,7 @@ class GpxDashUi(
             refreshTitle()
             refreshChrome()
             onChromeFocus?.invoke("end")
-            if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_navigating_to, place.name))
+            if (voiceOn) voiceLocal.say(R.string.map_dash_voice_navigating_to, place.name)
             log("[GPX] Go → ${place.name} (cached=${cached != null}${if (adopting) ", from the other map" else ""}, ${if (projected) "dash" else "phone"})")
             if (!adopting) navPeer?.let { GpxNavSync.started(it, place, cached) }
         }
@@ -816,7 +816,7 @@ class GpxDashUi(
             }
             override fun startOwn(place: MapPlace) { if (!released && isAlive()) startNavigationTo(place) }
             override fun adoptFinish() = adopt {
-                finishToFreeRideUi(context.getString(R.string.map_dash_navigation_finished), offerParking = false)
+                finishToFreeRideUi(R.string.map_dash_navigation_finished, offerParking = false)
             }
         }.also { GpxNavSync.join(it) }
         // Pick which route option is shown highlighted; redraw + refresh the summary/chips.
@@ -1559,7 +1559,7 @@ class GpxDashUi(
             MapPlaces.addFavorite(context, p)
             refreshPins()
             statusView.text = context.getString(R.string.map_dash_saved_to_favorites, p.name)
-            if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_saved))
+            if (voiceOn) voiceLocal.say(R.string.map_dash_voice_saved)
             if (pinSetupOnly) cancelPreview()
         }
         wirePreviewAction(R.id.gpx_preview_home) {
@@ -1567,7 +1567,7 @@ class GpxDashUi(
             MapPlaces.setHome(context, p.copy(name = if (p.name == "Dropped pin") "Home" else p.name))
             refreshPins()
             statusView.text = context.getString(R.string.map_dash_home_set)
-            if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_home_set))
+            if (voiceOn) voiceLocal.say(R.string.map_dash_home_set)
             if (pinSetupOnly) cancelPreview()
         }
         wirePreviewAction(R.id.gpx_preview_marker) {
@@ -1575,7 +1575,7 @@ class GpxDashUi(
             MapPlaces.addMarker(context, p)
             refreshPins()
             statusView.text = context.getString(R.string.map_dash_marker_added)
-            if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_marker_added))
+            if (voiceOn) voiceLocal.say(R.string.map_dash_marker_added)
             if (pinSetupOnly) cancelPreview()
         }
         root.findViewById<Button>(R.id.gpx_arrive_park)?.setOnClickListener {
@@ -1591,7 +1591,7 @@ class GpxDashUi(
             refreshPins()
             hideArriveCard()
             statusView.text = context.getString(R.string.map_dash_parking_marked)
-            if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_parking_marked))
+            if (voiceOn) voiceLocal.say(R.string.map_dash_parking_marked)
         }
         root.findViewById<Button>(R.id.gpx_arrive_find)?.setOnClickListener {
             hideArriveCard()
@@ -1661,7 +1661,7 @@ class GpxDashUi(
                 return
             }
             // Manual stop ≠ arrival — never flash "Arrived at …" / parking sheet.
-            finishToFreeRideUi(context.getString(R.string.map_dash_navigation_finished), offerParking = false)
+            finishToFreeRideUi(R.string.map_dash_navigation_finished, offerParking = false)
             refreshChrome()
             hideSheets()
             onChromeFocus?.invoke("default")
@@ -1682,7 +1682,7 @@ class GpxDashUi(
                 MapPlaces.clearParked(context)
                 refreshPins()
                 statusView.text = context.getString(R.string.map_dash_parking_cleared_status)
-                if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_parking_cleared))
+                if (voiceOn) voiceLocal.say(R.string.map_dash_voice_parking_cleared)
                 hideSheets()
                 return@setOnClickListener
             }
@@ -1692,7 +1692,7 @@ class GpxDashUi(
             MapPlaces.setParked(context, place)
             refreshPins()
             statusView.text = if (existing != null) context.getString(R.string.map_dash_parking_updated) else context.getString(R.string.map_dash_parking_marked)
-            if (voiceOn) voiceLocal.speak(if (existing != null) context.getString(R.string.map_dash_parking_updated) else context.getString(R.string.map_dash_parking_marked))
+            if (voiceOn) voiceLocal.say(if (existing != null) R.string.map_dash_parking_updated else R.string.map_dash_parking_marked)
             hideSheets()
         }
         root.findViewById<Button>(R.id.gpx_go_home)?.setOnClickListener {
@@ -1715,7 +1715,7 @@ class GpxDashUi(
             MapPlaces.setHome(context, place)
             refreshPins()
             statusView.text = context.getString(R.string.map_dash_home_set_here)
-            if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_home_set))
+            if (voiceOn) voiceLocal.say(R.string.map_dash_home_set)
             hideSheets()
         }
         root.findViewById<Button>(R.id.gpx_recalc).setOnClickListener {
@@ -1748,13 +1748,13 @@ class GpxDashUi(
                         }
                         statusView.setTextColor(statusColorNormal)
                         statusView.text = context.getString(R.string.map_dash_snap_back)
-                        if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_back_on_track))
+                        if (voiceOn) voiceLocal.say(R.string.map_dash_voice_back_on_track)
                     }
                 }
                 loc != null -> {
                     dashLocal.setCenter(loc.latitude, loc.longitude)
                     statusView.text = context.getString(R.string.map_dash_recentered)
-                    if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_centered))
+                    if (voiceOn) voiceLocal.say(R.string.map_dash_voice_centered)
                 }
                 else -> statusView.text = context.getString(R.string.map_dash_no_gps)
             }
@@ -1976,7 +1976,7 @@ class GpxDashUi(
                     }
                 },
             )
-            if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_building_circuit))
+            if (voiceOn) voiceLocal.say(R.string.map_dash_voice_building_circuit)
         }
         root.findViewById<Button>(R.id.gpx_create_circuit)?.setOnClickListener { startCircuit() }
         wirePreviewAction(R.id.gpx_preview_circuit) { startCircuit() }
@@ -2027,7 +2027,7 @@ class GpxDashUi(
                 main.removeCallbacks(lapTick)
                 main.post(lapTick)
                 statusView.text = context.getString(R.string.map_dash_lap_armed_status)
-                if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_lap_armed))
+                if (voiceOn) voiceLocal.say(R.string.map_dash_voice_lap_armed)
                 log("[LAP] armed")
             }
         }
@@ -2081,11 +2081,11 @@ class GpxDashUi(
             if (rec.recording) {
                 rec.stopAndSave()
                 statusView.text = context.getString(R.string.map_dash_rec_saved)
-                if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_rec_saved))
+                if (voiceOn) voiceLocal.say(R.string.map_dash_voice_rec_saved)
             } else {
                 val ok = rec.start()
                 statusView.text = if (ok) context.getString(R.string.map_dash_rec_running) else context.getString(R.string.map_dash_rec_failed)
-                if (ok && voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_rec_started))
+                if (ok && voiceOn) voiceLocal.say(R.string.map_dash_voice_rec_started)
             }
             refreshSettingsLabels()
         }
@@ -2098,7 +2098,7 @@ class GpxDashUi(
                     "Dropped pin", lat, lon, "pin",
                     String.format("%.5f, %.5f", lat, lon),
                 )
-                if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_pin_dropped))
+                if (voiceOn) voiceLocal.say(R.string.map_dash_voice_pin_dropped)
                 showPinSetup(place)
             }
         }
@@ -2385,10 +2385,10 @@ class GpxDashUi(
                 nextView.visibility = View.GONE
                 if (prog.atEnd && !destArrivedSpoken && canDeclareArrival(prog.remainM)) {
                     destArrivedSpoken = true
-                    if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_destination_reached))
+                    if (voiceOn) voiceLocal.say(R.string.map_dash_voice_destination_reached)
                     if (autoFinish) {
                         main.postDelayed({
-                            finishToFreeRideUi(context.getString(R.string.map_dash_arrived), offerParking = true)
+                            finishToFreeRideUi(R.string.map_dash_arrived, offerParking = true)
                             refreshChrome()
                         }, 2_000L)
                     } else {
@@ -2422,10 +2422,10 @@ class GpxDashUi(
                 }
                 if (dM < 80 && !destArrivedSpoken && canDeclareArrival(dM)) {
                     destArrivedSpoken = true
-                    if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_arriving_at, dest.name))
+                    if (voiceOn) voiceLocal.say(R.string.map_dash_voice_arriving_at, dest.name)
                     if (autoFinish) {
                         main.postDelayed({
-                            finishToFreeRideUi(context.getString(R.string.map_dash_arrived), offerParking = true)
+                            finishToFreeRideUi(R.string.map_dash_arrived, offerParking = true)
                             refreshChrome()
                         }, 2_500L)
                     } else {
@@ -2478,7 +2478,7 @@ class GpxDashUi(
                     val h = lapTimer.hud(System.currentTimeMillis())
                     val last = h.lastMs?.let { LapTimer.formatMs(it) } ?: ""
                     statusView.text = context.getString(R.string.map_dash_lap_status, h.finished, last)
-                    if (voiceOn) voiceLocal.speak(context.getString(R.string.map_dash_voice_lap, h.finished))
+                    if (voiceOn) voiceLocal.say(R.string.map_dash_voice_lap, h.finished)
                     log("[LAP] finished #${h.finished} $last best=${h.bestMs?.let { LapTimer.formatMs(it) }}")
                 }
                 paintLapHud()
@@ -2566,7 +2566,7 @@ class GpxDashUi(
                             lastAutoRerouteMs = now
                             offRouteSinceMs = 0L
                             log("[GPX] auto-reroute (off ${prog.offTrackM.toInt()}m for ${offForMs / 1000}s)")
-                            if (voiceOn && rerouteWaitMs == REROUTE_WAIT_MS) voiceLocal.speak(context.getString(R.string.map_dash_voice_rerouting))
+                            if (voiceOn && rerouteWaitMs == REROUTE_WAIT_MS) voiceLocal.say(R.string.map_dash_voice_rerouting)
                             requestOsrm(loc, "recalc")
                         }
                     } else {
