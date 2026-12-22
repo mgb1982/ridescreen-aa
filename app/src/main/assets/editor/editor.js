@@ -32,6 +32,7 @@ const S = {
     heading: 270, outside: 18, next_turn_m: 350 },
   riders: 6,                    // invented riders of the group in the preview; 0 = no group
   noObd: false, safe: true, dirty: false, idAuto: true,
+  savedId: null,                // id of the installed design being edited; null while it is not one yet
   guides: [], demo: null, step: 1, posOpen: false,
 };
 
@@ -116,7 +117,7 @@ const Draft = {
       const L = [...(S.night || []), ...(S.day || [])];
       const used = new Set(L.flatMap(layerPictures));
       const images = [...S.images].filter(([n]) => used.has(n)).map(([n, v]) => [n, v.bytes]);
-      await this.tx('readwrite', (st) => st.put({ json: snapshot(), images, at: Date.now() }, 'current'));
+      await this.tx('readwrite', (st) => st.put({ json: snapshot(), images, savedId: S.savedId, at: Date.now() }, 'current'));
     } catch (e) { /* private mode or no storage: the editor still works */ }
   },
   async load() { try { return await this.tx('readonly', (st) => st.get('current')); } catch (e) { return null; } },
@@ -125,7 +126,7 @@ const Draft = {
 async function restoreDraft(d) {
   S.images.clear();
   for (const [n, b] of d.images) await addImageBytes(n, b);
-  restore(d.json); S.idAuto = false; S.sel = -1; S.variant = 'night';
+  restore(d.json); S.savedId = d.savedId ?? null; S.idAuto = false; S.sel = -1; S.variant = 'night';
   undoStack.length = 0; redoStack.length = 0; lastSaved = snapshot(); S.dirty = true;
   try { APP && APP.setDirty(true); } catch (e) { /* older app */ }
   refresh();
@@ -925,14 +926,22 @@ async function buildZip() {
 function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
 function unb64(s) { const b = atob(s), out = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) out[i] = b.charCodeAt(i); return out; }
 
-async function save() {
+/** [replace]: the rider already said yes to replacing the installed design that has this id. */
+async function save(replace = false) {
   busy(true);
   try {
     const built = await buildZip();
     if (!built) return;
     if (APP) {
+      if (!replace && S.meta.id !== S.savedId) {
+        const other = JSON.parse(APP.listPacks()).find((p) => p.id === S.meta.id);
+        if (other) {
+          dialog(el('p', { text: T('confirm_replace').replace('%s', () => other.name) }), [['✕', null], ['OK', () => save(true), 'primary']]);
+          return;
+        }
+      }
       const res = JSON.parse(APP.savePack(b64(built.zip)));
-      if (res.ok) { setDirty(false); Draft.clear(); toast(`${T('saved')}: ${res.name}`); } else dialog(el('p', { text: `${T('save_failed')}: ${res.error}` }), [['OK', null, 'primary']]);
+      if (res.ok) { S.savedId = S.meta.id; setDirty(false); Draft.clear(); toast(`${T('saved')}: ${res.name}`); } else dialog(el('p', { text: `${T('save_failed')}: ${res.error}` }), [['OK', null, 'primary']]);
     } else {
       const a = el('a', { href: URL.createObjectURL(new Blob([built.zip], { type: 'application/zip' })), download: `${S.meta.id}.rsdash` });
       document.body.append(a); a.click(); a.remove();
@@ -942,9 +951,10 @@ async function save() {
   } catch (e) { dialog(el('p', { text: `${T('save_failed')}: ${e.message}` }), [['OK', null, 'primary']]); }
   finally { busy(false); }
 }
-$('#btn-save').addEventListener('click', save);
+$('#btn-save').addEventListener('click', () => save());
 
-async function openBytes(bytes) {
+/** [installed]: the bytes come from a design already in the app (saving it again is no surprise), not from a file. */
+async function openBytes(bytes, installed = false) {
   busy(true);
   try {
     const files = await readZip(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
@@ -956,6 +966,7 @@ async function openBytes(bytes) {
     for (const [n, b] of Object.entries(files)) if (n !== 'dash.json' && DP.IMAGE_NAME.test(n)) await addImageBytes(n, b);
     S.meta = { id: m.id, name: m.name, names: m.names, author: m.author || '', version: (m.version || 1) + 1, available: m.available };
     S.night = m.night.layers; S.day = m.day ? m.day.layers : null;
+    S.savedId = installed ? m.id : null;
     S.idAuto = false; S.sel = -1; S.variant = 'night';
     undoStack.length = 0; redoStack.length = 0; lastSaved = snapshot(); setDirty(false);
     refresh();
@@ -969,14 +980,14 @@ $('#file-pack').addEventListener('change', async (e) => {
 function pickInstalled() {
   let list = [];
   try { list = JSON.parse(APP.listPacks()); } catch (e) { /* none */ }
-  const box = el('div', { class: 'pick' }, list.map((p) => el('button', { text: p.name, onclick: () => { $('#dialog').hidden = true; confirmThen(T('confirm_new'), () => openBytes(unb64(APP.readPack(p.id)))); } })));
+  const box = el('div', { class: 'pick' }, list.map((p) => el('button', { text: p.name, onclick: () => { $('#dialog').hidden = true; confirmThen(T('confirm_new'), () => openBytes(unb64(APP.readPack(p.id)), true)); } })));
   dialog(box, [['✕', null]]);
 }
 
 async function newPack() {
   S.images.clear();
   S.meta = { id: slug(T('untitled')), name: T('untitled'), author: '', version: 1 };
-  S.idAuto = true; S.day = null; S.variant = 'night'; S.sel = -1;
+  S.savedId = null; S.idAuto = true; S.day = null; S.variant = 'night'; S.sel = -1;
   const bg = await defaultBackground();
   S.night = [{ type: 'image', src: bg, x: 0, y: 0, w: DP.W, h: DP.H }, PRESETS.arc(), PRESETS.speed(),
     { type: 'text', text: 'KM/H', x: 400, y: 236, size: 14, font: 'archivo-extrabold', align: 'center', spacing: 0.3, color: '#aebaa9' }];
@@ -1022,7 +1033,7 @@ if (APP) { $('#btn-back').hidden = false; $('#btn-back').addEventListener('click
   try { await Promise.all(Object.values(DP.FONTS).map((f) => document.fonts.load(`20px "${f}"`))); } catch (e) { /* drawn with a fallback */ }
   busy(false);
   const want = new URLSearchParams(location.search).get('pack');
-  if (APP && want) { try { const b = APP.readPack(want); if (b) { await openBytes(unb64(b)); return; } } catch (e) { /* start blank */ } }
+  if (APP && want) { try { const b = APP.readPack(want); if (b) { await openBytes(unb64(b), true); return; } } catch (e) { /* start blank */ } }
   const d = await Draft.load();
   await newPack();
   if (d && d.json) {
