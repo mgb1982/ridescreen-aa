@@ -104,6 +104,9 @@ class TripMapActivity : AppCompatActivity() {
         }
 
         map = findViewById(R.id.map)
+        // The first tap on a ride moves the map into another frame, and by default osmdroid destroys a map that leaves
+        // the window: the next line drawn crashed (4af33a73, 21 Dec 2026). It is let go in onDestroy instead.
+        map.setDestroyMode(false)
         map.setTileSource(TileSourceFactory.MAPNIK)
         map.setMultiTouchControls(true)
         map.setUseDataConnection(true)
@@ -633,6 +636,11 @@ class TripMapActivity : AppCompatActivity() {
         super.onPause()
         pausePlayback()
         if (this::map.isInitialized) map.onPause()
+    }
+
+    override fun onDestroy() {
+        if (this::map.isInitialized) map.onDetach()
+        super.onDestroy()
     }
 
     companion object {

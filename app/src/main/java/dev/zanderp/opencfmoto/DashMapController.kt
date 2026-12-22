@@ -150,7 +150,7 @@ class DashMapController(
     fun onStop() {}
     /**
      * After [onDestroy] osmdroid has let go of its MapView, and just creating a marker or a line crashes
-     * (4af33a73, 22 Dec 2026). Positions, cameras and routes can still arrive from another thread by then.
+     * (a precaution: no report of it so far). Positions, cameras and routes can still arrive from another thread by then.
      */
     private var destroyed = false
 
