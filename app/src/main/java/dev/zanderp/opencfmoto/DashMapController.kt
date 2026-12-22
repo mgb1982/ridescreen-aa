@@ -148,7 +148,14 @@ class DashMapController(
     fun onResume() { map.onResume() }
     fun onPause() { stopGlide(); map.onPause() }
     fun onStop() {}
+    /**
+     * After [onDestroy] osmdroid has let go of its MapView, and just creating a marker or a line crashes
+     * (4af33a73, 22 Dec 2026). Positions, cameras and routes can still arrive from another thread by then.
+     */
+    private var destroyed = false
+
     fun onDestroy() {
+        destroyed = true
         stopGlide()
         try { map.onDetach() } catch (_: Exception) {}
     }
@@ -193,6 +200,7 @@ class DashMapController(
         selected: List<Pair<Double, Double>>,
         alternatives: List<List<Pair<Double, Double>>>,
     ) {
+        if (destroyed) return
         remainLine.setPoints(emptyList())
         remainCasing.setPoints(emptyList())
         doneLine.setPoints(emptyList())
@@ -282,6 +290,7 @@ class DashMapController(
     }
 
     fun setDestination(place: MapPlace?) {
+        if (destroyed) return
         destMarker?.let { map.overlays.remove(it) }
         destMarker = null
         if (place == null || (place.lat == 0.0 && place.lon == 0.0)) {
@@ -300,6 +309,7 @@ class DashMapController(
     }
 
     fun setPins(places: List<MapPlace>) {
+        if (destroyed) return
         for (m in pinMarkers) map.overlays.remove(m)
         pinMarkers.clear()
         for (p in places) {
@@ -326,6 +336,7 @@ class DashMapController(
 
     /** Speed-camera markers: a small dot, red (orange for average-speed cameras) with a white ring. */
     fun setCameras(pins: List<MapCameraPin>) {
+        if (destroyed) return
         for (m in cameraMarkers) map.overlays.remove(m)
         cameraMarkers.clear()
         for (p in pins) {
@@ -363,6 +374,7 @@ class DashMapController(
 
     /** Group ride: a coloured circle with initials and the distance per rider (nearest first, [more] = riders not drawn). */
     fun setGroup(marks: List<GroupMark>, more: Int) {
+        if (destroyed) return
         for (m in groupMarkers) map.overlays.remove(m)
         groupMarkers.clear()
         // The farthest first, so that the nearest one is on top.
@@ -488,6 +500,7 @@ class DashMapController(
     }
 
     fun zoomToRoute(points: List<Pair<Double, Double>>, padPx: Int = 72) {
+        if (destroyed) return
         stopGlide()
         if (points.isEmpty()) return
         if (points.size < 2) {
