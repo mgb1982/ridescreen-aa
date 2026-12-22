@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own map, the cameras and the imported designs (they showed in English until 3.2). The spoken texts are not here: see spokenTexts(). -->
+<resources>
+    <string name="connect_mode_map">Mapa RideScreen</string>
+    <string name="dash_packs_title">Importované vzhledy</string>
+    <string name="dash_packs_hint">Vzhledy jsou soubory .rsdash. Otevřete je z WhatsApp, Telegram nebo Souborů, případně je importujte zde.</string>
+    <string name="dash_pack_import">Importovat…</string>
+    <string name="dash_pack_share">Sdílet</string>
+    <string name="dash_pack_delete">Smazat</string>
+    <string name="dash_pack_delete_confirm">Smazat „%1$s“ z tohoto telefonu?</string>
+    <string name="dash_pack_imported">Importováno: „%1$s“</string>
+    <string name="dash_pack_updated">Aktualizováno: „%1$s“</string>
+    <string name="dash_pack_failed">Tento soubor není vzhled RideScreen: %1$s</string>
+    <string name="dash_pack_unavailable">Dostupné %1$s</string>
+    <string name="dash_pack_use_now">Použít hned</string>
+    <string name="dash_pack_later">Později</string>
+    <string name="dash_pack_title">Vzhled RideScreen</string>
+    <string name="dash_pack_open_label">Vzhled RideScreen</string>
+    <string name="dash_pack_share_text">Vzhled přístrojové desky „%1$s“ pro RideScreen AA. Otevřete soubor v aplikaci a naimportujte ho.</string>
+    <string name="dash_pack_create">Vytvořit…</string>
+    <string name="dash_pack_edit">Upravit</string>
+    <string name="dash_editor_leave">Jsou zde neuložené změny. Opustit editor?</string>
+    <string name="dash_editor_leave_yes">Opustit</string>
+    <string name="dash_style_prev">Předchozí vzhled</string>
+    <string name="dash_style_next">Další vzhled</string>
+    <string name="dash_style_swipe_hint">přejetím změníte</string>
+    <string name="dash_sample_title">Ukázkové hodnoty (jen pro náhled)</string>
+    <string name="dash_sample_speed">Rychlost: %1$s km/h</string>
+    <string name="dash_sample_rpm">Otáčky: %1$s</string>
+    <string name="dash_sample_coolant">Teplota: %1$s °C</string>
+    <string name="dash_sample_volt">Napětí: %1$s V</string>
+    <string name="wait_aa_title">Čekání na Android Auto…</string>
+    <string name="wait_aa_hint">Otevřete Android Auto v telefonu. Pokud se nespustí, zastavte a připojte znovu.</string>
+    <string name="map_dash_navigation_finished">Navigace dokončena</string>
+    <string name="map_dash_arrived">Jste v cíli</string>
+    <string name="map_dash_home_set">Domov uložen</string>
+    <string name="map_dash_marker_added">Značka přidána</string>
+    <string name="map_dash_parking_marked">Parkoviště označeno</string>
+    <string name="map_dash_parking_updated">Parkoviště aktualizováno</string>
+    <string name="map_safety_radar">Radar</string>
+    <string name="map_safety_section_radar">Úsekové měření</string>
+    <string name="map_safety_red_light">Kamera na semaforu</string>
+    <string name="map_safety_section">Úsek</string>
+    <string name="map_safety_average">prům.</string>
+    <string name="map_safety_settings_title">Radary a limit</string>
+    <string name="map_safety_enabled">Radary, úseky a rychlostní limit</string>
+    <string name="map_safety_voice_cameras">Hlas: upozornění na radary</string>
+    <string name="map_safety_voice_slow">Hlas: „Zpomalte“ a překročení limitu</string>
+    <string name="map_safety_tolerance">Tolerance nad limit: %1$d%%</string>
+    <string name="map_safety_minimum">Minimální rezerva: %1$d km/h</string>
+    <string name="map_safety_source">© přispěvatelé OpenStreetMap (ODbL)</string>
+</resources>

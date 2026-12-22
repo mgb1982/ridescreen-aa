@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own map, the cameras and the imported designs (they showed in English until 3.2). The spoken texts are not here: see spokenTexts(). -->
+<resources>
+    <string name="connect_mode_map">RideScreen 지도</string>
+    <string name="dash_packs_title">가져온 디자인</string>
+    <string name="dash_packs_hint">디자인은 .rsdash 파일입니다. WhatsApp, Telegram 또는 파일 앱에서 열거나 여기서 가져오세요.</string>
+    <string name="dash_pack_import">가져오기…</string>
+    <string name="dash_pack_share">공유</string>
+    <string name="dash_pack_delete">삭제</string>
+    <string name="dash_pack_delete_confirm">이 휴대폰에서 “%1$s”을(를) 삭제할까요?</string>
+    <string name="dash_pack_imported">“%1$s”을(를) 가져왔습니다</string>
+    <string name="dash_pack_updated">“%1$s”을(를) 업데이트했습니다</string>
+    <string name="dash_pack_failed">RideScreen 디자인 파일이 아닙니다: %1$s</string>
+    <string name="dash_pack_unavailable">%1$s 사용 가능</string>
+    <string name="dash_pack_use_now">지금 사용</string>
+    <string name="dash_pack_later">나중에</string>
+    <string name="dash_pack_title">RideScreen 디자인</string>
+    <string name="dash_pack_open_label">RideScreen 디자인</string>
+    <string name="dash_pack_share_text">RideScreen AA용 계기판 디자인 “%1$s”입니다. 앱으로 파일을 열면 가져올 수 있습니다.</string>
+    <string name="dash_pack_create">만들기…</string>
+    <string name="dash_pack_edit">편집</string>
+    <string name="dash_editor_leave">저장하지 않은 변경 사항이 있습니다. 편집기를 나갈까요?</string>
+    <string name="dash_editor_leave_yes">나가기</string>
+    <string name="dash_style_prev">이전 디자인</string>
+    <string name="dash_style_next">다음 디자인</string>
+    <string name="dash_style_swipe_hint">스와이프하여 변경</string>
+    <string name="dash_sample_title">예시 값 (미리보기 전용)</string>
+    <string name="dash_sample_speed">속도: %1$s km/h</string>
+    <string name="dash_sample_rpm">회전수: %1$s</string>
+    <string name="dash_sample_coolant">냉각수 온도: %1$s °C</string>
+    <string name="dash_sample_volt">전압: %1$s V</string>
+    <string name="wait_aa_title">Android Auto를 기다리는 중…</string>
+    <string name="wait_aa_hint">휴대폰에서 Android Auto를 여세요. 시작되지 않으면 중지한 뒤 다시 연결하세요.</string>
+    <string name="map_dash_navigation_finished">길 안내 종료</string>
+    <string name="map_dash_arrived">도착했습니다</string>
+    <string name="map_dash_home_set">집 저장됨</string>
+    <string name="map_dash_marker_added">마커 추가됨</string>
+    <string name="map_dash_parking_marked">주차 위치 표시됨</string>
+    <string name="map_dash_parking_updated">주차 위치 갱신됨</string>
+    <string name="map_safety_radar">단속 카메라</string>
+    <string name="map_safety_section_radar">구간 단속 카메라</string>
+    <string name="map_safety_red_light">신호위반 카메라</string>
+    <string name="map_safety_section">구간</string>
+    <string name="map_safety_average">평균</string>
+    <string name="map_safety_settings_title">단속 카메라 및 제한 속도</string>
+    <string name="map_safety_enabled">단속 카메라, 구간 및 제한 속도</string>
+    <string name="map_safety_voice_cameras">음성: 단속 카메라 안내</string>
+    <string name="map_safety_voice_slow">음성: “속도를 줄이세요” 및 제한 속도 초과</string>
+    <string name="map_safety_tolerance">제한 속도 초과 허용치: %1$d%%</string>
+    <string name="map_safety_minimum">최소 여유: %1$d km/h</string>
+    <string name="map_safety_source">© OpenStreetMap 기여자 (ODbL)</string>
+</resources>

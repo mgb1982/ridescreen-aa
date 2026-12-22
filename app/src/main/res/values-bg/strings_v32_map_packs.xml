@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own map, the cameras and the imported designs (they showed in English until 3.2). The spoken texts are not here: see spokenTexts(). -->
+<resources>
+    <string name="connect_mode_map">Карта RideScreen</string>
+    <string name="dash_packs_title">Импортирани дизайни</string>
+    <string name="dash_packs_hint">Дизайните са файлове .rsdash. Отворете ги от WhatsApp, Telegram или Файлове, или ги импортирайте тук.</string>
+    <string name="dash_pack_import">Импортиране…</string>
+    <string name="dash_pack_share">Сподели</string>
+    <string name="dash_pack_delete">Изтрий</string>
+    <string name="dash_pack_delete_confirm">Да се изтрие ли „%1$s“ от този телефон?</string>
+    <string name="dash_pack_imported">Импортиран: „%1$s“</string>
+    <string name="dash_pack_updated">Обновен: „%1$s“</string>
+    <string name="dash_pack_failed">Този файл не е дизайн на RideScreen: %1$s</string>
+    <string name="dash_pack_unavailable">Налично %1$s</string>
+    <string name="dash_pack_use_now">Използвай сега</string>
+    <string name="dash_pack_later">По-късно</string>
+    <string name="dash_pack_title">Дизайн на RideScreen</string>
+    <string name="dash_pack_open_label">Дизайн на RideScreen</string>
+    <string name="dash_pack_share_text">Дизайн на таблото „%1$s“ за RideScreen AA. Отворете файла с приложението, за да го импортирате.</string>
+    <string name="dash_pack_create">Създай…</string>
+    <string name="dash_pack_edit">Редактирай</string>
+    <string name="dash_editor_leave">Има незапазени промени. Излизане от редактора?</string>
+    <string name="dash_editor_leave_yes">Излез</string>
+    <string name="dash_style_prev">Предишен дизайн</string>
+    <string name="dash_style_next">Следващ дизайн</string>
+    <string name="dash_style_swipe_hint">плъзнете за смяна</string>
+    <string name="dash_sample_title">Примерни стойности (само за преглед)</string>
+    <string name="dash_sample_speed">Скорост: %1$s km/h</string>
+    <string name="dash_sample_rpm">Обороти: %1$s</string>
+    <string name="dash_sample_coolant">Температура: %1$s °C</string>
+    <string name="dash_sample_volt">Напрежение: %1$s V</string>
+    <string name="wait_aa_title">Изчакване на Android Auto…</string>
+    <string name="wait_aa_hint">Отворете Android Auto на телефона. Ако не стартира, спрете и свържете отново.</string>
+    <string name="map_dash_navigation_finished">Навигацията приключи</string>
+    <string name="map_dash_arrived">Пристигнахте</string>
+    <string name="map_dash_home_set">Домът е запазен</string>
+    <string name="map_dash_marker_added">Маркерът е добавен</string>
+    <string name="map_dash_parking_marked">Паркирането е маркирано</string>
+    <string name="map_dash_parking_updated">Паркирането е обновено</string>
+    <string name="map_safety_radar">Камера за скорост</string>
+    <string name="map_safety_section_radar">Камера за средна скорост</string>
+    <string name="map_safety_red_light">Камера на светофар</string>
+    <string name="map_safety_section">Участък</string>
+    <string name="map_safety_average">средна</string>
+    <string name="map_safety_settings_title">Камери и лимит</string>
+    <string name="map_safety_enabled">Камери, участъци и ограничение на скоростта</string>
+    <string name="map_safety_voice_cameras">Глас: известия за камери</string>
+    <string name="map_safety_voice_slow">Глас: „Намалете скоростта“ и превишен лимит</string>
+    <string name="map_safety_tolerance">Толеранс над лимита: %1$d%%</string>
+    <string name="map_safety_minimum">Минимален запас: %1$d km/h</string>
+    <string name="map_safety_source">© сътрудници на OpenStreetMap (ODbL)</string>
+</resources>

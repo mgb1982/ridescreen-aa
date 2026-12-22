@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own map, the cameras and the imported designs (they showed in English until 3.2). The spoken texts are not here: see spokenTexts(). -->
+<resources>
+    <string name="connect_mode_map">แผนที่ RideScreen</string>
+    <string name="dash_packs_title">ดีไซน์ที่นำเข้า</string>
+    <string name="dash_packs_hint">ดีไซน์คือไฟล์ .rsdash เปิดจาก WhatsApp, Telegram หรือไฟล์ หรือนำเข้าที่นี่</string>
+    <string name="dash_pack_import">นำเข้า…</string>
+    <string name="dash_pack_share">แชร์</string>
+    <string name="dash_pack_delete">ลบ</string>
+    <string name="dash_pack_delete_confirm">ลบ “%1$s” ออกจากโทรศัพท์เครื่องนี้ไหม</string>
+    <string name="dash_pack_imported">นำเข้า “%1$s” แล้ว</string>
+    <string name="dash_pack_updated">อัปเดต “%1$s” แล้ว</string>
+    <string name="dash_pack_failed">ไฟล์นี้ไม่ใช่ดีไซน์ของ RideScreen: %1$s</string>
+    <string name="dash_pack_unavailable">ใช้ได้ %1$s</string>
+    <string name="dash_pack_use_now">ใช้เลย</string>
+    <string name="dash_pack_later">ภายหลัง</string>
+    <string name="dash_pack_title">ดีไซน์ RideScreen</string>
+    <string name="dash_pack_open_label">ดีไซน์ RideScreen</string>
+    <string name="dash_pack_share_text">ดีไซน์แดชบอร์ด “%1$s” สำหรับ RideScreen AA เปิดไฟล์ด้วยแอปเพื่อนำเข้า</string>
+    <string name="dash_pack_create">สร้าง…</string>
+    <string name="dash_pack_edit">แก้ไข</string>
+    <string name="dash_editor_leave">มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก ออกจากตัวแก้ไขไหม</string>
+    <string name="dash_editor_leave_yes">ออก</string>
+    <string name="dash_style_prev">ดีไซน์ก่อนหน้า</string>
+    <string name="dash_style_next">ดีไซน์ถัดไป</string>
+    <string name="dash_style_swipe_hint">ปัดเพื่อเปลี่ยน</string>
+    <string name="dash_sample_title">ค่าตัวอย่าง (สำหรับดูตัวอย่างเท่านั้น)</string>
+    <string name="dash_sample_speed">ความเร็ว: %1$s km/h</string>
+    <string name="dash_sample_rpm">รอบเครื่อง: %1$s</string>
+    <string name="dash_sample_coolant">อุณหภูมิน้ำหล่อเย็น: %1$s °C</string>
+    <string name="dash_sample_volt">แรงดันไฟ: %1$s V</string>
+    <string name="wait_aa_title">กำลังรอ Android Auto…</string>
+    <string name="wait_aa_hint">เปิด Android Auto บนโทรศัพท์ หากไม่เริ่มทำงาน ให้หยุดแล้วเชื่อมต่อใหม่</string>
+    <string name="map_dash_navigation_finished">สิ้นสุดการนำทาง</string>
+    <string name="map_dash_arrived">ถึงแล้ว</string>
+    <string name="map_dash_home_set">บันทึกบ้านแล้ว</string>
+    <string name="map_dash_marker_added">เพิ่มเครื่องหมายแล้ว</string>
+    <string name="map_dash_parking_marked">ทำเครื่องหมายที่จอดรถแล้ว</string>
+    <string name="map_dash_parking_updated">อัปเดตที่จอดรถแล้ว</string>
+    <string name="map_safety_radar">กล้องจับความเร็ว</string>
+    <string name="map_safety_section_radar">กล้องความเร็วช่วงทาง</string>
+    <string name="map_safety_red_light">กล้องไฟแดง</string>
+    <string name="map_safety_section">ช่วงทาง</string>
+    <string name="map_safety_average">เฉลี่ย</string>
+    <string name="map_safety_settings_title">กล้องและจำกัดความเร็ว</string>
+    <string name="map_safety_enabled">กล้อง ช่วงทาง และจำกัดความเร็ว</string>
+    <string name="map_safety_voice_cameras">เสียง: แจ้งเตือนกล้อง</string>
+    <string name="map_safety_voice_slow">เสียง: “ลดความเร็ว” และเมื่อเกินจำกัด</string>
+    <string name="map_safety_tolerance">ค่าเผื่อเหนือจำกัดความเร็ว: %1$d%%</string>
+    <string name="map_safety_minimum">ส่วนต่างขั้นต่ำ: %1$d km/h</string>
+    <string name="map_safety_source">© ผู้ร่วมสร้าง OpenStreetMap (ODbL)</string>
+</resources>

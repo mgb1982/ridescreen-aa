@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own map, the cameras and the imported designs (they showed in English until 3.2). The spoken texts are not here: see spokenTexts(). -->
+<resources>
+    <string name="connect_mode_map">RideScreen-kaart</string>
+    <string name="dash_packs_title">Geïmporteerde ontwerpen</string>
+    <string name="dash_packs_hint">Ontwerpen zijn .rsdash-bestanden. Open ze via WhatsApp, Telegram of Bestanden, of importeer ze hier.</string>
+    <string name="dash_pack_import">Importeren…</string>
+    <string name="dash_pack_share">Delen</string>
+    <string name="dash_pack_delete">Verwijderen</string>
+    <string name="dash_pack_delete_confirm">“%1$s” van deze telefoon verwijderen?</string>
+    <string name="dash_pack_imported">“%1$s” geïmporteerd</string>
+    <string name="dash_pack_updated">“%1$s” bijgewerkt</string>
+    <string name="dash_pack_failed">Dat bestand is geen RideScreen-ontwerp: %1$s</string>
+    <string name="dash_pack_unavailable">Beschikbaar %1$s</string>
+    <string name="dash_pack_use_now">Nu gebruiken</string>
+    <string name="dash_pack_later">Later</string>
+    <string name="dash_pack_title">RideScreen-ontwerp</string>
+    <string name="dash_pack_open_label">RideScreen-ontwerp</string>
+    <string name="dash_pack_share_text">Dashboardontwerp “%1$s” voor RideScreen AA. Open het bestand met de app om het te importeren.</string>
+    <string name="dash_pack_create">Maken…</string>
+    <string name="dash_pack_edit">Bewerken</string>
+    <string name="dash_editor_leave">Er zijn niet-opgeslagen wijzigingen. De editor verlaten?</string>
+    <string name="dash_editor_leave_yes">Verlaten</string>
+    <string name="dash_style_prev">Vorig ontwerp</string>
+    <string name="dash_style_next">Volgend ontwerp</string>
+    <string name="dash_style_swipe_hint">veeg om te wisselen</string>
+    <string name="dash_sample_title">Voorbeeldwaarden (alleen voor het voorbeeld)</string>
+    <string name="dash_sample_speed">Snelheid: %1$s km/h</string>
+    <string name="dash_sample_rpm">Toerental: %1$s</string>
+    <string name="dash_sample_coolant">Koelvloeistof: %1$s °C</string>
+    <string name="dash_sample_volt">Spanning: %1$s V</string>
+    <string name="wait_aa_title">Wachten op Android Auto…</string>
+    <string name="wait_aa_hint">Open Android Auto op de telefoon. Als het niet start, stop dan en maak opnieuw verbinding.</string>
+    <string name="map_dash_navigation_finished">Navigatie beëindigd</string>
+    <string name="map_dash_arrived">Aangekomen</string>
+    <string name="map_dash_home_set">Thuis opgeslagen</string>
+    <string name="map_dash_marker_added">Markering toegevoegd</string>
+    <string name="map_dash_parking_marked">Parkeerplek gemarkeerd</string>
+    <string name="map_dash_parking_updated">Parkeerplek bijgewerkt</string>
+    <string name="map_safety_radar">Flitser</string>
+    <string name="map_safety_section_radar">Trajectcontrole</string>
+    <string name="map_safety_red_light">Roodlichtcamera</string>
+    <string name="map_safety_section">Traject</string>
+    <string name="map_safety_average">gem.</string>
+    <string name="map_safety_settings_title">Flitsers en limiet</string>
+    <string name="map_safety_enabled">Flitsers, trajecten en snelheidslimiet</string>
+    <string name="map_safety_voice_cameras">Stem: flitsermeldingen</string>
+    <string name="map_safety_voice_slow">Stem: “Langzamer rijden” en limiet overschreden</string>
+    <string name="map_safety_tolerance">Tolerantie boven de limiet: %1$d%%</string>
+    <string name="map_safety_minimum">Minimale marge: %1$d km/h</string>
+    <string name="map_safety_source">© OpenStreetMap-bijdragers (ODbL)</string>
+</resources>

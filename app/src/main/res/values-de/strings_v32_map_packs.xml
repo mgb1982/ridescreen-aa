@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own map, the cameras and the imported designs (they showed in English until 3.2). The spoken texts are not here: see spokenTexts(). -->
+<resources>
+    <string name="connect_mode_map">RideScreen-Karte</string>
+    <string name="dash_packs_title">Importierte Designs</string>
+    <string name="dash_packs_hint">Designs sind .rsdash-Dateien. Öffne sie über WhatsApp, Telegram oder Dateien oder importiere sie hier.</string>
+    <string name="dash_pack_import">Importieren…</string>
+    <string name="dash_pack_share">Teilen</string>
+    <string name="dash_pack_delete">Löschen</string>
+    <string name="dash_pack_delete_confirm">„%1$s“ von diesem Telefon löschen?</string>
+    <string name="dash_pack_imported">„%1$s“ importiert</string>
+    <string name="dash_pack_updated">„%1$s“ aktualisiert</string>
+    <string name="dash_pack_failed">Diese Datei ist kein RideScreen-Design: %1$s</string>
+    <string name="dash_pack_unavailable">Verfügbar %1$s</string>
+    <string name="dash_pack_use_now">Jetzt verwenden</string>
+    <string name="dash_pack_later">Später</string>
+    <string name="dash_pack_title">RideScreen-Design</string>
+    <string name="dash_pack_open_label">RideScreen-Design</string>
+    <string name="dash_pack_share_text">Cockpit-Design „%1$s“ für RideScreen AA. Öffne die Datei mit der App, um es zu importieren.</string>
+    <string name="dash_pack_create">Erstellen…</string>
+    <string name="dash_pack_edit">Bearbeiten</string>
+    <string name="dash_editor_leave">Es gibt ungespeicherte Änderungen. Editor verlassen?</string>
+    <string name="dash_editor_leave_yes">Verlassen</string>
+    <string name="dash_style_prev">Vorheriges Design</string>
+    <string name="dash_style_next">Nächstes Design</string>
+    <string name="dash_style_swipe_hint">wischen zum Wechseln</string>
+    <string name="dash_sample_title">Beispielwerte (nur für die Vorschau)</string>
+    <string name="dash_sample_speed">Geschwindigkeit: %1$s km/h</string>
+    <string name="dash_sample_rpm">Drehzahl: %1$s</string>
+    <string name="dash_sample_coolant">Kühlmittel: %1$s °C</string>
+    <string name="dash_sample_volt">Spannung: %1$s V</string>
+    <string name="wait_aa_title">Warte auf Android Auto…</string>
+    <string name="wait_aa_hint">Öffne Android Auto auf dem Telefon. Wenn es nicht startet, stoppe und verbinde erneut.</string>
+    <string name="map_dash_navigation_finished">Navigation beendet</string>
+    <string name="map_dash_arrived">Angekommen</string>
+    <string name="map_dash_home_set">Zuhause gespeichert</string>
+    <string name="map_dash_marker_added">Markierung hinzugefügt</string>
+    <string name="map_dash_parking_marked">Parkplatz markiert</string>
+    <string name="map_dash_parking_updated">Parkplatz aktualisiert</string>
+    <string name="map_safety_radar">Blitzer</string>
+    <string name="map_safety_section_radar">Abschnittskontrolle</string>
+    <string name="map_safety_red_light">Rotlichtblitzer</string>
+    <string name="map_safety_section">Abschnitt</string>
+    <string name="map_safety_average">Schnitt</string>
+    <string name="map_safety_settings_title">Blitzer und Limit</string>
+    <string name="map_safety_enabled">Blitzer, Abschnitte und Tempolimit</string>
+    <string name="map_safety_voice_cameras">Sprachansage: Blitzerwarnung</string>
+    <string name="map_safety_voice_slow">Sprachansage: „Langsamer fahren“ und Limit überschritten</string>
+    <string name="map_safety_tolerance">Toleranz über dem Limit: %1$d%%</string>
+    <string name="map_safety_minimum">Mindestspielraum: %1$d km/h</string>
+    <string name="map_safety_source">© OpenStreetMap-Mitwirkende (ODbL)</string>
+</resources>

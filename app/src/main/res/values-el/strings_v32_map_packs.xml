@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own map, the cameras and the imported designs (they showed in English until 3.2). The spoken texts are not here: see spokenTexts(). -->
+<resources>
+    <string name="connect_mode_map">Χάρτης RideScreen</string>
+    <string name="dash_packs_title">Εισαγόμενα σχέδια</string>
+    <string name="dash_packs_hint">Τα σχέδια είναι αρχεία .rsdash. Άνοιξέ τα από το WhatsApp, το Telegram ή τα Αρχεία, ή εισήγαγέ τα εδώ.</string>
+    <string name="dash_pack_import">Εισαγωγή…</string>
+    <string name="dash_pack_share">Κοινοποίηση</string>
+    <string name="dash_pack_delete">Διαγραφή</string>
+    <string name="dash_pack_delete_confirm">Διαγραφή του «%1$s» από αυτό το τηλέφωνο;</string>
+    <string name="dash_pack_imported">Το «%1$s» εισήχθη</string>
+    <string name="dash_pack_updated">Το «%1$s» ενημερώθηκε</string>
+    <string name="dash_pack_failed">Αυτό το αρχείο δεν είναι σχέδιο RideScreen: %1$s</string>
+    <string name="dash_pack_unavailable">Διαθέσιμο %1$s</string>
+    <string name="dash_pack_use_now">Χρήση τώρα</string>
+    <string name="dash_pack_later">Αργότερα</string>
+    <string name="dash_pack_title">Σχέδιο RideScreen</string>
+    <string name="dash_pack_open_label">Σχέδιο RideScreen</string>
+    <string name="dash_pack_share_text">Σχέδιο ταμπλό «%1$s» για το RideScreen AA. Άνοιξε το αρχείο με την εφαρμογή για να το εισαγάγεις.</string>
+    <string name="dash_pack_create">Δημιουργία…</string>
+    <string name="dash_pack_edit">Επεξεργασία</string>
+    <string name="dash_editor_leave">Υπάρχουν μη αποθηκευμένες αλλαγές. Έξοδος από τον επεξεργαστή;</string>
+    <string name="dash_editor_leave_yes">Έξοδος</string>
+    <string name="dash_style_prev">Προηγούμενο σχέδιο</string>
+    <string name="dash_style_next">Επόμενο σχέδιο</string>
+    <string name="dash_style_swipe_hint">σύρε για αλλαγή</string>
+    <string name="dash_sample_title">Δείγματα τιμών (μόνο για προεπισκόπηση)</string>
+    <string name="dash_sample_speed">Ταχύτητα: %1$s km/h</string>
+    <string name="dash_sample_rpm">Στροφές: %1$s</string>
+    <string name="dash_sample_coolant">Θερμοκρασία: %1$s °C</string>
+    <string name="dash_sample_volt">Τάση: %1$s V</string>
+    <string name="wait_aa_title">Αναμονή για το Android Auto…</string>
+    <string name="wait_aa_hint">Άνοιξε το Android Auto στο τηλέφωνο. Αν δεν ξεκινά, σταμάτα και συνδέσου ξανά.</string>
+    <string name="map_dash_navigation_finished">Η πλοήγηση ολοκληρώθηκε</string>
+    <string name="map_dash_arrived">Έφτασες</string>
+    <string name="map_dash_home_set">Το σπίτι αποθηκεύτηκε</string>
+    <string name="map_dash_marker_added">Προστέθηκε σημάδι</string>
+    <string name="map_dash_parking_marked">Το πάρκινγκ σημειώθηκε</string>
+    <string name="map_dash_parking_updated">Το πάρκινγκ ενημερώθηκε</string>
+    <string name="map_safety_radar">Κάμερα ταχύτητας</string>
+    <string name="map_safety_section_radar">Κάμερα μέσης ταχύτητας</string>
+    <string name="map_safety_red_light">Κάμερα φαναριού</string>
+    <string name="map_safety_section">Τμήμα</string>
+    <string name="map_safety_average">μέση</string>
+    <string name="map_safety_settings_title">Κάμερες και όριο</string>
+    <string name="map_safety_enabled">Κάμερες, τμήματα και όριο ταχύτητας</string>
+    <string name="map_safety_voice_cameras">Φωνή: ειδοποιήσεις καμερών</string>
+    <string name="map_safety_voice_slow">Φωνή: «Μείωσε την ταχύτητα» και υπέρβαση ορίου</string>
+    <string name="map_safety_tolerance">Ανοχή πάνω από το όριο: %1$d%%</string>
+    <string name="map_safety_minimum">Ελάχιστο περιθώριο: %1$d km/h</string>
+    <string name="map_safety_source">© συνεισφέροντες του OpenStreetMap (ODbL)</string>
+</resources>

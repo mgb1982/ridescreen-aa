@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 2.6 · imported designs (.rsdash). Only en/es/ca so far: the other languages fall back to English. -->
+<!-- 2.6 · imported designs (.rsdash). The other languages are in strings_v32_map_packs.xml. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="dash_packs_title">Imported designs</string>
     <string name="dash_packs_hint">Designs are .rsdash files. Open one from WhatsApp, Telegram or Files, or import it here.</string>

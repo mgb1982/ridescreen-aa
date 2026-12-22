@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own map, the cameras and the imported designs (they showed in English until 3.2). The spoken texts are not here: see spokenTexts(). -->
+<resources>
+    <string name="connect_mode_map">RideScreen haritası</string>
+    <string name="dash_packs_title">İçe aktarılan tasarımlar</string>
+    <string name="dash_packs_hint">Tasarımlar .rsdash dosyalarıdır. WhatsApp, Telegram veya Dosyalar’dan aç ya da buradan içe aktar.</string>
+    <string name="dash_pack_import">İçe aktar…</string>
+    <string name="dash_pack_share">Paylaş</string>
+    <string name="dash_pack_delete">Sil</string>
+    <string name="dash_pack_delete_confirm">“%1$s” bu telefondan silinsin mi?</string>
+    <string name="dash_pack_imported">“%1$s” içe aktarıldı</string>
+    <string name="dash_pack_updated">“%1$s” güncellendi</string>
+    <string name="dash_pack_failed">Bu dosya bir RideScreen tasarımı değil: %1$s</string>
+    <string name="dash_pack_unavailable">Kullanılabilir: %1$s</string>
+    <string name="dash_pack_use_now">Şimdi kullan</string>
+    <string name="dash_pack_later">Daha sonra</string>
+    <string name="dash_pack_title">RideScreen tasarımı</string>
+    <string name="dash_pack_open_label">RideScreen tasarımı</string>
+    <string name="dash_pack_share_text">RideScreen AA için “%1$s” gösterge paneli tasarımı. İçe aktarmak için dosyayı uygulamayla aç.</string>
+    <string name="dash_pack_create">Oluştur…</string>
+    <string name="dash_pack_edit">Düzenle</string>
+    <string name="dash_editor_leave">Kaydedilmemiş değişiklikler var. Düzenleyiciden çıkılsın mı?</string>
+    <string name="dash_editor_leave_yes">Çık</string>
+    <string name="dash_style_prev">Önceki tasarım</string>
+    <string name="dash_style_next">Sonraki tasarım</string>
+    <string name="dash_style_swipe_hint">değiştirmek için kaydır</string>
+    <string name="dash_sample_title">Örnek değerler (yalnızca önizleme için)</string>
+    <string name="dash_sample_speed">Hız: %1$s km/h</string>
+    <string name="dash_sample_rpm">Devir: %1$s</string>
+    <string name="dash_sample_coolant">Su sıcaklığı: %1$s °C</string>
+    <string name="dash_sample_volt">Voltaj: %1$s V</string>
+    <string name="wait_aa_title">Android Auto bekleniyor…</string>
+    <string name="wait_aa_hint">Telefonda Android Auto’yu aç. Başlamazsa durdur ve yeniden bağlan.</string>
+    <string name="map_dash_navigation_finished">Navigasyon bitti</string>
+    <string name="map_dash_arrived">Vardın</string>
+    <string name="map_dash_home_set">Ev kaydedildi</string>
+    <string name="map_dash_marker_added">İşaret eklendi</string>
+    <string name="map_dash_parking_marked">Park yeri işaretlendi</string>
+    <string name="map_dash_parking_updated">Park yeri güncellendi</string>
+    <string name="map_safety_radar">Radar</string>
+    <string name="map_safety_section_radar">Bölüm radarı</string>
+    <string name="map_safety_red_light">Kameralı kırmızı ışık</string>
+    <string name="map_safety_section">Bölüm</string>
+    <string name="map_safety_average">ort.</string>
+    <string name="map_safety_settings_title">Radarlar ve limit</string>
+    <string name="map_safety_enabled">Radarlar, bölümler ve hız limiti</string>
+    <string name="map_safety_voice_cameras">Ses: radar uyarısı</string>
+    <string name="map_safety_voice_slow">Ses: “Yavaşla” ve limit aşıldı</string>
+    <string name="map_safety_tolerance">Limit üstü tolerans: %1$d%%</string>
+    <string name="map_safety_minimum">Asgari marj: %1$d km/h</string>
+    <string name="map_safety_source">© OpenStreetMap katkıda bulunanlar (ODbL)</string>
+</resources>

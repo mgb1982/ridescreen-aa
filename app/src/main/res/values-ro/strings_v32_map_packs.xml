@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The own map, the cameras and the imported designs (they showed in English until 3.2). The spoken texts are not here: see spokenTexts(). -->
+<resources>
+    <string name="connect_mode_map">Harta RideScreen</string>
+    <string name="dash_packs_title">Designuri importate</string>
+    <string name="dash_packs_hint">Designurile sunt fișiere .rsdash. Deschide-le din WhatsApp, Telegram sau Fișiere, ori importă-le aici.</string>
+    <string name="dash_pack_import">Importă…</string>
+    <string name="dash_pack_share">Partajează</string>
+    <string name="dash_pack_delete">Șterge</string>
+    <string name="dash_pack_delete_confirm">Ștergi „%1$s” de pe acest telefon?</string>
+    <string name="dash_pack_imported">„%1$s” importat</string>
+    <string name="dash_pack_updated">„%1$s” actualizat</string>
+    <string name="dash_pack_failed">Acel fișier nu este un design RideScreen: %1$s</string>
+    <string name="dash_pack_unavailable">Disponibil %1$s</string>
+    <string name="dash_pack_use_now">Folosește-l acum</string>
+    <string name="dash_pack_later">Mai târziu</string>
+    <string name="dash_pack_title">Design RideScreen</string>
+    <string name="dash_pack_open_label">Design RideScreen</string>
+    <string name="dash_pack_share_text">Designul de bord „%1$s” pentru RideScreen AA. Deschide fișierul cu aplicația ca să-l imporți.</string>
+    <string name="dash_pack_create">Creează…</string>
+    <string name="dash_pack_edit">Editează</string>
+    <string name="dash_editor_leave">Ai modificări nesalvate. Ieși din editor?</string>
+    <string name="dash_editor_leave_yes">Ieși</string>
+    <string name="dash_style_prev">Designul anterior</string>
+    <string name="dash_style_next">Designul următor</string>
+    <string name="dash_style_swipe_hint">glisează pentru a schimba</string>
+    <string name="dash_sample_title">Valori de exemplu (doar pentru previzualizare)</string>
+    <string name="dash_sample_speed">Viteză: %1$s km/h</string>
+    <string name="dash_sample_rpm">Turație: %1$s</string>
+    <string name="dash_sample_coolant">Temperatură: %1$s °C</string>
+    <string name="dash_sample_volt">Tensiune: %1$s V</string>
+    <string name="wait_aa_title">Se așteaptă Android Auto…</string>
+    <string name="wait_aa_hint">Deschide Android Auto pe telefon. Dacă nu pornește, oprește și conectează din nou.</string>
+    <string name="map_dash_navigation_finished">Navigare încheiată</string>
+    <string name="map_dash_arrived">Ai ajuns</string>
+    <string name="map_dash_home_set">Acasă salvat</string>
+    <string name="map_dash_marker_added">Marcaj adăugat</string>
+    <string name="map_dash_parking_marked">Parcare marcată</string>
+    <string name="map_dash_parking_updated">Parcare actualizată</string>
+    <string name="map_safety_radar">Radar</string>
+    <string name="map_safety_section_radar">Radar de tronson</string>
+    <string name="map_safety_red_light">Semafor cu cameră</string>
+    <string name="map_safety_section">Tronson</string>
+    <string name="map_safety_average">medie</string>
+    <string name="map_safety_settings_title">Radare și limită</string>
+    <string name="map_safety_enabled">Radare, tronsoane și limită de viteză</string>
+    <string name="map_safety_voice_cameras">Voce: avertizare radare</string>
+    <string name="map_safety_voice_slow">Voce: „Încetinește” și limită depășită</string>
+    <string name="map_safety_tolerance">Toleranță peste limită: %1$d%%</string>
+    <string name="map_safety_minimum">Marjă minimă: %1$d km/h</string>
+    <string name="map_safety_source">© contribuitorii OpenStreetMap (ODbL)</string>
+</resources>
