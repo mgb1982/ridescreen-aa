@@ -13,7 +13,9 @@ object MapCover {
     private const val DESIGN_H = 416f
 
     /** Pixels covered at the bottom, left and centre. */
-    fun bottomPx(pictureHeightPx: Int): Int = scaled(pictureHeightPx, DESIGN_H - DashboardRenderer.VIS_BOTTOM)
+    fun bottomPx(pictureHeightPx: Int, pictureWidthPx: Int = 0): Int =
+        if (TallLayout.isTall(pictureWidthPx, pictureHeightPx)) 0   // a portrait dash lays no strip over the picture
+        else scaled(pictureHeightPx, DESIGN_H - DashboardRenderer.VIS_BOTTOM)
 
     /** Pixels covered at the bottom right, where the strip steps up for the dash's own speed readout. */
     fun bottomRightPx(pictureHeightPx: Int): Int = scaled(pictureHeightPx, DESIGN_H - DashboardRenderer.VIS_BOTTOM_RIGHT)

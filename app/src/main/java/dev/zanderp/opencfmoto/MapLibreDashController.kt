@@ -62,7 +62,6 @@ class MapLibreDashController(
     private var buildings3d = true
 
     private var remainPts: List<LatLng> = emptyList()
-    private var donePts: List<LatLng> = emptyList()
     private var previewPts: List<LatLng> = emptyList()
     private var altRoutes: List<List<LatLng>> = emptyList()
     private var toDestPts: List<LatLng> = emptyList()
@@ -138,14 +137,8 @@ class MapLibreDashController(
         pushLines()
     }
 
-    fun setRouteDone(points: List<Pair<Double, Double>>) {
-        donePts = points.map { LatLng(it.first, it.second) }
-        pushLines()
-    }
-
     fun setPreviewRoute(points: List<Pair<Double, Double>>) {
         remainPts = emptyList()
-        donePts = emptyList()
         previewPts = points.map { LatLng(it.first, it.second) }
         altRoutes = emptyList()
         pushLines()
@@ -157,7 +150,6 @@ class MapLibreDashController(
         alternatives: List<List<Pair<Double, Double>>>,
     ) {
         remainPts = emptyList()
-        donePts = emptyList()
         toDestPts = emptyList()
         previewPts = selected.map { LatLng(it.first, it.second) }
         altRoutes = alternatives.map { alt -> alt.map { LatLng(it.first, it.second) } }
@@ -182,7 +174,6 @@ class MapLibreDashController(
 
     fun clearRoutes() {
         remainPts = emptyList()
-        donePts = emptyList()
         previewPts = emptyList()
         altRoutes = emptyList()
         toDestPts = emptyList()
@@ -550,7 +541,6 @@ class MapLibreDashController(
         if (style.getSource(SRC_REMAIN) != null) return
         ensureImages(style)
         style.addSource(GeoJsonSource(SRC_REMAIN))
-        style.addSource(GeoJsonSource(SRC_DONE))
         style.addSource(GeoJsonSource(SRC_ALTS))
         style.addSource(GeoJsonSource(SRC_PREVIEW))
         style.addSource(GeoJsonSource(SRC_TODEST))
@@ -564,14 +554,6 @@ class MapLibreDashController(
             LineLayer(LAYER_ALTS, SRC_ALTS).withProperties(
                 lineColor(Color.parseColor("#9AA0A6")),
                 lineWidth(5f),
-                lineCap(Property.LINE_CAP_ROUND),
-                lineJoin(Property.LINE_JOIN_ROUND),
-            ),
-        )
-        style.addLayer(
-            LineLayer(LAYER_DONE, SRC_DONE).withProperties(
-                lineColor(Color.parseColor("#9AA0A6")),
-                lineWidth(5.5f),
                 lineCap(Property.LINE_CAP_ROUND),
                 lineJoin(Property.LINE_JOIN_ROUND),
             ),
@@ -678,7 +660,6 @@ class MapLibreDashController(
         val style = map?.style ?: return
         if (!styleReady) return
         (style.getSource(SRC_REMAIN) as? GeoJsonSource)?.setGeoJson(lineCollection(remainPts))
-        (style.getSource(SRC_DONE) as? GeoJsonSource)?.setGeoJson(lineCollection(donePts))
         (style.getSource(SRC_ALTS) as? GeoJsonSource)?.setGeoJson(linesCollection(altRoutes))
         (style.getSource(SRC_PREVIEW) as? GeoJsonSource)?.setGeoJson(lineCollection(previewPts))
         (style.getSource(SRC_TODEST) as? GeoJsonSource)?.setGeoJson(lineCollection(toDestPts))
@@ -764,7 +745,6 @@ class MapLibreDashController(
         const val STYLE_NIGHT = "https://tiles.openfreemap.org/styles/dark"
 
         private const val SRC_REMAIN = "ocm-remain"
-        private const val SRC_DONE = "ocm-done"
         private const val SRC_ALTS = "ocm-alts"
         private const val SRC_PREVIEW = "ocm-preview"
         private const val SRC_TODEST = "ocm-todest"
@@ -774,7 +754,6 @@ class MapLibreDashController(
         private const val SRC_CAMERAS = "ocm-cameras"
         private const val SRC_GROUP = "ocm-group"
         private const val LAYER_REMAIN = "ocm-remain-l"
-        private const val LAYER_DONE = "ocm-done-l"
         private const val LAYER_ALTS = "ocm-alts-l"
         private const val LAYER_PREVIEW = "ocm-preview-l"
         private const val LAYER_TODEST = "ocm-todest-l"

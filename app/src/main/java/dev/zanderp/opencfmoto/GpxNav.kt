@@ -136,6 +136,8 @@ class GpxNav(
         val etaSec: Long?,
         /** The next stop of the route, in route order; null when none is left. */
         val nextStop: GpxStop? = null,
+        /** First point of the track past the rider's position on it ([snapLat], [snapLon]). */
+        val aheadIndex: Int = nearestIndex,
     ) {
         /**
          * At the end of the route, and really there: from far away the nearest point of the route can be its end too, and
@@ -244,6 +246,7 @@ class GpxNav(
             nextStop?.let { GpxPoint(it.lat, it.lon, null, it.name) }, nextStopM, bearing, turn,
             alt, remainAsc, grade, eta,
             nextStop = nextStop,
+            aheadIndex = if (snap.along >= 0) bestI + 1 else bestI,
         )
     }
 
@@ -283,9 +286,13 @@ class GpxNav(
         return best
     }
 
-    fun pointsDone(index: Int): List<GpxPoint> =
+    /**
+     * The line still to ride: from the rider's position on the road, not from the nearest point of the track, so nothing
+     * is drawn behind. The ridden part is not drawn at all (3.2, as on the iPhone).
+     */
+    fun pointsAhead(p: Progress): List<GpxPoint> =
         if (track.points.isEmpty()) emptyList()
-        else track.points.subList(0, (index + 1).coerceIn(1, track.points.size))
+        else listOf(GpxPoint(p.snapLat, p.snapLon)) + track.points.subList(p.aheadIndex.coerceIn(0, track.points.size), track.points.size)
 
     fun pointsRemain(index: Int): List<GpxPoint> =
         if (track.points.isEmpty()) emptyList()

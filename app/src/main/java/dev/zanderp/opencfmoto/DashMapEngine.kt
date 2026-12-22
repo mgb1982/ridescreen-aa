@@ -105,11 +105,6 @@ class DashMapEngine(
         osm?.setRouteRemain(points)
     }
 
-    fun setRouteDone(points: List<Pair<Double, Double>>) {
-        libre?.setRouteDone(points)
-        osm?.setRouteDone(points)
-    }
-
     fun setPreviewRoute(points: List<Pair<Double, Double>>) {
         libre?.setPreviewRoute(points)
         osm?.setPreviewRoute(points)

@@ -157,7 +157,11 @@ class GpxDashUi(
             DashOnMap.onPlace = onPlace
             root.addOnLayoutChangeListener { _, l, t, r, b, ol, ot, or, ob -> if (r - l != or - ol || b - t != ob - ot) onPlace?.invoke() }
             // In a design's rectangle the camera's warning goes under the turn, which has one line or two.
-            root.findViewById<View>(R.id.gpx_hud)?.addOnLayoutChangeListener { _, _, t, _, b, _, ot, _, ob -> if (DashOnMap.windowed && b - t != ob - ot) onPlace?.invoke() }
+            // On a portrait dash that warning is under the turn and the gauge over the bottom panel.
+            val portrait = root.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+            for (id in intArrayOf(R.id.gpx_hud, R.id.gpx_hud_bottom)) root.findViewById<View>(id)?.addOnLayoutChangeListener { _, _, t, _, b, _, ot, _, ob ->
+                if ((portrait || (DashOnMap.windowed && id == R.id.gpx_hud)) && b - t != ob - ot) onPlace?.invoke()
+            }
         }
         val mapHost = root.findViewById<FrameLayout>(R.id.gpx_map_host)
         val dashLocal = DashMapEngine(context, mapHost).also { dash = it }
@@ -267,7 +271,9 @@ class GpxDashUi(
         /** Closer chase on the bike HUD (Waze-like); phone keeps the standard ladder. */
         fun followZoom(speedKmh: Float): Double {
             if (!projected) return GpxNav.zoomForSpeedKmh(speedKmh)
-            val z = GpxNav.dashZoom(speedKmh, lastLoc?.latitude ?: 41.0)
+            // A portrait dash: 300 m across at low speed instead of 450, with as much road ahead as the others.
+            val across = if (TallLayout.isTall(root.width, root.height)) 600 else 800
+            val z = GpxNav.dashZoom(speedKmh, lastLoc?.latitude ?: 41.0, across)
             // With the classic tiles the closest zoom stops short of the level at which they fill with traffic lights,
             // shop and bus-stop icons and house numbers: a rider needs the streets, not the furniture.
             val bySpeed = if (dashLocal.ownStyle) z else z.coerceAtMost(DASH_MAX_ZOOM)
@@ -289,7 +295,6 @@ class GpxDashUi(
             val pts = route.points.map { it.lat to it.lon }
             dashLocal.clearPreviewRoute()
             dashLocal.setRouteRemain(pts)
-            dashLocal.setRouteDone(emptyList())
             dashLocal.clearToDest()
             // On nav start/reroute go straight into heading-up 3D follow on the
             // rider; only show the whole-route overview when there's no fix yet.
@@ -2328,12 +2333,7 @@ class GpxDashUi(
             val nav = liveNav
             val dest = liveDest
             if (prog != null && nav != null) {
-                dashLocal.setRouteDone(
-                    nav.pointsDone(prog.nearestIndex).map { it.lat to it.lon },
-                )
-                dashLocal.setRouteRemain(
-                    nav.pointsRemain(prog.nearestIndex).map { it.lat to it.lon },
-                )
+                dashLocal.setRouteRemain(nav.pointsAhead(prog).map { it.lat to it.lon })
                 wTime.text = GpxNav.formatEta(prog.etaSec)
                 wEta.text = GpxNav.formatArrival(prog.etaSec)
                 wLeft.text = GpxNav.formatDistance(prog.remainM, units)
@@ -2754,14 +2754,15 @@ class GpxDashUi(
         // speed readout), so everything anchored to the bottom goes above it. 9 Dec 2026, on the bike: the speed gauge
         // and the bottom figures were under that strip.
         val pictureH = root.height.takeIf { it > 0 } ?: root.resources.displayMetrics.heightPixels
+        val pictureW = root.width.takeIf { it > 0 } ?: root.resources.displayMetrics.widthPixels
         // Speed and limit sit just above the strip. The taller reserve of the far right corner left them in the
         // middle of the map (rc8 ride, 11 Dec 2026).
         // In a dashboard ([DashOnMap.place]) there are no buttons on the right, and a design's rectangle may end above the
         // strip: until 3.0-rc4 the limit kept both margins and was in the middle of the rectangle (ride of 16 Dec 2026).
         val place = if (projected) DashOnMap.place else null
         val windowed = place?.windowed == true
-        val insetBRight = this.insetB + when { place != null -> place.cover.right; projected -> MapCover.bottomPx(pictureH); else -> 0 }
-        val insetB = this.insetB + when { place != null -> place.cover.left; projected -> MapCover.bottomPx(pictureH); else -> 0 }
+        val insetBRight = this.insetB + when { place != null -> place.cover.right; projected -> MapCover.bottomPx(pictureH, pictureW); else -> 0 }
+        val insetB = this.insetB + when { place != null -> place.cover.left; projected -> MapCover.bottomPx(pictureH, pictureW); else -> 0 }
         val hud = root.findViewById<LinearLayout>(R.id.gpx_hud) ?: return
         val bottom = root.findViewById<LinearLayout>(R.id.gpx_hud_bottom) ?: return
         val fabs = root.findViewById<LinearLayout>(R.id.gpx_quick_bar) ?: return
@@ -2775,7 +2776,8 @@ class GpxDashUi(
         val wEta = root.findViewById<TextView>(R.id.gpx_w_eta)
         val wAlt = root.findViewById<TextView>(R.id.gpx_w_alt)
         val d = root.resources.displayMetrics.density
-        val land = root.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        // A design's rectangle has the compact cards on a portrait dash too: it is wider than tall there.
+        val land = windowed || root.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         val edge = (8 * d).toInt()
         val fabLane = if (place != null) edge else (88 * d).toInt()
 
@@ -3025,9 +3027,26 @@ class GpxDashUi(
             root.findViewById<TextView>(R.id.gpx_chip_speed)?.textSize = 36f
             root.findViewById<TextView>(R.id.gpx_chip_speed_unit)?.textSize = 12f
             root.findViewById<TextView>(R.id.gpx_chip_limit)?.textSize = 20f
+            if (projected) (speedChip as? LinearLayout)?.let { chip ->
+                // On a portrait dash: a column over the bottom panel, on the left. Under the turn it covered its second line,
+                // and the limit went behind the buttons.
+                chip.orientation = LinearLayout.VERTICAL
+                chip.gravity = Gravity.CENTER_HORIZONTAL
+                chip.findViewById<View>(R.id.gpx_chip_limit)?.let { v ->
+                    (v.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.marginStart = 0; it.topMargin = (6 * d).toInt(); v.layoutParams = it }
+                }
+            }
             speedChip?.let {
                 lpOf(it).apply {
-                    if (navigating) {
+                    if (projected) {
+                        gravity = Gravity.BOTTOM or Gravity.START
+                        marginStart = edge + insetL
+                        leftMargin = marginStart
+                        bottomMargin = edge + insetB + if (navigating) (bottom.height.takeIf { h -> h > 0 } ?: (110 * d).toInt()) else 0
+                        marginEnd = 0
+                        rightMargin = 0
+                        topMargin = 0
+                    } else if (navigating) {
                         gravity = Gravity.TOP or Gravity.END
                         marginStart = 0
                         leftMargin = 0
@@ -3061,7 +3080,7 @@ class GpxDashUi(
                 } else {
                     gravity = Gravity.TOP or Gravity.START
                     marginStart = (12 * d).toInt() + insetL
-                    topMargin = insetT + (104 * d).toInt()
+                    topMargin = insetT + if (projected) edge + (if (navigating) hud.height.takeIf { it > 0 } ?: (110 * d).toInt() else 0) else (104 * d).toInt()
                     marginEnd = 0
                 }
                 leftMargin = marginStart

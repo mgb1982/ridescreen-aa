@@ -642,7 +642,8 @@ class VideoPipeline(
         // Higher TARGET_DASH_WIDTH_DP → lower dpi → smaller chrome (~20% vs the old 720dp target).
         // OEM Yunmo path overrides via [ownDisplayDensityDpi] (187).
         val densityDpi = ownDisplayDensityDpi
-            ?: Math.round(160.0 * width / TARGET_DASH_WIDTH_DP).toInt().coerceIn(160, 640)
+            // A portrait dash is read like a phone: 400 dp wide, the space the dashboards use too.
+            ?: Math.round(160.0 * width / (if (TallLayout.isTall(width, height)) TallLayout.W.toDouble() else TARGET_DASH_WIDTH_DP)).toInt().coerceIn(160, 640)
         val vd = dm.createVirtualDisplay("OpenCfMoto", width, height, densityDpi, inputSurface, flags)
         virtualDisplay = vd
         log(

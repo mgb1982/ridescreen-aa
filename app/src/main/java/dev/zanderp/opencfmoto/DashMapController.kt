@@ -72,16 +72,6 @@ class DashMapController(
         outlinePaint.isAntiAlias = true
     }
 
-    /** Completed path — muted grey so progress is obvious. */
-    private val doneLine = Polyline(map).apply {
-        outlinePaint.color = Color.parseColor("#9AA0A6")
-        outlinePaint.strokeWidth = dp(5.5f)
-        outlinePaint.strokeCap = Paint.Cap.ROUND
-        outlinePaint.strokeJoin = Paint.Join.ROUND
-        outlinePaint.isAntiAlias = true
-        outlinePaint.alpha = 200
-    }
-
     /** Preview route before tapping Go. */
     private val previewLine = Polyline(map).apply {
         outlinePaint.color = Color.parseColor("#34A853")
@@ -134,7 +124,6 @@ class DashMapController(
                 }
             }),
         )
-        map.overlays.add(doneLine)
         map.overlays.add(previewLine)
         map.overlays.add(remainCasing)
         map.overlays.add(remainLine)
@@ -181,15 +170,9 @@ class DashMapController(
         map.invalidate()
     }
 
-    fun setRouteDone(points: List<Pair<Double, Double>>) {
-        doneLine.setPoints(points.map { GeoPoint(it.first, it.second) })
-        map.invalidate()
-    }
-
     fun setPreviewRoute(points: List<Pair<Double, Double>>) {
         remainLine.setPoints(emptyList())
         remainCasing.setPoints(emptyList())
-        doneLine.setPoints(emptyList())
         clearAltPreviews()
         previewLine.setPoints(points.map { GeoPoint(it.first, it.second) })
         map.invalidate()
@@ -203,7 +186,6 @@ class DashMapController(
         if (destroyed) return
         remainLine.setPoints(emptyList())
         remainCasing.setPoints(emptyList())
-        doneLine.setPoints(emptyList())
         clearAltPreviews()
         val selIdx = map.overlays.indexOf(previewLine).coerceAtLeast(0)
         for (alt in alternatives.take(4)) {
@@ -250,7 +232,6 @@ class DashMapController(
     fun clearRoutes() {
         remainLine.setPoints(emptyList())
         remainCasing.setPoints(emptyList())
-        doneLine.setPoints(emptyList())
         clearAltPreviews()
         previewLine.setPoints(emptyList())
         toDestLine.setPoints(emptyList())
