@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mountain-pass passport -->
+    <string name="pp_channel">山口</string>
+    <string name="pp_stamped_title">⛰️ 新山口已盖章！</string>
+    <string name="pp_title">山口护照</string>
+    <string name="pp_sub">你骑过的山口</string>
+    <string name="pp_header">%1$d / %2$s 个山口</string>
+    <string name="pp_highest">最高：%1$s · %2$s</string>
+    <string name="pp_crossings">共经过 %1$d 次</string>
+    <string name="pp_scan">正在检查你以前的行程… %1$d / %2$d</string>
+    <string name="pp_empty">还没有山口。骑过一个山口，就会在这里盖章。</string>
+    <string name="pp_stamped_on">盖章于 %1$s</string>
+    <string name="pp_sort">排序：%1$s</string>
+    <string name="pp_sort_date">最新</string>
+    <string name="pp_sort_elev">最高</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">山口数据 © OpenStreetMap 贡献者（ODbL）</string>
+    <string name="pp_unavailable">无法读取山口目录。</string>
+</resources>

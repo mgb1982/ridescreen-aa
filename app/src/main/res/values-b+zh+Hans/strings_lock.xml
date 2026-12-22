@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v2.4: a PKE lock ends the ride (task 20) -->
+    <string name="lock_ends_trip">锁车即结束行程</string>
+    <string name="lock_ends_trip_desc">在应用中锁车时，会保存停车位置并停止投屏。行驶中（超过 5 km/h）或发动机运转时不会执行。</string>
+    <string name="pke_fail_moving">未锁车：摩托车正在移动。</string>
+    <string name="pke_fail_moving_any">未执行：摩托车正在移动。</string>
+</resources>

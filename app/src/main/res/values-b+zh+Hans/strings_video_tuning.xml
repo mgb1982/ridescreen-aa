@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.5 · video tuning. Non-English: AI translation, no native review. -->
+<resources>
+    <string name="tune_title">视频调校（实验性）</string>
+    <string name="tune_heat">手机发热时限制视频</string>
+    <string name="tune_heat_desc">在自适应控制之外，再根据手机温度限制码率和帧率。</string>
+    <string name="tune_repeat">画面静止时每 0.1 s 保留一帧</string>
+    <string name="tune_repeat_desc">适用于画面不动就中断视频的仪表。省电模式下不使用。</string>
+    <string name="tune_loss">仅在链路饱和时降低画质</string>
+    <string name="tune_loss_desc">把链路断开和链路变慢分开统计，Wi-Fi 断开不再导致画质下降。</string>
+    <string name="tune_intra">帧内刷新（实验室）</string>
+    <string name="tune_intra_desc">如果手机编码器支持，用滚动刷新代替周期性的大关键帧。</string>
+</resources>

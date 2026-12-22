@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">无钥匙</string>
+    <string name="hn_key_more">更多…</string>
+    <string name="hn_quick_park">停车</string>
+    <string name="hn_quick_group">车队</string>
+    <string name="hn_quick_record">记录</string>
+    <string name="hn_quick_stop">停止</string>
+    <string name="hn_hint_on">正在仪表上显示</string>
+    <string name="hn_hint_ready">可在仪表上显示</string>
+    <string name="hn_hint_off">连接摩托车后即可显示</string>
+</resources>

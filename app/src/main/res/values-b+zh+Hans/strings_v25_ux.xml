@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_retry">重试</string>
+    <string name="ux_search_no_results_connection">没有结果，请检查网络连接</string>
+</resources>

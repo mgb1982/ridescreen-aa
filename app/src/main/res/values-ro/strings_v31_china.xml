@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">Harta Chinei (Tianditu)</string>
+    <string name="china_map_body">În China continentală harta obișnuită are puține detalii. Lipește propria cheie gratuită Tianditu (tianditu.gov.cn, serviciul național de hărți) și harta de pe bord și de pe telefon o va folosi cât timp ești în China continentală. În afara ei sau fără cheie se folosește harta obișnuită.</string>
+    <string name="china_map_hint">Cheie Tianditu (32 de caractere)</string>
+    <string name="china_map_save">Salvează cheia hărții Chinei</string>
+    <string name="china_map_saved">Cheie salvată: folosită cât timp ești în China continentală</string>
+    <string name="china_map_cleared">Cheia hărții Chinei a fost ștearsă</string>
+    <string name="china_map_bad_key">Aceasta nu este o cheie Tianditu: are 32 de litere și cifre</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_design_clean">简洁</string>
+    <string name="dash_design_pit">维修站</string>
+    <string name="dash_design_classic">经典</string>
+    <string name="dash_design_focus">聚焦</string>
+    <string name="dash_design_window">Android Auto + 数据</string>
+    <string name="dash_design_map">全屏地图</string>
+    <string name="dash_design_led">LED</string>
+    <string name="dash_design_analog">指针式</string>
+    <string name="dash_design_vfd">VFD</string>
+    <string name="dash_design_minimal">极简</string>
+    <string name="dash_design_cockpit">座舱</string>
+    <string name="dash_window_crop_title">Android Auto 窗口：隐藏底栏</string>
+    <string name="dash_window_crop_off">关</string>
+    <string name="dash_window_crop_small">小</string>
+    <string name="dash_window_crop_medium">中（默认）</string>
+    <string name="dash_window_crop_large">大</string>
+    <string name="dash_window_crop_row">%1$s（%2$d %%）</string>
+    <string name="dash_window_crop_value">隐藏底部 %1$d %%</string>
+    <string name="dash_window_crop_done">完成</string>
+    <string name="dash_window_crop_default">默认（%1$d %%）</string>
+</resources>

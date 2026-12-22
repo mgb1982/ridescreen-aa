@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">Kaart van China (Tianditu)</string>
+    <string name="china_map_body">In het vasteland van China heeft de gewone kaart weinig details. Plak je eigen gratis Tianditu-sleutel (tianditu.gov.cn, de nationale kaartdienst) en de kaart op het dashboard en de telefoon gebruikt die zolang je in het vasteland van China bent. Daarbuiten, of zonder sleutel, geldt de gewone kaart.</string>
+    <string name="china_map_hint">Tianditu-sleutel (32 tekens)</string>
+    <string name="china_map_save">Sleutel China-kaart bewaren</string>
+    <string name="china_map_saved">Sleutel bewaard: gebruikt zolang je in het vasteland van China bent</string>
+    <string name="china_map_cleared">Sleutel China-kaart verwijderd</string>
+    <string name="china_map_bad_key">Dat is geen Tianditu-sleutel: die heeft 32 letters en cijfers</string>
+</resources>

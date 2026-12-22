@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">แผนที่จีน (Tianditu)</string>
+    <string name="china_map_body">ในจีนแผ่นดินใหญ่ แผนที่ปกติมีรายละเอียดน้อย วางคีย์ฟรีของคุณเองจาก Tianditu (tianditu.gov.cn บริการแผนที่แห่งชาติ) แล้วแผนที่บนหน้าปัดและโทรศัพท์จะใช้คีย์นี้ขณะคุณอยู่ในจีนแผ่นดินใหญ่ นอกพื้นที่หรือไม่มีคีย์จะใช้แผนที่ปกติ</string>
+    <string name="china_map_hint">คีย์ Tianditu (32 ตัวอักษร)</string>
+    <string name="china_map_save">บันทึกคีย์แผนที่จีน</string>
+    <string name="china_map_saved">บันทึกคีย์แล้ว: ใช้ขณะอยู่ในจีนแผ่นดินใหญ่</string>
+    <string name="china_map_cleared">ลบคีย์แผนที่จีนแล้ว</string>
+    <string name="china_map_bad_key">นี่ไม่ใช่คีย์ Tianditu: คีย์มีตัวอักษรและตัวเลข 32 ตัว</string>
+</resources>

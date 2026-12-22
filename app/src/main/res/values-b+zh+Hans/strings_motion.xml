@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="motion_calib_title">校准倾角</string>
+    <string name="motion_calib_sub_off">未校准：不记录倾角</string>
+    <string name="motion_calib_sub_on">已于 %1$s 校准</string>
+    <string name="motion_calib_msg">把手机装到支架上，让摩托车保持直立并停稳，然后点按“校准”。保持静止 2 秒。只有手机在支架上完成校准后，才会记录倾角和 G 值；校准会在行程结束时失效。</string>
+    <string name="motion_calib_go">校准</string>
+    <string name="motion_calib_clear">清除校准</string>
+    <string name="motion_calib_running">正在测量…请保持摩托车静止</string>
+    <string name="motion_calib_ok">已校准。倾角和 G 值将记录到你的行程中。</string>
+    <string name="motion_calib_moving">摩托车在移动。请停下后重试。</string>
+    <string name="motion_calib_notstill">手机移动了。请让摩托车保持静止后重试。</string>
+    <string name="motion_calib_nosensor">这台手机没有陀螺仪或加速度计。</string>
+    <string name="tvl_lean">倾角</string>
+    <string name="tvl_pulse">心率</string>
+</resources>

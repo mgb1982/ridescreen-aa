@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">Kína térkép (Tianditu)</string>
+    <string name="china_map_body">A szárazföldi Kínában a szokásos térkép kevés részletet mutat. Illeszd be a saját ingyenes Tianditu-kulcsodat (tianditu.gov.cn, a nemzeti térképszolgáltatás), és a műszerfalon és a telefonon a térkép ezt használja, amíg a szárazföldi Kínában vagy. Máshol vagy kulcs nélkül a szokásos térkép marad.</string>
+    <string name="china_map_hint">Tianditu-kulcs (32 karakter)</string>
+    <string name="china_map_save">Kína térkép kulcs mentése</string>
+    <string name="china_map_saved">Kulcs mentve: a szárazföldi Kínában használjuk</string>
+    <string name="china_map_cleared">Kína térkép kulcs törölve</string>
+    <string name="china_map_bad_key">Ez nem Tianditu-kulcs: 32 betűből és számjegyből áll</string>
+</resources>

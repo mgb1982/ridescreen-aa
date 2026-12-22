@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">China-Karte (Tianditu)</string>
+    <string name="china_map_body">In Festlandchina hat die übliche Karte wenig Details. Füge deinen eigenen kostenlosen Tianditu-Schlüssel ein (tianditu.gov.cn, der nationale Kartendienst), dann nutzt die Karte auf dem Display und am Handy ihn, solange du in Festlandchina bist. Außerhalb oder ohne Schlüssel gilt die übliche Karte.</string>
+    <string name="china_map_hint">Tianditu-Schlüssel (32 Zeichen)</string>
+    <string name="china_map_save">China-Kartenschlüssel speichern</string>
+    <string name="china_map_saved">Schlüssel gespeichert: gilt, solange du in Festlandchina bist</string>
+    <string name="china_map_cleared">China-Kartenschlüssel entfernt</string>
+    <string name="china_map_bad_key">Das ist kein Tianditu-Schlüssel: er hat 32 Buchstaben und Ziffern</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 2.6: dashboard card on Home -->
+    <string name="home_dash_title">数据仪表盘</string>
+    <string name="home_dash_style">样式</string>
+    <string name="home_dash_sub_on">正在仪表上显示 %1$s</string>
+    <string name="home_dash_sub_ready">%1$s · 可以在仪表上显示</string>
+    <string name="home_dash_sub_off">%1$s · 连接摩托车后即可显示</string>
+    <string name="home_dash_at_connect_on">连接时打开数据仪表盘：开</string>
+    <string name="home_dash_at_connect_off">连接时打开数据仪表盘：关</string>
+</resources>

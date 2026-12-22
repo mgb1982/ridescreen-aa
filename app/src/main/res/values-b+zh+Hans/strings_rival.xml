@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Something is holding the bike's link ports" dialog (official Zontes / CFMoto / Carbit Ride app running) -->
+    <string name="main_rival_msg_installed">已安装 %1$s，它可能在后台运行并占用摩托车的连接端口（10920–10922），所以仪表一直是空白的。请关闭它，然后重新连接。\n\n“关闭并重试”会尝试替你停止它；如果仪表仍是空白，请打开“应用设置”并点按“强行停止”。</string>
+    <string name="main_rival_msg_unknown">有程序占用了摩托车的连接端口（10920–10922）。请关闭你摩托车的官方应用（Zontes、CFMoto、Carbit Ride…）或其他 EasyConnect 应用：设置 → 应用 → 强行停止。然后再试一次。</string>
+    <string name="main_rival_close_retry">关闭并重试</string>
+</resources>

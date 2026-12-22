@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="trips_logging_off">行程记录已关闭：新的骑行不会保存（也不计入纪录、奖杯和保养）。</string>
+    <string name="trips_logging_enable">开启</string>
+    <string name="trips_logging_enabled">行程记录已开启：下次骑行会被保存</string>
+    <string name="conn_detail_need_nearby">请允许“附近的设备”：Android Auto 需要它才能在仪表上启动</string>
+    <string name="conn_detail_need_bt_on">请打开 Bluetooth：Android Auto 需要它才能在仪表上启动</string>
+    <string name="conn_detail_wifi_off">手机 Wi‑Fi 已关闭：打开后才能连接</string>
+    <string name="conn_detail_bike_wifi_not_found">找不到摩托车的 Wi‑Fi：请打开摩托车，把仪表切到投屏界面（125X 上是第 3 屏），然后再点“连接”</string>
+    <string name="wifi_picker_hint">如果 Android 询问是否连接 %1$s，请点“连接”：这是你摩托车的 Wi‑Fi</string>
+    <string name="wifi_off_title">打开 Wi‑Fi</string>
+    <string name="wifi_off_message">RideScreen AA 通过 Wi‑Fi 连接摩托车，而你手机的 Wi‑Fi 已关闭。请打开它（无需加入任何网络），连接会自动继续。</string>
+    <string name="wifi_off_turn_on">打开 Wi‑Fi</string>
+    <string name="fuel_title">附近加油站</string>
+    <string name="fuel_pill">⛽ 附近加油站（95 号油价）</string>
+    <string name="fuel_sort_price">最便宜</string>
+    <string name="fuel_sort_distance">最近</string>
+    <string name="fuel_locating">正在定位…</string>
+    <string name="fuel_loading">正在获取油价…</string>
+    <string name="fuel_no_location">还没有位置：请允许 RideScreen AA 使用位置信息并打开 GPS。</string>
+    <string name="fuel_offline">无法获取油价。请检查网络后重试。</string>
+    <string name="fuel_only_spain">油价目前仅在西班牙提供。</string>
+    <string name="fuel_none">%1$d km 内没有 95 号油的加油站。</string>
+    <string name="fuel_subtitle">95 号汽油 · %1$d km 内 · 西班牙政府 %2$s 公布的油价 · 点按导航</string>
+    <string name="fuel_cheapest">最便宜</string>
+    <string name="help_pill">❓ 帮助</string>
+    <string name="help_title">帮助</string>
+    <string name="help_guide">📖 安装指南</string>
+    <string name="help_share_logs">📤 分享日志</string>
+    <string name="help_whats_new">✨ 新功能</string>
+    <string name="help_report">🐞 报告问题</string>
+    <string name="park_photo_button">📸 拍照停车</string>
+    <string name="park_photo_no_camera">没有可用的相机应用</string>
+    <string name="park_photo_saved">停车位置已保存，附带照片</string>
+    <string name="parked_options_title">你的摩托车</string>
+    <string name="parked_walk">🚶 步行前往</string>
+    <string name="parked_view_photo">📷 查看照片</string>
+    <string name="parked_add_photo">📸 添加照片</string>
+    <string name="parked_retake_photo">📸 重拍照片</string>
+    <string name="parked_delete">🗑️ 删除此位置</string>
+    <string name="whats_new_title_25">v2.5 新功能</string>
+    <string name="whats_new_title">v2.6.1 新功能</string>
+    <string name="whats_new_body">🪟 带 Android Auto 窗口的样式：.rsdash 样式可以留出一个显示 Android Auto 的矩形区域，你的数据环绕四周。在编辑器中它是“Android Auto”图层。
+
+🎵 数据仪表盘省电时的音乐中断：Android Auto 只是静音时不再被重新启动。（测试中）
+
+🧠 内存：系统需要时，应用会释放图片缓存。（测试中）
+
+🩹 修复了更新或热点提示出现在已关闭的界面上时的崩溃。
+
+⏳ 等待界面：“正在等待 Android Auto… N s”，30 s 后给出提示。</string>
+    <string name="whats_new_ok">知道了</string>
+    <string name="whats_new_body_25">📊 你的数据仪表盘，随你定制：9 款新样式、强调色、自己的背景照片，以及 Android Auto + 数据分屏。\n\n⏱️ 0–60 和 0–100 km/h 计时，仪表上带倒计时。\n\n🏍️ 手机放在口袋里也能记录骑行。倾角、G 值和心率可显示在数据仪表盘和视频中，还有全新的 HUD 视频样式。\n\n⌚ 用手表锁车，并从手机更新手表应用。\n\n🔌 OBD：读取摩托车里程，油门重新标定以达到 100 %。\n\n🏠 新菜单：首页、行程、摩托车和设置（帮助现在位于设置中）。\n\n☕ RideScreen AA 免费、无广告，由一个人在你的帮助下开发。如果它陪你骑行，可以在下方支持它。</string>
+    <string name="park_photo_need_camera">请允许使用相机来拍摄停车照片</string>
+    <string name="fit_open">🎯 将画面适配到仪表（实时）</string>
+    <string name="fit_open_hint">在手机上按箭头，摩托车上实时显示结果。请先连接，才能在仪表上看到。</string>
+    <string name="fit_title">适配仪表</string>
+    <string name="fit_status_live">● 实时：请看摩托车仪表</string>
+    <string name="fit_status_offline">未连接：可以调整，但需连接摩托车才能实时查看。</string>
+    <string name="fit_how">仪表上会显示一个黄框：这是 Android Auto 绘制的区域。用箭头移动每条边，直到黄线正好贴住屏幕可见边缘，四边都要调。按住箭头可快速移动。</string>
+    <string name="fit_margins_now">上 %1$d · 下 %2$d · 左 %3$d · 右 %4$d px\nAndroid Auto 区域：%5$d × %6$d</string>
+    <string name="fit_step_fine">精细（2 px）</string>
+    <string name="fit_step_coarse">快速（10 px）</string>
+    <string name="fit_mode_title">画面填充方式</string>
+    <string name="fit_mode_fill">填满</string>
+    <string name="fit_mode_fit">完整画面</string>
+    <string name="fit_mode_stretch">拉伸</string>
+    <string name="fit_mode_hint">填满：无黑边，可能略微裁切。完整画面：不裁切，有黑边。拉伸：铺满全屏，略有变形。实时生效。</string>
+    <string name="fit_shape_title">Android Auto 的屏幕形状</string>
+    <string name="fit_shape_manual">手动：%1$d × %2$d。Android Auto 会按此形状布局屏幕。</string>
+    <string name="fit_shape_off">关闭：Android Auto 使用标准形状。</string>
+    <string name="fit_shape_auto_is">自动：%1$d × %2$d（来自你的摩托车）。</string>
+    <string name="fit_shape_auto_unknown">自动：尚未获取（请先连接一次）。</string>
+    <string name="fit_shape_from_frame">= 黄框</string>
+    <string name="fit_shape_save">保存尺寸</string>
+    <string name="fit_shape_auto">自动</string>
+    <string name="fit_shape_hint">如果调整边框后地图看起来被裁切或压扁，请点“= 黄框”，让 Android Auto 按这个尺寸绘制。竖屏也适用。此项需要重启 Android Auto。</string>
+    <string name="fit_shape_invalid">请输入宽度和高度（16 或以上）</string>
+    <string name="fit_shape_reconnect">新形状将在 Android Auto 重启后生效。现在重启吗？仪表会黑屏几秒钟。</string>
+    <string name="fit_shape_reconnect_now">立即重启</string>
+    <string name="fit_shape_reconnect_later">稍后</string>
+    <string name="fit_shape_saved_next">已保存：下次连接时生效</string>
+    <string name="fit_undo">撤销</string>
+    <string name="fit_reset">摩托车默认值</string>
+    <string name="fit_done">完成</string>
+    <string name="fit_more_options">分辨率、方向和旧版边距页面：在 设置 → 屏幕与显示 ←</string>
+    <string name="bt_trigger_channel">检测到摩托车</string>
+    <string name="bt_trigger_title">%1$s 已开启</string>
+    <string name="bt_trigger_text">点按连接仪表</string>
+    <string name="mic_perm_title">语音指令需要麦克风</string>
+    <string name="mic_perm_message">连接期间要使用“Ok Google”、对讲机语音键或手表语音，RideScreen AA 需要麦克风权限。\n\n请选择“使用应用时”。选“仅限这一次”或“每次都询问”时，语音可能在骑行途中失效。</string>
+    <string name="mic_perm_allow">允许</string>
+    <string name="mic_perm_settings">打开设置</string>
+    <string name="mic_perm_not_now">以后再说</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">Çin haritası (Tianditu)</string>
+    <string name="china_map_body">Anakara Çin\'de alışılmış harita az ayrıntılıdır. Kendi ücretsiz Tianditu anahtarını yapıştır (tianditu.gov.cn, ulusal harita hizmeti); gösterge ve telefondaki harita, anakara Çin\'deyken onu kullanır. Dışarıda ya da anahtar yoksa alışılmış harita kullanılır.</string>
+    <string name="china_map_hint">Tianditu anahtarı (32 karakter)</string>
+    <string name="china_map_save">Çin haritası anahtarını kaydet</string>
+    <string name="china_map_saved">Anahtar kaydedildi: anakara Çin\'deyken kullanılır</string>
+    <string name="china_map_cleared">Çin haritası anahtarı kaldırıldı</string>
+    <string name="china_map_bad_key">Bu bir Tianditu anahtarı değil: 32 harf ve rakamdan oluşur</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_maint_overdue">%1$s：已逾期</string>
+    <string name="cd_maint_km_left">%1$s：还剩 %2$s</string>
+    <plurals name="cd_maint_days_left">
+        <item quantity="other">%1$s：还剩 %2$d 天</item>
+    </plurals>
+    <string name="cd_record_top_speed">新纪录：最高速度 %1$s</string>
+    <string name="cd_record_longest">新纪录：最长骑行 %1$s</string>
+    <string name="cd_record_best_day">新纪录：单日最远里程 %1$s</string>
+    <string name="cd_battery_channel">摩托车电瓶</string>
+    <string name="cd_battery_title">摩托车电瓶电量低</string>
+    <string name="cd_battery_low">摩托车电瓶电压低：%1$s V。几天后可能无法启动，建议充电。</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Speed-compensated volume (SpeedVolume.kt). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="speed_volume_title">随速音量</string>
+    <string name="speed_volume_desc">骑得越快，手机媒体音量（导航语音和音乐）就调得越高，以盖过风噪。以你自己设定的音量为基准：随时调整，增益会跟着变。车把按键控制 Android Auto 时暂停。</string>
+    <string name="speed_volume_off">关</string>
+    <string name="speed_volume_low">低</string>
+    <string name="speed_volume_medium">中</string>
+    <string name="speed_volume_high">高</string>
+    <string name="speed_volume_status_off">已关闭</string>
+    <string name="speed_volume_status_waiting">正在等待与摩托车连接…</string>
+    <string name="speed_volume_status_paused">已暂停：车把按键正在锁定音量</string>
+    <string name="speed_volume_status_no_gps">已启用：正在等待 GPS 速度…</string>
+    <string name="speed_volume_status_live">已启用：%1$d km/h · 增益 +%2$d</string>
+    <string name="speed_volume_advanced_show">高级 ▾</string>
+    <string name="speed_volume_advanced_hide">高级 ▴</string>
+    <string name="speed_volume_custom">自定义曲线（替换该档位的曲线）</string>
+    <string name="speed_volume_start_label">从此速度开始增大：%1$d km/h</string>
+    <string name="speed_volume_step_label">每增加一级：%1$d km/h</string>
+    <string name="speed_volume_max_label">最大增益：+%1$d 级</string>
+    <string name="speed_volume_custom_hint">级数基于 15 级音量刻度。要让自定义曲线生效，档位不能选“关”。</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">China map (Tianditu)</string>
+    <string name="china_map_body">In mainland China the usual map has few details. Paste your own free key from Tianditu (tianditu.gov.cn, the national map service) and the map on the dash and the phone will use it while you are in mainland China. Outside, or without a key, the usual map is used.</string>
+    <string name="china_map_hint">Tianditu key (32 characters)</string>
+    <string name="china_map_save">Save China map key</string>
+    <string name="china_map_saved">China map key saved: used while you are in mainland China</string>
+    <string name="china_map_cleared">China map key removed</string>
+    <string name="china_map_bad_key">That is not a Tianditu key: it has 32 letters and digits</string>
+</resources>

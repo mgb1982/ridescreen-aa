@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashboard readings from the phone, shown instead of the OBD cards when there is no OBD (DashFallback). Also the labels in Settings > Dashboard > fields. -->
+<resources>
+    <string name="dash_phone_clock">时间</string>
+    <string name="dash_phone_trip">行程</string>
+    <string name="dash_phone_moving">行驶时间</string>
+    <string name="dash_phone_avg">平均速度</string>
+    <string name="dash_phone_max">最高速度</string>
+    <string name="dash_phone_battery">手机电量</string>
+    <string name="dash_phone_turn">下一转向</string>
+    <string name="dash_phone_alt">海拔</string>
+    <string name="dash_phone_heading">航向</string>
+    <string name="dash_phone_outside">外部温度</string>
+</resources>

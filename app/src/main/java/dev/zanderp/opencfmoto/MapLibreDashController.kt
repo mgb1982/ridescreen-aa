@@ -482,9 +482,15 @@ class MapLibreDashController(
         pendingStyleUri = uri
         val m = map ?: return
         styleReady = false
-        val look = if (onDash) Style.Builder().fromJson(DashMapStyle.json(NightPrefs.isNightNow(context))) else Style.Builder().fromUri(uri)
+        // Mainland China with the rider's Tianditu key: its picture map, on the dash and on the phone alike.
+        val china = ChinaMap.styleJsonIfActive(context, NightPrefs.isNightNow(context))
+        val look = when {
+            china != null -> Style.Builder().fromJson(china)
+            onDash -> Style.Builder().fromJson(DashMapStyle.json(NightPrefs.isNightNow(context)))
+            else -> Style.Builder().fromUri(uri)
+        }
         m.setStyle(look) { style ->
-            if (!onDash) ensureBuildingExtrusion(style)
+            if (!onDash && china == null) ensureBuildingExtrusion(style)
             ensureOverlayLayers(style)
             styleReady = true
             pushLines()
@@ -494,7 +500,7 @@ class MapLibreDashController(
             groupImages.clear()
             pushGroup()
             applyCameraExtras()
-            LogBus.log("[MAP] MapLibre style ready: ${if (onDash) "our dash style" else uri}")
+            LogBus.log("[MAP] MapLibre style ready: ${if (china != null) "Tianditu" else if (onDash) "our dash style" else uri}")
         }
     }
 

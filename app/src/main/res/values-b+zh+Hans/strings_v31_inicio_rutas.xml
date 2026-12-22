@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">路线</string>
+    <string name="rt_clear_dest">清除目的地</string>
+    <string name="rt_options">路线选项</string>
+    <string name="rt_options_next">下次规划路线时生效</string>
+    <string name="rt_opt_fun">趣味路线（更多弯道）</string>
+    <string name="rt_opt_tolls">避开收费路段</string>
+    <string name="rt_opt_highways">避开高速公路</string>
+    <string name="rt_opt_weather">路线天气</string>
+    <string name="rt_wx_title">路线天气</string>
+    <string name="rt_wx_loading">正在查询天气…</string>
+    <string name="rt_wx_none">暂时无法获取天气</string>
+    <string name="rt_wx_dry">路线上预计无雨</string>
+    <string name="rt_wx_dry_partial">有数据的地点预计无雨</string>
+    <string name="rt_wx_rain">%1$s 左右有雨，在约 %2$d km 处（%3$d %%）</string>
+    <string name="rt_wx_rain_start">刚出发就会遇到雨（%1$d %%）</string>
+    <string name="rt_wx_start">出发地</string>
+    <string name="rt_wx_dest">目的地</string>
+    <string name="rt_wx_km">%1$d km</string>
+    <string name="rt_wx_no_data">无数据</string>
+    <string name="rt_my_routes">我的路线</string>
+    <string name="rt_my_routes_sub">已保存的 GPX 路线，可跟随骑行，带语音引导</string>
+    <string name="rt_planner">路线规划</string>
+    <string name="rt_planner_sub">快速、趣味或环线</string>
+    <string name="rt_plan_fast">快速</string>
+    <string name="rt_plan_fun">趣味</string>
+    <string name="rt_plan_circuit">环线</string>
+    <string name="rt_import">导入 GPX</string>
+    <string name="rt_import_sub">将 GPX 路线添加到“我的路线”</string>
+    <string name="rt_lights_sub">你在哪里停得最多、等多久</string>
+    <string name="rt_pax_sub">使用乘客的目的地</string>
+    <string name="rt_connect_mode">“连接”在仪表上显示的内容</string>
+    <string name="rt_connect_mode_locked">连接或投屏期间无法更改</string>
+</resources>

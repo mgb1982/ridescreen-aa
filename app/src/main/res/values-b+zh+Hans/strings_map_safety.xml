@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Warning card on the map (the dash and the phone preview) -->
+    <string name="map_safety_radar">测速摄像头</string>
+    <string name="map_safety_section_radar">区间测速</string>
+    <string name="map_safety_red_light">闯红灯摄像头</string>
+    <string name="map_safety_section">区间</string>
+    <string name="map_safety_average">平均</string>
+
+    <!-- Voice -->
+    <string name="map_safety_voice_radar">%1$s后有测速摄像头</string>
+    <string name="map_safety_voice_section_radar">%1$s后进入区间测速</string>
+    <string name="map_safety_voice_red_light">%1$s后有闯红灯摄像头</string>
+    <string name="map_safety_voice_metres">%1$d 米</string>
+    <string name="map_safety_voice_feet">%1$d 英尺</string>
+    <string name="map_safety_voice_slow_down">请减速</string>
+    <string name="map_safety_voice_limit_exceeded">已超速</string>
+
+    <!-- Settings (phone map options) -->
+    <string name="map_safety_settings_title">测速摄像头和限速</string>
+    <string name="map_safety_enabled">测速摄像头、区间测速和限速</string>
+    <string name="map_safety_voice_cameras">语音：测速摄像头提醒</string>
+    <string name="map_safety_voice_slow">语音：“请减速”和超速提醒</string>
+    <string name="map_safety_tolerance">超出限速容差：%1$d%%</string>
+    <string name="map_safety_minimum">最小余量：%1$d km/h</string>
+    <string name="map_safety_source">© OpenStreetMap 贡献者（ODbL）</string>
+</resources>

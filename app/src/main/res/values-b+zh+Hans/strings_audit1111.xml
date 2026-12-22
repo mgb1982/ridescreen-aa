@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controls_dash_saver">数据仪表盘省电</string>
+    <string name="controls_dash_saver_hint">数据仪表盘显示在仪表上时，Android Auto 停止发送视频。声音和导航提示照常；切回 Android Auto 大约需要一秒。</string>
+    <string name="dashcam_entry">导入摩托车摄像头的片段</string>
+    <string name="dashcam_title">摩托车摄像头片段</string>
+    <string name="dashcam_channel">摄像头片段导入</string>
+    <string name="dashcam_stop_first_title">停止投屏？</string>
+    <string name="dashcam_stop_first_msg">仪表显示 Android Auto 或地图时无法下载片段：摩托车的 Wi‑Fi 无法同时承担两件事。停止投屏并继续？</string>
+    <string name="dashcam_stop_and_continue">停止并继续</string>
+    <string name="dashcam_pick_trip">导入以下行程的摄像头片段…</string>
+    <string name="dashcam_no_trips">还没有行程</string>
+    <string name="dashcam_joining">正在连接摩托车的 Wi‑Fi…</string>
+    <string name="dashcam_join_failed">无法连接摩托车的摄像头。摩托车是否已开启、仪表是否亮着？</string>
+    <string name="dashcam_looking">正在查找片段…</string>
+    <string name="dashcam_none">这次行程没有摄像头片段。</string>
+    <string name="dashcam_camera_front">前</string>
+    <string name="dashcam_camera_rear">后</string>
+    <string name="dashcam_camera_both">前后</string>
+    <string name="dashcam_total">%1$d 个片段 · %2$d MB</string>
+    <string name="dashcam_no_space">空间不足：需要 %1$d MB，剩余 %2$d MB。</string>
+    <string name="dashcam_import">导入</string>
+    <string name="dashcam_progress">第 %1$d / %2$d 个片段 · %3$d MB</string>
+    <string name="dashcam_done">已导入 %1$d · 已存在 %2$d · 失败 %3$d</string>
+    <string name="dashcam_done_hint">打开该行程的视频制作：片段会按时间自动排好。</string>
+    <string name="dashcam_already_running">正在导入片段</string>
+    <string name="dashcam_wifi_lost">与摩托车的 Wi‑Fi 断开：已导入 %1$d 个，还剩 %2$d 个。请在摩托车开启时重试。</string>
+</resources>

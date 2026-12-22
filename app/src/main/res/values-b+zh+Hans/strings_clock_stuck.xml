@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.5 · dash clock stuck after repeated resyncs (17 Nov 2026). Non-English: AI translation, no native review. -->
+<resources>
+    <string name="stat_clock_stuck">00:00？请重启</string>
+    <string name="clock_stuck_body">多次尝试后仪表仍未同步时间，这次重新连接也已无效。有效的办法是重启仪表：在摩托车停稳时，先锁车再解锁（或关闭再打开点火开关）。仍要再试一次吗？</string>
+</resources>

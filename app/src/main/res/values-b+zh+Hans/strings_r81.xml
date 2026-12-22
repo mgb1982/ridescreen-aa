@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Bike switched off for a long time: stop waiting (battery). -->
+    <string name="bike_gone_channel">未找到摩托车</string>
+    <string name="bike_gone_title">已停止等待摩托车</string>
+    <string name="bike_gone_text">摩托车已关闭 20 分钟，为了省电，应用已停止搜索。回到车上后请点“连接”。</string>
+
+    <!-- Trophies -->
+    <string name="tr_channel">奖杯</string>
+    <string name="tr_unlocked_title">🏆 奖杯已解锁！</string>
+    <string name="tr_screen_title">奖杯</string>
+    <string name="tr_header">已解锁 %1$d / %2$d</string>
+    <string name="tr_next">即将获得</string>
+    <string name="tr_earned_on">获得于 %1$s</string>
+    <string name="tr_card_line">🏆 奖杯：%1$d / %2$d · 查看全部 ›</string>
+    <string name="tr_distance">公里数</string>
+    <string name="tr_distance_d">累计骑行 %1$s km</string>
+    <string name="tr_longest">长途大行程</string>
+    <string name="tr_longest_d">单次骑行 %1$s km 或以上</string>
+    <string name="tr_speed">极速</string>
+    <string name="tr_speed_d">达到 %1$s km/h（GPS）</string>
+    <string name="tr_streak">连续出行</string>
+    <string name="tr_streak_d">连续 %1$s 天骑行</string>
+    <string name="tr_rides">常客</string>
+    <string name="tr_rides_d">保存 %1$s 次行程</string>
+    <string name="tr_hours">骑行时长</string>
+    <string name="tr_hours_d">骑行 %1$s 小时</string>
+    <string name="tr_months">四季皆骑</string>
+    <string name="tr_months_d">在 %1$s 个不同月份骑行</string>
+    <string name="tr_early">早起骑士</string>
+    <string name="tr_early_d">在 7:00 前开始一次骑行</string>
+    <string name="tr_night">夜骑</string>
+    <string name="tr_night_d">在 23:00 后结束一次骑行</string>
+    <string name="tr_weekend">周末骑士</string>
+    <string name="tr_weekend_d">同一个周末的周六和周日都骑行</string>
+</resources>

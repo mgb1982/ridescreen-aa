@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">颜色</string>
+    <string name="theme_entry">应用颜色</string>
+    <string name="theme_preview">效果预览</string>
+    <string name="theme_preview_ready">准备连接</string>
+    <string name="theme_preview_connect">连接</string>
+    <string name="theme_presets">配色组合</string>
+    <string name="theme_custom">我的摩托车配色</string>
+    <string name="theme_body">车身</string>
+    <string name="theme_accent">点缀色</string>
+    <string name="theme_apply">应用</string>
+    <string name="theme_body_green">哑光绿</string>
+    <string name="theme_body_black">黑色</string>
+    <string name="theme_body_blue">午夜蓝</string>
+    <string name="theme_body_grey">水泥灰</string>
+    <string name="theme_body_burgundy">酒红</string>
+    <string name="theme_accent_gold">金色</string>
+    <string name="theme_accent_red">红色</string>
+    <string name="theme_accent_orange">橙色</string>
+    <string name="theme_accent_lime">青柠绿</string>
+    <string name="theme_accent_silver">银色</string>
+</resources>

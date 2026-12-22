@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_bg_title">背景</string>
+    <string name="dash_bg_original">原始</string>
+    <string name="dash_bg_image">图片…</string>
+    <string name="dash_bg_fill">填充</string>
+    <string name="dash_bg_fit">适应</string>
+    <string name="dash_bg_veil">遮罩：%1$d%%</string>
+    <string name="dash_bg_remove">移除图片</string>
+    <string name="dash_bg_hint">你自己的图片，例如你支持的球队队徽。图片只保存在这台手机上。</string>
+    <string name="dash_bg_failed">无法使用这张图片。请换一张试试。</string>
+</resources>

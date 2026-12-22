@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.1: map of mainland China with the rider's own Tianditu key -->
+    <string name="china_map_title">Carte de Chine (Tianditu)</string>
+    <string name="china_map_body">En Chine continentale, la carte habituelle est peu détaillée. Colle ta propre clé gratuite Tianditu (tianditu.gov.cn, le service de cartes national) : la carte du tableau de bord et du téléphone l’utilisera tant que tu es en Chine continentale. Ailleurs, ou sans clé, la carte habituelle est utilisée.</string>
+    <string name="china_map_hint">Clé Tianditu (32 caractères)</string>
+    <string name="china_map_save">Enregistrer la clé de la carte de Chine</string>
+    <string name="china_map_saved">Clé enregistrée : utilisée tant que tu es en Chine continentale</string>
+    <string name="china_map_cleared">Clé de la carte de Chine supprimée</string>
+    <string name="china_map_bad_key">Ce n’est pas une clé Tianditu : elle compte 32 lettres et chiffres</string>
+</resources>

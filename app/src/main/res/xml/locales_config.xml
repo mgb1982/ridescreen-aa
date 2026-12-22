@@ -15,4 +15,8 @@
     <locale android:name="tr" />
     <locale android:name="ko" />
     <locale android:name="bg" />
+    <locale android:name="el" />
+    <locale android:name="ru" />
+    <locale android:name="th" />
+    <locale android:name="zh-Hans" />
 </locale-config>

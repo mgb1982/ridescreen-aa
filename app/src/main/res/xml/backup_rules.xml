@@ -13,6 +13,7 @@
     <exclude domain="sharedpref" path="pke_unlock.xml" />
     <exclude domain="sharedpref" path="group_ride.xml" />
     <exclude domain="sharedpref" path="obd_adapter.xml" />
+    <exclude domain="sharedpref" path="china_map.xml" />
     <exclude domain="file" path="blackbox/" />
     <exclude domain="file" path="dash_bg/" />
     <exclude domain="file" path="dash_packs/" />

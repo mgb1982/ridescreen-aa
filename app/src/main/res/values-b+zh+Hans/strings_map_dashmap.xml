@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dashmap_title">仪表上的地图（下次连接时生效）</string>
+    <string name="map_dashmap_classic">经典</string>
+    <string name="map_dashmap_modern">现代</string>
+</resources>

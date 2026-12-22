@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">首页</string>
+    <string name="tab_trips">行程</string>
+    <string name="tab_bike">摩托车</string>
+    <string name="tab_settings">设置</string>
+    <string name="hub_map">地图与路线</string>
+    <string name="hub_sub_map">自由骑行、路线和 GPX</string>
+    <string name="hub_year">年度回顾</string>
+    <string name="hub_sub_year">你的里程、最佳骑行和常去区域</string>
+    <string name="hub_sub_trips_list">你的所有行程</string>
+    <string name="hub_sub_garage">你的摩托车和 QR 码</string>
+    <string name="hub_key_sub">无钥匙（PKE）</string>
+    <string name="hub_sub_obd">实时读数和读取器测试</string>
+    <string name="hub_sub_crash">和黑匣子</string>
+    <string name="obd_throttle_reset_title">重置油门标定</string>
+    <string name="obd_throttle_reset_sub">油门全开 = ECU 的 %1$s %%</string>
+    <string name="obd_throttle_reset_confirm">显示的油门开度会根据从你摩托车学到的值重新标定。要重置为默认值（65 %）并在下次骑行时重新学习吗？</string>
+    <string name="obd_throttle_reset_do">重置</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">GPX 路线</string>
+    <string name="gpx_my_routes">我的路线</string>
+    <string name="gpx_reverse">反向骑行</string>
+    <string name="gpx_reverse_on">已反向 · 点按恢复原方向</string>
+    <string name="gpx_delete_route">删除路线</string>
+    <string name="gpx_stops_count">%1$d 个停靠点</string>
+    <string name="gpx_stops_left_out">%1$d 个停靠点未纳入（最多 %2$d 个）</string>
+    <string name="gpx_has_jumps">轨迹分段之间有 %1$d 处跳跃</string>
+</resources>

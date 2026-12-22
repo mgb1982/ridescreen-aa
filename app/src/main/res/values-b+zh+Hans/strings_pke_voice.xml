@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App-icon shortcuts for the keyless box (Gemini / Google Assistant open them by name). -->
+    <string name="pke_voice_lock_short">锁车</string>
+    <string name="pke_voice_lock_long">锁上摩托车</string>
+    <string name="pke_voice_unlock_short">解锁车辆</string>
+    <string name="pke_voice_unlock_long">解锁摩托车</string>
+    <string name="pke_voice_seat_short">打开坐垫</string>
+    <string name="pke_voice_seat_long">打开摩托车坐垫</string>
+    <string name="pke_voice_tank_short">打开油箱盖</string>
+    <string name="pke_voice_tank_long">打开摩托车油箱盖</string>
+</resources>
