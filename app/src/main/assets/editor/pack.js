@@ -4,14 +4,17 @@
 'use strict';
 
 const DP = {
-  FORMAT: 1, W: 800, H: 416,
+  FORMAT: 1, FORMAT_MAX: 2, W: 800, H: 416,
   SAFE_BOTTOM: 326, SAFE_RIGHT_X: 676, SAFE_RIGHT_BOTTOM: 284,
   MAX_ZIP: 16 * 1024 * 1024, MAX_JSON: 512 * 1024, MAX_IMAGE_BYTES: 6 * 1024 * 1024, MAX_SIDE: 2048,
   MAX_ENTRIES: 128, MAX_LAYERS: 200, MAX_LAMPS: 64, MAX_TEXT: 40,
   ID: /^[a-z0-9][a-z0-9-]{0,39}$/,
   IMAGE_NAME: /^[a-z0-9_-]{1,48}(\/[a-z0-9_-]{1,48})?\.(png|webp|jpg|jpeg)$/,
   BINDS: ['speed', 'rpm', 'coolant', 'throttle', 'volt', 'load', 'intake', 'baro', 'absolute_load', 'relative_throttle',
-    'clock', 'trip_km', 'avg_kmh', 'max_kmh', 'phone_battery', 'altitude', 'heading', 'outside', 'next_turn_m'],
+    'clock', 'trip_km', 'avg_kmh', 'max_kmh', 'phone_battery', 'altitude', 'heading', 'outside', 'next_turn_m',
+    'group_count', 'group_last_km', 'group_first_km', 'group_stop_km'],
+  /** Readings of a group ride: with the "group_list" layer, what makes a design format 2. */
+  GROUP_BINDS: ['group_count', 'group_last_km', 'group_first_km', 'group_stop_km'],
   FONTS: {
     'archivo-black': 'archivo_black', 'archivo-extrabold': 'archivo_extrabold', 'archivo-semibold': 'archivo_semibold',
     'archivo-medium': 'archivo_medium', 'archivo-regular': 'archivo_regular', 'barlow-bold': 'barlow_condensed_bold',
@@ -45,8 +48,9 @@ const DP = {
     'rye': 'rye',
     'unifrakturmaguntia': 'unifrakturmaguntia',
   },
-  TYPES: ['image', 'text', 'arc', 'bar', 'needle', 'lamps', 'ticks', 'screen'],
+  TYPES: ['image', 'text', 'arc', 'bar', 'needle', 'lamps', 'ticks', 'screen', 'group_list'],
   MIN_SCREEN: 60,
+  MIN_GROUP_W: 160, MIN_GROUP_ROW: 24, MAX_GROUP_ROWS: 8, GROUP_GAP: 4,
   SCALES: ['speed', 'rpm'],
 };
 
@@ -137,11 +141,31 @@ async function writeZip(entries) {
 
 const COLOUR = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
+const usesGroup = (l) => l.type === 'group_list' || DP.GROUP_BINDS.includes(l.bind);
+/** The fonts every version has; a design with any other one is refused by apps older than AA 3.1 / iPhone 1.5. */
+const FIRST_FONTS = ['archivo-black', 'archivo-extrabold', 'archivo-semibold', 'archivo-medium', 'archivo-regular',
+  'barlow-bold', 'barlow-bold-italic', 'barlow-semibold-italic', 'barlow-medium'];
+/** The text that says which version these layers need ('need_fonts', 'need_group'), or null when any will do. */
+const needText = (...variants) => {
+  const L = variants.flatMap((v) => v || []);
+  if (L.some((l) => [l.font, l.numFont].some((f) => f && !FIRST_FONTS.includes(f)))) return 'need_fonts';
+  return L.some(usesGroup) ? 'need_group' : null;
+};
+/** The oldest format that can hold these layers, so a design without the group still opens in older apps. */
+const formatFor = (...variants) => (variants.some((L) => (L || []).some(usesGroup)) ? 2 : 1);
+/** Height of a row of a group list. */
+const groupRowH = (l) => (l.h - (l.gap ?? DP.GROUP_GAP) * (l.rows - 1)) / l.rows;
+/** The same in 32-bit floats, as the app checks it: a row of exactly 24 must not pass here and fail there. */
+const groupRowH32 = (l) => { const f = Math.fround; return f(f(f(l.h) - f(f(l.gap ?? DP.GROUP_GAP) * (l.rows - 1))) / l.rows); };
+/** Every picture a layer names (what has to be saved with it). */
+const layerPictures = (l) => [l.src, ...(l.items || []).flatMap((it) => [it.on, it.off]),
+  ...(l.type === 'group_list' ? [l.row, l.rowEmpty, l.empty].map((o) => o && o.src) : [])].filter(Boolean);
+
 /** Errors (the app would refuse the pack) and warnings (it works, but…) for a manifest and its picture names. */
 function checkPack(m, pictureNames) {
   const err = [], warn = [];
   const has = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k);
-  if (m.format !== DP.FORMAT) err.push('format');
+  if (!(m.format >= DP.FORMAT && m.format <= DP.FORMAT_MAX)) err.push('format');
   if (!DP.ID.test(m.id || '')) err.push(T('err_id'));
   if (!m.name || !m.name.trim() || m.name.length > DP.MAX_TEXT) err.push(T('err_name'));
   if (m.available) {
@@ -156,10 +180,12 @@ function checkPack(m, pictureNames) {
     if (!L.length) err.push(`${T(variant)}: ${T('err_no_layers')}`);
     if (L.length > DP.MAX_LAYERS) err.push(`${T(variant)}: > ${DP.MAX_LAYERS}`);
     if (L.filter((l) => l.type === 'screen').length > 1) err.push(`${T(variant)}: ${T('err_one_screen')}`);
+    if (L.filter((l) => l.type === 'group_list').length > 1) err.push(`${T(variant)}: ${T('err_one_group')}`);
     L.forEach((l, i) => {
       const where = `${T(variant)} · ${i + 1} (${T('type_' + l.type) || l.type})`;
       const bad = (what) => err.push(`${where}: ${what}`);
       if (!DP.TYPES.includes(l.type)) return bad(T('err_type'));
+      if (m.format < 2 && usesGroup(l)) bad('format 2');
       const num = (k, req = true) => { if (!has(l, k)) { if (req) bad(`"${k}"`); return; } if (typeof l[k] !== 'number' || !isFinite(l[k]) || Math.abs(l[k]) > 1e5) bad(`"${k}"`); };
       const posn = (k) => { num(k); if (has(l, k) && !(l[k] > 0)) bad(`"${k}" > 0`); };
       const col = (c, k) => { if (!COLOUR.test(c || '')) bad(`${T('err_colour')} ${k}`); };
@@ -205,6 +231,16 @@ function checkPack(m, pictureNames) {
           if (has(l, 'fit') && !['contain', 'cover'].includes(l.fit)) bad('fit');
           if (has(l, 'color')) col(l.color, 'color');
           break;
+        case 'group_list':
+          num('x'); num('y'); posn('w'); posn('h'); num('gap', false);
+          if (!Number.isInteger(l.rows) || l.rows < 1 || l.rows > DP.MAX_GROUP_ROWS) bad(`${T('f_rows')}: 1–${DP.MAX_GROUP_ROWS}`);
+          else if (groupRowH32(l) < DP.MIN_GROUP_ROW) bad(T('err_group_row'));
+          if (l.gap < 0) bad('"gap" ≥ 0');
+          if (l.w < DP.MIN_GROUP_W) bad(`"w" ≥ ${DP.MIN_GROUP_W}`);
+          for (const k of ['font', 'numFont']) if (has(l, k) && !DP.FONTS[l[k]]) bad(T('err_font'));
+          for (const k of ['color', 'numColor', 'aheadColor', 'behindColor', 'dim']) if (has(l, k)) col(l[k], k);
+          for (const k of ['row', 'rowEmpty', 'empty']) if (l[k]) img(l[k].src);
+          break;
         case 'ticks':
           if (!DP.SCALES.includes(l.scale)) bad('scale');
           num('cx'); num('cy'); posn('r'); num('start'); num('sweep'); posn('size'); col(l.color, 'color');
@@ -226,7 +262,7 @@ function checkPack(m, pictureNames) {
 /** Rough bounds of a layer in pack units (for selection, dragging and the hidden-strip warning). */
 function layerBox(l, measure) {
   switch (l.type) {
-    case 'image': case 'bar': case 'screen': return { x: l.x, y: l.y, w: l.w, h: l.h };
+    case 'image': case 'bar': case 'screen': case 'group_list': return { x: l.x, y: l.y, w: l.w, h: l.h };
     case 'text': {
       const w = measure ? measure(l) : (l.size || 20) * 0.6 * ((l.text || '888').length + (l.unit || '').length * 0.5);
       const x = l.align === 'center' ? l.x - w / 2 : l.align === 'right' ? l.x - w : l.x;

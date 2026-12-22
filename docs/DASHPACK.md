@@ -48,7 +48,7 @@ of x = 676 above y = 284.
 
 | Field | |
 |---|---|
-| `format` | `1` |
+| `format` | `1`, or `2` when the design uses the group list or a `group_*` reading (Android 3.0 or later; older versions refuse it). The editor sets it by itself. |
 | `id` | `a-z 0-9 -`, up to 40. Importing a pack with the same id replaces it. |
 | `name`, `names` | Up to 40 characters; `names` by language code. |
 | `author`, `version` | Shown in the list; `version` is a whole number. |
@@ -64,6 +64,9 @@ are redrawn every frame, so keep the heavy art in pictures.
 `speed` (km/h), `rpm`, `coolant` (°C), `throttle` (%), `volt`, `load` (%), `intake` (°C), `baro` (kPa),
 `absolute_load`, `relative_throttle`, `clock` (shows as HH:mm), `trip_km`, `avg_kmh`, `max_kmh`, `phone_battery` (%),
 `altitude` (m), `heading` (°), `outside` (°C), `next_turn_m`.
+
+With `"format": 2`, from a group ride: `group_count` (riders, you included), `group_last_km`, `group_first_km` (to the
+rider furthest behind and furthest ahead), `group_stop_km` (to the next common stop). Missing without a group.
 
 Without OBD most engine readings are missing: text shows `missing` (default `—`), gauges and lamps stay unlit.
 
@@ -115,6 +118,11 @@ fitted one; black by default). The app lays the projected screen (Android Auto: 
 of everything else of the pack inside it, and touches there go to Android Auto. At most one per variant; it is a plain
 rectangle (no rounded corners, nothing of the pack over it), and the rider's bottom crop for the window applies. Keep
 it above the dash's own strip, and big enough to read: a small one is better with `cover`.
+
+**group_list** (`"format": 2`): the riders of the group, a row each. `x`, `y`, `w` (at least 160), `h`, `rows` (1–8, each
+at least 24 high), `gap` (4), `font` (nickname), `numFont` (distance), `color`, `numColor`, `aheadColor`, `behindColor`,
+`dim` (state marks and the "+N" circle), and three optional pictures as `{"src": …}`: `row` behind a taken row,
+`rowEmpty` behind a free one, `empty` over the whole rectangle when there is no group. At most one per variant.
 
 **Following the bike's scale**: `arc`, `bar`, `needle` and `lamps` take `"scale": "speed"` or `"rpm"`; their top is
 then the rider's setting (Settings ▸ Dashboard: 120–240 km/h, 10,000–14,000 rpm) and `max` is only a preview value.

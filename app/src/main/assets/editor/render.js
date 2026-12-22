@@ -209,6 +209,102 @@ const PR = (() => {
     c.restore();
   }
 
+  // The riders of a group: twin of GroupDashLogic (GroupDash.kt) and DashPackRenderer.groupList.
+  const PALETTE = ['#e4572e', '#d98e00', '#4fa83d', '#1fa394', '#2e86de', '#6c5ce7', '#b05fd0', '#e84393', '#c0392b', '#0097c4', '#9a6b4f', '#7e9a00'];
+  /** The rows that fit and how many riders are left out: nearest ahead, nearest behind and the last one always stay. */
+  function groupVisible(rows, slots) {
+    if (rows.length <= slots) return [rows, 0];
+    const keep = slots - 1, chosen = new Set();
+    const take = (r) => { if (r && chosen.size < keep) chosen.add(r.id); };
+    const ahead = rows.filter((r) => r.side === 'ahead'), behind = rows.filter((r) => r.side === 'behind');
+    take(ahead[ahead.length - 1]); take(behind[0]); take(behind[behind.length - 1]);
+    [...rows].sort((a, b) => a.meters - b.meters).forEach(take);
+    return [rows.filter((r) => chosen.has(r.id)), rows.length - chosen.size];
+  }
+  function distanceParts(m) {
+    if (m < 10) return ['0', 'm'];
+    const tens = Math.round(m / 10) * 10;
+    if (tens < 1000) return [String(tens), 'm'];
+    const km = m / 1000;
+    return [km < 9.95 ? km.toFixed(1) : String(Math.round(km)), 'km'];
+  }
+  function darkInitials(hex) {
+    const lin = (i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * lin(1) + 0.7152 * lin(3) + 0.0722 * lin(5) > 0.5;
+  }
+  function groupList(c, l, data, imgs) {
+    const group = data.group, pic = (o) => (o ? imgs(o.src) : null);
+    if (!group) { const e = pic(l.empty); if (e) c.drawImage(e, l.x, l.y, l.w, l.h); return; }
+    const gap = l.gap ?? DP.GROUP_GAP, H = groupRowH(l);
+    if (!(H > 0)) return;
+    const text_ = l.color || '#ffffff', number = l.numColor || text_, dim = l.dim || '#80ffffff';
+    const nameFont = l.font || 'archivo-extrabold', numFont = l.numFont || 'archivo-black';
+    const [shownRows, more] = groupVisible(group.rows, l.rows);
+    const setFont = (f, s) => { c.font = fontCss(f, s); };
+    const capBase = (cy) => { const m = c.measureText('H'); return cy + (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 2; };
+    const disc = (x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); };
+    c.letterSpacing = '0px'; c.textBaseline = 'alphabetic';
+    for (let i = 0; i < l.rows; i++) {
+      const y = l.y + i * (H + gap), cy = y + H / 2, rider = shownRows[i];
+      const plus = !rider && more > 0 && i === shownRows.length;
+      const back = pic(rider || plus ? l.row : l.rowEmpty);
+      if (back) c.drawImage(back, l.x, y, l.w, H);
+      if (!rider && !plus) continue;
+      const r = 0.37 * H, cx = l.x + 0.14 * H + r, left = cx + r + 0.22 * H;
+      if (plus) {
+        c.fillStyle = css(dim); disc(cx, cy, r); c.fill();
+        c.strokeStyle = css(text_); c.lineWidth = 0.07 * H; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(cx - 0.4 * r, cy); c.lineTo(cx + 0.4 * r, cy); c.moveTo(cx, cy - 0.4 * r); c.lineTo(cx, cy + 0.4 * r); c.stroke();
+        c.textAlign = 'left'; setFont(numFont, 0.46 * H); c.fillStyle = css(number); c.fillText('+' + more, left, capBase(cy));
+        continue;
+      }
+      const lost = rider.state === 'lost', fade = lost ? 0.55 : 1, colour = PALETTE[rider.colour % PALETTE.length];
+      if (lost) { c.lineWidth = 0.055 * H; c.strokeStyle = css(colour, fade); disc(cx, cy, r - c.lineWidth / 2); c.stroke(); }
+      else { c.fillStyle = colour; disc(cx, cy, r); c.fill(); }
+      c.textAlign = 'center'; setFont('archivo-black', 0.36 * H);
+      c.fillStyle = lost ? css(text_, fade) : darkInitials(colour) ? '#14171c' : '#ffffff';
+      c.fillText(rider.initials, cx, capBase(cy));
+      // From the right: unit, figure, triangle, state mark. What is left is for the nickname.
+      c.textAlign = 'left';
+      let right = l.x + l.w - 0.22 * H;
+      const [figure, unit] = distanceParts(rider.meters);
+      setFont(numFont, 0.46 * H); const base = capBase(cy), wFigure = c.measureText(figure).width;
+      c.fillStyle = css(number, fade);
+      setFont(numFont, 0.46 * H * 0.55); right -= c.measureText(unit).width; c.fillText(unit, right, base);
+      right -= 0.08 * H + wFigure; setFont(numFont, 0.46 * H); c.fillText(figure, right, base);
+      if (rider.side !== 'unknown') {
+        const side = 0.26 * H, high = side * 0.866, k = rider.side === 'ahead' ? 1 : -1;
+        right -= 0.14 * H;
+        c.fillStyle = css((k > 0 ? l.aheadColor : l.behindColor) || number, fade);
+        c.beginPath(); c.moveTo(right - side, cy + (k * high) / 2); c.lineTo(right, cy + (k * high) / 2); c.lineTo(right - side / 2, cy - (k * high) / 2); c.closePath(); c.fill();
+        right -= side;
+      }
+      if (rider.state === 'stopped') {
+        const high = 0.3 * H, wide = high * 0.26;
+        right -= 0.2 * H; c.fillStyle = css(dim, fade);
+        for (const x of [right - wide, right - wide * 2.6]) { roundRect(c, x, cy - high / 2, wide, high, wide / 3); c.fill(); }
+        right -= wide * 2.6;
+      } else if (lost) {
+        const high = 0.34 * H; right -= 0.2 * H;
+        const mx = right - high / 2, bottom = cy + high / 2;
+        c.strokeStyle = c.fillStyle = css(dim, fade); c.lineWidth = high * 0.12; c.lineCap = 'round';
+        for (const k of [1, 2]) { c.beginPath(); c.arc(mx, bottom - high * 0.1, high * 0.38 * k, rad(225), rad(315)); c.stroke(); }
+        c.beginPath(); c.moveTo(mx - high / 2, cy + high / 2); c.lineTo(mx + high / 2, cy - high / 2); c.stroke();
+        disc(mx, bottom - high * 0.1, high * 0.09); c.fill();
+        right -= high;
+      }
+      // The nickname: smaller down to 70 % when it does not fit, then cut without dots.
+      const room = right - 0.2 * H - left;
+      if (room > 0) {
+        let name = rider.name; c.fillStyle = css(text_, fade);
+        setFont(nameFont, 0.42 * H); const wide = c.measureText(name).width;
+        if (wide > room) setFont(nameFont, 0.42 * H * Math.max(0.7, room / wide));
+        while (name && c.measureText(name).width > room) name = [...name].slice(0, -1).join('');
+        c.fillText(name, left, capBase(cy));
+      }
+    }
+  }
+
   function ticks(c, l) {
     const max = scale[l.scale] / (l.div || 1), step = l.every > 0 ? l.every : labelStep(max), n = Math.floor(max / step + 1e-6);
     const ang = (v) => rad(l.start + l.sweep * (v / max));
@@ -243,6 +339,7 @@ const PR = (() => {
             case 'needle': if (!still) needle(c, l, data, l.src ? imgs(l.src) : null); break;
             case 'lamps': lamps(c, l, data, still, imgs); break;
             case 'ticks': if (still) ticks(c, l); break;
+            case 'group_list': if (!still) groupList(c, l, data, imgs); break;
           }
         } catch (e) { /* one bad layer must not take the whole dash down */ }
         c.restore();

@@ -131,4 +131,12 @@ class GroupDashTest {
         try { DashPack.parse(pack(2, list.replace("\"rows\":4", "\"rows\":9"))); assertTrue("9 rows accepted", false) }
         catch (e: DashPack.Invalid) { assertTrue(e.message!!.contains("rows")) }
     }
+
+    @Test
+    fun whatTheEditorSavesIsRead() {
+        fun rows(layer: String) = (DashPack.parse("""{"format":2,"id":"t","name":"T","night":{"layers":[$layer]}}""").night.single() as DashPack.Layer.GroupList).rows
+        // The layer the editor adds, and the same one pinched down to its smallest size (rows of 24, rounded to 2 decimals).
+        assertEquals(4, rows("""{"type":"group_list","x":412,"y":92,"w":376,"h":192,"rows":4,"gap":6,"font":"archivo-extrabold","numFont":"archivo-black","color":"#ffffff","aheadColor":"#ffb21a","behindColor":"#a2a9b3","dim":"#80ffffff"}"""))
+        assertEquals(4, rows("""{"type":"group_list","x":400.12,"y":198.92,"w":160,"h":96.28,"rows":4,"gap":0.06,"font":"archivo-extrabold","numFont":"archivo-black","color":"#ffffff","aheadColor":"#ffb21a","behindColor":"#a2a9b3","dim":"#80ffffff"}"""))
+    }
 }
