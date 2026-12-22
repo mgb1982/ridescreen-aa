@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_bg_title">Тло</string>
+    <string name="dash_bg_original">Оригінал</string>
+    <string name="dash_bg_image">Зображення…</string>
+    <string name="dash_bg_fill">Заповнити</string>
+    <string name="dash_bg_fit">Вписати</string>
+    <string name="dash_bg_veil">Затемнення: %1$d%%</string>
+    <string name="dash_bg_remove">Видалити зображення</string>
+    <string name="dash_bg_hint">Ваше власне зображення, наприклад герб вашої команди. Воно залишається лише на цьому телефоні.</string>
+    <string name="dash_bg_failed">Не вдалося використати це зображення. Спробуйте інше.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_sending">正在向 %1$s 发送短信…</string>
+    <string name="crash_send_retry">发给 %1$s 的短信还没有发出，正在重试…</string>
+    <string name="crash_send_failed">无法确认发给 %1$s 的短信是否已发出。如有需要，请自行求助。</string>
+    <string name="crash_warn_location">请打开定位并授权给应用：否则无法检测摔车（点这里）</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_safety_radar">Камера швидкості</string>
+    <string name="map_safety_section_radar">Камера середньої швидкості</string>
+    <string name="map_safety_red_light">Камера на світлофорі</string>
+    <string name="map_safety_section">Ділянка</string>
+    <string name="map_safety_average">серед.</string>
+    <string name="map_safety_voice_radar">Камера швидкості через %1$s</string>
+    <string name="map_safety_voice_section_radar">Камера середньої швидкості через %1$s</string>
+    <string name="map_safety_voice_red_light">Камера на світлофорі через %1$s</string>
+    <string name="map_safety_voice_metres">%1$d метрів</string>
+    <string name="map_safety_voice_feet">%1$d футів</string>
+    <string name="map_safety_voice_slow_down">Зменште швидкість</string>
+    <string name="map_safety_voice_limit_exceeded">Обмеження швидкості перевищено</string>
+    <string name="map_safety_settings_title">Камери та обмеження швидкості</string>
+    <string name="map_safety_enabled">Камери, ділянки та обмеження швидкості</string>
+    <string name="map_safety_voice_cameras">Голос: попередження про камери</string>
+    <string name="map_safety_voice_slow">Голос: «Зменште швидкість» і перевищення обмеження</string>
+    <string name="map_safety_tolerance">Допуск над обмеженням: %1$d%%</string>
+    <string name="map_safety_minimum">Мінімальний запас: %1$d км/год</string>
+    <string name="map_safety_source">© учасники OpenStreetMap (ODbL)</string>
+</resources>

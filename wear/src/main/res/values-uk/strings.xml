@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideScreen AA</string>
+    <string name="status_no_phone">Немає даних з телефона</string>
+    <string name="status_streaming">● Під’єднано до панелі</string>
+    <string name="status_reconnecting">● Повторне під’єднання…</string>
+    <string name="status_idle">Не в поїздці</string>
+    <string name="unit_kmh">км/год</string>
+    <string name="label_dist">км</string>
+    <string name="label_time">в русі</string>
+    <string name="label_max">макс. км/год</string>
+    <string name="label_avg">сер. км/год</string>
+    <string name="hint_logging_off">Запис поїздок на телефоні вимкнено</string>
+    <string name="btn_ok">ОК</string>
+    <string name="channel_ride">Триває поїздка</string>
+    <string name="ride_active">Триває поїздка — торкніться, щоб побачити дані</string>
+    <string name="label_total">час у дорозі</string>
+    <string name="label_alt">висота, м</string>
+    <string name="label_heading">напрямок</string>
+    <string name="label_gps">GPS ±м</string>
+    <string name="label_battery">телефон</string>
+    <string name="label_volume">гучність</string>
+    <string name="status_clock_resync">⏱ Налаштування годинника панелі…</string>
+    <string name="trips_title">Поїздки</string>
+    <string name="trips_loading">Завантаження поїздок…</string>
+    <string name="trips_none">Збережених поїздок поки немає</string>
+    <string name="trips_no_phone">Телефон не відповідає</string>
+    <string name="trip_line">%1$s · сер. %2$d · макс. %3$d</string>
+    <string name="map_loading">Малювання карти…</string>
+    <string name="map_no_phone">Карти поки немає — телефон поруч?</string>
+    <string name="map_desc">Карта поїздки</string>
+    <string name="pill_max">макс. %d</string>
+    <string name="pill_avg">сер. %d</string>
+    <string name="parked_line">🅿️ Мотоцикл припарковано %1$s · знайти</string>
+    <string name="parked_no_maps">На годиннику немає застосунку карт</string>
+    <string name="tile_label">Поїздка</string>
+    <string name="tile_riding">В ДОРОЗІ</string>
+    <string name="tile_parked">🅿️ ПРИПАРКОВАНО</string>
+    <string name="tile_tap_directions">Торкніться: відкрити, потім 🅿️ для маршруту</string>
+    <string name="tile_last_ride">ОСТАННЯ ПОЇЗДКА</string>
+    <string name="tile_no_data">Поїздок поки немає</string>
+    <string name="complication_label">RideScreen · км</string>
+    <string name="complication_desc">км поїздки</string>
+    <string name="channel_heart">Пульс</string>
+    <string name="heart_active">Пульс під час поїздки</string>
+</resources>

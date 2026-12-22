@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_tap_again">Торкніться ще раз, щоб надіслати</string>
+    <string name="msg_sending">Надсилання…</string>
+    <string name="msg_sent">Надіслано</string>
+    <string name="msg_wait">Зачекайте %1$d с</string>
+    <string name="msg_offline">На телефоні немає інтернету</string>
+    <string name="msg_nofix">Немає GPS</string>
+    <string name="msg_nogroup">Ви не в групі</string>
+    <string name="msg_failed">Не надіслано</string>
+    <string name="msg_unconfirmed">Не підтверджено</string>
+    <string name="mark_spot">Позначити місце</string>
+    <string name="mark_ok">Місце збережено</string>
+</resources>

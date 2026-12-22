@@ -9,8 +9,10 @@ class UnitsTest {
     fun unitLabelsFollowTheLanguage() {
         assertEquals("km", Units.km("es"))
         assertEquals("км", Units.km("ru"))
+        assertEquals("км", Units.km("uk"))
         assertEquals("min", Units.min("de"))
         assertEquals("мин", Units.min("ru"))
+        assertEquals("хв", Units.min("uk"))
         assertEquals("λεπ.", Units.min("el"))
     }
 }

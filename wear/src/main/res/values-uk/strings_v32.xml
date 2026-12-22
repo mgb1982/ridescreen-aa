@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pad_title">Панель</string>
+    <string name="pad_hint">Безель: уперед / назад</string>
+</resources>

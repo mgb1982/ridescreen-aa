@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">Ви впали?</string>
+    <string name="crash_im_ok">Я В ПОРЯДКУ</string>
+    <string name="crash_sent">Сповіщення надіслано вашим контактам</string>
+    <string name="crash_close">Закрити</string>
+    <string name="wupd_title">Оновити RideScreen AA</string>
+    <string name="wupd_ready">Нову версію отримано з телефона · торкніться, щоб встановити</string>
+    <string name="wupd_install">Встановити</string>
+    <string name="wupd_versions">Встановлено: %1$s
+Нова: %2$s</string>
+    <string name="wupd_nothing">Оновлення немає. Надішліть його з телефона: ❓ Довідка → ⌚ Оновити застосунок для годинника</string>
+    <string name="wupd_installing">Встановлення… підтвердьте, якщо годинник запитає</string>
+    <string name="wupd_allow_unknown">Дозвольте RideScreen AA встановлювати застосунки та поверніться сюди</string>
+    <string name="wupd_no_unknown_setting">Цей годинник не дозволяє застосункам встановлювати оновлення. Встановіть його з комп’ютера, як і вперше</string>
+    <string name="wupd_failed_signature">Ця версія підписана інакше, ніж установлена. Видаліть застосунок із годинника й встановіть його знову з комп’ютера</string>
+    <string name="wupd_cancelled">Встановлення скасовано</string>
+    <string name="wupd_failed">Не вдалося встановити (%1$s)</string>
+    <string name="wupd_receiving">Отримання оновлення з телефона…</string>
+</resources>

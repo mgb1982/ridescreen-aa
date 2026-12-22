@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ ВАШ МОТОЦИКЛ</string>
+    <string name="find_waiting_gps">Пошук GPS…</string>
+    <string name="find_maps">Маршрут</string>
+    <string name="find_none">Місце паркування ще не збережено</string>
+    <string name="find_parked_ago">Припарковано %1$s</string>
+    <string name="find_here">Ви поруч! 🏍️</string>
+    <string name="status_hus_off">⚠️ Запустіть сервер головного пристрою Android Auto</string>
+    <string name="tile_tap_compass">Торкніться, щоб знайти</string>
+    <string name="park_page_find">🧭 Знайти</string>
+</resources>

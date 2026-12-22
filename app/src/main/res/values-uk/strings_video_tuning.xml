@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tune_title">Налаштування відео (експериментально)</string>
+    <string name="tune_heat">Обмежувати відео, коли телефон гріється</string>
+    <string name="tune_heat_desc">Обмежує бітрейт і частоту кадрів залежно від температури телефона, на додачу до адаптивного керування.</string>
+    <string name="tune_repeat">Тримати кадр кожні 0,1 с на нерухомому екрані</string>
+    <string name="tune_repeat_desc">Допомагає панелям приладів, які обривають відео, коли нічого не рухається. Не використовується в режимі економії батареї.</string>
+    <string name="tune_loss">Знижувати якість лише за перевантаженого зв’язку</string>
+    <string name="tune_loss_desc">Враховує обірваний зв’язок окремо від повільного, щоб утрата Wi‑Fi більше не знижувала якість зображення.</string>
+    <string name="tune_intra">Intra-refresh (лабораторія)</string>
+    <string name="tune_intra_desc">Безперервне оновлення замість великих періодичних ключових кадрів, якщо кодек телефона це підтримує.</string>
+</resources>

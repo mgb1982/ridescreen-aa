@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_clock_resync">Повторна синхронізація годинника панелі (Zontes)</string>
+    <string name="setup_clock_resync_desc">Розриває зв’язок на кілька секунд і з’єднується знову, щоб панель знову отримала час. Розумний режим: лише коли панель запитала час із запізненням (ознака невдалої синхронізації), до 3 разів. Завжди один раз: під час першого під’єднання після кожного запуску панелі. Діє лише на панелях Zontes.</string>
+    <string name="setup_clock_resync_smart">Розумний</string>
+    <string name="setup_clock_resync_once">Завжди один раз</string>
+    <string name="clock_resyncing">⏱ Налаштування годинника панелі…</string>
+</resources>

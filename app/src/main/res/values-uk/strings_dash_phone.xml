@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_phone_clock">Час</string>
+    <string name="dash_phone_trip">Поїздка</string>
+    <string name="dash_phone_moving">Час руху</string>
+    <string name="dash_phone_avg">Середня</string>
+    <string name="dash_phone_max">Макс. швидкість</string>
+    <string name="dash_phone_battery">Батарея тел.</string>
+    <string name="dash_phone_turn">Наст. поворот</string>
+    <string name="dash_phone_alt">Висота</string>
+    <string name="dash_phone_heading">Курс</string>
+    <string name="dash_phone_outside">Темп. надворі</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="main_settings_desc">Налаштування</string>
+    <string name="stat_km_today">км сьогодні</string>
+    <string name="stat_max_today">макс. км/год</string>
+    <string name="stat_clock">годинник панелі</string>
+    <string name="stat_clock_ok">годинник панелі ✓</string>
+    <string name="stat_clock_adjusting">налаштування…</string>
+    <string name="main_trips_pill">Поїздки</string>
+    <string name="main_more">Ще</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_sending">Надсилання SMS: %1$s…</string>
+    <string name="crash_send_retry">SMS для %1$s ще не пішло. Пробуємо знову…</string>
+    <string name="crash_send_failed">Не вдалося підтвердити SMS для %1$s. Покличте на допомогу, якщо вона потрібна.</string>
+    <string name="crash_warn_location">Увімкніть геолокацію і дозвольте її застосунку: без неї падіння не розпізнаються (торкніться тут)</string>
+</resources>

@@ -6,6 +6,6 @@ import java.util.Locale
 
 /** Unit labels for numbers formatted outside string resources (functions with no Context). */
 object Units {
-    fun km(lang: String = Locale.getDefault().language): String = if (lang == "ru") "км" else "km"
-    fun min(lang: String = Locale.getDefault().language): String = when (lang) { "ru" -> "мин"; "el" -> "λεπ."; else -> "min" }
+    fun km(lang: String = Locale.getDefault().language): String = if (lang == "ru" || lang == "uk") "км" else "km"
+    fun min(lang: String = Locale.getDefault().language): String = when (lang) { "ru" -> "мин"; "uk" -> "хв"; "el" -> "λεπ."; else -> "min" }
 }

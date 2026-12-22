@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_gone_channel">Мотоцикл не знайдено</string>
+    <string name="bike_gone_title">Очікування мотоцикла припинено</string>
+    <string name="bike_gone_text">Мотоцикл був вимкнений 20 хвилин, тому застосунок припинив пошук, щоб заощадити заряд. Торкніться «Під’єднати», коли повернетеся до мотоцикла.</string>
+    <string name="tr_channel">Трофеї</string>
+    <string name="tr_unlocked_title">🏆 Трофей розблоковано!</string>
+    <string name="tr_screen_title">Трофеї</string>
+    <string name="tr_header">Відкрито %1$d з %2$d</string>
+    <string name="tr_next">Далі</string>
+    <string name="tr_earned_on">Отримано %1$s</string>
+    <string name="tr_card_line">🏆 Трофеї: %1$d з %2$d · усі ›</string>
+    <string name="tr_distance">Кілометри</string>
+    <string name="tr_distance_d">Проїдьте загалом %1$s км</string>
+    <string name="tr_longest">Далека поїздка</string>
+    <string name="tr_longest_d">Одна поїздка від %1$s км і більше</string>
+    <string name="tr_speed">Максимальна швидкість</string>
+    <string name="tr_speed_d">Розженіться до %1$s км/год (GPS)</string>
+    <string name="tr_streak">Серія</string>
+    <string name="tr_streak_d">Їздіть %1$s дн. поспіль</string>
+    <string name="tr_rides">Регулярність</string>
+    <string name="tr_rides_d">Збережіть поїздок: %1$s</string>
+    <string name="tr_hours">Час у сідлі</string>
+    <string name="tr_hours_d">%1$s год у дорозі</string>
+    <string name="tr_months">Цілий рік</string>
+    <string name="tr_months_d">Їздіть упродовж %1$s різних місяців</string>
+    <string name="tr_early">Рання пташка</string>
+    <string name="tr_early_d">Розпочніть поїздку до 7:00</string>
+    <string name="tr_night">Нічний мотоцикліст</string>
+    <string name="tr_night_d">Завершіть поїздку після 23:00</string>
+    <string name="tr_weekend">Поїздки на вихідних</string>
+    <string name="tr_weekend_d">Поїздьте і в суботу, і в неділю одних вихідних</string>
+</resources>

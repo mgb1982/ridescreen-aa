@@ -18,5 +18,6 @@
     <locale android:name="el" />
     <locale android:name="ru" />
     <locale android:name="th" />
+    <locale android:name="uk" />
     <locale android:name="zh-Hans" />
 </locale-config>

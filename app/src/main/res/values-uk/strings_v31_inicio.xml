@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">Ключ</string>
+    <string name="hn_key_more">Ще…</string>
+    <string name="hn_quick_park">Паркінг</string>
+    <string name="hn_quick_group">Група</string>
+    <string name="hn_quick_record">Запис</string>
+    <string name="hn_quick_stop">Стоп</string>
+    <string name="hn_hint_on">відображається на панелі приладів</string>
+    <string name="hn_hint_ready">готово до показу на панелі приладів</string>
+    <string name="hn_hint_off">під’єднайте мотоцикл, щоб показати</string>
+</resources>

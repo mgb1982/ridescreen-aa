@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_cancelling">Скасування…</string>
+    <string name="crash_unconfirmed">Телефон не відповідає. Скасуйте на телефоні.</string>
+    <string name="crash_sending">Надсилання SMS…</string>
+    <string name="crash_failed">SMS не пішло. Покличте на допомогу, якщо вона потрібна.</string>
+</resources>

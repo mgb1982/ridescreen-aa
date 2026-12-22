@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="speed_volume_title">Гучність за швидкістю</string>
+    <string name="speed_volume_desc">Підвищує гучність мультимедіа телефона (голос навігації та музика), коли ви їдете швидше, щоб перекрити шум вітру. Основою є ваша гучність: змінюйте її будь-коли, і підсилення підлаштується. Призупиняється, поки кнопки керма керують Android Auto.</string>
+    <string name="speed_volume_off">Вимк.</string>
+    <string name="speed_volume_low">Низька</string>
+    <string name="speed_volume_medium">Середня</string>
+    <string name="speed_volume_high">Висока</string>
+    <string name="speed_volume_status_off">Вимк.</string>
+    <string name="speed_volume_status_waiting">Очікування під’єднання мотоцикла…</string>
+    <string name="speed_volume_status_paused">Призупинено: кнопки керма фіксують гучність</string>
+    <string name="speed_volume_status_no_gps">Активно: очікування швидкості GPS…</string>
+    <string name="speed_volume_status_live">Активно: %1$d км/год · підсилення +%2$d</string>
+    <string name="speed_volume_advanced_show">Додатково ▾</string>
+    <string name="speed_volume_advanced_hide">Додатково ▴</string>
+    <string name="speed_volume_custom">Власна крива (замінює криву рівня)</string>
+    <string name="speed_volume_start_label">Починати підсилення від: %1$d км/год</string>
+    <string name="speed_volume_step_label">Ще один крок кожні: %1$d км/год</string>
+    <string name="speed_volume_max_label">Максимальне підсилення: +%1$d кроків</string>
+    <string name="speed_volume_custom_hint">Кроки відраховуються за 15-ступеневою шкалою гучності. Щоб власна крива працювала, має бути вибрано будь-який рівень, крім «Вимк.».</string>
+</resources>

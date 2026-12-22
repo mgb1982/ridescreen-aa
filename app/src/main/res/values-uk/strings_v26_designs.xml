@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_design_clean">Clean</string>
+    <string name="dash_design_pit">Pit</string>
+    <string name="dash_design_classic">Classic</string>
+    <string name="dash_design_focus">Focus</string>
+    <string name="dash_design_window">Android Auto + дані</string>
+    <string name="dash_design_map">Карта на весь екран</string>
+    <string name="dash_design_led">LED</string>
+    <string name="dash_design_analog">Аналоговий</string>
+    <string name="dash_design_vfd">VFD</string>
+    <string name="dash_design_minimal">Мінімальний</string>
+    <string name="dash_design_cockpit">Кокпіт</string>
+    <string name="dash_window_crop_title">Вікно Android Auto: приховати нижню панель</string>
+    <string name="dash_window_crop_off">Вимк.</string>
+    <string name="dash_window_crop_small">Мале</string>
+    <string name="dash_window_crop_medium">Середнє (типово)</string>
+    <string name="dash_window_crop_large">Велике</string>
+    <string name="dash_window_crop_row">%1$s (%2$d %%)</string>
+    <string name="dash_window_crop_value">Приховати %1$d %% нижньої частини</string>
+    <string name="dash_window_crop_done">Готово</string>
+    <string name="dash_window_crop_default">Типово (%1$d %%)</string>
+</resources>

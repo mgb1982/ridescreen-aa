@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Кольори</string>
+    <string name="theme_entry">Кольори застосунку</string>
+    <string name="theme_preview">Ось як це виглядатиме</string>
+    <string name="theme_preview_ready">Готово до під’єднання</string>
+    <string name="theme_preview_connect">Під’єднати</string>
+    <string name="theme_presets">Поєднання</string>
+    <string name="theme_custom">Кольори мого мотоцикла</string>
+    <string name="theme_body">Обтічники</string>
+    <string name="theme_accent">Деталі</string>
+    <string name="theme_apply">Застосувати</string>
+    <string name="theme_body_green">Матовий зелений</string>
+    <string name="theme_body_black">Чорний</string>
+    <string name="theme_body_blue">Нічний синій</string>
+    <string name="theme_body_grey">Цементно-сірий</string>
+    <string name="theme_body_burgundy">Бордовий</string>
+    <string name="theme_accent_gold">Золотий</string>
+    <string name="theme_accent_red">Червоний</string>
+    <string name="theme_accent_orange">Помаранчевий</string>
+    <string name="theme_accent_lime">Лайм</string>
+    <string name="theme_accent_silver">Сріблястий</string>
+</resources>

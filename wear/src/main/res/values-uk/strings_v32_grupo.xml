@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_count">У групі: %1$d</string>
+    <string name="grp_next_stop">Наступна зупинка %1$s</string>
+    <string name="grp_fuel">Заправка</string>
+    <string name="grp_wait">Зачекайте на мене</string>
+    <string name="grp_stop">Зупиняюся</string>
+    <string name="grp_help">Потрібна допомога</string>
+    <string name="grp_ok">Усе гаразд</string>
+    <string name="grp_ago">%1$d хв тому</string>
+</resources>

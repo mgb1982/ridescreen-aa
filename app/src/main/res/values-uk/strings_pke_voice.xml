@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_voice_lock_short">Заблокуй мотоцикл</string>
+    <string name="pke_voice_lock_long">Заблокуй мотоцикл</string>
+    <string name="pke_voice_unlock_short">Розблокуй мотоцикл</string>
+    <string name="pke_voice_unlock_long">Розблокуй мотоцикл</string>
+    <string name="pke_voice_seat_short">Відкрий сидіння</string>
+    <string name="pke_voice_seat_long">Відкрий сидіння</string>
+    <string name="pke_voice_tank_short">Відкрий бак</string>
+    <string name="pke_voice_tank_long">Відкрий кришку бака</string>
+</resources>

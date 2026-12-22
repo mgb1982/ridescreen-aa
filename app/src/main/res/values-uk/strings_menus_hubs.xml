@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Головна</string>
+    <string name="tab_trips">Поїздки</string>
+    <string name="tab_bike">Мотоцикл</string>
+    <string name="tab_settings">Налаштування</string>
+    <string name="hub_map">Карта й маршрути</string>
+    <string name="hub_sub_map">Вільна поїздка, маршрути та GPX</string>
+    <string name="hub_year">Підсумки року</string>
+    <string name="hub_sub_year">Ваші км, найкраща поїздка й ваша зона</string>
+    <string name="hub_sub_trips_list">Усі ваші поїздки</string>
+    <string name="hub_sub_garage">Ваші мотоцикли та QR</string>
+    <string name="hub_key_sub">Ключ від мотоцикла (PKE)</string>
+    <string name="hub_sub_obd">Дані наживо та перевірка зчитувача</string>
+    <string name="hub_sub_crash">і чорна скринька</string>
+    <string name="obd_throttle_reset_title">Скинути калібрування дроселя</string>
+    <string name="obd_throttle_reset_sub">Повний дросель = %1$s %% від ECU</string>
+    <string name="obd_throttle_reset_confirm">Показник дроселя масштабується за значенням, засвоєним від вашого мотоцикла. Скинути його до стандартного (65 %), щоб воно визначилося заново під час наступної поїздки?</string>
+    <string name="obd_throttle_reset_do">Скинути</string>
+</resources>

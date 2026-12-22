@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="safe_delete_task_title">Видалити завдання?</string>
+    <string name="safe_delete_task_msg">«%1$s» і всю його історію буде видалено. Цю дію не можна скасувати.</string>
+    <string name="safe_delete_place_title">Видалити місце?</string>
+    <string name="safe_delete_offline_title">Видалити офлайн-карту?</string>
+    <string name="safe_delete_confirm_msg">«%1$s» буде видалено. Цю дію не можна скасувати.</string>
+</resources>

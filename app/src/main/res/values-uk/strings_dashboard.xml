@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_coolant">Охолодж.</string>
+    <string name="dash_throttle">Дросель</string>
+    <string name="dash_battery">Акумулятор</string>
+    <string name="dash_no_obd">Немає даних OBD</string>
+    <string name="dash_need_stream">Спочатку під’єднайте мотоцикл: Android Auto ще не на панелі</string>
+    <string name="dash_shortcut">Дашборд</string>
+    <string name="controls_dash_title">Дашборд</string>
+    <string name="controls_dash_desc">Показує на панелі оберти, швидкість, охолоджувальну рідину, дросель і акумулятор з вашого OBD-адаптера замість Android Auto. Без даних OBD швидкість береться з GPS телефона.</string>
+    <string name="controls_dash_show">Показати дашборд на панелі</string>
+    <string name="controls_dash_hide">Повернутися до Android Auto</string>
+    <string name="controls_dash_start">Починати з дашборда під час під’єднання мотоцикла</string>
+    <string name="controls_dash_fields">Видимі поля</string>
+    <string name="controls_dash_design">Стиль дашборда</string>
+    <string name="dash_design_sport">Sport</string>
+    <string name="dash_design_racing">Racing</string>
+    <string name="dash_design_touring">Touring</string>
+    <string name="controls_dash_card_order">Порядок карток</string>
+    <string name="controls_dash_card_order_title">Порядок карток</string>
+    <string name="controls_dash_card_up">Вгору</string>
+    <string name="controls_dash_card_down">Вниз</string>
+    <string name="controls_dash_accent">Основний колір</string>
+    <string name="controls_dash_accent_title">Основний колір</string>
+    <string name="controls_dash_accent_style">Колір стилю</string>
+    <string-array name="dash_obd_field_names"><item>Оберти</item><item>Швидкість</item><item>Охолоджувальна рідина</item><item>Напруга</item>
+        <item>Розрахункове навантаження</item><item>Температура впуску</item><item>Барометричний тиск</item><item>Абсолютне навантаження</item><item>Дросель</item></string-array>
+    <string name="controls_dash_nav_arrow">Стрілка наступного повороту</string>
+    <string name="controls_dash_nav_arrow_hint">Зчитує наступний поворот з Android Auto, щоб дашборд міг його показати. Набуває чинності під час наступного під’єднання.</string>
+</resources>

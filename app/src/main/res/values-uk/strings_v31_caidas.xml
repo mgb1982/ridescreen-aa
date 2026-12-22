@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Падіння? Контакти отримають сповіщення через %1$d с</string>
+    <string name="crash_dash_cancel">Щоб скасувати: торкніться «Я в порядку» на телефоні чи годиннику або натисніть будь-яку кнопку на мотоциклі</string>
+    <string name="crash_dash_test_tag">ТЕСТ</string>
+    <string name="crash_warn_call">Дозвольте дзвінки (торкніться тут)</string>
+</resources>

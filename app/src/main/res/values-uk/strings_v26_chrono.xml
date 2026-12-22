@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chr_title">Таймер 0–100</string>
+    <string name="chr_open">Таймер 0–100</string>
+    <string name="chr_state_idle">Готово. Зупиніть мотоцикл, а потім увімкніть таймер.</string>
+    <string name="chr_state_armed">ГОТОВО · «Старт»</string>
+    <string name="chr_state_countdown">Приготуйтеся…</string>
+    <string name="chr_state_waiting">СТАРТ! Очікування початку руху…</string>
+    <string name="chr_state_running">Триває вимір…</string>
+    <string name="chr_state_done">Готово</string>
+    <string name="chr_state_cancelled">Скасовано</string>
+    <string name="chr_warning">Лише на закритій дорозі. Ви самі відповідаєте за свій стиль їзди.</string>
+    <string name="chr_gps_warning">Швидкість GPS: точність ±0,2 с</string>
+    <string name="chr_btn_arm">Увімкнути</string>
+    <string name="chr_btn_go">Старт</string>
+    <string name="chr_btn_cancel">Скасувати</string>
+    <string name="chr_btn_clear">Очистити історію</string>
+    <string name="chr_clear_title">Очистити історію?</string>
+    <string name="chr_clear_msg">Буде видалено всі збережені заїзди та особисті рекорди.</string>
+    <string name="chr_clear_yes">Очистити</string>
+    <string name="chr_clear_no">Залишити</string>
+    <string name="chr_not_stopped">Спершу зупиніть мотоцикл (менше ніж 1 км/год).</string>
+    <string name="chr_no_speed">Швидкість поки недоступна (OBD або GPS).</string>
+    <string name="chr_cancel_moved">Скасовано: ви зрушили з місця до старту.</string>
+    <string name="chr_cancel_rolling">Скасовано: старт був не з місця.</string>
+    <string name="chr_cancel_timeout">Скасовано: ціль не досягнуто вчасно.</string>
+    <string name="chr_cancel_user">Скасовано.</string>
+    <string name="chr_new_record">Новий рекорд!</string>
+    <string name="chr_record">Рекорд</string>
+    <string name="chr_history">Останні заїзди</string>
+    <string name="chr_history_empty">Заїздів поки немає.</string>
+    <string name="chr_source_obd">OBD</string>
+    <string name="chr_source_gps">GPS</string>
+    <string name="chr_dash_go">СТАРТ</string>
+    <string name="chr_dash_off_note">Великий зворотний відлік відображається на панелі приладів, лише коли функцію ввімкнено.</string>
+    <string name="chr_seconds_fmt">%1$s с</string>
+</resources>

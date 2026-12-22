@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_fine_button">我没事：告诉他们</string>
+    <string name="crash_sms_fine">✅ RideScreen AA：%1$s 表示自己没事。不用担心之前的警报（%2$s）。</string>
+    <string name="crash_sms_age">%1$d 分钟前的位置</string>
+    <string name="live_stop_pending">没有网络：联网后会立即从链接中删除你的位置</string>
+    <string name="live_end_pending">联网后结束</string>
+    <string name="live_need_location">请允许使用位置信息，以便实时分享你的路线</string>
+    <string name="backup_restoring">正在恢复备份…</string>
+</resources>

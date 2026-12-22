@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controls_dash_saver">Економія з дашбордом</string>
+    <string name="controls_dash_saver_hint">Android Auto припиняє надсилати відео, поки на панелі показано дашборд. Звук і підказки працюють далі; повернення до Android Auto займає близько секунди.</string>
+    <string name="dashcam_entry">Імпорт кліпів камери мотоцикла</string>
+    <string name="dashcam_title">Кліпи камери мотоцикла</string>
+    <string name="dashcam_channel">Імпорт з камери</string>
+    <string name="dashcam_stop_first_title">Зупинити проєкцію?</string>
+    <string name="dashcam_stop_first_msg">Кліпи не можна завантажити, поки мотоцикл показує Android Auto або карту: його Wi‑Fi не витримує і те, і те. Зупинити проєкцію й продовжити?</string>
+    <string name="dashcam_stop_and_continue">Зупинити й продовжити</string>
+    <string name="dashcam_pick_trip">Імпортувати кліпи камери для…</string>
+    <string name="dashcam_no_trips">Поїздок поки немає</string>
+    <string name="dashcam_joining">Під’єднання до Wi‑Fi мотоцикла…</string>
+    <string name="dashcam_join_failed">Не вдалося зв’язатися з камерою мотоцикла. Мотоцикл увімкнено, а панель працює?</string>
+    <string name="dashcam_looking">Пошук кліпів…</string>
+    <string name="dashcam_none">Для цієї поїздки немає кліпів камери.</string>
+    <string name="dashcam_camera_front">Передня</string>
+    <string name="dashcam_camera_rear">Задня</string>
+    <string name="dashcam_camera_both">Обидві</string>
+    <string name="dashcam_total">Кліпів: %1$d · %2$d МБ</string>
+    <string name="dashcam_no_space">Недостатньо місця: потрібно %1$d МБ, вільно %2$d МБ.</string>
+    <string name="dashcam_import">Імпортувати</string>
+    <string name="dashcam_progress">Кліп %1$d з %2$d · %3$d МБ</string>
+    <string name="dashcam_done">Імпортовано: %1$d · уже є: %2$d · помилок: %3$d</string>
+    <string name="dashcam_done_hint">Відкрийте створення відео поїздки: кліпи розташуються за часом самі.</string>
+    <string name="dashcam_already_running">Імпорт кліпів уже триває</string>
+    <string name="dashcam_wifi_lost">Wi‑Fi мотоцикла втрачено: імпортовано %1$d, залишилося %2$d. Спробуйте ще раз при ввімкненому мотоциклі.</string>
+</resources>

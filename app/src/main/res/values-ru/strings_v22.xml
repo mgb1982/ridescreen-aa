@@ -26,8 +26,8 @@
     <string name="crash_contacts_full">До %1$d контактов</string>
     <string name="crash_no_contacts">Контактов пока нет</string>
     <string name="crash_test_title">Попробовать</string>
-    <string name="crash_simulate">Сигнал тревоги прозвучит и начнётся обратный отсчёт, в том числе на часах. Ничего не будет отправлено: в конце ты увидишь сообщение, которое было бы отправлено.</string>
-    <string name="crash_simulate_confirm">Симулировать аварию</string>
+    <string name="crash_simulate">Симулировать аварию</string>
+    <string name="crash_simulate_confirm">Сигнал тревоги прозвучит и начнётся обратный отсчёт, в том числе на часах. Ничего не будет отправлено: в конце ты увидишь сообщение, которое было бы отправлено.</string>
     <string name="crash_test_sms">Отправить тестовое SMS</string>
     <string name="crash_test_sms_confirm">Настоящее SMS с пометкой теста будет отправлено: %1$s</string>
     <string name="crash_disclaimer">Это не сертифицированное устройство безопасности: авария может быть пропущена, а тревога может быть ложной. Предупреди контакты, чтобы сообщение их не напугало. SMS оплачиваются по тарифу твоего оператора.</string>

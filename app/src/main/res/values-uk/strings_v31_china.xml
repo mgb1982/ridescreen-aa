@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="china_map_title">Карта Китаю (Tianditu)</string>
+    <string name="china_map_body">У материковому Китаї звичайна карта бідна на деталі. Вставте власний безкоштовний ключ Tianditu (tianditu.gov.cn, національний картографічний сервіс), і карта на панелі приладів і в телефоні використовуватиме його, поки ви в материковому Китаї. Поза ним або без ключа використовується звичайна карта.</string>
+    <string name="china_map_hint">Ключ Tianditu (32 символи)</string>
+    <string name="china_map_save">Зберегти ключ карти Китаю</string>
+    <string name="china_map_saved">Ключ збережено: використовується в материковому Китаї</string>
+    <string name="china_map_cleared">Ключ карти Китаю видалено</string>
+    <string name="china_map_bad_key">Це не ключ Tianditu: у ньому 32 літери й цифри</string>
+</resources>

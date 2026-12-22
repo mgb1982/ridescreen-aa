@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_packs_title">Імпортовані дизайни</string>
+    <string name="dash_packs_hint">Дизайни — це файли .rsdash. Відкрийте файл у WhatsApp, Telegram чи «Файлах» або імпортуйте його тут.</string>
+    <string name="dash_pack_import">Імпортувати…</string>
+    <string name="dash_pack_share">Поділитися</string>
+    <string name="dash_pack_delete">Видалити</string>
+    <string name="dash_pack_delete_confirm">Видалити «%1$s» з цього телефона?</string>
+    <string name="dash_pack_imported">«%1$s» імпортовано</string>
+    <string name="dash_pack_updated">«%1$s» оновлено</string>
+    <string name="dash_pack_failed">Цей файл не є дизайном RideScreen: %1$s</string>
+    <string name="dash_pack_unavailable">Доступно %1$s</string>
+    <string name="dash_pack_use_now">Використати зараз</string>
+    <string name="dash_pack_later">Пізніше</string>
+    <string name="dash_pack_title">Дизайн RideScreen</string>
+    <string name="dash_pack_open_label">Дизайн RideScreen</string>
+    <string name="dash_pack_share_text">Дизайн панелі «%1$s» для RideScreen AA. Відкрийте файл у застосунку, щоб імпортувати його.</string>
+    <string name="dash_pack_create">Створити…</string>
+    <string name="dash_pack_edit">Редагувати</string>
+    <string name="dash_editor_leave">Є незбережені зміни. Вийти з редактора?</string>
+    <string name="dash_editor_leave_yes">Вийти</string>
+    <string name="dash_style_prev">Попередній дизайн</string>
+    <string name="dash_style_next">Наступний дизайн</string>
+    <string name="dash_style_swipe_hint">проведіть, щоб змінити</string>
+    <string name="dash_sample_title">Приклади значень (лише для попереднього перегляду)</string>
+    <string name="dash_sample_speed">Швидкість: %1$s км/год</string>
+    <string name="dash_sample_rpm">Оберти: %1$s</string>
+    <string name="dash_sample_coolant">Охолоджувальна рідина: %1$s °C</string>
+    <string name="dash_sample_volt">Напруга: %1$s В</string>
+    <string name="wait_aa_title">Очікування Android Auto…</string>
+    <string name="wait_aa_hint">Відкрийте Android Auto на телефоні. Якщо він не запускається, зупиніть і під’єднайте знову.</string>
+</resources>

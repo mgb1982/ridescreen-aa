@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_dash_title">Дашборд</string>
+    <string name="home_dash_style">Стиль</string>
+    <string name="home_dash_sub_on">Показується %1$s на панелі</string>
+    <string name="home_dash_sub_ready">%1$s · готово до показу на панелі</string>
+    <string name="home_dash_sub_off">%1$s · під’єднайте мотоцикл, щоб показати</string>
+    <string name="home_dash_at_connect_on">Відкривати в дашборді під час під’єднання: увімк.</string>
+    <string name="home_dash_at_connect_off">Відкривати в дашборді під час під’єднання: вимк.</string>
+</resources>

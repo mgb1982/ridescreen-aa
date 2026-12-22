@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obd_adapter_repair">Android забув сполучення з адаптером OBD, і зв’язатися з ним не вдається. Увімкніть запалювання і, якщо все одно не вийде, сполучіть його знову в налаштуваннях Bluetooth телефона.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_bike">🔒 Заблокувати</string>
+    <string name="lock_confirm">Торкніться ще раз, щоб заблокувати</string>
+    <string name="lock_sending">Блокування…</string>
+    <string name="lock_no_answer">Телефон не відповідає. Перевірте мотоцикл.</string>
+</resources>

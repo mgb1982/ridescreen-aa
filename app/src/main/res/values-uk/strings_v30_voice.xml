@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_voice_switch">Голос у групі (тест)</string>
+    <string name="grp_voice_note">Торкніться, щоб говорити, і ще раз, щоб закінчити. Говорить один учасник за раз. Голос передається в зашифрованому вигляді й не зберігається. Користуйтеся, коли мотоцикл стоїть.</string>
+    <string name="grp_voice_talk">Говорити</string>
+    <string name="grp_voice_stop">Ви говорите · торкніться, щоб закінчити</string>
+    <string name="grp_voice_wait">Вмикання мікрофона…</string>
+    <string name="grp_voice_connecting">Під’єднання голосу…</string>
+    <string name="grp_voice_on">Мотоциклістів із увімкненим голосом: %1$d</string>
+    <string name="grp_voice_speaking">Говорить %1$s</string>
+    <string name="grp_voice_busy">Зараз говорить інший учасник</string>
+    <string name="grp_voice_mic">Немає дозволу на мікрофон</string>
+    <string name="grp_voice_failed">Не вдалося використати мікрофон</string>
+</resources>

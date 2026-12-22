@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trips_logging_off">Запис поїздок вимкнено: нові поїздки не зберігаються (і не враховуються для рекордів, трофеїв чи обслуговування).</string>
+    <string name="trips_logging_enable">Увімкнути</string>
+    <string name="trips_logging_enabled">Запис поїздок увімкнено: наступну поїздку буде збережено</string>
+    <string name="conn_detail_need_nearby">Дозвольте «Пристрої поблизу»: Android Auto потрібен цей дозвіл, щоб запуститися на панелі</string>
+    <string name="conn_detail_need_bt_on">Увімкніть Bluetooth: він потрібен Android Auto, щоб запуститися на панелі</string>
+    <string name="conn_detail_wifi_off">Wi‑Fi телефона вимкнено: увімкніть його, щоб під’єднатися</string>
+    <string name="conn_detail_bike_wifi_not_found">Не вдається знайти Wi‑Fi мотоцикла: увімкніть мотоцикл і відкрийте на панелі інтерфейс дзеркалення екрана (екран 3 на 125X), потім торкніться «Під’єднати»</string>
+    <string name="wifi_picker_hint">Якщо Android запитає, чи під’єднатися до %1$s, торкніться «Під’єднати»: це Wi‑Fi вашого мотоцикла</string>
+    <string name="wifi_off_title">Увімкніть Wi‑Fi</string>
+    <string name="wifi_off_message">RideScreen AA під’єднується до мотоцикла через Wi‑Fi, а Wi‑Fi телефона вимкнено. Увімкніть його (під’єднуватися до жодної мережі не потрібно), і під’єднання продовжиться само.</string>
+    <string name="wifi_off_turn_on">Увімкнути Wi‑Fi</string>
+    <string name="fuel_title">Заправки поблизу</string>
+    <string name="fuel_pill">⛽ Заправки поблизу (ціна 95)</string>
+    <string name="fuel_sort_price">Найдешевші</string>
+    <string name="fuel_sort_distance">Найближчі</string>
+    <string name="fuel_locating">Визначаємо, де ви…</string>
+    <string name="fuel_loading">Завантаження цін…</string>
+    <string name="fuel_no_location">Місцезнаходження поки невідоме: дозвольте RideScreen AA доступ до геолокації й увімкніть GPS.</string>
+    <string name="fuel_offline">Не вдалося отримати ціни. Перевірте з’єднання та спробуйте ще раз.</string>
+    <string name="fuel_only_spain">Поки що ціни на пальне доступні лише в Іспанії.</string>
+    <string name="fuel_none">Немає заправок із бензином 95 у радіусі %1$d км.</string>
+    <string name="fuel_subtitle">Бензин 95 · у радіусі %1$d км · ціни Міністерства станом на %2$s · торкніться, щоб їхати</string>
+    <string name="fuel_cheapest">найдешевша</string>
+    <string name="help_pill">❓ Довідка</string>
+    <string name="help_title">Довідка</string>
+    <string name="help_guide">📖 Посібник зі встановлення</string>
+    <string name="help_share_logs">📤 Поділитися журналами</string>
+    <string name="help_whats_new">✨ Що нового</string>
+    <string name="help_report">🐞 Повідомити про проблему</string>
+    <string name="park_photo_button">📸 Паркування з фото</string>
+    <string name="park_photo_no_camera">Немає застосунку камери</string>
+    <string name="park_photo_saved">Місце паркування збережено з фото</string>
+    <string name="parked_options_title">Ваш мотоцикл</string>
+    <string name="parked_walk">🚶 Пішки туди</string>
+    <string name="parked_view_photo">📷 Переглянути фото</string>
+    <string name="parked_add_photo">📸 Додати фото</string>
+    <string name="parked_retake_photo">📸 Зробити фото ще раз</string>
+    <string name="parked_delete">🗑️ Забути це місце</string>
+    <string name="whats_new_title_25">Що нового у v2.5</string>
+    <string name="whats_new_title">Що нового у v2.6.1</string>
+    <string name="whats_new_body">🪟 Дизайни з вікном Android Auto: дизайн .rsdash може зарезервувати прямокутник, де відображається Android Auto, а ваші дані — навколо нього. У редакторі це шар «Android Auto».
+
+🎵 Перебої з музикою за режиму економії панелі: Android Auto більше не перезапускається, коли він просто мовчить. (у тестуванні)
+
+🧠 Пам’ять: застосунок звільняє кеші зображень, коли цього просить система. (у тестуванні)
+
+🩹 Виправлено збій, коли сповіщення про оновлення чи точку доступу з’являлося на екрані, якого вже не було.
+
+⏳ Екран очікування: «Очікування Android Auto… N с» з підказкою через 30 с.</string>
+    <string name="whats_new_ok">Зрозуміло</string>
+    <string name="whats_new_body_25">📊 Ваша панель на ваш смак: 9 нових дизайнів, акцентний колір, власне фото на тлі та розділений екран Android Auto + дані.\n\n⏱️ Секундомір 0–60 і 0–100 км/год зі зворотним відліком на панелі.\n\n🏍️ Поїздка записується, навіть коли телефон у кишені. Нахил, перевантаження G і пульс у дашбордах і відео, а також новий стиль відео HUD.\n\n⌚ Блокуйте мотоцикл із годинника й оновлюйте застосунок для годинника з телефона.\n\n🔌 OBD: пробіг мотоцикла й дросель, перемасштабований до 100 %.\n\n🏠 Нові меню: Головна, Поїздки, Мотоцикл і Налаштування (Довідка тепер у Налаштуваннях).\n\n☕ RideScreen AA безкоштовний, без реклами, і його робить одна людина з вашою допомогою. Якщо він їздить із вами, можете підтримати його нижче.</string>
+    <string name="park_photo_need_camera">Дозвольте доступ до камери, щоб зробити фото місця паркування</string>
+    <string name="fit_open">🎯 Підігнати екран під панель (наживо)</string>
+    <string name="fit_open_hint">Стрілки на телефоні, результат наживо на мотоциклі. Спершу під’єднайтеся, щоб побачити його на панелі.</string>
+    <string name="fit_title">Підгонка під панель</string>
+    <string name="fit_status_live">● Наживо: дивіться на панель мотоцикла</string>
+    <string name="fit_status_offline">Немає з’єднання: можна налаштовувати, але щоб побачити результат наживо, під’єднайтеся до мотоцикла.</string>
+    <string name="fit_how">На панелі з’явиться жовта рамка: у ній малюється Android Auto. Пересувайте кожен край стрілками, доки жовта лінія не опиниться точно на видимому краї екрана з усіх чотирьох боків. Утримуйте стрілку, щоб рухати швидше.</string>
+    <string name="fit_margins_now">Зверху %1$d · знизу %2$d · зліва %3$d · справа %4$d px\nОбласть Android Auto: %5$d × %6$d</string>
+    <string name="fit_step_fine">Точно (2 px)</string>
+    <string name="fit_step_coarse">Швидко (10 px)</string>
+    <string name="fit_mode_title">Як заповнити рамку</string>
+    <string name="fit_mode_fill">Заповнити</string>
+    <string name="fit_mode_fit">Ціле зображення</string>
+    <string name="fit_mode_stretch">Розтягнути</string>
+    <string name="fit_mode_hint">Заповнити: без чорних смуг, може трохи обрізати. Ціле зображення: нічого не обрізається, є чорні смуги. Розтягнути: заповнює все, трохи спотворюючи. Змінюється наживо.</string>
+    <string name="fit_shape_title">Форма панелі для Android Auto</string>
+    <string name="fit_shape_manual">Вручну: %1$d × %2$d. Android Auto розмістить екран під цю форму.</string>
+    <string name="fit_shape_off">Вимкнено: Android Auto використовує стандартну форму.</string>
+    <string name="fit_shape_auto_is">Автоматично: %1$d × %2$d (за даними вашого мотоцикла).</string>
+    <string name="fit_shape_auto_unknown">Автоматично: поки невідомо (під’єднайтеся один раз).</string>
+    <string name="fit_shape_from_frame">= жовта рамка</string>
+    <string name="fit_shape_save">Зберегти розмір</string>
+    <string name="fit_shape_auto">Автоматично</string>
+    <string name="fit_shape_hint">Якщо після підгонки карта виглядає обрізаною чи сплющеною, торкніться «= жовта рамка», щоб Android Auto малювався точно під цей розмір. Підходить і для вертикальних панелей. Для цього Android Auto потрібно перезапустити.</string>
+    <string name="fit_shape_invalid">Введіть ширину й висоту (від 16)</string>
+    <string name="fit_shape_reconnect">Нова форма застосується після перезапуску Android Auto. Перезапустити зараз? Панель стане чорною на кілька секунд.</string>
+    <string name="fit_shape_reconnect_now">Перезапустити зараз</string>
+    <string name="fit_shape_reconnect_later">Пізніше</string>
+    <string name="fit_shape_saved_next">Збережено: застосується під час наступного під’єднання</string>
+    <string name="fit_undo">Скасувати</string>
+    <string name="fit_reset">Типові значення мотоцикла</string>
+    <string name="fit_done">Готово</string>
+    <string name="fit_more_options">Роздільна здатність, орієнтація та старі сторінки полів: знову в Налаштування → Екран &amp; відображення ←</string>
+    <string name="bt_trigger_channel">Мотоцикл виявлено</string>
+    <string name="bt_trigger_title">%1$s увімкнено</string>
+    <string name="bt_trigger_text">Торкніться, щоб під’єднатися до панелі</string>
+    <string name="mic_perm_title">Мікрофон для голосових команд</string>
+    <string name="mic_perm_message">Щоб користуватися «Окей, Google», кнопкою голосу на інтеркомі чи годинником під час під’єднання, RideScreen AA потрібен мікрофон.\n\nВиберіть «Під час використання застосунку». За варіантів «Лише цього разу» чи «Запитувати щоразу» голос може перестати працювати посеред поїздки.</string>
+    <string name="mic_perm_allow">Дозволити</string>
+    <string name="mic_perm_settings">Відкрити налаштування</string>
+    <string name="mic_perm_not_now">Не зараз</string>
+</resources>

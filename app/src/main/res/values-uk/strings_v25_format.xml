@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="crash_alert_info"><item quantity="one">Якщо ви не відповісте, SMS із вашим місцезнаходженням буде надіслано %1$d контакту.</item>
+        <item quantity="few">Якщо ви не відповісте, SMS із вашим місцезнаходженням буде надіслано %1$d контактам.</item>
+        <item quantity="many">Якщо ви не відповісте, SMS із вашим місцезнаходженням буде надіслано %1$d контактам.</item>
+        <item quantity="other">Якщо ви не відповісте, SMS із вашим місцезнаходженням буде надіслано %1$d контакту.</item></plurals>
+    <plurals name="crash_sim_done"><item quantity="one">Симуляція: надіслано було б %1$d контакту. Нічого не надіслано.</item>
+        <item quantity="few">Симуляція: надіслано було б %1$d контактам. Нічого не надіслано.</item>
+        <item quantity="many">Симуляція: надіслано було б %1$d контактам. Нічого не надіслано.</item>
+        <item quantity="other">Симуляція: надіслано було б %1$d контакту. Нічого не надіслано.</item></plurals>
+    <plurals name="tv_found"><item quantity="one">%1$d кліп · %2$d хв %3$d с</item>
+        <item quantity="few">%1$d кліпи · %2$d хв %3$d с</item>
+        <item quantity="many">%1$d кліпів · %2$d хв %3$d с</item>
+        <item quantity="other">%1$d кліпу · %2$d хв %3$d с</item></plurals>
+    <plurals name="tv_button_clips"><item quantity="one">🎬 Відео · %1$d кліп</item>
+        <item quantity="few">🎬 Відео · %1$d кліпи</item>
+        <item quantity="many">🎬 Відео · %1$d кліпів</item>
+        <item quantity="other">🎬 Відео · %1$d кліпу</item></plurals>
+    <plurals name="fmt_backup_saved"><item quantity="one">Резервну копію збережено: %1$d файл, %2$s МБ</item>
+        <item quantity="few">Резервну копію збережено: %1$d файли, %2$s МБ</item>
+        <item quantity="many">Резервну копію збережено: %1$d файлів, %2$s МБ</item>
+        <item quantity="other">Резервну копію збережено: %1$d файлу, %2$s МБ</item></plurals>
+    <plurals name="fmt_backup_skipped"><item quantity="one">(%1$d файл офлайн-карти понад 100 МБ не включено)</item>
+        <item quantity="few">(%1$d файли офлайн-карт понад 100 МБ не включено)</item>
+        <item quantity="many">(%1$d файлів офлайн-карт понад 100 МБ не включено)</item>
+        <item quantity="other">(%1$d файлу офлайн-карт понад 100 МБ не включено)</item></plurals>
+    <string name="fmt_gps_off">GPS вимкнено</string>
+    <string name="fmt_gps_acquiring">Пошук GPS…</string>
+    <string name="fmt_gps_fix">Сигнал GPS</string>
+    <string name="fmt_gps_fix_accuracy">Сигнал GPS ±%1$d м</string>
+    <string name="fmt_gps_turn_on">Увімкніть GPS/геолокацію, щоб записувати</string>
+    <string name="fmt_gps_start_failed">Не вдалося запустити GPS</string>
+    <string name="fmt_location_required">Для HUD поїздки потрібен дозвіл на доступ до геолокації</string>
+    <string name="fmt_trip_not_found">Поїздку не знайдено</string>
+    <string name="fmt_avg_max">сер. %1$s · макс. %2$s</string>
+    <string name="fmt_discard_title">Відкинути цю поїздку?</string>
+    <string name="fmt_discard_message">Усе записане досі буде втрачено. Цю дію не можна скасувати.</string>
+    <string name="fmt_discard_confirm">Відкинути</string>
+    <string name="fmt_yir_miles">проїхано миль</string>
+    <string name="fmt_yir_longest_short_mi">миль, найдовша поїздка</string>
+</resources>

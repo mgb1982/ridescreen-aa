@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obd_odo_ask_msg">Блок керування двигуном показує %1$s. Використати це як пробіг мотоцикла?</string>
+    <string name="obd_odo_yes">Так, використати</string>
+    <string name="obd_odo_no">Ні</string>
+    <string name="obd_odo_warn_msg">Пробіг у блоці керування змінився з %1$s на %2$s. Це виглядає дивно, тому значення не застосовано. Використати нове значення?</string>
+    <string name="obd_odo_accept">Використати нове значення</string>
+    <string name="obd_odo_dismiss">Ігнорувати</string>
+    <string name="obd_odo_last">Останнє зчитування з блока керування: %1$s (%2$s)</string>
+    <string name="obd_odo_take">Взяти пробіг із блока керування</string>
+    <string name="obd_odo_ask_cmp">Блок керування показує %1$s, а в застосунку %2$s. Використати значення блока як пробіг мотоцикла?</string>
+    <string name="obd_odo_take_confirm">Блок керування показує %1$s, це менше, ніж %2$s у застосунку. Замінити пробіг у застосунку значенням блока?</string>
+</resources>

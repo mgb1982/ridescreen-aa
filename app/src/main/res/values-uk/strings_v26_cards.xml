@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_maint_overdue">%1$s: прострочено</string>
+    <string name="cd_maint_km_left">%1$s: залишилось %2$s</string>
+    <plurals name="cd_maint_days_left"><item quantity="one">%1$s: залишився %2$d день</item>
+        <item quantity="few">%1$s: залишилось %2$d дні</item>
+        <item quantity="many">%1$s: залишилось %2$d днів</item>
+        <item quantity="other">%1$s: залишилось %2$d дня</item></plurals>
+    <string name="cd_record_top_speed">Новий рекорд: максимальна швидкість %1$s</string>
+    <string name="cd_record_longest">Новий рекорд: найдовша поїздка %1$s</string>
+    <string name="cd_record_best_day">Новий рекорд: найбільше за день %1$s</string>
+    <string name="cd_battery_channel">Акумулятор мотоцикла</string>
+    <string name="cd_battery_title">Низький заряд акумулятора мотоцикла</string>
+    <string name="cd_battery_low">Акумулятор мотоцикла розряджений: %1$s В. За кілька днів мотоцикл може не завестися. Краще його зарядити.</string>
+</resources>

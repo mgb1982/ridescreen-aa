@@ -38,6 +38,6 @@ object Units {
     }
     fun speed(kmh: Double, imp: Boolean = imperial): Int = if (imp) Math.round(kmh * 0.621371).toInt() else kmh.toInt()
 
-    fun km(lang: String = Locale.getDefault().language): String = if (lang == "ru") "км" else "km"
-    fun min(lang: String = Locale.getDefault().language): String = when (lang) { "ru" -> "мин"; "el" -> "λεπ."; else -> "min" }
+    fun km(lang: String = Locale.getDefault().language): String = if (lang == "ru" || lang == "uk") "км" else "km"
+    fun min(lang: String = Locale.getDefault().language): String = when (lang) { "ru" -> "мин"; "uk" -> "хв"; "el" -> "λεπ."; else -> "min" }
 }

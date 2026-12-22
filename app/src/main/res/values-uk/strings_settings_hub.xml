@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_hub_title">Налаштування</string>
+    <string name="settings_sec_connection">Під’єднання</string>
+    <string name="settings_sec_connection_sub">Автопід’єднання, очікування мотоцикла, звук, майстер налаштування</string>
+    <string name="settings_sec_display">Екран панелі приладів</string>
+    <string name="settings_sec_display_sub">Підгонка екрана під панель, денна/нічна тема, режим живлення</string>
+    <string name="settings_sec_dashboard">Дизайн панелі</string>
+    <string name="settings_sec_dashboard_sub">Стиль, тло, поля, порядок карток, колір, масштаб</string>
+    <string name="settings_sec_handlebar">Кермо та керування</string>
+    <string name="settings_sec_handlebar_sub">Кнопки, затримки натискання, гучність за швидкістю</string>
+    <string name="settings_sec_route">У дорозі</string>
+    <string name="settings_sec_route_sub">Журнал поїздок, паркування, попередження про дощ, вібрація на поворотах</string>
+    <string name="settings_sec_watch">Годинник (Wear OS)</string>
+    <string name="settings_sec_watch_sub">Посібник із годинника</string>
+    <string name="settings_sec_privacy">Конфіденційність і копії</string>
+    <string name="settings_sec_privacy_sub">Анонімні звіти, журнали, експорт, повна копія</string>
+    <string name="settings_sec_advanced">Додатково</string>
+    <string name="settings_sec_advanced_sub">Успадковано від OpenCfMoto: профіль мотоцикла, роздільність, Wi‑Fi, лабораторія годинника</string>
+    <string name="settings_adv_notice">Налаштування, успадковані від OpenCfMoto: зазвичай їх не потрібно чіпати.</string>
+    <string name="settings_reset_defaults">Повернути типові значення</string>
+    <string name="settings_reset_confirm">Відновити типові значення лише для цього блока?</string>
+    <string name="settings_reset_done">Типові значення відновлено</string>
+    <string name="settings_initial_assistant">Майстер налаштування</string>
+    <string name="settings_watch_desc">Встановіть і користуйтеся RideScreen на годиннику Wear OS. Посібник пояснює кожен крок.</string>
+    <string name="settings_diag_title">Діагностика</string>
+    <string name="dvr_probe_entry">Перевірка камери мотоцикла (тест)</string>
+    <string name="backup_full_desc">Повна копія: усі налаштування, поїздки, місця й мотоцикли цього телефона в одному .zip — зберігайте її в таємниці, у ній є коди Wi‑Fi та ключа.</string>
+    <string name="backup_full_save">Зберегти повну копію</string>
+    <string name="backup_full_restore">Відновити копію</string>
+    <string name="backup_restore_title">Відновити повну копію?</string>
+    <string name="backup_restore_message">Копія від %1$s (RideScreen AA %2$s).\n\nНалаштування, поїздки, місця й мотоцикли на цьому телефоні буде замінено даними з копії. Після цього застосунок перезапуститься.</string>
+    <string name="backup_restore_confirm">Відновити</string>
+</resources>

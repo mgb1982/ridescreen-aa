@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_ends_trip">Блокування завершує поїздку</string>
+    <string name="lock_ends_trip_desc">Коли ви блокуєте мотоцикл із застосунку, зберігається місце паркування й проєкція зупиняється. Ніколи — під час руху (понад 5 км/год) або з працюючим двигуном.</string>
+    <string name="pke_fail_moving">Не заблоковано: мотоцикл рухається.</string>
+    <string name="pke_fail_moving_any">Не виконано: мотоцикл рухається.</string>
+</resources>

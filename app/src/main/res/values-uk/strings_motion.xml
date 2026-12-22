@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="motion_calib_title">Калібрування нахилу</string>
+    <string name="motion_calib_sub_off">Не відкалібровано: нахил не записується</string>
+    <string name="motion_calib_sub_on">Відкалібровано о %1$s</string>
+    <string name="motion_calib_msg">Закріпіть телефон у тримачі, мотоцикл має стояти рівно й нерухомо, потім торкніться «Калібрувати». Не рухайтеся 2 секунди. Нахил і перевантаження записуються, лише якщо телефон відкалібровано в тримачі; калібрування закінчується разом із поїздкою.</string>
+    <string name="motion_calib_go">Калібрувати</string>
+    <string name="motion_calib_clear">Скинути калібрування</string>
+    <string name="motion_calib_running">Вимірювання… не рухайте мотоцикл</string>
+    <string name="motion_calib_ok">Відкалібровано. Нахил і перевантаження буде записано в поїздку.</string>
+    <string name="motion_calib_moving">Мотоцикл рухається. Зупиніться й спробуйте ще раз.</string>
+    <string name="motion_calib_notstill">Телефон зрушив. Тримайте мотоцикл нерухомо й спробуйте ще раз.</string>
+    <string name="motion_calib_nosensor">У цьому телефоні немає гіроскопа чи акселерометра.</string>
+    <string name="tvl_lean">НАХИЛ</string>
+    <string name="tvl_pulse">ПУЛЬС</string>
+</resources>

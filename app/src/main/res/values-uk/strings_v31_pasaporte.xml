@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pp_channel">Гірські перевали</string>
+    <string name="pp_stamped_title">⛰️ Новий перевал відмічено!</string>
+    <string name="pp_title">Паспорт перевалів</string>
+    <string name="pp_sub">Гірські перевали, які ви проїхали</string>
+    <string name="pp_header">%1$d з %2$s перевалів</string>
+    <string name="pp_highest">Найвищий: %1$s · %2$s</string>
+    <string name="pp_crossings">Усього проїздів: %1$d</string>
+    <string name="pp_scan">Перевіряємо попередні поїздки… %1$d з %2$d</string>
+    <string name="pp_empty">Перевалів поки немає. Проїдьте гірським перевалом, і його буде відмічено тут.</string>
+    <string name="pp_stamped_on">Відмічено %1$s</string>
+    <string name="pp_sort">Сортування: %1$s</string>
+    <string name="pp_sort_date">Нові</string>
+    <string name="pp_sort_elev">Найвищі</string>
+    <string name="pp_sort_name">А–Я</string>
+    <string name="pp_credit">Дані про перевали © учасники OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">Не вдалося прочитати каталог перевалів.</string>
+</resources>

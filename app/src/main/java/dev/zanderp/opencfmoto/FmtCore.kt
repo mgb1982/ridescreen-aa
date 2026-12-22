@@ -22,7 +22,7 @@ internal object FmtCore {
     fun grouped(n: Long, locale: Locale): String = String.format(locale, "%,d", n)
 
     fun distanceUnit(imperial: Boolean, lang: String): String = when {
-        imperial -> if (lang == "ru") "миль" else "mi"
+        imperial -> if (lang == "ru" || lang == "uk") "миль" else "mi"
         else -> Units.km(lang)
     }
 

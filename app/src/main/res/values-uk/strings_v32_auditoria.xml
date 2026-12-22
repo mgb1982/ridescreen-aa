@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_fine_button">Я в порядку: повідомити</string>
+    <string name="crash_sms_fine">✅ RideScreen AA: %1$s повідомляє, що все гаразд. Не турбуйтеся через попереднє сповіщення (%2$s).</string>
+    <string name="crash_sms_age">позиція %1$d хв тому</string>
+    <string name="live_stop_pending">Немає зв’язку: ваша позиція буде видалена з посилання, щойно з’явиться інтернет</string>
+    <string name="live_end_pending">Завершиться, коли з’явиться інтернет</string>
+    <string name="live_need_location">Дозвольте геолокацію, щоб ділитися поїздкою в реальному часі</string>
+    <string name="backup_restoring">Відновлення копії…</string>
+</resources>

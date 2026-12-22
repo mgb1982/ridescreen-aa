@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_button">❤ Підтримати проєкт</string>
+    <string name="support_title">Підтримати RideScreen AA</string>
+    <string name="support_title_play">Пригостіть мене…</string>
+    <string name="support_body">RideScreen AA безкоштовний і без реклами. Якщо він робить ваші поїздки приємнішими, можете пригостити мене кавою й допомогти покрити витрати, наприклад на обліковий запис розробника Google Play. Дякую!</string>
+    <string name="support_kofi">Пригостити кавою (Ko-fi)</string>
+    <string name="support_original">Підтримати автора OpenCfMoto</string>
+    <string name="support_later">Не зараз</string>
+    <string name="support_coffee">☕ Кава</string>
+    <string name="support_sandwich">🥪 Бутерброд</string>
+    <string name="support_tank">⛽ Повний бак</string>
+    <string name="support_thanks">Щиро дякую! 🙌</string>
+    <string name="support_unavailable">Пожертви зараз недоступні. Спробуйте пізніше.</string>
+    <string name="settings_support">Підтримати RideScreen AA</string>
+    <string name="settings_support_sub">Безкоштовний, без реклами й з відкритим кодом. Чашка кави допомагає йому розвиватися.</string>
+</resources>

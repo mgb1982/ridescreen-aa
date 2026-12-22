@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dc_good_morning">Доброго ранку</string>
+    <string name="dc_good_afternoon">Добрий день</string>
+    <string name="dc_good_evening">Добрий вечір</string>
+    <string name="dc_streak_days">днів поспіль</string>
+    <string name="dc_rain_soon">Імовірний дощ: %1$d%% найближчими годинами</string>
+    <string name="dc_wx_clear">ясно</string>
+    <string name="dc_wx_cloudy">хмарно</string>
+    <string name="dc_wx_fog">туман</string>
+    <string name="dc_wx_rain">дощ</string>
+    <string name="dc_wx_snow">сніг</string>
+    <string name="dc_wx_storm">гроза</string>
+    <string name="dc_bye_title">До зустрічі · підсумок за сьогодні</string>
+    <string name="dc_km_today">км сьогодні</string>
+    <string name="dc_min">хв</string>
+    <string name="dc_kmh_avg">км/год, середня</string>
+    <string name="dc_kmh_max">км/год, макс.</string>
+    <string name="dc_parked_photo">Припарковано · фото збережено</string>
+    <string name="dc_parked">Припарковано</string>
+    <string name="dc_rain_tomorrow">Завтра о 8:00: %1$d%% імовірності дощу · візьміть дощовий одяг</string>
+    <string name="pke_unlock_scan_code_too">Також PKE-код (…%1$s).</string>
+</resources>

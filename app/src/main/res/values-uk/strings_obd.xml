@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obd_entry">🔌 Зчитувач OBD (тест)</string>
+    <string name="obd_title">Зчитувач OBD (тест)</string>
+    <string name="obd_no_adapter">Сполученого адаптера OBD не знайдено.\n\nСпершу сполучіть ELM327 в Android → Bluetooth (PIN зазвичай 1234 або 0000) і закрийте інші застосунки OBD (Torque). Сполучено зараз: %1$s</string>
+    <string name="obd_pick_other">Вибрати зі списку сполучених</string>
+    <string name="obd_pick_title">Який із них адаптер OBD?</string>
+    <string name="obd_intro">Зчитує блок керування двигуном через %1$s: які дані він надає, їхні поточні значення, збережені коди несправностей і 20 с обертів, швидкості, температури та дроселя наживо.\n\nЛише читання: він ніколи не стирає коди й нічого не надсилає на мотоцикл. Запалювання ввімкнено (краще із запущеним двигуном), Torque закрито.</string>
+    <string name="obd_start">Почати</string>
+    <string name="obd_connecting">Під’єднання до адаптера…</string>
+    <string name="obd_fail_link">Не вдалося під’єднатися до адаптера. Чи його сполучено, чи є живлення (запалювання ввімкнено) і чи не використовує його інший застосунок?</string>
+    <string name="obd_fail_ecu">Адаптер відповів, а блок керування двигуном — ні. Ввімкніть запалювання (або заведіть двигун) і спробуйте ще раз.</string>
+    <string name="obd_share_hint">Усе записано також у журнал: ❓ Довідка → Поділитися журналами.</string>
+    <string name="obd_live_on">Використовувати цей адаптер під час проєкції</string>
+    <string name="obd_live_off">Більше не використовувати під час проєкції</string>
+    <string name="obd_live_enabled">Читання %1$s під час проєкції: роботу двигуна тепер визначають за реальними обертами.</string>
+    <string name="obd_live_disabled">Безперервне читання вимкнено.</string>
+</resources>
