@@ -303,6 +303,39 @@ SEED = {
     "roma": {
         "es": "Roma desde el Celio, con el Foro, el Palatino, el Vittoriano y San Pedro en su sitio: los arcos del Coliseo se encienden uno a uno con las revoluciones y el tráfico pasa por delante con la velocidad. En la zona roja, fuegos artificiales de noche y humo tricolor de día.",
         "platforms": ["android", "ios"]},
+    "nueva-york": {
+        "es": "Nueva York desde Brooklyn, con el puente, Manhattan y la Estatua de la Libertad en su sitio: las bombillas de los cables del puente se encienden con las revoluciones, y los ferris y el tráfico alargan su estela con la velocidad. En la zona roja, un helicóptero con su foco de noche y una lluvia de confeti de día.",
+        "platforms": ["android", "ios"]},
+    "londres": {
+        "es": "Londres sobre el Támesis, con el Big Ben, el Parlamento y el puente de Westminster en su sitio: las 32 cabinas del London Eye se encienden una a una con las revoluciones y el tráfico cruza el puente con la velocidad. En la zona roja, fuegos de Nochevieja, y de día aviones con humo rojo, blanco y azul.",
+        "platforms": ["android", "ios"]},
+    "tokio": {
+        "es": "Tokio en un cruce, con la Torre de Tokio y el monte Fuji al fondo: 28 letreros de neón se encienden uno a uno con las revoluciones y el tráfico crece con la velocidad. En la zona roja, un gato de la suerte gigante, con monedas de noche y pétalos de cerezo de día.",
+        "platforms": ["android", "ios"]},
+    "berlin": {
+        "es": "Berlín a pie de calle, junto al Muro y con la torre de la televisión al fondo: el Muro se va pintando, mural a mural, con las revoluciones, y el tráfico crece con la velocidad. En la zona roja, la torre se vuelve bola de discoteca, y de día vuelan 99 globos rojos.",
+        "platforms": ["android", "ios"]},
+    "madrid": {
+        "es": "La Puerta del Sol, con Alcalá, Metrópolis y Cibeles en su sitio: la aguja del reloj gira con las revoluciones y las doce uvas se encienden una a una, mientras el tráfico de Alcalá crece con la velocidad. En la zona roja, la última campanada, con el oso y sus siete estrellas.",
+        "platforms": ["android", "ios"]},
+    "lisboa": {
+        "es": "Lisboa al atardecer, con el castillo de San Jorge, el Tajo y el puente 25 de Abril en su sitio: las casas de la Mouraria se encienden cuesta arriba con las revoluciones, y la calle del tranvía 28 se llena de luz con la velocidad. En la zona roja, sardinas pintadas vuelan sobre la ciudad.",
+        "platforms": ["android", "ios"]},
+    "atenas": {
+        "es": "Atenas a la hora azul, con la Acrópolis, el Licabeto y el teatro de Herodes Ático en su sitio: las columnas del Partenón se encienden una a una con las revoluciones y el tráfico crece con la velocidad. En la zona roja, la lechuza de Atenea, de estrellas de noche y en vuelo de día.",
+        "platforms": ["android", "ios"]},
+    "moscu": {
+        "es": "Moscú nevado, con el Kremlin y el río helado en su sitio: San Basilio se va coloreando, cúpula a cúpula, con las revoluciones, y el tráfico del puente crece con la velocidad. En la zona roja, el pájaro de fuego.",
+        "platforms": ["android", "ios"]},
+    "shanghai": {
+        "es": "Shanghái mirando río abajo por el Huangpu, con el Bund y los rascacielos de Pudong en su sitio: las cuatro torres se encienden por relevos con las revoluciones, y los barcos y el tráfico alargan su estela con la velocidad. En la zona roja, un dragón de drones de noche y una cometa de dragón de día.",
+        "platforms": ["android", "ios"]},
+    "bangkok": {
+        "es": "Bangkok desde el Chao Phraya, con Wat Arun, Wat Pho y el Monte Dorado en su sitio: el templo se enciende terraza a terraza con las revoluciones y los barcos alargan su estela con la velocidad. En la zona roja, cientos de farolillos de noche y la barcaza real de día.",
+        "platforms": ["android", "ios"]},
+    "kuala-lumpur": {
+        "es": "Kuala Lumpur, con las Petronas, la KL Tower y la Merdeka 118 en su sitio: una torre gemela sube planta a planta con las revoluciones y la otra con la velocidad. En la zona roja, tormenta de rayos de noche, y arcoíris y cálaos de día.",
+        "platforms": ["android", "ios"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 
