@@ -1,0 +1,260 @@
+{
+  "groups": [
+    {
+      "id": "gauges",
+      "name": {
+        "es": "Cuadros y relojes",
+        "ca": "Quadres i rellotges",
+        "en": "Dials and gauges",
+        "it": "Quadranti e strumenti",
+        "el": "Καντράν και όργανα",
+        "ru": "Приборы и циферблаты",
+        "de": "Instrumente und Uhren",
+        "fr": "Compteurs et cadrans",
+        "pt": "Mostradores e relógios",
+        "th": "มาตรวัดและหน้าปัด"
+      },
+      "packs": [
+        "original",
+        "zt-alternativa",
+        "carbono-gt",
+        "cronografo",
+        "berlinetta",
+        "superbike-90",
+        "rally-raid",
+        "tourbillon",
+        "linea",
+        "cinta",
+        "lupa",
+        "fluorescente",
+        "digital-88-v11",
+        "digital-88-v10",
+        "neon-garage",
+        "neon-garage-obd",
+        "rider-garage-reference",
+        "azulgrana",
+        "azulgrana-mapa",
+        "pulso"
+      ]
+    },
+    {
+      "id": "cities",
+      "name": {
+        "es": "Ciudades",
+        "ca": "Ciutats",
+        "en": "Cities",
+        "it": "Città",
+        "el": "Πόλεις",
+        "ru": "Города",
+        "de": "Städte",
+        "fr": "Villes",
+        "pt": "Cidades",
+        "th": "เมืองต่าง ๆ"
+      },
+      "packs": [
+        "nueva-york",
+        "tokio",
+        "londres",
+        "paris",
+        "barcelona",
+        "berlin",
+        "roma",
+        "madrid",
+        "moscu",
+        "lisboa",
+        "atenas",
+        "shanghai",
+        "bangkok",
+        "kuala-lumpur"
+      ]
+    },
+    {
+      "id": "cockpits",
+      "name": {
+        "es": "Cabinas y espacio",
+        "ca": "Cabines i espai",
+        "en": "Cockpits and space",
+        "it": "Cockpit e spazio",
+        "el": "Πιλοτήρια και διάστημα",
+        "ru": "Кабины и космос",
+        "de": "Cockpits und Weltraum",
+        "fr": "Cockpits et espace",
+        "pt": "Cockpits e espaço",
+        "th": "ห้องนักบินและอวกาศ"
+      },
+      "packs": [
+        "caza-1940",
+        "cabina",
+        "visor",
+        "cosmonauta",
+        "carguero",
+        "caza-mfd",
+        "hornetverde",
+        "refugio",
+        "orbita",
+        "eclipse",
+        "constelacion"
+      ]
+    },
+    {
+      "id": "neon-games",
+      "name": {
+        "es": "Neón y videojuegos",
+        "ca": "Neó i videojocs",
+        "en": "Neon and video games",
+        "it": "Neon e videogiochi",
+        "el": "Νέον και βιντεοπαιχνίδια",
+        "ru": "Неон и видеоигры",
+        "de": "Neon und Videospiele",
+        "fr": "Néon et jeux vidéo",
+        "pt": "Néon e videojogos",
+        "th": "นีออนและวิดีโอเกม"
+      },
+      "packs": [
+        "vice-neon",
+        "distrito-neon",
+        "arcade",
+        "costa-sunset",
+        "costa-sunset-mapa",
+        "mundo-bloques",
+        "neon",
+        "ciudad",
+        "moto-basic-64",
+        "nixie",
+        "vhs",
+        "holo",
+        "termo"
+      ]
+    },
+    {
+      "id": "nature",
+      "name": {
+        "es": "Naturaleza y animales",
+        "ca": "Natura i animals",
+        "en": "Nature and animals",
+        "it": "Natura e animali",
+        "el": "Φύση και ζώα",
+        "ru": "Природа и животные",
+        "de": "Natur und Tiere",
+        "fr": "Nature et animaux",
+        "pt": "Natureza e animais",
+        "th": "ธรรมชาติและสัตว์"
+      },
+      "packs": [
+        "dragon",
+        "lobo",
+        "volcan",
+        "sakura",
+        "abisal",
+        "estanque",
+        "faro",
+        "magma"
+      ]
+    },
+    {
+      "id": "art",
+      "name": {
+        "es": "Arte y carteles",
+        "ca": "Art i cartells",
+        "en": "Art and posters",
+        "it": "Arte e poster",
+        "el": "Τέχνη και αφίσες",
+        "ru": "Искусство и плакаты",
+        "de": "Kunst und Plakate",
+        "fr": "Art et affiches",
+        "pt": "Arte e cartazes",
+        "th": "ศิลปะและโปสเตอร์"
+      },
+      "packs": [
+        "ola",
+        "kintsugi",
+        "vitral",
+        "comic",
+        "cartel",
+        "tinta",
+        "papel",
+        "riso",
+        "vanguardia",
+        "rejilla",
+        "estarcido",
+        "moire"
+      ]
+    },
+    {
+      "id": "objects",
+      "name": {
+        "es": "Objetos",
+        "ca": "Objectes",
+        "en": "Objects",
+        "it": "Oggetti",
+        "el": "Αντικείμενα",
+        "ru": "Предметы",
+        "de": "Gegenstände",
+        "fr": "Objets",
+        "pt": "Objetos",
+        "th": "สิ่งของ"
+      },
+      "packs": [
+        "pasaporte",
+        "decimo-carretera",
+        "cara-a",
+        "diafragma",
+        "portada",
+        "fin-de-trayecto",
+        "vinilo",
+        "vatios",
+        "bitacora",
+        "salidas",
+        "metro",
+        "sello",
+        "ticket",
+        "etiqueta",
+        "pentagrama",
+        "punto-cruz",
+        "dorsal",
+        "senal",
+        "asfalto"
+      ]
+    },
+    {
+      "id": "festive",
+      "name": {
+        "es": "Fiesta y fantasía",
+        "ca": "Festa i fantasia",
+        "en": "Party and fantasy",
+        "it": "Festa e fantasia",
+        "el": "Γιορτή και φαντασία",
+        "ru": "Праздник и фантазия",
+        "de": "Feste und Fantasie",
+        "fr": "Fête et fantaisie",
+        "pt": "Festa e fantasia",
+        "th": "เทศกาลและแฟนตาซี"
+      },
+      "packs": [
+        "corona",
+        "calavera",
+        "noria",
+        "escuela-magia",
+        "casita-gatuna"
+      ]
+    }
+  ],
+  "versions": {
+    "costa-sunset-mapa": "costa-sunset",
+    "azulgrana-mapa": "azulgrana",
+    "neon-garage-obd": "neon-garage",
+    "digital-88-v10": "digital-88-v11"
+  },
+  "popular": [
+    "original",
+    "corona",
+    "cronografo",
+    "caza-1940",
+    "arcade",
+    "vice-neon",
+    "costa-sunset",
+    "distrito-neon",
+    "neon-garage",
+    "carbono-gt"
+  ]
+}

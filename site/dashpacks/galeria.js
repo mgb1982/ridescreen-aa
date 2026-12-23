@@ -42,16 +42,11 @@
   if ("ResizeObserver" in window) new ResizeObserver(() => { if (x !== null) { x = meta(medidas()); coloca(medidas()); } }).observe(cab);
   (foto.decode ? foto.decode() : Promise.resolve()).catch(() => {}).then(() => pon(50));
 
-  /* Todos de día o todos de noche, con el mismo mando que tiene cada tarjeta */
+  /* Todos de día o todos de noche. Las fotos de día se piden la primera vez, y las lejanas al acercarse. */
   $$("#modo button").forEach((b) => b.addEventListener("click", () => {
-    const v = b.dataset.m === "dia" ? 100 : 0;
+    const deDia = b.dataset.m === "dia";
     $$("#modo button").forEach((o) => o.setAttribute("aria-pressed", o === b));
-    $$(".pack .cmp input").forEach((i) => {
-      const d = $("img.d", i.closest(".cmp"));
-      i.value = v;
-      if (v && d && !d.getAttribute("src")) {            // las lejanas se cargan al acercarse: solo se mueve el corte
-        const c = i.closest(".cmp"); c.style.setProperty("--p", "100%"); c.classList.add("day", "medio", "full");
-      } else i.dispatchEvent(new Event("input"));
-    });
+    if (deDia) $$("#grid img.d").forEach((i) => { if (!i.getAttribute("src")) { i.loading = "lazy"; i.src = i.dataset.src; } });
+    $("#grid").classList.toggle("dia", deDia);
   }));
 })();

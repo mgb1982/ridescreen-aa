@@ -10,6 +10,10 @@ time gets the texts in SEED below when it has them, else no description and plat
 offered on iOS after somebody has checked it by hand). Running it twice changes nothing ("updated" only moves when
 something else changed).
 
+The gallery is arranged by themes: grupos.json lists them with their designs in order, and every design needs one (the
+script stops otherwise). index.json carries the same: "groups" and "popular" at the root, and "group", "added" (the day
+it arrived) and "versionOf" (another version of that design) in each pack. The apps read them too.
+
 It also writes the gallery page in every language (index.html here for Spanish, ../<lang>/dashpacks/index.html for the
 others) from the same catalogue. Page texts: textos.json, one block per language. Descriptions: index.json, one per
 language, missing ones fall back to English and then Spanish. Never edit the pages by hand.
@@ -337,7 +341,28 @@ SEED = {
         "es": "Kuala Lumpur, con las Petronas, la KL Tower y la Merdeka 118 en su sitio: una torre gemela sube planta a planta con las revoluciones y la otra con la velocidad. En la zona roja, tormenta de rayos de noche, y arcoíris y cálaos de día.",
         "platforms": ["android", "ios"]},
 }
-ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
+NEWEST = 12                   # designs in the "just arrived" row
+
+
+def read_groups(found):
+    """grupos.json: the themes of the gallery with their designs in order, the designs that are a version of another one,
+    and the most downloaded ones (refreshed by hand from the site's anonymous counters). Every design needs a theme."""
+    with open(os.path.join(HERE, "grupos.json"), encoding="utf-8") as f:
+        g = json.load(f)
+    listed = [i for x in g["groups"] for i in x["packs"]]
+    bad = sorted(set(listed) ^ set(found)) + [i for i in set(listed) if listed.count(i) > 1]
+    if bad:
+        sys.exit("grupos.json: these designs need exactly one theme: " + ", ".join(bad))
+    for x in g["groups"]:
+        if x["id"] in found or sorted(x["name"]) != sorted(LANGS):
+            sys.exit("grupos.json, %s: the id of a theme cannot be that of a design, and it needs a name in every language" % x["id"])
+        for i in x["packs"]:
+            if g["versions"].get(i, x["packs"][0]) not in x["packs"]:
+                sys.exit("grupos.json: %s is in another theme than the design it is a version of" % i)
+    for i in g["popular"] + list(g["versions"].values()):
+        if i not in found or i in g["versions"]:
+            sys.exit("grupos.json: %s cannot be there" % i)
+    return g
 
 
 def has_screen(manifest, key):
@@ -419,18 +444,24 @@ def build():
             if en["version"] != found[pid]["version"]:
                 sys.exit("%s: the English labels are version %d and the main file is %d" % (pid, en["version"], found[pid]["version"]))
             found[pid]["variants"] = {"en": en}
-    ids = [i for i in (list(old) if old else ORDER) if i in found]
-    ids += [i for i in ORDER if i in found and i not in ids]
-    ids += [i for i in sorted(found) if i not in ids]
+    themes = read_groups(found)
+    ids = [i for x in themes["groups"] for i in x["packs"]]
+    for x in themes["groups"]:
+        for i in x["packs"]:
+            found[i]["group"] = x["id"]
+            found[i]["added"] = old.get(i, {}).get("added") or datetime.date.today().isoformat()
+            if i in themes["versions"]:
+                found[i]["versionOf"] = themes["versions"][i]
     packs = [found[i] for i in ids]
-    doc = {"version": 1, "updated": old_doc.get("updated", ""), "packs": packs}
-    if old_doc.get("packs") != packs or not doc["updated"]:
+    doc = {"version": 1, "updated": old_doc.get("updated", ""),
+           "groups": [{"id": x["id"], "name": x["name"]} for x in themes["groups"]], "popular": themes["popular"], "packs": packs}
+    if any(old_doc.get(k) != doc[k] for k in ("groups", "popular", "packs")) or not doc["updated"]:
         doc["updated"] = datetime.date.today().isoformat()
     return doc
 
 
 SITE = os.path.dirname(HERE)
-VERSION = "20261218b"         # changes the address of the css and js
+VERSION = "20261223"         # changes the address of the css and js
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 NAMES = {"es": "Español", "ca": "Català", "en": "English", "it": "Italiano", "el": "Ελληνικά", "ru": "Русский", "de": "Deutsch",
          "fr": "Français", "pt": "Português", "th": "ไทย"}
@@ -468,8 +499,9 @@ def pick(texts, lang):
 SPANISH_LABELS = ("es", "ca")
 
 
-def card(p, first, lang, t, base):
-    """One pack of the page: night picture with the day one over it (the slider cuts it), texts and the two buttons."""
+def card(p, lang, t, base, kids=(), row="", place=0, new=""):
+    """One design of the page: a small card with its picture and its name. The card of its theme also carries, hidden, what
+    the big view shows (texts and the two buttons); the ones of the first two [row]s only point to it."""
     esc = html.escape
     pid, name = p["id"], pick(p["name"], lang)
     say = lambda k: esc(t[k].replace("{name}", name).replace("{author}", p.get("author", "")))
@@ -488,20 +520,35 @@ def card(p, first, lang, t, base):
         if lang not in SPANISH_LABELS:
             stem, size = en_stem, en["size"]
     day = stem + "-dia.jpg"
-    lazy = "" if first else ' loading="lazy"'
-    out = ['<article class="pack" data-map="%d" data-ios="%d"%s style="--df:%s;--di:%s;--nf:%s;--ni:%s">'
-           % ((p["hasMap"], "ios" in p["platforms"], both) + tuple(COLOURS.get(pid, PLAIN)))]
+    say_n = lambda k, n: esc(t[k].replace("{n}", str(n)))
+    colours = "--df:%s;--di:%s;--nf:%s;--ni:%s" % tuple(COLOURS.get(pid, PLAIN))
+    has_map = p["hasMap"] or any(k["hasMap"] for k in kids)
+    if row:
+        out = ['<article class="pack eco"%s style="%s">' % (both, colours)]
+    else:
+        words = esc(" ".join([pid, p.get("author", "")] + sorted(set(p["name"].values()))))
+        out = ['<article class="pack" data-id="%s" data-map="%d" data-k="%s"%s%s style="%s"%s>'
+               % (pid, p["hasMap"], words, ' data-de="%s"' % p["versionOf"] if "versionOf" in p else "", both, colours,
+                  " hidden" if "versionOf" in p else "")]
     out.append('<div class="cmp">')
-    out.append('<img class="n" src="%s" alt="%s" width="800" height="416"%s>' % (base + stem + "-noche.jpg", say("alt_night"), lazy))
+    # The day pictures wait in data-src: the page's script fetches them when they are wanted.
+    out.append('<img class="n" src="%s" alt="%s" width="800" height="416" loading="lazy">' % (base + stem + "-noche.jpg", say("alt_night")))
     if has_day:
-        # Only the first card carries the day picture from the start: the page's script fetches the others as they come near.
-        out.append('<img class="d" %s="%s" alt="%s" width="800" height="416">' % ("src" if first else "data-src", base + day, say("alt_day")))
-        out.append('<span class="tag td">%s</span><span class="tag tn">%s</span><span class="bar"></span>'
-                   '<span class="knob">%s</span>' % (say("day"), say("night"), ARROWS))
-        out.append('<input type="range" min="0" max="100" value="0" aria-label="%s">' % say("range"))
-        if first:
-            out.append('<span class="hint">%s</span>' % say("hint"))
+        out.append('<img class="d" data-src="%s" alt="%s" width="800" height="416">' % (base + day, say("alt_day")))
+        if not row:
+            out.append('<span class="bar"></span><span class="knob">%s</span><input type="range" min="0" max="100" value="0" aria-label="%s">'
+                       % (ARROWS, say("range")))
+    if place:
+        out.append('<b class="puesto" aria-hidden="true">%d</b>' % place)
+    if new:
+        out.append('<i class="estreno" data-a="%s">%s</i>' % (new, say("new")))
     out.append('</div>')
+    small = ([say("by")] if p.get("author") and p["author"] != "RideScreen" else []) + ([say("badge_map")] if has_map else [])
+    if kids:
+        small.append(say_n("versions", 1 + len(kids)))
+    out.append('<div class="nom"><h3><a href="#%s">%s</a></h3><small>%s</small></div>' % (pid, esc(name), " · ".join(small)))
+    if row:
+        return "\n".join(out + ["</article>"])
     out.append('<div class="body">')
     badges = ['<span class="badge">%s</span>' % ("Android · iPhone" if "ios" in p["platforms"] else "Android")]
     if p["hasMap"]:
@@ -518,8 +565,21 @@ def card(p, first, lang, t, base):
     return "\n".join(out)
 
 
-def page(lang, t, packs):
-    n = str(len(packs))
+def shelf(sid, title, cards, see_all="", theme=False):
+    """A row of the gallery: its title and its cards, which scroll sideways."""
+    return ('<section class="estante" id="%s"%s aria-labelledby="t-%s"><header><h2 id="t-%s">%s</h2>%s'
+            '<span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button>'
+            '<button type="button" tabindex="-1" data-v="1">›</button></span></header>\n<div class="riel">\n%s\n</div></section>'
+            % (sid, ' data-g="%s"' % sid if theme else "", sid, sid, html.escape(title, quote=False),
+               '<a class="ver" href="#%s">%s</a>' % (sid, html.escape(see_all)) if see_all else "", "\n".join(cards)))
+
+
+def page(lang, t, doc):
+    packs = doc["packs"]
+    main = [p for p in packs if "versionOf" not in p]
+    kids = {p["id"]: [k for k in packs if k.get("versionOf") == p["id"]] for p in main}
+    by_id = {p["id"]: p for p in packs}
+    n = str(len(main))
     e = lambda k: html.escape(t[k].replace("{n}", n), quote=False)
     a = lambda k: html.escape(t[k].replace("{n}", n))
     raw = lambda k: t[k]                                    # texts with <b> or <a> inside
@@ -534,8 +594,19 @@ def page(lang, t, packs):
                    for l in LANGS if l != lang)
     kd, km = SIZE.get(lang, (1, 1))
     style = ' style="--kd:%g;--km:%g"' % (kd, km) if (kd, km) != (1, 1) else ""
-    js = {k: t[k] for k in ("count_one", "count_many", "t_share", "t_android", "t_ios", "t_pc")}
-    cards = "\n".join(card(p, i == 0, lang, t, base) for i, p in enumerate(packs))
+    js = {k: t[k] for k in ("count_one", "count_many", "none", "none_map", "hint", "versions_label", "t_share", "t_android", "t_ios", "t_pc")}
+    fresh = sorted(main, key=lambda p: p["added"], reverse=True)[:NEWEST]
+    mark = lambda p: p["added"] if p["added"] >= fresh[-1]["added"] else ""
+    rows = [shelf("new", t["r_new"], [card(p, lang, t, base, kids[p["id"]], "new") for p in fresh]),
+            shelf("top", t["r_top"], [card(by_id[i], lang, t, base, kids[i], "top", k + 1) for k, i in enumerate(doc["popular"])])]
+    chips = []
+    for g in doc["groups"]:
+        mine = [p for p in packs if p["group"] == g["id"]]
+        many = str(sum("versionOf" not in p for p in mine))
+        rows.append(shelf(g["id"], g["name"][lang], [card(p, lang, t, base, kids.get(p["id"], ()), new=mark(p)) for p in mine],
+                          t["see_all"].replace("{n}", many), True))
+        chips.append('<a class="chip" href="#%s" data-g="%s">%s <small>%s</small></a>' % (g["id"], g["id"], html.escape(g["name"][lang]), many))
+    rows, chips = "\n".join(rows), "".join(chips)
     foot = raw("foot").replace("<a>", '<a href="%s">' % editor)
     return f"""<!doctype html>
 <html lang="{lang}"{style}>
@@ -559,6 +630,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800{FONTS.get(lang, "").replace("&", "&amp;")}&amp;display=swap">
 <link rel="stylesheet" href="{root}estilo.css?v=20261216">
 <link rel="stylesheet" href="{root}dashpacks/galeria.css?v={VERSION}">
+<noscript><style>.pack .body{{display:flex}}.barra{{display:none}}</style></noscript>
 </head>
 <body>
 <a class="salto" href="#grid">{e("skip")}</a>
@@ -590,17 +662,16 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
     </ol>
   </details>
 
-  <div class="filters" role="group" aria-label="{a("filter_label")}">
-    <button class="chip" data-filter="all" aria-pressed="true">{e("f_all")}</button>
-    <button class="chip" data-filter="map" aria-pressed="false">{e("f_map")}</button>
-    <button class="chip" data-filter="ios" aria-pressed="false">{e("f_ios")}</button>
+  <div class="barra" id="barra">
+    <label class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="busca" placeholder="{a("search")}" aria-label="{a("search")}" autocomplete="off" enterkeyhint="search"></label>
     <span class="count" id="count" aria-live="polite"></span>
-    <div class="modo rot" id="rotulos" role="group" aria-label="{a("labels_label")}"><span aria-hidden="true">{e("labels")}</span><button type="button" data-l="es" aria-pressed="{str(lang in SPANISH_LABELS).lower()}" aria-label="Español" title="Español">ES</button><button type="button" data-l="en" aria-pressed="{str(lang not in SPANISH_LABELS).lower()}" aria-label="English" title="English">EN</button></div>
     <div class="modo" id="modo" role="group" aria-label="{a("mode_label")}"><button type="button" data-m="dia" aria-pressed="false">{e("day")}</button><button type="button" data-m="noche" aria-pressed="true">{e("night")}</button></div>
+    <nav class="temas" id="temas" aria-label="{a("themes")}"><a class="chip" href="#grid" data-g="" aria-current="true">{e("f_all")}</a><button type="button" class="chip" id="mapa" aria-pressed="false">{e("f_map")}</button>{chips}</nav>
   </div>
 
-  <main class="grid" id="grid">
-{cards}
+  <main id="grid">
+{rows}
+  <p class="nada" id="nada" hidden></p>
   </main>
 
   <footer class="foot"><p>{foot}</p></footer>
@@ -612,11 +683,11 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
   <div class="body" id="bigbody"></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
+<template id="rot"><div class="modo rot" role="group" aria-label="{a("labels_label")}"><span aria-hidden="true">{e("labels")}</span><button type="button" data-l="es" aria-label="Español" title="Español">ES</button><button type="button" data-l="en" aria-label="English" title="English">EN</button></div></template>
 
 <script type="application/json" id="textos">{json.dumps(js, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="{root}dashpacks/tarjetas.js?v={VERSION}"></script>
 <script src="{root}dashpacks/galeria.js?v={VERSION}"></script>
-<script src="{root}dashpacks/rotulos.js?v={VERSION}"></script>
 </body>
 </html>
 """
@@ -634,7 +705,7 @@ def write_pages(doc):
         folder = HERE if lang == "es" else os.path.join(SITE, lang, "dashpacks")
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(page(lang, t, doc["packs"]))
+            f.write(page(lang, t, doc))
 
 
 def main():
