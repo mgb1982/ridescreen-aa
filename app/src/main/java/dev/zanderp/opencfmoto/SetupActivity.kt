@@ -257,6 +257,9 @@ class SetupActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.clocklab_query_none).setOnClickListener {
             setClockLabQuery(ClockQueryMode.NO_ACK)
         }
+        findViewById<MaterialButton>(R.id.clocklab_query_official).setOnClickListener {
+            setClockLabQuery(ClockQueryMode.OFFICIAL)
+        }
         findViewById<MaterialButton>(R.id.clocklab_sync_echo).setOnClickListener {
             setClockLabTimeSync(ClockTimeSyncMode.ECHO)
         }
@@ -753,7 +756,8 @@ class SetupActivity : AppCompatActivity() {
             R.id.clocklab_query_carbit to ClockQueryMode.CARBIT,
             R.id.clocklab_query_zontes to ClockQueryMode.ZONTES,
             R.id.clocklab_query_standard to ClockQueryMode.STANDARD,
-            R.id.clocklab_query_none to ClockQueryMode.NO_ACK)
+            R.id.clocklab_query_none to ClockQueryMode.NO_ACK,
+            R.id.clocklab_query_official to ClockQueryMode.OFFICIAL)
         highlight(AppSettings.clockLabTimeSync(this),
             R.id.clocklab_sync_echo to ClockTimeSyncMode.ECHO,
             R.id.clocklab_sync_phone to ClockTimeSyncMode.PHONE)

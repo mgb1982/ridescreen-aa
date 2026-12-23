@@ -1591,6 +1591,14 @@
                         android:text="@string/setup_clock_lab_query_none" />
                 </LinearLayout>
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/clocklab_query_official"
+                    style="@style/Widget.OpenCfMoto.Segment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/setup_clock_lab_query_official" />
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

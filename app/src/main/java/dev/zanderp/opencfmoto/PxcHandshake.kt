@@ -163,7 +163,7 @@ class PxcHandshake(
                 val channel = lastClientInfo?.optString("channel")?.trim().orEmpty()
                 // Only for a rider who is already troubleshooting touch (Setup ▸ force touch on): without this
                 // it would fire for anyone who simply doesn't tap the dash while riding.
-                if (!touchExpected || !BikeProfileHolder.forceTouch || clockFixDash(channel, ClockLab.phoneHotspotDash)) return@Thread
+                if (!touchExpected || !BikeProfileHolder.forceTouch || officialSession(channel)) return@Thread
                 var elapsed = 0
                 while (elapsed < TOUCH_FLAG_WAIT_MS && !socket.isClosed) { Thread.sleep(500); elapsed += 500 }
                 if (socket.isClosed || touchesThisSession > 0) return@Thread
@@ -196,7 +196,7 @@ class PxcHandshake(
                     Thread.sleep(100); waited += 100
                 }
                 val channel = lastClientInfo?.optString("channel")?.trim().orEmpty()
-                if (!clockFixDash(channel, ClockLab.phoneHotspotDash)) {
+                if (!officialSession(channel)) {
                     log("[APPSTATUS] not sending (channel=${channel.ifEmpty { "-" }}, only Zontes $ZONTES_CHANNEL, the 368, the 350D/350E, the T350X and the 125M)")
                     return@Thread
                 }
@@ -232,6 +232,10 @@ class PxcHandshake(
         }, "pxc-appstatus").apply { isDaemon = true }.start()
     }
 
+    /** This dash gets the official app's session messages: the Zontes family, or the Clock lab asked for it. */
+    private fun officialSession(channel: String?): Boolean =
+        clockFixDash(channel, ClockLab.phoneHotspotDash) || officialClockLab(channel, ClockLab.query)
+
     private fun logClockLabBanner() {
         if (clockLabBannerLogged) return
         clockLabBannerLogged = true
@@ -263,12 +267,17 @@ class PxcHandshake(
         // The Zontes 125M (Carbit dash on the phone's hotspot, channel 21322) counts from 00:00 at
         // every power-on until it gets a time (CLIENT_INFO currentHUTime = ms since boot), so it
         // needs the same answer (125M rider's log, 20 Oct 2026).
-        val autoZontes = ClockLab.query == ClockQueryMode.EMPTY && clockFixDash(channel, ClockLab.phoneHotspotDash)
-        val mode = if (autoZontes) ClockQueryMode.ZONTES else ClockLab.query
+        val mode = queryModeFor(channel, ClockLab.query, ClockLab.phoneHotspotDash)
+        val autoZontes = mode == ClockQueryMode.ZONTES && ClockLab.query != ClockQueryMode.ZONTES
+        if (ClockLab.query == ClockQueryMode.OFFICIAL) {
+            log("[CLOCK-LAB] like the official app: " +
+                if (officialClockLab(channel, ClockLab.query)) "on for channel $channel (time JSON + APPSTATUS + CHECK_SN_RESULT on CAR_DATA)"
+                else "not for channel ${channel.ifEmpty { "-" }} (only $VOGE_PORTRAIT_CHANNEL), answering as usual")
+        }
         if (autoZontes) log("[CLOCK-LAB] channel $channel${if (channel == ZONTES_125M_CHANNEL) " (125M, phone hotspot)" else ""}: default empty 0x10451 → OEM Zontes JSON")
         val reply = when (mode) {
             ClockQueryMode.EMPTY -> "empty"
-            ClockQueryMode.STANDARD -> "json"
+            ClockQueryMode.STANDARD, ClockQueryMode.OFFICIAL -> "json"
             ClockQueryMode.CARBIT, ClockQueryMode.ZONTES -> "json"
             ClockQueryMode.NO_ACK -> "no-ack"
         }
@@ -280,7 +289,7 @@ class PxcHandshake(
                 log("[$tag] HU_QUERY_TIME (0x10450) len=${frame.payload.size} " +
                     "channel=${channel.ifEmpty { "-" }} → 0x10451 empty")
             }
-            ClockQueryMode.STANDARD -> {
+            ClockQueryMode.STANDARD, ClockQueryMode.OFFICIAL -> {
                 // v2.5 opt-in (Clock lab). MOTO-HUB's Voge log: a dash that asks once and gets an empty
                 // answer never learns the time. dateTime only when the dash itself advertises it.
                 val wantsDate = lastClientInfo?.optBoolean("supportSyncCorrectTime", false) == true
@@ -484,6 +493,8 @@ class PxcHandshake(
         log("[$tag] *** BikeProfile selected: ${profile.name} ***")
 
         val reply = profile.buildClientInfoReply(json, carHuid, phoneUuid)
+        // Clock lab, "like the official app": that app does not name this key at all.
+        if (officialClockLab(json.optString("channel"), ClockLab.query)) reply.remove("supportSyncCorrectTime")
         touchExpected = json.optBoolean("supportScreenTouch", false) && reply.optBoolean("supportScreenTouch", false)
         // 14 Nov (GPX DZ2: "touch doesn't work"): one line says what the dash declared and what we told it, so a log
         // alone tells "no touch panel / not enabled" from "we never asked for touch". Touch frames log as [..] TOUCH DOWN/UP.
@@ -545,6 +556,28 @@ class PxcHandshake(
                 ch == ZONTES_T350X_CHANNEL ||
                 (ch == ZONTES_125M_CHANNEL && phoneHotspotDash)
         }
+        /**
+         * Portrait Voge dash (channel 37504). On connecting, its clock hour goes to 00 and the minutes stay
+         * (two riders, Android and iPhone, Dec 2026), whatever we answer to QUERY_TIME, and perhaps before
+         * the app talks to it. The official app leaves the hour right, so the Clock lab can copy its session.
+         */
+        const val VOGE_PORTRAIT_CHANNEL = "37504"
+
+        /** Pure: the Clock lab's [ClockQueryMode.OFFICIAL] is on and this is the dash it is for. */
+        fun officialClockLab(channel: String?, query: ClockQueryMode): Boolean =
+            query == ClockQueryMode.OFFICIAL && channel?.trim() == VOGE_PORTRAIT_CHANNEL
+
+        /**
+         * Pure: how to answer QUERY_TIME. The default (EMPTY), and OFFICIAL on a dash it is not for, send
+         * the Zontes JSON to the clock-fix dashes and an empty ack to the rest; other lab choices are kept.
+         */
+        fun queryModeFor(channel: String?, query: ClockQueryMode, phoneHotspotDash: Boolean): ClockQueryMode = when {
+            officialClockLab(channel, query) -> ClockQueryMode.OFFICIAL
+            query != ClockQueryMode.EMPTY && query != ClockQueryMode.OFFICIAL -> query
+            clockFixDash(channel, phoneHotspotDash) -> ClockQueryMode.ZONTES
+            else -> ClockQueryMode.EMPTY
+        }
+
         /** Master switch for the Zontes APPSTATUS loop. */
         const val APPSTATUS_ENABLED = true
         const val APPSTATUS_FOREGROUND = 0x20020      // ECP_P2C_APPSTATUS_FOREGROUND
@@ -658,7 +691,7 @@ class PxcHandshake(
             put("client_set", "easy_conn")
         }
         val body = result.toString().toByteArray(Charsets.UTF_8)
-        val zontes = clockFixDash(lastClientInfo?.optString("channel"), ClockLab.phoneHotspotDash)
+        val zontes = officialSession(lastClientInfo?.optString("channel"))
         val p2c = carDataSocket
         if (CHECK_SN_RESULT_ON_CAR_DATA && zontes && p2c != null && !p2c.isClosed) {
             val where = if (p2c === socket) "CAR_DATA (same socket)" else "CAR_DATA (P2C, like official)"
