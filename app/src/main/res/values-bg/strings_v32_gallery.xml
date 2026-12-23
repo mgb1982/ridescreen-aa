@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Галерия с дизайни</string>
+    <string name="gallery_open">Галерия…</string>
+    <string name="gallery_search_hint">Име или автор</string>
+    <string name="gallery_with_map">С карта</string>
+    <string name="gallery_all">Всички</string>
+    <string name="gallery_newest">Току-що пристигнали</string>
+    <string name="gallery_popular">Най-изтегляни</string>
+    <string name="gallery_others">Още дизайни</string>
+    <string name="gallery_see_all">Виж всички %1$d</string>
+    <string name="gallery_new">Ново</string>
+    <string name="gallery_by">от %1$s</string>
+    <string name="gallery_none">Няма дизайн, който отговаря на търсенето.</string>
+    <string name="gallery_failed">Галерията не можа да се зареди. Провери връзката.</string>
+    <string name="gallery_retry">Опитай пак</string>
+    <string name="gallery_offline">Без връзка: това е последният запазен списък.</string>
+    <string name="gallery_app_update">Тази галерия изисква по-нова версия на приложението.</string>
+    <string name="gallery_install">Инсталирай · %1$s</string>
+    <string name="gallery_update">Обнови · %1$s</string>
+    <string name="gallery_use">Използвай</string>
+    <string name="gallery_in_use">Използва се</string>
+    <string name="gallery_installed">Инсталиран</string>
+    <string name="gallery_downloading">Изтегляне… %1$d%%</string>
+    <string name="gallery_versions">Версии</string>
+    <string name="gallery_labels">Надписи</string>
+    <string name="gallery_replace">„%1$s“ вече е в телефона. Ако го замениш с този от галерията, промените ти по него се губят.</string>
+    <string name="gallery_err_network">Изтеглянето не успя. Провери връзката и опитай пак.</string>
+    <string name="gallery_err_verify">Изтегленият файл не съвпада с този от галерията. Не е инсталиран.</string>
+</resources>

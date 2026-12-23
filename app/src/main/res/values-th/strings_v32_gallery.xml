@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">แกลเลอรีดีไซน์</string>
+    <string name="gallery_open">แกลเลอรี…</string>
+    <string name="gallery_search_hint">ชื่อหรือผู้สร้าง</string>
+    <string name="gallery_with_map">มีแผนที่</string>
+    <string name="gallery_all">ทั้งหมด</string>
+    <string name="gallery_newest">มาใหม่</string>
+    <string name="gallery_popular">ดาวน์โหลดมากที่สุด</string>
+    <string name="gallery_others">ดีไซน์อื่น ๆ</string>
+    <string name="gallery_see_all">ดูทั้งหมด %1$d แบบ</string>
+    <string name="gallery_new">ใหม่</string>
+    <string name="gallery_by">โดย %1$s</string>
+    <string name="gallery_none">ไม่พบดีไซน์ที่ตรงกับการค้นหา</string>
+    <string name="gallery_failed">โหลดแกลเลอรีไม่ได้ ตรวจสอบการเชื่อมต่อ</string>
+    <string name="gallery_retry">ลองอีกครั้ง</string>
+    <string name="gallery_offline">ออฟไลน์: นี่คือรายการล่าสุดที่บันทึกไว้</string>
+    <string name="gallery_app_update">แกลเลอรีนี้ต้องใช้แอปเวอร์ชันใหม่กว่า</string>
+    <string name="gallery_install">ติดตั้ง · %1$s</string>
+    <string name="gallery_update">อัปเดต · %1$s</string>
+    <string name="gallery_use">ใช้</string>
+    <string name="gallery_in_use">กำลังใช้</string>
+    <string name="gallery_installed">ติดตั้งแล้ว</string>
+    <string name="gallery_downloading">กำลังดาวน์โหลด… %1$d%%</string>
+    <string name="gallery_versions">เวอร์ชัน</string>
+    <string name="gallery_labels">ภาษาของป้าย</string>
+    <string name="gallery_replace">มี “%1$s” อยู่ในโทรศัพท์แล้ว หากแทนที่ด้วยแบบจากแกลเลอรี สิ่งที่คุณแก้ไขไว้จะหายไป</string>
+    <string name="gallery_err_network">ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="gallery_err_verify">ไฟล์ที่ดาวน์โหลดไม่ตรงกับไฟล์ในแกลเลอรี จึงไม่ได้ติดตั้ง</string>
+</resources>

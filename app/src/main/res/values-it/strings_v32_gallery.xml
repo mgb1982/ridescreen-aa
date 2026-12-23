@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Galleria di design</string>
+    <string name="gallery_open">Galleria…</string>
+    <string name="gallery_search_hint">Nome o autore</string>
+    <string name="gallery_with_map">Con mappa</string>
+    <string name="gallery_all">Tutto</string>
+    <string name="gallery_newest">Appena arrivati</string>
+    <string name="gallery_popular">I più scaricati</string>
+    <string name="gallery_others">Altri design</string>
+    <string name="gallery_see_all">Vedi tutti e %1$d</string>
+    <string name="gallery_new">Nuovo</string>
+    <string name="gallery_by">di %1$s</string>
+    <string name="gallery_none">Nessun design corrisponde alla ricerca.</string>
+    <string name="gallery_failed">Impossibile caricare la galleria. Controlla la connessione.</string>
+    <string name="gallery_retry">Riprova</string>
+    <string name="gallery_offline">Senza connessione: questo è l’ultimo elenco salvato.</string>
+    <string name="gallery_app_update">Questa galleria richiede una versione più recente dell’app.</string>
+    <string name="gallery_install">Installa · %1$s</string>
+    <string name="gallery_update">Aggiorna · %1$s</string>
+    <string name="gallery_use">Usa</string>
+    <string name="gallery_in_use">In uso</string>
+    <string name="gallery_installed">Installato</string>
+    <string name="gallery_downloading">Download… %1$d%%</string>
+    <string name="gallery_versions">Versioni</string>
+    <string name="gallery_labels">Etichette</string>
+    <string name="gallery_replace">«%1$s» è già sul telefono. Se lo sostituisci con quello della galleria, perdi le modifiche che hai fatto.</string>
+    <string name="gallery_err_network">Download non riuscito. Controlla la connessione e riprova.</string>
+    <string name="gallery_err_verify">Il file scaricato non corrisponde a quello della galleria. Non è stato installato.</string>
+</resources>

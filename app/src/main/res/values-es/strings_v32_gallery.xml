@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Galería de diseños</string>
+    <string name="gallery_open">Galería…</string>
+    <string name="gallery_search_hint">Nombre o autor</string>
+    <string name="gallery_with_map">Con mapa</string>
+    <string name="gallery_all">Todo</string>
+    <string name="gallery_newest">Recién llegados</string>
+    <string name="gallery_popular">Los más descargados</string>
+    <string name="gallery_others">Más diseños</string>
+    <string name="gallery_see_all">Ver los %1$d</string>
+    <string name="gallery_new">Nuevo</string>
+    <string name="gallery_by">de %1$s</string>
+    <string name="gallery_none">No hay ningún diseño con esa búsqueda.</string>
+    <string name="gallery_failed">No se ha podido cargar la galería. Comprueba la conexión.</string>
+    <string name="gallery_retry">Reintentar</string>
+    <string name="gallery_offline">Sin conexión: esta es la última lista guardada.</string>
+    <string name="gallery_app_update">Esta galería necesita una versión más nueva de la app.</string>
+    <string name="gallery_install">Instalar · %1$s</string>
+    <string name="gallery_update">Actualizar · %1$s</string>
+    <string name="gallery_use">Usar</string>
+    <string name="gallery_in_use">En uso</string>
+    <string name="gallery_installed">Instalado</string>
+    <string name="gallery_downloading">Descargando… %1$d %%</string>
+    <string name="gallery_versions">Versiones</string>
+    <string name="gallery_labels">Rótulos</string>
+    <string name="gallery_replace">«%1$s» ya está en el móvil. Si lo cambias por el de la galería, se pierden los cambios que le hayas hecho.</string>
+    <string name="gallery_err_network">No se ha podido descargar. Comprueba la conexión y vuelve a probar.</string>
+    <string name="gallery_err_verify">El archivo descargado no coincide con el de la galería. No se ha instalado.</string>
+</resources>

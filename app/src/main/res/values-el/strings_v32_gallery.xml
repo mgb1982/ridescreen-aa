@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Συλλογή σχεδίων</string>
+    <string name="gallery_open">Συλλογή…</string>
+    <string name="gallery_search_hint">Όνομα ή δημιουργός</string>
+    <string name="gallery_with_map">Με χάρτη</string>
+    <string name="gallery_all">Όλα</string>
+    <string name="gallery_newest">Μόλις ήρθαν</string>
+    <string name="gallery_popular">Οι περισσότερες λήψεις</string>
+    <string name="gallery_others">Άλλα σχέδια</string>
+    <string name="gallery_see_all">Δείτε και τα %1$d</string>
+    <string name="gallery_new">Νέο</string>
+    <string name="gallery_by">από %1$s</string>
+    <string name="gallery_none">Κανένα σχέδιο δεν ταιριάζει με την αναζήτηση.</string>
+    <string name="gallery_failed">Δεν ήταν δυνατή η φόρτωση της συλλογής. Ελέγξτε τη σύνδεση.</string>
+    <string name="gallery_retry">Δοκιμή ξανά</string>
+    <string name="gallery_offline">Χωρίς σύνδεση: αυτή είναι η τελευταία αποθηκευμένη λίστα.</string>
+    <string name="gallery_app_update">Αυτή η συλλογή χρειάζεται νεότερη έκδοση της εφαρμογής.</string>
+    <string name="gallery_install">Εγκατάσταση · %1$s</string>
+    <string name="gallery_update">Ενημέρωση · %1$s</string>
+    <string name="gallery_use">Χρήση</string>
+    <string name="gallery_in_use">Σε χρήση</string>
+    <string name="gallery_installed">Εγκατεστημένο</string>
+    <string name="gallery_downloading">Λήψη… %1$d%%</string>
+    <string name="gallery_versions">Εκδόσεις</string>
+    <string name="gallery_labels">Ετικέτες</string>
+    <string name="gallery_replace">Το «%1$s» υπάρχει ήδη στο τηλέφωνο. Αν το αντικαταστήσετε με αυτό της συλλογής, θα χαθούν οι αλλαγές που κάνατε.</string>
+    <string name="gallery_err_network">Η λήψη απέτυχε. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>
+    <string name="gallery_err_verify">Το αρχείο που λήφθηκε δεν ταιριάζει με αυτό της συλλογής. Δεν εγκαταστάθηκε.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Galerie de designs</string>
+    <string name="gallery_open">Galerie…</string>
+    <string name="gallery_search_hint">Nom ou auteur</string>
+    <string name="gallery_with_map">Avec carte</string>
+    <string name="gallery_all">Tout</string>
+    <string name="gallery_newest">Nouveautés</string>
+    <string name="gallery_popular">Les plus téléchargés</string>
+    <string name="gallery_others">Autres designs</string>
+    <string name="gallery_see_all">Voir les %1$d</string>
+    <string name="gallery_new">Nouveau</string>
+    <string name="gallery_by">par %1$s</string>
+    <string name="gallery_none">Aucun design ne correspond à cette recherche.</string>
+    <string name="gallery_failed">Impossible de charger la galerie. Vérifiez la connexion.</string>
+    <string name="gallery_retry">Réessayer</string>
+    <string name="gallery_offline">Hors connexion : voici la dernière liste enregistrée.</string>
+    <string name="gallery_app_update">Cette galerie nécessite une version plus récente de l’app.</string>
+    <string name="gallery_install">Installer · %1$s</string>
+    <string name="gallery_update">Mettre à jour · %1$s</string>
+    <string name="gallery_use">Utiliser</string>
+    <string name="gallery_in_use">Utilisé</string>
+    <string name="gallery_installed">Installé</string>
+    <string name="gallery_downloading">Téléchargement… %1$d %%</string>
+    <string name="gallery_versions">Versions</string>
+    <string name="gallery_labels">Libellés</string>
+    <string name="gallery_replace">« %1$s » est déjà sur le téléphone. Si vous le remplacez par celui de la galerie, vos modifications seront perdues.</string>
+    <string name="gallery_err_network">Échec du téléchargement. Vérifiez la connexion et réessayez.</string>
+    <string name="gallery_err_verify">Le fichier téléchargé ne correspond pas à celui de la galerie. Il n’a pas été installé.</string>
+</resources>

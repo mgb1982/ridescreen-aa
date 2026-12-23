@@ -141,6 +141,7 @@ object DashPackUi {
             buttons.forEachIndexed { i, b -> row.addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i > 0) marginStart = dp(8) }) }
             host.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         }
+        addRow(listOf(button(R.string.gallery_open) { DashGalleryActivity.open(ctx) }))
         addRow(listOf(button(R.string.dash_pack_create) { DashEditorActivity.open(ctx) }, button(R.string.dash_pack_import) { onImport() }))
         if (active != null) {
             val buttons = mutableListOf<MaterialButton>()

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">仪表设计库</string>
+    <string name="gallery_open">设计库…</string>
+    <string name="gallery_search_hint">名称或作者</string>
+    <string name="gallery_with_map">带地图</string>
+    <string name="gallery_all">全部</string>
+    <string name="gallery_newest">最新上架</string>
+    <string name="gallery_popular">下载最多</string>
+    <string name="gallery_others">更多设计</string>
+    <string name="gallery_see_all">查看全部 %1$d 款</string>
+    <string name="gallery_new">新</string>
+    <string name="gallery_by">作者：%1$s</string>
+    <string name="gallery_none">没有符合搜索条件的设计。</string>
+    <string name="gallery_failed">无法加载设计库，请检查网络连接。</string>
+    <string name="gallery_retry">重试</string>
+    <string name="gallery_offline">离线：这是上次保存的列表。</string>
+    <string name="gallery_app_update">此设计库需要更新版本的应用。</string>
+    <string name="gallery_install">安装 · %1$s</string>
+    <string name="gallery_update">更新 · %1$s</string>
+    <string name="gallery_use">使用</string>
+    <string name="gallery_in_use">使用中</string>
+    <string name="gallery_installed">已安装</string>
+    <string name="gallery_downloading">正在下载… %1$d%%</string>
+    <string name="gallery_versions">版本</string>
+    <string name="gallery_labels">标签语言</string>
+    <string name="gallery_replace">“%1$s”已在手机上。如果换成设计库中的版本，你所做的修改将会丢失。</string>
+    <string name="gallery_err_network">下载失败，请检查网络连接后重试。</string>
+    <string name="gallery_err_verify">下载的文件与设计库中的不一致，未安装。</string>
+</resources>

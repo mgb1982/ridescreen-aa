@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Galeria de designs</string>
+    <string name="gallery_open">Galeria…</string>
+    <string name="gallery_search_hint">Nome ou autor</string>
+    <string name="gallery_with_map">Com mapa</string>
+    <string name="gallery_all">Tudo</string>
+    <string name="gallery_newest">Acabados de chegar</string>
+    <string name="gallery_popular">Os mais transferidos</string>
+    <string name="gallery_others">Mais designs</string>
+    <string name="gallery_see_all">Ver os %1$d</string>
+    <string name="gallery_new">Novo</string>
+    <string name="gallery_by">de %1$s</string>
+    <string name="gallery_none">Nenhum design corresponde a essa pesquisa.</string>
+    <string name="gallery_failed">Não foi possível carregar a galeria. Verifica a ligação.</string>
+    <string name="gallery_retry">Tentar de novo</string>
+    <string name="gallery_offline">Sem ligação: esta é a última lista guardada.</string>
+    <string name="gallery_app_update">Esta galeria precisa de uma versão mais recente da app.</string>
+    <string name="gallery_install">Instalar · %1$s</string>
+    <string name="gallery_update">Atualizar · %1$s</string>
+    <string name="gallery_use">Usar</string>
+    <string name="gallery_in_use">Em uso</string>
+    <string name="gallery_installed">Instalado</string>
+    <string name="gallery_downloading">A transferir… %1$d %%</string>
+    <string name="gallery_versions">Versões</string>
+    <string name="gallery_labels">Legendas</string>
+    <string name="gallery_replace">«%1$s» já está no telemóvel. Se o trocares pelo da galeria, perdes as alterações que lhe fizeste.</string>
+    <string name="gallery_err_network">Não foi possível transferir. Verifica a ligação e tenta de novo.</string>
+    <string name="gallery_err_verify">O ficheiro transferido não corresponde ao da galeria. Não foi instalado.</string>
+</resources>

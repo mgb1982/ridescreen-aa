@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Kinézetgaléria</string>
+    <string name="gallery_open">Galéria…</string>
+    <string name="gallery_search_hint">Név vagy szerző</string>
+    <string name="gallery_with_map">Térképpel</string>
+    <string name="gallery_all">Összes</string>
+    <string name="gallery_newest">Most érkezett</string>
+    <string name="gallery_popular">Legtöbbször letöltött</string>
+    <string name="gallery_others">További kinézetek</string>
+    <string name="gallery_see_all">Mind a(z) %1$d</string>
+    <string name="gallery_new">Új</string>
+    <string name="gallery_by">készítette: %1$s</string>
+    <string name="gallery_none">Nincs a keresésnek megfelelő kinézet.</string>
+    <string name="gallery_failed">A galériát nem sikerült betölteni. Ellenőrizd a kapcsolatot.</string>
+    <string name="gallery_retry">Újra</string>
+    <string name="gallery_offline">Nincs kapcsolat: ez az utoljára mentett lista.</string>
+    <string name="gallery_app_update">Ehhez a galériához az app újabb verziója kell.</string>
+    <string name="gallery_install">Telepítés · %1$s</string>
+    <string name="gallery_update">Frissítés · %1$s</string>
+    <string name="gallery_use">Használat</string>
+    <string name="gallery_in_use">Használatban</string>
+    <string name="gallery_installed">Telepítve</string>
+    <string name="gallery_downloading">Letöltés… %1$d%%</string>
+    <string name="gallery_versions">Változatok</string>
+    <string name="gallery_labels">Feliratok</string>
+    <string name="gallery_replace">A(z) „%1$s” már a telefonon van. Ha lecseréled a galériabelire, a rajta végzett módosításaid elvesznek.</string>
+    <string name="gallery_err_network">Nem sikerült letölteni. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="gallery_err_verify">A letöltött fájl nem egyezik a galériabelivel. Nem lett telepítve.</string>
+</resources>

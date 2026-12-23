@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Tasarım galerisi</string>
+    <string name="gallery_open">Galeri…</string>
+    <string name="gallery_search_hint">Ad veya yapan</string>
+    <string name="gallery_with_map">Haritalı</string>
+    <string name="gallery_all">Tümü</string>
+    <string name="gallery_newest">Yeni gelenler</string>
+    <string name="gallery_popular">En çok indirilenler</string>
+    <string name="gallery_others">Diğer tasarımlar</string>
+    <string name="gallery_see_all">%1$d tasarımın tümü</string>
+    <string name="gallery_new">Yeni</string>
+    <string name="gallery_by">yapan: %1$s</string>
+    <string name="gallery_none">Bu aramaya uyan tasarım yok.</string>
+    <string name="gallery_failed">Galeri yüklenemedi. Bağlantını kontrol et.</string>
+    <string name="gallery_retry">Yeniden dene</string>
+    <string name="gallery_offline">Çevrimdışı: bu, son kaydedilen liste.</string>
+    <string name="gallery_app_update">Bu galeri için uygulamanın daha yeni bir sürümü gerekiyor.</string>
+    <string name="gallery_install">Yükle · %1$s</string>
+    <string name="gallery_update">Güncelle · %1$s</string>
+    <string name="gallery_use">Kullan</string>
+    <string name="gallery_in_use">Kullanımda</string>
+    <string name="gallery_installed">Yüklü</string>
+    <string name="gallery_downloading">İndiriliyor… %%%1$d</string>
+    <string name="gallery_versions">Sürümler</string>
+    <string name="gallery_labels">Etiketler</string>
+    <string name="gallery_replace">“%1$s” zaten telefonda. Galeridekiyle değiştirirsen üzerinde yaptığın değişiklikler silinir.</string>
+    <string name="gallery_err_network">İndirilemedi. Bağlantını kontrol edip yeniden dene.</string>
+    <string name="gallery_err_verify">İndirilen dosya galeridekiyle aynı değil. Yüklenmedi.</string>
+</resources>
