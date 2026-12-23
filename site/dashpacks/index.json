@@ -1398,8 +1398,8 @@
         "en": {
           "version": 2,
           "file": "en/refugio-en.rsdash",
-          "size": 4675350,
-          "sha256": "ce541e7f31ffa8fa47c931ef90cdd831eee91af089a4c22d761529f367f303dd",
+          "size": 4677032,
+          "sha256": "76a0740b69b597899297e680b03a72b510a9e66db1c035002206df87e1e42a2e",
           "preview": "en/refugio-en-noche.jpg"
         }
       }
@@ -2200,8 +2200,8 @@
       },
       "author": "RideScreen",
       "file": "calavera.rsdash",
-      "size": 2866223,
-      "sha256": "78f1dbc160816028ad5f1ed369ccd49b7332c83e3463a915ed5b7d52ba3b3e9a",
+      "size": 2867324,
+      "sha256": "48a147e4743f27d8a57e0391fcd8660943be23c7193877057d8325ad40a4d69e",
       "preview": "calavera-noche.jpg",
       "hasMap": false,
       "platforms": [
