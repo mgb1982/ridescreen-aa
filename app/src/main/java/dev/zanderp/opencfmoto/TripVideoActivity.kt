@@ -93,6 +93,17 @@ class TripVideoActivity : AppCompatActivity() {
 
     private val askVideos = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { scan() }
 
+    // Google Play build: no gallery permission, the rider picks the clips (kept readable across restarts)
+    private val pickClips = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isEmpty()) return@registerForActivityResult
+        for (u in uris) try { contentResolver.takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION) } catch (_: Exception) {}
+        prefs().edit().putStringSet(pickedKey(), picked() + uris.map { it.toString() }).apply()
+        scan()
+    }
+
+    private fun pickedKey() = "picked_" + trip.id
+    private fun picked(): Set<String> = prefs().getStringSet(pickedKey(), emptySet()).orEmpty().toSet()
+
     // v2.3 · 🎵 a song from the phone (kept readable across restarts)
     private val pickMusic = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@registerForActivityResult
@@ -121,7 +132,9 @@ class TripVideoActivity : AppCompatActivity() {
             typeface = ResourcesCompat.getFont(context, R.font.archivo_black)
         })
         root.addView(body(TripNames.title(this, trip) + " · " + trip.timeRangeText()))
-        root.addView(body(getString(R.string.tv_how)))
+        root.addView(body(getString(if (BuildConfig.VIDEO_PICKER) R.string.tv_how_pick else R.string.tv_how)))
+        if (BuildConfig.VIDEO_PICKER) root.addView(button(getString(R.string.tv_pick_clips)) { pickClips.launch(arrayOf("video/*")) },
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6) })
         status = body("").apply { setTextColor(color(R.color.text_primary)); textSize = 15f }
         root.addView(status)
         clipBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -238,7 +251,7 @@ class TripVideoActivity : AppCompatActivity() {
         }
         mark()
         markLook()
-        if (hasVideoAccess()) scan() else askVideos.launch(videoPermissions())
+        if (BuildConfig.VIDEO_PICKER || hasVideoAccess()) scan() else askVideos.launch(videoPermissions())
     }
 
     override fun onResume() {
@@ -369,21 +382,24 @@ class TripVideoActivity : AppCompatActivity() {
     }
 
     private fun scan() {
+        val picked = if (BuildConfig.VIDEO_PICKER) picked() else null
         status.setText(R.string.tv_searching)
         makeBtn.isEnabled = false; bestBtn.isEnabled = false
         io.execute {
-            val found = TripVideo.findClips(this, trip)
+            val found = if (picked != null) TripVideo.clipsOf(this, trip, picked.map { Uri.parse(it) }) else TripVideo.findClips(this, trip)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 allClips = found
                 if (found.isEmpty()) {
-                    status.setText(if (hasVideoAccess()) R.string.tv_none else R.string.tv_no_permission)
+                    if (picked != null) status.text = if (picked.isEmpty()) "" else getString(R.string.tv_none_picked)
+                    else status.setText(if (hasVideoAccess()) R.string.tv_none else R.string.tv_no_permission)
                     list.text = ""
                     clipBox.removeAllViews()
                     return@runOnUiThread
                 }
                 loadExcluded()
                 showClips()
+                if (picked != null && found.size < picked.size) clipBox.addView(body(getString(R.string.tv_picked_left_out)))
                 recallOffset()
                 renderJob()
             }

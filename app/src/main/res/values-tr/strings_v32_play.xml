@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="other_copy_title">Başka bir kopya yüklü</string>
+    <string name="other_copy_body">Bu telefonda ayrıca \"%1$s\" var; Google Play dışındaki sürüm. İkisi birlikte yüklüyken motorla bağlantı kopabilir.\n\nMotorlarını, sürüşlerini ve ayarlarını buraya taşımak için:\n1. Diğerini aç ve Ayarlar ▸ %2$s ▸ %3$s yoluna git.\n2. Burada “%4$s” seçeneğine dokun ve o dosyayı seç.\n3. Diğerini kaldır.\n\nSaat kullanıyorsan, saate Google Play sürümünü kur.</string>
+    <string name="other_copy_ok">Anladım</string>
+    <string name="tv_how_pick">Bu sürüş sırasında kaydettiğin klipleri (gözlük, aksiyon kamerası, telefon…) sırayla birleştirir; üstünde rotan, konumun, hızın ve saat görünür. Videoları sen seçersin: uygulama yalnızca işaretlediklerini görür.</string>
+    <string name="tv_pick_clips">Video seç</string>
+    <string name="tv_none_picked">Seçtiğin videoların hiçbiri bu sürüşün saatine ait değil.</string>
+    <string name="tv_picked_left_out">Bu sürüşün saatine ait olmayan videolar dışarıda bırakıldı.</string>
+</resources>

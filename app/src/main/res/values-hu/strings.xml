@@ -528,7 +528,8 @@
     <string name="notif_tap_resume">Koppints a tükrözés folytatásához a műszerfalra</string>
     <string name="notif_tap_for_trip">Koppints az út rögzítéséhez – az Android a háttérben letiltotta a GPS-t</string>
     <string name="bgloc_title">Utak rögzítése zsebben lévő telefonnal</string>
-    <string name="bgloc_body">Ha az app Bluetooth-on magától indul, az Android csak \"mindig\" engedélyezett helyhozzáféréssel ad teljes GPS-t. A következő képernyőn válaszd a \"Mindig engedélyezés\" lehetőséget. A helyet csak útrögzítés közben használjuk.</string>
+    <string name="bgloc_body">A RideScreen AA helyadatokat gyűjt, hogy rögzítse a túráidat, elmentse, hol parkoltál, és – ha bekapcsolod – felismerje a baleseteket és élőben megossza a helyzetedet, akkor is, ha az app be van zárva vagy nem használod.\n\nHa az app Bluetooth-on magától indul, az Android csak akkor ad neki teljes GPS-t, ha a következő képernyőn a \"%1$s\" lehetőséget választod.</string>
+    <string name="bgloc_option">Mindig engedélyezés</string>
     <string name="bgloc_allow">Tovább</string>
     <string name="bgloc_later">Most nem</string>
     <string name="notif_map_title">RideScreen AA Térkép</string>

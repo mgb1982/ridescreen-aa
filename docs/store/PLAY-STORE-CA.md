@@ -1,32 +1,43 @@
-# Fitxa de Google Play · Català
+# Google Play listing · CA
 
-**Títol (26/30):** RideScreen: quadre de moto
+## Title
+RideScreen: quadre de la moto
 
-**Descripció breu (77/80):** Android Auto sense fils per a quadres de moto Carbit/EasyConnect compatibles.
+## Short description
+Android Auto, mapa propi i els teus viatges al quadre de la moto, per Wi‑Fi.
 
-**Descripció completa (menys de 4.000 caràcters):**
+## Full description
+RideScreen porta el mòbil al quadre de la teva moto per Wi‑Fi. Tu tries què es veu: Android Auto, el mapa propi de RideScreen o la pantalla del mòbil en mirall.
 
-Porta Android Auto al quadre de la teva moto des del mòbil Android, per Wi‑Fi. RideScreen és una bifurcació independent d’OpenCfMoto per a quadres Carbit/EasyConnect (els que mostren un QR per aparellar el mòbil amb MotoPlay/EasyConnect). Es fa servir cada dia en una Zontes 125X i els usuaris l’han confirmada a les Zontes 125V, 125M, 368 (G/K/E), 703RR, T350X, 703F i 703T. La compatibilitat depèn de la moto i del quadre.
+Funciona amb quadres Carbit/EasyConnect, els que mostren un codi QR per emparellar el mòbil. Els usuaris l’han confirmada en Zontes 125X, 125V, 125M, 368 (G/K/E), 703RR, T350X, 703F i 703T. En altres motos depèn del quadre.
 
-**Al quadre**
+AL QUADRE
+• Android Auto amb les teves apps de mapes i música, i l’assistent de veu.
+• Mapa propi amb guia per veu: busca una destinació o segueix una ruta GPX amb les seves parades.
+• Mapes sense connexió per a les zones sense cobertura.
+• Límit de la via i avisos de radars fixos i de tram, només als països on es permeten.
+• Dissenys de quadre que pots canviar i personalitzar.
+• Connexió automàtica en arrencar, amb el mòbil a la butxaca.
 
-- Google Maps, Waze, Spotify i l’Assistent a la pantalla de la moto.
-- Connexió automàtica en arrencar, amb el mòbil a la butxaca.
-- Ajust de la pantalla en directe i assistent de veu.
+EN RUTA
+• Registre de viatges al mapa, amb rècords, trofeus i el teu any en moto.
+• Sortides en grup (en proves): cadascú veu al mapa on van els altres.
+• Vídeo del viatge: els teus clips amb la ruta, la velocitat i l’hora al damunt.
+• Posició en directe per a qui tu vulguis, només mentre la comparteixes.
+• On has aparcat, amb foto i indicacions a peu.
+• Gasolineres amb preus a Espanya, manteniment i consum real.
+• Detector de caigudes (experimental, apagat de sèrie): fa sonar una alarma al mòbil i al rellotge. No truca ni envia missatges. No és un dispositiu de seguretat certificat.
 
-**Al voltant de la ruta**
+AL RELLOTGE (WEAR OS)
+• Pròxim gir, brúixola cap a la moto aparcada, comandament per al quadre i alarma de caiguda.
 
-- On has aparcat, amb foto i indicacions a peu.
-- Benzina més barata a prop (Espanya), llibre de manteniment i consum real.
-- Registre de viatges acolorit per velocitat, mapa de calor, rècords, trofeus i el teu any en moto.
-- Vídeo del viatge amb mapa i velocitat, i ubicació en directe per compartir.
-- Detector de caigudes (experimental, opcional): alarma al mòbil i al rellotge i, després, un SMS amb la teva ubicació a fins a tres contactes. No és un dispositiu de seguretat certificat.
-- App per a Wear OS: propera girada, brúixola cap a la moto aparcada, creueta per a Android Auto i alarma de caiguda.
+CAIXA SENSE CLAU
+A la Zontes 125X pots veure el voltatge de la bateria, i blocar o desblocar la moto i obrir el seient o el dipòsit des de l’app. Necessita el codi de la teva moto. Comprova sempre la moto després de cada ordre. No s’ha provat en totes les motos.
 
-**Caixa sense clau (PKE)**
+PRIVADESA
+Sense comptes i sense anuncis. Els teus viatges es queden al mòbil. Els informes anònims d’errors es poden apagar a Ajustaments.
 
-A la Zontes 125X, RideScreen pot llegir per Bluetooth el voltatge de la bateria i l’estat de bloqueig de la caixa sense clau i, si ho configures, bloquejar o desbloquejar la moto i obrir el seient o la tapa del dipòsit des de l’app o un giny. Necessita el codi PKE de la teva moto i el McuID del seu QR d’informació; el McuID es queda al mòbil i no va a les còpies de seguretat. «Desbloquejar en connectar» és opcional, ve desactivat i només actua quan toques Connectar, mai en la connexió automàtica. Seient i dipòsit demanen confirmació. Comprova la moto després de cada ordre. No s’ha provat amb altres motos ni altres caixes.
+RideScreen és programari lliure (AGPL‑3.0) i va néixer com a bifurcació d’OpenCfMoto. No és una app oficial de Zontes, de CFMOTO ni de Google, ni està afiliada a cap d’elles. Android Auto i Wear OS són marques de Google LLC.
 
-RideScreen és programari lliure amb llicència AGPL‑3.0 o posterior, gratuït i sense anuncis. **No és una app oficial de Zontes ni de CFMoto**, ni està afiliada ni avalada per cap de les dues. Android Auto és una marca de Google LLC.
-
-Pots desactivar els informes anònims d’ús i errors a Configuració → Privacitat.
+## What's new
+Primera versió a Google Play. Si ja tenies RideScreen de la web, desa una còpia completa a Ajustaments, restaura-la en aquesta i desinstal·la l’altra.

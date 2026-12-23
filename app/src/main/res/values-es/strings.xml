@@ -556,7 +556,8 @@
     <string name="notif_tap_resume">Toca para reanudar la proyección en el cuadro</string>
     <string name="notif_tap_for_trip">Toca para grabar el viaje: Android bloqueó el GPS en segundo plano</string>
     <string name="bgloc_title">Grabar viajes con el móvil en el bolsillo</string>
-    <string name="bgloc_body">Cuando la app arranca sola por Bluetooth, Android solo le da GPS completo si la ubicación está permitida \"todo el tiempo\". Elige \"Permitir todo el tiempo\" en la siguiente pantalla. La ubicación solo se usa mientras se graba un viaje.</string>
+    <string name="bgloc_body">RideScreen AA recoge datos de ubicación para grabar tus viajes, guardar dónde aparcas y, si los activas, detectar accidentes y compartir tu posición en directo, incluso con la app cerrada o sin usar.\n\nCuando la app arranca sola por Bluetooth, Android solo le da GPS completo si eliges \"%1$s\" en la siguiente pantalla.</string>
+    <string name="bgloc_option">Permitir todo el tiempo</string>
     <string name="bgloc_allow">Continuar</string>
     <string name="bgloc_later">Ahora no</string>
     <string name="notif_map_title">Mapa de RideScreen AA</string>

@@ -58,11 +58,16 @@ object BackgroundLocationAsk {
         explain(a, remember = false)
     }
 
+    /** What the phone itself calls "Allow all the time" (Android 11+ tells; before, our translation). */
+    private fun optionLabel(a: Activity): String =
+        (if (Build.VERSION.SDK_INT >= 30) a.packageManager.backgroundPermissionOptionLabel.toString().ifBlank { null } else null)
+            ?: a.getString(R.string.bgloc_option)
+
     private fun explain(a: Activity, remember: Boolean) {
         val p = a.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val d = android.app.AlertDialog.Builder(a)
             .setTitle(R.string.bgloc_title)
-            .setMessage(R.string.bgloc_body)
+            .setMessage(a.getString(R.string.bgloc_body, optionLabel(a)))
             .setPositiveButton(R.string.bgloc_allow) { _, _ ->
                 LogBus.log("[trip] asking for 'allow all the time' location")
                 a.requestPermissions(arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION), REQ)

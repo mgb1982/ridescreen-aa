@@ -97,7 +97,8 @@ class SettingsHubActivity : AppCompatActivity() {
         loc.setOnClickListener { BackgroundLocationAsk.showFromSettings(this) }
         list.addView(loc)
         bgLocation = loc
-        // v2.5: last row, always there but quiet — Ko-fi on GitHub builds, Play Billing on the Play build.
+        // v2.5: last row, quiet — Ko-fi (not in the Play build, see [Support]).
+        if (!Support.available) return
         val support = LayoutInflater.from(this).inflate(R.layout.row_settings_section, list, false)
         support.findViewById<TextView>(R.id.row_icon).text = "☕"
         support.findViewById<TextView>(R.id.row_title).setText(R.string.settings_support)

@@ -326,6 +326,9 @@ class SetupActivity : AppCompatActivity() {
         wireResets()
         wireWatch()
         applySection()
+        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_RESTORE, false)) {
+            findViewById<MaterialButton>(R.id.full_backup_restore).performClick()
+        }
     }
 
     /**
@@ -929,6 +932,8 @@ class SetupActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** Opens straight in the file picker of "Restore backup" (see [OtherCopy]). */
+        const val EXTRA_RESTORE = "restore_backup"
         private const val REQ_PERMS = 42
         private const val PREFS = "opencfmoto_bike"
         private const val KEY_SEEN = "setup_seen"

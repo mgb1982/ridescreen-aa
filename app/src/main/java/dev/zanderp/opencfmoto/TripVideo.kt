@@ -116,28 +116,47 @@ object TripVideo {
                     // Our own finished videos ("RideScreen_20261015_1410.mp4", or a copy saved back
                     // from WhatsApp as "… (1).mp4") are not raw clips: never feed them back in.
                     if (name.startsWith("RideScreen_", ignoreCase = true) || name.startsWith("ridescreen-trip", ignoreCase = true)) continue
-                    val taken = c.getLong(2)
-                    val dur = c.getLong(4)
-                    val meta = metadata(ctx, uri)
-                    // Phones (and most cameras) name the file after the START of the recording, in
-                    // local time — more reliable than the container date, which some apps set to the
-                    // end of the clip or to the import time.
-                    val fromName = startFromName(name)
-                    val start = fromName ?: meta?.first ?: taken.takeIf { it > 0 } ?: continue
-                    LogBus.log("[VIDEO] clip $name: name=${fromName?.let { stamp(it) }} file=${meta?.first?.let { stamp(it) }} " +
-                        "taken=${if (taken > 0) stamp(taken) else "-"} added=${stamp(c.getLong(3) * 1000)} dur=${(meta?.second ?: dur) / 1000}s → start ${stamp(start)}")
-                    val durMs = meta?.second?.takeIf { it > 0 } ?: dur
-                    // Some cameras stamp the END of the recording: accept either reading.
-                    val overlaps = (start in (trip.start - MARGIN_MS)..(trip.end + MARGIN_MS)) ||
-                        (start - durMs in (trip.start - MARGIN_MS)..(trip.end + MARGIN_MS))
-                    if (!overlaps || durMs < 1000) continue
-                    out += Clip(uri, name, start, durMs, meta?.third?.get(0) ?: 0, meta?.third?.get(1) ?: 0, meta?.third?.get(2) ?: 0)
+                    out += clipOf(ctx, trip, uri, name, taken = c.getLong(2), added = c.getLong(3) * 1000, dur = c.getLong(4)) ?: continue
                 }
             }
         } catch (e: Exception) {
             LogBus.log("[VIDEO] gallery query failed: $e")
         }
         return out.sortedBy { it.startMs }
+    }
+
+    /** Blocking. The videos the rider picked in the system file picker (Play build), those recorded during [trip]. */
+    fun clipsOf(ctx: Context, trip: Trip, picked: Collection<Uri>): List<Clip> = picked.mapNotNull { uri ->
+        try {
+            var name = ""; var changed = 0L
+            ctx.contentResolver.query(uri, null, null, null, null)?.use { c ->
+                if (c.moveToFirst()) {
+                    c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME).takeIf { it >= 0 }?.let { name = c.getString(it).orEmpty() }
+                    c.getColumnIndex(android.provider.DocumentsContract.Document.COLUMN_LAST_MODIFIED).takeIf { it >= 0 }?.let { changed = c.getLong(it) }
+                }
+            }
+            clipOf(ctx, trip, uri, name, taken = changed, added = changed, dur = 0)
+        } catch (e: Exception) {
+            LogBus.log("[VIDEO] picked clip can't be read: $e"); null
+        }
+    }.sortedBy { it.startMs }
+
+    /** The clip if it was recorded during [trip], else null. Reads the file. */
+    private fun clipOf(ctx: Context, trip: Trip, uri: Uri, name: String, taken: Long, added: Long, dur: Long): Clip? {
+        val meta = metadata(ctx, uri)
+        // Phones (and most cameras) name the file after the START of the recording, in
+        // local time — more reliable than the container date, which some apps set to the
+        // end of the clip or to the import time.
+        val fromName = startFromName(name)
+        val start = fromName ?: meta?.first ?: taken.takeIf { it > 0 } ?: return null
+        LogBus.log("[VIDEO] clip $name: name=${fromName?.let { stamp(it) }} file=${meta?.first?.let { stamp(it) }} " +
+            "taken=${if (taken > 0) stamp(taken) else "-"} added=${stamp(added)} dur=${(meta?.second ?: dur) / 1000}s → start ${stamp(start)}")
+        val durMs = meta?.second?.takeIf { it > 0 } ?: dur
+        // Some cameras stamp the END of the recording: accept either reading.
+        val overlaps = (start in (trip.start - MARGIN_MS)..(trip.end + MARGIN_MS)) ||
+            (start - durMs in (trip.start - MARGIN_MS)..(trip.end + MARGIN_MS))
+        if (!overlaps || durMs < 1000) return null
+        return Clip(uri, name, start, durMs, meta?.third?.get(0) ?: 0, meta?.third?.get(1) ?: 0, meta?.third?.get(2) ?: 0)
     }
 
     private fun stamp(ms: Long) = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date(ms))

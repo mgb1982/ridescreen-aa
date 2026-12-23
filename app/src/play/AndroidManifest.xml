@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play build: the trip video asks for its clips with the system file picker, so the gallery permissions go
+     (Play only allows them to apps whose main purpose is the gallery). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <queries>
+        <!-- The copy from ridescreen.app (or OpenCfMoto): both at once fight for the bike (see OtherCopy). -->
+        <package android:name="dev.zanderp.opencfmoto" />
+    </queries>
+</manifest>

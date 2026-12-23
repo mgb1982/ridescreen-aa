@@ -1,17 +1,14 @@
-# OpenCfMoto — Privacy & Permissions
+# RideScreen AA — Privacy policy
 
-_Last updated: 2026-11-25 (RideScreen AA v2.5 test builds / release candidates)_
+_Last updated: 2026-12-23 (Google Play build, keyless box, how to delete your data)_
 
-> **RideScreen AA** is a fork of OpenCfMoto maintained by Manel (GitHub: mgb1982). Everything
-> below applies to it; the only difference is **who receives the anonymous reports** — since
-> v1.1 they go to a service run by the fork maintainer, not to the original OpenCfMoto project.
+This policy covers **RideScreen** (RideScreen AA) for Android and Wear OS, on Google Play and from
+[ridescreen.app](https://ridescreen.app). It is published by Manel (GitHub: mgb1982), an individual developer. The app is a
+fork of OpenCfMoto; nothing is sent to the original project.
 
-OpenCfMoto is a **local-first** app. It connects your phone to a CFMoto MotoPlay
-dashboard (T-Box) over the bike's own Wi-Fi and projects Android Auto or your
-screen to the dash. It has **no user accounts and no ads**. Bike profiles, trip
-logs, and full diagnostic logs stay on your phone unless *you* choose to share
-them.
-
+RideScreen AA is a **local-first** app. It connects your phone to a compatible motorcycle dash over the bike's own
+Wi-Fi and shows Android Auto, its own map or your screen on it. It has **no user accounts and no ads**, and your data
+is never sold. Bike profiles, trip logs and full diagnostic logs stay on your phone unless *you* choose to share them.
 This document explains what the app can access, why, and where data goes.
 
 ---
@@ -30,7 +27,7 @@ This document explains what the app can access, why, and where data goes.
 - Other traffic that leaves the phone (not to us as “who you are”):
   - **Map tiles** for the trip map are fetched from **OpenStreetMap** servers.
   - **Android Auto** content (Maps/Waze/media) is handled by Google's Android
-    Auto app under Google's own terms — OpenCfMoto only relays its video to the
+    Auto app under Google's own terms — RideScreen AA only relays its video to the
     dash.
 
 ---
@@ -41,15 +38,15 @@ This document explains what the app can access, why, and where data goes.
 
 | Permission | When | Why | What it does *not* mean |
 | --- | --- | --- | --- |
-| **Camera** | When you scan a bike's pairing QR code | Reads the T-Box QR shown on the dash | Not needed for normal streaming; frames are not recorded or uploaded |
+| **Camera** | When you scan a bike's pairing QR code | Reads the T-Box QR shown on the dash; also takes the parking photo if you want one | Not needed for normal streaming; nothing is uploaded |
 | **Location (fine)** | With Wi-Fi actions, and while recording a trip | Android requires location permission for Wi-Fi scanning/join; **and** the trip computer reads GPS to record your ride | See "Trip logging" below — this is the one feature that *does* record location, locally and only when enabled |
-| **Location (all the time)** *(optional)* | Asked once, after fine location; you can refuse | When the app starts by itself over Bluetooth with the phone in your pocket, Android only allows full GPS for the ride if this is granted | Still only read while a trip is being recorded; stays on the phone like the rest of trip logging |
+| **Location (all the time)** *(optional)* | Asked once, after fine location; you can refuse | Recording the ride, saving where you park and, if you turn them on, crash detection and live position sharing, even when the app is closed or not in use: when it starts by itself over Bluetooth with the phone in your pocket, Android only allows full GPS if this is granted | Not read when no ride or sharing is going on; it stays on the phone unless you start a feature that shares it (see [Ride extras](#ride-extras-v12) and [Group rides](#group-rides)) |
 | **Nearby Wi-Fi / network state** | When connecting to a saved or new bike | Finds and requests the bike's Wi-Fi access point and talks to the local T-Box | Not used to access unrelated networks or the internet on your behalf |
-| **Bluetooth (scan/connect)** | On the Setup screen's Bluetooth helper, and when you set the bike's keyless-box code | Reports whether the phone is paired to the bike so the handlebar media/call buttons work; connects to the bike's keyless box to read its battery voltage and lock state (read only) | Declared `neverForLocation`; not used to derive your location. The app does not lock or unlock the bike |
+| **Bluetooth (scan/connect)** | On the Setup screen's Bluetooth helper, and when you set the bike's keyless-box code | Reports whether the phone is paired to the bike so the handlebar media/call buttons work; connects to the bike's keyless box to read its battery voltage and lock state and, if you set it up, to lock, unlock or open the seat or the fuel cap | Declared `neverForLocation`; not used to derive your location. Orders to the bike travel only over Bluetooth |
 | **Bluetooth (advertise) / Nearby** | Only with Passenger mode | Lets a rider's phone and a paired passenger's phone find each other | No internet and no server involved; see "Passenger mode" below |
 | **Microphone** | When Android Auto is projected | Relays your helmet or phone microphone to Android Auto so “Ok Google” works | The app does not record or store audio |
 | **Calendar (read)** *(optional)* | Only if you enable calendar destinations | Suggests the location of your next calendar event as a one-tap destination | Read on the phone only; nothing is uploaded |
-| **Photos & videos (read)** *(optional)* | When you pick clips for the trip video | Lets the video editor read the clips you choose | Processed on the phone; shared only when you tap Share |
+| **Photos & videos (read)** *(optional, not in the Google Play build)* | When you make a trip video | Finds the clips filmed during the trip. The Google Play build does not ask for this: you choose the clips in Android's own file picker and the app sees only those | Processed on the phone; shared only when you tap Share |
 | **SMS (send)** *(GitHub build only)* | If you add emergency contacts for the fall detector | Sends the alert text if a crash is detected and you do not respond | Not in the Play Store build; never used otherwise |
 | **Notifications** | When starting mirroring / Android Auto (Android 13+) | Shows the required foreground-service status with controls to stop the session | Not telemetry; notifications stay on the phone |
 
@@ -91,7 +88,7 @@ Google account.
 
 ### Trip logging (location history)
 
-Unlike a pure connection app, OpenCfMoto includes a GPS **trip computer** that
+Unlike a pure connection app, RideScreen AA includes a GPS **trip computer** that
 **does record a location history** — your route and speed — while a trip is
 being logged. This is a deliberate feature, it is **on-device only**, and you
 control it:
@@ -114,6 +111,7 @@ When **Anonymous usage & crash reports** is on (Setup → Privacy):
 | App version / Android API level / UI locale | Bike SSID, Wi‑Fi password, QR secrets |
 | Phone model (e.g. “samsung SM-S918B”) and installed RAM, rounded | Serial numbers, IMEI, advertising ID |
 | Occasional “still installed” heartbeat | GPS trip routes or destinations |
+| The bike's dash **model number** from its pairing code (a number shared by many bikes), the dash's **screen size** (Android only) and whether the picture **reached the dash** (worked / did not / not tried) | The bike's Wi‑Fi name, MAC address, serial numbers, name or any other identifier of the bike |
 | Redacted crash stack / short error text | Dash video, camera frames, contacts |
 
 If the phone has no internet (or is only on the bike SoftAP), events stay in a
@@ -123,14 +121,26 @@ small local queue and upload later over cellular/home Wi‑Fi. Turning the toggl
 The ingest service is a Cloudflare Worker + D1 database run by the RideScreen AA
 maintainer; its full source is in this repository under [`telemetry/`](telemetry/).
 It stores only what the app sends (the random UUID, version info, Android API
-level, UI language, the phone model and RAM, and the redacted crash/error text). It does **not** store your
-IP address, country or any request headers. Records are deleted automatically
+level, UI language, the phone model and RAM, whether the app is the Android or the iPhone one, the dash model
+number, its screen size and whether the connection to the dash worked, and the redacted crash/error text), plus the country your
+connection comes from (a two-letter code such as ES or TH, as Cloudflare resolves it; since 27 Nov 2026). It does
+**not** store your IP address, city or any request headers (Cloudflare, as the host, keeps its own request logs for a few days:
+see [Group rides](#group-rides)). Records are deleted automatically
 after 180 days without activity. New crashes and errors trigger a private
 Telegram notification to the maintainer so they can be fixed quickly; the data is
 not shared with anyone else and is used for maintenance only.
 
 Builds of RideScreen AA up to v1 sent these reports to the original OpenCfMoto
 project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-telemetry)).
+
+## Website
+
+The website (ridescreen.app) counts page views and dash-pack downloads as **daily totals** (for example "page /guia/
+seen 12 times today", "pack X downloaded 3 times today"). It sets no cookies and stores no identifier and no IP address; a
+visit is told apart from a page view only by a flag that lives in the open tab (session storage) and disappears when it is
+closed. Nothing is sent if your browser sends Do Not Track or Global Privacy Control. The counters are received by the same
+open-source Worker as the anonymous reports (source under [`telemetry/`](telemetry/), see `src/web.js`) and rows are deleted
+after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, as described under [Group rides](#group-rides).)
 
 ## Ride extras (v1.2)
 
@@ -140,6 +150,8 @@ project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-
 - **Rain alert.** When a ride starts, the app asks [Open-Meteo](https://open-meteo.com) for the
   forecast at your position **rounded to about 1 km** (two decimals). No ID, no history; Open-Meteo
   receives the request like any website would (including your IP address). Off in Setup → Ride extras.
+  The same forecast, with the position rounded the same way, feeds the weather card on the dash and the
+  warning when rain is expected over your parked bike (asked for the parking spot).
 - **Turn vibrations on the watch.** Uses the navigation instructions Android Auto sends to the dash
   (next manoeuvre and distance). They only travel from your phone to your watch.
 - **Share my ride live** (off unless you start it each time). While active, your position and speed
@@ -175,22 +187,24 @@ project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-
   Android Auto navigation keys, music) is accepted. You can delete a passenger in the app. The pairing is
   excluded from Android backups.
 - **Keyless-box reading (v2.3/v2.4).** If you enter the code of your bike's keyless (PKE) box, the app
-  connects to it over Bluetooth and **only reads** the battery voltage and the lock state, to show the
-  battery card and to tell whether the engine is running (above ~13.2 V on, below ~12.8 V off). It does not
-  lock, unlock or write anything. The box's code and Bluetooth address are stored on the phone only, are
+  connects to it over Bluetooth and reads the battery voltage and the lock state, to show the
+  battery card and to tell whether the engine is running (above ~13.2 V on, below ~12.8 V off). If you also
+  give it the McuID of your bike's information QR, it can lock or unlock the bike and open the seat or the fuel
+  cap when you ask for it. The box's code, the McuID and the Bluetooth address are stored on the phone only, are
   never uploaded and are excluded from Android backups.
 - **Fall detector and black box (v2.3, experimental).** While armed during a ride, the detector keeps the
   last ~65 s of motion (acceleration, lean, GPS speed/heading/position) **in memory only**; nothing is written
   during a normal ride. If it detects an impact, the 60 s before and 30 s after are saved to a small file
   on the phone (the last 10 are kept) so you can read or share a summary. If you do not respond, the app
-  sends an SMS with a map link to up to 3 emergency contacts you chose (GitHub build only; the Play build
-  offers to call the first contact instead) and a second one later with a fresh position. It never calls
+  sends an SMS with a map link to up to 3 emergency contacts you chose (GitHub build only; the Google Play
+  build only sounds the alarm) and a second one later with a fresh position. It never calls
   emergency services by itself. The detector can be wrong: it is not a certified safety device. The
   contacts and the recordings stay on the phone and are excluded from Android backups.
 - **Traffic lights and road data.** The app downloads traffic-signal positions from OpenStreetMap through
-  the public Overpass service (`overpass-api.de`, with `overpass.kumi.systems` as a fallback), one request
-  per ~5 km map cell you ride through, and caches them on the phone. Offline map areas and nearby speed
-  limits or points of interest use the same service. The requests contain the map area (or a position),
+  the public Overpass service (`overpass-api.de`, with `overpass.private.coffee` and `overpass.kumi.systems`
+  as fallbacks), one request per ~5 km map cell you ride through, and caches them on the phone. The roads of
+  offline map areas, points of interest and the speed cameras and limits (see
+  [v3.0 additions](#v30-additions)) use the same service. The requests contain the map area (or a position),
   no ID and no history; Overpass sees them like any website would, including your IP address. The street
   name of each junction shown in *Your traffic lights* is looked up on Nominatim from the junction's
   coordinates (about 1 m precision, only for the few junctions shown, then cached on the phone); the
@@ -202,11 +216,13 @@ project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-
   and no exact position.
 - **Routes and place search.** When you plan a route or navigate to a place from the map, the start and
   destination coordinates go to a public routing service: Valhalla (`valhalla1.openstreetmap.de`) or the
-  OSRM demo server, or OpenRouteService if you add your own free API key. Place search sends the text you
-  type, with an approximate position to rank nearby results, to Photon (`photon.komoot.io`) and
-  Nominatim. The dash map style and tiles come from OpenFreeMap (`tiles.openfreemap.org`).
+  OSRM demo server, or OpenRouteService if you add your own free API key; the stops you add on the way go
+  too. The estimated arrival time of the arrival notice is computed with the same routing service from your
+  position and the saved destination. Place search sends the text you type, with your position to rank
+  nearby results, to Photon (`photon.komoot.io`) and Nominatim. The dash map style and tiles come from
+  OpenFreeMap (`tiles.openfreemap.org`).
 - **Trip video, maintenance, records, trophies, year in review.** Created and stored only on the phone.
-- **Updates.** The app and the watch app ask GitHub's public API (`api.github.com`) for the latest
+- **Updates** (not in the Google Play build, which Google Play updates). The app and the watch app ask GitHub's public API (`api.github.com`) for the latest
   RideScreen AA release. GitHub receives the request like any website would, including your IP address.
   Nothing about you is sent.
 
@@ -216,6 +232,64 @@ project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-
   in a maps app. It reads the spot from the phone and makes no network request of its own.
 - **Trip video fields.** The data fields you choose for a trip video are saved on the phone. The video is
   made and stored on the phone, and shared only when you tap Share.
+
+## v3.0 additions
+
+- **Speed cameras, average-speed sections and speed limits.** On by default; you can turn it off in the map
+  options (*Cameras and speed limit*). While it is on and the phone knows where you are, the app downloads the
+  speed cameras, average-speed sections and road speed limits around you, and asks again as you move. It asks,
+  in this order: (1) RideScreen's own files on `ridescreen.app`: `/data/limits/` (roads with their speed limit,
+  in cells of about 5 km) and `/data/cameras/` (one file per country, checked at most once a day). The server
+  sees which cells or which country you ask for, so roughly where you are, and your IP address, like any
+  website, but no ID and no exact position. (2) Where there is no file of ours, the public OpenStreetMap
+  service Overpass (`overpass-api.de`, with `overpass.private.coffee` and `overpass.kumi.systems` as
+  fallbacks), which receives a square of about 4 km around you (moved up to 1 km ahead when you ride faster
+  than 30 km/h), with no ID and no history, and sees your IP address like any website. The results are cached
+  on the phone. With the switch off, none of this is downloaded.
+- **Country.** To know which country you are in, and so whether cameras are shown there, the app asks the
+  phone's own geocoder (an Android system service) for the country of your position. On most Android phones
+  that service is provided by Google, under Google's terms.
+- **Offline maps.** The map tiles of an area you download come from OpenFreeMap (`tiles.openfreemap.org`);
+  the roads for routing without coverage come from Overpass. Both receive the area you chose, nothing else.
+- **Your usual route and the dash designs editor.** Your usual route is worked out from the trips saved on
+  the phone, and the editor runs inside the app; neither sends anything.
+
+## Group rides
+
+An optional feature: you create a group, or join one with an 8-character code, and the riders of the group see each
+other on a map. It needs no account and nothing is sent unless you create or join a group.
+
+- **What is sent.** While you are in a group, the app sends to the RideScreen server (the same Cloudflare Worker as the
+  anonymous reports; code in [`telemetry/src/grp/`](telemetry/src/grp/)) your **position, speed, heading and the nickname
+  you type** (at most 12 characters), about every 10 seconds (every 30 seconds when you are stopped), and receives the same
+  data from the other riders. During the ride you can change your nickname and, if you want, set a **small photo**
+  (a square picture of 96 × 96 pixels, about 6 KB): one of you, or of your bike, whichever you choose (for example
+  the photo of your bike from the garage). The photo is sent only when you choose one; if it shows the bike's number
+  plate, the group will see it too. If you create the group and choose to share a route, the app also sends the route's name, its line and its stops (a name and a position for each); see *Shared route* below.
+- **Who sees it.** Only the other riders of that group, on their phones. Anyone who has the group's code can join, so share
+  it only with people you ride with. Your phone holds a secret that proves to the server that you are a member; the server
+  keeps only a hash of it. There is no public page, search or export for groups.
+- **How long it is kept.** Positions are held only in the server's memory (no track history is written). The member list
+  (nicknames, the hash of each secret), the photos and the shared route are stored while the group lives and are **deleted when you leave
+  (your entry and your photo at once; the route stays for the others), two minutes after the creator ends the ride, ten minutes after the last rider has
+  left, and in any case 12 hours after the group was created**. Nothing about a group is kept after that. The other riders'
+  phones keep your photo only while the group lasts.
+- **Shared route (optional).** Only the person who created the group can share a route, and only when they decide to, after a notice that says who will see it. The route's name, its line and its stops (at most 200, a name and a position each) are sent to the other riders of the group, who are the only ones who can see it. The line is simplified (to about 20 m) before it is sent. When the route is longer than 2 km, it is sent without its first and last 300 metres and without the stops inside them, so the place where it starts or ends (often someone's home) is not shared. It is kept only while the group lives and is deleted when whoever shared it removes it, two minutes after the creator ends the ride, ten minutes after the last rider has left and in any case 12 hours after the group was created; it is not deleted when a rider leaves. Nobody starts it for you: each rider chooses whether to follow it. A rider's phone keeps a received route only while the group lasts, unless that rider saves it to their own routes (with no sender and no group).
+- **Quick messages.** You can send the group one of five ready-made messages (fuel stop, wait, stopping, help, all fine). The
+  server passes it on and keeps it only in memory, from 2 to 30 minutes depending on the message. A fuel stop can carry the
+  name and position of the petrol station you chose. There is no free text.
+- **Group notices.** The notices (someone stops, falls behind, loses signal, joins or leaves, the ride ends) are worked out on each phone from the data already shared in the group; they send nothing more to the server.
+- **How to leave.** Tap *Leave group*: your entry is removed and the app stops sending. If you only close the app or lose
+  coverage, the others see you as "lost" and your entry stays until the group is deleted as described above.
+- **What is not stored.** No account, no phone number and no IP address in the group data, and no per-rider log written by
+  RideScreen's code. To limit abuse the server keeps, in memory and for minutes, a counter per client under a name derived
+  from a salted hash of the connection that changes every day (not the address itself), and a number with the count of
+  groups created per hour.
+- **Host.** The service runs on Cloudflare, which as the host sees every request to the server, including the connection
+  address. Cloudflare's own Worker logs are switched on for this service and may record the web address of each request
+  (for groups it contains the group's code), request headers and connection details, for up to 7 days.
+  RideScreen's code writes no positions, nicknames or photos to them. This applies to every request to this server,
+  including the anonymous reports above.
 
 ## Android backups
 
@@ -233,10 +307,29 @@ Google's terms, not on any server of this project. After a restore you scan the 
   OSM's infrastructure and are subject to OpenStreetMap's own policies. Map data
   is © OpenStreetMap contributors (ODbL).
 - **Android Auto:** Navigation and media run inside Google's Android Auto app;
-  OpenCfMoto only receives and relays its video/audio to the dash. Anything
+  RideScreen AA only receives and relays its video/audio to the dash. Anything
   Android Auto or its apps send is governed by Google's and those apps' terms.
+- **Group rides:** nickname, position, optional photo and, if the creator shares it, the route (name, line and stops) go to the other riders of your group through the RideScreen server;
+  see [Group rides](#group-rides).
+- **Speed cameras and limits** (on by default): the area around you goes to `ridescreen.app` and to Overpass;
+  see [v3.0 additions](#v30-additions).
 - The **bike's Wi-Fi** is a local display transport and may have no internet.
   The app keeps it separate from your normal connectivity where Android allows.
+
+---
+
+## Keeping and deleting your data
+
+- **On the phone.** Everything is deleted when you uninstall the app or clear its storage. Trips, routes, bikes, places
+  and contacts can also be deleted one by one in the app.
+- **Anonymous reports.** Turning them off stops them and clears the queue. What was already received has no name and is
+  deleted after 180 days without activity.
+- **Live position.** Deleted 24 hours after you stop sharing.
+- **Group rides.** See [Group rides](#group-rides) for how long each thing is kept.
+- **Asking for a deletion.** Write to <hola@ridescreen.app> and say what you want deleted. As there are no accounts, we may
+  ask for the group code or the live link to find it.
+
+Everything the app sends to our server or to the public services above travels encrypted (HTTPS).
 
 ---
 
@@ -253,7 +346,8 @@ overlay dimming/seamless-resume simply stays off unless granted.
 
 ## Contact
 
-RideScreen AA questions: open an issue at <https://github.com/mgb1982/ridescreen-aa/issues>.
+RideScreen AA questions: <hola@ridescreen.app>, or open an issue at
+<https://github.com/mgb1982/ridescreen-aa/issues>.
 OpenCfMoto (the original project) is an independent, unofficial project by
 Alexandru: <https://alexandru.rocks>.
 

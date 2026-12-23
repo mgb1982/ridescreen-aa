@@ -388,7 +388,8 @@
     <string name="notif_tap_resume">Atinge ca să reiei proiecția pe bord</string>
     <string name="notif_tap_for_trip">Atinge ca să înregistrezi cursa — Android a blocat GPS-ul în fundal</string>
     <string name="bgloc_title">Înregistrează cursele cu telefonul în buzunar</string>
-    <string name="bgloc_body">Când aplicația pornește singură prin Bluetooth, Android îi dă GPS complet doar dacă locația e permisă \"tot timpul\". Alege \"Permite tot timpul\" pe ecranul următor. Locația e folosită doar cât se înregistrează o cursă.</string>
+    <string name="bgloc_body">RideScreen AA colectează date de localizare pentru a înregistra traseele tale, a salva unde parchezi și, dacă le activezi, a detecta accidentele și a-ți partaja poziția în direct, chiar și când aplicația este închisă sau nu o folosești.\n\nCând aplicația pornește singură prin Bluetooth, Android îi dă GPS complet doar dacă alegi \"%1$s\" pe ecranul următor.</string>
+    <string name="bgloc_option">Permite tot timpul</string>
     <string name="bgloc_allow">Continuă</string>
     <string name="bgloc_later">Nu acum</string>
     <string name="notif_map_title">Hartă RideScreen AA</string>

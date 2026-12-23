@@ -388,7 +388,8 @@
     <string name="notif_tap_resume">Tippe, um die Projektion auf das Display fortzusetzen</string>
     <string name="notif_tap_for_trip">Tippe, um die Fahrt aufzuzeichnen – Android hat GPS im Hintergrund blockiert</string>
     <string name="bgloc_title">Fahrten mit dem Handy in der Tasche aufzeichnen</string>
-    <string name="bgloc_body">Startet die App selbst per Bluetooth, gibt Android ihr volles GPS nur mit Standortzugriff \"immer\". Wähle im nächsten Bildschirm \"Immer zulassen\". Der Standort wird nur während einer Fahrtaufzeichnung genutzt.</string>
+    <string name="bgloc_body">RideScreen AA erfasst Standortdaten, um deine Fahrten aufzuzeichnen, deinen Parkplatz zu speichern und – wenn du sie einschaltest – Stürze zu erkennen und deine Position live zu teilen, auch wenn die App geschlossen ist oder nicht verwendet wird.\n\nStartet die App selbst per Bluetooth, gibt Android ihr volles GPS nur, wenn du auf dem nächsten Bildschirm \"%1$s\" wählst.</string>
+    <string name="bgloc_option">Immer zulassen</string>
     <string name="bgloc_allow">Weiter</string>
     <string name="bgloc_later">Nicht jetzt</string>
     <string name="notif_map_title">RideScreen AA-Karte</string>

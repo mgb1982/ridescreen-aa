@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="other_copy_title">Masz zainstalowaną drugą kopię</string>
+    <string name="other_copy_body">Na tym telefonie jest też \"%1$s\", wersja spoza Google Play. Gdy działają obie naraz, połączenie z motocyklem może się zrywać.\n\nAby przenieść motocykle, przejazdy i ustawienia:\n1. Otwórz drugą aplikację i wejdź w Ustawienia ▸ %2$s ▸ %3$s.\n2. Tutaj stuknij „%4$s” i wybierz ten plik.\n3. Odinstaluj drugą aplikację.\n\nJeśli używasz zegarka, zainstaluj na nim wersję z Google Play.</string>
+    <string name="other_copy_ok">Rozumiem</string>
+    <string name="tv_how_pick">Łączy po kolei nagrania zrobione podczas tego przejazdu (kamera w kasku, kamera sportowa, telefon…) i nakłada na nie trasę, pozycję, prędkość i godzinę. Filmy wybierasz sam: aplikacja widzi tylko te, które zaznaczysz.</string>
+    <string name="tv_pick_clips">Wybierz filmy</string>
+    <string name="tv_none_picked">Żaden z wybranych filmów nie pochodzi z czasu tego przejazdu.</string>
+    <string name="tv_picked_left_out">Filmy spoza czasu tego przejazdu zostały pominięte.</string>
+</resources>

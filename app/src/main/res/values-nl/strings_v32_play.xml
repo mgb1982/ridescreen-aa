@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="other_copy_title">Je hebt nog een kopie geïnstalleerd</string>
+    <string name="other_copy_body">Op deze telefoon staat ook \"%1$s\", de versie van buiten Google Play. Met allebei tegelijk kan de verbinding met de motor mislukken.\n\nZo haal je je motoren, ritten en instellingen over:\n1. Open de andere en ga naar Instellingen ▸ %2$s ▸ %3$s.\n2. Tik hier op “%4$s” en kies dat bestand.\n3. Verwijder de andere.\n\nGebruik je het horloge? Installeer daarop de versie van Google Play.</string>
+    <string name="other_copy_ok">Begrepen</string>
+    <string name="tv_how_pick">Zet de clips die je tijdens deze rit hebt gefilmd (bril, actiecamera, telefoon…) op volgorde, met je route, positie, snelheid en tijd eroverheen. Jij kiest de video’s: de app ziet alleen wat je aanvinkt.</string>
+    <string name="tv_pick_clips">Video’s kiezen</string>
+    <string name="tv_none_picked">Geen van de gekozen video’s is van het tijdstip van deze rit.</string>
+    <string name="tv_picked_left_out">Video’s die niet van het tijdstip van deze rit zijn, zijn weggelaten.</string>
+</resources>

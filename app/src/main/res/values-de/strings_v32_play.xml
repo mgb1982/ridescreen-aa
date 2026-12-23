@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="other_copy_title">Du hast noch eine zweite Kopie installiert</string>
+    <string name="other_copy_body">Auf diesem Handy ist auch \"%1$s\" installiert, die Version von außerhalb des Google Play Store. Sind beide gleichzeitig installiert, kann die Verbindung zum Motorrad ausfallen.\n\nSo übernimmst du Motorräder, Fahrten und Einstellungen:\n1. Öffne die andere App und geh zu Einstellungen ▸ %2$s ▸ %3$s.\n2. Tippe hier auf „%4$s“ und wähle diese Datei.\n3. Deinstalliere die andere App.\n\nWenn du die Uhr nutzt, installiere darauf die Google-Play-Version.</string>
+    <string name="other_copy_ok">Verstanden</string>
+    <string name="tv_how_pick">Fügt die Clips, die du auf dieser Fahrt gefilmt hast (Brille, Actionkamera, Handy …), der Reihe nach zusammen, mit Route, Position, Geschwindigkeit und Uhrzeit als Einblendung. Du wählst die Videos aus: Die App sieht nur die, die du markierst.</string>
+    <string name="tv_pick_clips">Videos auswählen</string>
+    <string name="tv_none_picked">Keines der ausgewählten Videos stammt aus dem Zeitraum dieser Fahrt.</string>
+    <string name="tv_picked_left_out">Videos, die nicht aus dem Zeitraum dieser Fahrt stammen, wurden weggelassen.</string>
+</resources>

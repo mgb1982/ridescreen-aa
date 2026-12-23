@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="other_copy_title">Máš nainstalovanou další kopii</string>
+    <string name="other_copy_body">V tomto telefonu je také \"%1$s\", verze mimo Google Play. Když jsou obě najednou, připojení k motorce může selhat.\n\nAbys sem přenesl motorky, jízdy a nastavení:\n1. Otevři tu druhou a jdi do Nastavení ▸ %2$s ▸ %3$s.\n2. Tady klepni na „%4$s“ a vyber ten soubor.\n3. Tu druhou odinstaluj.\n\nPokud používáš hodinky, nainstaluj do nich verzi z Google Play.</string>
+    <string name="other_copy_ok">Rozumím</string>
+    <string name="tv_how_pick">Spojí v pořadí klipy, které jsi natočil během této jízdy (brýle, akční kamera, telefon…), s trasou, polohou, rychlostí a časem nahoře. Videa vybíráš ty: aplikace vidí jen ta, která označíš.</string>
+    <string name="tv_pick_clips">Vybrat videa</string>
+    <string name="tv_none_picked">Žádné z vybraných videí nebylo natočeno během této jízdy.</string>
+    <string name="tv_picked_left_out">Videa, která nebyla natočena během této jízdy, byla vynechána.</string>
+</resources>

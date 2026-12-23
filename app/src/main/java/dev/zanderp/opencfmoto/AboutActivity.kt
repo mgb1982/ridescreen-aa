@@ -47,8 +47,11 @@ class AboutActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btn_about_discord).setOnClickListener {
             openUrl(URL_ISSUES)
         }
-        // RideScreen AA donations (Ko-fi on GitHub builds, Google Play Billing on the Play build).
-        findViewById<MaterialButton>(R.id.btn_about_kofi).setOnClickListener { Support.open(this) }
+        // RideScreen AA tips (Ko-fi; not in the Play build).
+        findViewById<MaterialButton>(R.id.btn_about_kofi).apply {
+            setOnClickListener { Support.open(this@AboutActivity) }
+            if (!Support.available) visibility = android.view.View.GONE
+        }
         findViewById<MaterialButton>(R.id.btn_about_license).setOnClickListener {
             openUrl(URL_NOTICE)
         }

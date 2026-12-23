@@ -230,7 +230,8 @@
     <string name="notif_tap_resume">点按恢复投屏到仪表</string>
     <string name="notif_tap_for_trip">点按记录此行程 — Android 阻止了后台 GPS</string>
     <string name="bgloc_title">手机放在口袋里也能记录行程</string>
-    <string name="bgloc_body">当应用通过 Bluetooth 自动启动时，只有位置权限设为“始终允许”，Android 才会给它完整的 GPS。请在下一个页面选择“始终允许”。位置信息只在记录骑行时使用。</string>
+    <string name="bgloc_body">RideScreen AA 会收集位置数据，用于记录你的行程、保存停车位置，以及在你开启时用于摔车检测和实时位置共享。即使应用已关闭或未在使用，也会收集位置数据。\n\n当应用通过 Bluetooth 自动启动时，只有你在下一个页面选择“%1$s”，Android 才会给它完整的 GPS。</string>
+    <string name="bgloc_option">始终允许</string>
     <string name="bgloc_allow">继续</string>
     <string name="bgloc_later">以后再说</string>
     <string name="notif_map_title">RideScreen AA 地图</string>
