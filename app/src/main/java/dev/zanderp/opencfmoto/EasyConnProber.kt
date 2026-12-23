@@ -1304,8 +1304,8 @@ class EasyConnProber(
      * One sender thread per socket. Writes go through [PxcFrame.write]'s `synchronized(out)`, so
      * they interleave safely with the read loop's acks.
      *
-     * Only for dashes that stay silent: once the dash sends a heartbeat of its own on this socket
-     * ([PxcHandshake.dashHeartbeats]) we stop and just answer, as Carbit Ride does. The Voge 37504
+     * Except on the portrait Voge: once that dash sends a heartbeat of its own on this socket
+     * ([PxcHandshake.dashHeartbeats]) we stop and just answer, as Carbit Ride does. It
      * (Wi-Fi capture, 11 Dec 2026) heartbeats CAR_CTRL every second and never answers ours there, and
      * its clock only keeps the phone's time with no heartbeat of ours on CAR_DATA either
      * ([PxcHandshake.noDataHeartbeat]).

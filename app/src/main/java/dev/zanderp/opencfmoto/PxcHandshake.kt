@@ -62,8 +62,11 @@ class PxcHandshake(
     private val dashHeartbeatSockets: MutableSet<Socket> =
         java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
 
-    /** True once the dash has sent its own 0x70000000 on [socket]: then the phone only answers them. */
-    fun dashHeartbeats(socket: Socket): Boolean = socket in dashHeartbeatSockets
+    /**
+     * True once the dash has sent its own 0x70000000 on [socket]: then the phone only answers them. Only on the
+     * portrait Voge, where it was tested: other dashes that heartbeat by themselves work today with ours too.
+     */
+    fun dashHeartbeats(socket: Socket): Boolean = vogeDash() && socket in dashHeartbeatSockets
 
     fun forgetHeartbeatSocket(socket: Socket) {
         dashHeartbeatSockets.remove(socket)
