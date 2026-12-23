@@ -5,14 +5,17 @@ package dev.zanderp.opencfmoto
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.widget.EditText
 import android.widget.Toast
 import androidx.core.content.ContextCompat
@@ -24,11 +27,14 @@ import java.util.concurrent.Executors
  * "Share my ride live": a temporary link (RideScreen AA's own Cloudflare Worker, telemetry/src/live.js)
  * that shows where you are on a map. Off until you start it; it stops by itself a few minutes after
  * the ride ends, when you stop it, or after 12 h. Positions are deleted a day after it ends.
+ *
+ * With the phone asleep and no bike connected, [LiveShareService] keeps the loop and the GPS below going.
  */
 object LiveShare {
     private const val PREFS = "live_share"
     private const val SEND_EVERY_MS = 10_000L
     private const val AUTO_END_AFTER_RIDE_MS = 3 * 60_000L
+    private const val END_WAKE_MS = 60_000L
 
     private val main = Handler(Looper.getMainLooper())
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "live-share").apply { isDaemon = true } }
@@ -39,6 +45,9 @@ object LiveShare {
     @Volatile var url: String? = null
         private set
     private var listening = false
+    /** The bike session is on: its own foreground service keeps the app alive, and the link ends soon after it. */
+    @Volatile private var bikeSession = false
+    private var lifecycleHooked = false
     @Volatile private var fix: Location? = null
     @Volatile private var lastSentFix = 0L
 
@@ -53,7 +62,7 @@ object LiveShare {
         }
     }
 
-    private val autoEnd = Runnable { stop(reason = "ride ended") }
+    private val autoEnd = Runnable { end(reason = "ride ended") }
 
     private val gps = LocationListener { l -> fix = l }
 
@@ -101,6 +110,7 @@ object LiveShare {
                     startGps(app)
                     main.removeCallbacks(tick)
                     main.post(tick)
+                    syncService()
                     shareLink(activity)
                 }
             } catch (e: Exception) {
@@ -124,8 +134,20 @@ object LiveShare {
         }
     }
 
-    fun stop(reason: String = "user") {
-        val i = id ?: return
+    /**
+     * The rider stops sharing. [onResult] comes once, on the main thread: true when the server has confirmed that the
+     * link is over, false when the first attempt failed and it stays pending ([sendEnds] tells the rider and goes on
+     * trying). The screen that asked may be gone by then.
+     */
+    fun stop(onResult: ((confirmed: Boolean) -> Unit)? = null) = end("user", onResult)
+
+    private fun end(reason: String, onResult: ((Boolean) -> Unit)? = null) {
+        val i = id
+        if (i == null) {   // already stopped (two taps): only an end still on its way is not confirmed
+            val waiting = appCtx?.let { endPending(it) } == true
+            onResult?.let { main.post { it(!waiting) } }
+            return
+        }
         val t = token
         val ctx = appCtx
         id = null
@@ -135,11 +157,53 @@ object LiveShare {
         main.removeCallbacks(autoEnd)
         stopGps()
         LogBus.log("[LIVE] sharing stopped ($reason)")
-        if (ctx == null) return
+        if (ctx == null) { onResult?.let { main.post { it(false) } }; return }
         // On disk until the server says it is done: with no signal the link went on showing the last position.
         prefs(ctx).edit().remove(KEY_OPEN).commit()
         editEnds(ctx) { LiveEnds.add(it, i, t ?: "") }
-        sendEnds(ctx, 0, tell = reason == "user")
+        val awake = keepAwake(ctx)   // before the service goes: the phone may be asleep in a pocket
+        syncService()
+        sendEnds(ctx, 0, LiveStop(i, tell = reason == "user") { ok ->
+            runCatching { if (awake?.isHeld == true) awake.release() }
+            onResult?.invoke(ok)
+        })
+    }
+
+    /** The stop being sent by [sendEnds]'s first attempt. */
+    private class LiveStop(val id: String, val tell: Boolean, val done: (Boolean) -> Unit)
+
+    private fun keepAwake(ctx: Context): PowerManager.WakeLock? = try {
+        (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager)
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ridescreen:live-end")
+            .apply { setReferenceCounted(false); acquire(END_WAKE_MS) }
+    } catch (_: Exception) { null }
+
+    /** Starts [LiveShareService] while sharing with the app visible, and stops it when the link is over. */
+    private fun syncService() {
+        val ctx = appCtx ?: return
+        main.post {
+            when (LiveKeepAlive.serviceAction(active, LiveShareService.running, AppVisibility.inForeground, canLocate(ctx), bikeSession)) {
+                GroupKeepAlive.ServiceAction.START -> LiveShareService.start(ctx)
+                GroupKeepAlive.ServiceAction.STOP -> LiveShareService.stop(ctx)
+                GroupKeepAlive.ServiceAction.NONE -> Unit
+            }
+        }
+    }
+
+    /** A link resumed after Android closed the app, or a bike session that ended: the service starts with the next screen opened. */
+    private fun hookLifecycle(ctx: Context) {
+        val app = ctx as? Application ?: return
+        if (lifecycleHooked) return
+        lifecycleHooked = true
+        app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
+            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
+            override fun onActivityStarted(activity: Activity) { if (id != null) syncService() }
+            override fun onActivityResumed(activity: Activity) {}
+            override fun onActivityPaused(activity: Activity) {}
+            override fun onActivityStopped(activity: Activity) {}
+            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
+            override fun onActivityDestroyed(activity: Activity) {}
+        })
     }
 
     /** A link already stopped here that the server has not confirmed as ended yet. */
@@ -150,15 +214,25 @@ object LiveShare {
         prefs(ctx).edit().putString(KEY_ENDS, change(prefs(ctx).getString(KEY_ENDS, null))).commit()
     }
 
-    private fun sendEnds(ctx: Context, tries: Int, tell: Boolean = false) {
+    private fun sendEnds(ctx: Context, tries: Int, stop: LiveStop? = null) {
         io.execute {
-            for ((i, t) in LiveEnds.list(prefs(ctx).getString(KEY_ENDS, null))) {
+            fun answer(done: Boolean) {
+                if (stop == null) return
+                main.post {
+                    if (!done && stop.tell) Toast.makeText(ctx, R.string.live_stop_pending, Toast.LENGTH_LONG).show()
+                    stop.done(done)
+                }
+            }
+            var answered = false
+            // The one just stopped goes first: an older one with no answer would hold its result back.
+            for ((i, t) in LiveEnds.list(prefs(ctx).getString(KEY_ENDS, null)).sortedByDescending { it.first == stop?.id }) {
                 val done = try { post("${base()}/v1/live/$i/end", "{}", t); true } catch (_: HttpGone) { true } catch (_: Exception) { false }
                 if (done) editEnds(ctx) { LiveEnds.remove(it, i) }
+                if (i == stop?.id) { answered = true; answer(done) }
             }
+            if (!answered) answer(true)   // no longer in the list: a retry already on its way ended it
             if (!endPending(ctx)) return@execute
             LogBus.log("[LIVE] the server has not confirmed the end yet — trying again")
-            if (tell) main.post { Toast.makeText(ctx, R.string.live_stop_pending, Toast.LENGTH_LONG).show() }
             main.postDelayed({ sendEnds(ctx, tries + 1) }, LiveEnds.waitMs(tries))
         }
     }
@@ -171,6 +245,7 @@ object LiveShare {
         if (!available) return
         val ctx = context.applicationContext
         appCtx = ctx
+        hookLifecycle(ctx)
         if (endPending(ctx)) sendEnds(ctx, 0)
         val o = prefs(ctx).getString(KEY_OPEN, null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return
         id = o.optString("id").ifEmpty { return }
@@ -181,6 +256,7 @@ object LiveShare {
             startGps(ctx)
             main.removeCallbacks(tick); main.post(tick)
             main.removeCallbacks(autoEnd); main.postDelayed(autoEnd, AUTO_END_AFTER_RIDE_MS)   // onSession(true) stops this
+            syncService()   // only if a screen is already open; from the background Android refuses it
         }
     }
 
@@ -192,9 +268,10 @@ object LiveShare {
 
     /** Called from RideExtras.onSession: end a few minutes after the ride (not on a quick reconnect). */
     fun onSession(active: Boolean) {
+        bikeSession = active
         main.post {
             main.removeCallbacks(autoEnd)
-            if (!active && id != null) main.postDelayed(autoEnd, AUTO_END_AFTER_RIDE_MS)
+            if (!active && id != null) { main.postDelayed(autoEnd, AUTO_END_AFTER_RIDE_MS); syncService() }
         }
     }
 
@@ -217,7 +294,7 @@ object LiveShare {
             try {
                 post("${base()}/v1/live/$i", body, t)
             } catch (e: HttpGone) {
-                main.post { stop(reason = "expired") }
+                main.post { end(reason = "expired") }
             } catch (_: Exception) {
                 // No signal for a moment: the next tick tries again.
             }

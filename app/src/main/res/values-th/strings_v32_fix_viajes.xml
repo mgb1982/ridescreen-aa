@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="week_line_main_u">%1$s ใน %2$d ทริป · ขับ %3$s</string>
+    <string name="week_line_longest_u">ทริปที่ยาวที่สุด: %1$s</string>
+    <string name="trips_import_save_failed">บันทึกทริปไม่ได้ (พื้นที่เก็บข้อมูลเต็มหรือเปล่า?)</string>
+</resources>

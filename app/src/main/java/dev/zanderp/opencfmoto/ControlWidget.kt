@@ -27,8 +27,6 @@ import android.text.TextUtils
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 
 /**
@@ -57,6 +55,34 @@ class ControlWidget : AppWidgetProvider() {
         @Volatile private var app: Context? = null
         @Volatile private var lastState: St? = null
         @Volatile private var lastReadingKey: String? = null
+
+        /** Older than a day, a keyless-box reading is no longer "the state of the bike": it is shown as a past event. */
+        internal const val READING_FRESH_MS = 24 * 60 * 60 * 1000L
+
+        internal fun readingStale(nowMs: Long, atMs: Long): Boolean = nowMs - atMs > READING_FRESH_MS
+
+        /** Calendar days between [atMs] and [nowMs] in [tz] (0 = today, 1 = yesterday). */
+        internal fun dayDiff(nowMs: Long, atMs: Long, tz: java.util.TimeZone = java.util.TimeZone.getDefault()): Int {
+            val day = 24 * 60 * 60 * 1000L
+            return (Math.floorDiv(nowMs + tz.getOffset(nowMs), day) - Math.floorDiv(atMs + tz.getOffset(atMs), day)).toInt()
+        }
+
+        /** "18:30" today, "yesterday · 18:30" the day before; a stale reading: "last seen <date> <time>". Localised by the system. */
+        private fun readingWhen(ctx: Context, nowMs: Long, atMs: Long, fresh: Boolean): String {
+            val time = android.text.format.DateUtils.formatDateTime(ctx, atMs, android.text.format.DateUtils.FORMAT_SHOW_TIME)
+            if (!fresh) {
+                val d = android.text.format.DateUtils.formatDateTime(
+                    ctx, atMs, android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_ABBREV_MONTH or
+                        android.text.format.DateUtils.FORMAT_SHOW_TIME,
+                )
+                return ctx.getString(R.string.widget_reading_old, d)
+            }
+            if (dayDiff(nowMs, atMs) == 0) return time
+            val day = android.text.format.DateUtils.getRelativeTimeSpanString(
+                atMs, nowMs, android.text.format.DateUtils.DAY_IN_MILLIS, android.text.format.DateUtils.FORMAT_ABBREV_RELATIVE,
+            )
+            return "$day \u00B7 $time"
+        }
 
         /** Remember the app context and redraw once (also after the Garage photo or bike changed). */
         fun init(ctx: Context) { app = ctx.applicationContext; lastState = null; onPhase(ConnectionState.phase) }
@@ -223,21 +249,27 @@ class ControlWidget : AppWidgetProvider() {
             c.drawText(TextUtils.ellipsize(name, tp, w - 2 * padX, TextUtils.TruncateAt.END).toString(), padX, ph - 30f * k, tp)
 
             val r = runCatching { PkeBattery.last(ctx) }.getOrNull()
+            val now = System.currentTimeMillis()
+            // Nothing "current" from an old reading: past 24 h neither the lock state nor the voltage are shown
+            // as if they were true now, only when it was last heard. Yesterday's reading says "yesterday".
+            val fresh = r != null && !readingStale(now, r.atMs)
             val parts = buildList {
-                when (r?.locked) {
+                if (fresh) when (r?.locked) {
                     true -> add(ctx.getString(R.string.widget_state_locked))
                     false -> add(ctx.getString(R.string.widget_state_unlocked))
                     null -> Unit
                 }
-                r?.volts?.let { add(String.format(Locale.getDefault(), "%.1f V", it)) }
-                r?.let { add(SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(it.atMs))) }
+                if (r != null) {
+                    r.volts?.let { v -> if (!readingStale(now, r.voltsAtMs)) add(String.format(Locale.getDefault(), "%.1f V", v)) }
+                    add(readingWhen(ctx, now, r.atMs, fresh))
+                }
             }
             val status = if (parts.isEmpty()) ctx.getString(R.string.widget_state_none) else parts.joinToString(" · ")
             val sp = TextPaint(Paint.ANTI_ALIAS_FLAG)
             sp.typeface = font(ctx, R.font.archivo_regular)
             sp.color = TEXT2
             sp.textSize = 11f * k
-            val glyphRes = when (r?.locked) { true -> R.drawable.ic_line_lock; false -> R.drawable.ic_line_unlock; null -> 0 }
+            val glyphRes = if (!fresh) 0 else when (r?.locked) { true -> R.drawable.ic_line_lock; false -> R.drawable.ic_line_unlock; null -> 0 }
             var x = padX
             if (glyphRes != 0) {
                 drawIcon(c, icon(ctx, glyphRes, TEXT2), padX + 7f * k, ph - 13f * k, 15f * k)

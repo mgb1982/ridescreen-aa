@@ -64,13 +64,21 @@ class ScreenMarginsActivity : AppCompatActivity() {
     }
 
     private fun persist() {
-        ScreenMargins.set(
+        // Same canvas the "Fit to dash" page uses: the live one, the one seen before, or 800 x 480.
+        val (cw, ch) = AaVideoBridge.pipeline?.canvasSize() ?: VideoPrefs.detectedPanelSize(this) ?: (800 to 480)
+        ScreenMargins.canvasW = cw; ScreenMargins.canvasH = ch
+        val ok = ScreenMargins.setChecked(
             this,
             findViewById<SeekBar>(R.id.seek_margin_top).progress,
             findViewById<SeekBar>(R.id.seek_margin_bottom).progress,
             findViewById<SeekBar>(R.id.seek_margin_left).progress,
             findViewById<SeekBar>(R.id.seek_margin_right).progress,
         )
+        if (!ok) {
+            // Too little room left: nothing saved, the sliders go back to what is saved.
+            syncFromPrefs()
+            android.widget.Toast.makeText(this, R.string.margins_too_big, android.widget.Toast.LENGTH_SHORT).show()
+        }
         refreshSummary()
     }
 

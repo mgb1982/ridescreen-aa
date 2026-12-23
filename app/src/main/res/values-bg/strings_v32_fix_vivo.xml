@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Не е заключено: двигателят работи.</string>
+    <string name="live_notif_title">Споделяне на местоположението</string>
+    <string name="live_notif_text">Всеки с връзката може да види къде сте</string>
+    <string name="live_notif_stop">Спиране</string>
+</resources>

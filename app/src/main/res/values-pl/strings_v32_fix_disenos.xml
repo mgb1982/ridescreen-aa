@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">„%1$s” jest już zainstalowany. Zastąpić go tym plikiem?</string>
+    <string name="dash_pack_replace">Zastąp</string>
+    <string name="margins_too_big">Przy takich marginesach na ekranie zostaje za mało miejsca. Zachowano ostatnie poprawne.</string>
+</resources>

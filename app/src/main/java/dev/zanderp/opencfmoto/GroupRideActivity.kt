@@ -596,8 +596,21 @@ class GroupRideActivity : AppCompatActivity() {
         return ownPhotoBmp
     }
 
+    /** One photo import at a time: decoding and writing happen off the main thread, a second pick meanwhile is ignored. */
+    private val photoBusy = java.util.concurrent.atomic.AtomicBoolean(false)
+
     private val photoPicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null && GroupProfile.importCustom(this, uri)) profileDone(null)
+        if (uri != null && photoBusy.compareAndSet(false, true)) {
+            val app = applicationContext
+            Thread({
+                val ok = try { GroupProfile.importCustom(app, uri) } catch (_: Throwable) { false }
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    photoBusy.set(false)
+                    if (!ok) return@post
+                    if (isFinishing || isDestroyed) GroupRide.profileChanged(app, null) else profileDone(null)
+                }
+            }, "group-photo").start()
+        }
     }
 
     private fun profileDone(newName: String?) {
@@ -781,7 +794,9 @@ class GroupRideActivity : AppCompatActivity() {
         if (points.isEmpty()) return
         if (!force && points.size < 2 && fittedFor >= 0) return
         fittedFor = marks.size
-        LogBus.log("[GROUP] map framed on ${points.size} point(s): lat ${"%.3f".format(java.util.Locale.ROOT, points.minOf { it.first })}..${"%.3f".format(java.util.Locale.ROOT, points.maxOf { it.first })} lon ${"%.3f".format(java.util.Locale.ROOT, points.minOf { it.second })}..${"%.3f".format(java.util.Locale.ROOT, points.maxOf { it.second })}")
+        // No coordinates in the shared log (privacy): only how many points and how wide the frame is, in km.
+        val spanKm = maxOf(points.maxOf { it.first } - points.minOf { it.first }, (points.maxOf { it.second } - points.minOf { it.second }) * 0.7) * 111.0
+        LogBus.log("[GROUP] map framed on ${points.size} point(s), about ${"%.0f".format(java.util.Locale.ROOT, spanKm)} km wide")
         e.fitPoints(points)
     }
 }

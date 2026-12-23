@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dash_building_loop">正在生成 %1$d km 环线…</string>
+    <string name="map_dash_loop_name">环线 %1$d km</string>
+</resources>

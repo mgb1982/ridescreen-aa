@@ -269,25 +269,40 @@ object PaxLink {
 
     private val payloads = object : PayloadCallback() {
         override fun onPayloadReceived(endpointId: String, payload: Payload) {
+            // A peer's message can be incomplete or hostile: nothing it says may crash the app.
+            try { handlePayload(endpointId, payload) } catch (e: Exception) { log("ignored a bad message: ${e.javaClass.simpleName}") }
+        }
+
+        private fun handlePayload(endpointId: String, payload: Payload) {
             val ctx = app ?: return
             val o = try { JSONObject(String(payload.asBytes() ?: return)) } catch (_: Exception) { return }
             when (o.optString("t")) {
                 // passenger side
                 "pair" -> {
-                    savePeers(ctx, "riders", riders(ctx).filter { it.id != o.getString("id") } +
-                        Peer(o.getString("id"), o.optString("name"), o.getString("s")))
-                    peerName = o.optString("name"); pendingPair = null
+                    // Only while this phone is pairing (code confirmed) and from that rider; otherwise anyone connected could plant a rider.
+                    val id = o.optString("id"); val secret = o.optString("s")
+                    if (!PaxRules.pairAccepted(mode == Mode.PASSENGER_CONNECTED && pendingPair != null, pendingPair?.first, id, secret)) {
+                        log("ignored an unexpected pairing message"); return
+                    }
+                    savePeers(ctx, "riders", riders(ctx).filter { it.id != id } + Peer(id, o.optString("name").take(40), secret))
+                    peerName = o.optString("name").take(40); pendingPair = null
                     log("paired with a rider")
                     changed()
                 }
                 "challenge" -> {
+                    if (mode != Mode.PASSENGER_CONNECTED) return
                     val rider = connectingTo?.id?.let { id -> riders(ctx).firstOrNull { it.id == id } } ?: return
                     send(JSONObject().put("t", "hello").put("id", myId(ctx)).put("mac", mac(rider.secret, o.optString("n"))))
                 }
                 "welcome" -> {
-                    peerName = o.optString("name")
+                    if (mode != Mode.PASSENGER_CONNECTED) return
+                    peerName = o.optString("name").take(40)
                     val a = o.optJSONArray("places") ?: JSONArray()
-                    riderPlaces = (0 until a.length()).map { a.getJSONObject(it).let { p -> p.getInt("slot") to p.optString("name") } }
+                    riderPlaces = (0 until a.length()).mapNotNull { i ->
+                        val p = a.optJSONObject(i) ?: return@mapNotNull null
+                        val slot = p.optInt("slot", -1)
+                        if (PaxRules.placeSlotOk(slot, SavedPlaces.COUNT)) slot to p.optString("name").take(60) else null
+                    }
                     changed()
                 }
                 // rider side

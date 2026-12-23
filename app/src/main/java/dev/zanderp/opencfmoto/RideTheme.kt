@@ -121,6 +121,24 @@ object RideThemeStore {
         return true
     }
 
+    /** Which [revision] each screen was created with. */
+    private val applied = java.util.WeakHashMap<Activity, Int>()
+
+    /**
+     * Home holds the steps of a connect that is under way (the delayed Android Auto trigger, the permission or Wi‑Fi
+     * answer it waits for): created again then, they would be lost. Once projecting nothing of the link is its own
+     * (see [BikeLink]), so it can be created again like any other screen.
+     */
+    internal fun mayRecreate(isHome: Boolean, phase: Phase): Boolean = !(isHome && phase.busy)
+
+    /** Creates [activity] again if its colours are old. Home also asks when a connect ends (MainActivity.renderStatus). */
+    fun recreateIfOld(activity: Activity) {
+        if ((applied[activity] ?: revision) == revision) return
+        if (!mayRecreate(activity is MainActivity, ConnectionState.phase)) return
+        applied[activity] = revision   // asked once: the old screen is still here for a moment
+        activity.recreate()
+    }
+
     /**
      * Every screen gets the two overlays before it is created, and is created again when it comes back to the front
      * with an older theme. Translucent hosts and the screens of other themes take the overlays too: they only set
@@ -128,7 +146,6 @@ object RideThemeStore {
      */
     fun install(app: Application) {
         load(app)
-        val applied = java.util.WeakHashMap<Activity, Int>()
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityPreCreated(activity: Activity, savedInstanceState: Bundle?) {
                 overlay(activity, current)
@@ -136,9 +153,7 @@ object RideThemeStore {
             }
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
             override fun onActivityStarted(activity: Activity) {}
-            override fun onActivityResumed(activity: Activity) {
-                if ((applied[activity] ?: revision) != revision) activity.recreate()
-            }
+            override fun onActivityResumed(activity: Activity) = recreateIfOld(activity)
             override fun onActivityPaused(activity: Activity) {}
             override fun onActivityStopped(activity: Activity) {}
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}

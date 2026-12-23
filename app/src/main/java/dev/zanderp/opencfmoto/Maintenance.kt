@@ -53,6 +53,8 @@ object Maintenance {
         val log: List<Entry>,
         /** km recorded by the app for this bike, never reset (refuel maths survive odometer fixes). */
         val appKm: Double = 0.0,
+        /** When the rider last typed the odometer reading (0 = unknown, old books). Rides that ended before it are already in it. */
+        val odoAt: Long = 0L,
     ) {
         val odometer: Double? get() = odoBaseKm?.let { it + kmSinceBase }
     }
@@ -77,6 +79,7 @@ object Maintenance {
                 o.optJSONArray("tasks")?.let { a -> (0 until a.length()).map { taskFrom(a.getJSONObject(it)) } } ?: defaultTasks(ctx),
                 o.optJSONArray("log")?.let { a -> (0 until a.length()).map { entryFrom(a.getJSONObject(it)) } } ?: emptyList(),
                 o.optDouble("appKm", 0.0),
+                o.optLong("odoAt", 0L),
             )
         } catch (_: Exception) {
             Book(key, null, 0.0, defaultTasks(ctx), emptyList())
@@ -89,6 +92,7 @@ object Maintenance {
         b.odoBaseKm?.let { o.put("odoBase", it) }
         o.put("kmSince", b.kmSinceBase)
         o.put("appKm", b.appKm)
+        if (b.odoAt > 0) o.put("odoAt", b.odoAt)
         o.put("tasks", JSONArray().apply { b.tasks.forEach { put(taskJson(it)) } })
         o.put("log", JSONArray().apply { b.log.takeLast(300).forEach { put(entryJson(it)) } })
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("book_${b.bikeKey}", o.toString()).apply()
@@ -122,6 +126,7 @@ object Maintenance {
     )
 
     /** Swap the task list for [plan], keeping when each matching task was last done and the rider's own tasks. */
+    @Synchronized
     fun applyPlan(ctx: Context, plan: List<Task>) {
         val b = load(ctx)
         val old = b.tasks.associateBy { it.id }
@@ -175,11 +180,13 @@ object Maintenance {
 
     // ---------------------------------------------------------------- actions
 
+    @Synchronized
     fun setOdometer(ctx: Context, km: Double) {
         val b = load(ctx)
-        save(ctx, b.copy(odoBaseKm = km, kmSinceBase = 0.0))
+        save(ctx, b.copy(odoBaseKm = km, kmSinceBase = 0.0, odoAt = System.currentTimeMillis()))
     }
 
+    @Synchronized
     fun markDone(ctx: Context, taskId: String, atKm: Double? = null) {
         val b = load(ctx)
         // Unknown km stays unknown (not 0): otherwise setting the odometer later makes it look overdue.
@@ -195,11 +202,13 @@ object Maintenance {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove("notified_${b.bikeKey}_$taskId").apply()
     }
 
+    @Synchronized
     fun updateTask(ctx: Context, task: Task) {
         val b = load(ctx)
         save(ctx, b.copy(tasks = b.tasks.map { if (it.id == task.id) task else it }))
     }
 
+    @Synchronized
     fun addTask(ctx: Context, name: String, everyKm: Int?, everyMonths: Int?, firstKm: Int? = null) {
         val b = load(ctx)
         val id = "custom_${System.currentTimeMillis()}"
@@ -208,20 +217,38 @@ object Maintenance {
         save(ctx, b.copy(tasks = b.tasks + Task(id, name, everyKm, everyMonths, lastKm, System.currentTimeMillis(), firstKm = firstKm)))
     }
 
+    @Synchronized
     fun deleteTask(ctx: Context, taskId: String) {
         val b = load(ctx)
         save(ctx, b.copy(tasks = b.tasks.filter { it.id != taskId }))
     }
 
+    @Synchronized
     fun addRefuel(ctx: Context, liters: Double, euros: Double?) {
         val b = load(ctx)
         // Refuels are positioned on the never-reset app km, so "Correct km" doesn't skew consumption.
         save(ctx, b.copy(log = b.log + Entry(System.currentTimeMillis(), b.appKm, "fuel", null, liters, euros)))
     }
 
-    /** Every saved ride adds its km to the selected bike's odometer estimate. */
+    /** A ride older than this when saved (an imported GPX, an old file) is history, not new riding. */
+    internal const val MAX_AGE_FOR_ODOMETER_MS = 3L * 24 * 3_600_000L
+
+    /**
+     * Does a ride that ended at [tripEnd] add to the odometer estimate? Not if it ended before the
+     * rider's last reading ([odoAt]: that reading already includes it) nor if it is not from now
+     * (an imported or late-recovered file). Pure, for tests.
+     */
+    internal fun countsForOdometer(odoAt: Long, tripEnd: Long, now: Long): Boolean =
+        tripEnd >= odoAt && now - tripEnd <= MAX_AGE_FOR_ODOMETER_MS
+
+    /** Every saved ride adds its km to the selected bike's odometer estimate (new riding only, see [countsForOdometer]). */
+    @Synchronized
     fun onTripSaved(ctx: Context, trip: Trip) {
         val b = load(ctx)
+        if (!countsForOdometer(b.odoAt, trip.end, System.currentTimeMillis())) {
+            LogBus.log("[MAINT] a ride was not added to the odometer (older than the reading or not recent)")
+            return
+        }
         save(ctx, b.copy(kmSinceBase = b.kmSinceBase + trip.distanceKm, appKm = b.appKm + trip.distanceKm))
     }
 
@@ -334,7 +361,6 @@ object Maintenance {
             .filter { it.level == Level.DUE || it.level == Level.SOON }
             .filter { s -> prefs.getString("notified_${b.bikeKey}_${s.task.id}", null) != s.level.name }
         if (due.isEmpty()) return
-        prefs.edit().apply { due.forEach { putString("notified_${b.bikeKey}_${it.task.id}", it.level.name) } }.apply()
         val lines = due.map { "${it.task.name}: ${statusText(app, it)}" }
         LogBus.log("[MAINT] due: ${lines.joinToString(" · ")}")
         val nm = app.getSystemService(NotificationManager::class.java) ?: return
@@ -353,9 +379,9 @@ object Maintenance {
             .setAutoCancel(true)
             .setContentIntent(open)
             .build()
-        try {
-            nm.notify(NOTIF_ID, n)
-        } catch (_: SecurityException) {
+        // 3.2: only what really went out is remembered as announced; with notifications off it comes again later.
+        if (NoticeGate.post(app, nm, CHANNEL, NOTIF_ID, n)) {
+            prefs.edit().apply { due.forEach { putString("notified_${b.bikeKey}_${it.task.id}", it.level.name) } }.apply()
         }
     }
 }

@@ -189,8 +189,9 @@ class CrashSettingsActivity : AppCompatActivity() {
 
         setContentView(scroll)
         ViewCompat.setOnApplyWindowInsetsListener(scroll) { v, insets ->
-            val s = insets.getInsets(SafeInsets.BARS)
+            val s = insets.getInsets(SafeInsets.BARS_IME)
             v.setPadding(s.left, s.top, s.right, s.bottom)
+            SafeInsets.revealFocused(this, insets)
             insets
         }
     }
@@ -245,9 +246,19 @@ class CrashSettingsActivity : AppCompatActivity() {
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             row.addView(MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
                 text = "✕"
+                contentDescription = getString(R.string.crash_contact_remove_desc, c.name.ifBlank { c.number })
+                minimumWidth = dp(48); minimumHeight = dp(48)
                 setOnClickListener {
-                    CrashDetector.setContacts(this@CrashSettingsActivity, CrashDetector.contacts(this@CrashSettingsActivity).filter { it.number != c.number })
-                    refresh()
+                    // An emergency contact is not deleted by a stray tap: ask first.
+                    MaterialAlertDialogBuilder(this@CrashSettingsActivity)
+                        .setTitle(getString(R.string.crash_contact_remove_title, c.name.ifBlank { c.number }))
+                        .setMessage(R.string.crash_contact_remove_msg)
+                        .setPositiveButton(R.string.crash_contact_remove_yes) { _, _ ->
+                            CrashDetector.setContacts(this@CrashSettingsActivity, CrashDetector.contacts(this@CrashSettingsActivity).filter { it.number != c.number })
+                            refresh()
+                        }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
                 }
             })
             contactsBox.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6) })

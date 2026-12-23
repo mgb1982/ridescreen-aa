@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">Android Auto ile RideScreen haritası arasında geçiş yapmak</string>
+    <string name="hn32_style_next">Sonraki tasarım</string>
+    <string name="hn32_style_prev">Önceki tasarım</string>
+    <string name="hn32_recording_cd">Bu sürüş kaydediliyor. Görmek veya durdurmak için dokun</string>
+</resources>

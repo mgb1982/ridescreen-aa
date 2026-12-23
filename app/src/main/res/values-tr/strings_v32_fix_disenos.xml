@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">“%1$s” zaten yüklü. Bu dosyayla değiştirilsin mi?</string>
+    <string name="dash_pack_replace">Değiştir</string>
+    <string name="margins_too_big">Bu kenar boşlukları göstergede çok az yer bırakıyor. Son geçerli değerler korundu.</string>
+</resources>

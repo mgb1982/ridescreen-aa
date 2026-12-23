@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · απόσταση στις %2$s</string>
+    <string name="widget_reading_old">Τελευταία ένδειξη %1$s</string>
+    <string name="crash_contact_remove_desc">Αφαίρεση επαφής έκτακτης ανάγκης %1$s</string>
+    <string name="crash_contact_remove_title">Αφαίρεση της επαφής %1$s;</string>
+    <string name="crash_contact_remove_msg">Αυτό το άτομο δεν θα λαμβάνει πλέον το μήνυμα ειδοποίησης ατυχήματος.</string>
+    <string name="crash_contact_remove_yes">Αφαίρεση</string>
+    <string name="bgloc_settings">Ρυθμίσεις εφαρμογής</string>
+    <string name="bgloc_already">Η τοποθεσία επιτρέπεται ήδη συνεχώς.</string>
+    <string name="bgloc_row_sub">Η τοποθεσία επιτρέπεται μόνο όσο η εφαρμογή είναι ανοιχτή</string>
+</resources>

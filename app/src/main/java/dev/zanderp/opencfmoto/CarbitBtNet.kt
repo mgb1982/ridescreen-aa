@@ -126,7 +126,12 @@ object CarbitBtNet {
 
             val ap = startLocalHotspot(ctx, log) ?: return false
             val body = JSONObject().put("ssid", ap.ssid).put("pwd", ap.pwd).put("auth", ap.auth).put("ip", ap.ip ?: "").toString().toByteArray()
-            ask(CMD_NOTIFY_AP_INFO, body)
+            val answer = ask(CMD_NOTIFY_AP_INFO, body)
+            // The format of the dash's answer to this command is not known for sure (no log shows a refusal), so a
+            // reply, whatever it says, keeps counting as accepted; the answer is logged and "no answer" is marked as
+            // unknown, not as a failure, so bikes that work today keep working.
+            if (answer == null) log("hotspot details sent; the dash gave no answer (unknown whether it accepted them)")
+            else log("hotspot details sent; the dash answered 0x${Integer.toHexString(answer.first)} ${answer.second.take(120)}")
             return true
         } catch (e: Exception) {
             log("failed: $e")

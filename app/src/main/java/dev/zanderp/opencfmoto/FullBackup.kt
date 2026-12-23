@@ -28,6 +28,7 @@ object FullBackup {
     private const val FORMAT = "ridescreen.fullbackup"
     private const val VERSION = 1
     private const val MAX_FILE = 100L * 1024 * 1024
+    private const val MAX_MANIFEST = 256 * 1024
     private val ROOTS = listOf("shared_prefs", "files", "databases")
 
     data class Result(val ok: Boolean, val message: String)
@@ -66,6 +67,32 @@ object FullBackup {
             if (skipped > 0) " " + res.getQuantityString(R.plurals.fmt_backup_skipped, skipped, skipped) else "")
     }
 
+    /** At most [max] bytes of the current zip entry (a manifest is a few hundred bytes; a bogus one must not fill the memory). */
+    private fun readCapped(zip: java.io.InputStream, max: Int): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(4096)
+        while (out.size() < max) {
+            val n = zip.read(buf, 0, minOf(buf.size, max - out.size()))
+            if (n < 0) break
+            out.write(buf, 0, n)
+        }
+        return out.toByteArray()
+    }
+
+    private val inspectIo = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "backup-inspect").apply { isDaemon = true } }
+
+    /**
+     * [inspect] off the main thread (the picked file can be on a cloud provider and slow or hang).
+     * [onDone] runs on the main thread, and only while [alive] says the screen is still there.
+     */
+    fun inspectAsync(ctx: Context, uri: Uri, alive: () -> Boolean, onDone: (Pair<JSONObject?, String?>) -> Unit) {
+        val app = ctx.applicationContext
+        inspectIo.execute {
+            val r = try { inspect(app, uri) } catch (e: Throwable) { null to "Can't read the backup: ${e.message}" }
+            android.os.Handler(android.os.Looper.getMainLooper()).post { if (alive()) onDone(r) }
+        }
+    }
+
     /** Checks the zip is one of ours and returns its manifest (or an error). */
     fun inspect(ctx: Context, uri: Uri): Pair<JSONObject?, String?> = try {
         ctx.contentResolver.openInputStream(uri).use { input ->
@@ -74,7 +101,7 @@ object FullBackup {
                 var e = zip.nextEntry
                 while (e != null) {
                     if (e.name == "manifest.json") {
-                        val m = JSONObject(zip.readBytes().toString(Charsets.UTF_8))
+                        val m = JSONObject(readCapped(zip, MAX_MANIFEST).toString(Charsets.UTF_8))
                         return if (m.optString("format") == FORMAT) m to null else null to "Not a RideScreen AA full backup"
                     }
                     e = zip.nextEntry

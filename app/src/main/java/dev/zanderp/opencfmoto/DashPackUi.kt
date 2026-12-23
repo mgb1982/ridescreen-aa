@@ -50,19 +50,34 @@ object DashPackUi {
             val w = r.installed.pack.window
             if (w != null && !availableToday(r.installed)) base + "\n" + ctx.getString(R.string.dash_pack_unavailable, windowText(w)) else base
         }
-        is DashPackStore.Result.Failed -> ctx.getString(R.string.dash_pack_failed, r.reason)
+        is DashPackStore.Result.Failed ->
+            if (r.existing != null) ctx.getString(R.string.dash_pack_exists, r.existing.pack.name)
+            else ctx.getString(R.string.dash_pack_failed, r.reason)
     }
 
+    /** The copy (up to 16 MB) is made off the main thread; the chooser opens when it is ready. */
     fun share(ctx: Context, inst: DashPackStore.Installed) {
-        val f = DashPackStore.shareCopy(ctx, inst.pack.id) ?: return
-        val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
-        val send = Intent(Intent.ACTION_SEND).apply {
-            type = "application/zip"
-            putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_TEXT, ctx.getString(R.string.dash_pack_share_text, name(ctx, inst)))
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        ctx.startActivity(Intent.createChooser(send, ctx.getString(R.string.dash_pack_share)))
+        val app = ctx.applicationContext
+        val id = inst.pack.id
+        val text = ctx.getString(R.string.dash_pack_share_text, name(ctx, inst))
+        val title = ctx.getString(R.string.dash_pack_share)
+        Thread({
+            val f = try { DashPackStore.shareCopy(app, id) } catch (_: Exception) { null } ?: return@Thread
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                try {
+                    val uri = FileProvider.getUriForFile(app, app.packageName + ".fileprovider", f)
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "application/zip"
+                        putExtra(Intent.EXTRA_STREAM, uri)
+                        putExtra(Intent.EXTRA_TEXT, text)
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    val chooser = Intent.createChooser(send, title)
+                    if (ctx !is android.app.Activity) chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    ctx.startActivity(chooser)
+                } catch (_: Exception) {}
+            }
+        }, "dash-pack-share").start()
     }
 
     /** The "Imported designs" part of the style sheet. */

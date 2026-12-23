@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">El receptor d\'Android Auto no s\'ha pogut iniciar: el port 5288 està ocupat. Tanca qualsevol altra còpia de l\'app, espera uns segons i prem Connecta de nou.</string>
+    <string name="conn_detail_mirror_ended">Android ha deixat de compartir la pantalla (pot passar en bloquejar el mòbil). Torna a duplicar-la.</string>
+    <string name="main_mirror_ready_body">Per rodar, el millor és compartir la pantalla sencera. Si has triat una sola app, deixa-la a la vista: en segon pla Android no envia imatge.\n\nNo bloquegis el mòbil: Android pot deixar de compartir.\n\nTocar el quadre no controla les apps del mòbil.</string>
+    <string name="main_mirror_already">La pantalla ja és al quadre. Per tornar a començar, prem abans Atura.</string>
+</resources>

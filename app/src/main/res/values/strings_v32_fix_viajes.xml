@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2 audit · trips group: weekly summary with the app's distance unit (the value already carries km or mi). -->
+    <string name="week_line_main_u">%1$s in %2$d rides · %3$s riding</string>
+    <string name="week_line_longest_u">Longest ride: %1$s</string>
+    <string name="trips_import_save_failed">The ride could not be saved (is the storage full?).</string>
+</resources>

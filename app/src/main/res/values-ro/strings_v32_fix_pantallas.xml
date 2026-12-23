@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · distanța la %2$s</string>
+    <string name="widget_reading_old">Ultima citire %1$s</string>
+    <string name="crash_contact_remove_desc">Elimină contactul de urgență %1$s</string>
+    <string name="crash_contact_remove_title">Elimini pe %1$s?</string>
+    <string name="crash_contact_remove_msg">Această persoană nu va mai primi alerta de accident.</string>
+    <string name="crash_contact_remove_yes">Elimină</string>
+    <string name="bgloc_settings">Setările aplicației</string>
+    <string name="bgloc_already">Locația este deja permisă tot timpul.</string>
+    <string name="bgloc_row_sub">Locația este permisă doar cât timp aplicația este deschisă</string>
+</resources>

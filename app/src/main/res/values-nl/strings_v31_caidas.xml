@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="crash_dash_title">Valpartij? Uw contactpersonen worden over %1$d s gewaarschuwd</string>
-    <string name="crash_dash_cancel">Annuleren: tik op Ik ben OK op de telefoon of het horloge, of druk op een knop van de motor</string>
+    <string name="crash_dash_cancel">Annuleren: tik op Ik ben OK op de telefoon of het horloge, of druk drie keer achter elkaar op dezelfde knop van de motor</string>
     <string name="crash_dash_test_tag">TEST</string>
     <string name="crash_warn_call">Bellen toestaan (tik hier)</string>
 </resources>

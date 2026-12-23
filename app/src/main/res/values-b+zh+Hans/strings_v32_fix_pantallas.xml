@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · %2$s 测得的距离</string>
+    <string name="widget_reading_old">上次读数 %1$s</string>
+    <string name="crash_contact_remove_desc">移除紧急联系人 %1$s</string>
+    <string name="crash_contact_remove_title">移除 %1$s？</string>
+    <string name="crash_contact_remove_msg">这个人将不再收到摔车提醒。</string>
+    <string name="crash_contact_remove_yes">移除</string>
+    <string name="bgloc_settings">应用设置</string>
+    <string name="bgloc_already">已始终允许使用位置信息。</string>
+    <string name="bgloc_row_sub">仅在应用打开时允许使用位置信息</string>
+</resources>

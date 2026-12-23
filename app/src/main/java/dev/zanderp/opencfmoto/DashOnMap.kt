@@ -74,20 +74,76 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
                 if (faceView.visibility != seen) faceView.visibility = seen
                 showGroup(if (whole) GroupRide.dashText(context) else null, w, h)
                 if (whole) { lastSig = null; postDelayed(this, WHOLE_TICK_MS); return }
-                val now = SystemClock.uptimeMillis()
-                val sig = DashboardMode.liveSignature(app)
-                if (sig != lastSig || now - lastAt >= FORCE_MS) {
-                    val t0 = SystemClock.uptimeMillis()
-                    face = try { DashboardMode.liveRender(app, w, h) } catch (_: Exception) { face }
-                    val ms = SystemClock.uptimeMillis() - t0
-                    if (ms > 60 && !slowLogged) { slowLogged = true; LogBus.log("[DASHBOARD] over the map: one picture took $ms ms to draw") }
-                    lastSig = sig
-                    lastAt = now
-                    faceView.invalidate()
+                // 3.2 · the signature and the picture are made off the main thread (they read the phone's location,
+                // the trip, the group and decode pictures); here only the next job is asked for, never two at once.
+                if (!busy) {
+                    busy = true
+                    request(app, w, h, gen, lastSig, SystemClock.uptimeMillis() - lastAt >= FORCE_MS)
                 }
             }
             postDelayed(this, TICK_MS)
         }
+    }
+
+    // ── off-main rendering with three buffers: the one on show, the one shown just before (the render thread of the
+    // view may still read it) and the one being drawn. Only the latest frame counts: a result of an older
+    // generation (stop, size change, dashboard off) is dropped.
+    private val bufs = arrayOfNulls<Bitmap>(3)
+    private var shownIdx = -1
+    private var prevIdx = -1
+    private var gen = 0
+    private var busy = false
+    private var exec: java.util.concurrent.ExecutorService? = null
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+
+    private fun request(app: Context, w: Int, h: Int, g: Int, known: String?, force: Boolean) {
+        val ex = exec ?: java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "dash-on-map") }.also { exec = it }
+        val shown = shownIdx
+        val prev = prevIdx
+        try {
+            ex.execute {
+                var idx = -1
+                var sig: String? = null
+                var ms = 0L
+                try {
+                    val s = DashboardMode.liveSignature(app)
+                    if (force || known == null || s != known) {
+                        val t0 = SystemClock.uptimeMillis()
+                        val src = DashboardMode.liveRender(app, w, h)
+                        idx = (0..2).first { it != shown && it != prev }
+                        var b = bufs[idx]
+                        if (b == null || b.width != w || b.height != h) { b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); bufs[idx] = b }
+                        b.eraseColor(0)
+                        Canvas(b).drawBitmap(src, 0f, 0f, null)
+                        sig = s
+                        ms = SystemClock.uptimeMillis() - t0
+                    }
+                } catch (_: Exception) { idx = -1 } catch (_: OutOfMemoryError) { idx = -1 }
+                val i = idx
+                val s = sig
+                main.post {
+                    if (g != gen) return@post   // stopped or changed meanwhile: this frame is old
+                    busy = false
+                    if (i >= 0 && s != null) {
+                        prevIdx = shownIdx
+                        shownIdx = i
+                        face = bufs[i]
+                        if (ms > 60 && !slowLogged) { slowLogged = true; LogBus.log("[DASHBOARD] over the map: one picture took $ms ms to draw") }
+                        lastSig = s
+                        lastAt = SystemClock.uptimeMillis()
+                        faceView.invalidate()
+                    }
+                }
+            }
+        } catch (_: java.util.concurrent.RejectedExecutionException) { busy = false }
+    }
+
+    /** Nothing in flight counts any more; the thread ends. */
+    private fun stopRendering() {
+        gen++
+        busy = false
+        exec?.shutdownNow()
+        exec = null
     }
 
     private val banner = android.widget.TextView(context).apply {
@@ -185,11 +241,19 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
         DashOnMap.place = null
         removeCallbacks(tick)
         removeCallbacks(hideBanner)
+        stopRendering()
+        face = null
+        bufs.fill(null)
+        shownIdx = -1
+        prevIdx = -1
+        lastSig = null
         super.onDetachedFromWindow()
     }
 
     private fun apply() {
         removeCallbacks(tick)
+        gen++   // a picture still being drawn is of the old state
+        busy = false
         if (!DashboardMode.wanted) {
             faceView.visibility = View.GONE
             face = null

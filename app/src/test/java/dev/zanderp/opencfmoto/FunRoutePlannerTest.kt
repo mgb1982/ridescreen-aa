@@ -46,4 +46,47 @@ class FunRoutePlannerTest {
         )
         assertTrue(FunRoutePlanner.twistScore(twisty) > FunRoutePlanner.twistScore(short))
     }
+
+    private fun routeKm(km: Double) = OsrmRouter.Route(
+        points = listOf(GpxPoint(0.0, 0.0), GpxPoint(0.0, 0.1)),
+        distanceM = km * 1000.0,
+        durationSec = 1.0,
+    )
+
+    @Test
+    fun circuitWaypoints_scaleChangesRadius() {
+        val small = FunRoutePlanner.circuitWaypoints(45.0, 25.0, 60, 0.5)
+        val big = FunRoutePlanner.circuitWaypoints(45.0, 25.0, 60, 2.0)
+        val rs = FunRoutePlanner.haversineKm(45.0, 25.0, small[0].lat, small[0].lon)
+        val rb = FunRoutePlanner.haversineKm(45.0, 25.0, big[0].lat, big[0].lon)
+        assertEquals(4.0, rb / rs, 0.05)
+        // the Int overload is scale 1
+        assertEquals(FunRoutePlanner.circuitWaypoints(45.0, 25.0, 60), FunRoutePlanner.circuitWaypoints(45.0, 25.0, 60, 1.0))
+    }
+
+    @Test
+    fun circuitTolerance_isPlusMinus25Percent() {
+        assertTrue(FunRoutePlanner.circuitWithinTolerance(45.0, 60))
+        assertTrue(FunRoutePlanner.circuitWithinTolerance(75.0, 60))
+        assertTrue(!FunRoutePlanner.circuitWithinTolerance(44.9, 60))
+        assertTrue(!FunRoutePlanner.circuitWithinTolerance(76.0, 60))
+    }
+
+    @Test
+    fun rescale_growsWhenShortAndShrinksWhenLong() {
+        assertEquals(1.5, FunRoutePlanner.rescaleForCircuit(1.0, 40.0, 60), 1e-9)
+        assertEquals(0.5, FunRoutePlanner.rescaleForCircuit(1.0, 120.0, 60), 1e-9)
+        // clamped
+        assertEquals(2.5, FunRoutePlanner.rescaleForCircuit(1.0, 1.0, 60), 1e-9)
+        assertEquals(0.4, FunRoutePlanner.rescaleForCircuit(1.0, 600.0, 60), 1e-9)
+    }
+
+    @Test
+    fun closerToTarget_keepsTheNearestLength() {
+        val a = routeKm(40.0)
+        val b = routeKm(70.0)
+        assertEquals(b, FunRoutePlanner.closerToTarget(a, b, 60))
+        assertEquals(b, FunRoutePlanner.closerToTarget(b, a, 60))
+        assertEquals(a, FunRoutePlanner.closerToTarget(null, a, 60))
+    }
 }

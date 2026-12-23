@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Zpráva pro %1$s neodešla. Klepněte na místo znovu a zkuste to znovu.</string>
+    <string name="wear_update_busy">Aktualizace hodinek už probíhá.</string>
+    <string name="wear_update_wrong_app">Tento soubor není aplikace pro hodinky k této aplikaci.</string>
+    <string name="wear_update_wrong_signature">Tato aplikace pro hodinky je podepsaná jiným klíčem, proto nebyla odeslána.</string>
+</resources>

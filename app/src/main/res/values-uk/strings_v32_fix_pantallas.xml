@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · відстань о %2$s</string>
+    <string name="widget_reading_old">Останнє зчитування %1$s</string>
+    <string name="crash_contact_remove_desc">Видалити контакт для екстрених випадків %1$s</string>
+    <string name="crash_contact_remove_title">Видалити %1$s?</string>
+    <string name="crash_contact_remove_msg">Ця людина більше не отримуватиме повідомлення про падіння.</string>
+    <string name="crash_contact_remove_yes">Видалити</string>
+    <string name="bgloc_settings">Налаштування застосунку</string>
+    <string name="bgloc_already">Геолокацію вже дозволено весь час.</string>
+    <string name="bgloc_row_sub">Геолокацію дозволено лише поки застосунок відкритий</string>
+</resources>

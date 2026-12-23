@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Сообщение для %1$s не отправлено. Нажми на место ещё раз, чтобы повторить.</string>
+    <string name="wear_update_busy">Обновление часов уже выполняется.</string>
+    <string name="wear_update_wrong_app">Этот файл не является приложением для часов к этому приложению.</string>
+    <string name="wear_update_wrong_signature">Это приложение для часов подписано другим ключом, поэтому не отправлено.</string>
+</resources>

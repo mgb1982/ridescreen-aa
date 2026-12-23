@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">«%1$s» уже встановлено. Замінити його цим файлом?</string>
+    <string name="dash_pack_replace">Замінити</string>
+    <string name="margins_too_big">Ці поля залишають надто мало місця на панелі. Збережено останні коректні значення.</string>
+</resources>

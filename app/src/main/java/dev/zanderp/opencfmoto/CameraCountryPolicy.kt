@@ -31,25 +31,42 @@ object CameraCountryPolicy {
      * ...and near a restricted country, no farther than this: 50 km from the last answer can already be well inside it,
      * and offline no new answer comes at the border.
      */
-    const val validNearRestrictedMeters = 5_000.0
+    const val validNearRestrictedMeters = 3_000.0
+    /** ...and there the answer also expires by time: after this long without a new one the cameras stay hidden (s). */
+    const val validNearRestrictedSeconds = 600.0
+    /** Inside those boxes ask again after moving this far (m), not 3 km. */
+    const val requeryNearRestrictedMeters = 1_000.0
     /** Generous boxes around France (mainland, Brittany, Corsica), Germany and Switzerland: south, north, west, east. */
     private val nearRestricted = listOf(
         doubleArrayOf(42.2, 51.2, -1.9, 8.4), doubleArrayOf(46.3, 49.0, -5.4, -1.9), doubleArrayOf(41.2, 43.2, 8.4, 9.7),
         doubleArrayOf(45.7, 55.2, 5.8, 15.2),
     )
 
+    fun inRestrictedBox(latitude: Double, longitude: Double): Boolean =
+        nearRestricted.any { latitude in it[0]..it[1] && longitude in it[2]..it[3] }
+
     fun validMeters(latitude: Double, longitude: Double): Double =
-        if (nearRestricted.any { latitude in it[0]..it[1] && longitude in it[2]..it[3] }) validNearRestrictedMeters else validWithinMeters
+        if (inRestrictedBox(latitude, longitude)) validNearRestrictedMeters else validWithinMeters
 
     /** Ask again after moving this far (m)... */
     const val requeryMeters = 3_000.0
     /** ...and not sooner than this after the last request (s). */
     const val minRequestSeconds = 60.0
 
-    fun camerasAllowed(known: KnownCountry?, latitude: Double, longitude: Double): Boolean {
+    /** Where it is asked again after moving: closer inside the boxes around the restricted countries. */
+    fun requeryAt(latitude: Double, longitude: Double): Double =
+        if (inRestrictedBox(latitude, longitude)) requeryNearRestrictedMeters else requeryMeters
+
+    /** In the boxes, an answer older than [validNearRestrictedSeconds] is no longer enough ([now] in seconds, as `resolvedAt`). */
+    fun isStale(known: KnownCountry, latitude: Double, longitude: Double, now: Double): Boolean =
+        inRestrictedBox(latitude, longitude) && now - known.resolvedAt > validNearRestrictedSeconds
+
+    /** [now] (seconds): when given, inside the boxes an old answer does not count either. */
+    fun camerasAllowed(known: KnownCountry?, latitude: Double, longitude: Double, now: Double? = null): Boolean {
         if (known == null || known.code.isEmpty() ||
             distanceMeters(known.latitude, known.longitude, latitude, longitude) > validMeters(latitude, longitude)
         ) return false
+        if (now != null && isStale(known, latitude, longitude, now)) return false
         return known.code.uppercase(Locale.ROOT) !in restrictedCodes
     }
 
@@ -83,8 +100,8 @@ class CameraCountryState(known: KnownCountry? = null) {
     private var failures = 0
     private var nextAttempt = Double.NEGATIVE_INFINITY
 
-    fun camerasAllowed(latitude: Double, longitude: Double): Boolean =
-        CameraCountryPolicy.camerasAllowed(known, latitude, longitude)
+    fun camerasAllowed(latitude: Double, longitude: Double, now: Double? = null): Boolean =
+        CameraCountryPolicy.camerasAllowed(known, latitude, longitude, now)
 
     /** True when the caller must ask the geocoder now; the request then counts as in flight. */
     fun beginRequest(latitude: Double, longitude: Double, now: Double): Boolean {
@@ -93,8 +110,10 @@ class CameraCountryState(known: KnownCountry? = null) {
         val last = lastRequestAt
         if (failures == 0 && answered != null && last != null) {
             if (now - last < CameraCountryPolicy.minRequestSeconds) return false
-            if (CameraCountryPolicy.distanceMeters(answered.first, answered.second, latitude, longitude) <=
-                CameraCountryPolicy.requeryMeters
+            // An answer that has expired by time (next to a restricted country) is asked again without moving.
+            val stale = known?.let { CameraCountryPolicy.isStale(it, latitude, longitude, now) } == true
+            if (!stale && CameraCountryPolicy.distanceMeters(answered.first, answered.second, latitude, longitude) <=
+                CameraCountryPolicy.requeryAt(latitude, longitude)
             ) return false
         }
         inFlight = true

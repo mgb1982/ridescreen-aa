@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">Android Auto 接收端无法启动：端口 5288 已被占用。请关闭应用的其他副本，等几秒钟后再次点按“连接”。</string>
+    <string name="conn_detail_mirror_ended">Android 已结束屏幕共享（锁定手机时可能会这样）。请重新开始投屏。</string>
+    <string name="main_mirror_ready_body">骑行时最好共享整个屏幕。如果只选择了一个应用，请让它保持在屏幕上：在后台时 Android 不会发送画面。\n\n请勿锁定手机：Android 可能会停止共享。\n\n触摸仪表不能控制手机上的应用。</string>
+    <string name="main_mirror_already">屏幕已显示在仪表上。如需重新开始，请先点按“停止”。</string>
+</resources>

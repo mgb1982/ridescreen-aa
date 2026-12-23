@@ -3,8 +3,10 @@
 // Part of OpenCfMoto. Free software under the GNU AGPL v3 or later; see LICENSE and NOTICE.
 package dev.zanderp.opencfmoto
 
+import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.GregorianCalendar
 import java.util.Locale
 import java.util.TimeZone
 
@@ -72,8 +74,16 @@ internal object EcBtpProtocol {
         return build(CMD_SYNC_TIME, payload)
     }
 
-    fun queryTimeReply(now: Date, zone: TimeZone, locale: Locale = Locale.getDefault()): ByteArray {
-        val formatter = SimpleDateFormat(QUERY_TIME_LAYOUT, locale).apply { timeZone = zone }
+    /**
+     * Always Locale.US + Gregorian calendar + ASCII digits, whatever the phone's language is:
+     * th/ar/fa would otherwise give a Buddhist year (2569) or non-ASCII digits the dash can't parse.
+     */
+    fun queryTimeReply(now: Date, zone: TimeZone): ByteArray {
+        val formatter = SimpleDateFormat(QUERY_TIME_LAYOUT, Locale.US).apply {
+            calendar = GregorianCalendar(zone, Locale.US)
+            timeZone = zone
+            numberFormat = NumberFormat.getIntegerInstance(Locale.US).apply { isGroupingUsed = false }
+        }
         var payload = formatter.format(now).toByteArray(Charsets.UTF_8)
         if (payload.size > MAX_STRING_PAYLOAD) payload = payload.copyOf(MAX_STRING_PAYLOAD)
         return build(CMD_QUERY_TIME, payload)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">Android Auto receiver could not start: port 5288 is in use. Close any other copy of the app, wait a few seconds and tap Connect again.</string>
+    <string name="conn_detail_mirror_ended">Android ended the screen sharing (locking the phone can do it). Start mirroring again.</string>
+    <string name="main_mirror_ready_body">Sharing the entire screen is best for riding. If you chose a single app, keep it on screen: in the background Android sends no picture.\n\nDon\'t lock the phone: Android may stop sharing.\n\nTouching the dash does not control the phone\'s apps.</string>
+    <string name="main_mirror_already">The screen is already on the dash. To start again, tap Stop first.</string>
+</resources>

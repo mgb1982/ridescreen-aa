@@ -77,8 +77,8 @@ object PassPassport {
     fun pendingCount(ctx: Context): Int = synchronized(stateLock) {
         ensureLoaded(ctx)
         val v = catalog(ctx)?.version ?: return 0
-        val ids = TripStore.summaries(ctx).map { it.id }
-        if (scannedVersion != v) ids.size else ids.count { it !in scanned }
+        val visible = TripStore.summaries(ctx).map { it.id to it.mergedFromIds }
+        PassLogic.scanPlan(visible, if (scannedVersion != v) emptySet() else scanned).rides.size
     }
 
     /**
@@ -99,22 +99,30 @@ object PassPassport {
             }
             if (reset) persist(app)
             val trips = TripStore.summaries(app)
-            val todo = synchronized(stateLock) { trips.filter { it.id !in scanned } }
+            // A merged trip is matched through its originals (see [PassLogic.scanPlan]); the merged id is only marked.
+            val plan = synchronized(stateLock) { PassLogic.scanPlan(trips.map { it.id to it.mergedFromIds }, scanned) }
+            val todo = plan.rides
             var done = 0
-            for (t in todo) {
-                val full = try { TripStore.get(app, t.id) } catch (e: Exception) { null }
+            for (rideId in todo) {
+                val full = try { TripStore.get(app, rideId) } catch (e: Exception) { null }
                 if (full != null) {
                     val found = try { PassLogic.passes(full.points, idx) } catch (e: Exception) { LogBus.log("[passes] match failed: $e"); emptyList() }
                     synchronized(stateLock) {
                         for (p in found) if (PassLogic.stamp(stamps, p, full.id, full.start, language)) fresh += p.osmId
                     }
                 }
-                synchronized(stateLock) { scanned.add(t.id) }
+                synchronized(stateLock) { scanned.add(rideId) }
                 done++
                 if (done % SAVE_EVERY == 0) persist(app)
                 progress?.invoke(done, todo.size)
             }
-            if (todo.isNotEmpty()) persist(app)
+            // Merged trips: mark them, and undo what the old rule counted twice (merged id + original on one stamp).
+            val repaired = synchronized(stateLock) {
+                scanned.addAll(plan.markScanned)
+                trips.filter { it.mergedFromIds.isNotEmpty() }
+                    .sumOf { PassLogic.dropMergedDuplicate(stamps, it.id, it.mergedFromIds) }
+            }
+            if (todo.isNotEmpty() || plan.markScanned.isNotEmpty() || repaired > 0) persist(app)
             return synchronized(stateLock) { fresh.mapNotNull { stamps[it] } }.sortedByDescending { it.elevation ?: 0 }
         }
     }
@@ -154,6 +162,6 @@ object PassPassport {
             .setAutoCancel(true)
             .setContentIntent(open)
             .build()
-        try { nm.notify(NOTIF_ID, n) } catch (_: SecurityException) { }
+        NoticeGate.post(ctx, nm, CHANNEL, NOTIF_ID, n)
     }
 }

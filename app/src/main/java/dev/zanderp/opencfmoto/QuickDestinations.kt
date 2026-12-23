@@ -34,9 +34,46 @@ object QuickDestinations {
     fun hasCalendar(ctx: Context) =
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
 
-    /** Next events (now − 15 min … +12 h) with a location, soonest first. Empty without permission. */
-    fun upcoming(ctx: Context): List<Event> {
-        if (!hasCalendar(ctx)) return emptyList()
+    // The calendar provider can take hundreds of ms (or block on a sync): never query it on the main thread.
+    // Home asks on every resume, so the answer is cached for a short while and refreshed on a worker thread.
+    internal const val CACHE_MS = 60_000L
+    private const val PAST_GRACE_MS = 15 * 60_000L
+    @Volatile private var cache: List<Event> = emptyList()
+    @Volatile private var cacheAt = 0L
+    private val refreshing = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    /** True when the cached answer is too old (or was never read) and should be refreshed. */
+    internal fun needsRefresh(nowMs: Long, cachedAtMs: Long): Boolean = cachedAtMs <= 0L || nowMs - cachedAtMs >= CACHE_MS || nowMs < cachedAtMs
+
+    /** Cached events that have not slid out of the "now − 15 min" window since they were read. */
+    internal fun stillUpcoming(events: List<Event>, nowMs: Long): List<Event> = events.filter { it.begin >= nowMs - PAST_GRACE_MS }
+
+    /**
+     * Next events (now − 15 min … +12 h) with a location, soonest first. Empty without permission.
+     * Returns the cached answer at once; when it is stale a background read starts and, if the result differs,
+     * [onChanged] is called on the main thread (callers that don't pass it just get fresher data next time).
+     */
+    fun upcoming(ctx: Context, onChanged: (() -> Unit)? = null): List<Event> {
+        if (!hasCalendar(ctx)) { cache = emptyList(); cacheAt = 0L; return emptyList() }
+        val now = System.currentTimeMillis()
+        if (needsRefresh(now, cacheAt) && refreshing.compareAndSet(false, true)) {
+            val app = ctx.applicationContext
+            Thread({
+                try {
+                    val fresh = queryCalendar(app)
+                    val changed = fresh != cache
+                    cache = fresh; cacheAt = System.currentTimeMillis()
+                    if (changed && onChanged != null) android.os.Handler(android.os.Looper.getMainLooper()).post { onChanged() }
+                } finally {
+                    refreshing.set(false)
+                }
+            }, "quick-dest-calendar").start()
+        }
+        return stillUpcoming(cache, now)
+    }
+
+    /** The blocking read (worker thread only). */
+    private fun queryCalendar(ctx: Context): List<Event> {
         val now = System.currentTimeMillis()
         val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().also {
             ContentUris.appendId(it, now - 15 * 60_000L)
@@ -104,7 +141,8 @@ object QuickDestinations {
             chip("📅 " + activity.getString(R.string.dest_calendar), askCalendar)
         } else {
             val fmt = DateFormat.getTimeInstance(DateFormat.SHORT)
-            for (e in upcoming(activity)) {
+            val calendarChanged = { if (!activity.isFinishing && !activity.isDestroyed && row.isAttachedToWindow) again() }
+            for (e in upcoming(activity, onChanged = calendarChanged)) {
                 val title = e.title.ifBlank { e.location }.take(22)
                 chip("📅 $title · ${fmt.format(Date(e.begin))}", { navigate(e.location) })
             }

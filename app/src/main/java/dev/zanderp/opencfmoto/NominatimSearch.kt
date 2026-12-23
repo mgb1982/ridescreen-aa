@@ -40,21 +40,34 @@ object NominatimSearch {
         liveOnly: Boolean = false,
         onResult: (List<MapPlace>) -> Unit,
         onError: (String) -> Unit,
+        /**
+         * Who is asking (one per screen). Each source has its own "only the last one counts" ticket, so a search on the
+         * phone no longer cancels one on the dash map. Typing (liveOnly) and a full search (Go) of the same source also
+         * have separate tickets, so Go is always answered. The default keeps the old callers working.
+         */
+        source: String = DEFAULT_SOURCE,
+        /**
+         * Called (on the search thread) instead of [onResult]/[onError] when a newer search of the same source and kind
+         * replaced this one, so the caller can restore what it showed while waiting (button text, "searching...").
+         */
+        onSuperseded: (() -> Unit)? = null,
     ) {
         // Typing fires one search per pause; each took seconds and they queued one behind the other, so the list
         // showed the answer to what had been typed three letters ago (rc5 ride, 9 Dec). Only the last one counts.
-        val ticket = latest.next()
+        val key = SearchTickets.key(source, liveOnly)
+        val ticket = tickets.next(key)
         thread(name = "place-search") {
             try {
-                val found = search(query, nearLat, nearLon, liveOnly) { latest.isLatest(ticket) }
-                if (latest.isLatest(ticket)) onResult(found)
+                val found = search(query, nearLat, nearLon, liveOnly) { tickets.isLatest(key, ticket) }
+                if (tickets.isLatest(key, ticket)) onResult(found) else onSuperseded?.invoke()
             } catch (e: Exception) {
-                if (latest.isLatest(ticket)) onError(e.message ?: "Search failed")
+                if (tickets.isLatest(key, ticket)) onError(e.message ?: "Search failed") else onSuperseded?.invoke()
             }
         }
     }
 
-    private val latest = LatestOnly()
+    const val DEFAULT_SOURCE = ""
+    private val tickets = SearchTickets()
     private const val PHOTON_TIMEOUT_MS = 5_000
 
     fun search(
@@ -333,4 +346,16 @@ object NominatimSearch {
         val nameMatch: String,
         val houseNumber: String = "",
     )
+}
+
+/** One [LatestOnly] ticket per search source and kind (live typing vs full search). */
+internal class SearchTickets {
+    private val map = java.util.concurrent.ConcurrentHashMap<String, LatestOnly>()
+    private fun of(key: String) = map.getOrPut(key) { LatestOnly() }
+    fun next(key: String): Int = of(key).next()
+    fun isLatest(key: String, ticket: Int): Boolean = of(key).isLatest(ticket)
+
+    companion object {
+        fun key(source: String, liveOnly: Boolean): String = source + if (liveOnly) "#live" else "#full"
+    }
 }

@@ -25,6 +25,8 @@ class ParkingWidget : AppWidgetProvider() {
         Thread({
             try {
                 render(ctx.applicationContext, mgr, ids)
+            } catch (e: Throwable) {
+                LogBus.log("[WIDGET] parking render failed: $e")
             } finally {
                 pending.finish()
             }
@@ -92,7 +94,9 @@ class ParkingWidget : AppWidgetProvider() {
             val mgr = AppWidgetManager.getInstance(ctx) ?: return
             val ids = mgr.getAppWidgetIds(ComponentName(ctx, ParkingWidget::class.java))
             if (ids.isEmpty()) return
-            Thread({ render(ctx.applicationContext, mgr, ids) }, "parking-widget").start()
+            Thread({
+                try { render(ctx.applicationContext, mgr, ids) } catch (e: Throwable) { LogBus.log("[WIDGET] parking render failed: $e") }
+            }, "parking-widget").start()
         }
 
         /** "avg 62 · max 118 km/h", or in mph. */
@@ -120,14 +124,21 @@ class ParkingWidget : AppWidgetProvider() {
                 // No periodic refresh (Manel, 25 Nov 2026): updatePeriodMillis woke the whole app every 30 min
                 // all night. It is redrawn when parking, when a ride is saved and whenever the app opens, so the
                 // time is a clock time (weekday + time, date after a week) that never goes stale.
-                val dist = Parking.distanceFromHere(ctx, spot)
+                // The distance is a snapshot taken now; say at what time, since the widget is not redrawn on its own.
+                val here = RideExtras.lastLocation(ctx, 10 * 60_000L)
+                val dist = here?.let { h ->
+                    val out = FloatArray(1)
+                    android.location.Location.distanceBetween(h.latitude, h.longitude, spot.lat, spot.lon, out)
+                    out[0].toInt()
+                }
+                val measuredAt = DateUtils.formatDateTime(ctx, here?.time?.takeIf { it > 0 } ?: System.currentTimeMillis(), DateUtils.FORMAT_SHOW_TIME)
                 val week = 6 * DateUtils.DAY_IN_MILLIS
                 val flags = DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_WEEKDAY or
                     (if (System.currentTimeMillis() - spot.time > week) DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH else 0)
                 val at = DateUtils.formatDateTime(ctx, spot.time, flags)
                 v.setTextViewText(R.id.w_title, ctx.getString(R.string.widget_parked))
                 v.setTextViewText(R.id.w_main, dist?.let { Parking.distanceText(ctx, it) } ?: at)
-                v.setTextViewText(R.id.w_sub, if (dist != null) at else ctx.getString(R.string.widget_tap_directions))
+                v.setTextViewText(R.id.w_sub, if (dist != null) ctx.getString(R.string.widget_parked_measured, at, measuredAt) else ctx.getString(R.string.widget_tap_directions))
                 v.setTextViewText(R.id.w_ride, lastLine ?: "")
                 v.setViewVisibility(R.id.w_ride, if (lastLine != null) android.view.View.VISIBLE else android.view.View.GONE)
                 val walk = PendingIntent.getActivity(ctx, 2, Parking.walkIntent(spot), PendingIntent.FLAG_IMMUTABLE)

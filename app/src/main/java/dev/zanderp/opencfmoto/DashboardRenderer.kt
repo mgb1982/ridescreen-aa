@@ -115,8 +115,13 @@ internal object DashboardRenderer {
 
     private var bitmap: Bitmap? = null
     private var canvas: Canvas? = null
-    private var layer: Bitmap? = null
-    private var layerKey: String? = null
+    /**
+     * 3.2 · two static layers, not one: [0] is the real dash's, [1] the style picker's previews. With one, moving a slider
+     * in the picker threw the dash's layer away and the next real frame had to build it again (blur and all). Each is
+     * only ever touched inside [render] / [trimMemory] (both @Synchronized), so recycling one is safe: no other thread holds it.
+     */
+    private val layers = arrayOfNulls<Bitmap>(2)
+    private val layerKeys = arrayOfNulls<String>(2)
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -332,8 +337,11 @@ internal object DashboardRenderer {
 
         val key = "${design.id}|$light|${w}x$h|$speedMax|$rpmMax|${visible.sorted().joinToString(",")}|" +
             "${cards.joinToString(",") { it.id }}|$accent|$standalone|${plan?.key}|${bg.key()}|${pack?.stamp}"
-        if (key != layerKey || layer == null) {
-            layer?.recycle()
+        val slot = if (standalone) 1 else 0
+        if (key != layerKeys[slot] || layers[slot] == null) {
+            layers[slot]?.recycle()
+            layers[slot] = null
+            layerKeys[slot] = null
             val layerBmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val lc = Canvas(layerBmp)
             lc.drawColor(p.bg)
@@ -358,10 +366,10 @@ internal object DashboardRenderer {
             else if (pack != null) DashPackRenderer.draw(ctx, lc, pack, d, day = light, still = true, speedMax = speedMax, rpmMax = rpmMax)
             else face(lc)
             lc.restore()
-            layer = layerBmp
-            layerKey = key
+            layers[slot] = layerBmp
+            layerKeys[slot] = key
         }
-        c.drawBitmap(layer!!, 0f, 0f, null)
+        c.drawBitmap(layers[slot]!!, 0f, 0f, null)
         c.save(); c.translate(dx, dy); c.scale(scale, scale)
         pass = Pass.LIVE
         if (pack != null) {
@@ -391,6 +399,8 @@ internal object DashboardRenderer {
     @Synchronized
     fun trimMemory() {
         for (slot in listOf(liveBg, previewBg)) { slot.bmp = null; slot.key = "" }
+        // The preview's layer goes (small, rebuilt when the picker is used); the live one stays: the dash needs it next frame.
+        layers[1]?.recycle(); layers[1] = null; layerKeys[1] = null
     }
 
     /** The rider went back to the original background: free the decoded pictures. */

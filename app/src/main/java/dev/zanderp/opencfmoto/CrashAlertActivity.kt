@@ -42,44 +42,63 @@ class CrashAlertActivity : AppCompatActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         current = WeakReference(this)
         val dp = resources.displayMetrics.density
+        // Short screens (landscape, or a huge system font): smaller margins, countdown and "I'm OK" so that both
+        // buttons always fit; the texts above them live in a ScrollView, the buttons never scroll away.
+        val compact = resources.configuration.screenHeightDp < 520
+        val padV = ((if (compact) 12 else 48) * dp).toInt()
+        val padH = (24 * dp).toInt()
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             setBackgroundColor(Color.rgb(170, 20, 20))
-            setPadding((24 * dp).toInt(), (48 * dp).toInt(), (24 * dp).toInt(), (48 * dp).toInt())
+            setPadding(padH, padV, padH, padV)
         }
-        root.addView(TextView(this).apply {
+        // Edge-to-edge: keep the buttons clear of the navigation bar and the status bar.
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val b = insets.getInsets(SafeInsets.BARS)
+            v.setPadding(padH + b.left, padV + b.top, padH + b.right, padV + b.bottom)
+            insets
+        }
+        val texts = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+        }
+        texts.addView(TextView(this).apply {
             text = getString(if (CrashDetector.alarmTest) R.string.crash_alert_title_test else R.string.crash_alert_title)
             textSize = 28f; setTextColor(Color.WHITE); gravity = Gravity.CENTER
             typeface = android.graphics.Typeface.DEFAULT_BOLD
         })
         count = TextView(this).apply {
-            textSize = 96f; setTextColor(Color.WHITE); gravity = Gravity.CENTER
+            textSize = if (compact) 56f else 96f; setTextColor(Color.WHITE); gravity = Gravity.CENTER
             typeface = android.graphics.Typeface.DEFAULT_BOLD
         }
-        root.addView(count)
+        texts.addView(count)
         info = TextView(this).apply {
             text = CrashDetector.contacts(this@CrashAlertActivity).size.let { resources.getQuantityString(R.plurals.crash_alert_info, it, it) }
             textSize = 16f; setTextColor(Color.WHITE); gravity = Gravity.CENTER
-            setPadding(0, 0, 0, (24 * dp).toInt())
+            setPadding(0, 0, 0, ((if (compact) 8 else 24) * dp).toInt())
         }
-        root.addView(info)
+        texts.addView(info)
+        root.addView(android.widget.ScrollView(this).apply {
+            isFillViewport = true
+            addView(texts, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         okBtn = MaterialButton(this).apply {
             text = getString(R.string.crash_im_ok)
-            textSize = 30f
+            textSize = if (compact) 22f else 30f
             setTextColor(Color.rgb(170, 20, 20))
             setBackgroundColor(Color.WHITE)
             cornerRadius = (40 * dp).toInt()
             setOnClickListener { CrashDetector.cancelAlarm(this@CrashAlertActivity, "phone") }
         }
-        root.addView(okBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (120 * dp).toInt()))
+        root.addView(okBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ((if (compact) 72 else 120) * dp).toInt()))
         sendBtn = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
             text = getString(R.string.crash_send_now)
             setTextColor(Color.WHITE)
             setOnClickListener { CrashDetector.sendNow(this@CrashAlertActivity) }
         }
         root.addView(sendBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-            topMargin = (24 * dp).toInt()
+            topMargin = ((if (compact) 8 else 24) * dp).toInt()
         })
         setContentView(root)
         // Back must not close a running alarm. Android 16 no longer calls onBackPressed(), so this has to be a callback.

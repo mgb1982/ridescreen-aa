@@ -65,11 +65,37 @@ object FunRoutePlanner {
      * Closed loop around [lat],[lon] targeting roughly [targetKm] of riding.
      * Returns waypoints including the return to start (router coords = start + vias + start).
      */
-    fun circuitWaypoints(lat: Double, lon: Double, targetKm: Int): List<LatLon> {
-        val radiusKm = (targetKm / (2.0 * Math.PI)).coerceIn(4.0, 28.0)
+    fun circuitWaypoints(lat: Double, lon: Double, targetKm: Int): List<LatLon> =
+        circuitWaypoints(lat, lon, targetKm, 1.0)
+
+    /** Same, with the radius multiplied by [scale] (used to retry when the routed length missed the target). */
+    fun circuitWaypoints(lat: Double, lon: Double, targetKm: Int, scale: Double): List<LatLon> {
+        val radiusKm = (targetKm / (2.0 * Math.PI) * scale).coerceIn(2.0, 45.0)
         // Three bearings ≈ equilateral triangle around the rider.
         val bearings = doubleArrayOf(30.0, 150.0, 270.0)
         return bearings.map { brg -> destinationPoint(lat, lon, radiusKm, brg) } + LatLon(lat, lon)
+    }
+
+    /** First try plus two rescaled retries. */
+    const val CIRCUIT_MAX_ATTEMPTS = 3
+    const val CIRCUIT_TOLERANCE = 0.25
+
+    /** True when the routed [actualKm] is within ±25 % of [targetKm]. */
+    fun circuitWithinTolerance(actualKm: Double, targetKm: Int): Boolean =
+        targetKm > 0 && kotlin.math.abs(actualKm - targetKm) <= targetKm * CIRCUIT_TOLERANCE
+
+    /** New waypoint scale after the loop came out [actualKm] long instead of [targetKm] (length ~ proportional to radius). */
+    fun rescaleForCircuit(scale: Double, actualKm: Double, targetKm: Int): Double {
+        if (actualKm <= 0.1) return scale * 2.0
+        return scale * (targetKm / actualKm).coerceIn(0.4, 2.5)
+    }
+
+    /** The route whose length is closer to [targetKm]; [current] wins ties. */
+    fun closerToTarget(current: OsrmRouter.Route?, candidate: OsrmRouter.Route, targetKm: Int): OsrmRouter.Route {
+        if (current == null) return candidate
+        val dc = kotlin.math.abs(current.distanceM / 1000.0 - targetKm)
+        val dn = kotlin.math.abs(candidate.distanceM / 1000.0 - targetKm)
+        return if (dn < dc) candidate else current
     }
 
     /**

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2 audit · trips group: weekly summary with the app's distance unit (the value already carries km or mi). -->
+    <string name="week_line_main_u">%1$s en %2$d viajes · %3$s rodando</string>
+    <string name="week_line_longest_u">Viaje más largo: %1$s</string>
+    <string name="trips_import_save_failed">No se pudo guardar el viaje (¿almacenamiento lleno?).</string>
+</resources>

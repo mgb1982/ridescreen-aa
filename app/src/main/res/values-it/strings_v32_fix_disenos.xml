@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">«%1$s» è già installato. Vuoi sostituirlo con questo file?</string>
+    <string name="dash_pack_replace">Sostituisci</string>
+    <string name="margins_too_big">Con questi margini sul cruscotto resta troppo poco spazio. Sono stati mantenuti gli ultimi validi.</string>
+</resources>

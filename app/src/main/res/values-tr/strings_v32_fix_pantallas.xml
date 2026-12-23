@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · mesafe, saat %2$s</string>
+    <string name="widget_reading_old">Son okuma %1$s</string>
+    <string name="crash_contact_remove_desc">Acil durum kişisini kaldır: %1$s</string>
+    <string name="crash_contact_remove_title">%1$s kaldırılsın mı?</string>
+    <string name="crash_contact_remove_msg">Bu kişi artık kaza uyarısı mesajını almayacak.</string>
+    <string name="crash_contact_remove_yes">Kaldır</string>
+    <string name="bgloc_settings">Uygulama ayarları</string>
+    <string name="bgloc_already">Konuma zaten her zaman izin verilmiş.</string>
+    <string name="bgloc_row_sub">Konuma yalnızca uygulama açıkken izin veriliyor</string>
+</resources>

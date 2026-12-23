@@ -13,7 +13,12 @@ data class MapPlace(
     val lon: Double,
     val category: String = "",
     val subtitle: String = "",
-)
+) {
+    /** A round trip built by the app: the place is only where it starts and ends. */
+    val isLoop: Boolean get() = category == LOOP
+
+    companion object { const val LOOP = "loop" }
+}
 
 /**
  * Favorites, map markers, and recent places/tracks for OpenCfMoto Map / GPX (local only).

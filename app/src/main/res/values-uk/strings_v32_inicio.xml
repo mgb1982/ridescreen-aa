@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">перемкнути між Android Auto і картою RideScreen</string>
+    <string name="hn32_style_next">Наступний стиль</string>
+    <string name="hn32_style_prev">Попередній стиль</string>
+    <string name="hn32_recording_cd">Триває запис цієї поїздки. Торкніться, щоб переглянути або зупинити</string>
+</resources>

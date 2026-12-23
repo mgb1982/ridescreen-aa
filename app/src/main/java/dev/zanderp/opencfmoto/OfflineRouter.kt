@@ -46,11 +46,16 @@ object OfflineRouter {
         toLat: Double,
         toLon: Double,
         onResult: (OsrmRouter.Route) -> Unit,
-        @Suppress("UNUSED_PARAMETER") onError: (String) -> Unit,
+        onError: (String) -> Unit,
     ) {
         kotlin.concurrent.thread(name = "route") {
-            val result = computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts = false)
-            onResult(result.routes.first())
+            val route = try {
+                computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts = false).routes.firstOrNull()
+            } catch (e: Throwable) {
+                LogBus.log("[route] routeAsync failed: ${e.message}")
+                null
+            }
+            if (route != null) onResult(route) else onError("Routing failed")
         }
     }
 
@@ -61,7 +66,7 @@ object OfflineRouter {
         toLat: Double,
         toLon: Double,
         onResult: (List<OsrmRouter.Route>) -> Unit,
-        @Suppress("UNUSED_PARAMETER") onError: (String) -> Unit,
+        onError: (String) -> Unit,
     ) {
         routeAlternativesDetailedAsync(ctx, fromLat, fromLon, toLat, toLon, { onResult(it.routes) }, onError)
     }
@@ -73,10 +78,60 @@ object OfflineRouter {
         toLat: Double,
         toLon: Double,
         onResult: (RouteResult) -> Unit,
-        @Suppress("UNUSED_PARAMETER") onError: (String) -> Unit,
+        onError: (String) -> Unit,
     ) {
         kotlin.concurrent.thread(name = "route-alts") {
-            onResult(computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts = true))
+            val result = try {
+                computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts = true)
+            } catch (e: Throwable) {
+                LogBus.log("[route] route-alts failed: ${e.message}")
+                null
+            }
+            if (result != null) onResult(result) else onError("Routing failed")
+        }
+    }
+
+    /**
+     * Loop of about [targetKm] from the current position (the 30/60/100 km selector): three waypoints around
+     * the rider ([FunRoutePlanner.circuitWaypoints]) routed start → v1 → v2 → v3 → start. The real length is measured;
+     * outside ±25 % the waypoints are rescaled and retried (at most twice more) and the closest result is kept.
+     * No usable route (or only a straight line) → [onError].
+     */
+    fun loopCircuitAsync(
+        ctx: Context,
+        fromLat: Double,
+        fromLon: Double,
+        targetKm: Int,
+        onResult: (List<OsrmRouter.Route>) -> Unit,
+        onError: (String) -> Unit,
+    ) {
+        kotlin.concurrent.thread(name = "route-loop") {
+            try {
+                var scale = 1.0
+                var best: OsrmRouter.Route? = null
+                var warning: String? = null
+                for (attempt in 0 until FunRoutePlanner.CIRCUIT_MAX_ATTEMPTS) {
+                    val vias = FunRoutePlanner.circuitWaypoints(fromLat, fromLon, targetKm, scale).dropLast(1)
+                    val res = computeThrough(ctx, fromLat, fromLon, vias)
+                    warning = res.warning ?: warning
+                    val route = res.routes.firstOrNull()?.takeIf { !it.straight && it.points.size >= 2 }
+                    if (route == null) {
+                        // No road came back: rescaling will not help (routers down / no coverage).
+                        LogBus.log("[route] loop attempt ${attempt + 1}: no road route")
+                        break
+                    }
+                    val km = route.distanceM / 1000.0
+                    LogBus.log("[route] loop attempt ${attempt + 1}: ${"%.1f".format(java.util.Locale.US, km)} km for target $targetKm (scale ${"%.2f".format(java.util.Locale.US, scale)})")
+                    best = FunRoutePlanner.closerToTarget(best, route, targetKm)
+                    if (FunRoutePlanner.circuitWithinTolerance(km, targetKm)) break
+                    scale = FunRoutePlanner.rescaleForCircuit(scale, km, targetKm)
+                }
+                val chosen = best
+                if (chosen == null) onError(warning ?: "Couldn't build a circuit")
+                else onResult(listOf(chosen.withLabel("Circuit")))
+            } catch (e: Exception) {
+                onError(e.message ?: "Circuit failed")
+            }
         }
     }
 
@@ -119,14 +174,24 @@ object OfflineRouter {
         toLat: Double,
         toLon: Double,
     ): RouteResult {
+        val approxKm = FunRoutePlanner.haversineKm(fromLat, fromLon, toLat, toLon)
+        LogBus.log("[route] circuit out-and-back ~${(approxKm * 2).toInt()}km round-trip")
+        return computeThrough(ctx, fromLat, fromLon, listOf(FunRoutePlanner.LatLon(toLat, toLon)))
+    }
+
+    /**
+     * start → [viaPoints] → start through the same routers as every other route
+     * (ORS / Valhalla / OSRM, and the offline road graph leg by leg when no server answers).
+     */
+    private fun computeThrough(
+        ctx: Context,
+        fromLat: Double,
+        fromLon: Double,
+        viaPoints: List<FunRoutePlanner.LatLon>,
+    ): RouteResult {
         val opts = MapPrefs.routeOptions(ctx)
         val orsKey = effectiveOrsKey(ctx)
-        val dest = FunRoutePlanner.LatLon(toLat, toLon)
-        val approxKm = FunRoutePlanner.haversineKm(fromLat, fromLon, toLat, toLon)
-        LogBus.log(
-            "[route] circuit out-and-back ~${(approxKm * 2).toInt()}km round-trip " +
-                "avoids=${opts.wantsAvoids} orsKey=${orsKey.isNotEmpty()}",
-        )
+        LogBus.log("[route] circuit via x${viaPoints.size} avoids=${opts.wantsAvoids} orsKey=${orsKey.isNotEmpty()}")
 
         val merged = ArrayList<OsrmRouter.Route>()
         var warning: String? = null
@@ -181,28 +246,32 @@ object OfflineRouter {
             }.getOrDefault(emptyList())
         }
 
-        merged.addAll(fetch(listOf(dest), "Circuit"))
+        merged.addAll(fetch(viaPoints, "Circuit"))
 
         // Circuit = one there-and-back route, no Alt chips.
         if (merged.isEmpty()) {
-            val out = computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts = false)
-            val back = computeRoutes(ctx, toLat, toLon, fromLat, fromLon, wantAlts = false)
-            val a = out.routes.firstOrNull()
-            val b = back.routes.firstOrNull()
-            if (a != null && b != null && a.points.size >= 2 && b.points.size >= 2) {
-                warning = listOfNotNull(out.warning, back.warning).firstOrNull()
-                avoidHonored = out.avoidHonored && back.avoidHonored
+            val start = FunRoutePlanner.LatLon(fromLat, fromLon)
+            val stops = listOf(start) + viaPoints + start
+            val legs = (0 until stops.size - 1).map { i ->
+                computeRoutes(ctx, stops[i].lat, stops[i].lon, stops[i + 1].lat, stops[i + 1].lon, wantAlts = false)
+            }
+            val legRoutes = legs.map { it.routes.firstOrNull() }
+            if (legRoutes.all { it != null && it.points.size >= 2 }) {
+                val rs = legRoutes.filterNotNull()
+                warning = legs.firstNotNullOfOrNull { it.warning }
+                avoidHonored = legs.all { it.avoidHonored }
                 merged.add(
                     OsrmRouter.Route(
-                        points = a.points + b.points.drop(1),
-                        distanceM = a.distanceM + b.distanceM,
-                        durationSec = a.durationSec + b.durationSec,
-                        steps = a.steps + b.steps,
+                        points = rs.first().points + rs.drop(1).flatMap { it.points.drop(1) },
+                        distanceM = rs.sumOf { it.distanceM },
+                        durationSec = rs.sumOf { it.durationSec },
+                        steps = rs.flatMap { it.steps },
+                        straight = rs.any { it.straight },
                         label = "Circuit",
                     ),
                 )
             } else {
-                warning = out.warning ?: back.warning ?: "Couldn't build there-and-back circuit"
+                warning = legs.firstNotNullOfOrNull { it.warning } ?: "Couldn't build there-and-back circuit"
             }
         } else if (opts.wantsAvoids) {
             avoidHonored = usedAvoidEngine
@@ -254,6 +323,28 @@ object OfflineRouter {
             return r?.withLabel(forceLabel ?: if (opts.mode == RouteMode.FUN) "Fun" else "Fast")
         }
         if (allowOffline) offline()?.let { return RouteResult(listOf(it)) }
+
+        // No validated internet (no data, or only the bike's Wi-Fi): don't wait for every server to time out
+        // before using the downloaded roads. With network nothing changes.
+        if (!hasValidatedInternet(ctx)) {
+            if (opts.wantsAvoids) {
+                if (opts.avoidHighways) {
+                    tryOfflineAvoid(ctx, fromLat, fromLon, toLat, toLon, forceLabel)?.let {
+                        LogBus.log("[route] no internet: offline avoid-highways first")
+                        return RouteResult(
+                            listOf(it),
+                            avoidHonored = !opts.avoidTolls,
+                            warning = if (opts.avoidTolls) "Avoiding motorways offline — tolls may still appear" else null,
+                        )
+                    }
+                }
+            } else {
+                offline()?.let {
+                    LogBus.log("[route] no internet: offline graph first")
+                    return RouteResult(listOf(it))
+                }
+            }
+        }
 
         // ——— Avoid highways / tolls ———
         if (opts.wantsAvoids) {
@@ -314,6 +405,28 @@ object OfflineRouter {
         )
         return RouteResult(roadOrOffline(routes, ::offline), avoidHonored = true)
     }
+
+    /** True when some non-VPN network has validated internet (the process may be bound to the bike's Wi-Fi). */
+    private fun hasValidatedInternet(ctx: Context): Boolean = try {
+        val cm = ctx.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+        anyValidated(
+            cm.allNetworks.mapNotNull { n ->
+                cm.getNetworkCapabilities(n)?.let {
+                    Triple(
+                        it.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET),
+                        it.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED),
+                        it.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN),
+                    )
+                }
+            },
+        )
+    } catch (_: Throwable) {
+        true // unknown → behave as before (online first)
+    }
+
+    /** Each entry: (hasInternet, validated, isVpn). */
+    internal fun anyValidated(nets: List<Triple<Boolean, Boolean, Boolean>>): Boolean =
+        nets.any { (internet, validated, vpn) -> internet && validated && !vpn }
 
     /**
      * No server answered (only the straight line came back): the downloaded roads, which were only used for a

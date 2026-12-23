@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · distància a les %2$s</string>
+    <string name="widget_reading_old">Darrera lectura %1$s</string>
+    <string name="crash_contact_remove_desc">Treu el contacte d\'emergència %1$s</string>
+    <string name="crash_contact_remove_title">Vols treure %1$s?</string>
+    <string name="crash_contact_remove_msg">Aquesta persona deixarà de rebre l\'avís de caiguda.</string>
+    <string name="crash_contact_remove_yes">Treu</string>
+    <string name="bgloc_settings">Configuració de l\'app</string>
+    <string name="bgloc_already">La ubicació ja està permesa sempre.</string>
+    <string name="bgloc_row_sub">La ubicació només està permesa amb l\'app oberta</string>
+</resources>

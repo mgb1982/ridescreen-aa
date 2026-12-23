@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Повідомлення для %1$s не надіслано. Торкніться місця ще раз, щоб повторити.</string>
+    <string name="wear_update_busy">Оновлення годинника вже триває.</string>
+    <string name="wear_update_wrong_app">Цей файл не є застосунком для годинника від цього застосунку.</string>
+    <string name="wear_update_wrong_signature">Цей застосунок для годинника підписано іншим ключем, тому його не надіслано.</string>
+</resources>

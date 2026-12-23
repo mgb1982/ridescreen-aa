@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dash_building_loop">%1$d km 순환 경로 만드는 중…</string>
+    <string name="map_dash_loop_name">순환 경로 %1$d km</string>
+</resources>

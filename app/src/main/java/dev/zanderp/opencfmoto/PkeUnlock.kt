@@ -87,7 +87,7 @@ object PkeUnlock {
         CUSHION("6", "cushion"),
     }
 
-    enum class Failure { NO_CODE, NO_MCU_ID, NO_PERMISSION, BLUETOOTH_OFF, NOT_FOUND, NO_LINK, NO_CHALLENGE, BAD_CHALLENGE, BAD_MCU_ID, DERIVE_FAILED, NO_ANSWER, MOVING }
+    enum class Failure { NO_CODE, NO_MCU_ID, NO_PERMISSION, BLUETOOTH_OFF, NOT_FOUND, NO_LINK, NO_CHALLENGE, BAD_CHALLENGE, BAD_MCU_ID, DERIVE_FAILED, NO_ANSWER, MOVING, ENGINE_RUNNING }
 
     /**
      * [lockedAfter] is the lock state read back ~1.5 s after a lock/unlock (null: not read or no answer).
@@ -291,10 +291,10 @@ object PkeUnlock {
 
     fun send(ctx: Context, action: Action): Result {
         // Nothing but unlock while the bike moves: locking, the seat or the fuel cap in motion is never
-        // wanted. Refused before anything is sent to the box.
-        if (action != Action.UNLOCK && LockEndsTrip.refusesLock(ctx)) {
-            log("${action.label} refused: the bike is moving")
-            return Result(false, Failure.MOVING, action)
+        // wanted, nor locking with the engine running. Refused before anything is sent to the box.
+        LockEndsTrip.refusalAtTap(ctx, action)?.let {
+            log("${action.label} refused: ${refusedWhy(it)}")
+            return Result(false, it, action)
         }
         val res = sendRaw(ctx, action)
         try { LockEndsTrip.after(ctx, action, res) } catch (e: Exception) { log("after-lock step failed: $e") }
@@ -351,9 +351,9 @@ object PkeUnlock {
                 is Derived.Failed -> return Result(false, Failure.DERIVE_FAILED)
             }
             // Looked at when the rider tapped; finding the box and connecting can take half a minute since then.
-            if (action != Action.UNLOCK && LockEndsTrip.refusesLock(ctx)) {
-                log("${action.label} dropped at the last moment: the bike is moving now")
-                return Result(false, Failure.MOVING, action)
+            LockEndsTrip.refusalBeforeSending(ctx, action)?.let {
+                log("${action.label} dropped at the last moment: ${refusedWhy(it)}")
+                return Result(false, it, action)
             }
             val bytes = frame(pke, action, cipherHex)
             link.replies.clear()
@@ -407,6 +407,8 @@ object PkeUnlock {
             }
         }
     }
+
+    private fun refusedWhy(f: Failure) = if (f == Failure.ENGINE_RUNNING) "the engine is running (OBD)" else "the bike is moving"
 
     private fun word(l: Boolean) = if (l) "locked" else "unlocked"
 

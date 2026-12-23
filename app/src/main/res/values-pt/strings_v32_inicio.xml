@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">alternar entre o Android Auto e o mapa RideScreen</string>
+    <string name="hn32_style_next">Estilo seguinte</string>
+    <string name="hn32_style_prev">Estilo anterior</string>
+    <string name="hn32_recording_cd">A gravar esta viagem. Toca para a ver ou parar</string>
+</resources>

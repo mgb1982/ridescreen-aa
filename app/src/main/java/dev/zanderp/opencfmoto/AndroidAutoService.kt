@@ -119,7 +119,10 @@ class AndroidAutoService : Service() {
         if (!tryStartAsForeground(allowMicrophone = !stickyRestart)) {
             return START_NOT_STICKY
         }
-        startReceiver()
+        if (!startReceiver()) {
+            // Port 5288 unusable (or surface missing): ConnectionState carries the error, the service is stopping.
+            return START_NOT_STICKY
+        }
         startWatchdog()
         isRunning = true
         pwrSessionStart()
@@ -424,7 +427,7 @@ class AndroidAutoService : Service() {
         reacquireLocks()
         updateNotification(getString(R.string.notif_aa_title), getString(R.string.notif_aa_reconnecting))
 
-        startReceiver()
+        if (!startReceiver()) return   // error state already set and service stopping
         if (receiver == null) { resumeFailedFallback(); return }
 
         BikeLink.beginHandoff(this)
@@ -735,8 +738,9 @@ class AndroidAutoService : Service() {
         updateForegroundType(allowMicrophone = true)
     }
 
-    private fun startReceiver() {
-        if (receiver != null) { LogBus.log("[AA] receiver already started"); return }
+    /** @return false if the receiver could not start (error state already set, service stopping). */
+    private fun startReceiver(): Boolean {
+        if (receiver != null) { LogBus.log("[AA] receiver already started"); return true }
         try {
             // Resume/Connect after a park: process may still be pinned to a dead bike Network.
             BikeWifi.unbindIfNoBikeNetwork(applicationContext)
@@ -750,20 +754,32 @@ class AndroidAutoService : Service() {
                 LogBus.log("[AA] compositor input surface null — cannot start receiver")
                 vp.stop()
                 stopSelf()
-                return
+                return false
             }
             pipeline = vp
             AaVideoBridge.pipeline = vp
             adaptive.reset()   // fresh session: start adaptation from the user's target
-            receiver = AaReceiver(applicationContext, surface, LogBus::log).also {
-                it.onSessionEnded = { userExit -> onAaSessionEnded(userExit) }
-                it.start()
+            val rx = AaReceiver(applicationContext, surface, LogBus::log)
+            rx.onSessionEnded = { userExit -> onAaSessionEnded(userExit) }
+            if (!rx.start()) {
+                // Port 5288 could not be opened even after retries: don't leave a "started" dead receiver.
+                LogBus.log("[AA] receiver could not listen on :${AaReceiver.PORT} — reporting error, stopping service so Connect can start clean")
+                try { rx.stop() } catch (_: Exception) {}
+                AaVideoBridge.pipeline = null
+                try { vp.stop() } catch (_: Exception) {}
+                pipeline = null
+                ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_aa_port_busy))
+                stopSelf()
+                return false
             }
+            receiver = rx
             // Capture the bike's handlebar buttons (Bluetooth AVRCP) → AA / Map navigation.
             ensureMediaButtons()
+            return true
         } catch (e: Exception) {
             LogBus.log("[AA] receiver start failed: $e")
             stopSelf()
+            return false
         }
     }
 

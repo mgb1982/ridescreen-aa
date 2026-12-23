@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2 · Home: the Android Auto / map access and the swipe on the dash preview. -->
+    <string name="hn32_mode_change">canviar entre Android Auto i el mapa RideScreen</string>
+    <string name="hn32_style_next">Estil següent</string>
+    <string name="hn32_style_prev">Estil anterior</string>
+    <string name="hn32_recording_cd">S\'està gravant aquest viatge. Toca per veure\'l o aturar-lo</string>
+</resources>

@@ -63,19 +63,41 @@ object TripCompare {
 
     /** Rides from the same start to the same end as [t] (not [t] itself), roughly the same length. */
     fun similar(t: Trip, all: List<Trip>): List<Trip> {
-        val a0 = t.points.firstOrNull() ?: return emptyList()
+        if (t.points.isEmpty()) return emptyList()
+        return all.filter { o -> isSimilar(t, o) }
+    }
+
+    private fun isSimilar(t: Trip, o: Trip): Boolean {
+        val a0 = t.points.firstOrNull() ?: return false
         val a1 = t.points.last()
-        return all.filter { o ->
-            if (o.id == t.id || o.points.size < 10) return@filter false
-            val b0 = o.points.first(); val b1 = o.points.last()
-            metres(a0.lat, a0.lon, b0.lat, b0.lon) < ENDPOINT_M && metres(a1.lat, a1.lon, b1.lat, b1.lon) < ENDPOINT_M &&
-                o.distanceMeters in t.distanceMeters * 0.6..t.distanceMeters * 1.6
-        }
+        if (o.id == t.id || o.points.size < 10) return false
+        val b0 = o.points.first(); val b1 = o.points.last()
+        return metres(a0.lat, a0.lon, b0.lat, b0.lon) < ENDPOINT_M && metres(a1.lat, a1.lon, b1.lat, b1.lon) < ENDPOINT_M &&
+            o.distanceMeters in t.distanceMeters * 0.6..t.distanceMeters * 1.6
     }
 
     fun compare(t: Trip, all: List<Trip>): Result? {
         val today = metrics(t) ?: return null
-        val others = similar(t, all).mapNotNull { metrics(it) }
+        return result(today, similar(t, all).mapNotNull { metrics(it) })
+    }
+
+    /**
+     * The same answer as [compare], without holding every ride with its points: [summaries] (no points) are
+     * pre-filtered by distance, and each candidate track is loaded with [load], measured and dropped, one at a time.
+     */
+    fun compareLazy(t: Trip, summaries: List<Trip>, load: (String) -> Trip?): Result? {
+        val today = metrics(t) ?: return null
+        if (t.points.isEmpty()) return null
+        val others = ArrayList<Metrics>()
+        for (s in summaries) {
+            if (s.id == t.id || s.distanceMeters !in t.distanceMeters * 0.6..t.distanceMeters * 1.6) continue
+            val o = load(s.id) ?: continue
+            if (isSimilar(t, o)) metrics(o)?.let { others += it }
+        }
+        return result(today, others)
+    }
+
+    private fun result(today: Metrics, others: List<Metrics>): Result? {
         if (others.size < MIN_OTHERS) return null
         val usual = Metrics(
             median(others.map { it.totalS.toDouble() }).toInt(),

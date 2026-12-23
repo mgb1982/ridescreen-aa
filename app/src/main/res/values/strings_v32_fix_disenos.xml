@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: importing a design that is installed already; margins that leave no room -->
+    <string name="dash_pack_exists">“%1$s” is already installed. Replace it with this file?</string>
+    <string name="dash_pack_replace">Replace</string>
+    <string name="margins_too_big">These margins leave too little room on the dash. The last valid ones were kept.</string>
+</resources>

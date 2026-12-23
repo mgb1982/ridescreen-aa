@@ -67,6 +67,20 @@ class ParkingCameraActivity : AppCompatActivity() {
             bottomMargin = (64 * dp).toInt()
         })
         setContentView(root)
+        // Edge-to-edge: lift the shutter / Cancel above the navigation bar, push the hint below the status bar.
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val b = insets.getInsets(SafeInsets.BARS)
+            val hint = root.getChildAt(1)
+            hint.setPadding(hint.paddingLeft, (48 * dp).toInt() + b.top, hint.paddingRight, hint.paddingBottom)
+            (shutter.layoutParams as FrameLayout.LayoutParams).bottomMargin = (48 * dp).toInt() + b.bottom
+            val cancel = root.getChildAt(3)
+            (cancel.layoutParams as FrameLayout.LayoutParams).apply {
+                bottomMargin = (64 * dp).toInt() + b.bottom
+                marginStart = b.left
+            }
+            shutter.requestLayout(); cancel.requestLayout()
+            insets
+        }
 
         // Some ROMs report a newer Android than their framework really has (seen in a crash report:
         // "API 34" without Context.getDeviceId()) and CameraX dies with NoSuchMethodError — an Error,

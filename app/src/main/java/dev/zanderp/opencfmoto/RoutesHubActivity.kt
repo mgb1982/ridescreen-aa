@@ -41,6 +41,7 @@ class RoutesHubActivity : AppCompatActivity() {
     /** Key of what the destination card shows now; the card is only rebuilt when it changes. */
     private var shown = ""
     private var weatherKey = -1
+    private var weatherAt = 0L
     private var weatherState: WeatherState = WeatherState.Off
     private var weatherBox: LinearLayout? = null
     private var searchField: EditText? = null
@@ -146,7 +147,8 @@ class RoutesHubActivity : AppCompatActivity() {
     private fun renderDestination() {
         val dest = activeDestination()
         val route = ActiveRoute.current?.takeIf { dest != null && it.name == dest.name }
-        val key = if (dest == null) "none" else "${dest.name}|${route?.revision ?: 0}|${RouteWeather.enabled(this)}"
+        val key = if (dest == null) "none" else "${dest.name}|${route?.revision ?: 0}|${RouteWeather.enabled(this)}|" +
+            if (RouteWeather.enabled(this)) System.currentTimeMillis() / WEATHER_EVERY_MS else 0L   // drawn again to ask for the weather again
         if (key == shown) return
         shown = key
         destBox.removeAllViews()
@@ -371,12 +373,17 @@ class RoutesHubActivity : AppCompatActivity() {
     // ── weather ──────────────────────────────────────────────────────────────────────────────────
 
     private fun loadWeather(route: ActiveRoute.Snapshot) {
-        if (weatherKey == route.revision && weatherState !is WeatherState.Loading) return
+        val now = System.currentTimeMillis()
+        val same = weatherKey == route.revision
+        // The forecast is for leaving "now": on a long ride it is asked again, for what is left of the route.
+        if (same && weatherState !is WeatherState.Loading && now - weatherAt in 0 until WEATHER_EVERY_MS) return
         weatherKey = route.revision
-        weatherState = WeatherState.Loading
+        weatherAt = now
+        if (!same || weatherState !is WeatherState.Ready) weatherState = WeatherState.Loading   // else the last one stays until the new one comes
         val app = applicationContext
         Thread({
-            val pts = RouteWeather.load(route, System.currentTimeMillis())
+            val here = RideExtras.lastLocation(app, 5 * 60_000L)?.let { RouteWeatherLogic.LatLon(it.latitude, it.longitude) }
+            val pts = RouteWeather.load(route, System.currentTimeMillis(), here)
             runOnUiThread {
                 if (isFinishing || isDestroyed || weatherKey != route.revision) return@runOnUiThread
                 weatherState = if (pts == null || RouteWeatherLogic.headline(pts) == null) WeatherState.Unavailable else WeatherState.Ready(pts)
@@ -497,8 +504,10 @@ class RoutesHubActivity : AppCompatActivity() {
         HubItem.LIVE -> Row("📡", getString(R.string.home_tile_live),
             getString(if (LiveShare.active) R.string.home_tile_live_on else R.string.live_title)) {
             if (LiveShare.active) {
-                LiveShare.stop()
-                Toast.makeText(this, R.string.live_stopped, Toast.LENGTH_SHORT).show()
+                val app = applicationContext
+                LiveShare.stop { confirmed ->
+                    if (confirmed) Toast.makeText(app, R.string.live_stopped, Toast.LENGTH_SHORT).show()
+                }
                 renderEntries()
             } else LiveShare.begin(this)
         }
@@ -579,5 +588,6 @@ class RoutesHubActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_FOCUS_SEARCH = "focus_search"
+        private const val WEATHER_EVERY_MS = 15 * 60_000L
     }
 }

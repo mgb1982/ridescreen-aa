@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="crash_dash_title">Pád? Kontakty budou upozorněny za %1$d s</string>
-    <string name="crash_dash_cancel">Zrušení: klepněte na „JSEM V POHODĚ“ v telefonu nebo na hodinkách, nebo stiskněte libovolné tlačítko na motorce</string>
+    <string name="crash_dash_cancel">Zrušení: klepněte na „JSEM V POHODĚ“ v telefonu nebo na hodinkách, nebo třikrát po sobě stiskněte stejné tlačítko na motorce</string>
     <string name="crash_dash_test_tag">TEST</string>
     <string name="crash_warn_call">Povolte hovory (klepněte zde)</string>
 </resources>

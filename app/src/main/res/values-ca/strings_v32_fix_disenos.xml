@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">«%1$s» ja està instal·lat. El vols substituir per aquest fitxer?</string>
+    <string name="dash_pack_replace">Substitueix</string>
+    <string name="margins_too_big">Amb aquests marges gairebé no queda espai al quadre. S\'han mantingut els últims vàlids.</string>
+</resources>

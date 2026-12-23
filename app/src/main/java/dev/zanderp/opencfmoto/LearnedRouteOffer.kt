@@ -8,6 +8,8 @@ import android.os.Looper
  * on the caller's thread (never the main one) and kept until a trip is added or removed.
  */
 object LearnedRouteOffer {
+    /** Points of the tracks kept for matching (newest first); more than this and the oldest rides are left out. */
+    private const val MAX_KEPT_POINTS = 400_000
     private var cached: List<Trip> = emptyList()
     private var cachedKey = ""
     private var ridden: Set<Long> = emptySet()
@@ -18,8 +20,19 @@ object LearnedRouteOffer {
         val index = TripStore.summaries(ctx)
         val key = "${index.size}:${index.maxOfOrNull { it.start } ?: 0L}"
         if (key != cachedKey) {
-            cached = TripStore.list(ctx); cachedKey = key
-            ridden = HashSet<Long>().also { all -> for (t in cached) all += LearnedRoutes.cellsAlong(t.points.map { it.lat to it.lon }) }
+            // 3.2: the tracks are read one at a time; the cells ridden come from ALL of them, the tracks kept for
+            // matching a trip are the newest ones inside a point budget (a heavy rider's whole history is not held).
+            val keep = ArrayList<Trip>()
+            val cells = HashSet<Long>()
+            var kept = 0
+            try {
+                TripStore.forEachTrack(ctx) { t ->
+                    cells += LearnedRoutes.cellsAlong(t.points.map { it.lat to it.lon })
+                    if (kept + t.points.size <= MAX_KEPT_POINTS) { keep += t; kept += t.points.size }
+                }
+            } catch (_: OutOfMemoryError) { LogBus.log("[GPX] learned routes: out of memory, using what was read") }
+            cached = keep; cachedKey = key
+            ridden = cells
             lights = runCatching {
                 TrafficLights.known(ctx).mapNotNull { a ->
                     val wait = LearnedRoutes.expectedWait(a.passes, a.stops, a.waitS)

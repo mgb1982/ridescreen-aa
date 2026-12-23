@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">Přijímač Android Auto se nepodařilo spustit: port 5288 je obsazený. Zavřete všechny další kopie aplikace, počkejte pár sekund a znovu klepněte na Připojit.</string>
+    <string name="conn_detail_mirror_ended">Android ukončil sdílení obrazovky (může se to stát při zamknutí telefonu). Spusťte zrcadlení znovu.</string>
+    <string name="main_mirror_ready_body">Na jízdu je nejlepší sdílet celou obrazovku. Pokud jste vybrali jednu aplikaci, nechte ji zobrazenou: na pozadí Android neposílá obraz.\n\nNezamykejte telefon: Android může sdílení ukončit.\n\nDotyky na přístrojovce neovládají aplikace v telefonu.</string>
+    <string name="main_mirror_already">Obrazovka už je na přístrojovce. Chcete-li začít znovu, klepněte nejdřív na Zastavit.</string>
+</resources>

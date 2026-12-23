@@ -251,6 +251,7 @@ object PkeUnlockUi {
                 PkeUnlock.Failure.NO_ANSWER -> R.string.pke_fail_no_answer
                 PkeUnlock.Failure.MOVING ->
                     if (res.action == PkeUnlock.Action.LOCK) R.string.pke_fail_moving else R.string.pke_fail_moving_any
+                PkeUnlock.Failure.ENGINE_RUNNING -> R.string.pke_fail_engine_running
                 null -> R.string.pke_fail_no_answer
             },
         )

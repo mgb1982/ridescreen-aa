@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Kilitlenmedi: motor çalışıyor.</string>
+    <string name="live_notif_title">Konumun paylaşılıyor</string>
+    <string name="live_notif_text">Bağlantıya sahip herkes nerede olduğunu görebilir</string>
+    <string name="live_notif_stop">Durdur</string>
+</resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="crash_dash_title">Sturz? Deine Kontakte werden in %1$d s benachrichtigt</string>
-    <string name="crash_dash_cancel">Abbrechen: auf dem Handy oder der Uhr „Mir geht es gut“ tippen oder eine beliebige Taste am Motorrad drücken</string>
+    <string name="crash_dash_cancel">Abbrechen: auf dem Handy oder der Uhr „Mir geht es gut“ tippen oder dreimal hintereinander dieselbe Taste am Motorrad drücken</string>
     <string name="crash_dash_test_tag">TEST</string>
     <string name="crash_warn_call">Anrufe erlauben (hier tippen)</string>
 </resources>

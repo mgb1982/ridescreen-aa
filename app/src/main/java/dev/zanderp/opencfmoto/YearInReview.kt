@@ -28,7 +28,6 @@ import kotlin.math.cos
 /** "Your year on the bike": numbers for a year or a month, the story cards, and the share image. */
 object YearInReview {
     private const val BCN_MADRID_KM = 620.0
-    private const val MAX_PLAUSIBLE_KMH = 150
     /** Marker for the "your zone" card, which shows the heat map instead of a number. */
     const val ZONE = "🗺️"
 
@@ -73,13 +72,16 @@ object YearInReview {
             else DateFormatSymbols.getInstance().months[month].replaceFirstChar { it.titlecase(Locale.getDefault()) } + " $year"
         return Stats(
             label, trips, km, days, hours,
-            trips.maxByOrNull { it.distanceKm },
-            trips.filter { it.maxKmh <= MAX_PLAUSIBLE_KMH }.maxOfOrNull { it.maxKmh } ?: 0,
+            // The longest ride comes back with its points (the name lookup needs them); the others stay without.
+            trips.maxByOrNull { it.distanceKm }?.let { l -> if (l.points.isNotEmpty()) l else (TripStore.track(ctx, l.id) ?: l) },
+            // 3.2: a top speed over 150 km/h counts when it was held over several fixes (see TopSpeed), not by a fixed cap.
+            trips.maxOfOrNull { TopSpeed.kmh(it) } ?: 0,
             if (month == null) best?.key else null,
             best?.value?.sumOf { it.distanceKm } ?: 0.0,
             tod,
             Records.compute(trips).bestStreak,
-            HeatGrid.build(trips.filter { it.points.size >= 2 }),
+            // One ride at a time from disk (never all the tracks in memory); [all] and so [trips] are the summaries.
+            HeatGrid.build(if (trips.all { it.points.isEmpty() }) TripStore.lazyTracks(ctx, trips.map { it.id }) else trips.filter { it.points.size >= 2 }),
             fills.takeIf { it.isNotEmpty() }?.sumOf { it.liters ?: 0.0 },
             fills.mapNotNull { it.euros }.takeIf { it.isNotEmpty() }?.sum(),
         )
@@ -223,7 +225,6 @@ object YearInReview {
         val year = cal.get(Calendar.YEAR)
         val prefs = ctx.getSharedPreferences("yir", Context.MODE_PRIVATE)
         if (prefs.getInt("notified", 0) == year) return
-        prefs.edit().putInt("notified", year).apply()
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(
             NotificationChannel("yir", ctx.getString(R.string.yir_channel), NotificationManager.IMPORTANCE_DEFAULT)
@@ -232,18 +233,14 @@ object YearInReview {
             ctx, 5, Intent(ctx, YearInReviewActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE,
         )
-        try {
-            nm.notify(
-                4513,
-                NotificationCompat.Builder(ctx, "yir")
+        // 3.2: the year is only marked as announced when the notice really went out.
+        val n = NotificationCompat.Builder(ctx, "yir")
                     .setSmallIcon(R.drawable.ic_launcher_monochrome)
                     .setContentTitle(ctx.getString(R.string.yir_notif_title, year))
                     .setContentText(ctx.getString(R.string.yir_notif_text))
                     .setAutoCancel(true)
                     .setContentIntent(open)
-                    .build(),
-            )
-        } catch (_: SecurityException) {
-        }
+                    .build()
+        if (NoticeGate.post(ctx, nm, "yir", 4513, n)) prefs.edit().putInt("notified", year).apply()
     }
 }

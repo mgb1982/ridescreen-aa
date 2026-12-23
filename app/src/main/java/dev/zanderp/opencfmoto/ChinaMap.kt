@@ -29,10 +29,35 @@ object ChinaMap {
     fun styleJsonIfActive(ctx: Context, night: Boolean): String? {
         val tk = key(ctx)
         if (!ChinaRegion.validKey(tk)) return null
-        val here = RideExtras.lastLocation(ctx, 6 * 60 * 60_000L) ?: return null
-        if (!ChinaRegion.inMainland(here.latitude, here.longitude)) return null
+        val cached = RideExtras.lastLocation(ctx, 6 * 60 * 60_000L)
+        if (cached != null) firstFix = null
+        val hint = firstFix
+        val lat = cached?.latitude ?: hint?.first
+        val lon = cached?.longitude ?: hint?.second
+        if (lat == null || lon == null) {
+            // No position yet (just started): the usual map is drawn; [noteFirstFix] asks for a second look at the first fix.
+            decidedWithoutFix = true
+            return null
+        }
+        decidedWithoutFix = false
+        if (!ChinaRegion.inMainland(lat, lon)) return null
         LogBus.log("[MAP] mainland China: Tianditu map${if (night) " (night)" else ""}")
         return styleJson(tk, night)
+    }
+
+    /** The last [styleJsonIfActive] answered "usual map" only because there was no position at all. */
+    @Volatile private var decidedWithoutFix = false
+    @Volatile private var firstFix: Pair<Double, Double>? = null
+
+    /**
+     * Call with the first fix of a map screen: true when the map was drawn without a position and the rider is in
+     * mainland China with a key, so the style must be applied again (once).
+     */
+    fun noteFirstFix(ctx: Context, lat: Double, lon: Double): Boolean {
+        if (!decidedWithoutFix) return false
+        decidedWithoutFix = false
+        firstFix = lat to lon   // the position cache may not have it yet when the style is asked for again
+        return ChinaRegion.validKey(key(ctx)) && ChinaRegion.inMainland(lat, lon)
     }
 
     fun styleJson(tk: String, night: Boolean): String {

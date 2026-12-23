@@ -40,6 +40,9 @@ class TripActivity : AppCompatActivity() {
 
     private lateinit var recorder: TripRecorder
 
+    /** The rider stopped by hand: don't auto-start again on resume (screen off/on, back from another app). Kept over rotation. */
+    private var stoppedByUser = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -62,7 +65,17 @@ class TripActivity : AppCompatActivity() {
 
         recorder = TripLogger.get(this)
 
-        startBtn.setOnClickListener { if (recorder.recording) recorder.stopAndSave() else tryStart() }
+        stoppedByUser = savedInstanceState?.getBoolean(STATE_STOPPED_BY_USER, false) ?: false
+
+        startBtn.setOnClickListener {
+            if (recorder.recording) {
+                stoppedByUser = true
+                recorder.stopAndSave()
+            } else {
+                stoppedByUser = false
+                tryStart()
+            }
+        }
         resetBtn.setOnClickListener { confirmDiscard() }
         findViewById<MaterialButton>(R.id.trip_saved_btn).setOnClickListener { TripsListActivity.start(this) }
 
@@ -75,7 +88,12 @@ class TripActivity : AppCompatActivity() {
         render(recorder.snapshot())
         // Auto-start recording when the screen opens (unless it's already running, e.g. a projected
         // ride the service is logging), so trips log without a manual tap.
-        if (!recorder.recording) tryStart(silent = true)
+        if (!recorder.recording && !stoppedByUser) tryStart(silent = true)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_STOPPED_BY_USER, stoppedByUser)
     }
 
     override fun onPause() {
@@ -153,12 +171,14 @@ class TripActivity : AppCompatActivity() {
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         // A manual (non-projected) recording should be banked when the rider leaves; a projected ride
         // keeps logging in the foreground service.
-        if (!AndroidAutoService.isRunning && recorder.recording) recorder.stopAndSave()
+        // On rotation the activity is recreated and the process-global recorder keeps running: don't split the ride.
+        if (!isChangingConfigurations && !AndroidAutoService.isRunning && recorder.recording) recorder.stopAndSave()
         super.onDestroy()
     }
 
     companion object {
         private const val REQ_LOCATION = 21
+        private const val STATE_STOPPED_BY_USER = "stopped_by_user"
 
         fun start(ctx: Context) {
             ctx.startActivity(Intent(ctx, TripActivity::class.java))

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">“%1$s”이(가) 이미 설치되어 있습니다. 이 파일로 바꿀까요?</string>
+    <string name="dash_pack_replace">바꾸기</string>
+    <string name="margins_too_big">이 여백으로는 계기판에 남는 공간이 너무 적습니다. 마지막으로 유효했던 값을 유지했습니다.</string>
+</resources>

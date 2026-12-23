@@ -87,7 +87,7 @@ class GpxDashUi(
         }
         val mode = GpxSession.mode
         var track = GpxSession.trackFile?.let { f ->
-            runCatching { GpxParser.parse(f) }.getOrElse { err ->
+            runCatching { GpxTrackCache.get(f) }.getOrElse { err ->
                 log("[GPX] parse failed: $err"); null
             }
         }?.let { if (GpxSession.gpxReversed) it.reversed() else it }
@@ -121,6 +121,8 @@ class GpxDashUi(
         }
         var lastLoc: Location? = null
         var osrmRequested = false
+        /** Number of the last road request: an answer that comes after a newer request was made is dropped. */
+        var osrmSeq = 0
         var stopNotice: String? = null
         var stopNoticeUntil = 0L
         /** Taking a navigation another map started: do not tell it back. */
@@ -316,13 +318,17 @@ class GpxDashUi(
         }
         fun requestOsrm(from: Location, reason: String) {
             val dest = liveDest ?: return
+            // A loop ends where it starts: asking the way to its pin would swap the whole ride for the way home.
+            if (dest.isLoop && liveNav != null) return
             statusView.text = context.getString(R.string.map_dash_routing)
+            val seq = ++osrmSeq
             OfflineRouter.routeAsync(
                 context,
                 from.latitude, from.longitude, dest.lat, dest.lon,
                 onResult = { route ->
                     main.post {
                         if (!isAlive() || released) return@post
+                        if (seq != osrmSeq) { log("[GPX] route $reason: old answer dropped"); return@post }
                         if (route.straight && reason == "recalc" && (liveNav?.totalM ?: 0.0) > 0.0) {
                             // Off the route with no network: the road already drawn is worth more than a straight line
                             // over the houses. Asked again later, each time less often.
@@ -351,6 +357,7 @@ class GpxDashUi(
                 onError = { err ->
                     main.post {
                         if (!isAlive() || released) return@post
+                        if (seq != osrmSeq) return@post
                         statusView.text = context.getString(R.string.map_dash_no_road_route)
                         log("[GPX] route failed ($reason): $err")
                     }
@@ -741,7 +748,7 @@ class GpxDashUi(
             selectedRouteIdx = 0
             previewAlts.removeAllViews()
             previewAlts.visibility = View.GONE
-            if (!adopting) MapPlaces.pushHistory(context, place)
+            if (!adopting && !place.isLoop) MapPlaces.pushHistory(context, place)
             GpxSession.prepareNavTo(place, GpxSession.overlayPlaces)
             liveMode = GpxSession.Mode.NAV_TO
             liveDest = place
@@ -911,7 +918,10 @@ class GpxDashUi(
             onChromeFocus?.invoke("go")
             statusView.text = context.getString(R.string.map_dash_save_pin_status)
         }
+        /** Builds the loop again (set once startCircuit exists). */
+        var rebuildLoop: (() -> Unit)? = null
         fun previewPlace(place: MapPlace) {
+            if (place.isLoop) { rebuildLoop?.invoke(); return }
             pinSetupOnly = false
             pendingPlace = place
             pendingRoute = null
@@ -1167,6 +1177,7 @@ class GpxDashUi(
             }, "offline-search").start()
             NominatimSearch.searchAsync(
                 q, nearLat, nearLon,
+                source = "dash_map",
                 onResult = { list -> main.post {
                     if (!isAlive() || released) return@post
                     if (list.isNotEmpty()) showSearchResults(list) else offline { showSearchResults(list) }
@@ -1904,14 +1915,17 @@ class GpxDashUi(
         wireSeg(R.id.gpx_circuit_30) {
             MapPrefs.setFunCircuitKm(context, 30)
             refreshSettingsLabels()
+            if (pendingPlace?.isLoop == true) rebuildLoop?.invoke()
         }
         wireSeg(R.id.gpx_circuit_60) {
             MapPrefs.setFunCircuitKm(context, 60)
             refreshSettingsLabels()
+            if (pendingPlace?.isLoop == true) rebuildLoop?.invoke()
         }
         wireSeg(R.id.gpx_circuit_100) {
             MapPrefs.setFunCircuitKm(context, 100)
             refreshSettingsLabels()
+            if (pendingPlace?.isLoop == true) rebuildLoop?.invoke()
         }
         fun startCircuit() {
             val loc = lastLoc
@@ -1920,13 +1934,15 @@ class GpxDashUi(
                 hideSheets()
                 return
             }
-            val place = pendingPlace
-            if (place == null) {
-                statusView.text = context.getString(R.string.map_dash_pick_dest_circuit)
-                hideSheets()
-                return
-            }
-            val sameSpot = GpxNav.haversineM(
+            // With a destination: there and back to it (its distance decides the length). Without one: a loop of the
+            // length chosen in the menu (30/60/100 km) from the current position.
+            val chosen = pendingPlace?.takeIf { !it.isLoop }
+            val loopKm = if (chosen == null) MapPrefs.funCircuitKm(context).coerceIn(10, 300) else 0
+            // The pin of a loop is where it starts and ends: the rider.
+            val place = chosen ?: MapPlace(
+                context.getString(R.string.map_dash_loop_name, loopKm), loc.latitude, loc.longitude, category = MapPlace.LOOP,
+            )
+            val sameSpot = loopKm == 0 && GpxNav.haversineM(
                 loc.latitude, loc.longitude, place.lat, place.lon,
             ) < 120.0
             if (sameSpot) {
@@ -1935,7 +1951,12 @@ class GpxDashUi(
                 return
             }
             hideSheets()
-            statusView.text = context.getString(R.string.map_dash_building_circuit, place.name)
+            statusView.text = if (loopKm > 0) {
+                context.getString(R.string.map_dash_building_loop, loopKm)
+            } else {
+                context.getString(R.string.map_dash_building_circuit, place.name)
+            }
+            pendingPlace = place
             pendingRoute = null
             pendingRoutes = emptyList()
             selectedRouteIdx = 0
@@ -1945,15 +1966,9 @@ class GpxDashUi(
             dashLocal.setDestination(place)
             dashLocal.clearRoutes()
             previewName.text = place.name
-            previewMeta.text = context.getString(R.string.map_dash_there_back_returning)
+            previewMeta.text = if (loopKm > 0) context.getString(R.string.map_dash_building_loop, loopKm) else context.getString(R.string.map_dash_there_back_returning)
             refreshChrome()
-            OfflineRouter.circuitAlternativesAsync(
-                context,
-                loc.latitude,
-                loc.longitude,
-                place.lat,
-                place.lon,
-                onResult = { routes ->
+            val onCircuitResult: (List<OsrmRouter.Route>) -> Unit = { routes ->
                     main.post {
                         if (!isAlive() || released || pendingPlace != place) return@post
                         if (routes.isEmpty()) {
@@ -1964,20 +1979,27 @@ class GpxDashUi(
                         selectRoute(0, loc, place)
                         previewMeta.text = listOfNotNull(
                             previewMeta.text?.toString()?.takeIf { it.isNotBlank() },
-                            context.getString(R.string.map_dash_there_back_returns),
+                            context.getString(R.string.map_dash_there_back_returns).takeIf { loopKm == 0 },
                         ).joinToString(" · ")
                     }
-                },
-                onError = { err ->
+                }
+            val onCircuitError: (String) -> Unit = { err ->
                     main.post {
                         if (!isAlive() || released) return@post
                         previewMeta.text = err
                         statusView.text = err
                     }
-                },
-            )
+                }
+            if (loopKm > 0) {
+                OfflineRouter.loopCircuitAsync(context, loc.latitude, loc.longitude, loopKm, onCircuitResult, onCircuitError)
+            } else {
+                OfflineRouter.circuitAlternativesAsync(
+                    context, loc.latitude, loc.longitude, place.lat, place.lon, onCircuitResult, onCircuitError,
+                )
+            }
             if (voiceOn) voiceLocal.say(R.string.map_dash_voice_building_circuit)
         }
+        rebuildLoop = { startCircuit() }
         root.findViewById<Button>(R.id.gpx_create_circuit)?.setOnClickListener { startCircuit() }
         wirePreviewAction(R.id.gpx_preview_circuit) { startCircuit() }
         root.findViewById<View>(R.id.gpx_pill_circuit)?.setOnClickListener { startCircuit() }
@@ -2035,8 +2057,7 @@ class GpxDashUi(
             GpxSession.pendingCircuit = false
             main.postDelayed({
                 if (!isAlive() || released) return@postDelayed
-                if (pendingPlace != null) startCircuit()
-                else statusView.text = context.getString(R.string.map_dash_pick_dest_circuit)
+                startCircuit() // with a destination: there and back; without: a loop of the chosen length
             }, 600)
         }
         // Legacy cycle buttons (gone in layout) — keep working if an old layout is inflated.
@@ -2467,6 +2488,11 @@ class GpxDashUi(
             override fun onLocationChanged(loc: Location) {
                 if (!isAlive() || released) return
                 lastLoc = loc
+                // The style was chosen when there was no position yet: at the first fix, look again (mainland China).
+                if (ChinaMap.noteFirstFix(context, loc.latitude, loc.longitude)) {
+                    log("[MAP] first fix in mainland China: map style applied again")
+                    applyMapTheme()
+                }
                 syncPlacesIfChanged()
                 val speedKmhEarly = loc.speed * 3.6f
                 chipSpeed.text = GpxNav.formatSpeed(speedKmhEarly, units)
@@ -2556,7 +2582,8 @@ class GpxDashUi(
                 }
                 applyProgress(prog, speedKmh, loc)
                 // Auto-reroute: sustained off-route in NAV_TO recalculates from the current spot.
-                if (liveMode == GpxSession.Mode.NAV_TO && dest != null && prog != null) {
+                // A loop keeps its line: the map guides back to it.
+                if (liveMode == GpxSession.Mode.NAV_TO && dest != null && !dest.isLoop && prog != null) {
                     if (prog.offTrackM > 80) {
                         if (offRouteSinceMs == 0L) offRouteSinceMs = now
                         val offForMs = now - offRouteSinceMs

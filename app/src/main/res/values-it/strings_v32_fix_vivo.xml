@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Non bloccata: il motore è acceso.</string>
+    <string name="live_notif_title">Condivisione della tua posizione</string>
+    <string name="live_notif_text">Chiunque abbia il link può vedere dove sei</string>
+    <string name="live_notif_stop">Ferma</string>
+</resources>

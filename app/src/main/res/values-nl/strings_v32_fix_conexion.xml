@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">De Android Auto-ontvanger kon niet starten: poort 5288 is in gebruik. Sluit elke andere kopie van de app, wacht een paar seconden en tik opnieuw op Verbinden.</string>
+    <string name="conn_detail_mirror_ended">Android heeft het delen van het scherm gestopt (dat kan gebeuren als je de telefoon vergrendelt). Start het spiegelen opnieuw.</string>
+    <string name="main_mirror_ready_body">Onderweg kun je het beste het hele scherm delen. Koos je één app, houd die dan in beeld: op de achtergrond stuurt Android geen beeld.\n\nVergrendel de telefoon niet: Android kan het delen stoppen.\n\nHet dashboard aanraken bedient de apps op de telefoon niet.</string>
+    <string name="main_mirror_already">Het scherm staat al op het dashboard. Tik eerst op Stop om opnieuw te beginnen.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">„%1$s” már telepítve van. Lecseréled ezzel a fájllal?</string>
+    <string name="dash_pack_replace">Csere</string>
+    <string name="margins_too_big">Ezek a margók túl kevés helyet hagynak a műszerfalon. Az utolsó érvényeseket megtartottuk.</string>
+</resources>

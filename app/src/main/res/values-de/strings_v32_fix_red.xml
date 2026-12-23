@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Die Nachricht an %1$s wurde nicht gesendet. Tippe den Ort noch einmal an, um es erneut zu versuchen.</string>
+    <string name="wear_update_busy">Ein Update der Uhr läuft bereits.</string>
+    <string name="wear_update_wrong_app">Diese Datei ist nicht die Uhr-App dieser App.</string>
+    <string name="wear_update_wrong_signature">Diese Uhr-App ist mit einem anderen Schlüssel signiert und wurde deshalb nicht gesendet.</string>
+</resources>

@@ -752,6 +752,11 @@ class EasyConnProber(
                 activeClients.add(client)
                 thread(name = "ec-conn-$port", isDaemon = true) {
                     try { readLoop(port, client) }
+                    catch (t: Throwable) {
+                        // An Error (e.g. OutOfMemoryError) in a client thread must end only this connection.
+                        log("[:$port] connection thread died: ${t.javaClass.simpleName}: ${t.message}")
+                        try { client.close() } catch (_: IOException) {}
+                    }
                     finally {
                         activeClients.remove(client)
                         if (liveConns.decrementAndGet() == 0) onAllConnectionsClosed()

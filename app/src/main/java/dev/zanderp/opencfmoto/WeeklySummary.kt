@@ -65,13 +65,16 @@ object WeeklySummary {
     fun text(ctx: Context, w: Week): String {
         val lines = ArrayList<String>()
         val h = w.movingMs / 3_600_000L; val m = (w.movingMs / 60_000L) % 60
-        lines += ctx.getString(R.string.week_line_main, String.format(Locale.getDefault(), "%.0f", w.km), w.rides,
-            if (h > 0) "$h h $m min" else "$m min")
+        val riding = if (h > 0) "$h h $m min" else "$m min"
+        // 3.2: the distance follows the app's units (km or mi); metric keeps the old translated line as it was.
+        lines += if (Fmt.imperial(ctx)) ctx.getString(R.string.week_line_main_u, Fmt.distance(ctx, w.km * 1000.0, 0), w.rides, riding)
+            else ctx.getString(R.string.week_line_main, String.format(Locale.getDefault(), "%.0f", w.km), w.rides, riding)
         if (w.prevKm > 0.5) {
             val pct = ((w.km - w.prevKm) / w.prevKm * 100).toInt()
             lines += ctx.getString(if (pct >= 0) R.string.week_line_more else R.string.week_line_less, kotlin.math.abs(pct))
         }
-        if (w.longestKm >= 1) lines += ctx.getString(R.string.week_line_longest, String.format(Locale.getDefault(), "%.1f", w.longestKm))
+        if (w.longestKm >= 1) lines += if (Fmt.imperial(ctx)) ctx.getString(R.string.week_line_longest_u, Fmt.distance(ctx, w.longestKm * 1000.0, 1))
+            else ctx.getString(R.string.week_line_longest, String.format(Locale.getDefault(), "%.1f", w.longestKm))
         if (w.fuelEuros != null) lines += ctx.getString(R.string.week_line_fuel_eur, String.format(Locale.getDefault(), "%.2f", w.fuelEuros),
             String.format(Locale.getDefault(), "%.1f", w.fuelLiters ?: 0.0))
         else if (w.fuelLiters != null) lines += ctx.getString(R.string.week_line_fuel_l, String.format(Locale.getDefault(), "%.1f", w.fuelLiters))
@@ -98,7 +101,7 @@ object WeeklySummary {
             .setAutoCancel(true)
             .setContentIntent(open)
             .build()
-        try { nm.notify(NOTIF_ID, n) } catch (_: SecurityException) {}
+        NoticeGate.post(app, nm, CHANNEL, NOTIF_ID, n)
     }
 
     /** Next Sunday [HOUR]:00 (today if it's Sunday before then). */

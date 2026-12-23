@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="crash_dash_title">Падане? Контактите ви ще бъдат уведомени след %1$d сек.</string>
-    <string name="crash_dash_cancel">За отмяна: докоснете „ДОБРЕ СЪМ“ на телефона или часовника или натиснете произволен бутон на мотора</string>
+    <string name="crash_dash_cancel">За отмяна: докоснете „ДОБРЕ СЪМ“ на телефона или часовника или натиснете един и същ бутон на мотора 3 пъти поред</string>
     <string name="crash_dash_test_tag">ТЕСТ</string>
     <string name="crash_warn_call">Разрешете обажданията (докоснете тук)</string>
 </resources>

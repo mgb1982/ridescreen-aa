@@ -45,6 +45,7 @@ class AaCompositor(private val log: (String) -> Unit) {
     private var eglConfig: EGLConfig? = null
     private var pbuffer: EGLSurface = EGL14.EGL_NO_SURFACE   // keeps a current surface before output exists
     private var windowSurface: EGLSurface = EGL14.EGL_NO_SURFACE
+    private var windowOf: Surface? = null                    // the encoder surface [windowSurface] was made on
 
     // Optional second render target: an in-app phone preview (HudViewActivity). The same decoded AA
     // frame is drawn — aspect-fit — into this surface so the rider can watch/drive the dash from the
@@ -185,7 +186,17 @@ class AaCompositor(private val log: (String) -> Unit) {
         }
     }
 
-    /** Show a card on the dash for [ms]. [build] gets the usable area size and runs on the GL thread. */
+    /**
+     * 3.2 · cards are built off the compositor thread: the welcome and goodbye ones read the trips from disk. Two core
+     * threads (with none, an unbounded queue never starts the second): the crash countdown must not wait behind them.
+     */
+    private val cardExec: java.util.concurrent.ExecutorService = java.util.concurrent.ThreadPoolExecutor(
+        2, 2, 20L, java.util.concurrent.TimeUnit.SECONDS, java.util.concurrent.LinkedBlockingQueue(),
+    ) { r -> Thread(r, "aa-card").apply { isDaemon = true } }.apply { allowCoreThreadTimeOut(true) }
+    /** Only touched on the compositor thread: a card built for an older request (or one cleared meanwhile) is dropped. */
+    private var cardSeq = 0
+
+    /** Show a card on the dash for [ms]. [build] gets the usable area size and runs on a worker thread; only the finished bitmap is put on the GL thread. */
     fun showCard(ms: Long, build: (Int, Int) -> Bitmap?) {
         handler.post {
             if (canvasW == 0 || canvasH == 0 || windowSurface == EGL14.EGL_NO_SURFACE) {
@@ -193,23 +204,38 @@ class AaCompositor(private val log: (String) -> Unit) {
             }
             val w = if (areaWpx > 0) areaWpx else canvasW
             val h = if (areaHpx > 0) areaHpx else canvasH
-            val bmp = try { build(w, h) } catch (e: Exception) { log("[CARD] build failed: $e"); null } ?: return@post
-            cardPending = bmp
-            cardKeep = false
-            cardFullCanvas = false
-            val until = android.os.SystemClock.uptimeMillis() + ms
-            cardUntil = until
-            log("[CARD] showing ${w}x$h card for ${ms} ms")
-            drawFrame()
-            handler.postDelayed({
-                if (cardUntil == until) { cardUntil = 0L; liveForce = true; log("[CARD] done — back to Android Auto"); drawFrame() }
-            }, ms + 30)
+            val seq = ++cardSeq
+            try {
+                cardExec.execute {
+                    val bmp = try { build(w, h) } catch (e: Exception) { log("[CARD] build failed: $e"); null }
+                        catch (e: OutOfMemoryError) { log("[CARD] build failed: out of memory"); null }
+                    if (bmp != null) handler.post {
+                        val nw = if (areaWpx > 0) areaWpx else canvasW
+                        val nh = if (areaHpx > 0) areaHpx else canvasH
+                        if (seq == cardSeq && nw == w && nh == h && windowSurface != EGL14.EGL_NO_SURFACE) presentCard(bmp, w, h, ms)
+                    }
+                }
+            } catch (_: java.util.concurrent.RejectedExecutionException) {}
         }
+    }
+
+    private fun presentCard(bmp: Bitmap, w: Int, h: Int, ms: Long) {
+        cardPending = bmp
+        cardKeep = false
+        cardFullCanvas = false
+        val until = android.os.SystemClock.uptimeMillis() + ms
+        cardUntil = until
+        log("[CARD] showing ${w}x$h card for ${ms} ms")
+        drawFrame()
+        handler.postDelayed({
+            if (cardUntil == until) { cardUntil = 0L; liveForce = true; log("[CARD] done — back to Android Auto"); drawFrame() }
+        }, ms + 30)
     }
 
     /** Take the current card off the dash now (crash alert cancelled / sent). */
     fun clearCard() {
         handler.post {
+            cardSeq++   // a card still being built must not appear after this
             if (cardUntil <= android.os.SystemClock.uptimeMillis()) return@post
             cardUntil = 0L; liveForce = true
             if (windowSurface != EGL14.EGL_NO_SURFACE) drawFrame()
@@ -368,13 +394,22 @@ class AaCompositor(private val log: (String) -> Unit) {
     fun setOutput(encoderSurface: Surface, cw: Int, ch: Int, sw: Int, sh: Int, fit: ScreenFit) {
         handler.post {
             try {
-                if (windowSurface != EGL14.EGL_NO_SURFACE) {
-                    EGL14.eglDestroySurface(eglDisplay, windowSurface)
-                    windowSurface = EGL14.EGL_NO_SURFACE
+                // The same encoder with another size (the phone turned while mirroring): its surface stays. And one that
+                // goes away must not be the current one, or it stays connected to the encoder and the next one is
+                // refused: the dash got 12 pictures and then nothing (mirror logs of 9 and 10 Dec 2026).
+                if (windowSurface == EGL14.EGL_NO_SURFACE || windowOf !== encoderSurface) {
+                    if (windowSurface != EGL14.EGL_NO_SURFACE) {
+                        EGL14.eglMakeCurrent(eglDisplay, pbuffer, pbuffer, eglContext)
+                        EGL14.eglDestroySurface(eglDisplay, windowSurface)
+                        windowSurface = EGL14.EGL_NO_SURFACE
+                    }
+                    val attrs = intArrayOf(EGL14.EGL_NONE)
+                    windowSurface = EGL14.eglCreateWindowSurface(eglDisplay, eglConfig, encoderSurface, attrs, 0) ?: EGL14.EGL_NO_SURFACE
+                    windowOf = encoderSurface
+                    if (windowSurface == EGL14.EGL_NO_SURFACE) log("[COMPOSITOR] no output surface (EGL 0x${Integer.toHexString(EGL14.eglGetError())}) — the dash gets no picture")
                 }
-                val attrs = intArrayOf(EGL14.EGL_NONE)
-                windowSurface = EGL14.eglCreateWindowSurface(eglDisplay, eglConfig, encoderSurface, attrs, 0)
                 canvasW = cw; canvasH = ch; srcW = sw; srcH = sh; fitMode = fit
+                ScreenMargins.canvasW = cw; ScreenMargins.canvasH = ch   // so the margins page can refuse ones that leave no room
                 computeViewport()
                 log("[COMPOSITOR] output set canvas=${cw}x$ch src=${sw}x$sh fit=$fit → draw rect=${vpW}x$vpH @($vpX,$vpY)")
             } catch (e: Exception) {
@@ -399,6 +434,7 @@ class AaCompositor(private val log: (String) -> Unit) {
                 previewSurface = EGL14.eglCreateWindowSurface(
                     eglDisplay, eglConfig, surface, intArrayOf(EGL14.EGL_NONE), 0,
                 )
+                previewBlocked = false
                 previewW = w; previewH = h
                 computePreviewRect()
                 // Never wait for the phone's screen: a swap that blocks here (screen busy or going off) also held
@@ -422,9 +458,18 @@ class AaCompositor(private val log: (String) -> Unit) {
         }
     }
 
-    /** Detach the phone preview. Blocks until the GL thread has destroyed the EGL surface, so the
-     *  caller (surfaceDestroyed) can safely let Android release the underlying Surface afterwards. */
+    /** Set as soon as the phone preview is being taken away: no frame is drawn into it from then on. */
+    @Volatile private var previewBlocked = false
+    private val PREVIEW_DETACH_WAIT_MS = 250L
+
+    /**
+     * Detach the phone preview. Waits (at most [PREVIEW_DETACH_WAIT_MS]) until the GL thread has destroyed the EGL
+     * surface, so the caller (surfaceDestroyed) can let Android release the Surface afterwards: Android asks for no use
+     * of the Surface once that callback returns, so the wait stays, but short, and [previewBlocked] already stops any
+     * new frame into it. (Before: up to 1 s of main thread if a swap was stuck.)
+     */
     fun clearPreview() {
+        previewBlocked = true   // at once, on the caller's thread: frames already queued behind this call skip the preview
         val latch = java.util.concurrent.CountDownLatch(1)
         val posted = handler.post {
             try {
@@ -441,7 +486,7 @@ class AaCompositor(private val log: (String) -> Unit) {
             }
         }
         if (!posted) return   // already released, and the preview with it
-        try { latch.await(1, java.util.concurrent.TimeUnit.SECONDS) } catch (_: Exception) {}
+        try { latch.await(PREVIEW_DETACH_WAIT_MS, java.util.concurrent.TimeUnit.MILLISECONDS) } catch (_: Exception) {}
     }
 
     /**
@@ -497,10 +542,12 @@ class AaCompositor(private val log: (String) -> Unit) {
     private fun computeViewport() {
         if (canvasW == 0 || canvasH == 0 || srcW == 0 || srcH == 0) return
         // Inset by rider/profile screen margins so chrome (e.g. 800NK pull-down) stays black.
-        val mT = ScreenMargins.top.coerceIn(0, canvasH)
-        val mB = ScreenMargins.bottom.coerceIn(0, canvasH - mT)
-        val mL = ScreenMargins.left.coerceIn(0, canvasW)
-        val mR = ScreenMargins.right.coerceIn(0, canvasW - mL)
+        // 3.2 · stored margins that leave no useful area (an old value, another dash) are not applied: the profile's default is.
+        val m = ScreenMargins.applied(canvasW, canvasH)
+        val mT = m[0].coerceIn(0, canvasH)
+        val mB = m[1].coerceIn(0, canvasH - mT)
+        val mL = m[2].coerceIn(0, canvasW)
+        val mR = m[3].coerceIn(0, canvasW - mL)
         val areaW = (canvasW - mL - mR).coerceAtLeast(1)
         val areaH = (canvasH - mT - mB).coerceAtLeast(1)
         val srcAspect = srcW.toFloat() / srcH
@@ -680,7 +727,7 @@ class AaCompositor(private val log: (String) -> Unit) {
         // vpY is measured from the top (touch mapping); GL viewports are from the bottom. Same
         // result for symmetric margins, but a top-only inset used to land at the bottom.
         if (windowSurface != EGL14.EGL_NO_SURFACE) renderTo(windowSurface, vpX, canvasH - vpY - vpH, vpW, vpH)
-        if (previewSurface != EGL14.EGL_NO_SURFACE) renderTo(previewSurface, ppX, ppY, ppW, ppH)
+        if (previewSurface != EGL14.EGL_NO_SURFACE && !previewBlocked) renderTo(previewSurface, ppX, ppY, ppW, ppH)
         lastDrawMs = android.os.SystemClock.uptimeMillis()
         pendingFrame = false
     }
@@ -833,6 +880,7 @@ class AaCompositor(private val log: (String) -> Unit) {
 
     fun release() {
         handler.removeCallbacks(keepAlive)
+        cardExec.shutdownNow()
         handler.post {
             try { inputSurface?.release() } catch (_: Exception) {}
             try { if (::surfaceTexture.isInitialized) surfaceTexture.release() } catch (_: Exception) {}

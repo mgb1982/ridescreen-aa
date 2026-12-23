@@ -39,8 +39,8 @@ import kotlin.math.sqrt
  * Armed only around a ride: while projecting to the bike and for [AFTER_SESSION_MS] after the session
  * ends (a crash usually kills the engine → the dash → the session, so ending must not disarm us), and
  * only if the phone saw ≥ [ARM_SPEED_KMH] in the last [ARM_WINDOW_MS]. A crash is a hard impact
- * (≥ [IMPACT_G]) followed, within [CONFIRM_WINDOW_MS], by the phone lying still for [STILL_MS] with the
- * GPS speed near zero and tilted ≥ [MIN_TILT_DEG] from how it sat while riding (bike or rider down). Then a [COUNTDOWN_S] alarm (phone + watch) the rider can cancel; if nobody does,
+ * (≥ [IMPACT_G]) followed, within [CONFIRM_WINDOW_MS], by the phone lying still for [STILL_MS] (also with the
+ * engine still shaking it, see [StillWindow]) with the GPS speed near zero and tilted ≥ [MIN_TILT_DEG] from how it sat while riding (bike or rider down). Then a [COUNTDOWN_S] alarm (phone + watch) the rider can cancel; if nobody does,
  * an SMS with a map link goes to up to 3 contacts, and a second one with a fresh position after
  * [FOLLOW_UP_MS]. On the GitHub build it then also rings the first contact (speaker on) when CALL_PHONE is
  * granted, once. Never calls emergency services by itself (a false positive there is serious).
@@ -51,7 +51,7 @@ object CrashDetector : SensorEventListener {
     const val MAX_CONTACTS = 3
     const val COUNTDOWN_S = 60
     private const val FOLLOW_UP_MS = 5 * 60_000L
-    private const val AFTER_SESSION_MS = 3 * 60_000L
+    internal const val AFTER_SESSION_MS = 3 * 60_000L
     private const val ARM_SPEED_KMH = 15f
     private const val ARM_WINDOW_MS = 30_000L
     private const val IMPACT_G = 4.0f
@@ -59,7 +59,7 @@ object CrashDetector : SensorEventListener {
     private const val STILL_MS = 10_000L
     private const val STILL_TOLERANCE = 0.6f          // m/s² deviation from 1 g
     private const val STOPPED_KMH = 5f
-    /** After an impact, riding on at ≥ [ARM_SPEED_KMH] this long means it was a bump, not a crash. */
+    /** After an impact, riding on at ≥ [ARM_SPEED_KMH] this long, sitting as before, means it was a bump ([RideOnWatch]). */
     internal const val KEEP_RIDING_MS = 5_000L
     /**
      * v2.2 field test: two false alarms in one day, both a pothole/kerb bump (4–5 g, which a phone on
@@ -84,11 +84,16 @@ object CrashDetector : SensorEventListener {
     /** Speed when the last real impact was detected; added to the SMS (v2.3). */
     @Volatile private var lastImpactKmh: Float? = null
     private var stillSince = 0L
-    private var movingSince = 0L
+    private val rideOn = RideOnWatch(ARM_SPEED_KMH, KEEP_RIDING_MS, MIN_TILT_DEG)
+    private val stillWindow = StillWindow(STILL_MS)
+    private val presses = CancelPresses()
+    /** Set while watching after the ride. */
+    private var afterRide: SensorGaps? = null
     private val grav = FloatArray(3)
     private var gravReady = false
     private val ridingGrav = FloatArray(3)
     private var ridingGravReady = false
+    private var ridingGravAt = 0L
     @Volatile var alarmActive = false
         private set
     @Volatile var alarmTest = false
@@ -153,10 +158,16 @@ object CrashDetector : SensorEventListener {
             sessionActive = active
             if (active) {
                 disarmAt = 0L
+                afterRide = null
                 if (enabled(app)) startSensor()
             } else if (sensorOn) {
                 disarmAt = SystemClock.elapsedRealtime() + AFTER_SESSION_MS
                 stayAwake(AFTER_SESSION_MS + 5_000L)   // the ride's own wake lock may be gone by now
+                // Android only hands the accelerometer to an app with a foreground service. When the bike dies or drops
+                // the link, [AndroidAutoService] stays up waiting for it, for longer than this watch; it stops at once
+                // only when the rider ends the ride by hand. So no service of our own: one of type "location" can't be
+                // started from the background (Android 14+). The log says whether the samples kept coming.
+                afterRide = SensorGaps(SystemClock.elapsedRealtime())
                 main.postDelayed(::maybeDisarm, AFTER_SESSION_MS + 1000)
             }
         }
@@ -184,7 +195,9 @@ object CrashDetector : SensorEventListener {
         (app.getSystemService(Context.SENSOR_SERVICE) as? SensorManager)?.unregisterListener(this)
         sensorOn = false
         if (gpsOn) { gpsOn = false; LocationHub.unsubscribe(gpsOwner) }
-        LogBus.log("[CRASH] detector disarmed")
+        val after = afterRide?.let { " (after the ride: ${it.text(SystemClock.elapsedRealtime())}, service ${if (AndroidAutoService.isRunning || ProjectionService.isForeground) "up" else "gone"})" } ?: ""
+        afterRide = null
+        LogBus.log("[CRASH] detector disarmed$after")
     }
 
     // The detector's own GPS: it used to read the trip recorder's, so with trip logging off it was blind.
@@ -222,38 +235,46 @@ object CrashDetector : SensorEventListener {
 
     // ── Detection
 
-    private fun speedKmh(): Float? {
-        val l = fix() ?: return null
+    private fun speedKmh(l: Location?): Float? {
+        if (l == null) return null
         val age = System.currentTimeMillis() - l.time
         if (age > 15_000L || !l.hasSpeed()) return null
         return l.speed * 3.6f
     }
 
-    private fun speedSinceImpact(now: Long): Float? {
-        val l = fix() ?: return null
+    private fun speedSinceImpact(l: Location?, now: Long): Float? {
+        if (l == null) return null
         return CrashRules.speedSince(impactAt, l.elapsedRealtimeNanos / 1_000_000L, if (l.hasSpeed()) l.speed * 3.6f else null, now)
     }
 
     override fun onSensorChanged(e: SensorEvent) {
-        if (alarmActive) return
         val now = SystemClock.elapsedRealtime()
         if (!gpsOn && now - gpsTriedAt > 30_000L) listenGps()   // permission given during the ride
-        val v = speedKmh()
-        if (v != null && v >= ARM_SPEED_KMH) lastFastAt = now
+        afterRide?.add(now)
+        val here = fix()
         val mag = sqrt(e.values[0] * e.values[0] + e.values[1] * e.values[1] + e.values[2] * e.values[2])
         if (!gravReady) { e.values.copyInto(grav, endIndex = 3); gravReady = true }
         else for (i in 0..2) grav[i] = GRAV_ALPHA * grav[i] + (1 - GRAV_ALPHA) * e.values[i]
         // 🎥 Black box (v2.3): rolling 60 s of g-force, lean and GPS, only kept in memory.
-        BlackBox.onAccel(System.currentTimeMillis(), mag / SensorManager.GRAVITY_EARTH,
-            if (ridingGravReady) angleDeg(ridingGrav, grav).toFloat() else null)
+        // Also while the alarm runs: what comes after the blow is part of the record.
+        val tilt = if (ridingGravReady) CrashRules.angleDeg(ridingGrav, grav) else null
+        BlackBox.onAccel(System.currentTimeMillis(), mag / SensorManager.GRAVITY_EARTH, tilt?.toFloat(), here)
+        if (alarmActive) return
+        val v = speedKmh(here)
+        if (v != null && v >= ARM_SPEED_KMH) lastFastAt = now
 
         if (impactAt == 0L) {
             // Remember which way "down" is while riding normally; frozen once an impact is being watched.
-            if (v != null && v >= ARM_SPEED_KMH) { grav.copyInto(ridingGrav); ridingGravReady = true }
+            if (v != null && v >= ARM_SPEED_KMH) {
+                if (ridingGravReady) CrashRules.follow(ridingGrav, grav, now - ridingGravAt)
+                else { grav.copyInto(ridingGrav); ridingGravReady = true }
+                ridingGravAt = now
+            }
             if (mag >= IMPACT_G * SensorManager.GRAVITY_EARTH && now - lastFastAt <= ARM_WINDOW_MS) {
                 impactAt = now
                 stillSince = 0L
-                movingSince = 0L
+                rideOn.reset()
+                stillWindow.reset()
                 stillStats.reset()
                 lastImpactKmh = v
                 BlackBox.onImpact(app, mag / SensorManager.GRAVITY_EARTH, v)
@@ -262,37 +283,37 @@ object CrashDetector : SensorEventListener {
             return
         }
         // Field logs (21 and 25 Nov 2026): most "impacts" are bumps at 20-50 km/h and the rider just rides
-        // on, yet each one kept the detector watching for 30 s. Riding on at speed ends the watch at once
-        // (a crash can't do that), so a later stop right after a bump can't be taken for one.
-        val vNow = speedSinceImpact(now)
-        movingSince = CrashRules.movingSince(movingSince, vNow, ARM_SPEED_KMH, now)
-        if (CrashRules.rodeOn(movingSince, now, KEEP_RIDING_MS)) {
-            LogBus.log("[CRASH] impact dismissed: still riding at ${vNow?.toInt() ?: "?"} km/h for ${KEEP_RIDING_MS / 1000} s")
+        // on, yet each one kept the detector watching for 30 s. Riding on ends the watch at once, so a later
+        // stop right after a bump can't be taken for a crash. A slide is not riding on: see [RideOnWatch].
+        val vNow = speedSinceImpact(here, now)
+        if (rideOn.add(now, vNow, tilt)) {
+            LogBus.log("[CRASH] impact dismissed: still riding at ${vNow?.toInt() ?: "?"} km/h after ${(now - impactAt) / 1000} s (tilt ${tilt?.toInt() ?: "?"}°)")
             BlackBox.discard()
             impactAt = 0L
-            movingSince = 0L
             return
         }
         if (now - impactAt > CONFIRM_WINDOW_MS) {
-            LogBus.log("[CRASH] impact not confirmed (rider moving again) — ignored (${stillStats.text()}, speed ${vNow?.toInt() ?: "?"} km/h)")
-            BlackBox.discard()
+            LogBus.log("[CRASH] impact not confirmed — ignored (${stillStats.text()}, ${stillWindow.text()}, tilt ${tilt?.toInt() ?: "?"}°, speed ${vNow?.toInt() ?: "?"} km/h)")
+            // No alarm, but if the phone ended up on its side the record stays ("no conclusion"): it may have been one.
+            if (tilt != null && tilt < MIN_TILT_DEG) BlackBox.discard()
             impactAt = 0L
             return
         }
-        val still = kotlin.math.abs(mag - SensorManager.GRAVITY_EARTH) < STILL_TOLERANCE
+        // Still in either of two ways: sample by sample, or with the engine's shaking averaged out.
+        val calm = kotlin.math.abs(mag - SensorManager.GRAVITY_EARTH) < STILL_TOLERANCE
         stillStats.add(now, mag - SensorManager.GRAVITY_EARTH, STILL_TOLERANCE)
-        if (!still) { stillSince = 0L; return }
-        if (stillSince == 0L) stillSince = now
+        stillWindow.add(e.timestamp / 1_000_000L, e.values[0], e.values[1], e.values[2])
+        stillSince = if (!calm) 0L else if (stillSince == 0L) now else stillSince
+        val still = (stillSince != 0L && now - stillSince >= STILL_MS) || stillWindow.still
         val stopped = (vNow ?: 0f) < STOPPED_KMH
-        if (now - stillSince >= STILL_MS && stopped) {
+        if (still && stopped) {
             impactAt = 0L
-            val tilt = if (ridingGravReady) angleDeg(ridingGrav, grav) else null
             if (tilt != null && tilt < MIN_TILT_DEG) {
-                LogBus.log("[CRASH] impact + still + stopped, but upright (tilt ${tilt.toInt()}°) — red light, not a crash")
+                LogBus.log("[CRASH] impact + still + stopped, but upright (tilt ${tilt.toInt()}°, ${stillStats.text()}, ${stillWindow.text()}) — red light, not a crash")
                 BlackBox.onOutcome("upright")
                 return
             }
-            LogBus.log("[CRASH] impact + ${STILL_MS / 1000}s still + stopped + tilt ${tilt?.toInt() ?: "?"}° → alarm")
+            LogBus.log("[CRASH] impact + ${STILL_MS / 1000}s still + stopped + tilt ${tilt?.toInt() ?: "?"}° → alarm (${stillStats.text()}, ${stillWindow.text()})")
             BlackBox.onOutcome("alarm")
             startAlarm(app, test = false)
         }
@@ -300,14 +321,6 @@ object CrashDetector : SensorEventListener {
 
     /** Only for the log: does the engine's vibration keep a stopped bike from counting as still? */
     private val stillStats = StillStats()
-
-    private fun angleDeg(a: FloatArray, b: FloatArray): Double {
-        val dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-        val na = sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2])
-        val nb = sqrt(b[0] * b[0] + b[1] * b[1] + b[2] * b[2])
-        if (na < 1e-3f || nb < 1e-3f) return 180.0
-        return Math.toDegrees(kotlin.math.acos((dot / (na * nb)).coerceIn(-1f, 1f).toDouble()))
-    }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
@@ -321,6 +334,7 @@ object CrashDetector : SensorEventListener {
             if (!flow.start(SystemClock.elapsedRealtime(), test)) return@post
             alarmActive = true
             alarmTest = test
+            presses.reset()
             if (test) { LogBus.log("[CRASH] simulated alarm"); BlackBox.onSimulation(app) }
             alarmEndsAt = SystemClock.elapsedRealtime() + COUNTDOWN_S * 1000L
             stayAwake(COUNTDOWN_S * 1000L + 10_000L)
@@ -377,12 +391,12 @@ object CrashDetector : SensorEventListener {
     }
 
     /**
-     * Any press of a bike button cancels a running countdown (called by [MediaButtonBridge]).
-     *  true if it was used up here (the press must not also act on Android Auto).
+     * A bike button pressed several times in a row cancels a running countdown (called by [MediaButtonBridge]). One press
+     * does not: it can come from the helmet's intercom ([CancelPresses]). True if it did. Main thread.
      */
-    fun cancelFromButton(ctx: Context): Boolean {
-        if (!alarmActive) return false
-        cancelAlarm(ctx, "bike button")
+    fun cancelFromButton(ctx: Context, button: String): Boolean {
+        if (!alarmActive || !presses.press(button, SystemClock.elapsedRealtime())) return false
+        cancelAlarm(ctx, "$button pressed ${CancelPresses.NEEDED} times")
         return true
     }
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 The message to %1$s didn\'t go out. Tap the place again to retry.</string>
+    <string name="wear_update_busy">A watch update is already in progress.</string>
+    <string name="wear_update_wrong_app">That file is not this app\'s watch app.</string>
+    <string name="wear_update_wrong_signature">That watch app is signed with a different key, so it was not sent.</string>
+</resources>

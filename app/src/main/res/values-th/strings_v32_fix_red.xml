@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 ส่งข้อความถึง %1$s ไม่สำเร็จ แตะสถานที่อีกครั้งเพื่อลองใหม่</string>
+    <string name="wear_update_busy">กำลังอัปเดตนาฬิกาอยู่แล้ว</string>
+    <string name="wear_update_wrong_app">ไฟล์นี้ไม่ใช่แอปนาฬิกาของแอปนี้</string>
+    <string name="wear_update_wrong_signature">แอปนาฬิกานี้ลงนามด้วยคีย์อื่น จึงไม่ได้ส่ง</string>
+</resources>

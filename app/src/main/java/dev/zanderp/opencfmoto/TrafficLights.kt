@@ -94,10 +94,25 @@ object TrafficLights {
         "https://overpass.kumi.systems/api/interpreter",
     )
 
+    /** 3.2: a cell with signals is trusted for 60 days; a cell that came back empty only for 7 (it may have been a bad answer). */
+    private const val EMPTY_CELL_MAX_AGE_MS = 7L * 24 * 3600_000L
+
+    /** Pure rule for the cache (tests). */
+    internal fun cellStillValid(ageMs: Long, empty: Boolean): Boolean =
+        ageMs < (if (empty) EMPTY_CELL_MAX_AGE_MS else CACHE_MAX_AGE_MS)
+
+    /**
+     * 3.2: Overpass answers 200 with no elements AND a `remark` ("runtime error: Query timed out…") when it gave up.
+     * That is a failure, not "no lights here": it must not be stored. Pure (tests).
+     */
+    internal fun overpassAnswerUsable(root: JSONObject): Boolean =
+        root.has("elements") && root.optString("remark").isBlank()
+
     private fun readCell(f: File): List<DoubleArray>? {
         if (!f.isFile || System.currentTimeMillis() - f.lastModified() >= CACHE_MAX_AGE_MS) return null
         return try {
             val a = JSONArray(f.readText())
+            if (!cellStillValid(System.currentTimeMillis() - f.lastModified(), a.length() == 0)) return null
             (0 until a.length()).map { a.getJSONArray(it).let { p -> doubleArrayOf(p.getDouble(0), p.getDouble(1)) } }
         } catch (_: Exception) { null }
     }
@@ -108,9 +123,7 @@ object TrafficLights {
      * visit). A failure is remembered for 30 min so reopening the screen doesn't start the wait again.
      * @return signal nodes, and whether some cell is missing.
      */
-    private fun signalsFor(ctx: Context, trips: List<Trip>, progress: (String) -> Unit, download: Boolean = true): Pair<List<DoubleArray>, Boolean> {
-        val cells = LinkedHashSet<String>()
-        for (t in trips) for (p in t.points) cells += cellKey(p.lat, p.lon)
+    private fun signalsFor(ctx: Context, cells: Set<String>, progress: (String) -> Unit, download: Boolean = true): Pair<List<DoubleArray>, Boolean> {
         val out = ArrayList<DoubleArray>()
         val missing = ArrayList<String>()
         for (key in cells) {
@@ -147,8 +160,15 @@ object TrafficLights {
                     failed = true
                     try { marker.writeText(System.currentTimeMillis().toString()) } catch (_: Exception) {}
                 } else try {
+                    val root = JSONObject(body)
+                    if (!overpassAnswerUsable(root)) {
+                        // A timeout/overload answer looks like an empty area: don't store it, and don't hammer the server.
+                        LogBus.log("[TL] Overpass gave up (${root.optString("remark").take(80)}) — not cached")
+                        try { marker.writeText(System.currentTimeMillis().toString()) } catch (_: Exception) {}
+                        return out to true
+                    }
                     marker.delete()
-                    val arr = JSONObject(body).optJSONArray("elements") ?: JSONArray()
+                    val arr = root.optJSONArray("elements") ?: JSONArray()
                     val perCell = HashMap<String, JSONArray>().also { m -> missing.forEach { m[it] = JSONArray() } }
                     for (i in 0 until arr.length()) {
                         val e = arr.getJSONObject(i)
@@ -205,9 +225,15 @@ object TrafficLights {
 
     fun analyse(ctx: Context, download: Boolean = true, progress: (String) -> Unit): Result {
         progress(ctx.getString(R.string.tl_progress_trips))
-        val trips = TripStore.list(ctx).filter { it.points.size >= 30 }
-        if (trips.isEmpty()) return Result(emptyList(), emptyList(), 0, 0, false)
-        val (nodes, failed) = signalsFor(ctx, trips, progress, download)
+        // 3.2: the tracks are read ONE AT A TIME (never all of them in memory): a first pass collects the map cells,
+        // a second does the analysis; only small summaries are kept.
+        val cells = LinkedHashSet<String>()
+        val used = ArrayList<String>()
+        try {
+            TripStore.forEachTrack(ctx, minPoints = 30) { t -> used += t.id; for (p in t.points) cells += cellKey(p.lat, p.lon) }
+        } catch (_: OutOfMemoryError) { LogBus.log("[TL] out of memory reading the tracks") }
+        if (used.isEmpty()) return Result(emptyList(), emptyList(), 0, 0, false)
+        val (nodes, failed) = signalsFor(ctx, cells, progress, download)
         progress(ctx.getString(R.string.tl_progress_analysing))
         val junctions = clusterJunctions(nodes)
         val jGrid = HashMap<Long, MutableList<Junction>>()
@@ -227,7 +253,9 @@ object TrafficLights {
 
         val approaches = HashMap<Long, Approach>()
         val stopsPerTrip = HashMap<String, Int>()
-        for (t in trips) {
+        val named = ArrayList<Pair<Trip, Set<Long>>>()
+        try {
+        TripStore.forEachTrack(ctx, ids = used, minPoints = 30) { t ->
             val pts = t.points
             var i = 0
             var tripStops = 0
@@ -272,26 +300,30 @@ object TrafficLights {
                 i = end + 1
             }
             stopsPerTrip[t.id] = tripStops
+            if (TripNames.cached(ctx, t)?.contains("→") == true) {
+                named += t.copy(points = emptyList()) to t.points.map { (floor(it.lat / 0.002).toLong() shl 32) xor (floor(it.lon / 0.002).toLong() and 0xffffffffL) }.toSet()
+            }
         }
+        } catch (_: OutOfMemoryError) { LogBus.log("[TL] out of memory analysing; showing what was read") }
         approaches.values.forEach { estimateCycle(it); if (it.stops >= 6) it.wave = GreenWave.evaluate(it.log) }
         val byJunction = approaches.values.groupBy { it.junction.id }
             .map { (_, list) -> JunctionStats(list.first().junction, list) }
             .filter { it.passes >= MIN_PASSES_SHOWN }
             .sortedWith(compareByDescending<JunctionStats> { it.stops }.thenByDescending { it.stopRate })
 
-        return Result(byJunction, routeGroups(ctx, trips, stopsPerTrip), trips.size, nodes.size, failed)
+        return Result(byJunction, routeGroups(ctx, named, stopsPerTrip), used.size, nodes.size, failed)
     }
 
-    /** Same-name trips (A → B) split into variants by the ~200 m cells they cross. */
-    private fun routeGroups(ctx: Context, trips: List<Trip>, stops: Map<String, Int>): List<RouteGroup> {
-        val named = trips.mapNotNull { t -> TripNames.cached(ctx, t)?.takeIf { it.contains("→") }?.let { it to t } }
+    /** Same-name trips (A → B) split into variants by the ~200 m cells they cross. [named] hold no points, only their cells. */
+    private fun routeGroups(ctx: Context, named: List<Pair<Trip, Set<Long>>>, stops: Map<String, Int>): List<RouteGroup> {
+        val cellsOf = named.associate { (t, c) -> t.id to c }
+        val byName = named.mapNotNull { (t, _) -> TripNames.cached(ctx, t)?.takeIf { it.contains("→") }?.let { it to t } }
         val out = ArrayList<RouteGroup>()
-        for ((name, list) in named.groupBy({ it.first }, { it.second })) {
+        for ((name, list) in byName.groupBy({ it.first }, { it.second })) {
             if (list.size < 2) continue
-            val cells = list.associateWith { t -> t.points.map { (floor(it.lat / 0.002).toLong() shl 32) xor (floor(it.lon / 0.002).toLong() and 0xffffffffL) }.toSet() }
             val groups = ArrayList<MutableList<Trip>>()
             for (t in list.sortedBy { it.start }) {
-                val home = groups.firstOrNull { g -> jaccard(cells.getValue(g.first()), cells.getValue(t)) >= 0.6 }
+                val home = groups.firstOrNull { g -> jaccard(cellsOf.getValue(g.first().id), cellsOf.getValue(t.id)) >= 0.6 }
                 if (home != null) home += t else groups += mutableListOf(t)
             }
             val variants = groups.map { g -> Variant(g, g.map { stops[it.id] ?: 0 }) }

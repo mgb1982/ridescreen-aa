@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">Le récepteur Android Auto n\'a pas pu démarrer : le port 5288 est occupé. Ferme toute autre copie de l\'app, attends quelques secondes et appuie de nouveau sur Connect.</string>
+    <string name="conn_detail_mirror_ended">Android a arrêté le partage de l’écran (cela peut arriver en verrouillant le téléphone). Relance la recopie d’écran.</string>
+    <string name="main_mirror_ready_body">Pour rouler, le mieux est de partager tout l’écran. Si tu as choisi une seule app, garde-la à l’écran : en arrière-plan, Android n’envoie pas d’image.\n\nNe verrouille pas le téléphone : Android peut arrêter le partage.\n\nToucher le tableau de bord ne commande pas les apps du téléphone.</string>
+    <string name="main_mirror_already">L’écran est déjà sur le tableau de bord. Pour recommencer, appuie d’abord sur Arrêter.</string>
+</resources>

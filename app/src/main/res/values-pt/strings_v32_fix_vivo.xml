@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Não bloqueada: o motor está ligado.</string>
+    <string name="live_notif_title">A partilhar a tua localização</string>
+    <string name="live_notif_text">Qualquer pessoa com a ligação vê onde estás</string>
+    <string name="live_notif_stop">Parar</string>
+</resources>

@@ -145,9 +145,12 @@ object GroupProfile {
         } catch (_: Exception) { 0f }
         if (decoded == null) false else {
             val square = square(decoded, 384, degrees)
-            customFile(ctx).outputStream().use { square.compress(Bitmap.CompressFormat.JPEG, 88, it) }
-            setSource(ctx, GroupPhotoSource.CUSTOM)
-            true
+            // Written to a temp file and renamed, so a reader never sees a half-written photo.
+            val tmp = File(ctx.filesDir, "$FILE.tmp")
+            tmp.outputStream().use { square.compress(Bitmap.CompressFormat.JPEG, 88, it) }
+            val saved = tmp.renameTo(customFile(ctx)) || run { customFile(ctx).delete(); tmp.renameTo(customFile(ctx)) }
+            if (saved) setSource(ctx, GroupPhotoSource.CUSTOM)
+            saved
         }
     } catch (_: Exception) { false }
 

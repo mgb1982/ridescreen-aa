@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="crash_dash_title">Crash? Alerting your contacts in %1$d s</string>
-    <string name="crash_dash_cancel">To cancel: tap I\'m OK on your phone or watch, or press any button on the bike</string>
+    <string name="crash_dash_cancel">To cancel: tap I\'m OK on your phone or watch, or press the same button on the bike 3 times in a row</string>
     <string name="crash_dash_test_tag">TEST</string>
     <string name="crash_warn_call">Allow calls (tap here)</string>
 </resources>

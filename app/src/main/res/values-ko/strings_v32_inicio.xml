@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">Android Auto와 RideScreen 지도 간 전환</string>
+    <string name="hn32_style_next">다음 디자인</string>
+    <string name="hn32_style_prev">이전 디자인</string>
+    <string name="hn32_recording_cd">이 주행을 기록하는 중입니다. 눌러서 보거나 중지하세요</string>
+</resources>

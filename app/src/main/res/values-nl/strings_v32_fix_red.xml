@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Het bericht aan %1$s is niet verzonden. Tik de plek nogmaals aan om het opnieuw te proberen.</string>
+    <string name="wear_update_busy">Er loopt al een horlogeupdate.</string>
+    <string name="wear_update_wrong_app">Dat bestand is niet de horlogeapp van deze app.</string>
+    <string name="wear_update_wrong_signature">Die horlogeapp is met een andere sleutel ondertekend en is daarom niet verzonden.</string>
+</resources>

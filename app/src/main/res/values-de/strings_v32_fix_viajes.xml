@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="week_line_main_u">%1$s auf %2$d Fahrten · %3$s Fahrzeit</string>
+    <string name="week_line_longest_u">Längste Fahrt: %1$s</string>
+    <string name="trips_import_save_failed">Die Fahrt konnte nicht gespeichert werden (ist der Speicher voll?).</string>
+</resources>

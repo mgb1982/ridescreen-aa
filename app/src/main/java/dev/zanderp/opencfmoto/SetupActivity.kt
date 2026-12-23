@@ -70,8 +70,13 @@ class SetupActivity : AppCompatActivity() {
         ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
         if (uri == null) return@registerForActivityResult
-        val (manifest, error) = FullBackup.inspect(this, uri)
-        if (manifest == null) { Toast.makeText(this, error, Toast.LENGTH_LONG).show(); return@registerForActivityResult }
+        // Off the main thread: the file can be in the cloud.
+        FullBackup.inspectAsync(this, uri, alive = { !isFinishing && !isDestroyed }) { (manifest, error) ->
+            if (manifest == null) Toast.makeText(this, error, Toast.LENGTH_LONG).show() else askRestore(uri, manifest)
+        }
+    }
+
+    private fun askRestore(uri: Uri, manifest: org.json.JSONObject) {
         val made = java.text.DateFormat.getDateTimeInstance().format(java.util.Date(manifest.optLong("exportedAt")))
         AlertDialog.Builder(this)
             .setTitle(R.string.backup_restore_title)
@@ -316,14 +321,20 @@ class SetupActivity : AppCompatActivity() {
         }
         resumeBtn.setOnClickListener { requestOverlayPermission() }
 
-        findViewById<MaterialButton>(R.id.setup_done_btn).setOnClickListener {
-            markSeen(this)
-            finish()
-        }
+        findViewById<MaterialButton>(R.id.setup_done_btn).setOnClickListener { finish() }
 
         wireResets()
         wireWatch()
         applySection()
+    }
+
+    /**
+     * Done and Back both end here; a rotation, Android closing the app or a swipe in Recents do not. Until 3.1 only
+     * Done counted: a rider who left with Back got this screen again on every launch, without auto-connect or widget.
+     */
+    override fun finish() {
+        markSeen(this)
+        super.finish()
     }
 
     // ── Settings hub (SettingsHubActivity opens this screen with a `section` extra) ───────────────

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">在 Android Auto 和 RideScreen 地图之间切换</string>
+    <string name="hn32_style_next">下一个样式</string>
+    <string name="hn32_style_prev">上一个样式</string>
+    <string name="hn32_recording_cd">正在记录这次骑行。点按可查看或停止</string>
+</resources>

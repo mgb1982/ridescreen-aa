@@ -58,35 +58,74 @@ object WearUpdater {
             .show()
     }
 
+    /** One update at a time: a second tap while one downloads or streams would write the same file twice. */
+    private val busy = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    private fun tmpApk(ctx: Context) = File(ctx.cacheDir, "wear-update.apk.part")
+    private fun finalApk(ctx: Context) = File(ctx.cacheDir, "wear-update.apk")
+    private fun cleanUp(ctx: Context) { try { tmpApk(ctx).delete(); finalApk(ctx).delete() } catch (_: Exception) {} }
+
     /** [tag] null: the latest stable release; otherwise the pre-release with that tag (this build's own). */
     fun sendLatest(activity: Activity, tag: String? = null) {
         val ctx = activity.applicationContext
+        if (!busy.compareAndSet(false, true)) { fail(ctx, R.string.wear_update_busy); return }
         toast(ctx, ctx.getString(R.string.wear_update_downloading))
         Thread {
-            val file = File(ctx.cacheDir, "wear-update.apk")
-            val url = latestWearApkUrl(tag)
-            if (url == null) { fail(ctx, R.string.wear_update_no_asset); return@Thread }
-            if (!download(url, file)) { fail(ctx, R.string.wear_update_download_failed); return@Thread }
-            send(ctx, file)
+            try {
+                cleanUp(ctx)   // leftovers of an earlier try
+                val part = tmpApk(ctx)
+                val url = latestWearApkUrl(tag)
+                if (url == null) { fail(ctx, R.string.wear_update_no_asset); return@Thread }
+                if (!download(url, part)) { fail(ctx, R.string.wear_update_download_failed); return@Thread }
+                checkAndSend(ctx, part)
+            } finally { cleanUp(ctx); busy.set(false) }
         }.start()
     }
 
     fun sendFromUri(activity: Activity, uri: Uri) {
         val ctx = activity.applicationContext
+        if (!busy.compareAndSet(false, true)) { fail(ctx, R.string.wear_update_busy); return }
         Thread {
-            val file = File(ctx.cacheDir, "wear-update.apk")
-            val ok = try {
-                ctx.contentResolver.openInputStream(uri)?.use { input -> file.outputStream().use { input.copyTo(it) } } != null
-            } catch (e: Exception) {
-                LogBus.log("[WEAR-UPD] could not read picked file: $e"); false
-            }
-            if (!ok) { fail(ctx, R.string.wear_update_download_failed); return@Thread }
-            // A quick sanity check so a phone APK or a random file never reaches the watch.
-            val info = try { ctx.packageManager.getPackageArchiveInfo(file.absolutePath, 0) } catch (_: Exception) { null }
-            if (info == null) { fail(ctx, R.string.wear_update_not_apk); return@Thread }
-            LogBus.log("[WEAR-UPD] picked APK ${info.packageName} ${info.versionName}")
-            send(ctx, file)
+            try {
+                cleanUp(ctx)
+                val part = tmpApk(ctx)
+                val ok = try {
+                    ctx.contentResolver.openInputStream(uri)?.use { input -> part.outputStream().use { input.copyTo(it) } } != null
+                } catch (e: Exception) {
+                    LogBus.log("[WEAR-UPD] could not read picked file: $e"); false
+                }
+                if (!ok) { fail(ctx, R.string.wear_update_download_failed); return@Thread }
+                checkAndSend(ctx, part)
+            } finally { cleanUp(ctx); busy.set(false) }
         }.start()
+    }
+
+    /** Validates the downloaded / picked APK (the same for both paths), then sends it. Blocking. */
+    @Suppress("DEPRECATION")
+    private fun checkAndSend(ctx: Context, part: File) {
+        val pm = ctx.packageManager
+        val flags = android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES
+        val info = try { pm.getPackageArchiveInfo(part.absolutePath, flags) } catch (_: Exception) { null }
+        if (info == null) { fail(ctx, R.string.wear_update_not_apk); return }
+        // The watch app carries the phone app's package name; anything else (a phone APK of another app, a random file) stops here.
+        if (!WearApkRules.packageOk(info.packageName, ctx.packageName)) {
+            LogBus.log("[WEAR-UPD] rejected an APK of another app (${info.packageName})"); fail(ctx, R.string.wear_update_wrong_app); return
+        }
+        fun digests(p: android.content.pm.PackageInfo?): Set<String>? = try {
+            p?.signingInfo?.apkContentsSigners?.map { s ->
+                java.security.MessageDigest.getInstance("SHA-256").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
+            }?.toSet()
+        } catch (_: Exception) { null }
+        val mine = try { digests(pm.getPackageInfo(ctx.packageName, flags)) } catch (_: Exception) { null }
+        if (!WearApkRules.signersCompatible(digests(info), mine)) {
+            LogBus.log("[WEAR-UPD] rejected an APK signed with another key"); fail(ctx, R.string.wear_update_wrong_signature); return
+        }
+        LogBus.log("[WEAR-UPD] APK checked: ${info.packageName} ${info.versionName} (${info.longVersionCode})")
+        // Validated: it becomes the file that is streamed.
+        val ready = finalApk(ctx)
+        ready.delete()
+        if (!part.renameTo(ready)) { fail(ctx, R.string.wear_update_download_failed); return }
+        send(ctx, ready)
     }
 
     /** Blocking: find the Wear OS asset of the latest release. */
@@ -117,6 +156,7 @@ object WearUpdater {
     /** Blocking download, following GitHub's redirect to its CDN by hand (different host). */
     private fun download(start: String, out: File): Boolean {
         var url = start
+        if (!WearApkRules.httpsOnly(url)) { LogBus.log("[WEAR-UPD] refused a non-https download address"); return false }
         try {
             repeat(6) {
                 val conn = (URL(url).openConnection() as HttpURLConnection).apply {
@@ -127,7 +167,10 @@ object WearUpdater {
                 try {
                     val code = conn.responseCode
                     if (code in 300..399) {
-                        url = conn.getHeaderField("Location") ?: return false
+                        val next = conn.getHeaderField("Location")?.let { loc -> try { URL(URL(url), loc).toString() } catch (_: Exception) { null } } ?: return false
+                        // https only through redirects too (an http hop could swap the file).
+                        if (!WearApkRules.httpsOnly(next)) { LogBus.log("[WEAR-UPD] refused a redirect to a non-https address"); return false }
+                        url = next
                         return@repeat
                     }
                     if (code != 200) { LogBus.log("[WEAR-UPD] download HTTP $code"); return false }
@@ -227,4 +270,17 @@ internal object WearReleaseUrl {
     fun of(repo: String, tag: String?): String =
         if (tag.isNullOrBlank()) "https://api.github.com/repos/$repo/releases/latest"
         else "https://api.github.com/repos/$repo/releases/tags/" + java.net.URLEncoder.encode(tag, "UTF-8")
+}
+
+/** Pure checks for the watch APK before it is sent (unit tested). */
+internal object WearApkRules {
+    /** The watch app carries the phone app's applicationId. */
+    fun packageOk(archivePackage: String?, phonePackage: String): Boolean = archivePackage == phonePackage
+
+    /** Signers as hex digests. Unknown on either side (null/empty) cannot be compared: not a mismatch. */
+    fun signersCompatible(archive: Set<String>?, phone: Set<String>?): Boolean =
+        archive.isNullOrEmpty() || phone.isNullOrEmpty() || archive == phone
+
+    /** Only https, also through redirects. */
+    fun httpsOnly(url: String?): Boolean = url != null && url.startsWith("https://", ignoreCase = true)
 }

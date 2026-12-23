@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · расстояние на %2$s</string>
+    <string name="widget_reading_old">Последнее показание %1$s</string>
+    <string name="crash_contact_remove_desc">Удалить экстренный контакт %1$s</string>
+    <string name="crash_contact_remove_title">Удалить %1$s?</string>
+    <string name="crash_contact_remove_msg">Этот человек больше не будет получать оповещение об аварии.</string>
+    <string name="crash_contact_remove_yes">Удалить</string>
+    <string name="bgloc_settings">Настройки приложения</string>
+    <string name="bgloc_already">Доступ к местоположению уже разрешён всегда.</string>
+    <string name="bgloc_row_sub">Доступ к местоположению разрешён только при открытом приложении</string>
+</resources>

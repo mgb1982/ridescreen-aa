@@ -95,7 +95,15 @@ object PhoneLink {
     private const val CHANNEL = "ride"
     private const val NOTIF_ID = 1
 
-    fun showRide(ctx: Context) {
+    /**
+     * The ride notification expires by itself when the phone stops talking: the phone sends a snapshot about every
+     * minute while riding, and each one renews this timeout (3 snapshots' worth). If the phone's "stop" message is
+     * lost, the notification no longer stays forever. The system keeps the timer: no alarm, no wake-ups, no battery.
+     */
+    private const val RIDE_TIMEOUT_MS = 3 * 60_000L
+
+    /** [refresh]: a snapshot renews an already shown notification (no full-screen launch). */
+    fun showRide(ctx: Context, refresh: Boolean = false) {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL, ctx.getString(R.string.channel_ride), NotificationManager.IMPORTANCE_HIGH)
@@ -112,8 +120,10 @@ object PhoneLink {
             .setCategory(NotificationCompat.CATEGORY_NAVIGATION)
             .setOngoing(true)
             .setContentIntent(pi)
-            // Best effort to bring the trip screen up by itself when the ride starts.
-            .setFullScreenIntent(pi, true)
+            .setTimeoutAfter(RIDE_TIMEOUT_MS)
+            .setOnlyAlertOnce(true)
+        // Best effort to bring the trip screen up by itself when the ride starts (not on a renewal).
+        if (!refresh) builder.setFullScreenIntent(pi, true)
         try {
             OngoingActivity.Builder(ctx, NOTIF_ID, builder)
                 .setStaticIcon(R.drawable.ic_moto)
@@ -406,7 +416,15 @@ class SessionListenerService : WearableListenerService() {
                 return
             }
             PhoneLink.PATH_TILE -> {
-                RideGlance.save(this, String(messageEvent.data, Charsets.UTF_8))
+                val tile = String(messageEvent.data, Charsets.UTF_8)
+                RideGlance.save(this, tile)
+                // The snapshots keep the "ride active" notification alive; one that says there is no session clears a
+                // notification left behind by a lost "stop" message.
+                when (try { JSONObject(tile).opt("session") as? Boolean } catch (_: Exception) { null }) {
+                    true -> PhoneLink.showRide(this, refresh = true)
+                    false -> PhoneLink.clearRide(this)
+                    null -> {}
+                }
                 return
             }
         }

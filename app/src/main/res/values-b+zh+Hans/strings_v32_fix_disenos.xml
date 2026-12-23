@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">“%1$s”已安装。要用这个文件替换吗？</string>
+    <string name="dash_pack_replace">替换</string>
+    <string name="margins_too_big">这些边距让仪表上几乎没有显示空间。已保留最近一次有效的设置。</string>
+</resources>

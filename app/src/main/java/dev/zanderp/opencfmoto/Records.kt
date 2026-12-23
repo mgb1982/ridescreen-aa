@@ -17,8 +17,7 @@ import java.util.Locale
  * on the watch) and a badge on its share card.
  */
 object Records {
-    /** GPS can spike; a "record" above this on a 125 is a glitch, not a ride. */
-    private const val MAX_PLAUSIBLE_KMH = 150
+    // 3.2: no fixed 150 km/h cap any more; a top speed above [TopSpeed.TRUSTED_KMH] must be held over several fixes ([TopSpeed]).
 
     private const val CHANNEL = "records"
     private const val NOTIF_ID = 4301
@@ -36,7 +35,9 @@ object Records {
 
     fun compute(trips: List<Trip>): Summary {
         val longest = trips.maxByOrNull { it.distanceKm }
-        val top = trips.filter { it.maxKmh <= MAX_PLAUSIBLE_KMH }.maxByOrNull { it.maxKmh }
+        val scored = trips.map { it to TopSpeed.kmh(it) }
+        val topPair = scored.filter { (t, k) -> t.maxKmh <= TopSpeed.TRUSTED_KMH || k > 0 }.maxByOrNull { it.second }
+        val top = topPair?.first
         val byDay = trips.groupBy { dayKey(it.start) }
         val bestDay = byDay.maxByOrNull { (_, l) -> l.sumOf { it.distanceKm } }
         // Streak of consecutive calendar days with at least one ride.
@@ -49,7 +50,7 @@ object Records {
         }
         return Summary(
             longest?.distanceKm ?: 0.0, longest,
-            top?.maxKmh ?: 0, top,
+            topPair?.second ?: 0, top,
             bestDay?.value?.sumOf { it.distanceKm } ?: 0.0,
             bestDay?.value?.first()?.start ?: 0L,
             best,
@@ -75,8 +76,8 @@ object Records {
                 if (all.size > 1 && trip.distanceKm > before.longestKm && trip.distanceKm >= 1.0) {
                     broken += app.getString(R.string.record_longest, km(trip.distanceKm))
                 }
-                if (all.size > 1 && trip.maxKmh in (before.topKmh + 1)..MAX_PLAUSIBLE_KMH) {
-                    broken += app.getString(R.string.record_top_speed, trip.maxKmh)
+                if (all.size > 1 && TopSpeed.kmh(trip) > before.topKmh) {
+                    broken += app.getString(R.string.record_top_speed, TopSpeed.kmh(trip))
                 }
                 if (all.size > 1 && after.bestDayKm > before.bestDayKm + 0.05 && dayKey(after.bestDay) == dayKey(trip.start)) {
                     broken += app.getString(R.string.record_best_day, km(after.bestDayKm))
@@ -120,9 +121,6 @@ object Records {
             .setAutoCancel(true)
             .setContentIntent(open)
             .build()
-        try {
-            nm.notify(NOTIF_ID, n)
-        } catch (_: SecurityException) {
-        }
+        NoticeGate.post(ctx, nm, CHANNEL, NOTIF_ID, n)
     }
 }

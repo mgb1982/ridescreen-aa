@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: importar un diseño que ya está instalado; márgenes que no dejan sitio -->
+    <string name="dash_pack_exists">«%1$s» ya está instalado. ¿Lo sustituyes por este archivo?</string>
+    <string name="dash_pack_replace">Sustituir</string>
+    <string name="margins_too_big">Con esos márgenes casi no queda pantalla en el cuadro. Se han mantenido los últimos válidos.</string>
+</resources>

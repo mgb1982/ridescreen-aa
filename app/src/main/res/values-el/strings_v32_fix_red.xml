@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Το μήνυμα προς %1$s δεν στάλθηκε. Πάτησε ξανά το μέρος για να δοκιμάσεις πάλι.</string>
+    <string name="wear_update_busy">Μια ενημέρωση του ρολογιού βρίσκεται ήδη σε εξέλιξη.</string>
+    <string name="wear_update_wrong_app">Αυτό το αρχείο δεν είναι η εφαρμογή ρολογιού αυτής της εφαρμογής.</string>
+    <string name="wear_update_wrong_signature">Αυτή η εφαρμογή ρολογιού είναι υπογεγραμμένη με άλλο κλειδί, οπότε δεν στάλθηκε.</string>
+</resources>

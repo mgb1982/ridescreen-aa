@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">O recetor do Android Auto não conseguiu arrancar: a porta 5288 está ocupada. Fecha qualquer outra cópia da app, espera alguns segundos e toca novamente em Ligar.</string>
+    <string name="conn_detail_mirror_ended">O Android terminou a partilha do ecrã (pode acontecer ao bloquear o telemóvel). Volta a espelhar o ecrã.</string>
+    <string name="main_mirror_ready_body">Para andar de mota, o melhor é partilhar o ecrã inteiro. Se escolheste uma só app, mantém-na visível: em segundo plano o Android não envia imagem.\n\nNão bloqueies o telemóvel: o Android pode deixar de partilhar.\n\nTocar no painel não controla as apps do telemóvel.</string>
+    <string name="main_mirror_already">O ecrã já está no painel. Para recomeçar, toca primeiro em Parar.</string>
+</resources>

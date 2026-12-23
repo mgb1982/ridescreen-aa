@@ -50,11 +50,13 @@ object OsrmRouter {
         onError: (String) -> Unit,
     ) {
         thread(name = "osrm") {
-            try {
-                onResult(route(fromLat, fromLon, toLat, toLon))
-            } catch (e: Exception) {
+            val result = try {
+                route(fromLat, fromLon, toLat, toLon)
+            } catch (e: Throwable) {   // an odd answer (bad JSON, empty list...) must not end the app
                 onError(e.message ?: "Routing failed")
+                return@thread
             }
+            onResult(result)
         }
     }
 

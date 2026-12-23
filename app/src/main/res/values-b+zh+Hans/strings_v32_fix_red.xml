@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 发给 %1$s 的消息没有发出。再次点按该地点即可重试。</string>
+    <string name="wear_update_busy">手表更新已在进行中。</string>
+    <string name="wear_update_wrong_app">这个文件不是本应用配套的手表应用。</string>
+    <string name="wear_update_wrong_signature">这个手表应用使用了不同的密钥签名，因此没有发送。</string>
+</resources>

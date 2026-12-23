@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: lock refused with the engine running, and the live share notification -->
+    <string name="pke_fail_engine_running">No se ha bloqueado: el motor está en marcha.</string>
+    <string name="live_notif_title">Compartiendo tu posición</string>
+    <string name="live_notif_text">Quien tenga el enlace puede ver dónde estás</string>
+    <string name="live_notif_stop">Parar</string>
+</resources>

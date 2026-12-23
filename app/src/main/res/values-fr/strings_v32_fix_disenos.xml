@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">« %1$s » est déjà installé. Veux-tu le remplacer par ce fichier ?</string>
+    <string name="dash_pack_replace">Remplacer</string>
+    <string name="margins_too_big">Avec ces marges, il ne reste presque plus d\'écran sur le tableau de bord. Les dernières marges valides ont été conservées.</string>
+</resources>

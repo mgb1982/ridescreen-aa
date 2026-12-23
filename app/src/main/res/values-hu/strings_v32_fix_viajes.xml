@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="week_line_main_u">%1$s %2$d útban · %3$s motorozás</string>
+    <string name="week_line_longest_u">Leghosszabb út: %1$s</string>
+    <string name="trips_import_save_failed">Az utat nem sikerült elmenteni (megtelt a tárhely?).</string>
+</resources>

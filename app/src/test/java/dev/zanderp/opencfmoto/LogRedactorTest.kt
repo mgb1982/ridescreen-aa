@@ -23,11 +23,11 @@ class LogRedactorTest {
 
     @Test
     fun masksHardwareAddressesButKeepsNamesAndLastBytes() {
-        val out = LogRedactor.redact("[BT-TRIG] PKE-4404 (F3:81:52:33:7D:F4) connected · want ZT851066 DD:0D:30:85:10:66 and aa-bb-cc-dd-ee-ff")
-        assertFalse(out.contains("F3:81:52:33"))
-        assertFalse(out.contains("DD:0D:30:85"))
-        assertTrue(out.contains("PKE-4404 (**:**:**:**:7D:F4)"))
-        assertTrue(out.contains("ZT851066 **:**:**:**:10:66"))
+        val out = LogRedactor.redact("[BT-TRIG] PKE-4404 (02:00:00:AA:BB:CC) connected · want ZT851066 02:00:00:11:22:33 and aa-bb-cc-dd-ee-ff")
+        assertFalse(out.contains("02:00:00:AA"))
+        assertFalse(out.contains("02:00:00:11"))
+        assertTrue(out.contains("PKE-4404 (**:**:**:**:BB:CC)"))
+        assertTrue(out.contains("ZT851066 **:**:**:**:22:33"))
         assertTrue(out.contains("**:**:**:**:ee:ff"))
     }
 

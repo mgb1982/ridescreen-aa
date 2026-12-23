@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · разстояние в %2$s</string>
+    <string name="widget_reading_old">Последно отчитане %1$s</string>
+    <string name="crash_contact_remove_desc">Премахване на контакт за спешни случаи %1$s</string>
+    <string name="crash_contact_remove_title">Премахване на %1$s?</string>
+    <string name="crash_contact_remove_msg">Този човек вече няма да получава съобщението при падане.</string>
+    <string name="crash_contact_remove_yes">Премахване</string>
+    <string name="bgloc_settings">Настройки на приложението</string>
+    <string name="bgloc_already">Местоположението вече е разрешено през цялото време.</string>
+    <string name="bgloc_row_sub">Местоположението е разрешено само при отворено приложение</string>
+</resources>

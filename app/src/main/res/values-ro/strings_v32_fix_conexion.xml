@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">Receptorul Android Auto nu a putut porni: portul 5288 este ocupat. Închide orice altă copie a aplicației, așteaptă câteva secunde și atinge din nou Conectează.</string>
+    <string name="conn_detail_mirror_ended">Android a oprit partajarea ecranului (se poate întâmpla la blocarea telefonului). Pornește din nou oglindirea.</string>
+    <string name="main_mirror_ready_body">Pentru mers, cel mai bine partajezi tot ecranul. Dacă ai ales o singură aplicație, ține-o pe ecran: în fundal Android nu trimite imagine.\n\nNu bloca telefonul: Android poate opri partajarea.\n\nAtingerea bordului nu controlează aplicațiile telefonului.</string>
+    <string name="main_mirror_already">Ecranul este deja pe bord. Ca să începi din nou, apasă întâi Oprește.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Il messaggio a %1$s non è partito. Tocca di nuovo il luogo per riprovare.</string>
+    <string name="wear_update_busy">Un aggiornamento dell\'orologio è già in corso.</string>
+    <string name="wear_update_wrong_app">Quel file non è l\'app per orologio di questa app.</string>
+    <string name="wear_update_wrong_signature">Questa app per orologio è firmata con un\'altra chiave, quindi non è stata inviata.</string>
+</resources>

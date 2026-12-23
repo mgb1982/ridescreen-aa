@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="week_line_main_u">%1$s за %2$d поездок · %3$s в пути</string>
+    <string name="week_line_longest_u">Самая длинная поездка: %1$s</string>
+    <string name="trips_import_save_failed">Не удалось сохранить поездку (память заполнена?).</string>
+</resources>

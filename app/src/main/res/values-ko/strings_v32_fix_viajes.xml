@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="week_line_main_u">%2$d회 주행에서 %1$s · 주행 %3$s</string>
+    <string name="week_line_longest_u">가장 긴 주행: %1$s</string>
+    <string name="trips_import_save_failed">주행을 저장할 수 없습니다(저장 공간이 가득 찼나요?).</string>
+</resources>

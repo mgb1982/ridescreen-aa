@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">váltás az Android Auto és a RideScreen térkép között</string>
+    <string name="hn32_style_next">Következő stílus</string>
+    <string name="hn32_style_prev">Előző stílus</string>
+    <string name="hn32_recording_cd">Az út rögzítése folyamatban. Koppints a megtekintéséhez vagy leállításához</string>
+</resources>

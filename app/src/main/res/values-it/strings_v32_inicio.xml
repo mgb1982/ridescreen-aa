@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">passare da Android Auto alla mappa RideScreen</string>
+    <string name="hn32_style_next">Stile successivo</string>
+    <string name="hn32_style_prev">Stile precedente</string>
+    <string name="hn32_recording_cd">Registrazione del viaggio in corso. Tocca per vederlo o fermarlo</string>
+</resources>

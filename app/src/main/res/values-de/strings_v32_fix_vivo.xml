@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Nicht verriegelt: Der Motor läuft.</string>
+    <string name="live_notif_title">Dein Standort wird geteilt</string>
+    <string name="live_notif_text">Jeder mit dem Link kann sehen, wo du bist</string>
+    <string name="live_notif_stop">Stopp</string>
+</resources>

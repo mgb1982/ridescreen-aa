@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">สลับระหว่าง Android Auto กับแผนที่ RideScreen</string>
+    <string name="hn32_style_next">ดีไซน์ถัดไป</string>
+    <string name="hn32_style_prev">ดีไซน์ก่อนหน้า</string>
+    <string name="hn32_recording_cd">กำลังบันทึกทริปนี้ แตะเพื่อดูหรือหยุด</string>
+</resources>

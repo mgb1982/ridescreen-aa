@@ -27,6 +27,7 @@ object TripStore {
     /** All trips without their points (cheap), most recent first. Use [get] for a full track. */
     @Synchronized
     fun summaries(ctx: Context): List<Trip> {
+        registerTopSpeedLoader(ctx)
         summaryCache?.let { return it.filterNot { trip -> trip.archivedByMerge } }
         val files = dir(ctx).listFiles { f -> f.name.endsWith(".json") } ?: emptyArray()
         val ids = files.map { it.name.removeSuffix(".json") }.toSet()
@@ -39,6 +40,13 @@ object TripStore {
         }.sortedByDescending { it.start }
         summaryCache = result
         return result.filterNot { it.archivedByMerge }
+    }
+
+    /** [TopSpeed] reads the points of the rare ride over its trusted speed through here. */
+    private fun registerTopSpeedLoader(ctx: Context) {
+        if (TopSpeed.pointsLoader != null) return
+        val app = ctx.applicationContext
+        TopSpeed.pointsLoader = { id -> track(app, id)?.points }
     }
 
     @Synchronized
@@ -137,6 +145,43 @@ object TripStore {
     fun get(ctx: Context, id: String): Trip? {
         val f = File(dir(ctx), "$id.json")
         return if (f.exists()) parse(f) else null
+    }
+
+    /** One ride's track without the OBD/motion samples (cheaper than [get]); null when missing or unreadable. */
+    fun track(ctx: Context, id: String): Trip? {
+        val f = File(dir(ctx), "$id.json")
+        return if (f.exists()) parse(f, includeObd = false) else null
+    }
+
+    /**
+     * 3.2 · Every saved ride (merged originals left out), most recent first, ONE AT A TIME: each is parsed with its
+     * points, handed to [action] and let go, so a screen that only needs aggregates never holds all the tracks at once.
+     * [ids] limits it to those rides (in that order); rides with fewer than [minPoints] points are skipped.
+     * Blocking: call it off the main thread. A ride that cannot be read, or that runs out of memory, is skipped.
+     */
+    fun forEachTrack(ctx: Context, ids: List<String>? = null, minPoints: Int = 0, action: (Trip) -> Unit) {
+        val order = ids ?: summaries(ctx).map { it.id }
+        for (id in order) {
+            val t = try { track(ctx, id) } catch (_: OutOfMemoryError) {
+                LogBus.log("[trip] out of memory reading a ride; skipped"); null
+            } ?: continue
+            if (t.archivedByMerge || t.points.size < minPoints) continue
+            action(t)
+        }
+    }
+
+    /**
+     * A read-only list over [ids] whose rides are read from disk when visited and not kept: iterating it once holds one
+     * ride at a time. For code that takes a `List<Trip>` and walks it in order (e.g. [HeatGrid.build]). A ride with
+     * fewer than [minPoints] points (or unreadable) comes out with no points, which every such walker ignores.
+     */
+    fun lazyTracks(ctx: Context, ids: List<String>, minPoints: Int = 2): List<Trip> = object : AbstractList<Trip>() {
+        override val size: Int get() = ids.size
+        override fun get(index: Int): Trip {
+            val t = try { track(ctx, ids[index]) } catch (_: OutOfMemoryError) { null }
+            return if (t != null && !t.archivedByMerge && t.points.size >= minPoints) t
+            else (t ?: Trip(ids[index], 0L, 0L, 0.0, 0L, 0f, emptyList())).copy(points = emptyList())
+        }
     }
 
     fun delete(ctx: Context, id: String) {

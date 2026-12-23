@@ -13,6 +13,7 @@ import android.bluetooth.BluetoothGattService
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.content.Context
+import android.os.Build
 import android.os.ParcelUuid
 import java.util.Date
 import java.util.TimeZone
@@ -127,20 +128,32 @@ internal class EcBtpTimeLink(
                         if (closed.get() || proven.get() || !connected) return@postDelayed
                         val target = dataCharacteristic ?: return@postDelayed
                         val push = EcBtpProtocol.syncTimeReply(now().time, zone().rawOffset)
-                        val written = runCatching {
-                            gatt.writeCharacteristic(target, push, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE)
-                        }.getOrNull()
+                        val written = writeNoResponse(gatt, target, push)
                         log("[EC-BTP] $label silent for ${PUSH_AFTER_MS / 1000} s — pushed SYNC_TIME once " +
                             "(Carbit shape, ${push.size}B, result=$written). Check the dash clock.")
                     }, PUSH_AFTER_MS)
                 }
             }
 
+            // Android 13+ delivers notifications here (the framework does NOT call the old overload then).
             override fun onCharacteristicChanged(
                 gatt: BluetoothGatt,
                 characteristic: BluetoothGattCharacteristic,
                 value: ByteArray,
             ) {
+                handleIncoming(gatt, value)
+            }
+
+            // Android 10-12 (API 29-32) only deliver here; on 33+ it is never the one that fires, and the
+            // SDK_INT guard keeps a double handling impossible if a vendor ROM calls both.
+            @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+            override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+                val value = characteristic.value ?: return
+                handleIncoming(gatt, value)
+            }
+
+            private fun handleIncoming(gatt: BluetoothGatt, value: ByteArray) {
                 if (closed.get()) return
                 val frame = EcBtpProtocol.parse(value)
                 if (frame == null) {
@@ -160,9 +173,7 @@ internal class EcBtpTimeLink(
                     else -> null
                 } ?: return
                 val target = dataCharacteristic ?: return
-                val written = runCatching {
-                    gatt.writeCharacteristic(target, reply, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE)
-                }.getOrNull()
+                val written = writeNoResponse(gatt, target, reply)
                 log("[EC-BTP] answered clock (${reply.size}B, result=$written)")
             }
         }
@@ -198,11 +209,36 @@ internal class EcBtpTimeLink(
     private fun dataCharacteristicOf(service: BluetoothGattService): BluetoothGattCharacteristic? =
         CHARACTERISTIC_UUIDS.firstNotNullOfOrNull { runCatching { service.getCharacteristic(it) }.getOrNull() }
 
+    @Suppress("DEPRECATION")
     private fun subscribe(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
         runCatching { gatt.setCharacteristicNotification(characteristic, true) }
         val descriptor = runCatching { characteristic.getDescriptor(CCC_UUID) }.getOrNull() ?: return
-        runCatching { gatt.writeDescriptor(descriptor, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE) }
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                gatt.writeDescriptor(descriptor, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
+            } else {
+                run {
+                    descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+                    gatt.writeDescriptor(descriptor)
+                }
+            }
+        }
     }
+
+    /** Write without response; API 33+ uses the value-carrying overload, 29-32 the characteristic.value path. */
+    @Suppress("DEPRECATION")
+    private fun writeNoResponse(gatt: BluetoothGatt, target: BluetoothGattCharacteristic, bytes: ByteArray): Any? =
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                gatt.writeCharacteristic(target, bytes, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE)
+            } else {
+                run {
+                    target.writeType = BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
+                    target.value = bytes
+                    gatt.writeCharacteristic(target)
+                }
+            }
+        }.getOrNull()
 
     private fun forget(gatt: BluetoothGatt) {
         synchronized(lock) { connections.remove(gatt) }

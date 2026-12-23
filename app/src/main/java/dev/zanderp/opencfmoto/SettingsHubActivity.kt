@@ -49,6 +49,14 @@ val SettingsSection.icon: String
 
 /** Settings hub: one big card per section; each opens Setup or Controls showing only that section. */
 class SettingsHubActivity : AppCompatActivity() {
+    private var bgLocation: android.view.View? = null
+
+    override fun onResume() {
+        super.onResume()
+        // Only while it is missing: the rider may come back from the system screen having allowed it.
+        bgLocation?.visibility = if (BackgroundLocationAsk.missing(this)) android.view.View.VISIBLE else android.view.View.GONE
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings_hub)
@@ -82,6 +90,13 @@ class SettingsHubActivity : AppCompatActivity() {
             }
             list.addView(row)
         }
+        val loc = LayoutInflater.from(this).inflate(R.layout.row_settings_section, list, false)
+        loc.findViewById<TextView>(R.id.row_icon).text = "📍"
+        loc.findViewById<TextView>(R.id.row_title).setText(R.string.bgloc_title)
+        loc.findViewById<TextView>(R.id.row_sub).setText(R.string.bgloc_row_sub)
+        loc.setOnClickListener { BackgroundLocationAsk.showFromSettings(this) }
+        list.addView(loc)
+        bgLocation = loc
         // v2.5: last row, always there but quiet — Ko-fi on GitHub builds, Play Billing on the Play build.
         val support = LayoutInflater.from(this).inflate(R.layout.row_settings_section, list, false)
         support.findViewById<TextView>(R.id.row_icon).text = "☕"

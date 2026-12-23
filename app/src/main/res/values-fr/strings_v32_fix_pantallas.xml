@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · distance à %2$s</string>
+    <string name="widget_reading_old">Dernière lecture %1$s</string>
+    <string name="crash_contact_remove_desc">Retirer le contact d\'urgence %1$s</string>
+    <string name="crash_contact_remove_title">Retirer %1$s ?</string>
+    <string name="crash_contact_remove_msg">Cette personne ne recevra plus l\'alerte de chute.</string>
+    <string name="crash_contact_remove_yes">Retirer</string>
+    <string name="bgloc_settings">Réglages de l\'app</string>
+    <string name="bgloc_already">La position est déjà autorisée tout le temps.</string>
+    <string name="bgloc_row_sub">La position n\'est autorisée que lorsque l\'app est ouverte</string>
+</resources>

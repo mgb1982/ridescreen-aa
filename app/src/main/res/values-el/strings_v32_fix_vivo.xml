@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Δεν κλειδώθηκε: ο κινητήρας λειτουργεί.</string>
+    <string name="live_notif_title">Κοινοποίηση της τοποθεσίας σου</string>
+    <string name="live_notif_text">Όποιος έχει τον σύνδεσμο μπορεί να δει πού βρίσκεσαι</string>
+    <string name="live_notif_stop">Διακοπή</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">«%1$s» уже установлен. Заменить его этим файлом?</string>
+    <string name="dash_pack_replace">Заменить</string>
+    <string name="margins_too_big">При таких полях на дисплее остаётся слишком мало места. Сохранены последние допустимые.</string>
+</resources>

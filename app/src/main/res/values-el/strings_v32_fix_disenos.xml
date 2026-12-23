@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">Το «%1$s» είναι ήδη εγκατεστημένο. Να αντικατασταθεί με αυτό το αρχείο;</string>
+    <string name="dash_pack_replace">Αντικατάσταση</string>
+    <string name="margins_too_big">Αυτά τα περιθώρια αφήνουν πολύ λίγο χώρο στο ταμπλό. Διατηρήθηκαν τα τελευταία έγκυρα.</string>
+</resources>

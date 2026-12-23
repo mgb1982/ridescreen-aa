@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · %2$s 기준 거리</string>
+    <string name="widget_reading_old">마지막 측정값 %1$s</string>
+    <string name="crash_contact_remove_desc">비상 연락처 %1$s 삭제</string>
+    <string name="crash_contact_remove_title">%1$s님을 삭제할까요?</string>
+    <string name="crash_contact_remove_msg">이 사람은 더 이상 사고 알림 메시지를 받지 않습니다.</string>
+    <string name="crash_contact_remove_yes">삭제</string>
+    <string name="bgloc_settings">앱 설정</string>
+    <string name="bgloc_already">위치가 이미 항상 허용되어 있습니다.</string>
+    <string name="bgloc_row_sub">위치는 앱이 열려 있을 때만 허용됩니다</string>
+</resources>

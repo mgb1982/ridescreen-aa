@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="crash_dash_title">¿Caída? Aviso a tus contactos en %1$d s</string>
-    <string name="crash_dash_cancel">Para cancelar: pulsa Estoy bien en el móvil o el reloj, o cualquier botón de la moto</string>
+    <string name="crash_dash_cancel">Para cancelar: pulsa Estoy bien en el móvil o el reloj, o pulsa 3 veces seguidas el mismo botón de la moto</string>
     <string name="crash_dash_test_tag">PRUEBA</string>
     <string name="crash_warn_call">Permite las llamadas (toca aquí)</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">εναλλαγή μεταξύ Android Auto και του χάρτη RideScreen</string>
+    <string name="hn32_style_next">Επόμενο σχέδιο</string>
+    <string name="hn32_style_prev">Προηγούμενο σχέδιο</string>
+    <string name="hn32_recording_cd">Εγγράφεται αυτή η διαδρομή. Πάτησε για να τη δεις ή να τη σταματήσεις</string>
+</resources>

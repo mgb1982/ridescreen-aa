@@ -17,9 +17,37 @@ import android.os.PowerManager
  *
  * While mirroring, [setKeepScreenOn] holds a dim wake lock so Entire-screen capture does not go
  * black the moment the phone times out (single-app still needs that app visible).
+ *
+ * 3.2 · While it is up and Android Auto's service is not, it also does the ride's work: the trip, the watch and the crash
+ * detector ([tick]). Only [AndroidAutoService] did it, so mirroring the phone left the rider without them. It needs the
+ * GPS in the background, hence the second type, "location".
  */
 class ProjectionService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private val ticker = object : Runnable {
+        override fun run() {
+            tick()
+            main.postDelayed(this, TICK_MS)
+        }
+    }
+
+    /** Since when there has been no capture (the phone ended it), 0 while there is. */
+    private var endedAt = 0L
+
+    /** The same calls as [AndroidAutoService]'s own tick; that one has them when it is up. */
+    private fun tick() {
+        // Ended by the phone, not from the app: up a little longer, for the crash detector's minutes after a ride.
+        val now = android.os.SystemClock.elapsedRealtime()
+        endedAt = if (ProjectionHolder.projection != null) 0L else if (endedAt == 0L) now else endedAt
+        if (endedAt != 0L && now - endedAt > CrashDetector.AFTER_SESSION_MS + 30_000L) { stopSelf(); return }
+        if (!AndroidAutoService.isRunning) syncRide()
+    }
+
+    private fun syncRide() {
+        try { TripAutoLog.sync(this) } catch (e: Exception) { LogBus.log("[MIRROR] trip: $e") }
+        try { WearBridge.sync(this) } catch (e: Exception) { LogBus.log("[MIRROR] watch / crash detector: $e") }
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -57,14 +85,26 @@ class ProjectionService : Service() {
             .build()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+            val capture = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+            val gps = checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED
+            try {
+                startForeground(1, notification, if (gps) capture or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else capture)
+            } catch (e: SecurityException) {
+                if (!gps) throw e
+                LogBus.log("[MIRROR] no GPS in the background: ${e.message}")
+                startForeground(1, notification, capture)   // the mirror itself does not depend on it
+            }
         } else {
             startForeground(1, notification)
         }
         isForeground = true
+        main.removeCallbacks(ticker)
+        main.postDelayed(ticker, TICK_MS)
     }
 
     override fun onDestroy() {
+        main.removeCallbacks(ticker)
+        if (!AndroidAutoService.isRunning) syncRide()   // saves the trip and tells the watch if the ride is over
         applyKeepScreen(false)
         isForeground = false
         super.onDestroy()
@@ -96,6 +136,7 @@ class ProjectionService : Service() {
     companion object {
         private const val ACTION_KEEP_SCREEN = "dev.zanderp.opencfmoto.KEEP_SCREEN"
         private const val EXTRA_KEEP = "keep"
+        private const val TICK_MS = 5_000L
 
         /** True once startForeground() has completed — poll this before getMediaProjection(). */
         @Volatile var isForeground = false

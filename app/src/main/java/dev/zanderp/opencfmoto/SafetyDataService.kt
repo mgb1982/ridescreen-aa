@@ -120,10 +120,21 @@ class SafetyDataService(
         }
     }
 
+    /**
+     * Simplifying and indexing the roads of a tile is heavy: done on the executor, then swapped in on the caller's
+     * thread in one step (the matcher keeps the previous roads meanwhile). A newer tile wins over a late answer.
+     */
+    private fun installWays(source: OsmSafetyTile) {
+        executor.execute {
+            val ready = matcher.prepare(source.ways)
+            deliver(Runnable { if (tile === source) matcher.install(ready) })
+        }
+    }
+
     private fun adoptStored(stored: OsmSafetyTile?, ms: Long) {
         if (tile != null || stored == null) return   // a fetch that already worked is newer
         tile = stored
-        matcher.setWays(stored.ways)
+        installWays(stored)
         say("cache loaded: ${stored.cameras.size} cameras, ${stored.sections.size} sections, ${stored.ways.size} ways (read in $ms ms)")
         if (isEnabled()) publishCameras()
     }
@@ -143,8 +154,8 @@ class SafetyDataService(
         onCameras?.invoke(if (camerasAllowed) merged.cameras else emptyList(), shownSections)
     }
 
-    private fun applyCountry(at: SafetyPoint) {
-        val allowed = country.camerasAllowed(at.latitude, at.longitude)
+    private fun applyCountry(at: SafetyPoint, now: Double = clock()) {
+        val allowed = country.camerasAllowed(at.latitude, at.longitude, now)
         if (allowed == camerasAllowed) return
         camerasAllowed = allowed
         if (!allowed) sectionTracker.reset()
@@ -212,7 +223,7 @@ class SafetyDataService(
         val heading = headingDegrees?.takeIf { it >= 0 }
         val accuracy = accuracyMeters?.takeIf { it > 0 }
         lastCoordinate = position
-        applyCountry(position)
+        applyCountry(position, now)
         refreshCountry(position, now)
         val limit = matcher.match(position, heading, speed, accuracy, now)
         refreshCatalogIfNeeded(now)
@@ -404,7 +415,7 @@ class SafetyDataService(
         tileBackoff.success()
         val fresh = merged.value ?: return
         tile = fresh
-        matcher.setWays(fresh.ways)
+        installWays(fresh)
         say("tile ok: ${fresh.cameras.size} cameras, ${fresh.sections.size} sections, ${fresh.ways.size} ways in $ms ms")
         publishCameras()
         val dir = tileDirectory

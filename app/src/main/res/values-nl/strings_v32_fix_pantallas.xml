@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · afstand om %2$s</string>
+    <string name="widget_reading_old">Laatste meting %1$s</string>
+    <string name="crash_contact_remove_desc">Noodcontact %1$s verwijderen</string>
+    <string name="crash_contact_remove_title">%1$s verwijderen?</string>
+    <string name="crash_contact_remove_msg">Deze persoon krijgt het valbericht niet meer.</string>
+    <string name="crash_contact_remove_yes">Verwijderen</string>
+    <string name="bgloc_settings">App-instellingen</string>
+    <string name="bgloc_already">Locatie is al altijd toegestaan.</string>
+    <string name="bgloc_row_sub">Locatie is alleen toegestaan terwijl de app open is</string>
+</resources>

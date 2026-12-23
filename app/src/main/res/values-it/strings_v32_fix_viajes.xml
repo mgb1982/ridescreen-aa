@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="week_line_main_u">%1$s in %2$d viaggi · %3$s in sella</string>
+    <string name="week_line_longest_u">Viaggio più lungo: %1$s</string>
+    <string name="trips_import_save_failed">Impossibile salvare il viaggio (memoria piena?).</string>
+</resources>

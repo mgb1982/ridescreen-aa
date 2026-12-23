@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Az üzenet nem ment el ide: %1$s. Koppints újra a helyre az újrapróbáláshoz.</string>
+    <string name="wear_update_busy">Az óra frissítése már folyamatban van.</string>
+    <string name="wear_update_wrong_app">Ez a fájl nem ennek az alkalmazásnak az óra-alkalmazása.</string>
+    <string name="wear_update_wrong_signature">Ez az óra-alkalmazás más kulccsal van aláírva, ezért nem lett elküldve.</string>
+</resources>

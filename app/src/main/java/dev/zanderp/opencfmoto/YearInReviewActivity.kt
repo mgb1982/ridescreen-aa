@@ -75,8 +75,10 @@ class YearInReviewActivity : AppCompatActivity() {
         }
 
         Thread({
-            val all = try { TripStore.list(this) } catch (_: Exception) { emptyList() }
+            // 3.2: the index (no points); the heat map reads the tracks one at a time inside YearInReview.compute.
+            val all = try { TripStore.summaries(this) } catch (_: Exception) { emptyList() } catch (_: OutOfMemoryError) { emptyList() }
             runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
                 trips = all
                 reload()
             }
@@ -91,7 +93,10 @@ class YearInReviewActivity : AppCompatActivity() {
         val all = trips
         Thread({
             // Includes the heat grid (every GPS point): off the UI thread.
-            val s = YearInReview.compute(this, all, now.get(Calendar.YEAR), month)
+            val s = try { YearInReview.compute(this, all, now.get(Calendar.YEAR), month) } catch (_: OutOfMemoryError) {
+                LogBus.log("[YIR] out of memory computing the review")
+                return@Thread
+            }
             val c = if (s.trips.isEmpty()) emptyList() else YearInReview.cards(this, s)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · vzdálenost v %2$s</string>
+    <string name="widget_reading_old">Poslední údaj %1$s</string>
+    <string name="crash_contact_remove_desc">Odebrat záchranný kontakt %1$s</string>
+    <string name="crash_contact_remove_title">Odebrat %1$s?</string>
+    <string name="crash_contact_remove_msg">Tato osoba už nebude dostávat upozornění na pád.</string>
+    <string name="crash_contact_remove_yes">Odebrat</string>
+    <string name="bgloc_settings">Nastavení aplikace</string>
+    <string name="bgloc_already">Poloha je už povolena vždy.</string>
+    <string name="bgloc_row_sub">Poloha je povolena jen při otevřené aplikaci</string>
+</resources>

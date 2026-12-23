@@ -143,6 +143,8 @@ class GpxActivity : AppCompatActivity() {
 
     /** The route chosen (just imported, or picked from "My routes") becomes the one the buttons act on. */
     private fun showRoute(file: File, track: GpxTrack, nav: GpxNav, entry: GpxLibrary.Entry?, fallbackName: String) {
+        // The dash will build its screen in the main thread: it takes the parse from here instead of reading the file again.
+        runCatching { GpxTrackCache.put(file, track) }
         run {
             run {
                 cachedFile = file
@@ -837,15 +839,16 @@ class GpxActivity : AppCompatActivity() {
         MapOfflineManager.listAreas(this) { summaries ->
             runOnUiThread {
                 val byName = summaries.associateBy { it.name }
+                val listed = OfflineAreasStore.list(this)   // the check may have put a complete map back on the list
                 offlineList.removeAllViews()
-                if (areas.isEmpty()) {
+                if (listed.isEmpty()) {
                     offlineList.addView(TextView(this).apply {
                         text = getString(R.string.gpx_no_offline_areas_yet)
                         setTextColor(ContextCompat.getColor(this@GpxActivity, R.color.text_secondary))
                         textSize = 13f
                     })
                 } else {
-                    for (a in areas) offlineList.addView(offlineRow(a, byName[a.name]?.sizeBytes ?: 0L))
+                    for (a in listed) offlineList.addView(offlineRow(a, byName[a.name]?.sizeBytes ?: 0L))
                 }
             }
         }
@@ -963,13 +966,20 @@ class GpxActivity : AppCompatActivity() {
 
     /** Google-style offline: download the MapLibre vector region (OpenFreeMap) for this bbox. */
     private fun downloadOfflineArea(
-        name: String,
+        wantedName: String,
         north: Double,
         south: Double,
         east: Double,
         west: Double,
     ) {
         if (offlineBusy) return
+        // The name is the key of the registry, the map regions and the road graph: a different area with the
+        // same name must not overwrite another; the same area again keeps its name (an update).
+        val name = OfflineAreaNames.unique(
+            wantedName,
+            OfflineAreaNames.Box(north, south, east, west),
+            OfflineAreasStore.list(this).map { it.name to OfflineAreaNames.Box(it.north, it.south, it.east, it.west) },
+        )
         val zMax = zoomMax()
         offlineBusy = true
         refreshOfflineControls()
@@ -1066,6 +1076,8 @@ class GpxActivity : AppCompatActivity() {
             )
             offlineReady = true
         }
+        // Registered (or failed and already cleaned up): the orphan sweep may look at this name again.
+        MapOfflineManager.endAttempt(name)
         refreshOfflineControls()
         refreshOfflineList()
         Toast.makeText(this, message, Toast.LENGTH_LONG).show()
@@ -1091,6 +1103,7 @@ class GpxActivity : AppCompatActivity() {
         // Prefer online location-biased results (Photon) so "Plo"/"Cons" surface major cities.
         NominatimSearch.searchAsync(
             q, near?.first, near?.second,
+            source = "gpx_phone",
             onResult = { list -> runOnUiThread {
                 if (list.isNotEmpty()) showResults(list) else offline { showResults(list) }
             } },

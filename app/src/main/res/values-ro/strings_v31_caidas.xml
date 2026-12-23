@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="crash_dash_title">Cădere? Contactele tale vor fi alertate în %1$d s</string>
-    <string name="crash_dash_cancel">Pentru anulare: atinge Sunt OK pe telefon sau pe ceas, sau apasă orice buton al motocicletei</string>
+    <string name="crash_dash_cancel">Pentru anulare: atinge Sunt OK pe telefon sau pe ceas, sau apasă de 3 ori la rând același buton al motocicletei</string>
     <string name="crash_dash_test_tag">TEST</string>
     <string name="crash_warn_call">Permite apelurile (atinge aici)</string>
 </resources>

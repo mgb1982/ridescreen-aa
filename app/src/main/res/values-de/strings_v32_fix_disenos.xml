@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">„%1$s“ ist bereits installiert. Mit dieser Datei ersetzen?</string>
+    <string name="dash_pack_replace">Ersetzen</string>
+    <string name="margins_too_big">Diese Ränder lassen zu wenig Platz auf dem Dash. Die zuletzt gültigen wurden beibehalten.</string>
+</resources>

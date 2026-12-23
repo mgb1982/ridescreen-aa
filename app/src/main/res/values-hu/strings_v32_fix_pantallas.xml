@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · távolság, mérve: %2$s</string>
+    <string name="widget_reading_old">Utolsó leolvasás: %1$s</string>
+    <string name="crash_contact_remove_desc">Vészhelyzeti kapcsolattartó eltávolítása: %1$s</string>
+    <string name="crash_contact_remove_title">Eltávolítod: %1$s?</string>
+    <string name="crash_contact_remove_msg">Ez a személy többé nem kapja meg a baleseti riasztást.</string>
+    <string name="crash_contact_remove_yes">Eltávolítás</string>
+    <string name="bgloc_settings">Alkalmazásbeállítások</string>
+    <string name="bgloc_already">A helymeghatározás már mindig engedélyezve van.</string>
+    <string name="bgloc_row_sub">A helymeghatározás csak az alkalmazás megnyitott állapotában engedélyezett</string>
+</resources>

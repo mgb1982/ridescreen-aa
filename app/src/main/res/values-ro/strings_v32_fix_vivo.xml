@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Nu s-a blocat: motorul funcționează.</string>
+    <string name="live_notif_title">Îți partajezi locația</string>
+    <string name="live_notif_text">Oricine are linkul poate vedea unde ești</string>
+    <string name="live_notif_stop">Oprește</string>
+</resources>

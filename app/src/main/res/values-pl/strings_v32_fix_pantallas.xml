@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · odległość o %2$s</string>
+    <string name="widget_reading_old">Ostatni odczyt %1$s</string>
+    <string name="crash_contact_remove_desc">Usuń kontakt alarmowy %1$s</string>
+    <string name="crash_contact_remove_title">Usunąć %1$s?</string>
+    <string name="crash_contact_remove_msg">Ta osoba nie będzie już otrzymywać alertu o upadku.</string>
+    <string name="crash_contact_remove_yes">Usuń</string>
+    <string name="bgloc_settings">Ustawienia aplikacji</string>
+    <string name="bgloc_already">Lokalizacja jest już dozwolona zawsze.</string>
+    <string name="bgloc_row_sub">Lokalizacja jest dozwolona tylko przy otwartej aplikacji</string>
+</resources>

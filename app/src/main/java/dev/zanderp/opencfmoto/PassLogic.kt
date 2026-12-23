@@ -274,6 +274,46 @@ object PassLogic {
         return true
     }
 
+    // ---- Merged trips ----
+
+    /**
+     * Which rides to match. A merged trip holds the same crossings as its originals, which were (or will be) matched
+     * on their own: counting the merged one too counted every pass twice, and undoing the merge counted them again.
+     * So a merged trip is never matched itself: its originals are, and the merged id is only marked as seen.
+     * [visible] = (id, mergedFromIds) of the trips on the list (the archived originals are not there).
+     */
+    class ScanPlan(val rides: List<String>, val markScanned: List<String>)
+
+    fun scanPlan(visible: List<Pair<String, List<String>>>, scanned: Set<String>): ScanPlan {
+        val rides = LinkedHashSet<String>()
+        val mark = LinkedHashSet<String>()
+        for ((id, from) in visible) {
+            if (from.isEmpty()) {
+                if (id !in scanned) { rides += id; mark += id }
+            } else {
+                // Originals not matched yet (also when the merged trip itself was marked by an older version).
+                for (o in from) if (o !in scanned) { rides += o; mark += o }
+                if (id !in scanned) mark += id
+            }
+        }
+        return ScanPlan(rides.toList(), mark.toList())
+    }
+
+    /**
+     * Repairs what the old rule did to a merge: a stamp holding both the merged trip and one of its originals counted
+     * the same crossing twice, so the merged id goes (and the count with it). A stamp with only the merged id is left
+     * alone. Returns how many stamps changed.
+     */
+    fun dropMergedDuplicate(stamps: MutableMap<Long, PassStamp>, mergedId: String, originals: Collection<String>): Int {
+        var n = 0
+        for ((k, s) in stamps.entries.toList()) {
+            if (mergedId !in s.tripIds || s.tripIds.none { it in originals }) continue
+            stamps[k] = s.copy(tripIds = s.tripIds - mergedId, count = (s.count - 1).coerceAtLeast(1))
+            n++
+        }
+        return n
+    }
+
     fun stats(stamps: Collection<PassStamp>): PassStats {
         var highest: PassStamp? = null
         var recent: PassStamp? = null

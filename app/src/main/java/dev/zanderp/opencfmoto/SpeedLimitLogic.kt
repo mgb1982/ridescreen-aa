@@ -20,7 +20,9 @@ object OsmSpeedLimit {
         "es:urban" to 50.0, "es:rural" to 90.0, "es:trunk" to 100.0, "es:motorway" to 120.0,
         "es:living_street" to 20.0, "es:zone30" to 30.0,
         "de:urban" to 50.0, "de:rural" to 100.0, "de:living_street" to 7.0, "de:zone30" to 30.0,
-        "fr:urban" to 50.0, "fr:rural" to 80.0, "fr:trunk" to 110.0, "fr:motorway" to 130.0,
+        // No fr:rural: it is 80 or 90 depending on the department and the road. 80 warned for nothing where it is 90, and
+        // 90 would show a limit that is not true elsewhere (a number written on the road's own maxspeed is still used).
+        "fr:urban" to 50.0, "fr:trunk" to 110.0, "fr:motorway" to 130.0,
         "fr:living_street" to 20.0, "fr:zone30" to 30.0,
         "it:urban" to 50.0, "it:rural" to 90.0, "it:trunk" to 110.0, "it:motorway" to 130.0, "it:zone30" to 30.0,
         "pt:urban" to 50.0, "pt:rural" to 90.0, "pt:trunk" to 100.0, "pt:motorway" to 120.0, "pt:zone30" to 30.0,
@@ -328,9 +330,24 @@ class SpeedLimitMatcher {
      * The roads of the area. They are simplified once here (unless they already are) and indexed in a grid,
      * so a fix only checks the ways around the rider.
      */
-    fun setWays(newWays: List<RoadWay>, simplify: Boolean = true) {
-        ways = if (simplify) newWays.map { it.simplified() } else newWays
-        index = RoadWayIndex(ways)
+    fun setWays(newWays: List<RoadWay>, simplify: Boolean = true) = install(prepare(newWays, simplify))
+
+    /** The roads of an area ready to use: simplified and indexed. */
+    class Prepared internal constructor(internal val ways: List<RoadWay>, internal val index: RoadWayIndex)
+
+    /**
+     * The heavy part of [setWays] (simplifying and indexing a whole tile): touches nothing of the matcher, so it can
+     * run in a background thread; [install] then swaps the result in at once.
+     */
+    fun prepare(newWays: List<RoadWay>, simplify: Boolean = true): Prepared {
+        val simplified = if (simplify) newWays.map { it.simplified() } else newWays
+        return Prepared(simplified, RoadWayIndex(simplified))
+    }
+
+    /** Puts a [prepare]d area in use (cheap: two assignments; call it on the thread that calls [match]). */
+    fun install(p: Prepared) {
+        ways = p.ways
+        index = p.index
     }
 
     fun reset() {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Nincs lezárva: a motor jár.</string>
+    <string name="live_notif_title">Megosztod a helyzeted</string>
+    <string name="live_notif_text">A hivatkozással bárki láthatja, hol vagy</string>
+    <string name="live_notif_stop">Leállítás</string>
+</resources>

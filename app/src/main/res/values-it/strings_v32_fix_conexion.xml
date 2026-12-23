@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">Il ricevitore di Android Auto non è partito: la porta 5288 è occupata. Chiudi ogni altra copia dell\'app, aspetta qualche secondo e tocca di nuovo Collega.</string>
+    <string name="conn_detail_mirror_ended">Android ha interrotto la condivisione dello schermo (può succedere bloccando il telefono). Avvia di nuovo la duplicazione.</string>
+    <string name="main_mirror_ready_body">Per guidare è meglio condividere tutto lo schermo. Se hai scelto una sola app, tienila visibile: in background Android non invia immagini.\n\nNon bloccare il telefono: Android può interrompere la condivisione.\n\nToccare il cruscotto non controlla le app del telefono.</string>
+    <string name="main_mirror_already">Lo schermo è già sul cruscotto. Per ricominciare, tocca prima Ferma.</string>
+</resources>

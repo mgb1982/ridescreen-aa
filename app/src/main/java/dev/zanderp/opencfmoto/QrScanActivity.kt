@@ -61,6 +61,18 @@ class QrScanActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_qr_scan)
+        // Edge-to-edge: the bottom buttons (and the zoom bar above them) must clear the navigation bar.
+        val bar = findViewById<View>(R.id.qr_bottom_bar)
+        val zoomBar = findViewById<View>(R.id.qr_zoom_bar)
+        val barPad = intArrayOf(bar.paddingLeft, bar.paddingTop, bar.paddingRight, bar.paddingBottom)
+        val zoomMargin = (zoomBar.layoutParams as android.widget.FrameLayout.LayoutParams).bottomMargin
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.qr_root)) { _, insets ->
+            val b = insets.getInsets(SafeInsets.BARS)
+            bar.setPadding(barPad[0] + b.left, barPad[1], barPad[2] + b.right, barPad[3] + b.bottom)
+            (zoomBar.layoutParams as android.widget.FrameLayout.LayoutParams).bottomMargin = zoomMargin + b.bottom
+            zoomBar.requestLayout()
+            insets
+        }
         if (intent.getBooleanExtra(EXTRA_HIDE_MANUAL, false)) findViewById<Button>(R.id.btn_manual_wifi).visibility = View.GONE
         intent.getIntExtra(EXTRA_HINT_RES, 0).takeIf { it != 0 }?.let { findViewById<TextView>(R.id.hint).setText(it) }
         findViewById<Button>(R.id.btn_qr_photo).setOnClickListener {

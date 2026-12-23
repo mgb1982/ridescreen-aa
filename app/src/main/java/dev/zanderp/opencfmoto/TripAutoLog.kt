@@ -55,6 +55,7 @@ object TripAutoLog {
                 val via = when {
                     ConnectionState.phase == Phase.STREAMING && mapUiLive -> "AA + map"
                     mapUiLive -> "map"
+                    ProjectionHolder.projection != null -> "mirror"
                     else -> "AA"
                 }
                 LogBus.log("[trip] auto-logging this ride ($via)")

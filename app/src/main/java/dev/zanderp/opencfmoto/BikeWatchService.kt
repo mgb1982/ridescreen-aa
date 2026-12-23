@@ -47,6 +47,13 @@ class BikeWatchService : Service() {
         // Started with startForegroundService(): Android kills the whole app if we stop before calling
         // startForeground() (Cloudflare, 31 Oct 2026: ForegroundServiceDidNotStartInTime in BikeWatchService
         // on 2.3). So go foreground first, even on the paths that stop straight away.
+        if (intent?.action == ACTION_TICK) {
+            // The long wait's inexact alarm (see [armLongAlarm]): look now, because in Doze the Handler hardly runs.
+            // Not running any more: nothing to do (and nothing started that would owe a startForeground()).
+            if (!running) { cancelLongAlarm(); if (instance == null) stopSelf(); return START_NOT_STICKY }
+            h.removeCallbacks(check); h.post(check)
+            return START_NOT_STICKY
+        }
         ssid = BikeMemory.lastQr(this)?.ssid.orEmpty()
         val promoted = try {
             ServiceCompat.startForeground(
@@ -100,6 +107,7 @@ class BikeWatchService : Service() {
                 stopNow("time limit"); return
             }
             checks++
+            if (mode == Mode.LONG) armLongAlarm()
             if (mode == Mode.SHORT) {
                 try { (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager).startScan() } catch (_: Exception) {}
             }
@@ -138,6 +146,28 @@ class BikeWatchService : Service() {
     }
 
     val inShortMode: Boolean get() = mode == Mode.SHORT
+
+    // ---- Long wait in Doze
+    // The Handler above runs on uptime and holds no wake lock: with the phone asleep and in Doze it hardly checks the
+    // Wi-Fi. While the (opt-in) long wait runs, an inexact setAndAllowWhileIdle alarm wakes the service every
+    // ~LONG_ALARM_MS to read the scan results again. No exact-alarm permission. Cost: Android lets such alarms through
+    // at most about once per 9 min per app in Doze, each a ~1 s CPU wake, so a few percent of a day's battery at most;
+    // while the screen is on the Handler's own 1-min checks keep pushing the alarm back, so it never fires.
+    private fun longAlarmIntent() = PendingIntent.getService(
+        this, 8, Intent(this, BikeWatchService::class.java).setAction(ACTION_TICK),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    private fun armLongAlarm() {
+        try {
+            val am = getSystemService(android.app.AlarmManager::class.java) ?: return
+            am.setAndAllowWhileIdle(android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + LONG_ALARM_MS, longAlarmIntent())
+        } catch (e: Exception) { LogBus.log("[WATCH] long-wait alarm not set: $e") }
+    }
+
+    private fun cancelLongAlarm() {
+        try { getSystemService(android.app.AlarmManager::class.java)?.cancel(longAlarmIntent()) } catch (_: Exception) {}
+    }
 
     fun pokeNow() {
         LogBus.log("[WATCH] poked (mode=$mode)")
@@ -213,6 +243,7 @@ class BikeWatchService : Service() {
                 if (BikeWifi.withdraw(mine)) try { cm?.unregisterNetworkCallback(mine) } catch (_: Exception) {}
             }, if (why == "rider" || why == "bike found") 20_000L else 0L)
         }
+        cancelLongAlarm()
         h.removeCallbacksAndMessages(null)
         LogBus.log("[WATCH] stopped ($why)")
         if (instance === this) instance = null
@@ -223,6 +254,7 @@ class BikeWatchService : Service() {
     override fun onDestroy() {
         running = false
         stopProbe()
+        cancelLongAlarm()
         h.removeCallbacksAndMessages(null)
         if (instance === this) instance = null
         super.onDestroy()
@@ -257,6 +289,8 @@ class BikeWatchService : Service() {
         private const val ACTION_STOP = "dev.zanderp.opencfmoto.WATCH_STOP"
         private const val LONG_MAX_MS = 14 * 3600_000L
         private const val LONG_EVERY_MS = 60_000L
+        private const val LONG_ALARM_MS = 5 * 60_000L
+        private const val ACTION_TICK = "dev.zanderp.opencfmoto.WATCH_TICK"
         private const val SHORT_MAX_MS = 4 * 60_000L
         private const val SHORT_EVERY_MS = 15_000L
 

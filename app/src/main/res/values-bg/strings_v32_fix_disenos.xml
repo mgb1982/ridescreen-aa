@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">„%1$s“ вече е инсталиран. Да се замени ли с този файл?</string>
+    <string name="dash_pack_replace">Замени</string>
+    <string name="margins_too_big">С тези полета на таблото почти не остава място. Запазени са последните валидни.</string>
+</resources>

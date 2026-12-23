@@ -42,11 +42,11 @@ object GpxLibrary {
             val md = java.security.MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
             val id = md.take(8).joinToString("") { String.format(java.util.Locale.ROOT, "%02x", it.toInt() and 0xFF) }
             val entry = Entry(id, route.name ?: fallbackName, route.line.size, route.stops.size, 0, route.lenM.toDouble(), nowMs, false, true)
-            File(dir(ctx), "$id.rt.json").writeText(text)
+            writeAtomic(File(dir(ctx), "$id.rt.json"), text)
             val old = list(ctx)
             val merged = merge(old, entry)
             for (gone in old.filter { o -> merged.none { it.id == o.id } }) runCatching { file(ctx, gone).delete() }
-            index(ctx).writeText(toJson(merged))
+            writeIndex(ctx, toJson(merged))
             merged.first()
         }
 
@@ -55,7 +55,53 @@ object GpxLibrary {
         if (!e.shared) null else GroupRouteLogic.parse(runCatching { file(ctx, e).readText() }.getOrNull())
 
     fun list(ctx: Context): List<Entry> = synchronized(this) {
-        parse(runCatching { index(ctx).readText() }.getOrNull()).filter { file(ctx, it).exists() }
+        // A missing or corrupt index is rebuilt from the files kept, not taken as "no routes" (the next add would
+        // then write an index with one route and the rest would be orphan files).
+        val fromIndex = parseOrNull(runCatching { index(ctx).readText() }.getOrNull())
+        (fromIndex ?: rebuild(ctx)).filter { file(ctx, it).exists() }
+    }
+
+    /** Index written to a temp file and renamed over the old one: a kill half way leaves the old index whole. */
+    private fun writeIndex(ctx: Context, text: String) = writeAtomic(index(ctx), text)
+
+    private fun writeAtomic(target: File, text: String) {
+        val tmp = File(target.parentFile, target.name + ".tmp")
+        tmp.writeText(text)
+        if (!tmp.renameTo(target)) {
+            target.delete()
+            if (!tmp.renameTo(target)) { target.writeText(text); tmp.delete() }
+        }
+    }
+
+    /** The routes found in the folder when the index is gone or unreadable; newest file first. Writes the index back. */
+    private fun rebuild(ctx: Context): List<Entry> {
+        val files = dir(ctx).listFiles { f -> f.isFile && (f.name.endsWith(".gpx") || f.name.endsWith(".rt.json")) }
+            ?: return emptyList()
+        if (files.isEmpty()) return emptyList()
+        val out = ArrayList<Entry>()
+        for (f in files.sortedByDescending { it.lastModified() }) {
+            val shared = f.name.endsWith(".rt.json")
+            val id = f.name.removeSuffix(if (shared) ".rt.json" else ".gpx")
+            if (!id.matches(ID)) continue
+            val entry = runCatching {
+                if (shared) {
+                    val r = GroupRouteLogic.parse(f.readText()) ?: return@runCatching null
+                    Entry(id, r.name ?: id, r.line.size, r.stops.size, 0, r.lenM.toDouble(), f.lastModified(), false, true)
+                } else {
+                    val track = GpxParser.parse(f)
+                    if (track.points.size < 2) return@runCatching null
+                    val nav = GpxNav(track)
+                    Entry(
+                        id, track.name, track.points.size, nav.stops.size,
+                        GpxStops.leftOut(track.points, nav.cumDistM, track.waypoints), nav.totalM, f.lastModified(),
+                    )
+                }
+            }.getOrNull()
+            if (entry != null) out.add(entry)
+        }
+        val kept = out.take(MAX_ROUTES)
+        if (kept.isNotEmpty()) runCatching { writeIndex(ctx, toJson(kept)) }
+        return kept
     }
 
     /** Copies [source] in and puts it first; a file already there (same content) is only moved to the top. */
@@ -72,18 +118,18 @@ object GpxLibrary {
             val kept = old.firstOrNull { it.id == id }
             val merged = merge(old, entry.copy(reversed = kept?.reversed ?: false))
             for (gone in old.filter { o -> merged.none { it.id == o.id } }) runCatching { file(ctx, gone).delete() }
-            index(ctx).writeText(toJson(merged))
+            writeIndex(ctx, toJson(merged))
             merged.first()
         }
 
     fun setReversed(ctx: Context, id: String, reversed: Boolean) = synchronized(this) {
-        index(ctx).writeText(toJson(list(ctx).map { if (it.id == id) it.copy(reversed = reversed) else it }))
+        writeIndex(ctx, toJson(list(ctx).map { if (it.id == id) it.copy(reversed = reversed) else it }))
     }
 
     fun delete(ctx: Context, id: String) = synchronized(this) {
         val all = list(ctx)
         all.firstOrNull { it.id == id }?.let { runCatching { file(ctx, it).delete() } }
-        index(ctx).writeText(toJson(all.filter { it.id != id }))
+        writeIndex(ctx, toJson(all.filter { it.id != id }))
     }
 
     /** [entry] first, without its older self, and no more than [MAX_ROUTES]. */
@@ -97,8 +143,11 @@ object GpxLibrary {
         )
     }.toString()
 
-    fun parse(text: String?): List<Entry> {
-        val a = try { JSONArray(text ?: return emptyList()) } catch (_: Exception) { return emptyList() }
+    fun parse(text: String?): List<Entry> = parseOrNull(text) ?: emptyList()
+
+    /** The entries of an index; null when the text is missing or not a JSON array (unreadable index). */
+    fun parseOrNull(text: String?): List<Entry>? {
+        val a = try { JSONArray(text ?: return null) } catch (_: Exception) { return null }
         val out = ArrayList<Entry>()
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue

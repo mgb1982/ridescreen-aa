@@ -121,4 +121,14 @@ class RouteWeatherLogicTest {
         assertEquals(13, RouteWeatherLogic.kilometers(12_600.0))
         assertEquals(0, RouteWeatherLogic.kilometers(-5.0))
     }
+
+    @Test fun onlyWhatIsLeftOfTheRouteCounts() {
+        val path = (0..10).map { RouteWeatherLogic.LatLon(41.0 + it * 0.1, 2.0) }
+        val (left, share) = RouteWeatherLogic.remaining(path, RouteWeatherLogic.LatLon(41.5, 2.001))
+        org.junit.Assert.assertEquals(6, left.size)
+        org.junit.Assert.assertEquals(0.5, share, 0.001)
+        // Not on the route, or position unknown: all of it.
+        org.junit.Assert.assertEquals(11, RouteWeatherLogic.remaining(path, RouteWeatherLogic.LatLon(41.5, 3.0)).first.size)
+        org.junit.Assert.assertEquals(1.0, RouteWeatherLogic.remaining(path, null).second, 0.0)
+    }
 }

@@ -116,12 +116,20 @@ class TripMapActivity : AppCompatActivity() {
             return
         }
         val id = intent.getStringExtra(EXTRA_ID)
-        val trip = id?.let { TripStore.get(this, it) }
-        if (trip == null) {
-            Toast.makeText(this, R.string.fmt_trip_not_found, Toast.LENGTH_SHORT).show()
-            finish()
-            return
-        }
+        // 3.2: the track (and its OBD samples) is read off the main thread; the screen is filled in when it arrives.
+        Thread({
+            val trip = try { id?.let { TripStore.get(applicationContext, it) } } catch (_: OutOfMemoryError) { null }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (trip == null) {
+                    Toast.makeText(this, R.string.fmt_trip_not_found, Toast.LENGTH_SHORT).show()
+                    finish()
+                } else showTrip(trip)
+            }
+        }, "trip-open").start()
+    }
+
+    private fun showTrip(trip: Trip) {
         shownTrip = trip
         playbackButton = findViewById(R.id.map_playback_button)
         playbackSeek = findViewById(R.id.map_playback_seek)
@@ -153,6 +161,7 @@ class TripMapActivity : AppCompatActivity() {
             visibility = View.VISIBLE
             setOnClickListener { TripVideoActivity.start(this@TripMapActivity, trip.id) }
         }
+        showMadeCount()
     }
 
     /** 3.2 · Places marked from the watch during this ride (SpotMarks), as pins with their time. */
@@ -263,8 +272,12 @@ class TripMapActivity : AppCompatActivity() {
      */
     private fun compareWithUsual(trip: Trip) {
         Thread {
-            val r = try { TripCompare.compare(trip, TripStore.list(this)) } catch (e: Exception) {
+            // 3.2: candidates are measured one at a time from disk (same answer as TripCompare.compare, no 'all rides' in memory).
+            val app = applicationContext
+            val r = try { TripCompare.compareLazy(trip, TripStore.summaries(app)) { TripStore.track(app, it) } } catch (e: Exception) {
                 LogBus.log("[COMPARE] failed: $e"); null
+            } catch (_: OutOfMemoryError) {
+                LogBus.log("[COMPARE] out of memory"); null
             } ?: return@Thread
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
@@ -371,7 +384,16 @@ class TripMapActivity : AppCompatActivity() {
             RideShare.shareAll(this, filtered(), heatMode)
         }
         Thread({
-            val trips = try { TripStore.list(this) } catch (_: Exception) { emptyList() }
+            // 3.2: one ride at a time from disk, each thinned to a share of a total point budget (never all the tracks at once).
+            val app = applicationContext
+            val trips = ArrayList<Trip>()
+            try {
+                val cap = TripDecimate.perTrip(TripStore.summaries(app).size)
+                TripStore.forEachTrack(app, minPoints = 2) { t -> trips += t.copy(points = TripDecimate.decimate(t.points, cap)) }
+            } catch (_: Exception) {
+            } catch (_: OutOfMemoryError) {
+                LogBus.log("[trip] all-rides map: out of memory, showing what was read")
+            }
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 allTrips = trips
@@ -410,7 +432,11 @@ class TripMapActivity : AppCompatActivity() {
             // Building the grid walks every GPS point: off the UI thread.
             val gen = ++renderGen
             Thread({
-                val grid = HeatGrid.build(trips)
+                // From disk, one ride at a time and with every point (the in-memory rides are thinned for drawing lines).
+                val app = applicationContext
+                val grid = try { HeatGrid.build(TripStore.lazyTracks(app, trips.map { it.id })) } catch (_: OutOfMemoryError) {
+                    LogBus.log("[trip] heat map: out of memory"); HeatGrid.build(trips)
+                }
                 runOnUiThread {
                     if (isFinishing || isDestroyed || gen != renderGen) return@runOnUiThread
                     map.overlays.add(HeatOverlay(grid))
@@ -423,11 +449,8 @@ class TripMapActivity : AppCompatActivity() {
             return
         } else {
             renderGen++
-            val lines = trips.map { t ->
-                val step = maxOf(1, t.points.size / 500)
-                t.points.filterIndexed { i, _ -> i % step == 0 || i == t.points.lastIndex }
-                    .map { GeoPoint(it.lat, it.lon) }
-            }
+            // The rides were thinned to a point budget when loaded (see TripDecimate).
+            val lines = trips.map { t -> t.points.map { GeoPoint(it.lat, it.lon) } }
             lines.forEach { all.addAll(it) }
             routeTrips = trips
             routeLines = lines

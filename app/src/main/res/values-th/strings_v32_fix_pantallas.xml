@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · ระยะทาง ณ %2$s</string>
+    <string name="widget_reading_old">อ่านค่าล่าสุด %1$s</string>
+    <string name="crash_contact_remove_desc">ลบผู้ติดต่อฉุกเฉิน %1$s</string>
+    <string name="crash_contact_remove_title">ลบ %1$s ไหม</string>
+    <string name="crash_contact_remove_msg">บุคคลนี้จะไม่ได้รับข้อความแจ้งเตือนอุบัติเหตุอีกต่อไป</string>
+    <string name="crash_contact_remove_yes">ลบ</string>
+    <string name="bgloc_settings">การตั้งค่าแอป</string>
+    <string name="bgloc_already">อนุญาตตำแหน่งตลอดเวลาอยู่แล้ว</string>
+    <string name="bgloc_row_sub">อนุญาตตำแหน่งเฉพาะตอนที่เปิดแอปอยู่</string>
+</resources>

@@ -78,6 +78,8 @@ class VideoPipeline(
     private var mirrorScaler: AaCompositor? = null
     private var projectionCallback: android.media.projection.MediaProjection.Callback? = null
     private var mirrorDisplayListener: DisplayManager.DisplayListener? = null
+    /** Where the phone's capture is drawn while mirroring (null in the other modes). */
+    private var mirrorSurface: Surface? = null
     private var gpxVoice: GpxVoice? = null
     private var gpxDashUi: GpxDashUi? = null
     private var encoderW = 0
@@ -419,11 +421,14 @@ class VideoPipeline(
             // Start the capture buffer at the physical display size; app-capture resize updates it.
             // If Setup locked landscape/portrait but the phone has not finished rotating, swap so
             // a portrait buffer is not letterboxed into a wide dash (1080×2436 → 170px strip).
-            var initW = metrics.widthPixels.coerceAtLeast(width).let { it - (it % 2) }
-            var initH = metrics.heightPixels.coerceAtLeast(height).let { it - (it % 2) }
+            // The whole screen, system bars included: without them (as until 3.2) it never matched what Android captures.
+            val before = ProjectionHolder.captureSize
+            val screen = MirrorPicture.startSize(before, phoneScreen())
+            var initW = MirrorPicture.even(screen.first)
+            var initH = MirrorPicture.even(screen.second)
             val beforeW = initW
             val beforeH = initH
-            when (VideoPrefs.mirrorShape(context, width, height)) {
+            if (before == null) when (VideoPrefs.mirrorShape(context, width, height)) {
                 MirrorShape.LANDSCAPE -> if (initH > initW) {
                     val t = initW; initW = initH; initH = t
                 }
@@ -443,9 +448,8 @@ class VideoPipeline(
             }
             // Setup ▸ Screen fit (same preference as AA). Prefer Fit for mirror so tall phone /
             // single-app buffers letterbox instead of cropping to a slice.
-            fun currentFit() = VideoPrefs.fit(context)
             fun applyMirrorOutput(srcW: Int, srcH: Int, reason: String) {
-                val fit = currentFit()
+                val fit = MirrorPicture.fit(VideoPrefs.fit(context), srcW, srcH, width, height)
                 scaler.updateCaptureSize(srcW, srcH)
                 scaler.setOutput(encSurf, width, height, srcW, srcH, fit)
                 log("[MIRROR] $reason src=${srcW}x$srcH → canvas ${width}x$height fit=$fit")
@@ -459,10 +463,11 @@ class VideoPipeline(
             fun onCaptureSize(w: Int, h: Int, reason: String) {
                 // Even dims for SurfaceTexture / encoder math. Must use VirtualDisplay.resize —
                 // MediaProjection allows only ONE createVirtualDisplay per consent token.
-                val rw = w.coerceAtLeast(2).let { it + (it % 2) }
-                val rh = h.coerceAtLeast(2).let { it + (it % 2) }
-                if (rw == lastCapW && rh == lastCapH && reason == "resize") return
+                val rw = MirrorPicture.even(w)
+                val rh = MirrorPicture.even(h)
+                if (rw == lastCapW && rh == lastCapH) return
                 lastCapW = rw; lastCapH = rh
+                ProjectionHolder.captureSize = rw to rh
                 log("[MIRROR] app-capture $reason ${w}x$h → VD ${rw}x$rh → canvas ${width}x$height")
                 try {
                     virtualDisplay?.resize(rw, rh, density)
@@ -495,36 +500,50 @@ class VideoPipeline(
             projectionCallback = cb
             // Required on API 34+: register before createVirtualDisplay.
             projection.registerCallback(cb, main)
+            // The dash would keep the last picture for ever, and the app would say it is mirroring.
+            val app = context.applicationContext
+            ProjectionHolder.watchEnd(projection, main) {
+                LogBus.log("[MIRROR] Android ended the screen capture")
+                try { BikeLink.prober?.stop() } catch (_: Exception) {}
+                ConnectionState.set(Phase.ERROR, app.getString(R.string.conn_detail_mirror_ended))
+            }
 
             val flags = DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR
-            virtualDisplay = projection.createVirtualDisplay(
-                "OpenCfMotoMirror", initW, initH, density, flags, captureSurf, null, main,
-            )
+            mirrorSurface = captureSurf
+            virtualDisplay = ProjectionHolder.attach(captureSurf, initW, initH, density) {
+                projection.createVirtualDisplay("OpenCfMotoMirror", initW, initH, density, flags, captureSurf, null, main)
+            }
             ProjectionService.setKeepScreenOn(context, true)
-            // Fold / rotate: re-apply fit if metrics change without a content-resize callback.
-            val displayListener = object : DisplayManager.DisplayListener {
-                override fun onDisplayAdded(displayId: Int) {}
-                override fun onDisplayRemoved(displayId: Int) {}
-                override fun onDisplayChanged(displayId: Int) {
-                    if (!running) return
-                    val m = context.resources.displayMetrics
-                    val dw = m.widthPixels.coerceAtLeast(2).let { it - (it % 2) }
-                    val dh = m.heightPixels.coerceAtLeast(2).let { it - (it % 2) }
-                    // Only nudge when we're still on whole-screen-sized capture (not single-app).
-                    if (lastCapW >= dw - 2 || lastCapH >= dh - 2) {
+            // Turned or folded, before Android 14 only: from 14 on, Android says itself which size it captures. Asking the
+            // display too made both answers undo each other, dozens of times a second.
+            if (android.os.Build.VERSION.SDK_INT < 34) {
+                val displayListener = object : DisplayManager.DisplayListener {
+                    override fun onDisplayAdded(displayId: Int) {}
+                    override fun onDisplayRemoved(displayId: Int) {}
+                    override fun onDisplayChanged(displayId: Int) {
+                        // Also called for our own virtual display, which changes because of us.
+                        if (!running || displayId != android.view.Display.DEFAULT_DISPLAY) return
+                        val (dw, dh) = phoneScreen()
                         onCaptureSize(dw, dh, "display-changed")
-                    } else {
-                        applyMirrorOutput(lastCapW, lastCapH, "display-changed-refit")
                     }
                 }
+                mirrorDisplayListener = displayListener
+                val dm = context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+                dm.registerDisplayListener(displayListener, main)
             }
-            mirrorDisplayListener = displayListener
-            val dm = context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
-            dm.registerDisplayListener(displayListener, main)
-            log("[VIDEO] mirroring → capture ${initW}x$initH → bike ${width}x$height (fit=${currentFit()})")
+            log("[VIDEO] mirroring → capture ${initW}x$initH → bike ${width}x$height (display ${if (virtualDisplay != null) "ok" else "missing"})")
         } catch (e: Exception) {
             log("[VIDEO] projection display failed: $e")
         }
+    }
+
+    /** The phone's whole screen as it is turned now, system bars included. */
+    private fun phoneScreen(): Pair<Int, Int> {
+        val m = android.util.DisplayMetrics()
+        val d = (context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager).getDisplay(android.view.Display.DEFAULT_DISPLAY)
+        @Suppress("DEPRECATION")
+        if (d != null) d.getRealMetrics(m) else m.setTo(context.resources.displayMetrics)
+        return m.widthPixels to m.heightPixels
     }
 
     private fun setupDisplayAndPresentation() {
@@ -1011,6 +1030,12 @@ class VideoPipeline(
         drainThread?.interrupt(); drainThread = null
         try { aaCompositor?.release() } catch (_: Exception) {}
         aaCompositor = null
+        if (mirrorSurface != null) {
+            // The capture stays with [ProjectionHolder] for the next pipeline; it ends with the projection.
+            ProjectionHolder.detach(mirrorSurface)
+            mirrorSurface = null
+            virtualDisplay = null
+        }
         try { mirrorScaler?.release() } catch (_: Exception) {}
         mirrorScaler = null
         mirrorDisplayListener?.let { listener ->

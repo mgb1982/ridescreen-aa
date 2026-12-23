@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 El missatge per a %1$s no ha sortit. Toca de nou el lloc per tornar-ho a provar.</string>
+    <string name="wear_update_busy">Ja hi ha una actualització del rellotge en curs.</string>
+    <string name="wear_update_wrong_app">Aquest fitxer no és l\'app del rellotge d\'aquesta app.</string>
+    <string name="wear_update_wrong_signature">Aquesta app del rellotge està signada amb una altra clau, per això no s\'ha enviat.</string>
+</resources>

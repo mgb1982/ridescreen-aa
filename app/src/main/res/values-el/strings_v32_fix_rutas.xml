@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dash_building_loop">Δημιουργία κύκλου %1$d km…</string>
+    <string name="map_dash_loop_name">Κύκλος %1$d km</string>
+</resources>

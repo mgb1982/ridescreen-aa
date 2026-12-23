@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dash_building_loop">Създаване на обиколка от %1$d км…</string>
+    <string name="map_dash_loop_name">Обиколка %1$d км</string>
+</resources>

@@ -45,8 +45,13 @@ object GroupVoice {
     enum class State { OFF, CONNECTING, READY, OPENING_MIC, TALKING, LISTENING }
     enum class Problem { BUSY, MIC }
 
-    /** The trial server. It gets neither the group's code nor names nor positions from here. */
-    private const val URL = "https://ridescreen-telemetry-test.mgb1982.workers.dev/v2/voice/"
+    /**
+     * No server while the feature is off (it used to point at a test server). Turning voice on must be a conscious
+     * decision: BEFORE setting [AVAILABLE] to true, (1) put the real server's URL here and (2) redesign the keys: today
+     * the room and the sealing key both derive from the same group code ([GroupVoiceCodec]), so whoever can name the
+     * room can also decrypt it. The room must come from one secret and the key from another.
+     */
+    private const val URL = ""
     private const val PREFS = "group_voice"
     private const val KEY_ON = "on"
     private const val RATE = 16_000
@@ -135,6 +140,7 @@ object GroupVoice {
 
     private fun connect() {
         val r = room ?: return
+        if (URL.isEmpty()) { LogBus.log("[VOZ] no server configured: voice stays off"); return }
         state = State.CONNECTING; changed()
         AppHttp.ensureCellularUplink()
         // The bike's Wi-Fi has no internet: the socket goes out through the network that has it, like the positions do.

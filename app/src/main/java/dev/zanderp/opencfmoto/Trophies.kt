@@ -22,8 +22,7 @@ object Trophies {
     private const val KEY_SEEN = "seen"
     private const val CHANNEL = "trophies"
     private const val NOTIF_ID = 4302
-    /** Same GPS-glitch guard as [Records]. */
-    private const val MAX_PLAUSIBLE_KMH = 150
+    // 3.2: the top speed comes from [TopSpeed] (sustained over several fixes), like [Records].
 
     enum class Family(val emoji: String, val titleRes: Int, val descRes: Int, val tiers: List<Int>, val unit: String) {
         DISTANCE("🛣️", R.string.tr_distance, R.string.tr_distance_d, listOf(100, 500, 1000, 2500, 5000, 10000), "km"),
@@ -87,7 +86,7 @@ object Trophies {
             km += trip.distanceKm
             hours += trip.movingTimeMs / 3_600_000.0
             longest = maxOf(longest, trip.distanceKm)
-            if (trip.maxKmh <= MAX_PLAUSIBLE_KMH) top = maxOf(top, trip.maxKmh)
+            top = maxOf(top, TopSpeed.kmh(trip))
 
             val day = Records.dayKey(trip.start)
             if (day != lastDay) {
@@ -159,13 +158,16 @@ object Trophies {
             val firstRun = !p.contains(KEY_SEEN)
             val seen = p.getStringSet(KEY_SEEN, emptySet()).orEmpty()
             val fresh = all.filter { it.id !in seen }
-            p.edit().putStringSet(KEY_SEEN, all.map { it.id }.toSet()).apply()
+            val markAll = { p.edit().putStringSet(KEY_SEEN, all.map { it.id }.toSet()).apply() }
             // First time this version runs: everything already earned is "old news" — no flood.
-            if (firstRun || fresh.isEmpty()) return null
-            LogBus.log("[TROPHY] unlocked: ${fresh.joinToString { it.id }}")
-            val lines = fresh.map { "${it.medal} ${title(app, it)}: ${description(app, it)}" }
-            notify(app, lines)
-            return "${fresh.first().medal} ${title(app, fresh.first())}"
+            if (firstRun || fresh.isEmpty()) { markAll(); return null }
+            // 3.2: if notices were off for a while, only what the LATEST ride unlocked is announced (no flood when they come back).
+            val shown = latestRideOnly(fresh)
+            LogBus.log("[TROPHY] unlocked: ${shown.joinToString { it.id }}")
+            val lines = shown.map { "${it.medal} ${title(app, it)}: ${description(app, it)}" }
+            // Remembered as announced only when the notice really went out (not with notifications off).
+            if (notify(app, lines)) markAll()
+            return "${shown.first().medal} ${title(app, shown.first())}"
         } catch (e: Exception) {
             LogBus.log("[TROPHY] check failed: ${e.message}")
         }
@@ -177,8 +179,14 @@ object Trophies {
         return all.count { it.unlocked } to all.size
     }
 
-    private fun notify(ctx: Context, lines: List<String>) {
-        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+    /** Of the not-yet-announced trophies, those earned by the most recent ride (several can come from one ride). Pure, for tests. */
+    internal fun latestRideOnly(fresh: List<Trophy>): List<Trophy> {
+        val latest = fresh.maxOfOrNull { it.unlockedAt ?: 0L } ?: return fresh
+        return fresh.filter { (it.unlockedAt ?: 0L) == latest }
+    }
+
+    private fun notify(ctx: Context, lines: List<String>): Boolean {
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return false
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL, ctx.getString(R.string.tr_channel), NotificationManager.IMPORTANCE_DEFAULT)
         )
@@ -194,10 +202,7 @@ object Trophies {
             .setAutoCancel(true)
             .setContentIntent(open)
             .build()
-        try {
-            nm.notify(NOTIF_ID, n)
-        } catch (_: SecurityException) {
-        }
+        return NoticeGate.post(ctx, nm, CHANNEL, NOTIF_ID, n)
     }
 
     /**

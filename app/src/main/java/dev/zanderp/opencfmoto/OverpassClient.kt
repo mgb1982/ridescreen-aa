@@ -19,9 +19,6 @@ object OverpassClient {
 
     data class SpeedLimit(val kmh: Int?, val label: String)
 
-    // Cache maxspeed by ~110 m cell for the session so we don't re-query the same road.
-    private const val SPEED_CACHE_TTL_MS = 10 * 60 * 1000L
-    private val speedCache = HashMap<String, Pair<Long, SpeedLimit>>()
 
     fun maxspeedAsync(
         lat: Double,
@@ -151,59 +148,128 @@ object OverpassClient {
             .take(maxResults)
     }
 
-    fun maxspeedNear(lat: Double, lon: Double, radiusM: Int = 25): SpeedLimit {
-        val key = "%.3f,%.3f".format(lat, lon)
-        synchronized(speedCache) {
-            speedCache[key]?.let { (ts, v) ->
-                if (System.currentTimeMillis() - ts < SPEED_CACHE_TTL_MS) return v
-            }
+    /** One way with a maxspeed tag inside a cached grid cell (geometry kept so the match runs on the phone). */
+    internal class SpeedWay(val raw: String, val lats: DoubleArray, val lons: DoubleArray)
+
+    private const val SPEED_GRID_DEG = 0.005
+    // Cell centre to corner is ~0.0035° (≈ 390 m); the radius also leaves room for the match radius.
+    private const val SPEED_CELL_RADIUS_M = 460
+    private const val SPEED_CELL_TTL_MS = 5 * 60 * 1000L
+    private val speedCells = HashMap<String, Pair<Long, List<SpeedWay>>>()
+
+    /** Grid index of a coordinate: every position in the same ~550 m cell shares the same Overpass query. */
+    internal fun cellIndex(v: Double): Long = Math.floor(v / SPEED_GRID_DEG).toLong()
+
+    internal fun cellCentre(idx: Long): Double = (idx + 0.5) * SPEED_GRID_DEG
+
+    /**
+     * The way closest to the exact position, within [radiusM]; its maxspeed, or "no limit" when none is that close.
+     * Runs on the phone: Overpass never sees the exact position.
+     */
+    internal fun nearestLimit(ways: List<SpeedWay>, lat: Double, lon: Double, radiusM: Int): SpeedLimit {
+        var best: SpeedWay? = null
+        var bestD = Double.MAX_VALUE
+        for (w in ways) {
+            val d = distToPolylineM(w.lats, w.lons, lat, lon)
+            if (d <= radiusM && d < bestD) { bestD = d; best = w }
         }
-        val q = """
-            [out:json][timeout:12];
-            way(around:$radiusM,$lat,$lon)["maxspeed"];
-            out tags center 1;
-        """.trimIndent()
-        val els = post(q).optJSONArray("elements")
-        val result = if (els == null || els.length() == 0) {
-            SpeedLimit(null, "—")
-        } else {
-            val tags = els.getJSONObject(0).optJSONObject("tags")
-            val raw = tags?.optString("maxspeed")?.trim().orEmpty()
-            if (raw.isEmpty()) SpeedLimit(null, "—") else SpeedLimit(parseMaxspeedKmh(raw), raw)
-        }
-        synchronized(speedCache) { speedCache[key] = System.currentTimeMillis() to result }
-        return result
+        val raw = best?.raw?.trim().orEmpty()
+        return if (raw.isEmpty()) SpeedLimit(null, "—") else SpeedLimit(parseMaxspeedKmh(raw), raw)
     }
 
+    /** Metres from a point to a polyline (local flat projection: fine at these distances). */
+    internal fun distToPolylineM(lats: DoubleArray, lons: DoubleArray, lat: Double, lon: Double): Double {
+        if (lats.isEmpty()) return Double.MAX_VALUE
+        val kx = 111_320.0 * cos(Math.toRadians(lat))
+        val ky = 111_320.0
+        fun x(i: Int) = (lons[i] - lon) * kx
+        fun y(i: Int) = (lats[i] - lat) * ky
+        if (lats.size == 1) return kotlin.math.hypot(x(0), y(0))
+        var best = Double.MAX_VALUE
+        for (i in 0 until lats.size - 1) {
+            val ax = x(i); val ay = y(i); val bx = x(i + 1); val by = y(i + 1)
+            val dx = bx - ax; val dy = by - ay
+            val len2 = dx * dx + dy * dy
+            val t = if (len2 <= 0.0) 0.0 else ((-ax) * dx + (-ay) * dy).div(len2).coerceIn(0.0, 1.0)
+            best = min(best, kotlin.math.hypot(ax + t * dx, ay + t * dy))
+        }
+        return best
+    }
+
+    /**
+     * Speed limit near the exact position. The query sent to Overpass is rounded to a ~550 m grid cell
+     * (centre + radius that covers the cell) and cached by cell for a few minutes; the exact position never
+     * leaves the phone. The match with the road happens here.
+     */
+    fun maxspeedNear(lat: Double, lon: Double, radiusM: Int = 25): SpeedLimit {
+        val ci = cellIndex(lat)
+        val cj = cellIndex(lon)
+        val key = "$ci,$cj"
+        val now = System.currentTimeMillis()
+        val cached = synchronized(speedCells) {
+            speedCells[key]?.takeIf { now - it.first < SPEED_CELL_TTL_MS }?.second
+        }
+        val ways = cached ?: run {
+            val cLat = cellCentre(ci)
+            val cLon = cellCentre(cj)
+            val q = """
+                [out:json][timeout:12];
+                way(around:$SPEED_CELL_RADIUS_M,${"%.4f".format(java.util.Locale.US, cLat)},${"%.4f".format(java.util.Locale.US, cLon)})["maxspeed"];
+                out tags geom 80;
+            """.trimIndent()
+            val els = post(q).optJSONArray("elements")
+            val list = ArrayList<SpeedWay>()
+            if (els != null) {
+                for (i in 0 until els.length()) {
+                    val o = els.optJSONObject(i) ?: continue
+                    val raw = o.optJSONObject("tags")?.optString("maxspeed")?.trim().orEmpty()
+                    val g = o.optJSONArray("geometry") ?: continue
+                    if (raw.isEmpty() || g.length() == 0) continue
+                    val la = DoubleArray(g.length())
+                    val lo = DoubleArray(g.length())
+                    for (k in 0 until g.length()) {
+                        val p = g.optJSONObject(k)
+                        la[k] = p?.optDouble("lat", Double.NaN) ?: Double.NaN
+                        lo[k] = p?.optDouble("lon", Double.NaN) ?: Double.NaN
+                    }
+                    if (la.any { it.isNaN() } || lo.any { it.isNaN() }) continue
+                    list.add(SpeedWay(raw, la, lo))
+                }
+            }
+            synchronized(speedCells) {
+                if (speedCells.size > 40) speedCells.clear()
+                speedCells[key] = now to list
+            }
+            list
+        }
+        return nearestLimit(ways, lat, lon, radiusM)
+    }
+
+    /** Corridor half-width around the route (m). */
+    private const val CORRIDOR_RADIUS_M = 300
+    /** Points of the decimated polyline sent to Overpass (bounds the query size). */
+    private const val CORRIDOR_MAX_POINTS = 120
+
+    /**
+     * Places along the route: an Overpass `around` query over a decimated polyline (a corridor, not the bounding
+     * box, which on a diagonal route is mostly empty land and a long one returned any 40), sorted by position
+     * along the route and spread over the whole length when there are more than [maxResults].
+     */
     fun corridorPois(points: List<GpxPoint>, maxResults: Int = 40): List<MapPlace> {
         if (points.isEmpty()) return emptyList()
-        val sample = subsample(points, 60)
-        var minLat = sample.first().lat
-        var maxLat = sample.first().lat
-        var minLon = sample.first().lon
-        var maxLon = sample.first().lon
-        for (p in sample) {
-            minLat = min(minLat, p.lat)
-            maxLat = max(maxLat, p.lat)
-            minLon = min(minLon, p.lon)
-            maxLon = max(maxLon, p.lon)
-        }
-        // ~300 m pad
-        val pad = 0.003
-        val south = minLat - pad
-        val north = maxLat + pad
-        val west = minLon - pad
-        val east = maxLon + pad
+        val sample = decimateByDistance(points, CORRIDOR_MAX_POINTS)
+        val line = sample.joinToString(",") { "${"%.5f".format(java.util.Locale.US, it.lat)},${"%.5f".format(java.util.Locale.US, it.lon)}" }
+        val around = "(around:$CORRIDOR_RADIUS_M,$line)"
         val q = """
-            [out:json][timeout:25];
+            [out:json][timeout:30];
             (
-              node["amenity"~"fuel|parking|cafe|restaurant|hospital|atm"]($south,$west,$north,$east);
-              node["tourism"~"hotel|viewpoint"]($south,$west,$north,$east);
+              node["amenity"~"fuel|parking|cafe|restaurant|hospital|atm"]$around;
+              node["tourism"~"hotel|viewpoint"]$around;
             );
-            out body $maxResults;
+            out body ${maxResults * 10};
         """.trimIndent()
         val els = post(q).optJSONArray("elements") ?: return emptyList()
-        return buildList {
+        val found = buildList {
             for (i in 0 until els.length()) {
                 val o = els.getJSONObject(i)
                 if (!o.has("lat") || !o.has("lon")) continue
@@ -221,7 +287,63 @@ object OverpassClient {
                 )
             }
         }.distinctBy { "${"%.5f".format(it.lat)},${"%.5f".format(it.lon)}" }
-            .take(maxResults)
+        return spreadAlongRoute(sortAlongRoute(sample, found), maxResults)
+    }
+
+    /** At most [max] points, evenly spaced by distance along the line; first and last always kept. */
+    internal fun decimateByDistance(points: List<GpxPoint>, max: Int): List<GpxPoint> {
+        if (points.size <= max || max < 2) return points
+        val cum = DoubleArray(points.size)
+        for (i in 1 until points.size) {
+            cum[i] = cum[i - 1] + approxMetres(points[i - 1].lat, points[i - 1].lon, points[i].lat, points[i].lon)
+        }
+        val total = cum.last()
+        if (total <= 0.0) return listOf(points.first(), points.last())
+        val out = ArrayList<GpxPoint>(max)
+        out.add(points.first())
+        var next = 1
+        for (i in 1 until points.size - 1) {
+            if (cum[i] >= total * next / (max - 1) && out.size < max - 1) {
+                out.add(points[i])
+                next = (cum[i] / total * (max - 1)).toInt() + 1
+            }
+        }
+        out.add(points.last())
+        return out
+    }
+
+    /** Places ordered by where their nearest point of [line] falls along it (start → end). */
+    internal fun sortAlongRoute(line: List<GpxPoint>, places: List<MapPlace>): List<MapPlace> {
+        if (line.size < 2 || places.size < 2) return places
+        val cum = DoubleArray(line.size)
+        for (i in 1 until line.size) {
+            cum[i] = cum[i - 1] + approxMetres(line[i - 1].lat, line[i - 1].lon, line[i].lat, line[i].lon)
+        }
+        fun along(p: MapPlace): Double {
+            var bestD = Double.MAX_VALUE
+            var bestAlong = 0.0
+            for (i in 0 until line.size - 1) {
+                val a = line[i]; val b = line[i + 1]
+                val kx = 111_320.0 * cos(Math.toRadians(p.lat))
+                val ax = (a.lon - p.lon) * kx; val ay = (a.lat - p.lat) * 111_320.0
+                val bx = (b.lon - p.lon) * kx; val by = (b.lat - p.lat) * 111_320.0
+                val dx = bx - ax; val dy = by - ay
+                val len2 = dx * dx + dy * dy
+                val t = if (len2 <= 0.0) 0.0 else ((-ax) * dx + (-ay) * dy).div(len2).coerceIn(0.0, 1.0)
+                val d = kotlin.math.hypot(ax + t * dx, ay + t * dy)
+                if (d < bestD) { bestD = d; bestAlong = cum[i] + t * (cum[i + 1] - cum[i]) }
+            }
+            return bestAlong
+        }
+        return places.sortedBy { along(it) }
+    }
+
+    /** [maxResults] items taken evenly from an ordered list (all of them when it is short). */
+    internal fun <T> spreadAlongRoute(ordered: List<T>, maxResults: Int): List<T> {
+        if (maxResults <= 0) return emptyList()
+        if (ordered.size <= maxResults) return ordered
+        if (maxResults == 1) return listOf(ordered.first())
+        return (0 until maxResults).map { k -> ordered[(k.toLong() * (ordered.size - 1) / (maxResults - 1)).toInt()] }
     }
 
     fun parseMaxspeedKmh(raw: String): Int? {
@@ -246,11 +368,6 @@ object OverpassClient {
         }
     }
 
-    private fun subsample(points: List<GpxPoint>, max: Int): List<GpxPoint> {
-        if (points.size <= max) return points
-        val step = points.size / max
-        return points.filterIndexed { i, _ -> i % step == 0 || i == points.lastIndex }
-    }
 
     private fun post(query: String): JSONObject {
         val body = "data=" + AppHttp.encode(query)

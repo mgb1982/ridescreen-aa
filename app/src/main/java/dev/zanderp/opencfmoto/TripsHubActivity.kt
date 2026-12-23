@@ -56,8 +56,10 @@ class TripsHubActivity : HubActivity() {
             HubItem.LIVE -> {
                 // Same as MainActivity.renderLive: tap starts, or stops while sharing.
                 if (LiveShare.active) {
-                    LiveShare.stop()
-                    Toast.makeText(this, R.string.live_stopped, Toast.LENGTH_SHORT).show()
+                    val app = applicationContext
+                    LiveShare.stop { confirmed ->
+                        if (confirmed) Toast.makeText(app, R.string.live_stopped, Toast.LENGTH_SHORT).show()
+                    }
                     render()
                 } else LiveShare.begin(this)
             }

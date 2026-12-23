@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">El receptor de Android Auto no pudo arrancar: el puerto 5288 está ocupado. Cierra cualquier otra copia de la app, espera unos segundos y pulsa Conectar otra vez.</string>
+    <string name="conn_detail_mirror_ended">Android ha terminado de compartir la pantalla (puede pasar al bloquear el móvil). Vuelve a duplicarla.</string>
+    <string name="main_mirror_ready_body">Para rodar, lo mejor es compartir la pantalla entera. Si has elegido una sola app, déjala a la vista: en segundo plano Android no envía imagen.\n\nNo bloquees el móvil: Android puede dejar de compartir.\n\nTocar el cuadro no maneja las apps del móvil.</string>
+    <string name="main_mirror_already">La pantalla ya está en el cuadro. Para empezar de nuevo, pulsa antes Detener.</string>
+</resources>

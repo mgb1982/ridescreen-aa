@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Съобщението до %1$s не беше изпратено. Докоснете мястото отново, за да опитате пак.</string>
+    <string name="wear_update_busy">Обновяване на часовника вече тече.</string>
+    <string name="wear_update_wrong_app">Този файл не е приложението за часовника на това приложение.</string>
+    <string name="wear_update_wrong_signature">Това приложение за часовника е подписано с друг ключ, затова не беше изпратено.</string>
+</resources>

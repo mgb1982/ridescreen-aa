@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">未锁车：发动机正在运转。</string>
+    <string name="live_notif_title">正在分享你的位置</string>
+    <string name="live_notif_text">任何拿到链接的人都能看到你在哪里</string>
+    <string name="live_notif_stop">停止</string>
+</resources>

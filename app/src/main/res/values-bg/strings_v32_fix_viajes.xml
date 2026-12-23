@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="week_line_main_u">%1$s в %2$d карания · %3$s каране</string>
+    <string name="week_line_longest_u">Най-дълго каране: %1$s</string>
+    <string name="trips_import_save_failed">Караното не можа да бъде запазено (паметта пълна ли е?).</string>
+</resources>

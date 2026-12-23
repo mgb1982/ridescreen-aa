@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3.2: lock refused with the engine running, and the live share notification -->
+    <string name="pke_fail_engine_running">Not locked: the engine is running.</string>
+    <string name="live_notif_title">Sharing your location</string>
+    <string name="live_notif_text">Anyone with the link can see where you are</string>
+    <string name="live_notif_stop">Stop</string>
+</resources>

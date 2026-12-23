@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · distance at %2$s</string>
+    <string name="widget_reading_old">Last reading %1$s</string>
+    <string name="crash_contact_remove_desc">Remove emergency contact %1$s</string>
+    <string name="crash_contact_remove_title">Remove %1$s?</string>
+    <string name="crash_contact_remove_msg">This person will no longer get the crash alert message.</string>
+    <string name="crash_contact_remove_yes">Remove</string>
+    <string name="bgloc_settings">App settings</string>
+    <string name="bgloc_already">Location is already allowed all the time.</string>
+    <string name="bgloc_row_sub">Location is only allowed while the app is open</string>
+</resources>

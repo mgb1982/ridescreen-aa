@@ -205,7 +205,7 @@ object CrashGuard {
             ""
         }
         val body = header + "\n=== LogBus snapshot ===\n" + snapshot
-        File(app.filesDir, CRASH_FILE).writeText(body.take(MAX_SESSION_BYTES * 2))
+        File(app.filesDir, CRASH_FILE).writeText(fitReport(body, MAX_SESSION_BYTES * 2))
         if (snapshot.isNotBlank()) {
             File(app.filesDir, SESSION_FILE).writeText(snapshot)
         }
@@ -227,6 +227,23 @@ object CrashGuard {
         } else {
             stripped.takeLast(MAX_SESSION_BYTES) + "\n"
         }
+    }
+
+    private const val SNAPSHOT_MARK = "\n=== LogBus snapshot ===\n"
+    private const val CUT_NOTE = "[... earlier log lines cut to fit ...]\n"
+
+    /**
+     * Fits [text] in [limit] characters. A crash report (header + stack, then the log snapshot) keeps its header and
+     * stack and the LAST part of the log, which is what happened just before the crash; anything else keeps its start.
+     */
+    internal fun fitReport(text: String, limit: Int): String {
+        if (text.length <= limit) return text
+        val mark = text.indexOf(SNAPSHOT_MARK)
+        if (mark < 0) return text.take(limit)
+        val head = text.substring(0, mark + SNAPSHOT_MARK.length).take(limit / 2)
+        val room = limit - head.length - CUT_NOTE.length
+        if (room <= 0) return text.take(limit)
+        return head + CUT_NOTE + text.takeLast(room)
     }
 
     internal fun stripRestoreBlocks(text: String): String {

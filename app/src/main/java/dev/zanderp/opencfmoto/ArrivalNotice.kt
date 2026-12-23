@@ -3,6 +3,12 @@
 package dev.zanderp.opencfmoto
 
 import android.app.Activity
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
+import android.os.Handler
+import android.os.Looper
+import androidx.core.content.ContextCompat
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -25,6 +31,9 @@ import kotlin.math.sqrt
 object ArrivalNotice {
     private const val PREFS = "arrival_notice"
     private const val REPEAT_MS = 30 * 60_000L
+    private const val ATTEMPT_MS = 3 * 60_000L
+    private val attempts = java.util.concurrent.ConcurrentHashMap<Int, Long>()
+    private var serial = 0
     private const val NEAR_M = 300.0
     private const val FALLBACK_KMH = 25.0
     private const val ROAD_FACTOR = 1.3
@@ -59,15 +68,18 @@ object ArrivalNotice {
         val p = prefs(activity)
         val now = System.currentTimeMillis()
         if (now - p.getLong("sent$slot", 0L) < REPEAT_MS) { LogBus.log("[ARRIVE] already told ${c.name} recently"); return }
+        // One attempt at a time per place (the answer of the network can take a while).
+        if (now - (attempts[slot] ?: 0L) < ATTEMPT_MS) { LogBus.log("[ARRIVE] still sending to ${c.name}"); return }
+        attempts[slot] = now
         val query = SavedPlaces.query(activity, slot)
         val app = activity.applicationContext
         Thread {
             val here = RideExtras.lastLocation(app, 10 * 60_000L)
-            if (here == null) { LogBus.log("[ARRIVE] no location, not sending"); return@Thread }
+            if (here == null) { LogBus.log("[ARRIVE] no location, not sending"); attempts.remove(slot); return@Thread }
             val dest = destination(app, slot, query, here.latitude, here.longitude)
-            if (dest == null) { LogBus.log("[ARRIVE] couldn't find \"$query\""); return@Thread }
+            if (dest == null) { LogBus.log("[ARRIVE] couldn't find \"$query\""); attempts.remove(slot); return@Thread }
             val straight = metres(here.latitude, here.longitude, dest.first, dest.second)
-            if (straight < NEAR_M) { LogBus.log("[ARRIVE] already there"); return@Thread }
+            if (straight < NEAR_M) { LogBus.log("[ARRIVE] already there"); attempts.remove(slot); return@Thread }
             val seconds = try {
                 OsrmRouter.route(here.latitude, here.longitude, dest.first, dest.second).durationSec
             } catch (e: Exception) {
@@ -77,30 +89,73 @@ object ArrivalNotice {
             val minutes = (seconds / 60.0).roundToInt().coerceAtLeast(1)
             val at = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(now + seconds.toLong() * 1000))
             val text = app.getString(if (slot == QuickDestinations.SLOT_HOME) R.string.arrive_sms_home else R.string.arrive_sms_work, at, minutes)
-            p.edit().putLong("sent$slot", now).apply()
-            activity.runOnUiThread { send(activity, c, text, at) }
+            // Marked as told only when the network confirms the SMS (see [sendSms]), not before sending.
+            activity.runOnUiThread { send(activity, c, text, at, slot) }
         }.start()
     }
 
-    private fun send(activity: Activity, c: Contact, text: String, at: String) {
+    private fun send(activity: Activity, c: Contact, text: String, at: String, slot: Int) {
         val who = c.name.ifBlank { c.number }
-        if (c.via == VIA_WHATSAPP && openWhatsApp(activity, c, text)) return
+        // WhatsApp only opens the chat with the text written: that is not "sent", so it is not marked.
+        if (c.via == VIA_WHATSAPP && openWhatsApp(activity, c, text)) { attempts.remove(slot); return }
         if (c.via == VIA_SMS && CrashDetector.canSms(activity)) {
-            try {
-                val sms: SmsManager = if (Build.VERSION.SDK_INT >= 31) activity.getSystemService(SmsManager::class.java)
-                    else @Suppress("DEPRECATION") SmsManager.getDefault()
-                sms.sendMultipartTextMessage(c.number, null, sms.divideMessage(text), null, null)
-                LogBus.log("[ARRIVE] SMS sent (arrival $at)")
-                Toast.makeText(activity, activity.getString(R.string.arrive_sent, who, at), Toast.LENGTH_LONG).show()
-                return
-            } catch (e: Exception) {
-                LogBus.log("[ARRIVE] SMS failed: $e — opening the SMS app")
-            }
+            if (sendSms(activity, c, text, at, slot, who)) return
         }
+        // The SMS app opening is not "sent" either (the rider may not tap Send): nothing is marked.
+        attempts.remove(slot)
         try {
             activity.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Uri.encode(c.number))).putExtra("sms_body", text))
         } catch (_: Exception) {
             Toast.makeText(activity, R.string.open_failed, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** Sends the SMS and waits for the network's answer on every part; marks "told" only when all left. False: couldn't even start. */
+    private fun sendSms(activity: Activity, c: Contact, text: String, at: String, slot: Int, who: String): Boolean {
+        val app = activity.applicationContext
+        val action = "${app.packageName}.ARRIVE_SMS.${serial++}"
+        val main = Handler(Looper.getMainLooper())
+        var receiver: BroadcastReceiver? = null
+        fun close() { receiver?.let { try { app.unregisterReceiver(it) } catch (_: Exception) {} }; receiver = null }
+        try {
+            val sms: SmsManager = if (Build.VERSION.SDK_INT >= 31) app.getSystemService(SmsManager::class.java)
+                else @Suppress("DEPRECATION") SmsManager.getDefault()
+            val parts = sms.divideMessage(text)
+            val tracker = ArrivalSmsTracker(parts.size)
+            receiver = object : BroadcastReceiver() {
+                override fun onReceive(ctx: Context, i: Intent) {
+                    when (tracker.onPart(resultCode == Activity.RESULT_OK)) {
+                        ArrivalSmsTracker.Result.SENT -> {
+                            close()
+                            prefs(app).edit().putLong("sent$slot", System.currentTimeMillis()).apply()
+                            attempts.remove(slot)
+                            LogBus.log("[ARRIVE] SMS confirmed by the network (arrival $at)")
+                            Toast.makeText(app, app.getString(R.string.arrive_sent, who, at), Toast.LENGTH_LONG).show()
+                        }
+                        ArrivalSmsTracker.Result.FAILED -> {
+                            close()
+                            attempts.remove(slot)   // retry at once
+                            LogBus.log("[ARRIVE] SMS did not leave (code $resultCode)")
+                            Toast.makeText(app, app.getString(R.string.arrive_failed, who), Toast.LENGTH_LONG).show()
+                        }
+                        null -> {}
+                    }
+                }
+            }
+            ContextCompat.registerReceiver(app, receiver!!, IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED)
+            val intents = ArrayList(parts.indices.map { p ->
+                PendingIntent.getBroadcast(app, slot * 100 + p, Intent(action).setPackage(app.packageName),
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            })
+            sms.sendMultipartTextMessage(c.number, null, parts, intents, null)
+            LogBus.log("[ARRIVE] SMS handed to the phone, waiting for the network")
+            // No answer at all after a while: stop listening; nothing was confirmed, so nothing is marked.
+            main.postDelayed({ if (receiver != null) { close(); attempts.remove(slot) } }, ATTEMPT_MS)
+            return true
+        } catch (e: Exception) {
+            close()
+            LogBus.log("[ARRIVE] SMS failed: $e — opening the SMS app")
+            return false
         }
     }
 
@@ -144,5 +199,20 @@ object ArrivalNotice {
         val x = Math.toRadians(lon2 - lon1) * cos(Math.toRadians((lat1 + lat2) / 2))
         val y = Math.toRadians(lat2 - lat1)
         return sqrt(x * x + y * y) * 6_371_000.0
+    }
+}
+
+/** Follows the answers of the network for the parts of one SMS: all left → SENT, the first one that did not → FAILED. */
+internal class ArrivalSmsTracker(private val parts: Int) {
+    enum class Result { SENT, FAILED }
+    private var ok = 0
+    private var finished = false
+
+    /** The network's answer for one part; null while the others are pending (or after the result was given). */
+    fun onPart(left: Boolean): Result? {
+        if (finished) return null
+        if (!left) { finished = true; return Result.FAILED }
+        if (++ok >= parts) { finished = true; return Result.SENT }
+        return null
     }
 }

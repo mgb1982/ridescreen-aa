@@ -32,22 +32,32 @@ object DashPackStore {
 
     sealed class Result {
         class Ok(val installed: Installed, val replaced: Boolean) : Result()
-        class Failed(val reason: String) : Result()
+        /**
+         * [existing] set: from outside only, a design with this id is installed already and nothing was touched (not an error:
+         * ask, then import again with `replace = true`). Kept inside [Failed] so every `when` over a [Result] stays complete.
+         */
+        class Failed(val reason: String, val existing: Installed? = null) : Result()
     }
 
     fun dir(ctx: Context): File = File(ctx.applicationContext.filesDir, DIR)
 
     // ── import ──────────────────────────────────────────────────────────────────────────────
 
-    /** Copies [uri] to a temporary file (at most [DashPack.MAX_ZIP_BYTES]) and imports it. Call off the UI thread. */
-    fun import(ctx: Context, uri: Uri): Result {
+    /**
+     * Copies [uri] to a temporary file (at most [DashPack.MAX_ZIP_BYTES]) and imports it. Call off the UI thread.
+     * 3.2 · it comes from outside, so it never silently takes the place of an installed design: with [replace] false
+     * (the first try) that answers [Result.Failed.existing]; the caller asks and, on yes, calls again with [replace] true.
+     */
+    fun import(ctx: Context, uri: Uri, replace: Boolean = false): Result {
         val tmp = File(ctx.cacheDir, "dashpack-import-${System.nanoTime()}.zip")
         return try {
             val input = ctx.contentResolver.openInputStream(uri) ?: return Result.Failed("can't read the file")
             input.use { inp -> tmp.outputStream().use { out -> copyCapped(inp, out, DashPack.MAX_ZIP_BYTES) } }
-            importFile(ctx, tmp)
+            importFile(ctx, tmp, external = true, replace = replace)
         } catch (e: TooBig) {
             Result.Failed("the file is bigger than ${DashPack.MAX_ZIP_BYTES / (1024 * 1024)} MB")
+        } catch (e: OutOfMemoryError) {
+            Result.Failed("not enough memory to read the file")
         } catch (e: Exception) {
             Result.Failed(e.message ?: e.javaClass.simpleName)
         } finally {
@@ -55,13 +65,20 @@ object DashPackStore {
         }
     }
 
+    /**
+     * [external]: the file came from outside (a chat, the files app), not from the editor or the app's own assets:
+     * with [replace] false it doesn't replace an installed one, the group ride design included (a group can share its own).
+     */
     @Synchronized
-    fun importFile(ctx: Context, zipFile: File): Result {
+    fun importFile(ctx: Context, zipFile: File, external: Boolean = false, replace: Boolean = true): Result {
         val root = dir(ctx).apply { mkdirs() }
+        cleanLeftovers(root)
         val staging = File(root, ".staging-${System.nanoTime()}")
         try {
             val pack: DashPack.Pack
             ZipFile(zipFile).use { zip ->
+                // Counted before listing: a zip of hundreds of thousands of tiny entries must not become a list in memory.
+                if (DashPackBudget.tooManyListed(zip.size())) return Result.Failed("too many files inside")
                 val entries = zip.entries().toList().filterNot { ignorable(it.name) }
                 if (entries.size > DashPack.MAX_ENTRIES) return Result.Failed("too many files inside")
                 for (e in entries) {
@@ -89,6 +106,7 @@ object DashPackStore {
                     total += n
                     if (total > DashPack.MAX_UNZIPPED_BYTES) return Result.Failed("the pictures are too big in total")
                 }
+                val sizes = ArrayList<Pair<Int, Int>>()
                 for (name in pack.images) {
                     val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                     BitmapFactory.decodeFile(File(staging, name).path, o)
@@ -96,24 +114,45 @@ object DashPackStore {
                     if (o.outWidth > DashPack.MAX_IMAGE_SIDE || o.outHeight > DashPack.MAX_IMAGE_SIDE) {
                         return Result.Failed("$name is larger than ${DashPack.MAX_IMAGE_SIDE} px")
                     }
+                    sizes += o.outWidth to o.outHeight
                 }
+                // All the pictures decoded add up in memory (4 bytes a pixel): a small zip can still ask for gigabytes.
+                if (!DashPackBudget.withinBudget(sizes)) return Result.Failed("the pictures are too big in total")
             }
-            zipFile.copyTo(File(staging, ORIGINAL), overwrite = true)
             val target = File(root, pack.id)
+            if (external && !replace) get(ctx, pack.id)?.let { return Result.Failed("already installed", it) }
+            zipFile.copyTo(File(staging, ORIGINAL), overwrite = true)
             val replaced = target.exists()
-            if (replaced) target.deleteRecursively()
-            if (!staging.renameTo(target)) return Result.Failed("can't save the design")
+            // The new one goes in first and the old one is removed after: rename the old aside, the new into place,
+            // delete the old; if the new can't be put in place the old comes back.
+            val aside = File(root, ".old-${System.nanoTime()}")
+            if (replaced && !target.renameTo(aside)) return Result.Failed("can't save the design")
+            if (!staging.renameTo(target)) {
+                if (replaced) aside.renameTo(target)
+                return Result.Failed("can't save the design")
+            }
+            if (replaced) aside.deleteRecursively()
             target.setLastModified(System.currentTimeMillis())
             invalidate()
             LogBus.log("[DASHPACK] ${if (replaced) "updated" else "imported"} ${pack.id} v${pack.version} (${pack.images.size} pictures)")
             return Result.Ok(Installed(pack, target), replaced)
         } catch (e: TooBig) {
             return Result.Failed("a file inside is too big")
+        } catch (e: OutOfMemoryError) {
+            return Result.Failed("not enough memory to read the design")
         } catch (e: Exception) {
             return Result.Failed("not a valid design file (${e.javaClass.simpleName})")
         } finally {
             if (staging.exists()) staging.deleteRecursively()
         }
+    }
+
+    /** What a crash in the middle of an import or a replace left: folders starting with a dot, over a day old. */
+    private fun cleanLeftovers(root: File) {
+        val now = System.currentTimeMillis()
+        root.listFiles()?.filter { it.isDirectory && (it.name.startsWith(".staging-") || it.name.startsWith(".old-")) }
+            ?.filter { now - it.lastModified() > 24L * 60 * 60 * 1000 }
+            ?.forEach { it.deleteRecursively() }
     }
 
     /** macOS and Windows zip tools add these; they are skipped rather than refused. */
@@ -147,7 +186,7 @@ object DashPackStore {
     private fun invalidate() {
         cache = null
         // Dropped, not recycled: a preview thread may still be drawing with one.
-        synchronized(bitmaps) { bitmaps.clear() }
+        synchronized(bitmaps) { bitmaps.clear(); failedAt.clear() }
     }
 
     /** Every valid installed pack, by name. A folder whose dash.json no longer parses (older app) is skipped. */
@@ -175,12 +214,20 @@ object DashPackStore {
         LogBus.log("[DASHPACK] deleted $id")
     }
 
-    /** A copy of the original file under cache/share/ (served by the FileProvider), named after the pack. */
+    /**
+     * A copy of the original file under cache/share/ (served by the FileProvider), named after the pack. Up to 16 MB:
+     * call off the UI thread. Older copies of designs (more than an hour) are deleted; the one just made, never.
+     */
     fun shareCopy(ctx: Context, id: String): File? {
         val src = File(File(dir(ctx), id), ORIGINAL)
         if (!src.isFile) return null
-        val out = File(File(ctx.cacheDir, "share").apply { mkdirs() }, "$id.${DashPack.FILE_EXT}")
+        val share = File(ctx.cacheDir, "share").apply { mkdirs() }
+        val out = File(share, "$id.${DashPack.FILE_EXT}")
         src.copyTo(out, overwrite = true)
+        val now = System.currentTimeMillis()
+        share.listFiles()?.filter { it.isFile && it.name.endsWith(".${DashPack.FILE_EXT}") }?.forEach {
+            if (DashPackBudget.staleShare(it.lastModified(), now, it.name == out.name)) it.delete()
+        }
         return out
     }
 
@@ -189,26 +236,38 @@ object DashPackStore {
     private val bitmaps = HashMap<String, Bitmap?>()
 
     /** 2.6.1 · memory warning ([MemWatch]): let the decoded pictures go (decoded again when drawn). */
-    fun trimMemory() { synchronized(bitmaps) { bitmaps.clear() } }
+    fun trimMemory() { synchronized(bitmaps) { bitmaps.clear(); failedAt.clear() } }
 
     private val recent = ArrayList<String>()
+    /** Pictures that failed to decode, and when: tried again after [DashPackBudget.RETRY_MS], not remembered for ever. */
+    private val failedAt = HashMap<String, Long>()
 
     /** Decoded picture of an installed pack (kept while the pack is in use; null when it can't be read). */
     fun bitmap(inst: Installed, name: String): Bitmap? {
         val key = inst.stamp + "/" + name
         synchronized(bitmaps) {
-            if (bitmaps.containsKey(key)) return bitmaps[key]
+            bitmaps[key]?.let { return it }
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (!DashPackBudget.mayRetry(failedAt[key], now)) return null
             // The pack on the dash and the one being looked at in the list: drop the pictures of any other.
             if (recent.firstOrNull() != inst.stamp) { recent.remove(inst.stamp); recent.add(0, inst.stamp); while (recent.size > 2) recent.removeAt(2) }
             val other = bitmaps.keys.filter { k -> recent.none { k.startsWith("$it/") } }
             other.forEach { bitmaps.remove(it) }   // not recycled: another thread may still draw with it
-            val bmp = try {
-                BitmapFactory.decodeFile(inst.file(name).path, BitmapFactory.Options().apply {
-                    inPreferredConfig = Bitmap.Config.ARGB_8888
-                })
-            } catch (_: Throwable) { null }
-            bitmaps[key] = bmp
+            var bmp: Bitmap? = null
+            val lowMemory = try { bmp = decode(inst, name); false } catch (_: OutOfMemoryError) { true }
+            if (lowMemory) {
+                // Low memory: let the other pictures go and try once more before giving up for a while.
+                bitmaps.clear()
+                bmp = try { decode(inst, name) } catch (_: OutOfMemoryError) { null }
+            }
+            if (bmp != null) { bitmaps[key] = bmp; failedAt.remove(key) } else failedAt[key] = now
             return bmp
         }
     }
+
+    private fun decode(inst: Installed, name: String): Bitmap? = try {
+        BitmapFactory.decodeFile(inst.file(name).path, BitmapFactory.Options().apply {
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+        })
+    } catch (_: Exception) { null }
 }

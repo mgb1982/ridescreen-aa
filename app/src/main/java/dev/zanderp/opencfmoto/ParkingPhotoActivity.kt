@@ -60,6 +60,13 @@ class ParkingPhotoActivity : AppCompatActivity() {
             setPadding((20 * dp).toInt(), 0, (20 * dp).toInt(), (36 * dp).toInt())
         }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.START))
         setContentView(root)
+        // Edge-to-edge: ✕ below the status bar, the date above the navigation bar.
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val b = insets.getInsets(SafeInsets.BARS)
+            root.getChildAt(1).let { it.setPadding(it.paddingLeft, (40 * dp).toInt() + b.top, it.paddingRight, it.paddingBottom) }
+            root.getChildAt(2).let { it.setPadding(it.paddingLeft, it.paddingTop, it.paddingRight, (36 * dp).toInt() + b.bottom) }
+            insets
+        }
     }
 
     /** Downsample to roughly screen size (photos are ~3 MB / 12 MP) and apply the EXIF rotation. */

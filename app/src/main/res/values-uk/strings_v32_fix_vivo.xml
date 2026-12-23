@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Не заблоковано: двигун працює.</string>
+    <string name="live_notif_title">Ви ділитеся місцезнаходженням</string>
+    <string name="live_notif_text">Усі, хто має посилання, бачать, де ви</string>
+    <string name="live_notif_stop">Зупинити</string>
+</resources>

@@ -230,6 +230,7 @@
             android:exported="false" />
         <activity
             android:name=".ButtonMappingActivity"
+            android:windowSoftInputMode="adjustResize"
             android:exported="false" />
         <activity
             android:name=".HudViewActivity"
@@ -320,6 +321,11 @@
             android:name=".GroupRideService"
             android:exported="false"
             android:foregroundServiceType="location" />
+        <!-- Live share with the screen off and no bike connected. Started only with the app visible. -->
+        <service
+            android:name=".LiveShareService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
         <service
             android:name=".WearListenerService"
             android:exported="true">
@@ -339,7 +345,7 @@
         <service
             android:name=".ProjectionService"
             android:exported="false"
-            android:foregroundServiceType="mediaProjection" />
+            android:foregroundServiceType="mediaProjection|location" />
         <service
             android:name=".AndroidAutoService"
             android:exported="false"

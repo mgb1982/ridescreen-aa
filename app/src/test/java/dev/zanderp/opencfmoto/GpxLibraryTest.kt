@@ -48,4 +48,11 @@ class GpxLibraryTest {
         val back = GpxNav(r).stops.single().alongM
         assertEquals(GpxNav(t).totalM, along + back, 2.0)
     }
+
+    @Test fun anUnreadableIndexIsNotTakenAsAnEmptyList() {
+        assertEquals(null, GpxLibrary.parseOrNull(null))
+        assertEquals(null, GpxLibrary.parseOrNull("{broken"))
+        assertEquals(emptyList<GpxLibrary.Entry>(), GpxLibrary.parseOrNull("[]"))
+        assertEquals(emptyList<GpxLibrary.Entry>(), GpxLibrary.parse("{broken"))
+    }
 }

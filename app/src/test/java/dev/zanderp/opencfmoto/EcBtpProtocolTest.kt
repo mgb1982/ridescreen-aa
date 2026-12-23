@@ -40,11 +40,29 @@ class EcBtpProtocolTest {
     fun queryTime_zoneNameNotMillis() {
         val zone = TimeZone.getTimeZone("Europe/Rome")
         val parsed = EcBtpProtocol.parse(
-            EcBtpProtocol.queryTimeReply(Date(1_786_272_219_244L), zone, Locale.UK),
+            EcBtpProtocol.queryTimeReply(Date(1_786_272_219_244L), zone),
         )
         assertNotNull(parsed)
         assertEquals(EcBtpProtocol.CMD_QUERY_TIME, parsed!!.command)
         assertEquals("09.08.2026 12:43:39:CEST", String(parsed.payload, Charsets.UTF_8))
+    }
+
+    @Test
+    fun queryTime_sameResultInAnyPhoneLanguage() {
+        val zone = TimeZone.getTimeZone("Europe/Rome")
+        val saved = Locale.getDefault()
+        try {
+            for (tag in listOf("th-TH", "th-TH-u-nu-thai", "ar-SA", "ar-EG-u-nu-arab", "fa-IR", "hi-IN-u-nu-deva", "ja-JP-u-ca-japanese")) {
+                Locale.setDefault(Locale.forLanguageTag(tag))
+                val parsed = EcBtpProtocol.parse(
+                    EcBtpProtocol.queryTimeReply(Date(1_786_272_219_244L), zone),
+                )
+                assertNotNull(tag, parsed)
+                assertEquals(tag, "09.08.2026 12:43:39:CEST", String(parsed!!.payload, Charsets.UTF_8))
+            }
+        } finally {
+            Locale.setDefault(saved)
+        }
     }
 
     @Test

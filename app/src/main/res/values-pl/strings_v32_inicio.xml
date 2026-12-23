@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">przełączyć się między Android Auto a mapą RideScreen</string>
+    <string name="hn32_style_next">Następny styl</string>
+    <string name="hn32_style_prev">Poprzedni styl</string>
+    <string name="hn32_recording_cd">Nagrywanie tej jazdy. Dotknij, aby ją zobaczyć lub zatrzymać</string>
+</resources>

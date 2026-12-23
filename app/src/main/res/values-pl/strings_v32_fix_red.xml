@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Wiadomość do %1$s nie została wysłana. Dotknij miejsca ponownie, aby spróbować jeszcze raz.</string>
+    <string name="wear_update_busy">Aktualizacja zegarka już trwa.</string>
+    <string name="wear_update_wrong_app">Ten plik nie jest aplikacją na zegarek do tej aplikacji.</string>
+    <string name="wear_update_wrong_signature">Ta aplikacja na zegarek jest podpisana innym kluczem, więc nie została wysłana.</string>
+</resources>

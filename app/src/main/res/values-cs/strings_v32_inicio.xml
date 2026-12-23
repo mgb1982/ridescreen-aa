@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">přepnete mezi Android Auto a mapou RideScreen</string>
+    <string name="hn32_style_next">Další styl</string>
+    <string name="hn32_style_prev">Předchozí styl</string>
+    <string name="hn32_recording_cd">Nahrává se tato jízda. Klepnutím ji zobrazíte nebo zastavíte</string>
+</resources>

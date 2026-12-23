@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Mesajul către %1$s nu a fost trimis. Atinge din nou locul ca să reîncerci.</string>
+    <string name="wear_update_busy">O actualizare a ceasului este deja în curs.</string>
+    <string name="wear_update_wrong_app">Fișierul acela nu este aplicația ceasului pentru această aplicație.</string>
+    <string name="wear_update_wrong_signature">Această aplicație a ceasului este semnată cu altă cheie, deci nu a fost trimisă.</string>
+</resources>

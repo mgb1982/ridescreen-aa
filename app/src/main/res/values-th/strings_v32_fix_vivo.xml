@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">ไม่ได้ล็อก: เครื่องยนต์กำลังทำงาน</string>
+    <string name="live_notif_title">กำลังแชร์ตำแหน่งของคุณ</string>
+    <string name="live_notif_text">ใครมีลิงก์ก็เห็นได้ว่าคุณอยู่ที่ไหน</string>
+    <string name="live_notif_stop">หยุด</string>
+</resources>

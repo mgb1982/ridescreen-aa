@@ -37,6 +37,17 @@ import java.util.Locale
 class TripsListActivity : AppCompatActivity() {
     private val clipCounter = java.util.concurrent.Executors.newSingleThreadExecutor()
 
+    // 3.2: reading, deleting and loading rides happen here, never on the main thread; results are posted only while this screen is alive.
+    private val io = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "trips-io").apply { isDaemon = true } }
+    private var renderSeq = 0
+    /** Rides of the day on screen, as last read from disk (so a tap on merge selection redraws at once, with no disk and no flicker). */
+    private val dayCache = HashMap<String, Trip>()
+    private var shownDayMs = Long.MIN_VALUE
+    private var recordsText: String? = null
+    private val deleting = HashSet<String>()
+    private var merging = false
+    private fun alive() = !isFinishing && !isDestroyed
+
 
     private lateinit var container: LinearLayout
     private lateinit var empty: TextView
@@ -133,17 +144,46 @@ class TripsListActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         renderLoggingBanner()
-        // Summaries only (cheap index); full tracks are loaded just for the day on screen.
-        allTrips = TripStore.summaries(this)
-        // First open: if today has no rides, land on the most recent ride day.
-        if (!didInitialDayPick) {
-            didInitialDayPick = true
-            val today = startOfDay(System.currentTimeMillis())
-            if (allTrips.none { startOfDay(it.start) == today }) {
-                allTrips.firstOrNull()?.let { dayStartMs = startOfDay(it.start) }
+        // Summaries only (cheap index; the first time it may have to be rebuilt, so off the main thread);
+        // full tracks are loaded just for the day on screen.
+        reload {
+            // First open: if today has no rides, land on the most recent ride day.
+            if (!didInitialDayPick) {
+                didInitialDayPick = true
+                val today = startOfDay(System.currentTimeMillis())
+                if (allTrips.none { startOfDay(it.start) == today }) {
+                    allTrips.firstOrNull()?.let { dayStartMs = startOfDay(it.start) }
+                }
             }
+            renderDay()
         }
-        renderDay()
+    }
+
+    override fun onDestroy() {
+        io.shutdown() // lets a delete or save in flight finish
+        super.onDestroy()
+    }
+
+    /**
+     * Reads the ride index and the records line off the main thread, then runs [then] on it (only if the screen is
+     * still there). The list on screen stays as it is meanwhile: no blank flash.
+     */
+    private fun reload(then: () -> Unit) {
+        val app = applicationContext
+        try {
+            io.execute {
+                val sums = try { TripStore.summaries(app) } catch (e: Exception) { emptyList() } catch (_: OutOfMemoryError) { emptyList() }
+                val rec = try { recordsLine(sums) } catch (e: Exception) { null } catch (_: OutOfMemoryError) { null }
+                runOnUiThread {
+                    if (!alive()) return@runOnUiThread
+                    allTrips = sums
+                    recordsText = rec
+                    then()
+                }
+            }
+        } catch (_: java.util.concurrent.RejectedExecutionException) {
+            // Screen already closing.
+        }
     }
 
     private fun shiftDay(delta: Int) {
@@ -154,11 +194,11 @@ class TripsListActivity : AppCompatActivity() {
     }
 
     private fun renderDay() {
-        container.removeAllViews()
-        val dayEnd = dayStartMs + 24L * 60L * 60L * 1000L
-        val dayTrips = allTrips.filter { it.start in dayStartMs until dayEnd }
-            .sortedByDescending { it.start }
-            .map { TripStore.get(this, it.id) ?: it }
+        val seq = ++renderSeq
+        val day = dayStartMs
+        val dayEnd = day + 24L * 60L * 60L * 1000L
+        val summaries = allTrips.filter { it.start in day until dayEnd }.sortedByDescending { it.start }
+        // Cheap parts (labels, buttons) at once; the tracks of the day come from disk off the main thread.
         findViewById<MaterialButton>(R.id.trips_merge).apply {
             visibility = if (allTrips.size >= 2 || mergeSelectionMode) View.VISIBLE else View.GONE
             text = when {
@@ -167,11 +207,43 @@ class TripsListActivity : AppCompatActivity() {
                 else -> getString(R.string.trips_merge_cancel)
             }
         }
-
-        dayLabel.text = DAY_FMT.format(Date(dayStartMs))
+        dayLabel.text = DAY_FMT.format(Date(day))
         val today = startOfDay(System.currentTimeMillis())
-        todayBtn.visibility = if (dayStartMs == today) View.GONE else View.VISIBLE
+        todayBtn.visibility = if (day == today) View.GONE else View.VISIBLE
+        renderRecords()
 
+        val have = summaries.map { dayCache[it.id] }
+        if (have.all { it != null }) {
+            showDay(have.filterNotNull())
+            return
+        }
+        val app = applicationContext
+        val snapshot = HashMap(dayCache)
+        try {
+            io.execute {
+                val unread = HashSet<String>()
+                val loaded = summaries.map { s ->
+                    snapshot[s.id] ?: (try { TripStore.get(app, s.id) } catch (_: OutOfMemoryError) { null }) ?: s.also { unread += s.id }
+                }
+                runOnUiThread {
+                    // A newer render (another day, a delete) has been asked for meanwhile: this one is stale.
+                    if (!alive() || seq != renderSeq) return@runOnUiThread
+                    dayCache.clear()
+                    loaded.forEach { if (it.id !in unread) dayCache[it.id] = it }
+                    showDay(loaded)
+                }
+            }
+        } catch (_: java.util.concurrent.RejectedExecutionException) {
+            // Screen already closing.
+        }
+    }
+
+    /** Puts the cards of the day on screen, keeping the scroll position when it is the same day. */
+    private fun showDay(dayTrips: List<Trip>) {
+        val scroll = container.parent as? android.widget.ScrollView
+        val keepY = if (shownDayMs == dayStartMs) (scroll?.scrollY ?: 0) else 0
+        shownDayMs = dayStartMs
+        container.removeAllViews()
         if (dayTrips.isEmpty()) {
             empty.visibility = View.VISIBLE
             empty.text = if (allTrips.isEmpty()) {
@@ -191,9 +263,9 @@ class TripsListActivity : AppCompatActivity() {
                 km,
             )
             for (trip in dayTrips) container.addView(buildCard(trip))
-            TripNames.ensure(this, dayTrips) { runOnUiThread { if (!isFinishing) renderDay() } }
+            TripNames.ensure(this, dayTrips) { runOnUiThread { if (alive()) renderDay() } }
         }
-        renderRecords()
+        scroll?.post { scroll.scrollTo(0, keepY) }
     }
 
     private fun renderLoggingBanner() {
@@ -201,22 +273,29 @@ class TripsListActivity : AppCompatActivity() {
             if (AppSettings.logTrips(this)) View.GONE else View.VISIBLE
     }
 
-    /** 🏆 card at the top: longest ride, top speed, best day, longest streak. */
-    private fun renderRecords() {
-        val tv = findViewById<TextView?>(R.id.trips_records) ?: return
-        if (allTrips.isEmpty()) {
-            tv.visibility = View.GONE
-            return
-        }
-        val (got, total) = Trophies.unlockedCount(allTrips)
+    /** The 🏆 line (records and trophies), built off the main thread (it can read a ride's points); null when there are no rides. */
+    private fun recordsLine(trips: List<Trip>): String? {
+        if (trips.isEmpty()) return null
+        val (got, total) = Trophies.unlockedCount(trips)
         val trophies = getString(R.string.tr_card_line, got, total)
-        tv.text = if (allTrips.size < 2) trophies else {
-            val r = Records.compute(allTrips)
+        return if (trips.size < 2) trophies else {
+            val r = Records.compute(trips)
             getString(
                 R.string.records_line,
                 Records.km(r.longestKm), r.topKmh, Records.km(r.bestDayKm), r.bestStreak,
             ) + "\n" + trophies
         }
+    }
+
+    /** 🏆 card at the top: longest ride, top speed, best day, longest streak. */
+    private fun renderRecords() {
+        val tv = findViewById<TextView?>(R.id.trips_records) ?: return
+        val text = recordsText
+        if (allTrips.isEmpty() || text == null) {
+            tv.visibility = View.GONE
+            return
+        }
+        tv.text = text
         tv.setOnClickListener { TrophiesActivity.start(this) }
         tv.visibility = View.VISIBLE
     }
@@ -455,6 +534,8 @@ class TripsListActivity : AppCompatActivity() {
         if (uri == null) return@registerForActivityResult
         val app = applicationContext
         Thread({
+            var imported: Trip? = null
+            var sums: List<Trip>? = null
             val msg: String = try {
                 // A whole Google Timeline export can be hundreds of MB: reading it into one String ran
                 // the app out of memory (2.3: 5 crashes on 4 Nov with a 194 MB file). Refuse big files.
@@ -466,32 +547,46 @@ class TripsListActivity : AppCompatActivity() {
                 val text = contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) } ?: ""
                 val imp = TripGpx.fromXml(text)
                 when {
-                    imp == null -> getString(R.string.trips_import_empty)
-                    TripStore.get(app, imp.trip.id) != null -> getString(R.string.trips_import_exists)
+                    imp == null -> app.getString(R.string.trips_import_empty)
+                    TripStore.get(app, imp.trip.id) != null -> app.getString(R.string.trips_import_exists)
                     else -> {
                         val t = imp.trip
-                        TripStore.save(app, t)
-                        LogBus.log("[trip] imported ride from GPX: ${t.distanceText()} in ${t.durationText()} (${imp.pointCount} points)")
-                        try { TripNames.ensure(app, listOf(t)) } catch (_: Exception) {}
-                        try { Records.onTripSaved(app, t) } catch (_: Exception) {}
-                        try { Trophies.onTripSaved(app) } catch (_: Exception) {}
-                        try { Maintenance.onTripSaved(app, t) } catch (_: Exception) {}
-                        runOnUiThread {
-                            allTrips = TripStore.summaries(this)
-                            dayStartMs = startOfDay(t.start)
-                            renderDay()
+                        // 3.2: "imported" only when the file really was written (a full disk used to say it was done).
+                        if (!TripStore.save(app, t)) {
+                            LogBus.log("[trip] GPX import: the ride could not be saved")
+                            app.getString(R.string.trips_import_save_failed)
+                        } else {
+                            LogBus.log("[trip] imported ride from GPX: ${t.distanceText()} in ${t.durationText()} (${imp.pointCount} points)")
+                            try { TripNames.ensure(app, listOf(t)) } catch (_: Exception) {}
+                            try { Records.onTripSaved(app, t) } catch (_: Exception) {}
+                            try { Trophies.onTripSaved(app) } catch (_: Exception) {}
+                            // Maintenance only counts rides that are new riding (not older than the odometer reading or than a few days).
+                            try { Maintenance.onTripSaved(app, t) } catch (_: Exception) {}
+                            imported = t
+                            sums = try { TripStore.summaries(app) } catch (_: Exception) { null }
+                            app.getString(R.string.trips_import_done, t.distanceText(Fmt.imperial(app)))
                         }
-                        getString(R.string.trips_import_done, t.distanceText(Fmt.imperial(this)))
                     }
                 }
             } catch (e: Exception) {
                 LogBus.log("[trip] GPX import failed: $e")
-                getString(R.string.trips_import_failed, e.message ?: e.toString())
+                app.getString(R.string.trips_import_failed, e.message ?: e.toString())
             } catch (e: OutOfMemoryError) {
                 LogBus.log("[trip] GPX import ran out of memory")
-                getString(R.string.trips_import_failed, "> ${MAX_IMPORT_BYTES / 1_048_576} MB")
+                app.getString(R.string.trips_import_failed, "> ${MAX_IMPORT_BYTES / 1_048_576} MB")
             }
-            runOnUiThread { Toast.makeText(this, msg, Toast.LENGTH_LONG).show() }
+            runOnUiThread {
+                Toast.makeText(app, msg, Toast.LENGTH_LONG).show()
+                val t = imported
+                val s = sums
+                if (t != null && s != null && alive()) {
+                    allTrips = s
+                    dayCache.clear()
+                    dayStartMs = startOfDay(t.start)
+                    // The records line changes with a new ride.
+                    reload { renderDay() }
+                }
+            }
         }, "trip-import").start()
     }
 
@@ -500,9 +595,22 @@ class TripsListActivity : AppCompatActivity() {
             .setTitle(R.string.trips_delete_trip_title)
             .setMessage("${trip.dateText()} · ${trip.distanceText(Fmt.imperial(this))}")
             .setPositiveButton(R.string.trips_delete) { _, _ ->
-                TripStore.delete(this, trip.id)
-                allTrips = TripStore.summaries(this)
-                renderDay()
+                // A second tap (or a second dialog) for the same ride while the first delete runs does nothing.
+                if (!deleting.add(trip.id)) return@setPositiveButton
+                val app = applicationContext
+                try {
+                    io.execute {
+                        try { TripStore.delete(app, trip.id) } catch (e: Exception) { LogBus.log("[trip] delete failed: $e") }
+                        runOnUiThread {
+                            deleting.remove(trip.id)
+                            if (!alive()) return@runOnUiThread
+                            dayCache.clear()
+                            reload { renderDay() }
+                        }
+                    }
+                } catch (_: java.util.concurrent.RejectedExecutionException) {
+                    deleting.remove(trip.id)
+                }
             }
             .setNegativeButton(R.string.dash_cancel, null)
             .show()
@@ -520,14 +628,21 @@ class TripsListActivity : AppCompatActivity() {
             .create().also { dialog ->
                 dialog.setOnShowListener {
                     dialog.getButton(-1).setOnClickListener {
+                        if (merging) return@setOnClickListener   // double tap
+                        merging = true
+                        val app = applicationContext
                         Thread {
-                            val merged = TripStore.merge(applicationContext, chosen.map { it.id })
+                            val merged = try { TripStore.merge(app, chosen.map { it.id }) } catch (_: OutOfMemoryError) { null }
+                            val sums = try { TripStore.summaries(app) } catch (_: Exception) { null }
                             runOnUiThread {
+                                merging = false
+                                if (!alive()) return@runOnUiThread
                                 if (merged == null) Toast.makeText(this, R.string.trips_merge_failed, Toast.LENGTH_LONG).show()
                                 else {
                                     mergeSelectionMode = false
                                     selectedForMerge.clear()
-                                    allTrips = TripStore.summaries(this)
+                                    if (sums != null) allTrips = sums
+                                    dayCache.clear()
                                     dayStartMs = startOfDay(merged.start)
                                     renderDay()
                                     Toast.makeText(this, R.string.trips_merge_done, Toast.LENGTH_LONG).show()
@@ -546,9 +661,17 @@ class TripsListActivity : AppCompatActivity() {
             .setTitle(R.string.trips_merge_restore)
             .setMessage(R.string.trips_merge_restore_confirm)
             .setPositiveButton(R.string.trips_merge_restore) { _, _ ->
+                if (merging) return@setPositiveButton
+                merging = true
+                val app = applicationContext
                 Thread {
-                    TripStore.unmerge(applicationContext, trip.id)
-                    runOnUiThread { allTrips = TripStore.summaries(this); renderDay() }
+                    try { TripStore.unmerge(app, trip.id) } catch (e: Exception) { LogBus.log("[trip] unmerge failed: $e") }
+                    runOnUiThread {
+                        merging = false
+                        if (!alive()) return@runOnUiThread
+                        dayCache.clear()
+                        reload { renderDay() }
+                    }
                 }.start()
             }
             .setNegativeButton(R.string.dash_cancel, null)

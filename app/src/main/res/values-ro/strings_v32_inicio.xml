@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">comuta între Android Auto și harta RideScreen</string>
+    <string name="hn32_style_next">Stilul următor</string>
+    <string name="hn32_style_prev">Stilul anterior</string>
+    <string name="hn32_recording_cd">Se înregistrează acest tur. Atinge ca să-l vezi sau să-l oprești</string>
+</resources>

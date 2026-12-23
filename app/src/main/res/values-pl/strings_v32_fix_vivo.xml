@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Nie zablokowano: silnik pracuje.</string>
+    <string name="live_notif_title">Udostępnianie lokalizacji</string>
+    <string name="live_notif_text">Każdy, kto ma link, widzi, gdzie jesteś</string>
+    <string name="live_notif_stop">Zatrzymaj</string>
+</resources>

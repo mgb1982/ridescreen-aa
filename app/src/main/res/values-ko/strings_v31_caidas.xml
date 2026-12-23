@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="crash_dash_title">넘어졌나요? %1$d초 후 연락처에 알립니다</string>
-    <string name="crash_dash_cancel">취소하려면 휴대폰이나 시계에서 «괜찮아요»를 누르거나 오토바이의 아무 버튼이나 누르세요</string>
+    <string name="crash_dash_cancel">취소하려면 휴대폰이나 시계에서 «괜찮아요»를 누르거나 오토바이의 같은 버튼을 연속으로 3번 누르세요</string>
     <string name="crash_dash_test_tag">테스트</string>
     <string name="crash_warn_call">전화 권한 허용 (여기를 누르세요)</string>
 </resources>

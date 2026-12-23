@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">잠기지 않았습니다: 엔진이 켜져 있습니다.</string>
+    <string name="live_notif_title">위치 공유 중</string>
+    <string name="live_notif_text">링크가 있는 사람은 누구나 내 위치를 볼 수 있습니다</string>
+    <string name="live_notif_stop">중지</string>
+</resources>

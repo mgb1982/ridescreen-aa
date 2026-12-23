@@ -206,8 +206,14 @@ object AnonymousTelemetry {
             val kept = JSONArray()
             for (i in 0 until arr.length()) {
                 val item = arr.optJSONObject(i) ?: continue
-                val ok = postOne(ctx, url, uuid, item)
-                if (!ok) {
+                // Too old: not worth sending any more.
+                if (TelemetryQueueRules.isExpired(item.optLong("ts", 0L), System.currentTimeMillis())) continue
+                val outcome = postOne(ctx, url, uuid, item)
+                if (outcome == TelemetryQueueRules.Outcome.DROP) {
+                    // The server rejected this very item (413/400…): it can never succeed, and kept it would block the rest.
+                    continue
+                }
+                if (outcome == TelemetryQueueRules.Outcome.KEEP) {
                     kept.put(item)
                     for (j in i + 1 until arr.length()) {
                         arr.optJSONObject(j)?.let { kept.put(it) }
@@ -224,7 +230,7 @@ object AnonymousTelemetry {
         }
     }
 
-    private fun postOne(ctx: Context, url: String, uuid: String, item: JSONObject): Boolean {
+    private fun postOne(ctx: Context, url: String, uuid: String, item: JSONObject): TelemetryQueueRules.Outcome {
         return try {
             val body = JSONObject()
             body.put("uuid", uuid)
@@ -255,9 +261,9 @@ object AnonymousTelemetry {
             conn.outputStream.use { it.write(bytes) }
             val code = conn.responseCode
             conn.disconnect()
-            code in 200..299
+            TelemetryQueueRules.classify(code)
         } catch (_: Exception) {
-            false
+            TelemetryQueueRules.Outcome.KEEP
         }
     }
 
@@ -276,6 +282,7 @@ object AnonymousTelemetry {
         // crash reports and error titles unreadable (v2).
         s = s.replace(Regex("""\b(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{12,}\b""")) { "***" }
         s = s.replace(Regex("""\b[0-9A-Fa-f]{16,}\b""")) { "***" }
-        return s.take(MAX_PAYLOAD)
+        // A crash keeps its stack and the END of the log (what happened just before), not the beginning.
+        return CrashGuard.fitReport(s, MAX_PAYLOAD)
     }
 }

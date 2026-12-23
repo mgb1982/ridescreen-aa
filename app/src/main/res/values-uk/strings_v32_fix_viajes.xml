@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="week_line_main_u">%1$s за %2$d поїздок · %3$s в дорозі</string>
+    <string name="week_line_longest_u">Найдовша поїздка: %1$s</string>
+    <string name="trips_import_save_failed">Не вдалося зберегти поїздку (немає місця?).</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">“%1$s” is al geïnstalleerd. Vervangen door dit bestand?</string>
+    <string name="dash_pack_replace">Vervangen</string>
+    <string name="margins_too_big">Deze marges laten te weinig ruimte over op het dash. De laatste geldige zijn behouden.</string>
+</resources>

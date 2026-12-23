@@ -154,4 +154,61 @@ class PassLogicTest {
         val found = PassLogic.passes(listOf(pt(stelvio.lat - 0.003, stelvio.lon - 0.003), pt(stelvio.lat, stelvio.lon), pt(stelvio.lat + 0.003, stelvio.lon + 0.003)), idx)
         assertTrue(found.any { it.osmId == 4353043451L })
     }
+
+    // ---- Merged trips: no double counting ----
+
+    @Test fun mergedTripIsMatchedThroughItsOriginals_notItself() {
+        // A, B merged into M. Only M is on the list (the originals are archived). None matched yet.
+        val plan = PassLogic.scanPlan(listOf("M" to listOf("A", "B"), "C" to emptyList()), emptySet())
+        assertEquals(listOf("A", "B", "C"), plan.rides)
+        assertFalse("M" in plan.rides)
+        assertTrue("M" in plan.markScanned)
+    }
+
+    @Test fun mergeOfAlreadyMatchedOriginalsAddsNothing() {
+        val plan = PassLogic.scanPlan(listOf("M" to listOf("A", "B")), setOf("A", "B"))
+        assertTrue(plan.rides.isEmpty())
+        // M is only marked, so the pending counter reaches zero
+        assertEquals(listOf("M"), plan.markScanned)
+    }
+
+    @Test fun undoingAMergeAddsNothing() {
+        // After the undo A and B are on the list again and were matched before the merge.
+        val plan = PassLogic.scanPlan(listOf("A" to emptyList(), "B" to emptyList()), setOf("A", "B", "M"))
+        assertTrue(plan.rides.isEmpty())
+    }
+
+    @Test fun endToEnd_oneCrossingByAandB_countsTwice_notFour_afterMergeAndUndo() {
+        val m = HashMap<Long, PassStamp>()
+        val p = row(1, 42.0, 1.5)
+        // matched before the merge
+        PassLogic.stamp(m, p, "A", 100, "es"); PassLogic.stamp(m, p, "B", 200, "es")
+        // merge: the plan has nothing to match, so nothing is stamped for M
+        val plan = PassLogic.scanPlan(listOf("M" to listOf("A", "B")), setOf("A", "B"))
+        for (id in plan.rides) PassLogic.stamp(m, p, id, 300, "es")
+        assertEquals(2, m[1L]!!.count)
+        // undo: still nothing to match
+        assertTrue(PassLogic.scanPlan(listOf("A" to emptyList(), "B" to emptyList()), setOf("A", "B", "M")).rides.isEmpty())
+        assertEquals(2, m[1L]!!.count)
+    }
+
+    @Test fun oldDoubleCount_isRepairedOnlyWhenBothIdsAreOnTheStamp() {
+        val m = HashMap<Long, PassStamp>()
+        val p = row(1, 42.0, 1.5)
+        val q = row(2, 42.0, 1.6)
+        // old behaviour: A, B and the merged M all stamped pass 1 (count 3); pass 2 only through M (count 1)
+        PassLogic.stamp(m, p, "A", 100, "es"); PassLogic.stamp(m, p, "B", 200, "es"); PassLogic.stamp(m, p, "M", 300, "es")
+        PassLogic.stamp(m, q, "M", 300, "es")
+        assertEquals(1, PassLogic.dropMergedDuplicate(m, "M", listOf("A", "B")))
+        assertEquals(2, m[1L]!!.count)
+        assertEquals(listOf("A", "B"), m[1L]!!.tripIds)
+        assertEquals(1, m[2L]!!.count) // untouched: unsafe to guess
+        // idempotent
+        assertEquals(0, PassLogic.dropMergedDuplicate(m, "M", listOf("A", "B")))
+    }
+
+    @Test fun mergedMarkedByOldVersionButOriginalsNeverMatched_getsMatched() {
+        val plan = PassLogic.scanPlan(listOf("M" to listOf("A", "B")), setOf("M"))
+        assertEquals(listOf("A", "B"), plan.rides)
+    }
 }

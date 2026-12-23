@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="week_line_main_u">%1$s en %2$d trajets · %3$s en selle</string>
+    <string name="week_line_longest_u">Trajet le plus long : %1$s</string>
+    <string name="trips_import_save_failed">Le trajet n\'a pas pu être enregistré (stockage plein ?).</string>
+</resources>

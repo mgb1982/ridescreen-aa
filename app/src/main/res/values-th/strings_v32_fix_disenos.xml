@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">“%1$s” ติดตั้งอยู่แล้ว ต้องการแทนที่ด้วยไฟล์นี้ไหม</string>
+    <string name="dash_pack_replace">แทนที่</string>
+    <string name="margins_too_big">ระยะขอบเหล่านี้ทำให้เหลือพื้นที่บนหน้าปัดน้อยเกินไป จึงคงค่าที่ใช้ได้ล่าสุดไว้</string>
+</resources>

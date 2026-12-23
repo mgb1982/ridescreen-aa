@@ -136,6 +136,15 @@ data class PxcFrame(val cmd: Int, val payload: ByteArray) {
             else                       -> "?"
         }
 
+        const val HEADER_SIZE = 16
+
+        /**
+         * Largest total frame length (header + payload) accepted from a dash. Every PXC frame the app
+         * receives (MDNS_RESPOND_ACK, CLIENT_INFO, START_MIRROR, button events, JSON status) is a few
+         * hundred bytes at most; 1 MiB leaves a ~1000x margin while keeping a hostile header harmless.
+         */
+        const val MAX_FRAME_LEN = 1 shl 20
+
         /** Reads exactly len bytes or returns false (no data). */
         fun readFully(input: InputStream, buf: ByteArray, len: Int): Boolean {
             var read = 0
@@ -158,7 +167,13 @@ data class PxcFrame(val cmd: Int, val payload: ByteArray) {
             if ((cmd xor totalLen) != magic) {
                 throw IllegalStateException("bad magic: cmd=$cmd len=$totalLen magic=$magic")
             }
-            val payloadLen = (totalLen - 16).coerceAtLeast(0)
+            // The header is attacker-controlled (magic is just cmd xor len): without a cap a 16-byte
+            // frame with len=2e9 means ByteArray(2 GB) -> OutOfMemoryError. Throwing here ends only
+            // this connection, exactly like "bad magic".
+            if (totalLen < HEADER_SIZE || totalLen > MAX_FRAME_LEN) {
+                throw IllegalStateException("bad length: cmd=$cmd len=$totalLen (allowed $HEADER_SIZE..$MAX_FRAME_LEN)")
+            }
+            val payloadLen = totalLen - HEADER_SIZE
             val payload = ByteArray(payloadLen)
             if (payloadLen > 0 && !readFully(input, payload, payloadLen)) {
                 throw IllegalStateException("short payload, expected=$payloadLen")

@@ -37,6 +37,49 @@ class AaReceiver(
          */
         const val HEADUNIT_SERVER_PORT = 5277
 
+        /** Tries to open :5288 (the previous instance may still be closing / the port in TIME_WAIT). */
+        internal const val BIND_ATTEMPTS = 4
+        /** Short on purpose (0.6 s in all): start() runs on the main thread. */
+        internal const val BIND_WAIT_MS = 100L
+
+        /**
+         * Opens the listening socket, retrying a few times with short waits. Never loops forever:
+         * at most [attempts] tries and (attempts-1) waits. [onFail] gets (attempt, error) after each
+         * failed try (used to clear a stale network bind). Returns null if every try failed or the
+         * wait was interrupted.
+         */
+        internal fun bindWithRetry(
+            open: () -> ServerSocket,
+            attempts: Int = BIND_ATTEMPTS,
+            waitMs: Long = BIND_WAIT_MS,
+            sleep: (Long) -> Unit = { Thread.sleep(it) },
+            onFail: (Int, Exception) -> Unit = { _, _ -> },
+        ): ServerSocket? {
+            for (n in 1..attempts) {
+                try {
+                    return open()
+                } catch (e: Exception) {
+                    onFail(n, e)
+                    if (n == attempts) return null
+                    try { sleep(waitMs * n) } catch (_: InterruptedException) {
+                        Thread.currentThread().interrupt()
+                        return null
+                    }
+                }
+            }
+            return null
+        }
+
+        /** reuseAddress must be set BEFORE bind, or it does nothing (the old code set it after). */
+        internal fun openServerSocket(): ServerSocket =
+            ServerSocket().apply {
+                reuseAddress = true
+                try { bind(InetSocketAddress(PORT)) } catch (e: Exception) {
+                    try { close() } catch (_: Exception) {}
+                    throw e
+                }
+            }
+
         /** Let the three AaSelfMode pokes (~3.6 s of escalation) play out before dialling out. */
         private const val FIRST_DIAL_DELAY_MS = 4_000L
         private const val DIAL_INTERVAL_MS = 2_000L
@@ -108,38 +151,33 @@ class AaReceiver(
     }
 
     /** Ensure Conscrypt/AAP logging are wired before anything touches SSL. */
-    fun start() {
-        if (running) { log("[AA] already running"); return }
+    /** @return true if listening on :5288; false if the port could not be opened (receiver left stopped). */
+    fun start(): Boolean {
+        if (running) { log("[AA] already running"); return true }
         running = true
         AaLog.sink = log
         ConscryptInitializer.initialize()
 
         // Loopback listen must not ride a dead bike Network bind (ENONET after Wi‑Fi loss).
         BikeWifi.unbindIfNoBikeNetwork(context)
-        try {
-            serverSocket = ServerSocket(PORT).apply { reuseAddress = true }
-            log("[AA] WirelessServer listening on :$PORT")
-        } catch (e: Exception) {
+        val ss = bindWithRetry({ openServerSocket() }, onFail = { n, e ->
             val msg = e.message.orEmpty()
+            log("[AA] bind :$PORT failed (try $n/$BIND_ATTEMPTS) — $msg")
             if (msg.contains("ENONET", ignoreCase = true) ||
                 msg.contains("Network is unreachable", ignoreCase = true)
             ) {
-                log("[AA] bind :$PORT hit stale network ($msg) — clearing bind and retrying")
+                log("[AA] bind :$PORT hit stale network — clearing bind")
                 BikeWifi.unbindProcess(context = context)
-                try {
-                    serverSocket = ServerSocket(PORT).apply { reuseAddress = true }
-                    log("[AA] WirelessServer listening on :$PORT (after unbind)")
-                } catch (e2: Exception) {
-                    log("[AA] failed to bind :$PORT — ${e2.message}")
-                    running = false
-                    return
-                }
-            } else {
-                log("[AA] failed to bind :$PORT — $msg")
-                running = false
-                return
             }
+        })
+        if (ss == null) {
+            log("[AA] failed to bind :$PORT after $BIND_ATTEMPTS tries — receiver NOT started")
+            running = false
+            AaLog.sink = null
+            return false
         }
+        serverSocket = ss
+        log("[AA] WirelessServer listening on :$PORT")
 
         registerNsd()
 
@@ -150,6 +188,7 @@ class AaReceiver(
         dialThread = thread(name = "aa-dial-hu", isDaemon = true) {
             try { dialHeadunitServerLoop() } catch (_: InterruptedException) {}
         }
+        return true
     }
 
     /**
@@ -456,7 +495,19 @@ class AaReceiver(
             if (bound != null) try { cm?.bindProcessToNetwork(null) } catch (_: Exception) {}
             return Socket().apply { connect(InetSocketAddress("127.0.0.1", port), DIAL_TIMEOUT_MS) }
         } finally {
-            if (bound != null) try { cm?.bindProcessToNetwork(bound) } catch (_: Exception) {}
+            // The Network can be gone by now (the bike's Wi-Fi dropped during the connect): binding the process to a
+            // dead handle gives ENONET/EPERM on every later socket. Bind back only to a Network that is still alive,
+            // and let the bike link's own state ([BikeWifi.currentNetwork]) decide which one that is.
+            if (bound != null) try {
+                val live = dev.zanderp.opencfmoto.BikeWifi.currentNetwork
+                val target = when {
+                    live != null -> live   // the bike link as BikeWifi knows it now (may be a newer one)
+                    cm?.getNetworkCapabilities(bound) != null -> bound   // not the bike's: still alive, same as before
+                    else -> null
+                }
+                if (target != null) cm?.bindProcessToNetwork(target)
+                else log("[AA] loopback connect: the bound network is gone — leaving the process unbound")
+            } catch (_: Exception) {}
         }
     }
 

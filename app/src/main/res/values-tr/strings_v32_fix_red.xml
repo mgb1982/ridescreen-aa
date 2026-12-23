@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 %1$s kişisine mesaj gitmedi. Yeniden denemek için yere tekrar dokun.</string>
+    <string name="wear_update_busy">Saat güncellemesi zaten sürüyor.</string>
+    <string name="wear_update_wrong_app">Bu dosya bu uygulamanın saat uygulaması değil.</string>
+    <string name="wear_update_wrong_signature">Bu saat uygulaması farklı bir anahtarla imzalanmış, bu yüzden gönderilmedi.</string>
+</resources>

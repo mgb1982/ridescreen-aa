@@ -5,6 +5,7 @@
     <cache-path name="map-backup" path="map-backup/" />
     <cache-path name="trip-export" path="trip-export/" />
     <cache-path name="share" path="share/" />
-    <files-path name="crash" path="." />
+    <!-- Only the parking photo (RideExtras.photoUri); trips, crash report, packs and backups stay private. -->
+    <files-path name="parking" path="parking/" />
     <external-files-path name="video" path="video/" />
 </paths>

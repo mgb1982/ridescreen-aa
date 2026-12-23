@@ -21,6 +21,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
  * Home ▸ dashboard card ▸ "Style": a bottom sheet with a large preview of the current style, the list of
@@ -51,14 +52,22 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         }
     }
 
-    private fun importPack(uri: Uri) {
+    private fun importPack(uri: Uri, replace: Boolean = false) {
         val app = requireContext().applicationContext
         Thread({
-            val result = DashPackStore.import(app, uri)
+            val result = DashPackStore.import(app, uri, replace)
             if (result is DashPackStore.Result.Ok) DashPackUi.useIfAvailable(app, result.installed)
             DashboardMode.packsChanged()
             activity?.runOnUiThread {
                 if (!isAdded) return@runOnUiThread
+                if (result is DashPackStore.Result.Failed && result.existing != null) {
+                    MaterialAlertDialogBuilder(requireContext())
+                        .setMessage(DashPackUi.resultText(requireContext(), result))
+                        .setPositiveButton(R.string.dash_pack_replace) { _, _ -> importPack(uri, replace = true) }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                    return@runOnUiThread
+                }
                 Toast.makeText(app, DashPackUi.resultText(app, result), Toast.LENGTH_LONG).show()
                 rootView?.let { render(it) }
             }
@@ -114,41 +123,11 @@ class DashStyleSheet : BottomSheetDialogFragment() {
 
     private fun designName(design: DashboardMode.Design): String = getString(designLabelRes(design))
 
-    // ── swipe through the designs (like the iPhone app): imported ones that can be used today, then the built-in ones
-
-    private sealed class Choice {
-        data class Builtin(val design: DashboardMode.Design) : Choice()
-        data class Imported(val inst: DashPackStore.Installed) : Choice()
-    }
-
-    private fun choices(ctx: Context): List<Choice> =
-        DashPackStore.list(ctx).filter { DashPackUi.availableToday(it) }.map { Choice.Imported(it) } +
-            DashboardMode.Design.entries.map { Choice.Builtin(it) }
-
-    private fun currentIndex(ctx: Context, list: List<Choice>): Int {
-        val active = DashboardMode.activePack(ctx)
-        val design = DashboardMode.design(ctx)
-        return list.indexOfFirst {
-            if (active != null) it is Choice.Imported && it.inst.pack.id == active.pack.id
-            else it is Choice.Builtin && it.design == design
-        }.coerceAtLeast(0)
-    }
-
-    private fun choiceName(ctx: Context, c: Choice): String = when (c) {
-        is Choice.Builtin -> designName(c.design)
-        is Choice.Imported -> DashPackUi.name(ctx, c.inst)
-    }
+    // ── swipe through the designs (like the iPhone app): order and choice in [DashStyleChoices], shared with the preview on Home
 
     /** Like the iPhone app: the next (or previous) design is saved at once and the pinned preview redrawn. */
     private fun step(root: View, delta: Int) {
-        val ctx = requireContext()
-        val list = choices(ctx)
-        if (list.size < 2) return
-        when (val target = list[DashStyleRows.wrap(currentIndex(ctx, list) + delta, list.size)]) {
-            is Choice.Builtin -> DashboardMode.setDesign(ctx, target.design)
-            is Choice.Imported -> DashboardMode.setPack(ctx, target.inst.pack.id)
-        }
-        render(root)
+        if (DashStyleChoices.step(requireContext(), delta)) render(root)
     }
 
     @android.annotation.SuppressLint("ClickableViewAccessibility")
@@ -186,9 +165,9 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         fun dp(n: Int) = (n * density).toInt()
 
         run {
-            val list = choices(ctx)
-            val i = currentIndex(ctx, list)
-            root.findViewById<TextView>(R.id.style_sheet_caption).text = choiceName(ctx, list[i])
+            val list = DashStyleChoices.list(ctx)
+            val i = DashStyleChoices.currentIndex(ctx, list)
+            root.findViewById<TextView>(R.id.style_sheet_caption).text = DashStyleChoices.name(ctx, list[i])
         }
         // Style list (no built-in row is ticked while an imported design is in use)
         val active = DashboardMode.activePack(ctx)
@@ -402,7 +381,10 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         }
     }
 
-    /** Big preview, drawn off the UI thread; a newer key makes an older result be dropped. */
+    private class PreviewJob(val design: DashboardMode.Design, val w: Int, val h: Int, val sample: DashboardMode.Sample)
+    private val previews = NewestJob<PreviewJob>()
+
+    /** Big preview, drawn off the UI thread, one at a time: only the last one asked for is drawn and shown. */
     private fun drawPreview(ctx: Context) {
         val design = DashboardMode.design(ctx)
         val (pw, ph) = DashboardMode.previewSize(ctx)
@@ -413,11 +395,15 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         if (key == previewKey) return
         previewKey = key
         val app = ctx.applicationContext
+        if (!previews.offer(PreviewJob(design, pw, ph, DashboardMode.Sample(sampleSpeed, sampleRpm, sampleCoolant, sampleVolt)))) return
         Thread({
-            val sample = DashboardMode.Sample(sampleSpeed, sampleRpm, sampleCoolant, sampleVolt)
-            val bmp = try { DashboardMode.preview(app, design, pw, ph, sample) } catch (_: Exception) { null }
-            activity?.runOnUiThread {
-                if (bmp != null && isAdded && previewKey == key) previewView.setImageBitmap(bmp)
+            while (true) {
+                val job = previews.take() ?: break
+                val bmp = try { DashboardMode.preview(app, job.value.design, job.value.w, job.value.h, job.value.sample) } catch (_: Throwable) { null }
+                activity?.runOnUiThread {
+                    if (!isAdded || !previews.isLatest(job)) return@runOnUiThread
+                    if (bmp != null) previewView.setImageBitmap(bmp) else previewKey = ""   // not drawn: the next change tries again
+                }
             }
         }, "dash-style-preview").start()
     }

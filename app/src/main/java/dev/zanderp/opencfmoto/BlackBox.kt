@@ -9,14 +9,19 @@ import android.os.Looper
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import kotlin.math.max
+import java.io.FileOutputStream
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.util.concurrent.Executors
 
 /**
  * v2.3 · 🎥 Black box. While the crash detector is armed it keeps the last [WINDOW_MS] of motion in
  * memory: acceleration (peak per 100 ms), lean/tilt against the riding attitude, and GPS (speed,
  * heading, position, ~1 Hz). Nothing is written while riding normally. When the detector sees an
  * impact, the 60 s before it plus [AFTER_MS] after it are saved to a small JSON file, tagged with what
- * the detector concluded (alarm / upright at a light / rider moving again). [summary] turns it into the
+ * the detector concluded (alarm / upright at a light / no conclusion). The file is there from the first moment (3.2)
+ * and is written again as more is known: if the phone dies after the blow, what was saved until then stays as the event.
+ * A bump the rider rides on from takes it away again. [summary] turns it into the
  * figures an insurer or an accident report asks for. Only on the phone; shared only by the rider.
  */
 object BlackBox {
@@ -24,6 +29,10 @@ object BlackBox {
     const val AFTER_MS = 30_000L
     private const val WINDOW_MS = BEFORE_MS + 5_000L
     private const val KEEP_FILES = 10
+    /** Second save: past the few seconds in which a bump is recognised and dropped. */
+    private const val MIDWAY_MS = 8_000L
+    /** The detector may still decide at the 30 s; its word goes in the file. */
+    private const val SETTLE_MS = 2_000L
 
     data class Accel(val t: Long, val g: Float, val tilt: Float?)
     data class Fix(val t: Long, val lat: Double, val lon: Double, val kmh: Float?, val bearing: Float?, val acc: Float?)
@@ -33,23 +42,25 @@ object BlackBox {
     private var bucketStart = 0L
     private var bucketPeak = 0f
     private var bucketTilt: Float? = null
+    private var app: Context? = null
     private var lastFixTime = 0L
 
     /** Set while an impact is being recorded (wall-clock ms of the impact). */
     @Volatile private var impactWall = 0L
     @Volatile private var impactOutcome = "watching"
     private val main = Handler(Looper.getMainLooper())
+    /** One thread, so the files change in the order things happened. */
+    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "blackbox").apply { isDaemon = true } }
 
-    /** Called by [CrashDetector] for every accelerometer sample (wall-clock time). */
+    /** Called by [CrashDetector] for every accelerometer sample (wall-clock time), with its own last position. */
     @Synchronized
-    fun onAccel(nowWall: Long, g: Float, tilt: Float?) {
+    fun onAccel(nowWall: Long, g: Float, tilt: Float?, loc: Location?) {
         if (bucketStart == 0L) bucketStart = nowWall
         if (g > bucketPeak) { bucketPeak = g; bucketTilt = tilt }
         if (nowWall - bucketStart >= 100) {
             accel.addLast(Accel(bucketStart, bucketPeak, bucketTilt ?: tilt))
             bucketStart = nowWall; bucketPeak = 0f; bucketTilt = null
         }
-        val loc: Location? = TripRecorder.lastSeen
         if (loc != null && loc.time != lastFixTime) {
             lastFixTime = loc.time
             fixes.addLast(Fix(loc.time, loc.latitude, loc.longitude,
@@ -66,19 +77,20 @@ object BlackBox {
 
     @Synchronized
     fun reset() {
+        finish()   // an event still being recorded is kept with what there is
         accel.clear(); fixes.clear(); bucketStart = 0L; bucketPeak = 0f; lastFixTime = 0L
-        if (impactWall != 0L) main.removeCallbacksAndMessages(null)
-        impactWall = 0L
     }
 
-    /** The detector saw an impact: record [AFTER_MS] more, then save. */
+    /** The detector saw an impact: save what there is, record [AFTER_MS] more, then save it whole. */
     fun onImpact(ctx: Context, g: Float, kmh: Float?) {
         if (impactWall != 0L) return
         impactWall = System.currentTimeMillis()
         impactOutcome = "watching"
         LogBus.log("[BLACKBOX] impact ${"%.1f".format(g)} g at ${kmh?.toInt() ?: "?"} km/h — recording")
-        val app = ctx.applicationContext
-        main.postDelayed({ save(app) }, AFTER_MS)
+        app = ctx.applicationContext
+        save()
+        main.postDelayed({ save() }, MIDWAY_MS)
+        main.postDelayed({ finish() }, AFTER_MS + SETTLE_MS)
     }
 
     /**
@@ -90,7 +102,7 @@ object BlackBox {
         if (!have) { LogBus.log("[BLACKBOX] simulation: nothing to record (the detector isn't running)"); return }
         if (impactWall != 0L) return   // a real impact is already being recorded
         onImpact(ctx, 0f, null)
-        impactOutcome = "test"
+        onOutcome("test")
     }
 
     /**
@@ -98,53 +110,54 @@ object BlackBox {
      * real events out of the few files kept (ride of 14 Dec 2026: seven in eighteen minutes).
      */
     fun discard() {
-        if (impactWall == 0L) return
+        val at = impactWall
+        // Already with a conclusion: what is being recorded is an earlier event, not this bump.
+        if (at == 0L || impactOutcome != "watching") return
         main.removeCallbacksAndMessages(null)
         impactWall = 0L
+        app?.let { dir(it) }?.let { d -> io.execute { BlackBoxFiles.remove(d, at) } }
         LogBus.log("[BLACKBOX] a bump, the rider rode on — not kept")
     }
 
     /** What the detector concluded: "alarm", "upright", "moving", "test". Saved with the event. */
     fun onOutcome(outcome: String) {
-        if (impactWall != 0L) impactOutcome = outcome
+        if (impactWall == 0L) return
+        impactOutcome = outcome
+        save()
     }
 
-    private fun save(ctx: Context) {
+    /** Writes what is known of the current event, over what was there. */
+    private fun save(last: Boolean = false) {
         val at = impactWall
+        val dir = app?.let { dir(it) } ?: return
         if (at == 0L) return
-        val json = synchronized(this) {
-            val from = at - BEFORE_MS
-            val to = at + AFTER_MS
-            JSONObject().apply {
-                put("v", 1)
-                put("impact", at)
-                put("outcome", impactOutcome)
-                put("accel", JSONArray().apply {
-                    accel.filter { it.t in from..to }.forEach { a ->
-                        put(JSONArray().put(a.t - at).put(round2(a.g)).put(a.tilt?.let { round1(it) } ?: JSONObject.NULL))
-                    }
-                })
-                put("gps", JSONArray().apply {
-                    fixes.filter { it.t in from..to }.forEach { f ->
-                        put(JSONArray().put(f.t - at).put(f.lat).put(f.lon)
-                            .put(f.kmh?.let { round1(it) } ?: JSONObject.NULL)
-                            .put(f.bearing?.let { round1(it) } ?: JSONObject.NULL)
-                            .put(f.acc?.let { round1(it) } ?: JSONObject.NULL))
-                    }
-                })
+        val outcome = impactOutcome
+        val motion: List<Accel>
+        val track: List<Fix>
+        synchronized(this) {
+            // The peak of the blow itself is still in the open tenth of a second.
+            motion = if (bucketPeak > 0f) accel + Accel(bucketStart, bucketPeak, bucketTilt) else accel.toList()
+            track = fixes.toList()
+        }
+        io.execute {
+            try {
+                BlackBoxFiles.write(dir, at, outcome, BlackBoxFiles.json(at, outcome, motion, track))
+                if (last) {
+                    BlackBoxPrune.toDelete(dir.list()?.toList().orEmpty(), KEEP_FILES).forEach { File(dir, it).delete() }
+                    LogBus.log("[BLACKBOX] saved event ($outcome)")
+                }
+            } catch (e: Exception) {
+                LogBus.log("[BLACKBOX] save failed: $e")
             }
         }
-        val impactOutcomeAtSave = impactOutcome
+    }
+
+    /** The recording is over: last save, and room for the next one. */
+    private fun finish() {
+        if (impactWall == 0L) return
+        main.removeCallbacksAndMessages(null)
+        save(last = true)
         impactWall = 0L
-        try {
-            val dir = dir(ctx).apply { mkdirs() }
-            File(dir, BlackBoxPrune.fileName(at, impactOutcomeAtSave)).writeText(json.toString())
-            val names = dir.listFiles()?.map { it.name }.orEmpty()
-            BlackBoxPrune.toDelete(names, KEEP_FILES).forEach { File(dir, it).delete() }
-            LogBus.log("[BLACKBOX] saved event ($impactOutcomeAtSave)")
-        } catch (e: Exception) {
-            LogBus.log("[BLACKBOX] save failed: $e")
-        }
     }
 
     fun dir(ctx: Context) = File(ctx.filesDir, "blackbox")
@@ -216,8 +229,45 @@ object BlackBox {
         s.gps.forEach { f -> append("<trkpt lat=\"${f.lat}\" lon=\"${f.lon}\"><time>${iso.format(java.util.Date(s.impact + f.t))}</time></trkpt>\n") }
         append("</trkseg></trk>\n</gpx>\n")
     }
+}
+
+/** The black box's files (no Android in here, so it is unit tested). */
+internal object BlackBoxFiles {
+    fun json(at: Long, outcome: String, accel: List<BlackBox.Accel>, fixes: List<BlackBox.Fix>): String {
+        val span = (at - BlackBox.BEFORE_MS)..(at + BlackBox.AFTER_MS)
+        return JSONObject().apply {
+            put("v", 1)
+            put("impact", at)
+            put("outcome", outcome)
+            put("accel", JSONArray().apply {
+                accel.filter { it.t in span }.forEach { a ->
+                    put(JSONArray().put(a.t - at).put(round2(a.g)).put(a.tilt?.let { round1(it) } ?: JSONObject.NULL))
+                }
+            })
+            put("gps", JSONArray().apply {
+                fixes.filter { it.t in span }.forEach { f ->
+                    put(JSONArray().put(f.t - at).put(f.lat).put(f.lon)
+                        .put(f.kmh?.let { round1(it) } ?: JSONObject.NULL)
+                        .put(f.bearing?.let { round1(it) } ?: JSONObject.NULL)
+                        .put(f.acc?.let { round1(it) } ?: JSONObject.NULL))
+                }
+            })
+        }.toString()
+    }
+
+    /** Whole or not at all: cut half way, the version from before stays. ".tmp" is not listed as an event. */
+    fun write(dir: File, at: Long, outcome: String, text: String) {
+        dir.mkdirs()
+        val f = File(dir, BlackBoxPrune.fileName(at, outcome))
+        val tmp = File(f.path + ".tmp")
+        FileOutputStream(tmp).use { o -> o.write(text.toByteArray(Charsets.UTF_8)); o.fd.sync() }
+        Files.move(tmp.toPath(), f.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+    }
+
+    fun remove(dir: File, at: Long) {
+        dir.listFiles { f -> f.name.startsWith("bb_$at.") }?.forEach { it.delete() }
+    }
 
     private fun round1(f: Float) = Math.round(f * 10) / 10.0
     private fun round2(f: Float) = Math.round(f * 100) / 100.0
-    @Suppress("unused") private fun maxOf0(a: Float, b: Float) = max(a, b)
 }

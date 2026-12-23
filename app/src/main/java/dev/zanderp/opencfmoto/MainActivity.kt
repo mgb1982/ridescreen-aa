@@ -320,11 +320,9 @@ class MainActivity : AppCompatActivity() {
             PackageManager.PERMISSION_GRANTED
         if (needNearby) {
             ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_need_nearby))
-            val asked = getSharedPreferences(PREFS_PERMS, MODE_PRIVATE).getBoolean(KEY_BT_ASKED, false)
-            val canAsk = !asked || ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.BLUETOOTH_CONNECT)
-            if (canAsk) {
+            val asked = getSharedPreferences(PREFS_PERMS, MODE_PRIVATE).getBoolean(KEY_BT_SYSTEM_ASKED, false)
+            if (NearbyAsk.canAskSystem(asked, ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.BLUETOOTH_CONNECT))) {
                 // The system dialog alone; Connect carries on by itself once it's granted.
-                getSharedPreferences(PREFS_PERMS, MODE_PRIVATE).edit().putBoolean(KEY_BT_ASKED, true).apply()
                 log("→ Nearby devices needed for Android Auto — asking")
                 ActivityCompat.requestPermissions(
                     this,
@@ -607,12 +605,20 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
+        // Only an answer counts as "asked": an empty one is a request Android dropped (another dialog was up).
+        if ((requestCode == REQ_NEARBY_UPFRONT || requestCode == REQ_BT_FOR_AA) && grantResults.isNotEmpty()) {
+            getSharedPreferences(PREFS_PERMS, MODE_PRIVATE).edit().putBoolean(KEY_BT_SYSTEM_ASKED, true).apply()
+        }
         if (requestCode == REQ_NEARBY_UPFRONT) {
             log("→ Nearby devices up front: ${if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) "granted" else "not granted (asked again at Connect)"}")
             return
         }
         if (requestCode != REQ_BT_FOR_AA) return
-        if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+        if (grantResults.isEmpty()) {
+            log("→ Nearby devices: the question was interrupted — it is asked again at the next Connect")
+            return
+        }
+        if (grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
             resumePendingAaConnect("Nearby devices granted")
         } else if (!ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.BLUETOOTH_CONNECT)) {
             showNearbyBtForAaDialog(needNearby = true)
@@ -631,8 +637,13 @@ class MainActivity : AppCompatActivity() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) ==
             PackageManager.PERMISSION_GRANTED) return false
         val prefs = getSharedPreferences(PREFS_PERMS, MODE_PRIVATE)
-        if (prefs.getBoolean(KEY_BT_ASKED, false) || isFinishing || isDestroyed) return false
-        prefs.edit().putBoolean(KEY_BT_ASKED, true).apply()
+        if (isFinishing || isDestroyed || !NearbyAsk.shouldExplain(
+                explained = prefs.getBoolean(KEY_BT_EXPLAINED, false),
+                legacy = prefs.getBoolean(KEY_BT_ASKED, false),
+                systemAsked = prefs.getBoolean(KEY_BT_SYSTEM_ASKED, false),
+            )) return false
+        // Explained, not asked: with "Later" Connect still has Android's own dialog to show.
+        prefs.edit().putBoolean(KEY_BT_EXPLAINED, true).apply()
         log("→ asking for Nearby devices up front (needed to reach the dash)")
         val perms = mutableListOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) perms += Manifest.permission.NEARBY_WIFI_DEVICES
@@ -765,16 +776,8 @@ class MainActivity : AppCompatActivity() {
                         log("screen-capture armed (FGS up after ${tries * 100}ms) — pick Entire screen or a single app (Android 14+)")
                         androidx.appcompat.app.AlertDialog.Builder(this@MainActivity)
                             .setTitle(R.string.main_mirror_ready_title)
-                            .setMessage(
-                                "Entire screen — best for riding. " +
-                                    "Uses Setup ▸ Screen fit and Setup ▸ Mirror orientation " +
-                                    "(Match dash rotates the phone so the TFT fills).\n\n" +
-                                    "Single app — that app must stay on screen; Android sends no frames " +
-                                    "in the background. Prefer GPX / Tracks or Android Auto for pocket use.\n\n" +
-                                    "Bike touch does not drive mirrored apps. Continue connects and " +
-                                    "sends RideScreen AA to the background.",
-                            )
-                            .setPositiveButton("Continue") { _, _ -> startMirrorLink() }
+                            .setMessage(R.string.main_mirror_ready_body)
+                            .setPositiveButton(R.string.map_dash_man_continue) { _, _ -> startMirrorLink() }
                             .setCancelable(false)
                             .show()
                     } catch (e: Exception) {
@@ -834,6 +837,7 @@ class MainActivity : AppCompatActivity() {
         (findViewById<View>(R.id.btn_setup) as? MaterialButton)?.setIconResource(R.drawable.ic_settings)
         setupHomeTiles()
         setupQuickRow()
+        setupPreviewSwipe()
 
         // All components (bike PXC, Android Auto receiver, video pipeline — including those
         // running in the foreground service) log through LogBus; mirror it into the view.
@@ -888,18 +892,6 @@ class MainActivity : AppCompatActivity() {
             ActivityCompat.requestPermissions(
                 this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 3,
             )
-        }
-
-        // What Connect shows on the dash: Android Auto or the app's own map. Kept between launches.
-        val modeGroup = findViewById<com.google.android.material.button.MaterialButtonToggleGroup>(R.id.connect_mode_group)
-        modeGroup.check(if (ConnectMode.load(this) == ConnectMode.MAP) R.id.connect_mode_map else R.id.connect_mode_aa)
-        modeGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (!isChecked) return@addOnButtonCheckedListener
-            val mode = if (checkedId == R.id.connect_mode_map) ConnectMode.MAP else ConnectMode.ANDROID_AUTO
-            if (mode != ConnectMode.load(this)) {
-                ConnectMode.save(this, mode)
-                log("→ Connect mode: ${mode.stored}")
-            }
         }
 
         // Connect while idle; Stop while busy / projecting (merged former Stop button).
@@ -994,8 +986,6 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btn_devices).setOnClickListener { GarageActivity.start(this) }
         // v2.3: Controls (handlebar-button mode, remote, map theme…) must be reachable while disconnected too.
         findViewById<View>(R.id.btn_controls_more)?.setOnClickListener { startActivity(Intent(this, ControlsActivity::class.java)) }
-
-        findViewById<View>(R.id.btn_trip).setOnClickListener { TripActivity.start(this) }
 
         findViewById<Button>(R.id.btn_share_log).setOnClickListener { shareLog() }
 
@@ -1295,7 +1285,9 @@ class MainActivity : AppCompatActivity() {
         // the bike down here is exactly what left the dash on a black screen (the pending
         // onSteadyVideo hand-off was cancelled before it could fire). Only tear down when AA is NOT
         // running — i.e. the mirror path or a genuine exit. Full teardown is the "Stop" button.
-        if (!AndroidAutoService.isRunning) {
+        // A rebuild (new colours, language or font size) is not an exit: the map and mirror paths have no such service,
+        // and the next instance takes the same prober from [BikeLink] and finds the same projection and Wi‑Fi.
+        if (!isChangingConfigurations && !AndroidAutoService.isRunning) {
             AaVideoBridge.onSteadyVideo = null
             prober.stop()
             bleWakeUp?.stop()
@@ -1429,6 +1421,7 @@ class MainActivity : AppCompatActivity() {
         val imperial = Fmt.imperial(this)
         findViewById<TextView?>(R.id.stat_km)?.text = String.format(loc, "%.1f", FmtCore.distanceValue(km * 1000.0, imperial))
         findViewById<TextView?>(R.id.stat_km_label)?.text = FmtCore.relabel(getString(R.string.stat_km_today), imperial)
+        markRecording(live != null)
         findViewById<TextView?>(R.id.stat_max)?.text = if (max > 0) FmtCore.speedValue(max.toDouble(), imperial).toString() else "--"
         findViewById<TextView?>(R.id.stat_max_label)?.text = FmtCore.relabel(getString(R.string.stat_max_today), imperial)
         findViewById<TextView?>(R.id.stat_speed_unit)?.text = FmtCore.speedUnit(imperial)
@@ -1451,6 +1444,25 @@ class MainActivity : AppCompatActivity() {
                 else -> R.string.stat_clock
             }
         )
+    }
+
+    /**
+     * A ride being recorded: a red dot by today's kilometres, which then open it (to see it or stop it). Until 3.1
+     * the "Record" access told it; with nothing recorded, a ride is started from Trips ▸ This ride.
+     */
+    private fun markRecording(on: Boolean) {
+        val label = findViewById<TextView?>(R.id.stat_km_label) ?: return
+        val box = label.parent as? View ?: return
+        if (on) {
+            label.text = android.text.SpannableString("● ${label.text}").apply {
+                setSpan(android.text.style.ForegroundColorSpan(RideColors.of(this@MainActivity, R.color.status_error)), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+        if (on == box.isClickable) return
+        box.setOnClickListener(if (on) View.OnClickListener { TripActivity.start(this) } else null)
+        box.isClickable = on
+        box.isFocusable = on
+        ViewCompat.setStateDescription(box, if (on) getString(R.string.hn32_recording_cd) else null)
     }
 
     /** v2.3 · Tap the dash clock while projecting: set it again (one extra resync). */
@@ -1538,7 +1550,6 @@ class MainActivity : AppCompatActivity() {
         buildTile(R.id.btn_help, R.drawable.ic_line_help, 0xFFA98BE0.toInt(), getString(R.string.home_tile_help), getString(R.string.home_tile_help_sub))
         buildTile(R.id.btn_park_photo, R.drawable.ic_line_camera, RideColors.of(this, R.color.brand_gold), getString(R.string.home_big_park), getString(R.string.home_big_park_sub), big = true)
         buildTile(R.id.btn_controls, R.drawable.ic_line_pad, 0xFF5B8DEF.toInt(), getString(R.string.home_big_pad), getString(R.string.home_big_controls_sub), big = true)
-        buildTile(R.id.btn_trip, R.drawable.ic_line_watch, 0xFF5FD07A.toInt(), getString(R.string.home_big_trip), getString(R.string.home_big_trip_sub), big = true)
         findViewById<View>(R.id.btn_traffic_lights)?.setOnClickListener { startActivity(Intent(this, TrafficLightsActivity::class.java)) }
         findViewById<View>(R.id.parked_walk)?.setOnClickListener {
             val spot = Parking.get(this) ?: return@setOnClickListener
@@ -1600,17 +1611,13 @@ class MainActivity : AppCompatActivity() {
         }
         if (redrawPreview && key != dashCardKey) {
             dashCardKey = key
-            val app = applicationContext
             val (pw, ph) = DashboardMode.previewSize(this)
             // A portrait dash gets a square box: at the full width it would fill the whole screen.
             (img.layoutParams as? androidx.constraintlayout.widget.ConstraintLayout.LayoutParams)?.let { lp ->
                 val ratio = if (TallLayout.isTall(pw, ph)) "1:1" else "800:416"
                 if (lp.dimensionRatio != ratio) { lp.dimensionRatio = ratio; img.layoutParams = lp }
             }
-            Thread({
-                val bmp = try { DashboardMode.preview(app, design, pw, ph) } catch (_: Exception) { null }
-                runOnUiThread { if (bmp != null && dashCardKey == key) img.setImageBitmap(bmp) }
-            }, "dash-card-preview").start()
+            requestPreview(PreviewJob(design, pw, ph))
         }
         val on = DashboardMode.wanted && connected
         val designName = DashboardMode.activePack(this)?.let { DashPackUi.name(this, it) } ?: getString(DashStyleSheet.designLabelRes(design))
@@ -1623,6 +1630,7 @@ class MainActivity : AppCompatActivity() {
         })
         findViewById<TextView>(R.id.dash_card_sub).text = "$designName · $modeName · $hint"
         findViewById<TextView>(R.id.dash_card_style_name).text = designName
+        ViewCompat.setStateDescription(img, designName)
         // One entry point: the dashboard settings (style, show / hide on the dash, open at connect).
         val open = View.OnClickListener {
             startActivity(
@@ -1635,6 +1643,83 @@ class MainActivity : AppCompatActivity() {
         card.visibility = View.VISIBLE
     }
 
+    // ── 3.2: swiping over the preview changes the design ─────────────────────────────────────────
+
+    private class PreviewJob(val design: DashboardMode.Design, val width: Int, val height: Int)
+    private val previews = NewestJob<PreviewJob>()
+    private val previewSlide by lazy { DashPreviewSlide(findViewById(R.id.dash_card_preview)) }
+
+    /** Draws the preview off the main thread, one at a time: only the last design asked for is shown. */
+    private fun requestPreview(request: PreviewJob) {
+        if (!previews.offer(request)) return
+        val app = applicationContext
+        Thread({
+            while (true) {
+                val job = previews.take() ?: break
+                val bmp = try { DashboardMode.preview(app, job.value.design, job.value.width, job.value.height) } catch (_: Throwable) { null }
+                runOnUiThread {
+                    if (isDestroyed || !previews.isLatest(job)) return@runOnUiThread
+                    if (bmp == null) dashCardKey = ""   // not drawn: try again the next time the card is refreshed
+                    previewSlide.show(bmp)
+                }
+            }
+        }, "dash-card-preview").start()
+    }
+
+    /** The next (1) or previous (-1) design, like the swipe in the Style sheet: saved at once, and on the dash if it is up. */
+    private fun stepDashStyle(delta: Int) {
+        if (!DashStyleChoices.step(this, delta)) { previewSlide.release(); return }
+        previewSlide.leave(delta)
+        dashCardKey = ""   // always draw: the old picture is on its way out
+        renderDashCard(redrawPreview = true)
+    }
+
+    /**
+     * Swipe over the preview. The view keeps its own touch handling (the tap that opens the settings) and the page
+     * its scroll until the finger is clearly going sideways; from then on the gesture is ours alone.
+     */
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    private fun setupPreviewSwipe() {
+        val img = findViewById<ImageView?>(R.id.dash_card_preview) ?: return
+        val swipe = SwipeGesture(
+            slop = android.view.ViewConfiguration.get(this).scaledTouchSlop.toFloat(),
+            min = 40 * resources.displayMetrics.density,
+        )
+        img.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> { swipe.down(e.rawX, e.rawY); false }
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    if (swipe.move(e.rawX, e.rawY)) {
+                        v.parent.requestDisallowInterceptTouchEvent(true)
+                        // It is no longer a tap: the view drops its pressed state and its click.
+                        val cancel = android.view.MotionEvent.obtain(e).apply { action = android.view.MotionEvent.ACTION_CANCEL }
+                        v.onTouchEvent(cancel)
+                        cancel.recycle()
+                    }
+                    if (swipe.horizontal) previewSlide.drag(swipe.dx(e.rawX))
+                    swipe.horizontal
+                }
+                android.view.MotionEvent.ACTION_UP -> {
+                    val ours = swipe.horizontal
+                    if (ours) {
+                        v.parent.requestDisallowInterceptTouchEvent(false)
+                        val delta = swipe.up(e.rawX, e.rawY)
+                        if (delta != 0) stepDashStyle(delta) else previewSlide.release()
+                    }
+                    ours
+                }
+                android.view.MotionEvent.ACTION_CANCEL -> {
+                    val ours = swipe.horizontal
+                    if (ours) previewSlide.release()
+                    ours
+                }
+                else -> swipe.horizontal
+            }
+        }
+        ViewCompat.addAccessibilityAction(img, getString(R.string.hn32_style_next)) { _, _ -> stepDashStyle(1); true }
+        ViewCompat.addAccessibilityAction(img, getString(R.string.hn32_style_prev)) { _, _ -> stepDashStyle(-1); true }
+    }
+
     /**
      * 2.7 · group rides on Home, for everybody. Until 3.0-rc3 a rider with a bike linked only had the entry in the
      * Trips tab and took it for missing (test of 10 Dec 2026).
@@ -1644,16 +1729,17 @@ class MainActivity : AppCompatActivity() {
         renderQuickRow()
     }
 
-    // ── 3.1: the four quick accesses under the numbers: Key, Park, Group, Record trip ───────────
+    // ── 3.1: the four quick accesses under the numbers: Key, Park, Group and, since 3.2, what Connect shows ───
 
-    private class QuickSlot(val box: LinearLayout, val icon: ImageView, val title: TextView)
+    /** [badge]: the small "tap to change" arrows beside the icon (only the Android Auto / map access has them). */
+    private class QuickSlot(val box: LinearLayout, val icon: ImageView, val title: TextView, val badge: ImageView?)
     private val quick = HashMap<String, QuickSlot>()
 
     private fun setupQuickRow() {
         val row = findViewById<LinearLayout?>(R.id.quick_row) ?: return
         row.removeAllViews()
         val dp = resources.displayMetrics.density
-        fun slot(id: String, iconRes: Int, onClick: () -> Unit) {
+        fun slot(id: String, iconRes: Int, badgeRes: Int? = null, onClick: () -> Unit) {
             val box = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = android.view.Gravity.CENTER
@@ -1665,7 +1751,14 @@ class MainActivity : AppCompatActivity() {
                 setOnClickListener { onClick() }
             }
             val icon = ImageView(this).apply { setImageResource(iconRes); scaleType = ImageView.ScaleType.FIT_CENTER }
-            box.addView(icon, LinearLayout.LayoutParams((22 * dp).toInt(), (22 * dp).toInt()))
+            val badge = badgeRes?.let { res -> ImageView(this).apply { setImageResource(res); scaleType = ImageView.ScaleType.FIT_CENTER } }
+            val iconSize = LinearLayout.LayoutParams((22 * dp).toInt(), (22 * dp).toInt())
+            if (badge == null) box.addView(icon, iconSize) else box.addView(LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                addView(icon, iconSize)
+                addView(badge, LinearLayout.LayoutParams((13 * dp).toInt(), (13 * dp).toInt()).apply { marginStart = (5 * dp).toInt() })
+            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, (22 * dp).toInt()))
             val title = TextView(this).apply {
                 textSize = 13f
                 gravity = android.view.Gravity.CENTER
@@ -1674,28 +1767,49 @@ class MainActivity : AppCompatActivity() {
                 setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
                 typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.archivo_semibold)
                 setPadding(0, (5 * dp).toInt(), 0, 0)
+                // 13 sp at most, but the floor is in dp: with a big system font "Android Auto" must still fit whole.
+                val top = android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 13f, resources.displayMetrics).toInt()
                 androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                    this, 9, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP,
+                    this, (8 * dp).toInt(), top.coerceAtLeast((9 * dp).toInt()), 1, android.util.TypedValue.COMPLEX_UNIT_PX,
                 )
             }
             box.addView(title, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (24 * dp).toInt()))
             val lp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             if (row.childCount > 0) lp.marginStart = (10 * dp).toInt()
             row.addView(box, lp)
-            quick[id] = QuickSlot(box, icon, title)
+            quick[id] = QuickSlot(box, icon, title, badge)
         }
         slot("key", R.drawable.ic_line_lock) { openPkeSheet() }
         slot("park", R.drawable.ic_line_camera) { takeParkingPhoto(thenStop = true) }
         slot("group", R.drawable.ic_line_people) { GroupRideActivity.start(this) }
-        slot("record", R.drawable.ic_line_watch) { TripActivity.start(this) }
+        slot("mode", R.drawable.ic_line_nav, R.drawable.ic_line_swap) { switchConnectMode() }
+        quick["mode"]?.box?.let {
+            it.contentDescription = getString(R.string.rt_connect_mode)
+            ViewCompat.replaceAccessibilityAction(
+                it, androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+                getString(R.string.hn32_mode_change), null,
+            )
+        }
         renderQuickRow()
+    }
+
+    /** One tap: Connect shows the other thing (Android Auto ⇄ the app's map). Same choice as Bike ▸ "What Connect shows". */
+    private fun switchConnectMode() {
+        val mode = ConnectModeTile.tap(ConnectMode.load(this), ConnectionState.phase)
+        if (mode == null) {
+            Toast.makeText(this, R.string.rt_connect_mode_locked, Toast.LENGTH_SHORT).show()
+            return
+        }
+        ConnectMode.save(this, mode)
+        log("→ Connect mode: ${mode.stored}")
+        renderQuickRow()
+        renderDashCard()
     }
 
     private fun renderQuickRow() {
         if (quick.isEmpty()) return
         val accent = RideColors.of(this, R.color.brand_gold)
         val live = ContextCompat.getColor(this, R.color.status_live)
-        val danger = RideColors.of(this, R.color.status_error)
         fun set(id: String, title: Int, color: Int) {
             val s = quick[id] ?: return
             s.title.setText(title)
@@ -1705,9 +1819,16 @@ class MainActivity : AppCompatActivity() {
         set("park", R.string.hn_quick_park, accent)
         set("group", R.string.hn_quick_group, if (GroupRide.active) live else accent)
         quick["group"]?.box?.visibility = if (GroupRide.available) View.VISIBLE else View.GONE
-        val recording = TripLogger.current?.recording == true
-        set("record", if (recording) R.string.hn_quick_stop else R.string.hn_quick_record, if (recording) danger else accent)
-        quick["record"]?.icon?.setImageResource(if (recording) R.drawable.ic_stop else R.drawable.ic_line_watch)
+        // Read every time: it can also be changed in the Bike tab. The short "Map" because the full name doesn't fit at 360 dp.
+        val map = ConnectMode.load(this) == ConnectMode.MAP
+        set("mode", if (map) R.string.gpx_map else R.string.connect_mode_aa, accent)
+        quick["mode"]?.let { s ->
+            s.icon.setImageResource(if (map) R.drawable.ic_line_map else R.drawable.ic_line_nav)
+            // No arrows while it cannot be changed; the mode in use stays readable.
+            s.badge?.setColorFilter(ContextCompat.getColor(this, R.color.text_secondary))
+            s.badge?.visibility = if (ConnectModeTile.locked(ConnectionState.phase)) View.INVISIBLE else View.VISIBLE
+            ViewCompat.setStateDescription(s.box, getString(if (map) R.string.connect_mode_map else R.string.connect_mode_aa))
+        }
     }
 
     // ── 3.1: the keyless-box card lives in a sheet (layout sheet_pke), opened by "Key" ──────────
@@ -1980,7 +2101,10 @@ class MainActivity : AppCompatActivity() {
         val readText = getString(
             R.string.pke_card_read,
             if (now - r.atMs < 10_000L) getString(R.string.pke_card_just_now)
-            else android.text.format.DateUtils.getRelativeTimeSpanString(r.atMs, now, android.text.format.DateUtils.SECOND_IN_MILLIS),
+            else InSentence.relativeTime(
+                android.text.format.DateUtils.getRelativeTimeSpanString(r.atMs, now, android.text.format.DateUtils.SECOND_IN_MILLIS).toString(),
+                getString(R.string.pke_card_read), now - r.atMs, resources.configuration.locales[0],
+            ),
         )
         pkeFind<TextView>(R.id.pke_sub)!!.text = when (engineState()) {
             true -> getString(R.string.engine_running) + " · " + readText
@@ -2023,8 +2147,12 @@ class MainActivity : AppCompatActivity() {
         if (LiveShare.active) {
             setTileSub(R.id.btn_live, getString(R.string.home_tile_live_on))
             box.setOnClickListener {
-                LiveShare.stop()
-                Toast.makeText(this, R.string.live_stopped, Toast.LENGTH_SHORT).show()
+                val app = applicationContext
+                // "Stopped" only once the server says so; while it doesn't, LiveShare shows its own message.
+                LiveShare.stop(onResult = { confirmed ->
+                    if (confirmed) Toast.makeText(app, R.string.live_stopped, Toast.LENGTH_SHORT).show()
+                    if (!isDestroyed) renderLive()
+                })
                 renderLive()
             }
             box.setOnLongClickListener { LiveShare.shareLink(this); true }
@@ -2048,7 +2176,11 @@ class MainActivity : AppCompatActivity() {
         val dist = Parking.distanceFromHere(this, spot)
         findViewById<TextView>(R.id.parked_title).text =
             if (dist != null) getString(R.string.home_parked_title_dist, Parking.distanceText(this, dist)) else getString(R.string.home_parked_title)
-        findViewById<TextView>(R.id.parked_sub).text = getString(R.string.home_parked_sub, ago)
+        // Some languages give "Fa 4 hores", with a capital that is wrong in the middle of "Aparcada …".
+        findViewById<TextView>(R.id.parked_sub).text = getString(
+            R.string.home_parked_sub,
+            InSentence.relativeTime(ago.toString(), getString(R.string.home_parked_sub), System.currentTimeMillis() - spot.time, resources.configuration.locales[0]),
+        )
         val hasPhoto = Parking.hasPhoto(this)
         val thumb = findViewById<android.widget.ImageView>(R.id.parked_thumb)
         val file = Parking.photoFile(this)
@@ -2151,6 +2283,8 @@ class MainActivity : AppCompatActivity() {
             },
         )
         updateButtonStates(phase)
+        // New app colours chosen while a connect was under way wait for its end (see RideThemeStore.mayRecreate).
+        if (resumedNow) RideThemeStore.recreateIfOld(this)
     }
 
     /** Enable actions that make sense in the current [phase]. */
@@ -2160,9 +2294,6 @@ class MainActivity : AppCompatActivity() {
         // Connect/Stop always tappable except pure idle race — Stop while busy/live, Connect otherwise.
         connectBtn.isEnabled = true
         applyCancelLockLook()
-        // The choice is for the next Connect: while linking or projecting it cannot be changed.
-        setEnabled(R.id.connect_mode_aa, !busy && !live)
-        setEnabled(R.id.connect_mode_map, !busy && !live)
         // Map stays available while live so the rider can switch dash content.
         setEnabled(R.id.btn_gpx, !busy || live)
         setEnabled(R.id.btn_aa_stop, busy || live)
@@ -2843,25 +2974,20 @@ class MainActivity : AppCompatActivity() {
             log("→ Mirror: already mirroring (last frame ${ms}ms ago) — ignore duplicate tap")
             Toast.makeText(
                 this,
-                "Already mirroring — wait for the dash, or tap Stop first",
+                getString(R.string.main_mirror_already),
                 Toast.LENGTH_SHORT,
             ).show()
             return
         }
         log("→ Mirror: cast phone screen to dash")
         pendingAaStart = false
-        MirrorOrientationLock.apply(this)
+        // The screen is turned once linked ([startMirrorLink]), not under Android's permission notice.
         ensureLocationPermission()
         try {
             val mpm = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
             val intent = if (Build.VERSION.SDK_INT >= 34) {
                 mpm.createScreenCaptureIntent(MediaProjectionConfig.createConfigForUserChoice())
             } else {
-                Toast.makeText(
-                    this,
-                    "Single-app mirror needs Android 14+. Whole screen will be used.",
-                    Toast.LENGTH_LONG,
-                ).show()
                 mpm.createScreenCaptureIntent()
             }
             projectionLauncher.launch(intent)
@@ -3156,7 +3282,10 @@ class MainActivity : AppCompatActivity() {
         private const val PERM_LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
         private const val KEY_XIAOMI_AUTOSTART_ASKED = "xiaomi_autostart_asked"
         private const val PREFS_PERMS = "perm_flow"
+        /** Until 3.1: set by our explanation as well as by Android's question, so it only says we explained. Not written any more. */
         private const val KEY_BT_ASKED = "bt_asked"
+        private const val KEY_BT_EXPLAINED = "bt_explained"
+        private const val KEY_BT_SYSTEM_ASKED = "bt_system_asked"
         private const val KEY_MIC_ASKED = "mic_asked"
         private const val KEY_MIC_DECLINED = "mic_declined_at"
         private const val REQ_MIC_FOR_AA = 7342

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">Der Android-Auto-Empfänger konnte nicht gestartet werden: Port 5288 ist belegt. Schließe jede andere Kopie der App, warte ein paar Sekunden und tippe erneut auf Verbinden.</string>
+    <string name="conn_detail_mirror_ended">Android hat die Bildschirmfreigabe beendet (das kann beim Sperren des Handys passieren). Starte die Spiegelung erneut.</string>
+    <string name="main_mirror_ready_body">Zum Fahren teilst du am besten den ganzen Bildschirm. Bei einer einzelnen App muss sie sichtbar bleiben: Im Hintergrund sendet Android kein Bild.\n\nSperre das Handy nicht: Android kann die Freigabe beenden.\n\nBerührungen am Display des Motorrads steuern die Handy-Apps nicht.</string>
+    <string name="main_mirror_already">Der Bildschirm ist schon auf dem Display. Für einen Neustart tippe zuerst auf Stoppen.</string>
+</resources>

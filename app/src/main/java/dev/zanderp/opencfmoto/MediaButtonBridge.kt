@@ -714,6 +714,7 @@ class MediaButtonBridge(private val context: Context, private val log: (String) 
                     handler.postDelayed({ ignoreVolumeChanges = false }, 80)
                 }
 
+                if (CrashDetector.alarmActive) { crashPress("volume $dir"); return }   // a jump of any size is one press
                 // A big single write means the dash coalesced a double-tap into one jump — take the
                 // fast path and fire ×2 immediately. Otherwise let the time-window detector decide,
                 // so dashes that send two separate ~1-step writes still register a double-tap.
@@ -808,12 +809,21 @@ class MediaButtonBridge(private val context: Context, private val log: (String) 
 
     /** Run whatever [ButtonMap] says this gesture should do (read per press, so changes are live). */
     private fun run(gesture: ButtonGesture) {
-        // A crash countdown is running: any bike button means "I'm OK" (and does nothing else).
-        if (CrashDetector.cancelFromButton(context)) { log("[BTN] ${gesture.label} → crash countdown cancelled"); return }
+        // A crash countdown is running: the buttons only count for "I'm OK" ([crashPress]) and do nothing else.
+        if (CrashDetector.alarmActive) return
         if (!ButtonMode.isControlAa(context)) return   // media mode: leave the buttons to music
         val action = ButtonMap.get(context, gesture)
         log("[BTN] ${gesture.label} → ${action.label}")
         perform(action)
+    }
+
+    /**
+     * A press while the crash countdown runs. Counted here, press by press, and not in [run]: a gesture can be one press
+     * or two. Android doesn't say which Bluetooth device sent it, so one is not enough ([CancelPresses]).
+     */
+    private fun crashPress(button: String) {
+        val done = CrashDetector.cancelFromButton(context, button)
+        log("[BTN] $button during the crash countdown → ${if (done) "cancelled" else "counted, not enough yet"}")
     }
 
     private fun perform(action: ButtonAction) {
@@ -914,6 +924,10 @@ class MediaButtonBridge(private val context: Context, private val log: (String) 
             // A device taught as "music only" (the intercom): hand its keys back to the music app.
             if (MediaKeyRouting.isMusicDevice(context, devName)) {
                 passThroughToMusic(ke)
+                return true
+            }
+            if (CrashDetector.alarmActive) {
+                if (ke.action == KeyEvent.ACTION_DOWN && ke.repeatCount == 0) crashPress(heldFor(ke.keyCode)?.name ?: "key ${ke.keyCode}")
                 return true
             }
             // A key taught for this device → a handlebar gesture (no hold timing; short press only).
@@ -1125,7 +1139,7 @@ class MediaButtonBridge(private val context: Context, private val log: (String) 
             private set
 
         fun injectGesture(gesture: ButtonGesture) {
-            instance?.let { b -> b.handler.post { b.run(gesture) } }
+            instance?.let { b -> b.handler.post { if (CrashDetector.alarmActive) b.crashPress(gesture.id) else b.run(gesture) } }
         }
 
         fun injectAction(action: ButtonAction) {

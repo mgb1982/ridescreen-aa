@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">превключите между Android Auto и картата на RideScreen</string>
+    <string name="hn32_style_next">Следващ стил</string>
+    <string name="hn32_style_prev">Предишен стил</string>
+    <string name="hn32_recording_cd">Записва се това каране. Докоснете, за да го видите или спрете</string>
+</resources>

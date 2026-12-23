@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">„%1$s” este deja instalat. Îl înlocuiești cu acest fișier?</string>
+    <string name="dash_pack_replace">Înlocuiește</string>
+    <string name="margins_too_big">Cu aceste margini rămâne prea puțin loc pe bord. Au fost păstrate ultimele valide.</string>
+</resources>

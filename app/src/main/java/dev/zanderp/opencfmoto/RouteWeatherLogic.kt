@@ -71,6 +71,23 @@ object RouteWeatherLogic {
         return departureMs + (durationSec * 1000.0 * share).toLong()
     }
 
+    /** Farther than this from the route (m), the rider is not on it: the whole route counts. */
+    private const val ON_ROUTE_M = 2_000.0
+
+    /** What is left of [path] from its point nearest to [here], and which share of its length that is. */
+    fun remaining(path: List<LatLon>, here: LatLon?): Pair<List<LatLon>, Double> {
+        if (here == null || path.size < 3) return path to 1.0
+        var best = 0
+        var bestM = Double.MAX_VALUE
+        path.forEachIndexed { i, p -> val d = haversineM(p, here); if (d < bestM) { bestM = d; best = i } }
+        if (bestM > ON_ROUTE_M || best == 0) return path to 1.0
+        val from = best.coerceAtMost(path.size - 2)
+        fun length(l: List<LatLon>) = l.zipWithNext { a, b -> haversineM(a, b) }.sum()
+        val total = length(path)
+        val left = path.subList(from, path.size)
+        return left to if (total > 0) length(left) / total else 1.0
+    }
+
     /** The points to look up along [path], the first at its start and the last at its destination. Empty for no path. */
     fun samples(path: List<LatLon>, departureMs: Long, durationSec: Double): List<Sample> {
         if (path.isEmpty()) return emptyList()

@@ -68,9 +68,10 @@ object RouteWeather {
         }
     }
 
-    /** The points of [route] with their forecast, the rider leaving at [departureMs]. Null when the request failed. */
-    fun load(route: ActiveRoute.Snapshot, departureMs: Long): List<RouteWeatherLogic.Point>? {
-        val samples = RouteWeatherLogic.samples(route.points, departureMs, route.durationSec)
+    /** The points of what is left of [route] from [here] (all of it when unknown) with their forecast, leaving at [departureMs]. Null when the request failed. */
+    fun load(route: ActiveRoute.Snapshot, departureMs: Long, here: RouteWeatherLogic.LatLon? = null): List<RouteWeatherLogic.Point>? {
+        val (left, share) = RouteWeatherLogic.remaining(route.points, here)
+        val samples = RouteWeatherLogic.samples(left, departureMs, route.durationSec * share)
         if (samples.isEmpty()) return null
         return try {
             val body = AppHttp.getText(url(samples))

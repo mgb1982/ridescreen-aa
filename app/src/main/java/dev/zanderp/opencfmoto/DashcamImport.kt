@@ -99,14 +99,21 @@ object DashcamImport {
     }
 
     private fun pickTrip(activity: Activity) {
-        val trips = TripStore.list(activity).filter { !it.archivedByMerge }.sortedByDescending { it.start }.take(12)
-        if (trips.isEmpty()) { Toast.makeText(activity, R.string.dashcam_no_trips, Toast.LENGTH_SHORT).show(); return }
-        val labels = trips.map { TripNames.title(activity, it) + " · " + it.timeRangeText() }.toTypedArray()
-        MaterialAlertDialogBuilder(activity)
-            .setTitle(R.string.dashcam_pick_trip)
-            .setItems(labels) { _, i -> list(activity, trips[i]) }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        // 3.2: the rides come from the index (start/end are all the clip search needs) and off the main thread.
+        val app = activity.applicationContext
+        Thread({
+            val trips = try { TripStore.summaries(app).sortedByDescending { it.start }.take(12) } catch (_: Exception) { emptyList() }
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                if (trips.isEmpty()) { Toast.makeText(activity, R.string.dashcam_no_trips, Toast.LENGTH_SHORT).show(); return@runOnUiThread }
+                val labels = trips.map { TripNames.title(activity, it) + " · " + it.timeRangeText() }.toTypedArray()
+                MaterialAlertDialogBuilder(activity)
+                    .setTitle(R.string.dashcam_pick_trip)
+                    .setItems(labels) { _, i -> list(activity, trips[i]) }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }, "dashcam-trips").start()
     }
 
     /** Joins the bike's Wi-Fi, lists the trip's clips on both cameras, then shows the picker (B5). */

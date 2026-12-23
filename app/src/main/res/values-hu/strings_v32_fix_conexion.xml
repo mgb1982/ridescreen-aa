@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">Az Android Auto vevő nem tudott elindulni: az 5288-as port foglalt. Zárd be az alkalmazás minden más példányát, várj pár másodpercet, és koppints újra a Csatlakozás gombra.</string>
+    <string name="conn_detail_mirror_ended">Az Android leállította a képernyő megosztását (a telefon zárolásakor ez előfordulhat). Indítsd el újra a tükrözést.</string>
+    <string name="main_mirror_ready_body">Motorozáshoz a teljes képernyő megosztása a legjobb. Ha egyetlen appot választottál, maradjon látható: a háttérben az Android nem küld képet.\n\nNe zárold a telefont: az Android leállíthatja a megosztást.\n\nA műszerfal érintése nem vezérli a telefon appjait.</string>
+    <string name="main_mirror_already">A képernyő már a műszerfalon van. Az újrakezdéshez előbb koppints a Leállítás gombra.</string>
+</resources>

@@ -38,7 +38,14 @@ object ObdLive {
         val absoluteLoad: Double? = null, val relativeThrottle: Double? = null,
         /** Epoch clock for matching the GPS route and camera clips; atMs stays monotonic for freshness. */
         val wallTimeMs: Long = System.currentTimeMillis(),
+        /** When [speed] was really read (monotonic); [atMs] is when the snapshot was made, with values carried over. */
+        val speedAtMs: Long = atMs,
     ) {
+        /** The same reading without the speed (it got too old to count as one). */
+        fun withoutSpeed() = Snapshot(
+            rpm, null, coolant, throttle, atMs, volt, load, intake, baro, absoluteLoad, relativeThrottle, wallTimeMs, speedAtMs,
+        )
+
         fun asTripSample() = ObdTripSample(
             wallTimeMs, rpm, speed, coolant, throttle, volt, load, intake, baro, absoluteLoad, relativeThrottle,
         )
@@ -46,6 +53,19 @@ object ObdLive {
 
     private val WANT = listOf(0x0C, 0x0D, 0x05, 0x42, 0x04, 0x0F, 0x33, 0x43, 0x45)   // rpm, speed, coolant, voltage, load, intake, baro, abs load, (relative) throttle
     private const val FRESH_MS = 5_000L
+    /** A speed this old (since it was read) is no longer given as a reading: consumers get null instead. */
+    internal const val SPEED_FRESH_MS = 2_000L
+
+    /**
+     * The speed of a new snapshot and when it was read: the new one, or the previous one while it is not older than
+     * [SPEED_FRESH_MS] (the speed PID may skip a round), else none. Before, the last speed was repeated for as long
+     * as the other PIDs kept answering and every consumer took it for a fresh one.
+     */
+    internal fun carrySpeed(newSpeed: Double?, prevSpeed: Double?, prevSpeedAtMs: Long, now: Long): Pair<Double?, Long> = when {
+        newSpeed != null -> newSpeed to now
+        prevSpeed != null && now - prevSpeedAtMs <= SPEED_FRESH_MS -> prevSpeed to prevSpeedAtMs
+        else -> null to 0L
+    }
     private const val ENGINE_ON_RPM = 400.0
     private const val RETRY_MIN_MS = 5_000L
     /** With the contact off the link stays open and the ECU is asked again this often (no reconnects). */
@@ -375,6 +395,8 @@ object ObdLive {
                 val now = SystemClock.elapsedRealtime()
                 if (got.isEmpty()) {
                     if (++failed >= 5) { log("live reader: 5 empty rounds in a row — reconnecting"); return true }
+                    // Nothing answered: the last snapshot keeps its other values, but its speed must not stay "fresh".
+                    latest?.let { s -> if (s.speed != null && now - s.speedAtMs > SPEED_FRESH_MS) latest = s.withoutSpeed() }
                 } else {
                     failed = 0
                     got.forEach { (pid, v) -> stats.record(pid, v) }
@@ -390,11 +412,13 @@ object ObdLive {
                         throttlePeak.take()?.let { log(ThrottlePeak.line(it, throttleCap)) }
                     }
                     val relThrottle = got[0x45]?.let { ThrottleScale.scale(it, throttleCap) } ?: prev?.relativeThrottle
+                    val (speed, speedAt) = carrySpeed(got[0x0D], prev?.speed, prev?.speedAtMs ?: 0L, now)
                     val snapshot = Snapshot(
-                        got[0x0C], got[0x0D] ?: prev?.speed, got[0x05] ?: prev?.coolant,
+                        got[0x0C], speed, got[0x05] ?: prev?.coolant,
                         got[0x11] ?: prev?.throttle, now, got[0x42] ?: prev?.volt,
                         got[0x04] ?: prev?.load, got[0x0F] ?: prev?.intake, got[0x33] ?: prev?.baro,
                         got[0x43] ?: prev?.absoluteLoad, relThrottle,
+                        speedAtMs = speedAt,
                     )
                     latest = snapshot
                     TripLogger.current?.recordObdSample(snapshot.asTripSample())

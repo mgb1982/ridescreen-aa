@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Line icon set (v3.2 Home): two arrows, "tap to change". 24 dp grid, 1.8 stroke (thicker here: it is drawn small). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4 8.5 H20 M15.5 4 L20 8.5 L15.5 13 M20 16.5 H4 M8.5 12 L4 16.5 L8.5 21"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+</vector>
