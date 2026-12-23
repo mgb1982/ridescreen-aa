@@ -6,7 +6,7 @@
 const DP = {
   FORMAT: 1, FORMAT_MAX: 2, W: 800, H: 416,
   SAFE_BOTTOM: 326, SAFE_RIGHT_X: 676, SAFE_RIGHT_BOTTOM: 284,
-  MAX_ZIP: 16 * 1024 * 1024, MAX_JSON: 512 * 1024, MAX_IMAGE_BYTES: 6 * 1024 * 1024, MAX_SIDE: 2048,
+  MAX_ZIP: 16 * 1024 * 1024, MAX_UNZIPPED: 32 * 1024 * 1024, MAX_JSON: 512 * 1024, MAX_IMAGE_BYTES: 6 * 1024 * 1024, MAX_SIDE: 2048,
   MAX_ENTRIES: 128, MAX_LAYERS: 200, MAX_LAMPS: 64, MAX_TEXT: 40,
   ID: /^[a-z0-9][a-z0-9-]{0,39}$/,
   IMAGE_NAME: /^[a-z0-9_-]{1,48}(\/[a-z0-9_-]{1,48})?\.(png|webp|jpg|jpeg)$/,
@@ -67,10 +67,22 @@ function crc32(bytes) {
   return (c ^ 0xFFFFFFFF) >>> 0;
 }
 
-async function inflateRaw(bytes) {
-  const ds = new DecompressionStream('deflate-raw');
-  const out = new Response(new Blob([bytes]).stream().pipeThrough(ds));
-  return new Uint8Array(await out.arrayBuffer());
+/** [max]: bytes it may take once unpacked; counted while reading, as the size written in the file can lie. */
+async function inflateRaw(bytes, max) {
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  const parts = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > max) { reader.cancel().catch(() => {}); throw new Error(T('err_big_file')); }
+    parts.push(value);
+  }
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const x of parts) { out.set(x, at); at += x.length; }
+  return out;
 }
 async function deflateRaw(bytes) {
   const cs = new CompressionStream('deflate-raw');
@@ -88,7 +100,8 @@ async function readZip(buf) {
   const count = v.getUint16(eocd + 10, true);
   let p = v.getUint32(eocd + 16, true);
   if (count > DP.MAX_ENTRIES + 8) throw new Error(T('err_too_many'));
-  const files = {};
+  const files = Object.create(null);
+  let left = DP.MAX_UNZIPPED;
   const dec = new TextDecoder();
   for (let i = 0; i < count; i++) {
     if (v.getUint32(p, true) !== 0x02014b50) throw new Error(T('err_not_zip'));
@@ -100,7 +113,11 @@ async function readZip(buf) {
     if (name.endsWith('/') || name.startsWith('__MACOSX/') || name.endsWith('.DS_Store')) continue;
     const ln = v.getUint16(off + 26, true), le = v.getUint16(off + 28, true);
     const data = b.subarray(off + 30 + ln + le, off + 30 + ln + le + csize);
-    files[name] = method === 0 ? data.slice() : method === 8 ? await inflateRaw(data) : (() => { throw new Error(T('err_not_zip')); })();
+    if (files[name] || (method !== 0 && method !== 8)) throw new Error(T('err_not_zip'));
+    const out = method === 0 ? data.slice() : await inflateRaw(data, left);
+    left -= out.length;
+    if (left < 0) throw new Error(T('err_big_file'));
+    files[name] = out;
   }
   return files;
 }

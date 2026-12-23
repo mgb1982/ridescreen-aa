@@ -323,10 +323,10 @@ cv.addEventListener('wheel', (e) => {
 
 // ── pictures ────────────────────────────────────────────────────────────────────────────────────
 
-async function addImageBytes(name, bytes) {
+async function addImageBytes(name, bytes, into = S.images) {
   const bmp = await createImageBitmap(new Blob([bytes]));
   if (bmp.width > DP.MAX_SIDE || bmp.height > DP.MAX_SIDE) throw new Error(T('err_image'));
-  S.images.set(name, { bytes, bmp });
+  into.set(name, { bytes, bmp });
 }
 function uniqueName(base, ext) {
   let n = `${base}.${ext}`, i = 2;
@@ -563,6 +563,8 @@ function choice(l, path, label, options, opt = {}) {
   sel.addEventListener('change', () => { const v = sel.value; set(l, path, v === '' ? undefined : opt.number ? +v : v); if (opt.after) opt.after(); commit(); });
   return field(label, sel, opt.wide);
 }
+/** '#RRGGBB' of a colour that may be '#AARRGGBB' (lamps are pictures: no opacity of their own). */
+function rgbOf(v) { return v.length === 9 ? '#' + v.slice(3) : v; }
 function colourInput(value, onChange, onDone) {
   const hex = value && value.length === 9 ? '#' + value.slice(3) : value || '#ffffff';
   const a = value && value.length === 9 ? parseInt(value.slice(1, 3), 16) : 255;
@@ -739,9 +741,9 @@ function tabEdit(host) {
           ...(G.layout === 'arc'
             ? [gnum('cx', T('f_cx')), gnum('cy', T('f_cy')), gnum('r', T('f_r'), { min: 1 }), gnum('start', T('f_start')), gnum('sweep', T('f_sweep'))]
             : [gnum('x1', T('f_x')), gnum('y1', T('f_y')), gnum('x2', T('f_x2')), gnum('y2', T('f_y2'))]),
-          field(T('f_on'), colourInput(G.on, (v) => { G.on = v.slice(0, 7); }, regen)),
-          field(T('f_on2'), colourInput(G.on2 || G.on, (v) => { G.on2 = v.slice(0, 7); }, regen)),
-          field(T('f_off'), colourInput(G.off, (v) => { G.off = v.slice(0, 7); }, regen))));
+          field(T('f_on'), colourInput(G.on, (v) => { G.on = rgbOf(v); }, regen)),
+          field(T('f_on2'), colourInput(G.on2 || G.on, (v) => { G.on2 = rgbOf(v); }, regen)),
+          field(T('f_off'), colourInput(G.off, (v) => { G.off = rgbOf(v); }, regen))));
         f.append(g);
       }
       break;
@@ -961,9 +963,13 @@ async function openBytes(bytes, installed = false) {
     if (!files['dash.json']) throw new Error(T('err_not_zip'));
     const m = JSON.parse(new TextDecoder().decode(files['dash.json']));
     if (m.format > DP.FORMAT_MAX) throw new Error(T('err_newer'));
-    if (!(m.format >= DP.FORMAT) || !m.night) throw new Error(T('err_not_zip'));
+    if (!(m.format >= DP.FORMAT) || !m.night || !Array.isArray(m.night.layers) || (m.day && !Array.isArray(m.day.layers))) throw new Error(T('err_not_zip'));
+    if (typeof m.id !== 'string' || !m.id || typeof m.name !== 'string') throw new Error(T('err_not_zip'));
+    // Everything is read before the open design is touched: one picture that fails used to leave it without any.
+    const images = new Map();
+    for (const [n, b] of Object.entries(files)) if (n !== 'dash.json' && DP.IMAGE_NAME.test(n)) await addImageBytes(n, b, images);
     S.images.clear();
-    for (const [n, b] of Object.entries(files)) if (n !== 'dash.json' && DP.IMAGE_NAME.test(n)) await addImageBytes(n, b);
+    for (const [n, v] of images) S.images.set(n, v);
     S.meta = { id: m.id, name: m.name, names: m.names, author: m.author || '', version: (m.version || 1) + 1, available: m.available };
     S.night = m.night.layers; S.day = m.day ? m.day.layers : null;
     S.savedId = installed ? m.id : null;
