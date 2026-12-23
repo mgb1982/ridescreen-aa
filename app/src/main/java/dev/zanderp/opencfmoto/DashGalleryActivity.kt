@@ -359,8 +359,8 @@ class DashGalleryActivity : AppCompatActivity() {
     }
 
     /** 800×416, the shape of a dash, whatever its width. */
-    private class Picture(ctx: Context) : ImageView(ctx) {
-        init { scaleType = ScaleType.CENTER_CROP; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+    private class Picture(ctx: Context) : androidx.appcompat.widget.AppCompatImageView(ctx) {
+        init { scaleType = ImageView.ScaleType.CENTER_CROP; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
         override fun onMeasure(w: Int, h: Int) {
             val width = MeasureSpec.getSize(w)
             setMeasuredDimension(width, (width * DashPack.H / DashPack.W).toInt())
