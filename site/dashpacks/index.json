@@ -215,7 +215,7 @@
     },
     {
       "id": "original",
-      "version": 7,
+      "version": 8,
       "name": {
         "es": "Original",
         "en": "Stock"
@@ -234,8 +234,8 @@
       },
       "author": "Pablo",
       "file": "original.rsdash",
-      "size": 521404,
-      "sha256": "6fc0e1f0cf7ffa07fb6c2a31078240ec9f86886f5809b1dad61d6bd4f461166a",
+      "size": 571690,
+      "sha256": "a34e84a3f00038b7aab7da959e48f636c589e2b675f8260d6b9241db3b88387a",
       "preview": "original-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -935,7 +935,7 @@
     },
     {
       "id": "caza-1940",
-      "version": 10,
+      "version": 11,
       "name": {
         "es": "Caza 1940",
         "en": "Fighter 1940"
@@ -954,8 +954,8 @@
       },
       "author": "Luis Gil",
       "file": "caza-1940.rsdash",
-      "size": 378885,
-      "sha256": "28da3a456906f191a2b40e54ef4f83fdebc723e548793929bf4dacbf2ddb4cf3",
+      "size": 509501,
+      "sha256": "728962d23ae6d44a9106410b4db82a648e1dd322c0fed2b3c5ec8c70f8bceae9",
       "preview": "caza-1940-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -965,7 +965,7 @@
     },
     {
       "id": "caza-mfd",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Caza MFD",
         "en": "Fighter MFD"
@@ -984,8 +984,8 @@
       },
       "author": "Luis Gil",
       "file": "caza-mfd.rsdash",
-      "size": 296513,
-      "sha256": "3833e084684053a16793ccc7d10d72eddf3811fde8138bfda8a3f64490281da5",
+      "size": 296650,
+      "sha256": "fb9df6ea69b8b78ede8ab830b5a66d79510d5a674cb99fec5afca0891cae9a41",
       "preview": "caza-mfd-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1106,7 +1106,7 @@
     },
     {
       "id": "hornetverde",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Cockpit caza verde",
         "en": "Green fighter cockpit"
@@ -1125,8 +1125,8 @@
       },
       "author": "Luis Gil",
       "file": "hornetverde.rsdash",
-      "size": 536401,
-      "sha256": "a97bd27759fbdb77a46b2fc2ad883ec7ccf78450a5fbe92861cffe0d79549183",
+      "size": 541822,
+      "sha256": "570547b596dddc26fe7d1709c0306735db9d8f98c4d12a42c93999058d412ec9",
       "preview": "hornetverde-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1256,7 +1256,7 @@
     },
     {
       "id": "moto-basic-64",
-      "version": 4,
+      "version": 5,
       "name": {
         "es": "BASIC 64",
         "en": "BASIC 64"
@@ -1275,8 +1275,8 @@
       },
       "author": "Luis Gil",
       "file": "moto-basic-64.rsdash",
-      "size": 30541,
-      "sha256": "faca3fabc554b14d7662662d400f26fdbcc7674a3df78435e0249d49f57a5753",
+      "size": 31639,
+      "sha256": "771cea9b858e736231cc8841ce350836b167bcd531e91d513ad8aa92271e5329",
       "preview": "moto-basic-64-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1986,7 +1986,7 @@
     },
     {
       "id": "digital-88-v10",
-      "version": 3,
+      "version": 4,
       "name": {
         "es": "Digital 88 V10",
         "en": "Digital 88 V10"
@@ -1997,8 +1997,8 @@
       },
       "author": "Luis Gil",
       "file": "digital-88-v10.rsdash",
-      "size": 5053698,
-      "sha256": "42ee65f30ece83f21378b434fba4e6e79bbb759d7ed5e5b948f9b80ebde3b128",
+      "size": 5660652,
+      "sha256": "938d4c62fe4ae2a3ae33bf51c92a374ead071a35cfcae31403c50dbe8a3baa94",
       "preview": "digital-88-v10-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2031,7 +2031,7 @@
     },
     {
       "id": "neon-garage-obd",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Neon Garage OBD",
         "en": "Neon Garage OBD",
@@ -2043,8 +2043,8 @@
       },
       "author": "Pol",
       "file": "neon-garage-obd.rsdash",
-      "size": 3326536,
-      "sha256": "692b85fc9886aabae454df871697f8dc587c9d9a1ba1bdca0e701b576f5ed4c1",
+      "size": 3365540,
+      "sha256": "1bdb88d9d57ed48cc62255e1ff32347e28e1cf6ecd98efd5f216d8b0e229b55e",
       "preview": "neon-garage-obd-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2077,7 +2077,7 @@
     },
     {
       "id": "decimo-carretera",
-      "version": 4,
+      "version": 5,
       "name": {
         "es": "Décimo de la carretera",
         "en": "Road Lottery Ticket"
@@ -2088,8 +2088,8 @@
       },
       "author": "Luis Gil",
       "file": "decimo-carretera.rsdash",
-      "size": 3794435,
-      "sha256": "31bf1768686d9910e00586bde8289853387cd3f85a7a99f0ce455b052cee8f65",
+      "size": 3934356,
+      "sha256": "f3e35177c677c25b819a23325d77cb677e4f941e2e5ccefbce42f3ac68f8195b",
       "preview": "decimo-carretera-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2099,7 +2099,7 @@
     },
     {
       "id": "digital-88-v11",
-      "version": 3,
+      "version": 4,
       "name": {
         "es": "Digital 88 V11",
         "en": "Digital 88 V11"
@@ -2110,8 +2110,8 @@
       },
       "author": "Luis Gil",
       "file": "digital-88-v11.rsdash",
-      "size": 5057656,
-      "sha256": "e39aca77954dd76c33cdac3ab35421669096f02280022354ff1854dcf480b5d0",
+      "size": 5663450,
+      "sha256": "129a22e10f70b04a0484f2ad4c9a949a6bcdf1b1e09d9c38197ae4f31d058fdf",
       "preview": "digital-88-v11-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2121,7 +2121,7 @@
     },
     {
       "id": "azulgrana",
-      "version": 6,
+      "version": 7,
       "name": {
         "es": "Azulgrana",
         "en": "Azulgrana"
@@ -2132,8 +2132,8 @@
       },
       "author": "Javi",
       "file": "azulgrana.rsdash",
-      "size": 148914,
-      "sha256": "1cc5d9ae6d0473b36618bc4607e91b418fb7aa3f9cace90e145370303bb14c92",
+      "size": 201578,
+      "sha256": "cf4407eaa3ccf5b81a4c26f663a6919da48f09d670bf8fd5deebed5ce1353049",
       "preview": "azulgrana-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2143,7 +2143,7 @@
     },
     {
       "id": "azulgrana-mapa",
-      "version": 5,
+      "version": 6,
       "name": {
         "es": "Azulgrana con mapa",
         "en": "Azulgrana with map"
@@ -2154,8 +2154,8 @@
       },
       "author": "Javi",
       "file": "azulgrana-mapa.rsdash",
-      "size": 140843,
-      "sha256": "fb664c620536cb6600dd5bad400640bff996ebacc23047c96ce0cba0165dfc09",
+      "size": 181223,
+      "sha256": "0bc87d4472167608c2a8828b7f3e9b21bc5d615c76870ea7931aaaa507f9417c",
       "preview": "azulgrana-mapa-noche.jpg",
       "hasMap": true,
       "platforms": [
