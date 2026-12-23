@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "packs": [
     {
       "id": "corona",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Corona navideña",
         "ca": "Corona de Nadal",
@@ -24,8 +24,8 @@
       },
       "author": "RideScreen",
       "file": "corona.rsdash",
-      "size": 3471357,
-      "sha256": "c17e8877e42efc9481d6b00c05413572208618a98e7e347879ec9069b74479b1",
+      "size": 2703455,
+      "sha256": "5c1ab4dda7617d462fd44f81a145aa4afba55d37872c12ba449b27990bdba6d8",
       "preview": "corona-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -35,7 +35,7 @@
     },
     {
       "id": "vice-neon",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Vice Neon",
         "ca": "Vice Neon"
@@ -54,8 +54,8 @@
       },
       "author": "RideScreen",
       "file": "vice-neon.rsdash",
-      "size": 4129194,
-      "sha256": "3a5a5979b1aa6e97cd0c655cc449af1ff62c11ff30ef8c4c956a2485221853f8",
+      "size": 3279100,
+      "sha256": "7c114b95ff91a94bfc11d2ad1dd618f482360614ccea4d3c1e56e4892b7d9eef",
       "preview": "vice-neon-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -65,7 +65,7 @@
     },
     {
       "id": "costa-sunset",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Costa Sunset",
         "ca": "Costa Sunset"
@@ -84,8 +84,8 @@
       },
       "author": "RideScreen",
       "file": "costa-sunset.rsdash",
-      "size": 4520102,
-      "sha256": "40e6e2cd73096817d62505f1af1f02befc9cc139008b160a803cd819b5c6e794",
+      "size": 4388116,
+      "sha256": "e642944a3d31c517075c4dd0f9b57c73178602b892ef509bbee547f295929635",
       "preview": "costa-sunset-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -95,7 +95,7 @@
     },
     {
       "id": "escuela-magia",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Escuela de Magia",
         "en": "School of Magic",
@@ -115,8 +115,8 @@
       },
       "author": "RideScreen",
       "file": "escuela-magia.rsdash",
-      "size": 4201216,
-      "sha256": "d8fe38728fe175d9db26e3cbb3ae03724c7faacec1918babb5e4f9ca18c3efef",
+      "size": 4348606,
+      "sha256": "c33423a7e214dbbdef7574427b1b55c95345a4221d75941a203e2a67a960de96",
       "preview": "escuela-magia-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -125,17 +125,17 @@
       ],
       "variants": {
         "en": {
-          "version": 2,
+          "version": 3,
           "file": "en/escuela-magia-en.rsdash",
-          "size": 4200821,
-          "sha256": "25304cc6a2725788d668df8e3ba3707ab4ea4cc1e5a1e0d6516119b56e97a21a",
+          "size": 4349198,
+          "sha256": "cc82584f145bbed0596fc6afe89c9dd43c835a5a26db1f3ec1f38fa93bebc415",
           "preview": "en/escuela-magia-en-noche.jpg"
         }
       }
     },
     {
       "id": "mundo-bloques",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Mundo de Bloques",
         "en": "Block World",
@@ -155,8 +155,8 @@
       },
       "author": "RideScreen",
       "file": "mundo-bloques.rsdash",
-      "size": 703579,
-      "sha256": "989cf92841e8cefe1bb31c22fa9e8f417367dfa384287032ebd673308fe77ca1",
+      "size": 810575,
+      "sha256": "b9f8251fcaaa2fe92095696106052b08cb2c3f78526cf0e7fa9b9a1c1bef13ce",
       "preview": "mundo-bloques-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -165,17 +165,17 @@
       ],
       "variants": {
         "en": {
-          "version": 2,
+          "version": 3,
           "file": "en/mundo-bloques-en.rsdash",
-          "size": 703222,
-          "sha256": "8875228375d7dec7a280aab00ff32586027d31cf31d625681e43d4fe61897b0e",
+          "size": 807066,
+          "sha256": "3af5092490633b9022af8ecb5e588b25686d51e3d7c426422f07eaacfbbd482f",
           "preview": "en/mundo-bloques-en-noche.jpg"
         }
       }
     },
     {
       "id": "casita-gatuna",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Casita Gatuna",
         "en": "Kitty House",
@@ -195,8 +195,8 @@
       },
       "author": "RideScreen",
       "file": "casita-gatuna.rsdash",
-      "size": 2440979,
-      "sha256": "bac3391deb204974b6d0f5344d0d5af29ec98384f45c5ff0c99f118bb1f36116",
+      "size": 2391381,
+      "sha256": "d8a8dc828948cecfcbc3d51b1f63175e6cede81de30c3d95a825a7943f66b0d4",
       "preview": "casita-gatuna-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -205,10 +205,10 @@
       ],
       "variants": {
         "en": {
-          "version": 2,
+          "version": 3,
           "file": "en/casita-gatuna-en.rsdash",
-          "size": 2438515,
-          "sha256": "73f4f64a3b99f1b71a7a962df13309f97c36eeeaf8757602a3eb3aa465817028",
+          "size": 2384771,
+          "sha256": "e2f5eeacaeb36ce597a5f0e34a025473c964ae3aebda70346404fb9e6baf3623",
           "preview": "en/casita-gatuna-en-noche.jpg"
         }
       }
@@ -245,7 +245,7 @@
     },
     {
       "id": "costa-sunset-mapa",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Costa Sunset · Mapa",
         "ca": "Costa Sunset · Mapa",
@@ -265,8 +265,8 @@
       },
       "author": "RideScreen",
       "file": "costa-sunset-mapa.rsdash",
-      "size": 4402126,
-      "sha256": "b7ba25ff3727fb49ded41d06aadb77ac6e0a3dd4e66bbb6c259fd05ed28f1ab3",
+      "size": 4330083,
+      "sha256": "ed0b8dd973b4ff6a13f52602514c3e351995a16f53d7ef2877151b47ea7c7784",
       "preview": "costa-sunset-mapa-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -276,7 +276,7 @@
     },
     {
       "id": "cabina",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Cabina",
         "en": "Cockpit",
@@ -296,8 +296,8 @@
       },
       "author": "RideScreen",
       "file": "cabina.rsdash",
-      "size": 4170511,
-      "sha256": "7dfbb8c80de3ce5e8643103841c6e68e4078e2de6a9e0ec7abb7299fa333af23",
+      "size": 4177282,
+      "sha256": "c9720c8b758cdf96a68618a5128ddf37613089030282ed4761a85c9c037ab720",
       "preview": "cabina-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -306,17 +306,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/cabina-en.rsdash",
-          "size": 4164489,
-          "sha256": "57d5528e72eed006a0aa3e02ce8e8909164de1810c7a74ca99cb509d0087479d",
+          "size": 4168581,
+          "sha256": "24861c03c7e4cfc786e55e32fd1545f12cb40426597978ce577720d24df52ec1",
           "preview": "en/cabina-en-noche.jpg"
         }
       }
     },
     {
       "id": "carbono-gt",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Carbono GT",
         "en": "Carbon GT",
@@ -336,8 +336,8 @@
       },
       "author": "RideScreen",
       "file": "carbono-gt.rsdash",
-      "size": 3393756,
-      "sha256": "15a6f505657567d502ba21e0fbd9a2d496b4fb57c65a7ae3ee680e8e568318f0",
+      "size": 3290524,
+      "sha256": "186fc97c76d94274609b1623d38db408df93cce9dfb2826bd006b3d9ff258a19",
       "preview": "carbono-gt-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -346,17 +346,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/carbono-gt-en.rsdash",
-          "size": 3391948,
-          "sha256": "b93c9d4fa4073d3953fd8e5da1a56d19003e146b17999563f4c1cfcae62b230f",
+          "size": 3289117,
+          "sha256": "b373c3f39240c9acb4c6fd1e8292e8719e1b37ad94e076c0eed8659fbc967d74",
           "preview": "en/carbono-gt-en-noche.jpg"
         }
       }
     },
     {
       "id": "cartel",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Cartel",
         "en": "Poster",
@@ -376,8 +376,8 @@
       },
       "author": "RideScreen",
       "file": "cartel.rsdash",
-      "size": 2477808,
-      "sha256": "d1b9cd281df258e14dbfa3a8267d46c14c8b9954c5a5e26ff4ba53e7eaa62d2e",
+      "size": 2618050,
+      "sha256": "82e96ed6c4bcd73d0bc4c7725bce9c2e0503d369e8e6577dfead0e284af96998",
       "preview": "cartel-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -386,17 +386,17 @@
       ],
       "variants": {
         "en": {
-          "version": 2,
+          "version": 3,
           "file": "en/cartel-en.rsdash",
-          "size": 2472786,
-          "sha256": "363415693c42dabb251671c87382bde2ce2e8346e7a7e0f5d68c9bf98569d4ed",
+          "size": 2609664,
+          "sha256": "bad1fcecf92cdefb99aff424f0296fa25020ce87014e1c6119b837ac3c2d58e1",
           "preview": "en/cartel-en-noche.jpg"
         }
       }
     },
     {
       "id": "ciudad",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Ciudad",
         "en": "City",
@@ -416,8 +416,8 @@
       },
       "author": "RideScreen",
       "file": "ciudad.rsdash",
-      "size": 3203388,
-      "sha256": "61c189572437d4bdf0495bc1bba854f99069ab256536dfe79abbcacb82e816d3",
+      "size": 3417020,
+      "sha256": "95937d885e9491317c43517d81d0ba14e79f5430b46e7282e433863ce2c27998",
       "preview": "ciudad-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -426,17 +426,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/ciudad-en.rsdash",
-          "size": 3201333,
-          "sha256": "e5c3015f52d1c789c06daded1a0ebfa8af3d4216c5735b1ba5f65f1744fe3fe2",
+          "size": 3421312,
+          "sha256": "a99ed6eba6f6b6bf5efb5cc8ecf9a36ef0f6e53983a1d4a0388bbab698affad3",
           "preview": "en/ciudad-en-noche.jpg"
         }
       }
     },
     {
       "id": "comic",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Cómic",
         "en": "Comic",
@@ -456,8 +456,8 @@
       },
       "author": "RideScreen",
       "file": "comic.rsdash",
-      "size": 4783969,
-      "sha256": "51b9b400ed3c5d8980c2d13f458138ff744adaadc35f11da687baedbb8dc8b86",
+      "size": 4830420,
+      "sha256": "76d9af155ee68b93c117583cfecab0df5af746996ad8fff85910e332bdd3cc86",
       "preview": "comic-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -466,17 +466,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/comic-en.rsdash",
-          "size": 4780458,
-          "sha256": "f0108170b40f36c29508c1190caaa96bdf1f54b2f399dcfd55de024200080d05",
+          "size": 4817332,
+          "sha256": "549d4ffe7a867d98d53441ae239137b2027215a8fe68ca1307fbf03e08a5523c",
           "preview": "en/comic-en-noche.jpg"
         }
       }
     },
     {
       "id": "cronografo",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Cronógrafo",
         "en": "Chronograph",
@@ -496,8 +496,8 @@
       },
       "author": "RideScreen",
       "file": "cronografo.rsdash",
-      "size": 4247218,
-      "sha256": "0902fa3c9f3b4a592e02d5eb3ea18614eec923947848276b50f86411879bc774",
+      "size": 4312502,
+      "sha256": "28180661a60be55b71889d384d54c52aec111af2a229ba1e27774563543743ae",
       "preview": "cronografo-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -506,17 +506,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/cronografo-en.rsdash",
-          "size": 4245967,
-          "sha256": "6c409d7e6c0de1d9ee9a155ebe0689ef4fa2c3fe1de1e6848a427013afe0b93a",
+          "size": 4311608,
+          "sha256": "33582d546f5d5620687a861e99e96f5aef20c052fc7d272db795b6874903b330",
           "preview": "en/cronografo-en-noche.jpg"
         }
       }
     },
     {
       "id": "orbita",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Órbita",
         "en": "Orbit",
@@ -536,8 +536,8 @@
       },
       "author": "RideScreen",
       "file": "orbita.rsdash",
-      "size": 4100940,
-      "sha256": "1020720ebae35ead6f680b8e59e8655cfb80e081da556c3259f1890e06894d41",
+      "size": 4013210,
+      "sha256": "d069123fea761e93e9ff9e5e4708070265c3aaf0690e86d2155cfbddb2d2a2aa",
       "preview": "orbita-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -546,17 +546,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/orbita-en.rsdash",
-          "size": 4099849,
-          "sha256": "f09b28a2ce2ae01ab92322ace0434e29f521032736d97f456e6462c78cea8225",
+          "size": 4012551,
+          "sha256": "72dff6b47bb7b785d1a76ff7306f73a24a9ad3d85ee25dcc0df355c5b21168d4",
           "preview": "en/orbita-en-noche.jpg"
         }
       }
     },
     {
       "id": "pulso",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Pulso",
         "en": "Pulse",
@@ -576,8 +576,8 @@
       },
       "author": "RideScreen",
       "file": "pulso.rsdash",
-      "size": 7757710,
-      "sha256": "570449cd4cb2260e7aecfd115b5c4b17ee051404362690c918d7f74495abf639",
+      "size": 7950284,
+      "sha256": "03abe9200315de4b5da6bb5d50e98335775f8749e3d8e89a1970254e90cb9df7",
       "preview": "pulso-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -586,17 +586,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/pulso-en.rsdash",
-          "size": 7755913,
-          "sha256": "78fcfc2f6beed3f464bbccaedacc4489c8f1fb4e534d2f93cc49766e38d3810b",
+          "size": 7958608,
+          "sha256": "1aa7d660e1a086bac554d21d84fc0b91df02b6f4fd2c5d28c986f105c6332e83",
           "preview": "en/pulso-en-noche.jpg"
         }
       }
     },
     {
       "id": "rally-raid",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Rally Raid",
         "ca": "Rally Raid"
@@ -615,8 +615,8 @@
       },
       "author": "RideScreen",
       "file": "rally-raid.rsdash",
-      "size": 3086109,
-      "sha256": "7225046b50c71b3c7034f1fb0a116595ed1a1db4b4a4ef0c40879dae5f110cb2",
+      "size": 2978370,
+      "sha256": "5a0b728cb9874ff4d6b4d164bd934479b6d534a546b5bf42d168c26091de8427",
       "preview": "rally-raid-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -625,17 +625,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/rally-raid-en.rsdash",
-          "size": 3079935,
-          "sha256": "5ca301bb0faf841e82ea21ade65d43cfcb5474d51444cb406e45675e00353bc9",
+          "size": 2971830,
+          "sha256": "8300e99db30bc5227b9c2dcf590f7bfb8c08216aed84c591121c3298e626ff49",
           "preview": "en/rally-raid-en-noche.jpg"
         }
       }
     },
     {
       "id": "salidas",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Salidas",
         "en": "Departures",
@@ -655,8 +655,8 @@
       },
       "author": "RideScreen",
       "file": "salidas.rsdash",
-      "size": 3021581,
-      "sha256": "6406985c67aa38e675117a9877f6b7a291ff3cf4d2247513b1a8d4a7913366c7",
+      "size": 3100508,
+      "sha256": "980c4a53a437c0c7e51204db9e57363479a6327a87e9a5dce38c6ba93bfef604",
       "preview": "salidas-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -665,17 +665,17 @@
       ],
       "variants": {
         "en": {
-          "version": 2,
+          "version": 3,
           "file": "en/salidas-en.rsdash",
-          "size": 3020822,
-          "sha256": "b27678ed1be0ce41eb90ed9f5105f596b6b89d5ef1e9ba37cef560674754a701",
+          "size": 3093150,
+          "sha256": "dfb751e3063ca9c44d350d02c1596afdadcf2c5ca18fc28ed38538a9c36e9d83",
           "preview": "en/salidas-en-noche.jpg"
         }
       }
     },
     {
       "id": "tinta",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Tinta",
         "en": "Ink",
@@ -695,8 +695,8 @@
       },
       "author": "RideScreen",
       "file": "tinta.rsdash",
-      "size": 2665490,
-      "sha256": "6c901e089c4822fcf17be34b5a07b1724d9990575ab3191c3cdbbe1a4d1349cd",
+      "size": 2584727,
+      "sha256": "a014e5f01679ac19de952d8d98728f2320d6434e672da172332c19ffae215d8f",
       "preview": "tinta-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -705,17 +705,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/tinta-en.rsdash",
-          "size": 2662804,
-          "sha256": "677b1274e8f2e3099ba3e63da4fbde725fa5a9c66326de8c4315a297691138de",
+          "size": 2580860,
+          "sha256": "dfde986e542cd4bb2c7ed680728805328878723170cf002e0ee8b60d63f5f32e",
           "preview": "en/tinta-en-noche.jpg"
         }
       }
     },
     {
       "id": "vatios",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Vatios",
         "en": "Watts",
@@ -735,8 +735,8 @@
       },
       "author": "RideScreen",
       "file": "vatios.rsdash",
-      "size": 3510005,
-      "sha256": "513bce25e380ffe98bfc419edc7dcd1fdfbfe8e767ee2d7d2c2fede0c9bfcff4",
+      "size": 3452675,
+      "sha256": "4e6ec21197a6b30670f65b1070c475d75df1f3e7f63ac059e1a1c707c1d17e73",
       "preview": "vatios-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -745,17 +745,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/vatios-en.rsdash",
-          "size": 3505438,
-          "sha256": "a3cdb7d3432b9c33ec74a48ee8dc87fa1c990ee964ebebbaf0f153fc10416cd9",
+          "size": 3446007,
+          "sha256": "aaf06c4a5caee42746dd2bce28eaa366f989b274aa83bd710a0e32f3703731e8",
           "preview": "en/vatios-en-noche.jpg"
         }
       }
     },
     {
       "id": "vitral",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Vitral",
         "en": "Stained Glass",
@@ -775,8 +775,8 @@
       },
       "author": "RideScreen",
       "file": "vitral.rsdash",
-      "size": 4187947,
-      "sha256": "7bd7965cc554b57ee8af30acf5ad6f4cc0ce6d02c520278e1a2350f7240e3d9d",
+      "size": 4076130,
+      "sha256": "dee0a0a904b687931d82b3d02174b8ca4f0a4bf519deae543aa968b1852bff3d",
       "preview": "vitral-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -785,10 +785,10 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/vitral-en.rsdash",
-          "size": 4186320,
-          "sha256": "edfe7eb821deff99dc0deedd480f66ba04f6d705fb3b82f09b93089157f6ea76",
+          "size": 4075906,
+          "sha256": "d4fd0e5f7f044864464ac8af76aea11df6fe0147283d06b572618890c2e415fa",
           "preview": "en/vitral-en-noche.jpg"
         }
       }
@@ -824,7 +824,7 @@
     },
     {
       "id": "arcade",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Arcade",
         "en": "Arcade",
@@ -844,8 +844,8 @@
       },
       "author": "RideScreen",
       "file": "arcade.rsdash",
-      "size": 49158,
-      "sha256": "3582f90196e3d0603d7ea8bd6b257c5ab0230ca925b05467d132b4974acbb178",
+      "size": 107386,
+      "sha256": "05a7c535128642de672753e4693b8975e8df14f962ae2af2b37ecd8c4d0bb224",
       "preview": "arcade-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -854,17 +854,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/arcade-en.rsdash",
-          "size": 49084,
-          "sha256": "1c8986fd243667266308e47d1f8ff72884d3afe9ec3d92d77f046ffeb46564cb",
+          "size": 100963,
+          "sha256": "001933d824d767bee0c1662c8892a4967cd7a283e1cd3e98234bc2b8aacbf41a",
           "preview": "en/arcade-en-noche.jpg"
         }
       }
     },
     {
       "id": "berlinetta",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Berlinetta",
         "en": "Berlinetta",
@@ -884,8 +884,8 @@
       },
       "author": "RideScreen",
       "file": "berlinetta.rsdash",
-      "size": 3121185,
-      "sha256": "52d45ab730cb0ae6981f27733cbaad839858ac1013fccc726431ff6c1c7f595a",
+      "size": 3110677,
+      "sha256": "314f71a93cdf93977cbaa566ce179e64151979333a1628abb2a0f7b52acc81fe",
       "preview": "berlinetta-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -895,7 +895,7 @@
     },
     {
       "id": "carguero",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Carguero",
         "en": "Freighter",
@@ -915,8 +915,8 @@
       },
       "author": "RideScreen",
       "file": "carguero.rsdash",
-      "size": 2081172,
-      "sha256": "754cfec431fd99d945bb052cadbd0297992c193c47796996f5f36cb7e3dc60b0",
+      "size": 2006886,
+      "sha256": "662b3768d7e93eb90f04fe50df9a74c38f384752bd4aba5aed18eb0fd5218723",
       "preview": "carguero-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -925,10 +925,10 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/carguero-en.rsdash",
-          "size": 2064167,
-          "sha256": "cc548993478b72c1cd2b9cf43d247e0c79cbff5215ce09b415aa0927c0b918c4",
+          "size": 1990770,
+          "sha256": "f02dc81b29392e3bdf8e602dfce4b9e0d1d2de4546985e2dd37d87467bd2875c",
           "preview": "en/carguero-en-noche.jpg"
         }
       }
@@ -995,7 +995,7 @@
     },
     {
       "id": "cinta",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Cinta",
         "en": "Ribbon",
@@ -1015,8 +1015,8 @@
       },
       "author": "RideScreen",
       "file": "cinta.rsdash",
-      "size": 3997194,
-      "sha256": "214b2def68cf93287a8aac3fb497163d779da3da56dc3f3b7327641486a98cd4",
+      "size": 4039678,
+      "sha256": "0ac904537c872d6f7fb51b62a78bad13f4767578f3460ec2ea8a10130f73d005",
       "preview": "cinta-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1025,17 +1025,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/cinta-en.rsdash",
-          "size": 3995528,
-          "sha256": "12544c214e597d08ab68bbc7c665c50f1a60bd58fb49bb62c5dce4ea17931eaa",
+          "size": 4036089,
+          "sha256": "af9026ca93f3739cf939d8687ac6353df0f6b8cc85c7649b85ba3eca58cc662c",
           "preview": "en/cinta-en-noche.jpg"
         }
       }
     },
     {
       "id": "distrito-neon",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Distrito Neón",
         "en": "Neon District",
@@ -1055,8 +1055,8 @@
       },
       "author": "RideScreen",
       "file": "distrito-neon.rsdash",
-      "size": 3825639,
-      "sha256": "4b60781e498acdb972dc126aba4de1c2043f90186899313bdfff0bc0fa61d88c",
+      "size": 3697994,
+      "sha256": "3cd7b403068a650a0437298601f28c0892f47be3f5851c65637a481f0f91392d",
       "preview": "distrito-neon-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "fluorescente",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Fluorescente",
         "en": "Fluorescent",
@@ -1086,8 +1086,8 @@
       },
       "author": "RideScreen",
       "file": "fluorescente.rsdash",
-      "size": 1557984,
-      "sha256": "49ec7fe3ea17c7c09951d63849c0ead57b25045880624ad3eb60e6d7d0e8ccf8",
+      "size": 1590024,
+      "sha256": "13cc44111ee32719e936cc7cc7fc9f15a5590dd1ce7502451ed9c1a4fba3fa31",
       "preview": "fluorescente-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1096,10 +1096,10 @@
       ],
       "variants": {
         "en": {
-          "version": 2,
+          "version": 3,
           "file": "en/fluorescente-en.rsdash",
-          "size": 1553846,
-          "sha256": "7b84530b296348f5ed546eb62cc414524c1229eb76dbfc02044f8c0993f6c57a",
+          "size": 1584164,
+          "sha256": "1714e46b95327f710128b55424a3f92c4cb8e53ee8ee104e2974ad928b094458",
           "preview": "en/fluorescente-en-noche.jpg"
         }
       }
@@ -1136,7 +1136,7 @@
     },
     {
       "id": "linea",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Línea",
         "en": "Line",
@@ -1156,8 +1156,8 @@
       },
       "author": "RideScreen",
       "file": "linea.rsdash",
-      "size": 3606296,
-      "sha256": "211a1a95b110869ed80493d23bd88e9bfa910bfd8bf77848272c2ac12362ff74",
+      "size": 3496075,
+      "sha256": "dab98ca0650f8075fcebb4a0918634109df58d0832a401e162c066d28387fd60",
       "preview": "linea-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1166,17 +1166,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/linea-en.rsdash",
-          "size": 3601494,
-          "sha256": "0a3d5b450549c3b656f623405e4a28c2f174c1b3a3c10faa35f87e98d97672e6",
+          "size": 3489912,
+          "sha256": "4001cf93335714399377c48a40d13607e27fb59b96b345427d7aa29a416ed893",
           "preview": "en/linea-en-noche.jpg"
         }
       }
     },
     {
       "id": "lupa",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Lupa",
         "en": "Magnifier",
@@ -1196,8 +1196,8 @@
       },
       "author": "RideScreen",
       "file": "lupa.rsdash",
-      "size": 3512123,
-      "sha256": "46a6795335e1fd49273681760c9309fc54b83c00894dd4f0749339b396f44622",
+      "size": 3373473,
+      "sha256": "92075a62fa5ed64d41600f782b9c9428d866a1b536410b2e18bd7ba116b06644",
       "preview": "lupa-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1206,17 +1206,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/lupa-en.rsdash",
-          "size": 3511305,
-          "sha256": "475f47fdea79e703b261a354b6bc854854eb6ce07b37ddb90b28fb4186a15ea6",
+          "size": 3372436,
+          "sha256": "ecf1b298c0024d88755aa47797289b6d3e0b64ef06d0481df93e9ac9364619cc",
           "preview": "en/lupa-en-noche.jpg"
         }
       }
     },
     {
       "id": "magma",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Magma",
         "en": "Magma",
@@ -1236,8 +1236,8 @@
       },
       "author": "RideScreen",
       "file": "magma.rsdash",
-      "size": 2476339,
-      "sha256": "69873f3a114d52479c576374db99779005a1fd01695862d63b81e1a696c7cc08",
+      "size": 2433205,
+      "sha256": "755dda5de3526a6fc16c96966957f354413016f62271cf512d45577ebf954f83",
       "preview": "magma-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1246,10 +1246,10 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/magma-en.rsdash",
-          "size": 2474906,
-          "sha256": "8b6272b8a8d534124e39414df4563a76f7f9ce4d58adf33e177b505231263e3b",
+          "size": 2429304,
+          "sha256": "d3ac63f713ae12d40fdb5db5eb0655648b20307f8f6c6574a3102c7f460c8ec1",
           "preview": "en/magma-en-noche.jpg"
         }
       }
@@ -1286,7 +1286,7 @@
     },
     {
       "id": "neon",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Neón",
         "en": "Neon",
@@ -1306,8 +1306,8 @@
       },
       "author": "RideScreen",
       "file": "neon.rsdash",
-      "size": 3442616,
-      "sha256": "fc0d3dd638d260f8917c39139f8abccb0127bcab5fb19f37b254642992d0b7e9",
+      "size": 3448245,
+      "sha256": "cc96bff236967eec91ce03beae869cd5b776e877df6c9dfb6850eafa14b23b1d",
       "preview": "neon-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1316,17 +1316,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/neon-en.rsdash",
-          "size": 3436078,
-          "sha256": "908236def360e57959f6bde28830c984491cd2ac49d301c158db6c76452ee8fe",
+          "size": 3440309,
+          "sha256": "b29721f9bd5ba041a98a13ac441051281313a83a82bef6c540479bf4439d7d03",
           "preview": "en/neon-en-noche.jpg"
         }
       }
     },
     {
       "id": "nixie",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Nixie",
         "en": "Nixie",
@@ -1346,8 +1346,8 @@
       },
       "author": "RideScreen",
       "file": "nixie.rsdash",
-      "size": 3127965,
-      "sha256": "6088aa75952c7da9e8b1986669c57a3817f9fe470757cc920e543b36f9d5e2d1",
+      "size": 3244563,
+      "sha256": "d7b8426b1bcef78bb08ad03d7493630be6d38f343795bc7b9040c01c74d4ee7f",
       "preview": "nixie-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1356,17 +1356,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/nixie-en.rsdash",
-          "size": 3125369,
-          "sha256": "f4f7f2df38c25c29735b51d4c92e55e8a401f5ca7da33a68aaf389262ce7030e",
+          "size": 3242297,
+          "sha256": "3e83e8b315d99e52a86d14a58c29c5cd96be60a11b650414cc09c5eaac781d62",
           "preview": "en/nixie-en-noche.jpg"
         }
       }
     },
     {
       "id": "refugio",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Refugio",
         "en": "Shelter",
@@ -1386,8 +1386,8 @@
       },
       "author": "RideScreen",
       "file": "refugio.rsdash",
-      "size": 4623165,
-      "sha256": "7f1ca4cdac450f5557c7a016f65a61e1a5df7ac6efd6292be626c2927b1b1f06",
+      "size": 4716565,
+      "sha256": "b0d2b0a1a974146f8e66032ed900fadb610a8d9c14fdd0e54c94dbcc60699be6",
       "preview": "refugio-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -1396,17 +1396,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/refugio-en.rsdash",
-          "size": 4612224,
-          "sha256": "015e02bc96a6c3fe9de62e1c36c122658e9bb0f8df643e409e23ed23d658f6c5",
+          "size": 4675350,
+          "sha256": "ce541e7f31ffa8fa47c931ef90cdd831eee91af089a4c22d761529f367f303dd",
           "preview": "en/refugio-en-noche.jpg"
         }
       }
     },
     {
       "id": "superbike-90",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Superbike 90",
         "en": "Superbike 90",
@@ -1426,8 +1426,8 @@
       },
       "author": "RideScreen",
       "file": "superbike-90.rsdash",
-      "size": 1096740,
-      "sha256": "bdf5ab8d66a05bfb93b1ba873ccb79b52f6030ce69c8813f29cb5d34d7817139",
+      "size": 1090658,
+      "sha256": "e70e925bbd9214c7d35e8a4f15586cdebcde4622ba17c7ce0e5ccaf28755b8b4",
       "preview": "superbike-90-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1436,17 +1436,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/superbike-90-en.rsdash",
-          "size": 1095430,
-          "sha256": "03cd273a3d4449aa28391e380a59a038f1a32fc6b312ae47c8169923470c16e8",
+          "size": 1089268,
+          "sha256": "01700282c0241a14f7b27d2810ecefcc7c0ff0a3f7c11b8e7e687c289e220b13",
           "preview": "en/superbike-90-en-noche.jpg"
         }
       }
     },
     {
       "id": "vinilo",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Vinilo",
         "en": "Vinyl",
@@ -1466,8 +1466,8 @@
       },
       "author": "RideScreen",
       "file": "vinilo.rsdash",
-      "size": 4303998,
-      "sha256": "6b2345bf62b93620088cb022c833b8ef396c460452e963057869c1e6244d70bf",
+      "size": 4200023,
+      "sha256": "a86b950a3703594129c26fecf7759a261587dd714cb3555ec5f0c0afc44b0348",
       "preview": "vinilo-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1476,17 +1476,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/vinilo-en.rsdash",
-          "size": 4303108,
-          "sha256": "ca6b0f49bda82b453a69b3f2a325d35eaf4bb95cbd69c04fe597282c1aca4cdd",
+          "size": 4199690,
+          "sha256": "e43ae9aeb69733e116ed225eca22728b33ced1d925e464ec88e784501a8907f1",
           "preview": "en/vinilo-en-noche.jpg"
         }
       }
     },
     {
       "id": "visor",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Visor",
         "en": "Visor",
@@ -1506,8 +1506,8 @@
       },
       "author": "RideScreen",
       "file": "visor.rsdash",
-      "size": 1405742,
-      "sha256": "7046d42ef7e87a94eb1e49c512c68d1d464ad37eef6a0a614edc724e40f496b8",
+      "size": 1319903,
+      "sha256": "69508bc56a37829e8aa1be83e6c176bec472856932e405594ec92df159a49380",
       "preview": "visor-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -1516,17 +1516,17 @@
       ],
       "variants": {
         "en": {
-          "version": 1,
+          "version": 2,
           "file": "en/visor-en.rsdash",
-          "size": 1402516,
-          "sha256": "fa699344ee8b057a195a9496808a686ec705badd084de16f07a71d9c8a35b189",
+          "size": 1317095,
+          "sha256": "4bf301f71215b5a5aee9b3aa46153ed8d695d7d30c0a2cb4e07faf478f735409",
           "preview": "en/visor-en-noche.jpg"
         }
       }
     },
     {
       "id": "asfalto",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Asfalto",
         "en": "Asphalt",
@@ -1538,8 +1538,8 @@
       },
       "author": "RideScreen",
       "file": "asfalto.rsdash",
-      "size": 5273471,
-      "sha256": "c13d90e4e9759e0bfccfad3180cd2e617044ec2cab9d1b75a885698fcecbb698",
+      "size": 5687009,
+      "sha256": "f1258807fa89b33f881f3f40b7f3b1915797d4f7092785e5bef8a48f08f0e418",
       "preview": "asfalto-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1549,7 +1549,7 @@
     },
     {
       "id": "bitacora",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Bitácora",
         "en": "Logbook",
@@ -1561,8 +1561,8 @@
       },
       "author": "RideScreen",
       "file": "bitacora.rsdash",
-      "size": 3255543,
-      "sha256": "4b7297a497bbd8d1df62cc5acf292aaf4248b20036bddfcc2a1080502312f139",
+      "size": 3136836,
+      "sha256": "5ba649574abf0408b30464fda1a158901e2fda476f540686987f417814ad9842",
       "preview": "bitacora-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -1572,7 +1572,7 @@
     },
     {
       "id": "constelacion",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Constelación",
         "en": "Constellation",
@@ -1584,8 +1584,8 @@
       },
       "author": "RideScreen",
       "file": "constelacion.rsdash",
-      "size": 407925,
-      "sha256": "0515b68d762094cceac3764b27c21cb00c83431e50a855cfe355bd24afecb20a",
+      "size": 528801,
+      "sha256": "663e40c975581684f06baf5bdb34f575e8af44f85c4d89cabcfaa32840512e8c",
       "preview": "constelacion-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1595,7 +1595,7 @@
     },
     {
       "id": "dorsal",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Dorsal",
         "en": "Race Plate",
@@ -1607,8 +1607,8 @@
       },
       "author": "RideScreen",
       "file": "dorsal.rsdash",
-      "size": 945159,
-      "sha256": "c968101fb56b5e8830fad07838bf16296d5b99101639e0fda26ccb1541589811",
+      "size": 888503,
+      "sha256": "0eb71dd808b4455aa7a76b26601b5b922ea8de719b08f73c9da87fcf81bea700",
       "preview": "dorsal-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1618,7 +1618,7 @@
     },
     {
       "id": "estarcido",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Estarcido",
         "en": "Stencil",
@@ -1630,8 +1630,8 @@
       },
       "author": "RideScreen",
       "file": "estarcido.rsdash",
-      "size": 1679796,
-      "sha256": "9cb0d3d9d12c4d991bc8bed4a7f21c6b43f3fb89d5b16e1597c59f7bb58ffee2",
+      "size": 1507924,
+      "sha256": "86eb52c8d3aefc2ca8bd460891f903205798057b99ef8c45b7e02614cfed6258",
       "preview": "estarcido-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1641,7 +1641,7 @@
     },
     {
       "id": "etiqueta",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Etiqueta",
         "en": "Label",
@@ -1653,8 +1653,8 @@
       },
       "author": "RideScreen",
       "file": "etiqueta.rsdash",
-      "size": 1354728,
-      "sha256": "aaa068b1e394a670524608e35343c44061b77e3200e9f3fb5352ce1dd74ff189",
+      "size": 1202905,
+      "sha256": "75b2607ca42c21a0a0cbb63905c14a238bdebd5c6c2dea4658713dda8deb6ed8",
       "preview": "etiqueta-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1664,7 +1664,7 @@
     },
     {
       "id": "holo",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Holo",
         "en": "Holo",
@@ -1676,8 +1676,8 @@
       },
       "author": "RideScreen",
       "file": "holo.rsdash",
-      "size": 3595177,
-      "sha256": "e5d3dc55124f15a492a38b2999ce0ed60dcb3bfa3166150eee5c3fa02e913cd8",
+      "size": 3565043,
+      "sha256": "6bb9dff9090b3a85eea16302aa671b8a2fc6ea8d4dd8999a08cf9ffc274ae30c",
       "preview": "holo-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1687,7 +1687,7 @@
     },
     {
       "id": "metro",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Metro",
         "en": "Metro",
@@ -1699,8 +1699,8 @@
       },
       "author": "RideScreen",
       "file": "metro.rsdash",
-      "size": 80631,
-      "sha256": "cfc3b3d774505c1da64197254c46ef65f55c2b53e601e26868c6aadcc7444a90",
+      "size": 97796,
+      "sha256": "e150497e910b924533b14ec0959d27d8179f2fd31dc0a35004e94e7c40e8aeca",
       "preview": "metro-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -1710,7 +1710,7 @@
     },
     {
       "id": "papel",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Papel",
         "en": "Paper",
@@ -1722,8 +1722,8 @@
       },
       "author": "RideScreen",
       "file": "papel.rsdash",
-      "size": 530447,
-      "sha256": "c5ffc6024df7b60b0fb4d704d7da2ae9f4ba6528d31155045cd298300a120897",
+      "size": 599151,
+      "sha256": "eb996f565deaa360b583351e6b0605edbf2309d872cdac2584be31634507400c",
       "preview": "papel-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1733,7 +1733,7 @@
     },
     {
       "id": "pentagrama",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Pentagrama",
         "en": "Stave",
@@ -1745,8 +1745,8 @@
       },
       "author": "RideScreen",
       "file": "pentagrama.rsdash",
-      "size": 79389,
-      "sha256": "9528289ad3322d6dfa590c98d5f12c33a287b67e7687e445e85effa5921ed9b4",
+      "size": 130135,
+      "sha256": "08cf78e85b5bde135bbf5aece12cecae7c9f26440a6af66bade6f8518b8f1774",
       "preview": "pentagrama-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1756,7 +1756,7 @@
     },
     {
       "id": "portada",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Portada",
         "en": "Cover",
@@ -1768,8 +1768,8 @@
       },
       "author": "RideScreen",
       "file": "portada.rsdash",
-      "size": 1787098,
-      "sha256": "3dfddc1bd955ffa734ea4f7276323c806d8a09c08f893047ef4b990b69b25acc",
+      "size": 1654562,
+      "sha256": "e784d68d3573fdde2bdb0225991a7a445a8af16d9088711a4baaeba5e0560e84",
       "preview": "portada-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1779,7 +1779,7 @@
     },
     {
       "id": "punto-cruz",
-      "version": 2,
+      "version": 3,
       "name": {
         "es": "Punto de cruz",
         "en": "Cross-stitch",
@@ -1791,8 +1791,8 @@
       },
       "author": "RideScreen",
       "file": "punto-cruz.rsdash",
-      "size": 61911,
-      "sha256": "cc1d887f04cbd98bc802b60bf011cb75dc8a0739cec904ae2e76b86547898441",
+      "size": 104858,
+      "sha256": "2853d5da44cbd0ce5495f9a7bed93bb331c10ca83a9223ea281fbc92b67f943c",
       "preview": "punto-cruz-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1802,7 +1802,7 @@
     },
     {
       "id": "rejilla",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Rejilla",
         "en": "Grid",
@@ -1814,8 +1814,8 @@
       },
       "author": "RideScreen",
       "file": "rejilla.rsdash",
-      "size": 580284,
-      "sha256": "5ff43243b5fb953ca1a2c5954c50d9171741b87a49c745c32289f5e7b544de36",
+      "size": 481893,
+      "sha256": "9c0e9a077874921a6a9cda585faf33cc681094cc279731e9df5930754dec319f",
       "preview": "rejilla-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -1825,7 +1825,7 @@
     },
     {
       "id": "riso",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Riso",
         "en": "Riso",
@@ -1837,8 +1837,8 @@
       },
       "author": "RideScreen",
       "file": "riso.rsdash",
-      "size": 1478733,
-      "sha256": "e2365e95ebb9f7d7939f5cec3c435f8e4f96f06b0e529a90401bf201835a5445",
+      "size": 1380369,
+      "sha256": "e4f7ebe1f61080da5be742fa65c0e71a107cae7564a13736514efd63636b46a1",
       "preview": "riso-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1848,7 +1848,7 @@
     },
     {
       "id": "sello",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Sello",
         "en": "Stamp",
@@ -1860,8 +1860,8 @@
       },
       "author": "RideScreen",
       "file": "sello.rsdash",
-      "size": 122020,
-      "sha256": "2824876f1625876356785786680ef8417bc8941c142b68ff6cc639d3c4e0de43",
+      "size": 174570,
+      "sha256": "9b9d4b04cf09cbe1f338df4f0c8dde88bbf72e4c41bc0f99e8ad7c9a23fdf27f",
       "preview": "sello-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -1871,7 +1871,7 @@
     },
     {
       "id": "senal",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Señal",
         "en": "Road Sign",
@@ -1883,8 +1883,8 @@
       },
       "author": "RideScreen",
       "file": "senal.rsdash",
-      "size": 634101,
-      "sha256": "940956f07d027291bce2484b3297376da2c2e708f61133b6db8fac4f478282a5",
+      "size": 573119,
+      "sha256": "8fb0715080ab702db19c28969553f397855b8630c4ea969ea169a626e38d7165",
       "preview": "senal-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1894,7 +1894,7 @@
     },
     {
       "id": "termo",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Termo",
         "en": "Thermal",
@@ -1906,8 +1906,8 @@
       },
       "author": "RideScreen",
       "file": "termo.rsdash",
-      "size": 978158,
-      "sha256": "f0d0ef9d0aff63949a7f03dbb6ecf8136feb5b4c338e3eaebf6b5f94f8e78cc0",
+      "size": 922925,
+      "sha256": "4ef2b786e25cfb1a04f3d042bad944c616a7d720c17cafe2fb279ca47c715e54",
       "preview": "termo-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1917,7 +1917,7 @@
     },
     {
       "id": "ticket",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Ticket",
         "en": "Receipt",
@@ -1929,8 +1929,8 @@
       },
       "author": "RideScreen",
       "file": "ticket.rsdash",
-      "size": 2203012,
-      "sha256": "841759c5197da5fdcd8ee6b8cfad37551cb4543114622662e7e03603c60e2c34",
+      "size": 2062148,
+      "sha256": "58411e2475d661aee036f34ef5cc445f0f494b97f8309c3f9ed7041a31203c7c",
       "preview": "ticket-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1940,7 +1940,7 @@
     },
     {
       "id": "vanguardia",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Vanguardia",
         "en": "Avant-garde",
@@ -1952,8 +1952,8 @@
       },
       "author": "RideScreen",
       "file": "vanguardia.rsdash",
-      "size": 76252,
-      "sha256": "abe30a5d6c46b1dab1f595c619441c1ff93b18691850f214842ad37761712f2a",
+      "size": 123522,
+      "sha256": "d5c5d322f2a69648d5f7cf579056951ae079b1af05864f8bf6431c2d2474ca22",
       "preview": "vanguardia-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -1963,7 +1963,7 @@
     },
     {
       "id": "vhs",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "VHS",
         "en": "VHS",
@@ -1975,8 +1975,8 @@
       },
       "author": "RideScreen",
       "file": "vhs.rsdash",
-      "size": 293340,
-      "sha256": "b29e06988c7070ed6e472f1f6ac0e006225a0117e8a74c0e1ac64035586756c9",
+      "size": 356539,
+      "sha256": "36c7e8f9e2c157e3088bd79c34a6f2d48ffcbffe9fbf3f828660f45a43c3085c",
       "preview": "vhs-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2165,7 +2165,7 @@
     },
     {
       "id": "abisal",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Abisal",
         "en": "Abyss",
@@ -2177,8 +2177,8 @@
       },
       "author": "RideScreen",
       "file": "abisal.rsdash",
-      "size": 2032710,
-      "sha256": "c22711a7cd091d48771f6af3fdfe016b7b69e2aeacc98e1df4b9b2b256051147",
+      "size": 2520748,
+      "sha256": "89af34979d4bcccfe23d187f21480391b3200f816bc51bac4a7e13e4033d4c4e",
       "preview": "abisal-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2188,7 +2188,7 @@
     },
     {
       "id": "calavera",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Calavera",
         "en": "Sugar Skull",
@@ -2200,8 +2200,8 @@
       },
       "author": "RideScreen",
       "file": "calavera.rsdash",
-      "size": 1660068,
-      "sha256": "859b4a5b1a4c57649a5f1bec9490924a2aa87ea5782cd464fc6fecb5d731ff55",
+      "size": 2866223,
+      "sha256": "78f1dbc160816028ad5f1ed369ccd49b7332c83e3463a915ed5b7d52ba3b3e9a",
       "preview": "calavera-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2211,7 +2211,7 @@
     },
     {
       "id": "cara-a",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Cara A",
         "en": "Side A",
@@ -2223,8 +2223,8 @@
       },
       "author": "RideScreen",
       "file": "cara-a.rsdash",
-      "size": 1964661,
-      "sha256": "8496894a1b4c5a20683f29154fd3c2bf0484d7a3ec2c5dd62f2f150d680373aa",
+      "size": 2493671,
+      "sha256": "c5cad04f9b15c5801bb1d1e44ef122edf9e78d1c0903ae12d3e375fca50fb8cb",
       "preview": "cara-a-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2234,7 +2234,7 @@
     },
     {
       "id": "cosmonauta",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Cosmonauta",
         "en": "Cosmonaut",
@@ -2246,8 +2246,8 @@
       },
       "author": "RideScreen",
       "file": "cosmonauta.rsdash",
-      "size": 1139931,
-      "sha256": "d34e2d9b17c3c25b835c4f9a6cc90bf5d1124f172eafec8c0dd211775a152367",
+      "size": 1467946,
+      "sha256": "4cc38a4481b432af5b683c7dff88d87cb211078cbc88e0cac139ca6bdca05688",
       "preview": "cosmonauta-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2257,7 +2257,7 @@
     },
     {
       "id": "diafragma",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Diafragma",
         "en": "Aperture",
@@ -2269,8 +2269,8 @@
       },
       "author": "RideScreen",
       "file": "diafragma.rsdash",
-      "size": 4500926,
-      "sha256": "ad6ad97eb484c93e9d0e8456a13a8b07744f467e80853eb6698124179807b512",
+      "size": 4610112,
+      "sha256": "35ce6f23d9c9baa97f05d270a86436bf899e9958b126ab882f05af62d834bde5",
       "preview": "diafragma-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2280,7 +2280,7 @@
     },
     {
       "id": "dragon",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Dragón",
         "en": "Dragon",
@@ -2292,8 +2292,8 @@
       },
       "author": "RideScreen",
       "file": "dragon.rsdash",
-      "size": 2450943,
-      "sha256": "4a225000e9ae087cf754a5fbf2a20c92269a0349e9f131d075924d4ede5b3831",
+      "size": 3597860,
+      "sha256": "536479b18bf2f3b7c69a3e0513c2e7dcca69b325304b8782886fec427261011f",
       "preview": "dragon-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2303,7 +2303,7 @@
     },
     {
       "id": "eclipse",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Eclipse",
         "en": "Eclipse",
@@ -2315,8 +2315,8 @@
       },
       "author": "RideScreen",
       "file": "eclipse.rsdash",
-      "size": 2035411,
-      "sha256": "a2bd5cdeea1479037febb7e1d4c2bee1f85c5bd079b0403e6b7360fc206793e4",
+      "size": 3054045,
+      "sha256": "94f2b6a43dc42be1456257e2341597c8da245b3a2c2ba1eb4d556a1079b78b06",
       "preview": "eclipse-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2326,7 +2326,7 @@
     },
     {
       "id": "estanque",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Estanque",
         "en": "Koi Pond",
@@ -2338,8 +2338,8 @@
       },
       "author": "RideScreen",
       "file": "estanque.rsdash",
-      "size": 500679,
-      "sha256": "ba00d4a8119182d65c6d7b6420cf94c6490ac2428d2e4d599bc3ede6bd4c0982",
+      "size": 934422,
+      "sha256": "9a10dd9a82b0e9b39ea17030f51c696a0fa8a5d5bc06fa63d6adbe03a891be4b",
       "preview": "estanque-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2349,7 +2349,7 @@
     },
     {
       "id": "faro",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Faro",
         "en": "Lighthouse",
@@ -2361,8 +2361,8 @@
       },
       "author": "RideScreen",
       "file": "faro.rsdash",
-      "size": 1309784,
-      "sha256": "1096e8ee87ce60a56db89a630b32dd071b8ce2c81706478cd5cd6e171106cb5a",
+      "size": 1601286,
+      "sha256": "554d6cd88e2d54ff443364f3e4675358ee4dcf28194fdf293724c46df0223a1a",
       "preview": "faro-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2372,7 +2372,7 @@
     },
     {
       "id": "fin-de-trayecto",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Fin de trayecto",
         "en": "End of the Line",
@@ -2384,8 +2384,8 @@
       },
       "author": "RideScreen",
       "file": "fin-de-trayecto.rsdash",
-      "size": 720301,
-      "sha256": "f79bc4636af76fbf1c1c686060313aebb893a47de2767064afbc4c789f44617f",
+      "size": 979875,
+      "sha256": "6645d8cb3a9372e40b6471993f698407365fc51ffd39bc15684974fd6e7e223e",
       "preview": "fin-de-trayecto-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2395,7 +2395,7 @@
     },
     {
       "id": "kintsugi",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Kintsugi",
         "en": "Kintsugi",
@@ -2407,8 +2407,8 @@
       },
       "author": "RideScreen",
       "file": "kintsugi.rsdash",
-      "size": 1444381,
-      "sha256": "136239e066f423b4e91469b5cfc6df566a5ce57d4bececd2a4be9a4ca570ff40",
+      "size": 1953851,
+      "sha256": "ffe06d3d54aacb62b677ad35dfbbef23ee58a33eaff9c83af9c1fa5fba8e9017",
       "preview": "kintsugi-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2418,7 +2418,7 @@
     },
     {
       "id": "lobo",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Lobo",
         "en": "Wolf",
@@ -2430,8 +2430,8 @@
       },
       "author": "RideScreen",
       "file": "lobo.rsdash",
-      "size": 1574319,
-      "sha256": "5f6ca53721566aa5dd28643f825902e7080cf2a08c6f4c786d2c76cd42bfe25c",
+      "size": 2558113,
+      "sha256": "91dc44667b569427883acd4f0a1be77ee1f9a0c0eea76b7fa14308fab2685afe",
       "preview": "lobo-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2441,7 +2441,7 @@
     },
     {
       "id": "moire",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Moaré",
         "en": "Moiré",
@@ -2453,8 +2453,8 @@
       },
       "author": "RideScreen",
       "file": "moire.rsdash",
-      "size": 2256117,
-      "sha256": "fad3e409d6d2c83e6313b45021c0629478e65c19709d51687fff019f78e9f02d",
+      "size": 3494759,
+      "sha256": "df201562d7e50949e09862c0f0b51cb208945df6cd874b3a4468700fc1e02440",
       "preview": "moire-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2464,7 +2464,7 @@
     },
     {
       "id": "noria",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Noria",
         "en": "Big Wheel",
@@ -2476,8 +2476,8 @@
       },
       "author": "RideScreen",
       "file": "noria.rsdash",
-      "size": 903443,
-      "sha256": "76ceddb400ae1565a81b7387abd75fb59e31d0ddc096c153a6de19babbd5220e",
+      "size": 1509111,
+      "sha256": "69454d78c3ec46f0eace6d4135cae18582a5c4e86cf413fc865e7a5bc3528127",
       "preview": "noria-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2487,7 +2487,7 @@
     },
     {
       "id": "ola",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "La gran ola",
         "en": "The Great Wave",
@@ -2499,8 +2499,8 @@
       },
       "author": "RideScreen",
       "file": "ola.rsdash",
-      "size": 2326288,
-      "sha256": "a56d0afb9132335c6c596a5aa77fc4366ba660fafd23f46de6a94a8f4e37afe0",
+      "size": 3446196,
+      "sha256": "9b02242004cf48906b39b09bf7c7d7623995ce5c2a8be8f4257703bd5b58c771",
       "preview": "ola-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2510,7 +2510,7 @@
     },
     {
       "id": "pasaporte",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Pasaporte",
         "en": "Passport",
@@ -2522,8 +2522,8 @@
       },
       "author": "RideScreen",
       "file": "pasaporte.rsdash",
-      "size": 1973218,
-      "sha256": "225bd54b18f2c32e668bc831deeb7a2bbc6e92c28c760f27af5fb5c2947e3dc0",
+      "size": 3044472,
+      "sha256": "cc324684a89816852572e6600d031511894bce726cf1c4dea1a159251b44a2ff",
       "preview": "pasaporte-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2533,7 +2533,7 @@
     },
     {
       "id": "sakura",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Sakura",
         "en": "Sakura",
@@ -2545,8 +2545,8 @@
       },
       "author": "RideScreen",
       "file": "sakura.rsdash",
-      "size": 3461862,
-      "sha256": "da894d5b818151b7e506bd793e928022a0fd7424c7c2bd09b7e58ae2c6ac3c35",
+      "size": 4822409,
+      "sha256": "c6958b2881cf2329363cede3dc65909ee8373298e06cddcc485e1392b8b0ccf7",
       "preview": "sakura-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2556,7 +2556,7 @@
     },
     {
       "id": "tourbillon",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Tourbillon",
         "en": "Tourbillon",
@@ -2568,8 +2568,8 @@
       },
       "author": "RideScreen",
       "file": "tourbillon.rsdash",
-      "size": 1793661,
-      "sha256": "0d709de04cb48735816a41bed3910343ef83d157efcb3cb36dfbebb6a79182c7",
+      "size": 2568620,
+      "sha256": "f1c47a61d3b2d97e2030c22cba7b9ad53bab4a81adf40bdfe63b823e18f8c6f4",
       "preview": "tourbillon-noche.jpg",
       "hasMap": false,
       "platforms": [
@@ -2579,7 +2579,7 @@
     },
     {
       "id": "volcan",
-      "version": 1,
+      "version": 2,
       "name": {
         "es": "Volcán",
         "en": "Volcano",
@@ -2591,8 +2591,8 @@
       },
       "author": "RideScreen",
       "file": "volcan.rsdash",
-      "size": 1695369,
-      "sha256": "28bf1504bb34fe6786279560ea2947e8ad9818854e39b816474e417474d6780b",
+      "size": 2760764,
+      "sha256": "8a89c009ce27ea5300f832d9c5014cb0c193d9fd35c38bb4f8b5ce673c73011b",
       "preview": "volcan-noche.jpg",
       "hasMap": false,
       "platforms": [
