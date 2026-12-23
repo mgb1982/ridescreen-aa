@@ -14,7 +14,17 @@
         "de": "Instrumente und Uhren",
         "fr": "Compteurs et cadrans",
         "pt": "Mostradores e relógios",
-        "th": "มาตรวัดและหน้าปัด"
+        "th": "มาตรวัดและหน้าปัด",
+        "bg": "Уреди и циферблати",
+        "cs": "Budíky a ciferníky",
+        "hu": "Műszerek és órák",
+        "ko": "계기판과 시계",
+        "nl": "Meters en klokken",
+        "pl": "Zegary i wskaźniki",
+        "ro": "Cadrane și ceasuri",
+        "tr": "Göstergeler ve saatler",
+        "uk": "Прилади та циферблати",
+        "zh": "仪表与表盘"
       }
     },
     {
@@ -29,7 +39,17 @@
         "de": "Städte",
         "fr": "Villes",
         "pt": "Cidades",
-        "th": "เมืองต่าง ๆ"
+        "th": "เมืองต่าง ๆ",
+        "bg": "Градове",
+        "cs": "Města",
+        "hu": "Városok",
+        "ko": "도시",
+        "nl": "Steden",
+        "pl": "Miasta",
+        "ro": "Orașe",
+        "tr": "Şehirler",
+        "uk": "Міста",
+        "zh": "城市"
       }
     },
     {
@@ -44,7 +64,17 @@
         "de": "Cockpits und Weltraum",
         "fr": "Cockpits et espace",
         "pt": "Cockpits e espaço",
-        "th": "ห้องนักบินและอวกาศ"
+        "th": "ห้องนักบินและอวกาศ",
+        "bg": "Кабини и космос",
+        "cs": "Kokpity a vesmír",
+        "hu": "Pilótafülkék és űr",
+        "ko": "조종석과 우주",
+        "nl": "Cockpits en ruimte",
+        "pl": "Kokpity i kosmos",
+        "ro": "Cabine și spațiu",
+        "tr": "Kokpitler ve uzay",
+        "uk": "Кабіни та космос",
+        "zh": "座舱与太空"
       }
     },
     {
@@ -59,7 +89,17 @@
         "de": "Neon und Videospiele",
         "fr": "Néon et jeux vidéo",
         "pt": "Néon e videojogos",
-        "th": "นีออนและวิดีโอเกม"
+        "th": "นีออนและวิดีโอเกม",
+        "bg": "Неон и видеоигри",
+        "cs": "Neon a videohry",
+        "hu": "Neon és videojátékok",
+        "ko": "네온과 비디오 게임",
+        "nl": "Neon en videogames",
+        "pl": "Neon i gry wideo",
+        "ro": "Neon și jocuri video",
+        "tr": "Neon ve video oyunları",
+        "uk": "Неон і відеоігри",
+        "zh": "霓虹与电子游戏"
       }
     },
     {
@@ -74,7 +114,17 @@
         "de": "Natur und Tiere",
         "fr": "Nature et animaux",
         "pt": "Natureza e animais",
-        "th": "ธรรมชาติและสัตว์"
+        "th": "ธรรมชาติและสัตว์",
+        "bg": "Природа и животни",
+        "cs": "Příroda a zvířata",
+        "hu": "Természet és állatok",
+        "ko": "자연과 동물",
+        "nl": "Natuur en dieren",
+        "pl": "Natura i zwierzęta",
+        "ro": "Natură și animale",
+        "tr": "Doğa ve hayvanlar",
+        "uk": "Природа й тварини",
+        "zh": "自然与动物"
       }
     },
     {
@@ -89,7 +139,17 @@
         "de": "Kunst und Plakate",
         "fr": "Art et affiches",
         "pt": "Arte e cartazes",
-        "th": "ศิลปะและโปสเตอร์"
+        "th": "ศิลปะและโปสเตอร์",
+        "bg": "Изкуство и плакати",
+        "cs": "Umění a plakáty",
+        "hu": "Művészet és plakátok",
+        "ko": "예술과 포스터",
+        "nl": "Kunst en posters",
+        "pl": "Sztuka i plakaty",
+        "ro": "Artă și afișe",
+        "tr": "Sanat ve posterler",
+        "uk": "Мистецтво й плакати",
+        "zh": "艺术与海报"
       }
     },
     {
@@ -104,7 +164,17 @@
         "de": "Gegenstände",
         "fr": "Objets",
         "pt": "Objetos",
-        "th": "สิ่งของ"
+        "th": "สิ่งของ",
+        "bg": "Предмети",
+        "cs": "Předměty",
+        "hu": "Tárgyak",
+        "ko": "사물",
+        "nl": "Voorwerpen",
+        "pl": "Przedmioty",
+        "ro": "Obiecte",
+        "tr": "Nesneler",
+        "uk": "Предмети",
+        "zh": "物品"
       }
     },
     {
@@ -119,7 +189,17 @@
         "de": "Feste und Fantasie",
         "fr": "Fête et fantaisie",
         "pt": "Festa e fantasia",
-        "th": "เทศกาลและแฟนตาซี"
+        "th": "เทศกาลและแฟนตาซี",
+        "bg": "Празници и фантазия",
+        "cs": "Oslavy a fantazie",
+        "hu": "Ünnep és fantázia",
+        "ko": "축제와 판타지",
+        "nl": "Feest en fantasie",
+        "pl": "Święta i fantazja",
+        "ro": "Sărbători și fantezie",
+        "tr": "Kutlama ve fantezi",
+        "uk": "Свята й фантазія",
+        "zh": "节日与奇幻"
       }
     }
   ],

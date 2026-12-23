@@ -354,8 +354,8 @@ def read_groups(found):
     if bad:
         sys.exit("grupos.json: these designs need exactly one theme: " + ", ".join(bad))
     for x in g["groups"]:
-        if x["id"] in found or sorted(x["name"]) != sorted(LANGS):
-            sys.exit("grupos.json, %s: the id of a theme cannot be that of a design, and it needs a name in every language" % x["id"])
+        if x["id"] in found or not set(LANGS) <= set(x["name"]):
+            sys.exit("grupos.json, %s: the id of a theme cannot be that of a design, and it needs a name in every language of the site" % x["id"])
         for i in x["packs"]:
             if g["versions"].get(i, x["packs"][0]) not in x["packs"]:
                 sys.exit("grupos.json: %s is in another theme than the design it is a version of" % i)
