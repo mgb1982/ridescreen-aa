@@ -128,6 +128,8 @@ async function pos(env, id, since = 0) {
   const trail = await env.DB.prepare(
     "SELECT lat, lon, ts FROM live_points WHERE id = ? AND ts > ? ORDER BY ts DESC LIMIT ?"
   ).bind(id, since, TRAIL_POINTS).all();
+  const rows = trail.results;   // newest first; reverse() works in place, so take `last` before it
+  const last = rows.length ? rows[0].ts : since;
   return json(
     {
       name: row.name,
@@ -136,8 +138,8 @@ async function pos(env, id, since = 0) {
       spd: row.spd,
       ts: row.last_ts,
       ended: false,
-      trail: trail.results.reverse().map((r) => [r.lat, r.lon]),
-      last: trail.results.length ? trail.results[0].ts : since,
+      trail: rows.reverse().map((r) => [r.lat, r.lon]),
+      last,
     },
     200,
     headers,
