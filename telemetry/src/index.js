@@ -31,6 +31,15 @@ const MAX_BODY = 64 * 1024;
 const MAX_PAYLOAD = 40_000;
 const MAX_EVENTS_PER_UUID_HOUR = 30;
 const MAX_ALERTS_PER_HOUR = 20;
+// Each kind of alert has its own hourly budget, so a flood of fake crashes/errors can never silence the others
+// (purchases: "alerts:apple" in the /v1/apple route; failures: one budget per type; new installs have their own limit).
+const ALERT_BUDGET = { crash: 10, error: 10 };
+// Per-client limit on /v1/ping, kept in this isolate's memory only (nothing stored): the client is named by a salted
+// hash that changes every UTC day, never by the plain IP. Approximate by design (each isolate counts on its own);
+// the per-install limit in D1 below stays as it was. A real phone sends a handful of events a day.
+const CLIENT_LIMIT = { max: 40, windowMs: 10 * 60_000, clients: 5_000 };
+let clientSeen = new Map(); // salted hash -> [window start ms, requests in it]
+export function resetClientLimit() { clientSeen = new Map(); } // tests
 const RETENTION_DAYS = 180;
 const WEEKLY_CRON = "0 7 * * 1";
 // Re-alert on the Nth occurrence of the same fingerprint (1st = full alert).
@@ -97,7 +106,25 @@ export default {
 
 // ---------------------------------------------------------------- ingest
 
+async function overClientLimit(env, request) {
+  const t = Date.now();
+  const ip = request.headers.get("cf-connecting-ip") || "-";
+  const day = Math.floor(t / 86_400_000);
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${env.GRP_SALT || "rs-grp-1"}|tel|${day}|${ip}`));
+  const key = [...new Uint8Array(h)].slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join("");
+  let c = clientSeen.get(key);
+  if (!c || t - c[0] >= CLIENT_LIMIT.windowMs) {
+    if (clientSeen.size >= CLIENT_LIMIT.clients) clientSeen = new Map(); // bounded memory: forget everybody rather than grow
+    c = [t, 0];
+    clientSeen.set(key, c);
+  }
+  if (c[1] >= CLIENT_LIMIT.max) return true;
+  c[1]++;
+  return false;
+}
+
 async function ingest(request, env, ctx) {
+  if (await overClientLimit(env, request)) return text("slow down", 429);
   const len = Number(request.headers.get("content-length") || 0);
   if (len > MAX_BODY) return text("too large", 413);
   const raw = await request.text();
@@ -176,7 +203,7 @@ async function ingest(request, env, ctx) {
 }
 
 async function alert(env, type, fp, n, version, sdk, platform, payload) {
-  if (!(await alertBudget(env))) return;
+  if (!(await alertBudget(env, "alerts:" + type, ALERT_BUDGET[type] || MAX_ALERTS_PER_HOUR))) return;
   const icon = type === "crash" ? "💥" : "⚠️";
   const head = n === 1
     ? `${icon} <b>${type === "crash" ? "Cierre inesperado nuevo" : "Error nuevo"}</b>`
@@ -201,11 +228,11 @@ async function newInstallNote(env) {
   await tgSend(env, `🏍 Nueva instalación activa (total: ${t ? t.n : "?"})`, true);
 }
 
-async function alertBudget(env, key = "alerts") {
+async function alertBudget(env, key = "alerts", max = MAX_ALERTS_PER_HOUR) {
   const r = await env.DB.prepare(
     "INSERT INTO rate (key, bucket, n) VALUES (?, ?, 1) ON CONFLICT(key, bucket) DO UPDATE SET n = n + 1 RETURNING n"
   ).bind(key, hourBucket(Date.now())).first();
-  return !r || r.n <= MAX_ALERTS_PER_HOUR;
+  return !r || r.n <= max;
 }
 
 // Groups the same failure across phones/versions: exception class + first app frames, with
