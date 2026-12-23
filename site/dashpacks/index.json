@@ -2599,6 +2599,75 @@
         "android",
         "ios"
       ]
+    },
+    {
+      "id": "barcelona",
+      "version": 1,
+      "name": {
+        "es": "Barcelona",
+        "en": "Barcelona",
+        "ca": "Barcelona"
+      },
+      "description": {
+        "es": "El Eixample real en perspectiva, mirando por la Diagonal hacia la puesta de sol: la luz sube por la Sagrada Família con las revoluciones y el tráfico de la Diagonal se alarga con la velocidad. De día y de noche.",
+        "en": "The real Eixample in perspective, looking down the Diagonal into the sunset: the light climbs the Sagrada Família with the revs and the traffic on the Diagonal reaches further with the speed. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "barcelona.rsdash",
+      "size": 1888377,
+      "sha256": "0662bcf6ca83a92816d4d434a445c1414f503303e3a8203783ad7efa381f7f9a",
+      "preview": "barcelona-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "paris",
+      "version": 1,
+      "name": {
+        "es": "París",
+        "en": "Paris",
+        "ca": "París"
+      },
+      "description": {
+        "es": "París al atardecer, con la Torre Eiffel, el Sena, Trocadéro y La Défense en su sitio: la luz sube por la torre con las revoluciones, los destellos saltan en la zona roja y el tráfico avanza con la velocidad. De día y de noche.",
+        "en": "Paris at sunset, with the Eiffel Tower, the Seine, Trocadéro and La Défense where they belong: the light climbs the tower with the revs, it sparkles at the redline and the traffic runs on with the speed. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "paris.rsdash",
+      "size": 1555447,
+      "sha256": "e06cbc780f3c6c67c7e08e70b76d4753eaf3312f78c6fd2f0c187266deb2b71c",
+      "preview": "paris-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
+    },
+    {
+      "id": "roma",
+      "version": 1,
+      "name": {
+        "es": "Roma",
+        "en": "Rome",
+        "ca": "Roma"
+      },
+      "description": {
+        "es": "Roma desde el Celio, con el Foro, el Palatino, el Vittoriano y San Pedro en su sitio: los arcos del Coliseo se encienden uno a uno con las revoluciones y el tráfico pasa por delante con la velocidad. En la zona roja, fuegos artificiales de noche y humo tricolor de día.",
+        "en": "Rome from the Caelian Hill, with the Forum, the Palatine, the Vittoriano and Saint Peter's where they belong: the arches of the Colosseum light up one by one with the revs and the traffic runs past it with the speed. At the redline, fireworks by night and tricolour smoke by day."
+      },
+      "author": "RideScreen",
+      "file": "roma.rsdash",
+      "size": 1548223,
+      "sha256": "5946a4285e4a4c4283d81dbbf04f0e71b56439c78db0dc4214627dc57a0d4aa4",
+      "preview": "roma-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ]
     }
   ]
 }

@@ -58,5 +58,8 @@
  "volcan": ["#8FD3D2", "#123A48", "#2A1642", "#FF9A3A"],
  "tourbillon": ["#EDE6DC", "#3A2A1C", "#12151D", "#E8B85A"],
  "cara-a": ["#DAD9D3", "#22281C", "#2A170C", "#FFC46A"],
- "fin-de-trayecto": ["#F6F4EE", "#C2181F", "#0C1322", "#FF5A5A"]
+ "fin-de-trayecto": ["#F6F4EE", "#C2181F", "#0C1322", "#FF5A5A"],
+ "barcelona": ["#8EC3EC", "#0F2342", "#35204F", "#FFC27A"],
+ "paris": ["#A9CDEB", "#13233F", "#1B2158", "#FFB9A0"],
+ "roma": ["#EBCBA2", "#3A1D14", "#0D2A40", "#FFBE6A"]
 }

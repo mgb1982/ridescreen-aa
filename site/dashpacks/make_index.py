@@ -294,6 +294,15 @@ SEED = {
     "fin-de-trayecto": {
         "es": "El plano de metro de tu ruta: las revoluciones recorren la línea roja parada a parada, del ralentí al final de trayecto. De día y de noche.",
         "platforms": ["android", "ios"]},
+    "barcelona": {
+        "es": "El Eixample real en perspectiva, mirando por la Diagonal hacia la puesta de sol: la luz sube por la Sagrada Família con las revoluciones y el tráfico de la Diagonal se alarga con la velocidad. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "paris": {
+        "es": "París al atardecer, con la Torre Eiffel, el Sena, Trocadéro y La Défense en su sitio: la luz sube por la torre con las revoluciones, los destellos saltan en la zona roja y el tráfico avanza con la velocidad. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "roma": {
+        "es": "Roma desde el Celio, con el Foro, el Palatino, el Vittoriano y San Pedro en su sitio: los arcos del Coliseo se encienden uno a uno con las revoluciones y el tráfico pasa por delante con la velocidad. En la zona roja, fuegos artificiales de noche y humo tricolor de día.",
+        "platforms": ["android", "ios"]},
 }
 ORDER = ["corona", "vice-neon", "costa-sunset", "escuela-magia", "mundo-bloques", "casita-gatuna", "original"]
 
