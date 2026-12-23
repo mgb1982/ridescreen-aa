@@ -67,7 +67,10 @@ object DashGallery {
         val newest: List<Card> get() = cards.filter { it.main.added.isNotEmpty() }.sortedByDescending { it.main.added }.take(NEWEST)
         fun inGroup(id: String): List<Card> = cards.filter { it.main.group == id }
 
-        /** Every word of [query] in a name (any language), the author or the group's name; accents and case don't matter. */
+        /**
+         * Every word of [query] in a name (any language), the author or the group's name; accents and case don't matter.
+         * The ones with it in the name come first: "neon" gives Neon Garage before the rest of the neon theme.
+         */
         fun search(query: String, withMap: Boolean, group: String? = null): List<Card> {
             val words = plain(query).split(' ').filter { it.isNotEmpty() }
             val groupNames = groups.associate { it.id to it.names.values.joinToString(" ") }
@@ -76,6 +79,10 @@ object DashGallery {
                     val all = plain(c.versions.joinToString(" ") { it.names.values.joinToString(" ") + " " + it.author } + " " + groupNames[c.main.group].orEmpty())
                     words.all { it in all }
                 })
+            }.sortedBy { c ->
+                if (words.isEmpty()) return@sortedBy 0
+                val names = plain(c.versions.joinToString(" ") { it.names.values.joinToString(" ") })
+                if (words.all { it in names }) 0 else 1
             }
         }
     }

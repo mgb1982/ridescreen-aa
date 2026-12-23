@@ -100,6 +100,9 @@ class DashGalleryTest {
         assertEquals(emptyList<String>(), ids(c.search("neon", withMap = true)))
         assertEquals(listOf("paris"), ids(c.search("", withMap = true)))
         assertEquals(listOf("neon"), ids(c.search("pablo", withMap = false, group = "games")))
+        // The name counts more than the theme.
+        val d = read(pack("arcade", ""","group":"n""""), pack("neon", ""","group":"n""""), groups = """[{"id":"n","name":{"es":"Neón y videojuegos"}}]""")
+        assertEquals(listOf("neon", "arcade"), ids(d.search("neon", withMap = false)))
     }
 
     @Test

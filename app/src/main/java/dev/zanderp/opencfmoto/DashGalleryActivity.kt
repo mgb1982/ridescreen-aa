@@ -275,7 +275,7 @@ class DashGalleryActivity : AppCompatActivity() {
         if (group != null || withMap || query.isNotBlank()) {
             val found = c.search(query, withMap, group)
             if (found.isEmpty()) { tell(R.string.gallery_none, again = false); return }
-            grid.adapter = Cards(found, ranked = false, width = -1)
+            grid.adapter = Cards(found, ranked = false, cardWidth = -1)
             show(grid)
             return
         }
@@ -309,8 +309,8 @@ class DashGalleryActivity : AppCompatActivity() {
 
     private inner class CardHolder(val root: LinearLayout, val picture: ImageView, val badge: TextView, val name: TextView, val author: TextView) : RecyclerView.ViewHolder(root)
 
-    /** [width]: of a card in a row, -1 in the grid (the column's). */
-    private inner class Cards(val cards: List<DashGallery.Card>, val ranked: Boolean, val width: Int) : RecyclerView.Adapter<CardHolder>() {
+    /** [cardWidth]: of a card in a row, -1 in the grid (the column's). Not "width": inside a view's apply that is the view's own. */
+    private inner class Cards(val cards: List<DashGallery.Card>, val ranked: Boolean, val cardWidth: Int) : RecyclerView.Adapter<CardHolder>() {
         override fun getItemCount() = cards.size
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CardHolder {
@@ -330,7 +330,7 @@ class DashGalleryActivity : AppCompatActivity() {
                 outlineProvider = ViewOutlineProvider.BACKGROUND; clipToOutline = true
                 isClickable = true; isFocusable = true
                 addView(top); addView(name); addView(author)
-                layoutParams = RecyclerView.LayoutParams(width, -2).apply { setMargins(dp(5), dp(5), dp(5), dp(5)) }
+                layoutParams = RecyclerView.LayoutParams(cardWidth, -2).apply { setMargins(dp(5), dp(5), dp(5), dp(5)) }
             }
             return CardHolder(root, picture, badge, name, author)
         }
@@ -394,7 +394,9 @@ class DashGalleryActivity : AppCompatActivity() {
         if (sheet?.isShowing == true) return
         var version = card.main
         var chosen = labels(version).first
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(color(R.color.surface)); setPadding(dp(16), dp(16), dp(16), dp(24)) }
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(16), dp(16), dp(4)) }
+        // Outside the part that scrolls: always in sight, also with the phone on its side.
+        val button = chip("") {}
         val d = BottomSheetDialog(this)
         fun fill() {
             box.removeAllViews()
@@ -404,7 +406,10 @@ class DashGalleryActivity : AppCompatActivity() {
                 }
                 clipToOutline = true
             }
-            box.addView(picture, LinearLayout.LayoutParams(-1, -2))
+            // With the phone on its side, a full-width picture would push everything else off the screen.
+            val widest = (resources.displayMetrics.heightPixels * 0.45f * DashPack.W / DashPack.H).toInt()
+            val onItsSide = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+            box.addView(picture, LinearLayout.LayoutParams(if (onItsSide) widest else -1, -2))
             draw(picture, chosen)
             box.addView(label(DashGallery.text(version.names, lang) ?: version.id, 24f, fontRes = R.font.archivo_black).apply {
                 setPadding(0, dp(14), 0, 0); ViewCompat.setAccessibilityHeading(this, true)
@@ -428,13 +433,16 @@ class DashGalleryActivity : AppCompatActivity() {
             DashGallery.text(version.descriptions, lang)?.let { box.addView(label(it, 15f).apply { setPadding(0, dp(12), 0, 0); setLineSpacing(0f, 1.15f) }) }
 
             val other = if (english == null) null else if (chosen === english) spanish else english
-            val button = chip("") {}
-            box.addView(button, LinearLayout.LayoutParams(-1, dp(52)).apply { topMargin = dp(18) })
             action(button, chosen, other) { fill() }
         }
         refreshSheet = { if (d.isShowing) fill() }
         fill()
-        d.setContentView(ScrollView(this).apply { addView(box) })
+        d.setContentView(LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(color(R.color.surface))
+            addView(ScrollView(context).apply { addView(box) }, LinearLayout.LayoutParams(-1, 0, 1f))
+            addView(button, LinearLayout.LayoutParams(-1, dp(52)).apply { setMargins(dp(16), dp(12), dp(16), dp(20)) })
+        })
         d.behavior.skipCollapsed = true
         d.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         d.setOnDismissListener { refreshSheet = null; progressView = null; sheet = null; refreshCards() }
