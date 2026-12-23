@@ -58,31 +58,21 @@ class PxcHandshake(
      */
     @Volatile var onPxcChannelSelected: ((Socket, String) -> Unit)? = null
 
-    /** :10922 sockets on which the dash sends heartbeats of its own (the Voge 37504 does on CAR_CTRL). */
-    private val dashHeartbeatSockets: MutableSet<Socket> =
-        java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
-
-    /**
-     * True once the dash has sent its own 0x70000000 on [socket]: then the phone only answers them. Only on the
-     * portrait Voge, where it was tested: other dashes that heartbeat by themselves work today with ours too.
-     */
-    fun dashHeartbeats(socket: Socket): Boolean = vogeDash() && socket in dashHeartbeatSockets
-
-    fun forgetHeartbeatSocket(socket: Socket) {
-        dashHeartbeatSockets.remove(socket)
-    }
-
     /**
      * Voge (channel 37504, SR450X dash, 12 Dec 2026): the cluster zeroed its hours on every connect,
      * whatever 0x10451 said (empty, Carbit body, Zontes body, standard JSON). It keeps the phone's time,
      * confirmed from a cold dash boot, when the session looks like Carbit Ride's: the Zontes session
      * messages (APPSTATUS loop + CHECK_SN_RESULT on CAR_DATA), no unsolicited 0x70000000 of ours on
      * CAR_DATA, only answers to the dash's own heartbeats on CAR_CTRL, and the standard 0x10451 JSON.
+     *
+     * Measured on a DS800 Rally (migueloporto, zanderp/open-cfmoto PR 44, 22 Dec 2026): any frame the phone
+     * STARTS on CAR_CTRL before the dash asks the time (0x10450), be it a heartbeat or CHECK_SN_RESULT, sends
+     * the hour to 00 whatever we answer (0 of 28 connections right; 4 of 4 with none). So not even one there.
      */
     private fun vogeDash(): Boolean = isVoge(lastClientInfo?.optString("channel"))
 
-    /** True when the phone must not send its own 0x70000000 on CAR_DATA ([vogeDash]). */
-    fun noDataHeartbeat(): Boolean = vogeDash()
+    /** True when the phone must not start a 0x70000000 on either channel, only answer the dash's ([vogeDash]). */
+    fun noPhoneHeartbeat(): Boolean = vogeDash()
 
     /** Dispatch one inbound frame on a given socket (ctrl or media). */
     fun handle(tag: String, frame: PxcFrame, socket: Socket) {
@@ -112,7 +102,6 @@ class PxcHandshake(
             }
             PxcFrame.CMD_CHECK_SN -> onCheckSn(tag, frame, socket)
             PxcFrame.CMD_HEARTBEAT -> {
-                dashHeartbeatSockets.add(socket)
                 PxcFrame(PxcFrame.CMD_HEARTBEAT_ACK, ByteArray(0)).write(out)
             }
             // Bike acks to our APPSTATUS_* notifications (0x20021/31/41/51) — log once, never re-ack.
@@ -723,6 +712,7 @@ class PxcHandshake(
         }
         val body = result.toString().toByteArray(Charsets.UTF_8)
         val zontes = officialSession(lastClientInfo?.optString("channel"))
+        if (vogeDash()) { sendVogeSnResult(tag, body, sn); return }
         val p2c = carDataSocket
         if (CHECK_SN_RESULT_ON_CAR_DATA && zontes && p2c != null && !p2c.isClosed) {
             val where = if (p2c === socket) "CAR_DATA (same socket)" else "CAR_DATA (P2C, like official)"
@@ -739,6 +729,25 @@ class PxcHandshake(
         }
         log("[$tag] → CHECK_SN_RESULT isOk=true sn=$sn")
         PxcFrame(PxcFrame.CMD_CHECK_SN_RESULT, body).write(out)
+    }
+
+    /** CHECK_SN_RESULT for the portrait Voge: on CAR_DATA or not at all, never on CAR_CTRL ([vogeDash]). */
+    private fun sendVogeSnResult(tag: String, body: ByteArray, sn: String) {
+        Thread({
+            try {
+                var waited = 0
+                while (carDataSocket?.isClosed != false && waited < 5000) { Thread.sleep(50); waited += 50 }
+                val data = carDataSocket?.takeIf { !it.isClosed }
+                if (data == null) {
+                    log("[$tag] Voge: no CAR_DATA after $waited ms, CHECK_SN_RESULT not sent (never on CAR_CTRL)")
+                } else {
+                    PxcFrame(PxcFrame.CMD_CHECK_SN_RESULT, body).write(data.getOutputStream())
+                    log("[$tag] → CHECK_SN_RESULT via CAR_DATA ${sockId(data)} after $waited ms isOk=true sn=$sn")
+                }
+            } catch (e: Exception) {
+                log("[$tag] Voge: CHECK_SN_RESULT on CAR_DATA failed: ${e.javaClass.simpleName}: ${e.message}")
+            }
+        }, "pxc-voge-sn").apply { isDaemon = true }.start()
     }
 }
 
