@@ -43,7 +43,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
 <link rel="stylesheet" href="../estilo.css?v=20261216">
-<link rel="stylesheet" href="../dashpacks/galeria.css?v=20261223">
+<link rel="stylesheet" href="../dashpacks/galeria.css?v=20261223b">
 <noscript><style>.pack .body{display:flex}.barra{display:none}</style></noscript>
 </head>
 <body>
@@ -58,8 +58,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <h1><span>Cambia la cara</span> <span>de tu cuadro.</span></h1>
     <div class="mesa">
       <div>
-        <p class="lede">98 diseños para importar en las dos apps. Toca cualquiera para verlo en grande, de noche y de día.</p>
-        <div class="cta"><a class="btn" href="#grid">Ver los 98</a><a class="btn borde" href="../editor/">Crear el mío</a></div>
+        <p class="lede">101 diseños para importar en las dos apps. Toca cualquiera para verlo en grande, de noche y de día.</p>
+        <div class="cta"><a class="btn" href="#grid">Ver los 101</a><a class="btn borde" href="../editor/">Crear el mío</a></div>
       </div>
       <div class="cuadro"><div class="bisel" id="bisel"><img src="costa-sunset-mapa-noche-2x.jpg" width="1600" height="832" fetchpriority="high" alt="Costa Sunset · Mapa en el cuadro, mitad de día y mitad de noche"><input type="range" id="corte" min="0" max="100" value="50" aria-label="Repartir entre día y noche"></div></div>
     </div>
@@ -80,67 +80,77 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <label class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="busca" placeholder="Buscar diseños" aria-label="Buscar diseños" autocomplete="off" enterkeyhint="search"></label>
     <span class="count" id="count" aria-live="polite"></span>
     <div class="modo" id="modo" role="group" aria-label="Ver todos de día o de noche"><button type="button" data-m="dia" aria-pressed="false">Día</button><button type="button" data-m="noche" aria-pressed="true">Noche</button></div>
-    <nav class="temas" id="temas" aria-label="Temas"><a class="chip" href="#grid" data-g="" aria-current="true">Todos</a><button type="button" class="chip" id="mapa" aria-pressed="false">Con mapa</button><a class="chip" href="#gauges" data-g="gauges">Cuadros y relojes <small>17</small></a><a class="chip" href="#cities" data-g="cities">Ciudades <small>14</small></a><a class="chip" href="#cockpits" data-g="cockpits">Cabinas y espacio <small>11</small></a><a class="chip" href="#neon-games" data-g="neon-games">Neón y videojuegos <small>12</small></a><a class="chip" href="#nature" data-g="nature">Naturaleza y animales <small>8</small></a><a class="chip" href="#art" data-g="art">Arte y carteles <small>12</small></a><a class="chip" href="#objects" data-g="objects">Objetos <small>19</small></a><a class="chip" href="#festive" data-g="festive">Fiesta y fantasía <small>5</small></a></nav>
+    <nav class="temas" id="temas" aria-label="Temas"><a class="chip" href="#grid" data-g="" aria-current="true">Todos</a><button type="button" class="chip" id="mapa" aria-pressed="false">Con mapa</button><a class="chip" href="#gauges" data-g="gauges">Cuadros y relojes <small>17</small></a><a class="chip" href="#cities" data-g="cities">Ciudades <small>14</small></a><a class="chip" href="#cockpits" data-g="cockpits">Cabinas y espacio <small>11</small></a><a class="chip" href="#neon-games" data-g="neon-games">Neón y videojuegos <small>12</small></a><a class="chip" href="#nature" data-g="nature">Naturaleza y animales <small>8</small></a><a class="chip" href="#art" data-g="art">Arte y carteles <small>12</small></a><a class="chip" href="#objects" data-g="objects">Objetos <small>19</small></a><a class="chip" href="#festive" data-g="festive">Fiesta y fantasía <small>8</small></a></nav>
   </div>
 
   <main id="grid">
+<section class="estante destacada" id="featured" data-hasta="2027-01-06" aria-labelledby="t-featured"><header><h2 id="t-featured">Para estas fiestas</h2><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
+<div class="riel">
+<article class="pack eco" style="--df:#7FD994;--di:#102214;--nf:#0D162C;--ni:#EEBC4A">
+<div class="cmp">
+<img class="n" src="corona-noche.jpg" alt="Corona navideña, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="corona-dia.jpg" alt="Corona navideña, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#corona">Corona navideña</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#F3E8CF;--di:#143C36;--nf:#1D1228;--ni:#F0CC6A">
+<div class="cmp">
+<img class="n" src="ano-nuevo-noche.jpg" alt="Año Nuevo 2027, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="ano-nuevo-dia.jpg" alt="Año Nuevo 2027, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#ano-nuevo">Año Nuevo 2027</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#8FD0E0;--di:#4A1F52;--nf:#17205C;--ni:#FFD98A">
+<div class="cmp">
+<img class="n" src="noche-de-reyes-noche.jpg" alt="Noche de Reyes, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="noche-de-reyes-dia.jpg" alt="Noche de Reyes, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#noche-de-reyes">Noche de Reyes</a></h3><small></small></div>
+</article>
+</div></section>
 <section class="estante" id="new" aria-labelledby="t-new"><header><h2 id="t-new">Recién llegados</h2><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
 <div class="riel">
-<article class="pack eco" style="--df:#9CC6E8;--di:#14284A;--nf:#10233F;--ni:#FFC98A">
+<article class="pack eco" style="--df:#8FD0E0;--di:#4A1F52;--nf:#17205C;--ni:#FFD98A">
 <div class="cmp">
-<img class="n" src="nueva-york-noche.jpg" alt="Nueva York, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="nueva-york-dia.jpg" alt="Nueva York, de día" width="800" height="416">
+<img class="n" src="noche-de-reyes-noche.jpg" alt="Noche de Reyes, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="noche-de-reyes-dia.jpg" alt="Noche de Reyes, de día" width="800" height="416">
 </div>
-<div class="nom"><h3><a href="#nueva-york">Nueva York</a></h3><small></small></div>
+<div class="nom"><h3><a href="#noche-de-reyes">Noche de Reyes</a></h3><small></small></div>
 </article>
-<article class="pack eco" style="--df:#A6DCF4;--di:#12284C;--nf:#1E1458;--ni:#FF9AC8">
+<article class="pack eco" style="--df:#F3E8CF;--di:#143C36;--nf:#1D1228;--ni:#F0CC6A">
 <div class="cmp">
-<img class="n" src="tokio-noche.jpg" alt="Tokio, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="tokio-dia.jpg" alt="Tokio, de día" width="800" height="416">
+<img class="n" src="ano-nuevo-noche.jpg" alt="Año Nuevo 2027, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="ano-nuevo-dia.jpg" alt="Año Nuevo 2027, de día" width="800" height="416">
 </div>
-<div class="nom"><h3><a href="#tokio">Tokio</a></h3><small></small></div>
+<div class="nom"><h3><a href="#ano-nuevo">Año Nuevo 2027</a></h3><small></small></div>
 </article>
-<article class="pack eco" style="--df:#B4CDE6;--di:#14264A;--nf:#2C1E48;--ni:#FFC2A0">
+<article class="pack eco" style="--df:#FFDCD0;--di:#5A1F3C;--nf:#3A1533;--ni:#FFB45A">
 <div class="cmp">
-<img class="n" src="londres-noche.jpg" alt="Londres, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="londres-dia.jpg" alt="Londres, de día" width="800" height="416">
+<img class="n" src="cien-velas-noche.jpg" alt="Cien velas, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="cien-velas-dia.jpg" alt="Cien velas, de día" width="800" height="416">
 </div>
-<div class="nom"><h3><a href="#londres">Londres</a></h3><small></small></div>
+<div class="nom"><h3><a href="#cien-velas">Cien velas</a></h3><small></small></div>
 </article>
-<article class="pack eco" style="--df:#A9CDEB;--di:#13233F;--nf:#1B2158;--ni:#FFB9A0">
+<article class="pack eco" style="--df:#A6D8E2;--di:#0E3138;--nf:#0B3336;--ni:#FFD98A">
 <div class="cmp">
-<img class="n" src="paris-noche.jpg" alt="París, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="paris-dia.jpg" alt="París, de día" width="800" height="416">
+<img class="n" src="kuala-lumpur-noche.jpg" alt="Kuala Lumpur, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="kuala-lumpur-dia.jpg" alt="Kuala Lumpur, de día" width="800" height="416">
 </div>
-<div class="nom"><h3><a href="#paris">París</a></h3><small></small></div>
+<div class="nom"><h3><a href="#kuala-lumpur">Kuala Lumpur</a></h3><small></small></div>
 </article>
-<article class="pack eco" style="--df:#8EC3EC;--di:#0F2342;--nf:#35204F;--ni:#FFC27A">
+<article class="pack eco" style="--df:#A8DAE6;--di:#12303A;--nf:#4A1636;--ni:#FFC46A">
 <div class="cmp">
-<img class="n" src="barcelona-noche.jpg" alt="Barcelona, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="barcelona-dia.jpg" alt="Barcelona, de día" width="800" height="416">
+<img class="n" src="bangkok-noche.jpg" alt="Bangkok, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="bangkok-dia.jpg" alt="Bangkok, de día" width="800" height="416">
 </div>
-<div class="nom"><h3><a href="#barcelona">Barcelona</a></h3><small></small></div>
+<div class="nom"><h3><a href="#bangkok">Bangkok</a></h3><small></small></div>
 </article>
-<article class="pack eco" style="--df:#A9D0F0;--di:#141C40;--nf:#2C1048;--ni:#FF9AD8">
+<article class="pack eco" style="--df:#9CC8EA;--di:#13294A;--nf:#2A1550;--ni:#FF9ADB">
 <div class="cmp">
-<img class="n" src="berlin-noche.jpg" alt="Berlín, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="berlin-dia.jpg" alt="Berlín, de día" width="800" height="416">
+<img class="n" src="shanghai-noche.jpg" alt="Shanghái, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="shanghai-dia.jpg" alt="Shanghái, de día" width="800" height="416">
 </div>
-<div class="nom"><h3><a href="#berlin">Berlín</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#EBCBA2;--di:#3A1D14;--nf:#0D2A40;--ni:#FFBE6A">
-<div class="cmp">
-<img class="n" src="roma-noche.jpg" alt="Roma, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="roma-dia.jpg" alt="Roma, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#roma">Roma</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#EBC3A4;--di:#3A1C16;--nf:#3A1A4C;--ni:#FFC27A">
-<div class="cmp">
-<img class="n" src="madrid-noche.jpg" alt="Madrid, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="madrid-dia.jpg" alt="Madrid, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#madrid">Madrid</a></h3><small></small></div>
+<div class="nom"><h3><a href="#shanghai">Shanghái</a></h3><small></small></div>
 </article>
 <article class="pack eco" style="--df:#BBD8F0;--di:#13305C;--nf:#122458;--ni:#BFE4FF">
 <div class="cmp">
@@ -149,13 +159,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </div>
 <div class="nom"><h3><a href="#moscu">Moscú</a></h3><small></small></div>
 </article>
-<article class="pack eco" style="--df:#F2BFA0;--di:#3A1A20;--nf:#3C1C54;--ni:#FFC07A">
-<div class="cmp">
-<img class="n" src="lisboa-noche.jpg" alt="Lisboa, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="lisboa-dia.jpg" alt="Lisboa, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#lisboa">Lisboa</a></h3><small></small></div>
-</article>
 <article class="pack eco" style="--df:#9FC4EE;--di:#12264E;--nf:#20265E;--ni:#FFCB9A">
 <div class="cmp">
 <img class="n" src="atenas-noche.jpg" alt="Atenas, de noche" width="800" height="416" loading="lazy">
@@ -163,12 +166,33 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </div>
 <div class="nom"><h3><a href="#atenas">Atenas</a></h3><small></small></div>
 </article>
-<article class="pack eco" style="--df:#9CC8EA;--di:#13294A;--nf:#2A1550;--ni:#FF9ADB">
+<article class="pack eco" style="--df:#F2BFA0;--di:#3A1A20;--nf:#3C1C54;--ni:#FFC07A">
 <div class="cmp">
-<img class="n" src="shanghai-noche.jpg" alt="Shanghái, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="shanghai-dia.jpg" alt="Shanghái, de día" width="800" height="416">
+<img class="n" src="lisboa-noche.jpg" alt="Lisboa, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="lisboa-dia.jpg" alt="Lisboa, de día" width="800" height="416">
 </div>
-<div class="nom"><h3><a href="#shanghai">Shanghái</a></h3><small></small></div>
+<div class="nom"><h3><a href="#lisboa">Lisboa</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#EBC3A4;--di:#3A1C16;--nf:#3A1A4C;--ni:#FFC27A">
+<div class="cmp">
+<img class="n" src="madrid-noche.jpg" alt="Madrid, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="madrid-dia.jpg" alt="Madrid, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#madrid">Madrid</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#A9D0F0;--di:#141C40;--nf:#2C1048;--ni:#FF9AD8">
+<div class="cmp">
+<img class="n" src="berlin-noche.jpg" alt="Berlín, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="berlin-dia.jpg" alt="Berlín, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#berlin">Berlín</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#A6DCF4;--di:#12284C;--nf:#1E1458;--ni:#FF9AC8">
+<div class="cmp">
+<img class="n" src="tokio-noche.jpg" alt="Tokio, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="tokio-dia.jpg" alt="Tokio, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#tokio">Tokio</a></h3><small></small></div>
 </article>
 </div></section>
 <section class="estante" id="top" aria-labelledby="t-top"><header><h2 id="t-top">Los más descargados</h2><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
@@ -1545,7 +1569,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="actions"><button class="btn primary send" data-file="asfalto.rsdash" data-name="Asfalto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="asfalto.rsdash" download>Descargar <span class="size">5,7 MB</span></a></div>
 </div></article>
 </div></section>
-<section class="estante" id="festive" data-g="festive" aria-labelledby="t-festive"><header><h2 id="t-festive">Fiesta y fantasía</h2><a class="ver" href="#festive">Ver los 5</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
+<section class="estante" id="festive" data-g="festive" aria-labelledby="t-festive"><header><h2 id="t-festive">Fiesta y fantasía</h2><a class="ver" href="#festive">Ver los 8</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
 <div class="riel">
 <article class="pack" data-id="corona" data-map="0" data-k="corona RideScreen Christmas wreath Corona de Nadal Corona navideña" style="--df:#7FD994;--di:#102214;--nf:#0D162C;--ni:#EEBC4A">
 <div class="cmp">
@@ -1559,6 +1583,48 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <h2>Corona navideña</h2>
 <p>Corona de abeto, guirnalda de bombillas que se encienden con las revoluciones y bolas de cristal. De día y de noche. Se puede elegir del 1 de diciembre al 6 de enero.</p>
 <div class="actions"><button class="btn primary send" data-file="corona.rsdash" data-name="Corona navideña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="corona.rsdash" download>Descargar <span class="size">2,7 MB</span></a></div>
+</div></article>
+<article class="pack" data-id="ano-nuevo" data-map="0" data-k="ano-nuevo RideScreen Any Nou 2027 Año Nuevo 2027 New Year 2027" style="--df:#F3E8CF;--di:#143C36;--nf:#1D1228;--ni:#F0CC6A">
+<div class="cmp">
+<img class="n" src="ano-nuevo-noche.jpg" alt="Año Nuevo 2027, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="ano-nuevo-dia.jpg" alt="Año Nuevo 2027, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Año Nuevo 2027: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-23">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#ano-nuevo">Año Nuevo 2027</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Año Nuevo 2027</h2>
+<p>La Nochevieja de 2027, en estilo art déco: las revoluciones llenan de champán una torre de diez copas mientras el reloj cuenta los últimos diez segundos, y la velocidad avanza en la fila de flechas. En la zona roja, medianoche, fuegos artificiales y 2027 escrito con bengalas. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="ano-nuevo.rsdash" data-name="Año Nuevo 2027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="ano-nuevo.rsdash" download>Descargar <span class="size">2,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-id="noche-de-reyes" data-map="0" data-k="noche-de-reyes RideScreen Nit de Reis Noche de Reyes Three Kings&#x27; Night" style="--df:#8FD0E0;--di:#4A1F52;--nf:#17205C;--ni:#FFD98A">
+<div class="cmp">
+<img class="n" src="noche-de-reyes-noche.jpg" alt="Noche de Reyes, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="noche-de-reyes-dia.jpg" alt="Noche de Reyes, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Noche de Reyes: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-23">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#noche-de-reyes">Noche de Reyes</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Noche de Reyes</h2>
+<p>La noche de Reyes en el desierto: la estrella cruza el cielo con las revoluciones y Melchor, Gaspar y Baltasar avanzan hacia Belén con la velocidad. En la zona roja, la estrella ilumina Belén y llueven caramelos. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="noche-de-reyes.rsdash" data-name="Noche de Reyes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="noche-de-reyes.rsdash" download>Descargar <span class="size">1,8 MB</span></a></div>
+</div></article>
+<article class="pack" data-id="cien-velas" data-map="0" data-k="cien-velas RideScreen 100 Candles Cent espelmes Cien velas" style="--df:#FFDCD0;--di:#5A1F3C;--nf:#3A1533;--ni:#FFB45A">
+<div class="cmp">
+<img class="n" src="cien-velas-noche.jpg" alt="Cien velas, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="cien-velas-dia.jpg" alt="Cien velas, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Cien velas: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-23">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#cien-velas">Cien velas</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Cien velas</h2>
+<p>Una tarta de cumpleaños de tres pisos con cien velas de verdad: las revoluciones las encienden una a una, de noche iluminan la tarta, y la velocidad va trayendo globos. En la zona roja, bengalas y confeti. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="cien-velas.rsdash" data-name="Cien velas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="cien-velas.rsdash" download>Descargar <span class="size">1,6 MB</span></a></div>
 </div></article>
 <article class="pack" data-id="calavera" data-map="0" data-k="calavera RideScreen Calavera Sugar Skull" style="--df:#FFA66E;--di:#4A0F3A;--nf:#2C0936;--ni:#FFB54A">
 <div class="cmp">
@@ -1628,7 +1694,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <template id="rot"><div class="modo rot" role="group" aria-label="Idioma de los rótulos del cuadro"><span aria-hidden="true">Rótulos</span><button type="button" data-l="es" aria-label="Español" title="Español">ES</button><button type="button" data-l="en" aria-label="English" title="English">EN</button></div></template>
 
 <script type="application/json" id="textos">{"count_one": "{n} diseño", "count_many": "{n} diseños", "none": "No hay ningún diseño con «{q}».", "none_map": "En este tema no hay diseños con mapa.", "hint": "Desliza para verlo de día", "versions_label": "Versiones", "t_share": "Elige RideScreen en el menú de compartir para importar «{name}».", "t_android": "Descargado. Ábrelo desde la notificación de descarga con RideScreen AA.", "t_ios": "Descargado. Ábrelo en Archivos y elige RideScreen en Compartir.", "t_pc": "Descargado. Pásalo al móvil y ábrelo con RideScreen."}</script>
-<script src="../dashpacks/tarjetas.js?v=20261223"></script>
-<script src="../dashpacks/galeria.js?v=20261223"></script>
+<script src="../dashpacks/tarjetas.js?v=20261223b"></script>
+<script src="../dashpacks/galeria.js?v=20261223b"></script>
 </body>
 </html>

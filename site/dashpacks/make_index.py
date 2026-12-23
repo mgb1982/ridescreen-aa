@@ -340,6 +340,15 @@ SEED = {
     "kuala-lumpur": {
         "es": "Kuala Lumpur, con las Petronas, la KL Tower y la Merdeka 118 en su sitio: una torre gemela sube planta a planta con las revoluciones y la otra con la velocidad. En la zona roja, tormenta de rayos de noche, y arcoíris y cálaos de día.",
         "platforms": ["android", "ios"]},
+    "cien-velas": {
+        "es": "Una tarta de cumpleaños de tres pisos con cien velas de verdad: las revoluciones las encienden una a una, de noche iluminan la tarta, y la velocidad va trayendo globos. En la zona roja, bengalas y confeti. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "ano-nuevo": {
+        "es": "La Nochevieja de 2027, en estilo art déco: las revoluciones llenan de champán una torre de diez copas mientras el reloj cuenta los últimos diez segundos, y la velocidad avanza en la fila de flechas. En la zona roja, medianoche, fuegos artificiales y 2027 escrito con bengalas. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "noche-de-reyes": {
+        "es": "La noche de Reyes en el desierto: la estrella cruza el cielo con las revoluciones y Melchor, Gaspar y Baltasar avanzan hacia Belén con la velocidad. En la zona roja, la estrella ilumina Belén y llueven caramelos. De día y de noche.",
+        "platforms": ["android", "ios"]},
 }
 NEWEST = 12                   # designs in the "just arrived" row
 
@@ -362,6 +371,10 @@ def read_groups(found):
     for i in g["popular"] + list(g["versions"].values()):
         if i not in found or i in g["versions"]:
             sys.exit("grupos.json: %s cannot be there" % i)
+    top = g.get("featured")   # optional: a first row with big cards, which the page takes away after its last day
+    if top and (set(top["name"]) != set(LANGS) or not re.fullmatch(r"\d{4}-\d\d-\d\d", top["until"]) or not top["packs"]
+                or any(i not in found or i in g["versions"] for i in top["packs"])):
+        sys.exit("grupos.json: check the featured row")
     return g
 
 
@@ -461,7 +474,7 @@ def build():
 
 
 SITE = os.path.dirname(HERE)
-VERSION = "20261223"         # changes the address of the css and js
+VERSION = "20261223b"        # changes the address of the css and js
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 NAMES = {"es": "Español", "ca": "Català", "en": "English", "it": "Italiano", "el": "Ελληνικά", "ru": "Русский", "de": "Deutsch",
          "fr": "Français", "pt": "Português", "th": "ไทย"}
@@ -565,12 +578,12 @@ def card(p, lang, t, base, kids=(), row="", place=0, new=""):
     return "\n".join(out)
 
 
-def shelf(sid, title, cards, see_all="", theme=False):
-    """A row of the gallery: its title and its cards, which scroll sideways."""
-    return ('<section class="estante" id="%s"%s aria-labelledby="t-%s"><header><h2 id="t-%s">%s</h2>%s'
+def shelf(sid, title, cards, see_all="", theme=False, until=""):
+    """A row of the gallery: its title and its cards, which scroll sideways. With a last day, the featured one."""
+    return ('<section class="estante%s" id="%s"%s aria-labelledby="t-%s"><header><h2 id="t-%s">%s</h2>%s'
             '<span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button>'
             '<button type="button" tabindex="-1" data-v="1">›</button></span></header>\n<div class="riel">\n%s\n</div></section>'
-            % (sid, ' data-g="%s"' % sid if theme else "", sid, sid, html.escape(title, quote=False),
+            % (" destacada" if until else "", sid, ' data-g="%s"' % sid if theme else ' data-hasta="%s"' % until if until else "", sid, sid, html.escape(title, quote=False),
                '<a class="ver" href="#%s">%s</a>' % (sid, html.escape(see_all)) if see_all else "", "\n".join(cards)))
 
 
@@ -595,10 +608,15 @@ def page(lang, t, doc):
     kd, km = SIZE.get(lang, (1, 1))
     style = ' style="--kd:%g;--km:%g"' % (kd, km) if (kd, km) != (1, 1) else ""
     js = {k: t[k] for k in ("count_one", "count_many", "none", "none_map", "hint", "versions_label", "t_share", "t_android", "t_ios", "t_pc")}
-    fresh = sorted(main, key=lambda p: p["added"], reverse=True)[:NEWEST]
+    order = list(SEED)                                       # the same day: the last one published goes first
+    fresh = sorted(main, key=lambda p: (p["added"], order.index(p["id"]) if p["id"] in SEED else -1), reverse=True)[:NEWEST]
     mark = lambda p: p["added"] if p["added"] >= fresh[-1]["added"] else ""
     rows = [shelf("new", t["r_new"], [card(p, lang, t, base, kids[p["id"]], "new") for p in fresh]),
             shelf("top", t["r_top"], [card(by_id[i], lang, t, base, kids[i], "top", k + 1) for k, i in enumerate(doc["popular"])])]
+    with open(os.path.join(HERE, "grupos.json"), encoding="utf-8") as f:
+        star = json.load(f).get("featured")
+    if star:
+        rows.insert(0, shelf("featured", star["name"][lang], [card(by_id[i], lang, t, base, kids[i], "featured") for i in star["packs"]], until=star["until"]))
     chips = []
     for g in doc["groups"]:
         mine = [p for p in packs if p["group"] == g["id"]]

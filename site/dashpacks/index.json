@@ -3211,6 +3211,81 @@
       "added": "2026-12-05"
     },
     {
+      "id": "ano-nuevo",
+      "version": 1,
+      "name": {
+        "es": "Año Nuevo 2027",
+        "en": "New Year 2027",
+        "ca": "Any Nou 2027"
+      },
+      "description": {
+        "es": "La Nochevieja de 2027, en estilo art déco: las revoluciones llenan de champán una torre de diez copas mientras el reloj cuenta los últimos diez segundos, y la velocidad avanza en la fila de flechas. En la zona roja, medianoche, fuegos artificiales y 2027 escrito con bengalas. De día y de noche.",
+        "en": "New Year 2027, art deco style: the revs fill a tower of ten champagne glasses while the clock counts the last ten seconds, and the speed runs along the row of arrows. At the redline it is midnight, with fireworks and 2027 written in sparklers. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "ano-nuevo.rsdash",
+      "size": 2193898,
+      "sha256": "692b9e4e3efc2e9b41cdad44531663a0a0111b33c91de4aeffadfcdc613b7519",
+      "preview": "ano-nuevo-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "festive",
+      "added": "2026-12-23"
+    },
+    {
+      "id": "noche-de-reyes",
+      "version": 1,
+      "name": {
+        "es": "Noche de Reyes",
+        "en": "Three Kings' Night",
+        "ca": "Nit de Reis"
+      },
+      "description": {
+        "es": "La noche de Reyes en el desierto: la estrella cruza el cielo con las revoluciones y Melchor, Gaspar y Baltasar avanzan hacia Belén con la velocidad. En la zona roja, la estrella ilumina Belén y llueven caramelos. De día y de noche.",
+        "en": "Three Kings' Night in the desert: the star crosses the sky with the revs, and Melchior, Caspar and Balthazar ride towards Bethlehem with the speed. At the redline the star shines over Bethlehem and it rains sweets. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "noche-de-reyes.rsdash",
+      "size": 1809147,
+      "sha256": "52704066db7633875482ba4b6bc708d68622609f15f2164d12a5438e0e094855",
+      "preview": "noche-de-reyes-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "festive",
+      "added": "2026-12-23"
+    },
+    {
+      "id": "cien-velas",
+      "version": 1,
+      "name": {
+        "es": "Cien velas",
+        "en": "100 Candles",
+        "ca": "Cent espelmes"
+      },
+      "description": {
+        "es": "Una tarta de cumpleaños de tres pisos con cien velas de verdad: las revoluciones las encienden una a una, de noche iluminan la tarta, y la velocidad va trayendo globos. En la zona roja, bengalas y confeti. De día y de noche.",
+        "en": "A three-tier birthday cake with exactly one hundred candles: the revs light them one after another, by night they light up the cake, and the speed brings the balloons. At the redline, sparklers and confetti. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "cien-velas.rsdash",
+      "size": 1624513,
+      "sha256": "8553e1bd011e097b0cb74fc110446f5e129540ce904d2bf28cd9020eb9a06ce9",
+      "preview": "cien-velas-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "festive",
+      "added": "2026-12-23"
+    },
+    {
       "id": "calavera",
       "version": 2,
       "name": {

@@ -72,5 +72,8 @@
  "moscu": ["#BBD8F0", "#13305C", "#122458", "#BFE4FF"],
  "shanghai": ["#9CC8EA", "#13294A", "#2A1550", "#FF9ADB"],
  "bangkok": ["#A8DAE6", "#12303A", "#4A1636", "#FFC46A"],
- "kuala-lumpur": ["#A6D8E2", "#0E3138", "#0B3336", "#FFD98A"]
+ "kuala-lumpur": ["#A6D8E2", "#0E3138", "#0B3336", "#FFD98A"],
+ "cien-velas": ["#FFDCD0", "#5A1F3C", "#3A1533", "#FFB45A"],
+ "ano-nuevo": ["#F3E8CF", "#143C36", "#1D1228", "#F0CC6A"],
+ "noche-de-reyes": ["#8FD0E0", "#4A1F52", "#17205C", "#FFD98A"]
 }

@@ -54,6 +54,10 @@
 .estante:not([data-g]) .flechas{margin-left:auto}
 @media (hover:hover) and (pointer:fine){.flechas{display:flex}.temas{flex-wrap:wrap}}
 .riel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(262px,calc((100% - 48px)/4));gap:16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:0 calc(var(--g)*-1);padding:4px var(--g);scroll-padding:0 var(--g)}
+.destacada .riel{grid-auto-columns:minmax(300px,calc((100% - 32px)/3))}
+.destacada .nom h3{font-size:clamp(20px,1.8vw,26px)}
+.destacada h2{font-size:clamp(28px,3vw,46px)}
+@media (min-width:1100px){.destacada .flechas{display:none}}
 .plano .riel{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));overflow:visible}
 .plano .ver,.plano .flechas{display:none}
 .nada{padding:60px 0 80px;font-size:20px;color:var(--muted)}
@@ -131,6 +135,7 @@ dialog .body h2{font-size:clamp(32px,3.4vw,52px)}
   .barra .modo button{padding:0 11px;height:36px}
   .estante{padding-top:22px}
   .riel{grid-auto-columns:72%;gap:12px}
+  .destacada .riel{grid-auto-columns:86%}
   .plano .riel{grid-template-columns:1fr 1fr;gap:10px}
   .plano .nom{padding:9px 11px 11px}
   .plano .nom h3{font-size:15.5px}

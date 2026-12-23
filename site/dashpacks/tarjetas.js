@@ -9,6 +9,8 @@
 
   const grid = $('#grid'), barra = $('#barra'), dlg = $('#big'), busca = $('#busca'), mapa = $('#mapa');
   const cards = new Map($$('.pack[data-id]').map((c) => [c.dataset.id, c]));
+  // the featured row (Christmas, New Year...) hides by itself after its last day
+  const pasada = (f) => f.dataset.hasta && Date.now() > new Date(f.dataset.hasta + 'T23:59:59');
   const temas = $$('.estante[data-g]'), sueltas = $$('.estante:not([data-g])');
   // a design and its other versions, the main one first
   const familia = (c) => { const m = cards.get(c.dataset.de) || c; return [m, ...[...cards.values()].filter((o) => o.dataset.de === m.dataset.id)]; };
@@ -31,7 +33,7 @@
       for (const c of $$('.pack:not([data-de])', f)) { const si = (!tema || f.id === tema) && familia(c).some((v) => casa(v, p)); c.hidden = !si; if (si) aqui++; }
       f.hidden = !aqui; n += aqui;
     }
-    sueltas.forEach((f) => (f.hidden = plano));
+    sueltas.forEach((f) => (f.hidden = plano || !!pasada(f)));
     grid.classList.toggle('plano', plano);
     $('#count').textContent = (n === 1 ? T.count_one : T.count_many).replace('{n}', n);
     const nada = $('#nada'); nada.hidden = n > 0;

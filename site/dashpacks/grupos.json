@@ -312,6 +312,9 @@
       },
       "packs": [
         "corona",
+        "ano-nuevo",
+        "noche-de-reyes",
+        "cien-velas",
         "calavera",
         "noria",
         "escuela-magia",
@@ -336,5 +339,25 @@
     "distrito-neon",
     "neon-garage",
     "carbono-gt"
-  ]
+  ],
+  "featured": {
+    "name": {
+      "es": "Para estas fiestas",
+      "ca": "Per a aquestes festes",
+      "en": "For the holidays",
+      "it": "Per le feste",
+      "el": "Για τις γιορτές",
+      "ru": "К праздникам",
+      "de": "Für die Feiertage",
+      "fr": "Pour les fêtes",
+      "pt": "Para estas festas",
+      "th": "ต้อนรับเทศกาล"
+    },
+    "until": "2027-01-06",
+    "packs": [
+      "corona",
+      "ano-nuevo",
+      "noche-de-reyes"
+    ]
+  }
 }
