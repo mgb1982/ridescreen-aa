@@ -61,5 +61,19 @@
  "fin-de-trayecto": ["#F6F4EE", "#C2181F", "#0C1322", "#FF5A5A"],
  "barcelona": ["#8EC3EC", "#0F2342", "#35204F", "#FFC27A"],
  "paris": ["#A9CDEB", "#13233F", "#1B2158", "#FFB9A0"],
- "roma": ["#EBCBA2", "#3A1D14", "#0D2A40", "#FFBE6A"]
+ "roma": ["#EBCBA2", "#3A1D14", "#0D2A40", "#FFBE6A"],
+ "nueva-york": ["#9CC6E8", "#14284A", "#10233F", "#FFC98A"],
+ "londres": ["#B4CDE6", "#14264A", "#2C1E48", "#FFC2A0"],
+ "tokio": ["#A6DCF4", "#12284C", "#1E1458", "#FF9AC8"],
+ "berlin": ["#A9D0F0", "#141C40", "#2C1048", "#FF9AD8"],
+ "madrid": ["#EBC3A4", "#3A1C16", "#3A1A4C", "#FFC27A"],
+ "lisboa": ["#F2BFA0", "#3A1A20", "#3C1C54", "#FFC07A"],
+ "atenas": ["#9FC4EE", "#12264E", "#20265E", "#FFCB9A"],
+ "moscu": ["#BBD8F0", "#13305C", "#122458", "#BFE4FF"],
+ "shanghai": ["#9CC8EA", "#13294A", "#2A1550", "#FF9ADB"],
+ "bangkok": ["#A8DAE6", "#12303A", "#4A1636", "#FFC46A"],
+ "kuala-lumpur": ["#A6D8E2", "#0E3138", "#0B3336", "#FFD98A"],
+ "cien-velas": ["#FFDCD0", "#5A1F3C", "#3A1533", "#FFB45A"],
+ "ano-nuevo": ["#F3E8CF", "#143C36", "#1D1228", "#F0CC6A"],
+ "noche-de-reyes": ["#8FD0E0", "#4A1F52", "#17205C", "#FFD98A"]
 }
