@@ -73,6 +73,16 @@ class DashFallbackTest {
         assertEquals(p.subs.values.size, p.subs.values.toSet().size)
     }
 
+    @Test fun aVoltageFromTheKeylessBoxKeepsItsPlace() {
+        val visible = setOf("speed", "coolant", "volt", "load", "intake")
+        val p = DashFallback.plan(D.PIT, visible, phoneAll, kept = setOf("volt"))
+        assertEquals(mapOf("coolant" to "clock", "load" to "trip", "intake" to "avg"), p.subs)
+        assertEquals(listOf("clock", "volt", "trip", "avg"), DashFallback.cardIds(listOf("coolant", "volt", "load", "intake"), visible, p))
+        // Hidden by the rider: it stays hidden. And the cached static layer is another one.
+        assertTrue(DashFallback.plan(D.PIT, setOf("coolant"), phoneAll, kept = setOf("volt")).kept.isEmpty())
+        assertFalse(p.key == DashFallback.plan(D.PIT, visible, phoneAll).key)
+    }
+
     @Test fun slotsWithoutASubstituteAreHidden() {
         val p = DashFallback.plan(D.SPORT, obdAll, setOf("clock"))
         assertTrue(p.clockDial)

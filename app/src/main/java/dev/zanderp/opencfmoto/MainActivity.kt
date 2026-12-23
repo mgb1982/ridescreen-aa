@@ -1041,8 +1041,10 @@ class MainActivity : AppCompatActivity() {
         statsHandler.removeCallbacks(husTicker)
         statsHandler.removeCallbacks(pkeTicker)
         resumedNow = false
+        PkeLive.inFront = false
+        PkeLive.onUpdate = null
         PkeBattery.onEngineChanged = null
-        LogBus.log("[UI] paused (live voltage stops)")
+        LogBus.log("[UI] paused")
         CrashGuard.persistSession(this)
         super.onPause()
     }
@@ -1107,6 +1109,8 @@ class MainActivity : AppCompatActivity() {
         resumedNow = true
         LogBus.log("[UI] resumed")
         PkeBattery.onEngineChanged = { runOnUiThread { renderStatus(ConnectionState.phase, ConnectionState.detail); renderPkeCard() } }
+        PkeLive.inFront = true
+        PkeLive.onUpdate = { read -> runOnUiThread { if (read) pkeFails = 0; renderPkeCard() } }
         maybeStartLive()
         // Engine state straight away from the last reading (if fresh), not after the next read.
         if (PkeBattery.engineRunning == null) PkeBattery.last(this)?.takeIf { System.currentTimeMillis() - it.voltsAtMs <= 3 * 60_000L }?.volts?.let { PkeBattery.noteVolts(it) }
@@ -1913,7 +1917,7 @@ class MainActivity : AppCompatActivity() {
             statsHandler.postDelayed(this, next)
         }
     }
-    @Volatile private var pkeBusy = false
+    @Volatile private var resumedNow = false
     private var pkeFails = 0
 
     // Engine state from the battery voltage (Manel, 22 Oct: the dash starts projecting BEFORE the engine
@@ -1927,13 +1931,13 @@ class MainActivity : AppCompatActivity() {
         if (PkeBattery.code(this).length < 8) { renderPkeCard(); return }
         // Don't compete with the connect flow for the radio.
         // B4: no keyless-box reads while bike camera clips download.
-        if (pkeBusy || liveOn || PkeUnlock.holdingBox || ConnectionState.phase.busy || DashcamImport.busy()) { renderPkeCard(); return }
-        pkeBusy = true
+        if (PkeLive.cardReading || PkeLive.on || PkeUnlock.holdingBox || ConnectionState.phase.busy || DashcamImport.busy()) { renderPkeCard(); return }
+        PkeLive.cardReading = true
         val app = applicationContext
         Thread({
             val res = try { PkeBattery.read(app) } catch (_: Exception) { null }
             runOnUiThread {
-                pkeBusy = false
+                PkeLive.cardReading = false
                 if (res?.reading != null) pkeFails = 0 else pkeFails++
                 renderPkeCard()
             }
@@ -1941,100 +1945,8 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    // ── v2.4: live voltage while projecting. One BLE link kept open, 008 every 5 s and 001,7 every 30 s (A6;
-    // with a fresh OBD voltage the link isn't kept at all, see PkeLivePolicy)
-    // (read only, same two queries). Runs only while the app is in front AND streaming/mirroring; if
-    // the box won't keep the link (3 sessions without a single answer) it gives up for 5 min and the
-    // normal 15 s reads carry on. Every minute it logs reads / average latency / drops so we learn what
-    // the box and the Bluetooth–Wi‑Fi coexistence really do.
-    @Volatile private var liveOn = false
-    @Volatile private var obdVoltMode = false
-    @Volatile private var lastLockReadAt = 0L
-    @Volatile private var resumedNow = false
-    private var liveGaveUpAt = 0L
-
-    private fun liveShouldRun() = resumedNow && !DashcamImport.busy() &&
-        ConnectionState.phase.let { it == Phase.STREAMING || it == Phase.MIRRORING }
-
-    private fun maybeStartLive() {
-        if (liveOn || PkeUnlock.holdingBox || !liveShouldRun() || PkeBattery.code(this).length < 8) return
-        if (liveGaveUpAt != 0L && android.os.SystemClock.elapsedRealtime() - liveGaveUpAt < 5 * 60_000L) return
-        liveOn = true
-        val app = applicationContext
-        Thread({
-            var emptySessions = 0
-            try {
-                // Let a read in flight (15 s ticker) finish first: the box takes one client at a time.
-                var w = 0
-                while (pkeBusy && w++ < 40) Thread.sleep(500)
-                while (liveShouldRun()) {
-                    // A command (menu, card or widget) holds the box: wait it out, don't fight it for the link.
-                    while (liveShouldRun() && PkeUnlock.holdingBox) Thread.sleep(500)
-                    if (!liveShouldRun()) break
-                    // A6: the OBD already gives the voltage — don't hold the box's link for it. Only the lock
-                    // state is read, on a short link, at most every 30 s (and by PkeUnlock after every command).
-                    if (PkeLivePolicy.useObdVolt(ObdLive.freshVolt())) {
-                        if (!obdVoltMode) { obdVoltMode = true; LogBus.log("[PKE] live: voltage from the OBD — box link only for the lock state every ${PkeLivePolicy.LOCK_EVERY_MS / 1000} s") }
-                        val now0 = android.os.SystemClock.elapsedRealtime()
-                        if (PkeLivePolicy.lockDue(now0 - lastLockReadAt) && !PkeUnlock.holdingBox) {
-                            lastLockReadAt = now0
-                            PkeBattery.openLive(app)?.let { l -> try { l.locked() } finally { l.close() } }
-                        }
-                        runOnUiThread { renderPkeCard() }
-                        PkeBattery.livePause(1_000L) { PkeUnlock.holdingBox }
-                        continue
-                    }
-                    if (obdVoltMode) { obdVoltMode = false; LogBus.log("[PKE] live: no OBD voltage — reading it from the box every ${PkeLivePolicy.VOLT_EVERY_MS / 1000} s") }
-                    val live = PkeBattery.openLive(app)
-                    if (live == null) {
-                        if (++emptySessions >= 3) break
-                        Thread.sleep(6_000); continue
-                    }
-                    var n = 0; var miss = 0; var tick = 0
-                    var sumMs = 0L; var maxMs = 0L
-                    var statAt = android.os.SystemClock.elapsedRealtime()
-                    val t0 = statAt
-                    while (liveShouldRun() && !PkeUnlock.holdingBox && live.alive && miss < 3 &&
-                        !PkeLivePolicy.useObdVolt(ObdLive.freshVolt())) {
-                        val t = android.os.SystemClock.elapsedRealtime()
-                        val v = live.volts()
-                        val took = android.os.SystemClock.elapsedRealtime() - t
-                        if (v != null) {
-                            miss = 0; n++; sumMs += took; if (took > maxMs) maxMs = took
-                            runOnUiThread { pkeFails = 0; renderPkeCard() }
-                        } else miss++
-                        tick++
-                        if (PkeLivePolicy.lockDue(android.os.SystemClock.elapsedRealtime() - lastLockReadAt) && live.alive && !PkeUnlock.holdingBox) {
-                            lastLockReadAt = android.os.SystemClock.elapsedRealtime()
-                            val before = PkeBattery.last(app)?.locked
-                            val l = live.locked()
-                            if (l != null && l != before) runOnUiThread { renderPkeCard() }
-                        }
-                        val now = android.os.SystemClock.elapsedRealtime()
-                        if (now - statAt >= 60_000L) {
-                            statAt = now
-                            LogBus.log("[PKE] live: $n reads in ${(now - t0) / 1000} s, avg ${if (n > 0) sumMs / n else 0} ms, max $maxMs ms, misses $miss")
-                        }
-                        val rest = PkeLivePolicy.VOLT_EVERY_MS - (android.os.SystemClock.elapsedRealtime() - t)
-                        PkeBattery.livePause(rest) { PkeUnlock.holdingBox }
-                    }
-                    val handedOver = PkeUnlock.holdingBox && live.alive
-                    live.close()
-                    LogBus.log("[PKE] live: link closed after $n reads in ${(android.os.SystemClock.elapsedRealtime() - t0) / 1000} s" +
-                        (if (handedOver) " (handed the box to an action)" else if (!live.alive) " (the box dropped it)" else if (miss >= 3) " (3 unanswered queries)" else ""))
-                    if (handedOver) continue
-                    if (n == 0) { if (++emptySessions >= 3) break } else emptySessions = 0
-                    if (liveShouldRun()) Thread.sleep(3_000)
-                }
-                if (emptySessions >= 3) {
-                    liveGaveUpAt = android.os.SystemClock.elapsedRealtime()
-                    LogBus.log("[PKE] live mode not possible with this box/link — back to 15 s reads for 5 min")
-                }
-            } catch (_: InterruptedException) {
-            } catch (e: Exception) { LogBus.log("[PKE] live error: $e")
-            } finally { liveOn = false }
-        }, "pke-live").start()
-    }
+    /** Live voltage while projecting: see [PkeLive]. */
+    private fun maybeStartLive() = PkeLive.maybeStart(this)
 
     /** Unlock / lock / seat / fuel-cap buttons: only once the PKE code and a valid McuID are set. */
     private fun renderPkeActions() {

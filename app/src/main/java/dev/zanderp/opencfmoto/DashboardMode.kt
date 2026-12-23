@@ -58,6 +58,8 @@ object DashboardMode {
         val noObd: Boolean = false,
         /** An OBD adapter is configured (the "No OBD data" notice is for those riders only). */
         val obdConfigured: Boolean = true,
+        /** 3.2 · [volt] was read from the keyless box, not from the engine. */
+        val voltFromBox: Boolean = false,
     )
 
     // Red zone from 9,000 rpm (confirmed by Manel for the 125X). Every RPM gauge colours red from RPM_RED.
@@ -570,9 +572,12 @@ object DashboardMode {
         val speed = pickSpeed(obdSpeed, if (obdSpeed == null) fix?.speedKmh else null)
         // Trip stats only while a trip is being recorded.
         val trip = TripLogger.current?.snapshot()?.takeIf { it.recording }
+        // 3.2 · the voltage from the keyless box when the OBD does not give it (the OBD always wins).
+        val volt = snap?.volt ?: PkeBattery.dashVolts()
+        if (snap?.volt == null && showsVolt(ctx)) PkeLive.dashNeedsVolts(ctx)
         return Data(
             rpm = snap?.rpm, speedKmh = speed?.first, speedFromGps = speed?.second == true,
-            coolant = snap?.coolant, throttle = snap?.throttle, volt = snap?.volt,
+            coolant = snap?.coolant, throttle = snap?.throttle, volt = volt,
             load = snap?.load, intake = snap?.intake, baro = snap?.baro, absoluteLoad = snap?.absoluteLoad,
             relativeThrottle = snap?.relativeThrottle, obdLive = snap != null,
             clockMs = System.currentTimeMillis(),
@@ -583,9 +588,13 @@ object DashboardMode {
             phoneBatteryPct = DashPhone.battery(ctx), nextTurnM = DashPhone.nextTurnM(),
             altitudeM = fix?.altitudeM, headingDeg = fix?.headingDeg, outsideC = DashPhone.outsideC(ctx),
             lean = if ("lean" in visibleFields(ctx)) LeanLive.reading(RideMotion.isCalibrated(ctx)) else null,
-            noObd = noObd, obdConfigured = configured,
+            noObd = noObd, obdConfigured = configured, voltFromBox = snap?.volt == null && volt != null,
         )
     }
+
+    /** Focus only draws it with the engine known to be stopped, which without OBD never is. */
+    private fun showsVolt(ctx: Context): Boolean = activePack(ctx)?.pack?.binds("volt", isLight(ctx))
+        ?: (design(ctx) != Design.FOCUS && "volt" in visibleFields(ctx) && "volt" in DashFallback.drawnSlots(design(ctx)))
 
     /** A4 · what the dashboard would paint now, rounded like the renderer (text) and fine enough for needles. */
     private fun signature(ctx: Context): String = signatureOf(

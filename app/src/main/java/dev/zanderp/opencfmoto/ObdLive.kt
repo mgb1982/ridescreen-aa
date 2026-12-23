@@ -549,6 +549,15 @@ internal object PkeLivePolicy {
     const val VOLT_EVERY_MS = 5_000L
     /** Lock state at most this long apart (always also re-read after a command, in PkeUnlock). */
     const val LOCK_EVERY_MS = 30_000L
+    /** The dash shows a voltage from the box for this long after it was read: some 5 missed reads, then it is missing again. */
+    const val DASH_VOLT_FRESH_MS = 30_000L
+    /** The dash asks for the voltage with every redraw check; this long without asking, it no longer needs it. */
+    const val DASH_ASKS_MS = 15_000L
     fun useObdVolt(obdVolt: Double?): Boolean = obdVolt != null
+    fun dashVolts(heard: Pair<Float, Long>?, nowMs: Long): Double? =
+        heard?.takeIf { nowMs - it.second in 0 until DASH_VOLT_FRESH_MS }?.let { Math.round(it.first * 10.0) / 10.0 }
+    /** [projecting]: with a picture on the dash and nothing else needing the radio. [dashAskedAt] 0: never. */
+    fun wanted(projecting: Boolean, inFront: Boolean, dashAskedAt: Long, nowMs: Long): Boolean =
+        projecting && (inFront || (dashAskedAt != 0L && nowMs - dashAskedAt < DASH_ASKS_MS))
     fun lockDue(msSinceLockRead: Long): Boolean = msSinceLockRead >= LOCK_EVERY_MS
 }

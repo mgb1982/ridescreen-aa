@@ -112,7 +112,10 @@ object PkeBattery {
     fun setCode(ctx: Context, code: String) {
         val c = cleanCode(code)
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (c != p.getString(KEY_CODE, "")) p.edit().putString(KEY_CODE, c).remove(KEY_MAC).apply()
+        if (c != p.getString(KEY_CODE, "")) {
+            p.edit().putString(KEY_CODE, c).remove(KEY_MAC).apply()
+            heard = null   // another bike's voltage
+        }
     }
 
     fun last(ctx: Context): Reading? {
@@ -157,7 +160,7 @@ object PkeBattery {
             if (volts == null && locked == null) return Result(null, Failure.NO_ANSWER)
             val r = Reading(volts, locked, System.currentTimeMillis())
             save(ctx, r)
-            volts?.let { noteVolts(it, verbose = true) }
+            volts?.let { heard = it to android.os.SystemClock.elapsedRealtime(); noteVolts(it, verbose = true) }
             if (volts != null) BatteryAlertNotifier.onBoxReading(ctx)
             log("battery ${volts?.let { "%.1f V".format(it) } ?: "?"} · ${when (locked) { true -> "locked"; false -> "unlocked"; null -> "lock state ?" }}")
             return Result(r, null)
@@ -305,6 +308,12 @@ object PkeBattery {
         return Engine(running, hi, lo)
     }
 
+    /** The last voltage heard from the box in this run of the app, with its elapsedRealtime. */
+    @Volatile private var heard: Pair<Float, Long>? = null
+
+    /** 3.2 · The box's voltage for the dash, or null when it is older than [PkeLivePolicy.DASH_VOLT_FRESH_MS]. */
+    fun dashVolts(): Double? = PkeLivePolicy.dashVolts(heard, android.os.SystemClock.elapsedRealtime())
+
     @Volatile private var engine = Engine(null, 0, 0)
     val engineRunning: Boolean? get() = engine.running
 
@@ -373,6 +382,7 @@ object PkeBattery {
         fun volts(): Float? {
             val v = ask(link, pke, Query.HANDSHAKE, 3_000, quiet = true)?.let { voltsFrom(it) } ?: return null
             save(ctx, Reading(v, last(ctx)?.locked, System.currentTimeMillis()))
+            heard = v to android.os.SystemClock.elapsedRealtime()
             noteVolts(v)
             return v
         }
@@ -389,8 +399,8 @@ object PkeBattery {
         }
     }
 
-    /** Blocking. Opens the persistent link (known address first, else scan). Null if it cannot (reason in the log). */
-    fun openLive(ctx: Context): Live? {
+    /** Blocking. Opens the persistent link (known address first, else scan if [mayScan]). Null if it cannot (reason in the log). */
+    fun openLive(ctx: Context, mayScan: Boolean = true): Live? {
         val pke = code(ctx)
         if (pke.length < 8) return null
         if (Build.VERSION.SDK_INT >= 31 && listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
@@ -401,6 +411,7 @@ object PkeBattery {
         val known = prefs.getString(KEY_MAC, null)?.let { runCatching { adapter.getRemoteDevice(it) }.getOrNull() }
         var link = known?.let { open(ctx, it, pke, 8_000, verbose = false) }
         if (link == null) {
+            if (!mayScan) return null
             val dev = scan(ctx, pke) ?: return null
             prefs.edit().putString(KEY_MAC, dev.address).apply()
             link = open(ctx, dev, pke, 12_000, verbose = false) ?: return null

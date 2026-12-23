@@ -74,17 +74,19 @@ internal object DashFallback {
         val subs: Map<String, String>, val speedBig: Boolean,
         /** v2.7 · Cockpit's RPM tape becomes a moving altitude tape (the altitude is then not offered as a card). */
         val altTape: Boolean = false,
+        /** 3.2 · OBD slots that have a value anyway (the voltage, from the keyless box): drawn as they are. */
+        val kept: Set<String> = emptySet(),
     ) {
         /** Part of the renderer's cache key: anything here changes what the cached static layer holds. */
         val key: String get() = "fb:$clockDial:$compass:$touringClock:$speedBig:" + subs.entries.joinToString(",") { "${it.key}>${it.value}" } +
-            if (altTape) ":alt" else ""
+            (if (altTape) ":alt" else "") + kept.joinToString("") { ":$it" }
     }
 
     /**
      * [visible]: the rider's fields. [available]: phone readings with data ([available]). A reading the rider
-     * already shows is not repeated, and one drawn as a dial (clock, compass) is not offered as a card.
+     * already shows is not repeated ([kept]: OBD slots with a value of their own, never replaced), and one drawn as a dial (clock, compass) is not offered as a card.
      */
-    fun plan(design: DashboardMode.Design, visible: Set<String>, available: Set<String>): Plan {
+    fun plan(design: DashboardMode.Design, visible: Set<String>, available: Set<String>, kept: Set<String> = emptySet()): Plan {
         val touring = design == DashboardMode.Design.TOURING
         val clockDial = "rpm" in visible &&
             design in setOf(DashboardMode.Design.SPORT, DashboardMode.Design.CLASSIC, DashboardMode.Design.FOCUS, DashboardMode.Design.ANALOG)
@@ -97,9 +99,10 @@ internal object DashFallback {
         if (compass) excluded += "heading"
         val altTape = design == DashboardMode.Design.COCKPIT && "rpm" in visible && "alt" in available
         if (altTape) excluded += "alt"
-        val slots = SLOT_ORDER.filter { it in visible && it in drawnSlots(design) && !(touring && it == "throttle") }
+        val slots = SLOT_ORDER.filter { it in visible && it !in kept && it in drawnSlots(design) && !(touring && it == "throttle") }
         val candidates = PREFERENCE.filter { it !in excluded && it in available }
-        return Plan(clockDial, compass, touringClock, slots.zip(candidates).toMap(), speedBig = design == DashboardMode.Design.RACING, altTape = altTape)
+        return Plan(clockDial, compass, touringClock, slots.zip(candidates).toMap(), speedBig = design == DashboardMode.Design.RACING, altTape = altTape,
+            kept = kept.filterTo(LinkedHashSet()) { it in visible })
     }
 
     /**
@@ -108,7 +111,7 @@ internal object DashFallback {
      * picked follow in both cases.
      */
     fun cardIds(obdCards: List<String>, visible: Set<String>, plan: Plan?): List<String> {
-        val head = if (plan == null) obdCards else obdCards.mapNotNull { plan.subs[it] }
+        val head = if (plan == null) obdCards else obdCards.mapNotNull { if (it in plan.kept) it else plan.subs[it] }
         // A compass already shows the heading: no second card for it.
         return (head + PHONE_IDS.filter { it in visible }).distinct().filter { !(plan?.compass == true && it == "heading") }
     }

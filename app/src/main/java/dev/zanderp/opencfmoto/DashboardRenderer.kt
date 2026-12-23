@@ -301,12 +301,15 @@ internal object DashboardRenderer {
         rpmMax = DashboardMode.rpmMax(ctx)
         // Focus: which reading is the hero. The live dash keeps the 3 degree hysteresis; a preview doesn't touch it.
         hero = if (design != DashboardMode.Design.FOCUS) FocusHero.Hero.SPEED else {
-            val volt = if ("volt" in visible) d.volt else null
+            // Without RPM a voltage would mean "engine stopped" and take the speed's place: not with the box's, which is there while riding.
+            val volt = if ("volt" in visible && !(d.voltFromBox && d.rpm == null)) d.volt else null
             if (standalone) FocusHero.pick(d.coolant, d.rpm, volt, false, DashboardMode.COOLANT_AMBER)
             else focusState.update(d.coolant, d.rpm, volt)
         }
         // Without OBD (none set up, or silent for 30 s) the OBD slots are filled with phone readings ([DashFallback]).
-        val plan = if (d.noObd) DashFallback.plan(design, visible, DashFallback.available(d)) else null
+        val plan = if (d.noObd) DashFallback.plan(
+            design, visible, DashFallback.available(d), kept = if (d.volt != null) setOf("volt") else emptySet(),
+        ) else null
         fb = plan
         // Phone readings are only built when they can be shown (phone layout, or the rider picked some).
         val phone = if (d.noObd || visible.any { it in DashFallback.PHONE_IDS }) phoneMetrics(ctx, d).associateBy { it.id } else emptyMap()
@@ -318,6 +321,7 @@ internal object DashboardRenderer {
             phone.values.filter { it.id in visible }.forEach { m[it.id] = it }
             // A substitute sits under the OBD slot it replaces, so the designs keep asking for "coolant", "throttle"…
             plan.subs.forEach { (slot, id) -> phone[id]?.let { m[slot] = it } }
+            metrics(d).filter { it.id in plan.kept }.forEach { m[it.id] = it }
             m
         }
         val cards = DashFallback.cardIds(DashLayout.orderedCards(cardOrder, visible), visible, plan)

@@ -224,6 +224,17 @@ object DashPack {
         fun screen(day: Boolean): Layer.Screen? = layers(day).firstNotNullOfOrNull { it as? Layer.Screen }
         /** The design lists the riders of a group itself (so the app's own group banner is not drawn over it). */
         fun listsGroup(day: Boolean): Boolean = layers(day).any { it is Layer.GroupList }
+        /** The design draws reading [id] (so the app knows it is worth asking for). */
+        fun binds(id: String, day: Boolean): Boolean = layers(day).any {
+            when (it) {
+                is Layer.Text -> it.bind == id
+                is Layer.Arc -> it.bind == id
+                is Layer.Bar -> it.bind == id
+                is Layer.Needle -> it.bind == id
+                is Layer.Lamps -> it.bind == id
+                else -> false
+            }
+        }
         fun displayName(lang: String): String = names[lang] ?: name
         fun availableOn(month: Int, dayOfMonth: Int): Boolean = window?.contains(month, dayOfMonth) ?: true
     }
