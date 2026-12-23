@@ -121,6 +121,7 @@ object TripGpx {
             movingTimeMs = moving,
             maxSpeedMs = max,
             points = pts.map { TrackPoint(it.lat, it.lon, it.t, it.speed ?: 0f) },
+            imported = true,
         )
         return Imported(trip, pts.size)
     }

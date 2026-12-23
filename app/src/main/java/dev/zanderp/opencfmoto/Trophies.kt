@@ -58,7 +58,7 @@ object Trophies {
 
     /** All trophies, in display order (families, then tiers). */
     fun compute(trips: List<Trip>): List<Trophy> {
-        val sorted = trips.sortedBy { it.start }
+        val sorted = trips.filter { !it.imported }.sortedBy { it.start }   // rides from a GPX file do not count (3.2)
         val unlocked = HashMap<String, Long>()
         var km = 0.0
         var hours = 0.0
@@ -210,7 +210,7 @@ object Trophies {
      * was yesterday is still alive (today isn't over). 0 if the last ride is older.
      */
     fun currentStreak(trips: List<Trip>, now: Long = System.currentTimeMillis()): Int {
-        val days = trips.map { Records.dayKey(it.start) }.toHashSet()
+        val days = trips.filter { !it.imported }.map { Records.dayKey(it.start) }.toHashSet()
         val today = Records.dayKey(now)
         var d = if (today in days) today else today - 1
         var n = 0

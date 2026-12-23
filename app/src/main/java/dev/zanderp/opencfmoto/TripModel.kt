@@ -113,6 +113,8 @@ data class Trip(
     val motionSamples: List<MotionTripSample> = emptyList(),
     val archivedByMerge: Boolean = false,
     val mergedFromIds: List<String> = emptyList(),
+    /** 3.2 · Came from a GPX file (another app, perhaps another rider or bike): no records and no trophies. */
+    val imported: Boolean = false,
 ) {
     val distanceKm: Double get() = distanceMeters / 1000.0
     val maxKmh: Int get() = (maxSpeedMs * 3.6f).toInt()

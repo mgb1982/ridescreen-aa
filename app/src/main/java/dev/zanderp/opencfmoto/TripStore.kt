@@ -79,6 +79,7 @@ object TripStore {
                 maxSpeedMs = o.optDouble("maxSpeedMs").toFloat(), points = emptyList(),
                 archivedByMerge = o.optBoolean("archivedByMerge"),
                 mergedFromIds = o.optJSONArray("mergedFromIds")?.let { a -> (0 until a.length()).map { a.optString(it) } } ?: emptyList(),
+            imported = o.optBoolean("imported"),
             )
         }
     }
@@ -92,6 +93,7 @@ object TripStore {
                     .put("maxSpeedMs", t.maxSpeedMs.toDouble())
                     .put("archivedByMerge", t.archivedByMerge)
                     .put("mergedFromIds", JSONArray(t.mergedFromIds))
+                    .also { o -> if (t.imported) o.put("imported", true) }
             )
         }
         runCatching { indexFile(ctx).writeText(a.toString()) }
@@ -108,6 +110,7 @@ object TripStore {
             .put("maxSpeedMs", trip.maxSpeedMs.toDouble())
             .put("archivedByMerge", trip.archivedByMerge)
             .put("mergedFromIds", JSONArray(trip.mergedFromIds))
+            .also { o -> if (trip.imported) o.put("imported", true) }
         val pts = JSONArray()
         for (p in trip.points) {
             pts.put(JSONArray().put(p.lat).put(p.lon).put(p.time).put(p.speedMs.toDouble()))
@@ -206,6 +209,7 @@ object TripStore {
             obdSamples = originals.flatMap { it.obdSamples }.sortedBy { it.timeMs },
             motionSamples = originals.flatMap { it.motionSamples }.sortedBy { it.timeMs },
             mergedFromIds = originals.map { it.id },
+            imported = originals.any { it.imported },
         )
         // First the new ride, on disk; only then are the originals put away.
         if (!save(ctx, merged)) return null
@@ -236,6 +240,7 @@ object TripStore {
             .put("maxSpeedMs", trip.maxSpeedMs.toDouble())
             .put("archivedByMerge", trip.archivedByMerge)
             .put("mergedFromIds", JSONArray(trip.mergedFromIds))
+            .also { o -> if (trip.imported) o.put("imported", true) }
         val pts = JSONArray()
         for (p in trip.points) pts.put(JSONArray().put(p.lat).put(p.lon).put(p.time).put(p.speedMs.toDouble()))
         obj.put("points", pts)
@@ -293,6 +298,7 @@ object TripStore {
             motionSamples = if (includeObd) MotionCodec.decode(o.optJSONArray("motion")) else emptyList(),
             archivedByMerge = o.optBoolean("archivedByMerge"),
             mergedFromIds = o.optJSONArray("mergedFromIds")?.let { a -> (0 until a.length()).map { a.optString(it) } } ?: emptyList(),
+            imported = o.optBoolean("imported"),
         )
     }.getOrNull()
 

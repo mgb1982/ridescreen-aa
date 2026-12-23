@@ -56,6 +56,18 @@ class ViajesFixTest {
         assertEquals("2", s.topTrip?.id)
     }
 
+    @Test fun ridesFromAGpxFileSetNoRecordsAndNoTrophies() {
+        val own = trip("1", 90.0, km = 20.0, start = 1_000_000_000L)
+        val gpx = trip("2", 140.0, km = 900.0, start = 1_000_000_000L + 86_400_000L).copy(imported = true)
+        val s = Records.compute(listOf(own, gpx))
+        assertEquals("1", s.longestTrip?.id)
+        assertEquals("1", s.topTrip?.id)
+        assertEquals(20.0, s.bestDayKm, 0.001)
+        assertEquals(1, s.bestStreak)
+        assertEquals(Trophies.compute(listOf(own)), Trophies.compute(listOf(own, gpx)))
+        assertEquals(0, Trophies.currentStreak(listOf(gpx), gpx.start))
+    }
+
     // ── decimation
 
     @Test fun decimationKeepsEndsAndRespectsBudget() {

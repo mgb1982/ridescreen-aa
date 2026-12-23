@@ -33,7 +33,8 @@ object Records {
         val bestStreak: Int,
     )
 
-    fun compute(trips: List<Trip>): Summary {
+    fun compute(all: List<Trip>): Summary {
+        val trips = all.filter { !it.imported }
         val longest = trips.maxByOrNull { it.distanceKm }
         val scored = trips.map { it to TopSpeed.kmh(it) }
         val topPair = scored.filter { (t, k) -> t.maxKmh <= TopSpeed.TRUSTED_KMH || k > 0 }.maxByOrNull { it.second }
@@ -66,10 +67,11 @@ object Records {
 
     /** Called right after a trip is saved: celebrate any record it broke. */
     fun onTripSaved(ctx: Context, trip: Trip) {
+        if (trip.imported) return
         val app = ctx.applicationContext
         Thread({
             try {
-                val all = TripStore.summaries(app)
+                val all = TripStore.summaries(app).filter { !it.imported }
                 val before = compute(all.filter { it.id != trip.id })
                 val after = compute(all)
                 val broken = ArrayList<String>()
