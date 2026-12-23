@@ -152,6 +152,9 @@ class MainActivity : AppCompatActivity() {
             "→ AA ${spec.width}x${spec.height} @${spec.dpi}dpi$note$touchNote$ovNote$aspectNote")
     }
 
+    /** What the link was doing when the last mode switch stopped it (see [MapSwitch.keepGroup]). */
+    private var phaseBeforeSwitch: Phase? = null
+
     /**
      * Stop the current dash projection so the next mode can open a clean PXC session.
      * Keeps bike Wi‑Fi (fast re-probe). Optionally preserves an armed Map session / mirror token.
@@ -162,6 +165,7 @@ class MainActivity : AppCompatActivity() {
         // from the rider tapping Connect/Mirror after an error, not from the watchdog.
         log("[RESTART] new projection requested · state was '${ConnectionState.phase.logLabel}'" +
             if (P2pClientDiscovery.isActive) " · Wi‑Fi Direct discovery had been waiting ${P2pClientDiscovery.elapsedText()} s" else "")
+        phaseBeforeSwitch = ConnectionState.phase
         try { AaVideoBridge.onSteadyVideo = null } catch (_: Exception) {}
         AaVideoBridge.pipeline = null
         AaVideoBridge.touchSink = null
@@ -197,7 +201,7 @@ class MainActivity : AppCompatActivity() {
         if (ConnectMode.load(this) == ConnectMode.MAP) {
             log("→ Connect: RideScreen map (no Android Auto)")
             GpxSession.prepareFreeRide()
-            beginGpxProjection(toBike = true)
+            beginGpxProjection(toBike = true, restart = true)
             return
         }
         startAaFlow(qr)
@@ -2678,10 +2682,14 @@ class MainActivity : AppCompatActivity() {
             qr.supportsAp && qr.pwd.isNotEmpty() -> 12_000L
             else -> BikeWifiP2p.CONNECT_TIMEOUT_MS
         }
+        val keepGroup = MapSwitch.keepGroup(phaseBeforeSwitch ?: Phase.IDLE, BikeWifiP2p.isConnected, gateOnAaSteady)
+        phaseBeforeSwitch = null
         BikeWifiP2p.connect(
             context = applicationContext,
             qr = qr,
             timeoutMs = p2pTimeout,
+            keepGroup = keepGroup,
+            dashAnswered = { (BikeLink.prober ?: prober).dashSeen },
             onConnected = { bindIp, gatewayIp ->
                 WifiGate.cancelNotification(applicationContext)
                 // P2P actually formed a group for this bike → remember it (some DIRECT-* bikes need P2P).
@@ -3137,10 +3145,11 @@ class MainActivity : AppCompatActivity() {
 
     /**
      * Map / GPX session ready.
-     * Always hard-switches: stop previous projection, reopen PXC with Map video (keep Wi‑Fi).
+     * With the map already on the dash only the map changes ([VideoPipeline.changeMap]). From anything else it
+     * hard-switches: stop previous projection, reopen PXC with Map video (keep Wi‑Fi). [restart]: always the second.
      * Phone Dash preview only when not sending to the bike.
      */
-    private fun beginGpxProjection(toBike: Boolean = false) {
+    private fun beginGpxProjection(toBike: Boolean = false, restart: Boolean = false) {
         if (!GpxSession.active) {
             log("→ Map: nothing prepared — open Map / GPX first")
             GpxActivity.start(this)
@@ -3158,6 +3167,11 @@ class MainActivity : AppCompatActivity() {
         val wantBike = toBike || intent?.getBooleanExtra(EXTRA_GPX_TO_BIKE, false) == true || live
         if (wantBike) intent?.removeExtra(EXTRA_GPX_TO_BIKE)
         val saved = BikeMemory.lastQr(this)
+        val onDash = VideoPipeline.liveMap
+        if (MapSwitch.inPlace(ConnectionState.phase, onDash != null, restart) && onDash?.changeMap() == true) {
+            log("→ Map: ${GpxSession.mode} '${GpxSession.trackName}' on the map already on the dash (same connection)")
+            return
+        }
         if (wantBike && saved != null) {
             log(
                 "→ Map: ${GpxSession.mode} '${GpxSession.trackName}' → " +

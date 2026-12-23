@@ -390,6 +390,9 @@ class EasyConnProber(
     /** True while the prober is live (started, not stopped). */
     val isRunning: Boolean get() = running
 
+    /** The dash has opened at least one connection since [start]. */
+    val dashSeen: Boolean get() = everConnected
+
     /** True once at least one frame has been delivered to the dash this session. */
     val isStreaming: Boolean
         get() = running && (framesSent > 0 || (yunmo?.framesSent ?: 0) > 0)

@@ -609,26 +609,11 @@ class VideoPipeline(
             }
             val display = createOwnVirtualDisplay() ?: return
             val pres = Presentation(context, display)
-            // VirtualDisplay Presentation contexts often lack the app theme — AppCompat/Material
-            // ?attr/… then fail with InflateException "Error inflating class <unknown>".
-            val themed = ContextThemeWrapper(pres.context, R.style.Theme_OpenCfMoto)
-            // Its language is the phone's, not the one chosen for the app (Android 13 and later).
-            themed.applyOverrideConfiguration(
-                android.content.res.Configuration().apply { fontScale = 0f; setLocales(context.resources.configuration.locales) },
-            )
-            val root = LayoutInflater.from(themed).inflate(R.layout.presentation_gpx, null)
-            val ui = GpxDashUi(themed, root, log, isAlive = { running }, projected = true)
-            if (!ui.bind()) {
-                ui.release()
+            if (!showMap(pres)) {
                 setupDisplayAndPresentation()
                 return
             }
-            gpxDashUi = ui
             gpxVoice = null
-            // The map sits in a layer that can also show the rider's dashboard around it (DashOnMap).
-            val layer = DashOnMapLayer(themed, root)
-            pres.setContentView(layer)
-            GpxSession.setTouchTarget(layer)   // touches come in dash coordinates: the layer is the whole dash
             try {
                 pres.window?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             } catch (_: Exception) {
@@ -636,7 +621,6 @@ class VideoPipeline(
             pres.show()
             presentation = pres
             liveMap = this
-            DashOnMap.host = layer
             DashboardMode.onMapReady(context)
             // Screen + FGS wake so phone sleep / background doesn't stall VirtualDisplay.
             AppHttp.ensureCellularUplink()
@@ -647,7 +631,56 @@ class VideoPipeline(
             log("[GPX] presentation failed: $e${cause?.let { " cause=$it" } ?: ""}")
             try { gpxDashUi?.release() } catch (_: Exception) {}
             gpxDashUi = null
+            DashOnMap.host = null
             setupDisplayAndPresentation()
+        }
+    }
+
+    /**
+     * The map of what [GpxSession] says now, as the content of [pres]. False when it has nothing to draw.
+     */
+    private fun showMap(pres: Presentation): Boolean {
+        // VirtualDisplay Presentation contexts often lack the app theme — AppCompat/Material
+        // ?attr/… then fail with InflateException "Error inflating class <unknown>".
+        val themed = ContextThemeWrapper(pres.context, R.style.Theme_OpenCfMoto)
+        // Its language is the phone's, not the one chosen for the app (Android 13 and later).
+        themed.applyOverrideConfiguration(
+            android.content.res.Configuration().apply { fontScale = 0f; setLocales(context.resources.configuration.locales) },
+        )
+        val root = LayoutInflater.from(themed).inflate(R.layout.presentation_gpx, null)
+        val ui = GpxDashUi(themed, root, log, isAlive = { running }, projected = true)
+        if (!ui.bind()) {
+            ui.release()
+            return false
+        }
+        gpxDashUi = ui
+        // The map sits in a layer that can also show the rider's dashboard around it (DashOnMap).
+        val layer = DashOnMapLayer(themed, root)
+        pres.setContentView(layer)
+        GpxSession.setTouchTarget(layer)   // touches come in dash coordinates: the layer is the whole dash
+        DashOnMap.host = layer
+        return true
+    }
+
+    /**
+     * Another route, destination or free ride for the map that is on the dash: the map is drawn again in the same
+     * picture, and the encoder, the link and the Wi‑Fi never notice. The dashboard stays as the rider had it. False if
+     * it could not be done: the caller starts the projection again. Main thread.
+     */
+    fun changeMap(): Boolean {
+        val pres = presentation ?: return false
+        if (!running || liveMap !== this || !GpxSession.active) return false
+        if (GpxSession.mode == GpxSession.Mode.GPX && GpxSession.trackFile == null && GpxSession.sharedRoute == null) return false
+        return try {
+            // The old map goes first: both would share the remote, the touches and the voice.
+            try { gpxDashUi?.release() } catch (_: Exception) {}
+            gpxDashUi = null
+            showMap(pres)
+        } catch (e: Exception) {
+            log("[GPX] the map could not change in place: $e")
+            try { gpxDashUi?.release() } catch (_: Exception) {}
+            gpxDashUi = null
+            false
         }
     }
 
