@@ -18,7 +18,7 @@ object Support {
     val available: Boolean get() = BuildConfig.TIPS
 
     fun open(activity: Activity) {
-        if (!available) return
+        if (!BuildConfig.TIPS) return
         MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.support_title)
             .setMessage(R.string.support_body)
