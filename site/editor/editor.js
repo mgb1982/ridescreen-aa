@@ -30,7 +30,9 @@ const S = {
   data: { speed: 87, rpm: 6420, coolant: 88, volt: 14.3, throttle: 34, load: 52, intake: 24, baro: 101, absolute_load: 48,
     relative_throttle: 34, clock: 10 * 60 + 42, trip_km: 123.4, avg_kmh: 54, max_kmh: 131, phone_battery: 76, altitude: 640,
     heading: 270, outside: 18, next_turn_m: 350 },
+  riders: 6,                    // invented riders of the group in the preview; 0 = no group
   noObd: false, safe: true, dirty: false, idAuto: true,
+  savedId: null,                // id of the installed design being edited; null while it is not one yet
   guides: [], demo: null, step: 1, posOpen: false,
 };
 
@@ -43,7 +45,22 @@ const BIND = {
   trip_km: { min: 0, max: 500, unit: 'km', decimals: 1 }, avg_kmh: { min: 0, max: 200, unit: 'km/h' }, max_kmh: { min: 0, max: 300, unit: 'km/h' },
   phone_battery: { min: 0, max: 100, unit: '%' }, altitude: { min: 0, max: 3000, unit: 'm' }, heading: { min: 0, max: 360, unit: '°' },
   outside: { min: -10, max: 45, unit: '°C' }, next_turn_m: { min: 0, max: 1000, unit: 'm' },
+  group_count: { min: 0, max: 40, unit: '' }, group_last_km: { min: 0, max: 10, unit: 'km', decimals: 1 },
+  group_first_km: { min: 0, max: 10, unit: 'km', decimals: 1 }, group_stop_km: { min: 0, max: 100, unit: 'km', decimals: 1 },
 };
+/** Invented riders: who they are, how far (metres; ahead > 0, behind < 0) and their state. The first N ride. */
+const RIDERS = [['Marta', 'MA', 1240], ['Leo', 'LE', -350], ['Nina', 'NI', 420], ['Bruno', 'BR', -2100, 'stopped'], ['Alex', 'AL', -5300, 'lost'],
+  ['Sofia', 'SO', 20], ['Max', 'MX', 3400], ['Ivan', 'IV', -900], ['Emma', 'EM', 760], ['Hugo', 'HU', -7600], ['Olga', 'OL', -1500, 'stopped'], ['Tom', 'TO', 12400]];
+/** The group readings and rows of the preview, in the order of the list (GroupDashLogic.rows). */
+function groupNow() {
+  if (!S.riders) return { group: null, group_count: null, group_last_km: null, group_first_km: null, group_stop_km: null };
+  const all = RIDERS.slice(0, S.riders).map(([name, initials, m, state], i) => ({ id: 'r' + i, name, initials, colour: i, state: state || 'moving',
+    meters: Math.abs(m), side: Math.abs(m) < 30 ? 'unknown' : m > 0 ? 'ahead' : 'behind' }));
+  const of = (side, d) => all.filter((r) => r.side === side).sort((a, b) => d * (a.meters - b.meters));
+  const ahead = of('ahead', -1), behind = of('behind', 1), km = (r) => (r ? r.meters / 1000 : null);
+  return { group: { rows: [...ahead, ...of('unknown', 1), ...behind] }, group_count: S.riders + 1,
+    group_last_km: km(behind[behind.length - 1]), group_first_km: km(ahead[0]), group_stop_km: 12.4 };
+}
 function applyBind(l) {
   const b = BIND[l.bind]; if (!b) return;
   if (l.scale) { if (l.bind === 'speed' || l.bind === 'rpm') l.scale = l.bind; else delete l.scale; }
@@ -98,9 +115,9 @@ const Draft = {
   async save() {
     try {
       const L = [...(S.night || []), ...(S.day || [])];
-      const used = new Set(L.flatMap((l) => [l.src, ...(l.items || []).flatMap((it) => [it.on, it.off])]).filter(Boolean));
+      const used = new Set(L.flatMap(layerPictures));
       const images = [...S.images].filter(([n]) => used.has(n)).map(([n, v]) => [n, v.bytes]);
-      await this.tx('readwrite', (st) => st.put({ json: snapshot(), images, at: Date.now() }, 'current'));
+      await this.tx('readwrite', (st) => st.put({ json: snapshot(), images, savedId: S.savedId, at: Date.now() }, 'current'));
     } catch (e) { /* private mode or no storage: the editor still works */ }
   },
   async load() { try { return await this.tx('readonly', (st) => st.get('current')); } catch (e) { return null; } },
@@ -109,7 +126,7 @@ const Draft = {
 async function restoreDraft(d) {
   S.images.clear();
   for (const [n, b] of d.images) await addImageBytes(n, b);
-  restore(d.json); S.idAuto = false; S.sel = -1; S.variant = 'night';
+  restore(d.json); S.savedId = d.savedId ?? null; S.idAuto = false; S.sel = -1; S.variant = 'night';
   undoStack.length = 0; redoStack.length = 0; lastSaved = snapshot(); S.dirty = true;
   try { APP && APP.setDirty(true); } catch (e) { /* older app */ }
   refresh();
@@ -150,7 +167,7 @@ function hiddenStrip() {
   ctx.restore();
 }
 function dataNow() {
-  const base = S.demo ? { ...S.data, ...S.demo.values } : S.data;
+  const base = { ...S.data, ...(S.demo && S.demo.values), ...groupNow() };
   if (!S.noObd) return base;
   const d = { ...base };
   for (const k of ['rpm', 'coolant', 'throttle', 'volt', 'load', 'intake', 'baro', 'absolute_load', 'relative_throttle']) d[k] = null;
@@ -158,7 +175,7 @@ function dataNow() {
 }
 function measure(l) {
   if (l.type !== 'text') return 0;
-  const s = l.bind ? PR.format(l.bind, S.data[l.bind], l.decimals || 0, l.div || 1, l.missing ?? '—') : l.text || '';
+  const s = l.bind ? PR.format(l.bind, DP.GROUP_BINDS.includes(l.bind) ? groupNow()[l.bind] : S.data[l.bind], l.decimals || 0, l.div || 1, l.missing ?? '—') : l.text || '';
   ctx.save(); ctx.font = PR.fontCss(l.font || 'archivo-black', l.size); ctx.letterSpacing = `${(l.spacing || 0) * l.size}px`;
   let w = ctx.measureText(s).width;
   if (l.bind && l.unit) { ctx.font = PR.fontCss(l.font || 'archivo-black', l.unitSize || l.size); w += ctx.measureText(l.unit).width; }
@@ -201,6 +218,10 @@ function scaled(o, s, c, dx = 0, dy = 0) {
     case 'text': l.x = px(l.x); l.y = py(l.y); mul('size', 2); mul('unitSize', 2); mul('maxWidth', 2); if (l.stroke) l.stroke.width = round(l.stroke.width * s, 2); break;
     case 'bar': l.x = px(l.x); l.y = py(l.y); mul('w', 1); mul('h', 1); mul('radius'); break;
     case 'screen': l.x = px(l.x); l.y = py(l.y); mul('w', DP.MIN_SCREEN); mul('h', DP.MIN_SCREEN); break;
+    case 'group_list': {
+      l.x = px(l.x); l.y = py(l.y); mul('w', DP.MIN_GROUP_W); if (l.gap != null) mul('gap', 0);
+      mul('h', l.rows * DP.MIN_GROUP_ROW + (l.rows - 1) * (l.gap ?? DP.GROUP_GAP) + 0.1); break;
+    }
     case 'arc': l.cx = px(l.cx); l.cy = py(l.cy); mul('r', 2); mul('width', 1); break;
     case 'needle': l.cx = px(l.cx); l.cy = py(l.cy); mul('length', 2); mul('tail'); mul('width', 0.5); mul('w', 1); mul('h', 1); mul('pivotX'); mul('pivotY'); break;
     case 'lamps':
@@ -302,10 +323,10 @@ cv.addEventListener('wheel', (e) => {
 
 // ── pictures ────────────────────────────────────────────────────────────────────────────────────
 
-async function addImageBytes(name, bytes) {
+async function addImageBytes(name, bytes, into = S.images) {
   const bmp = await createImageBitmap(new Blob([bytes]));
   if (bmp.width > DP.MAX_SIDE || bmp.height > DP.MAX_SIDE) throw new Error(T('err_image'));
-  S.images.set(name, { bytes, bmp });
+  into.set(name, { bytes, bmp });
 }
 function uniqueName(base, ext) {
   let n = `${base}.${ext}`, i = 2;
@@ -405,6 +426,8 @@ const PRESETS = {
   ticks: () => ({ type: 'ticks', scale: 'rpm', div: 1000, cx: 400, cy: 230, r: 182, start: 200, sweep: 140, size: 12, font: 'archivo-extrabold', color: '#ddffffff',
     tick: { r1: 166, r2: 174, width: 2, color: '#ccffffff' }, minor: { r1: 169, r2: 174, width: 1, color: '#66ffffff' }, minorPer: 1 }),
   screen: () => ({ type: 'screen', x: 40, y: 60, w: 300, h: 200, fit: 'cover', color: '#000000' }),
+  group: () => ({ type: 'group_list', x: 412, y: 92, w: 376, h: 192, rows: 4, gap: 6, font: 'archivo-extrabold', numFont: 'archivo-black',
+    color: '#ffffff', aheadColor: '#ffb21a', behindColor: '#a2a9b3', dim: '#80ffffff' }),
   lamps: () => ({ type: 'lamps', bind: 'rpm', min: 0, max: 14000, items: [], _gen: { count: 12, layout: 'line', x1: 220, y1: 40, x2: 580, y2: 40, cx: 400, cy: 230, r: 180, start: 200, sweep: 140, size: 9, on: '#25d366', on2: '#ff2a2a', off: '#30343a' } }),
 };
 
@@ -428,8 +451,8 @@ async function addLayer(kind) {
     });
     return;
   }
-  if (kind === 'screen') {      // one per variant: a second tap selects the one that is there
-    const at = L.findIndex((x) => x.type === 'screen');
+  if (kind === 'screen' || kind === 'group') {      // one per variant: a second tap selects the one that is there
+    const at = L.findIndex((x) => x.type === (kind === 'group' ? 'group_list' : 'screen'));
     if (at >= 0) { S.sel = at; commit(); setTab('edit'); return; }
   }
   const l = PRESETS[kind]();
@@ -472,7 +495,7 @@ function tabLayers(host) {
   const L = editable();
   const chips = el('div', { class: 'chips' });
   for (const [k, t] of [['bg', 'add_bg'], ['speed', 'add_speed'], ['value', 'add_value'], ['arc', 'add_arc'], ['bar', 'add_bar'],
-    ['lamps', 'add_lamps'], ['ticks', 'add_ticks'], ['needle', 'add_needle'], ['screen', 'add_screen'], ['label', 'add_label'], ['clock', 'add_clock'], ['image', 'add_image']]) {
+    ['lamps', 'add_lamps'], ['ticks', 'add_ticks'], ['needle', 'add_needle'], ['screen', 'add_screen'], ['group', 'add_group'], ['label', 'add_label'], ['clock', 'add_clock'], ['image', 'add_image']]) {
     chips.append(el('button', { text: T(t), disabled: !L, onclick: () => addLayer(k) }));
   }
   host.append(chips, el('h3', { text: T('tab_layers') }));
@@ -495,14 +518,14 @@ function layerActions() {
     el('button', { class: 'small', text: T('up'), title: T('up_hint'), onclick: () => move(1) }),
     el('button', { class: 'small', text: T('down'), title: T('down_hint'), onclick: () => move(-1) }),
     el('button', { class: 'small', text: l._lock ? T('unlock') : T('lock'), onclick: () => { if (l._lock) delete l._lock; else l._lock = true; commit(); } }),
-    el('button', { class: 'small', text: T('duplicate'), onclick: () => { const c = moved(L[i], 12, 12); L.splice(i + 1, 0, c); S.sel = i + 1; commit(); } }),
+    el('button', { class: 'small', text: T('duplicate'), disabled: l.type === 'screen' || l.type === 'group_list', onclick: () => { const c = moved(L[i], 12, 12); L.splice(i + 1, 0, c); S.sel = i + 1; commit(); } }),
     el('button', { class: 'small danger', text: T('delete'), onclick: () => { L.splice(i, 1); S.sel = -1; commit(); } }));
 }
 
 // form fields ─────────────────────────────────────────────────
 
 /** What the app uses when a field is left empty (shown as the field's placeholder). */
-const DEFAULTS = { decimals: 0, div: 1, skew: 0, spacing: 0, alpha: 1, rot: 0, steps: 0, radius: 0, tail: 0, min: 0, maxWidth: '∞' };
+const DEFAULTS = { decimals: 0, div: 1, skew: 0, spacing: 0, alpha: 1, rot: 0, steps: 0, radius: 0, tail: 0, min: 0, gap: 4, maxWidth: '∞' };
 const get = (o, path) => path.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 function set(o, path, v) {
   const ks = path.split('.'); let a = o;
@@ -540,6 +563,8 @@ function choice(l, path, label, options, opt = {}) {
   sel.addEventListener('change', () => { const v = sel.value; set(l, path, v === '' ? undefined : opt.number ? +v : v); if (opt.after) opt.after(); commit(); });
   return field(label, sel, opt.wide);
 }
+/** '#RRGGBB' of a colour that may be '#AARRGGBB' (lamps are pictures: no opacity of their own). */
+function rgbOf(v) { return v.length === 9 ? '#' + v.slice(3) : v; }
 function colourInput(value, onChange, onDone) {
   const hex = value && value.length === 9 ? '#' + value.slice(3) : value || '#ffffff';
   const a = value && value.length === 9 ? parseInt(value.slice(1, 3), 16) : 255;
@@ -557,12 +582,16 @@ function colourList(l, path, label) {
   const list = () => get(l, path) || [];
   list().forEach((c, i) => {
     box.append(colourInput(c, (v) => { list()[i] = v; draw(); }, () => commit()));
-    if (list().length > 1) box.append(el('button', { class: 'small', text: '×', onclick: () => { list().splice(i, 1); fixColours(l, path); commit(); } }));
+    if (list().length > 1) box.append(el('button', { class: 'small', text: '×', onclick: () => { list().splice(i, 1); if (l.stops && path === 'gradient') l.stops.splice(i, 1); fixColours(l, path); commit(); } }));
   });
-  if (list().length < 6) box.append(el('button', { class: 'small', text: T('add_colour'), onclick: () => { set(l, path, [...list(), list()[list().length - 1] || '#ffffff']); delete l.stops; commit(); } }));
+  if (list().length < 6) box.append(el('button', { class: 'small', text: T('add_colour'), onclick: () => {
+    const n = list().length, st = path === 'gradient' && l.stops;
+    set(l, path, [...list(), list()[n - 1] || '#ffffff']);
+    if (st) l.stops = n > 1 ? [...st.slice(0, -1), round((st[n - 2] + st[n - 1]) / 2, 3), st[n - 1]] : [0, 1];   // the last one keeps its end
+    commit(); } }));
   return field(label, box, true);
 }
-function fixColours(l, path) { delete l.stops; if (path === 'colors' && l.colors.length === 1) { l.color = l.colors[0]; delete l.colors; } }
+function fixColours(l, path) { if (l.gradient && l.gradient.length < 2) delete l.stops; if (path === 'colors' && l.colors.length === 1) { l.color = l.colors[0]; delete l.colors; } }
 /** An optional part (glow, outline…): a switch, and its own fields when on. */
 function optional(l, key, label, def, inner) {
   const on = l[key] != null;
@@ -574,6 +603,18 @@ function optional(l, key, label, def, inner) {
 }
 const bindOptions = (none) => [...(none ? [['', T('f_fixed')]] : []), ...DP.BINDS.map((b) => [b, T('b_' + b)])];
 const fontOptions = () => Object.keys(DP.FONTS).map((f) => [f, f.replace(/-/g, ' ')]);
+/** A button that swaps a picture the layer already has; its place and size stay. */
+const swapPicture = (o, base = 'img') => field(T('f_src'), el('button', { class: 'small', text: T('replace_image'), onclick: () => pickImage(async (file) => {
+  const pic = await pictureFromFile(file, false), n = uniqueName(base, pic.ext);
+  await addImageBytes(n, pic.bytes); o.src = n; commit();
+}) }), true);
+/** An optional picture of a group list ({src}): choose, change or take away. */
+const optionalPicture = (l, key, label) => field(label, el('div', { class: 'row-actions' },
+  el('button', { class: 'small', text: l[key] ? T('replace_image') : T('add_image'), onclick: () => pickImage(async (file) => {
+    const pic = await pictureFromFile(file, false), n = uniqueName('group', pic.ext);
+    await addImageBytes(n, pic.bytes); l[key] = { src: n }; commit();
+  }) }),
+  l[key] ? el('button', { class: 'small danger', text: T('delete'), onclick: () => { delete l[key]; commit(); } }) : null), true);
 const glowFields = (l, k) => () => [colour(l, k + '.color', T('f_color')), num(l, k + '.radius', T('f_radius'), { min: 1, max: 60, range: [1, 40] })];
 
 function tabEdit(host) {
@@ -647,7 +688,7 @@ function tabEdit(host) {
         num(l, 'x', T('f_x')), num(l, 'y', T('f_y')), num(l, 'w', T('f_w'), { min: 1 }), num(l, 'h', T('f_h'), { min: 1 }),
         choice(l, 'dir', T('f_dir'), [['right', T('right_dir')], ['up', T('up_dir')]], { def: 'right' }),
         num(l, 'steps', T('f_steps'), { min: 0, max: 100 }), num(l, 'radius', T('f_radius'), { min: 0 }));
-      if (!l.src) f.append(colour(l, 'color', T('f_color'), { wide: true }));
+      f.append(l.src ? swapPicture(l) : colour(l, 'color', T('f_color'), { wide: true }));
       f.append(optional(l, 'track', T('f_track'), '#33ffffff', () => [colour(l, 'track', T('f_color'), { wide: true })]),
         optional(l, 'glow', T('f_glow'), { color: '#aaffffff', radius: 8 }, glowFields(l, 'glow')), rotation(l));
       break;
@@ -656,6 +697,7 @@ function tabEdit(host) {
         num(l, 'cx', T('f_cx')), num(l, 'cy', T('f_cy')), num(l, 'start', T('f_start')), num(l, 'sweep', T('f_sweep')));
       if (!l.src) f.append(num(l, 'length', T('f_length'), { min: 1 }), num(l, 'tail', T('f_tail'), { min: 0 }),
         num(l, 'width', T('f_width'), { min: 0.5, step: 0.5 }), colour(l, 'color', T('f_color')));
+      else f.append(swapPicture(l));
       f.append(optional(l, 'glow', T('f_glow'), { color: '#aaffffff', radius: 6 }, glowFields(l, 'glow')));
       break;
     case 'screen':
@@ -664,6 +706,18 @@ function tabEdit(host) {
         colour(l, 'color', T('f_color'), { wide: true }));
       host.append(el('p', { class: 'hint', text: T('screen_hint') }));
       break;
+    case 'group_list': {
+      const base = l.color || '#ffffff', number = l.numColor || base;
+      const own = (k, label, def) => optional(l, k, label, def, () => [colour(l, k, T('f_color'), { wide: true })]);
+      f.append(num(l, 'x', T('f_x')), num(l, 'y', T('f_y')), num(l, 'w', T('f_w'), { min: DP.MIN_GROUP_W }), num(l, 'h', T('f_h'), { min: DP.MIN_GROUP_ROW }),
+        choice(l, 'rows', T('f_rows'), [1, 2, 3, 4, 5, 6, 7, 8].map((n) => [n, n]), { number: true }), num(l, 'gap', T('f_gap'), { min: 0, def: DP.GROUP_GAP }),
+        choice(l, 'font', T('f_font'), fontOptions(), { def: 'archivo-extrabold' }), choice(l, 'numFont', T('f_num_font'), fontOptions(), { def: 'archivo-black' }),
+        colour(l, 'color', T('f_color'), { wide: true }),
+        own('numColor', T('f_num_color'), number), own('aheadColor', T('f_ahead'), number), own('behindColor', T('f_behind'), number), own('dim', T('f_dim'), '#80ffffff'),
+        optionalPicture(l, 'row', T('f_row_img')), optionalPicture(l, 'rowEmpty', T('f_row_empty_img')), optionalPicture(l, 'empty', T('f_empty_img')));
+      host.append(el('p', { class: 'hint', text: T('group_hint') + ' ' + T(needText(S.night, S.day)) }));
+      break;
+    }
     case 'ticks': {
       f.append(choice(l, 'scale', T('f_bind'), [['speed', T('scale_speed')], ['rpm', T('scale_rpm')]], { wide: true, after: () => { if (l.scale === 'rpm') l.div = 1000; else delete l.div; } }),
         num(l, 'cx', T('f_cx')), num(l, 'cy', T('f_cy')), num(l, 'r', T('f_r'), { min: 1, range: [10, 400], wide: true }),
@@ -687,9 +741,9 @@ function tabEdit(host) {
           ...(G.layout === 'arc'
             ? [gnum('cx', T('f_cx')), gnum('cy', T('f_cy')), gnum('r', T('f_r'), { min: 1 }), gnum('start', T('f_start')), gnum('sweep', T('f_sweep'))]
             : [gnum('x1', T('f_x')), gnum('y1', T('f_y')), gnum('x2', T('f_x2')), gnum('y2', T('f_y2'))]),
-          field(T('f_on'), colourInput(G.on, (v) => { G.on = v.slice(0, 7); }, regen)),
-          field(T('f_on2'), colourInput(G.on2 || G.on, (v) => { G.on2 = v.slice(0, 7); }, regen)),
-          field(T('f_off'), colourInput(G.off, (v) => { G.off = v.slice(0, 7); }, regen))));
+          field(T('f_on'), colourInput(G.on, (v) => { G.on = rgbOf(v); }, regen)),
+          field(T('f_on2'), colourInput(G.on2 || G.on, (v) => { G.on2 = rgbOf(v); }, regen)),
+          field(T('f_off'), colourInput(G.off, (v) => { G.off = rgbOf(v); }, regen))));
         f.append(g);
       }
       break;
@@ -769,8 +823,13 @@ function tabTest(host) {
     return field(label, s);
   };
   host.append(el('div', { class: 'form' }, sc('speed', [120, 140, 160, 200, 240], T('test_scale_speed')), sc('rpm', [10000, 12000, 14000], T('test_scale_rpm'))));
+  if ((shown() || []).some(usesGroup)) {
+    const g = el('select', {}, [0, 1, 2, 3, 4, 6, 9, 12].map((n) => el('option', { value: n, text: n ? String(n) : T('test_no_group'), selected: S.riders === n })));
+    g.addEventListener('change', () => { S.riders = +g.value; draw(); });
+    host.append(el('div', { class: 'form' }, field(T('test_riders'), g, true)));
+  }
   const ranges = Object.fromEntries(Object.entries(BIND).map(([k, b]) => [k, [b.min, Math.max(b.max, k === 'rpm' ? 16000 : b.max)]]));
-  const used = new Set((shown() || []).map((l) => l.bind).filter(Boolean));
+  const used = new Set((shown() || []).map((l) => l.bind).filter((b) => b && !DP.GROUP_BINDS.includes(b)));
   const keys = [...new Set(['speed', 'rpm', ...used])].filter((k) => ranges[k]);
   const wrap = el('div', { class: 'sliders' });
   for (const k of keys) {
@@ -784,6 +843,8 @@ function tabTest(host) {
 }
 
 function tabPack(host) {
+  const need = needText(S.night, S.day);
+  if (need) host.append(el('p', { class: 'hint', text: T(need) }));
   const m = S.meta, f = el('div', { class: 'form' });
   const name = el('input', { value: m.name, maxlength: 40 });
   name.addEventListener('input', () => { setName(name.value); });
@@ -842,7 +903,7 @@ function confirmThen(text, fn) {
 // ── pack in / out ───────────────────────────────────────────────────────────────────────────────
 
 function manifest() {
-  const m = { format: DP.FORMAT, id: S.meta.id, name: S.meta.name.trim() };
+  const m = { format: formatFor(S.night, S.day), id: S.meta.id, name: S.meta.name.trim() };
   if (S.meta.names && Object.keys(S.meta.names).length) m.names = S.meta.names;
   if (S.meta.author) m.author = S.meta.author;
   m.version = S.meta.version || 1;
@@ -867,14 +928,22 @@ async function buildZip() {
 function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
 function unb64(s) { const b = atob(s), out = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) out[i] = b.charCodeAt(i); return out; }
 
-async function save() {
+/** [replace]: the rider already said yes to replacing the installed design that has this id. */
+async function save(replace = false) {
   busy(true);
   try {
     const built = await buildZip();
     if (!built) return;
     if (APP) {
+      if (!replace && S.meta.id !== S.savedId) {
+        const other = JSON.parse(APP.listPacks()).find((p) => p.id === S.meta.id);
+        if (other) {
+          dialog(el('p', { text: T('confirm_replace').replace('%s', () => other.name) }), [['✕', null], ['OK', () => save(true), 'primary']]);
+          return;
+        }
+      }
       const res = JSON.parse(APP.savePack(b64(built.zip)));
-      if (res.ok) { setDirty(false); Draft.clear(); toast(`${T('saved')}: ${res.name}`); } else dialog(el('p', { text: `${T('save_failed')}: ${res.error}` }), [['OK', null, 'primary']]);
+      if (res.ok) { S.savedId = S.meta.id; setDirty(false); Draft.clear(); toast(`${T('saved')}: ${res.name}`); } else dialog(el('p', { text: `${T('save_failed')}: ${res.error}` }), [['OK', null, 'primary']]);
     } else {
       const a = el('a', { href: URL.createObjectURL(new Blob([built.zip], { type: 'application/zip' })), download: `${S.meta.id}.rsdash` });
       document.body.append(a); a.click(); a.remove();
@@ -884,19 +953,26 @@ async function save() {
   } catch (e) { dialog(el('p', { text: `${T('save_failed')}: ${e.message}` }), [['OK', null, 'primary']]); }
   finally { busy(false); }
 }
-$('#btn-save').addEventListener('click', save);
+$('#btn-save').addEventListener('click', () => save());
 
-async function openBytes(bytes) {
+/** [installed]: the bytes come from a design already in the app (saving it again is no surprise), not from a file. */
+async function openBytes(bytes, installed = false) {
   busy(true);
   try {
     const files = await readZip(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
     if (!files['dash.json']) throw new Error(T('err_not_zip'));
     const m = JSON.parse(new TextDecoder().decode(files['dash.json']));
-    if (m.format !== DP.FORMAT || !m.night) throw new Error(T('err_not_zip'));
+    if (m.format > DP.FORMAT_MAX) throw new Error(T('err_newer'));
+    if (!(m.format >= DP.FORMAT) || !m.night || !Array.isArray(m.night.layers) || (m.day && !Array.isArray(m.day.layers))) throw new Error(T('err_not_zip'));
+    if (typeof m.id !== 'string' || !m.id || typeof m.name !== 'string') throw new Error(T('err_not_zip'));
+    // Everything is read before the open design is touched: one picture that fails used to leave it without any.
+    const images = new Map();
+    for (const [n, b] of Object.entries(files)) if (n !== 'dash.json' && DP.IMAGE_NAME.test(n)) await addImageBytes(n, b, images);
     S.images.clear();
-    for (const [n, b] of Object.entries(files)) if (n !== 'dash.json' && DP.IMAGE_NAME.test(n)) await addImageBytes(n, b);
+    for (const [n, v] of images) S.images.set(n, v);
     S.meta = { id: m.id, name: m.name, names: m.names, author: m.author || '', version: (m.version || 1) + 1, available: m.available };
     S.night = m.night.layers; S.day = m.day ? m.day.layers : null;
+    S.savedId = installed ? m.id : null;
     S.idAuto = false; S.sel = -1; S.variant = 'night';
     undoStack.length = 0; redoStack.length = 0; lastSaved = snapshot(); setDirty(false);
     refresh();
@@ -910,14 +986,14 @@ $('#file-pack').addEventListener('change', async (e) => {
 function pickInstalled() {
   let list = [];
   try { list = JSON.parse(APP.listPacks()); } catch (e) { /* none */ }
-  const box = el('div', { class: 'pick' }, list.map((p) => el('button', { text: p.name, onclick: () => { $('#dialog').hidden = true; confirmThen(T('confirm_new'), () => openBytes(unb64(APP.readPack(p.id)))); } })));
+  const box = el('div', { class: 'pick' }, list.map((p) => el('button', { text: p.name, onclick: () => { $('#dialog').hidden = true; confirmThen(T('confirm_new'), () => openBytes(unb64(APP.readPack(p.id)), true)); } })));
   dialog(box, [['✕', null]]);
 }
 
 async function newPack() {
   S.images.clear();
   S.meta = { id: slug(T('untitled')), name: T('untitled'), author: '', version: 1 };
-  S.idAuto = true; S.day = null; S.variant = 'night'; S.sel = -1;
+  S.savedId = null; S.idAuto = true; S.day = null; S.variant = 'night'; S.sel = -1;
   const bg = await defaultBackground();
   S.night = [{ type: 'image', src: bg, x: 0, y: 0, w: DP.W, h: DP.H }, PRESETS.arc(), PRESETS.speed(),
     { type: 'text', text: 'KM/H', x: 400, y: 236, size: 14, font: 'archivo-extrabold', align: 'center', spacing: 0.3, color: '#aebaa9' }];
@@ -963,7 +1039,7 @@ if (APP) { $('#btn-back').hidden = false; $('#btn-back').addEventListener('click
   try { await Promise.all(Object.values(DP.FONTS).map((f) => document.fonts.load(`20px "${f}"`))); } catch (e) { /* drawn with a fallback */ }
   busy(false);
   const want = new URLSearchParams(location.search).get('pack');
-  if (APP && want) { try { const b = APP.readPack(want); if (b) { await openBytes(unb64(b)); return; } } catch (e) { /* start blank */ } }
+  if (APP && want) { try { const b = APP.readPack(want); if (b) { await openBytes(unb64(b), true); return; } } catch (e) { /* start blank */ } }
   const d = await Draft.load();
   await newPack();
   if (d && d.json) {

@@ -48,8 +48,7 @@
     [
       "Rutes GPX amb parades",
       "Obre un GPX i segueix-lo al quadre tal com ve, amb la propera parada. Si surts de la ruta, et porta de tornada a la línia."
-    ]
-  ],
+    ], ["Quadres verticals", "Els nostres dissenys, el mapa i els avisos omplen les pantalles verticals de dalt a baix. A Android, en proves."], ["El grup, també al rellotge", "A l'Apple Watch i Wear OS: missatges ràpids al grup, el límit de la via i el resum del viatge."], ["La galeria, dins de l'app", "Els dissenys d'aquest web, per temes i amb cercador. I 26 tipus de lletra nous per fer el teu."]],
   "new_testing": "Les sortides en grup estan en proves. Explica'ns com et van: qualsevol comentari ens ajuda.",
   "new_price": "A Android, tot gratis. A iPhone, crear una sortida, unir-t'hi i veure-la al mòbil és gratis; al quadre va amb el desbloqueig.",
   "apps_h": "Dues apps, segons el teu mòbil.",

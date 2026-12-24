@@ -70,7 +70,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Download the phone APK</h3>
-          <p>Tap the button: the latest version downloads directly (<strong>RideScreen-AA-v3.0.apk</strong> or whichever is current).</p>
+          <p>Tap the button: the latest version downloads directly (<strong>RideScreen-AA-v3.1.apk</strong> or whichever is current).</p>
           <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">Download the APK<span class="apk-meta"></span></a>
           <p>Prefer GitHub? On the <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">latest release page</a>, under <strong>Assets</strong>, tap the APK that starts with <strong>RideScreen-AA-v</strong>.</p>
           <div class="note warn">Don't download the one marked <strong>WearOS-reloj</strong>: it's for the watch, and on a phone it says "package appears to be invalid".</div>
@@ -135,7 +135,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Scan the dash QR</h3>
-          <p>On the dash, switch to the <strong>screen mirroring interface</strong> (screen 3 on the 125X): the phone projection screen, which shows a QR code. In RideScreen tap <strong>Connect</strong>: the first time, as no bike is saved yet, the camera opens. Point it at the code. (To add another bike later: tap the photo of your bike on <strong>Home</strong> → <strong>Garage</strong> → <strong>Scan new bike</strong>.)</p>
+          <p>On the dash, switch to the <strong>screen mirroring interface</strong> (screen 3 on the 125X): the phone projection screen, which shows a QR code. In RideScreen tap <strong>Connect</strong>: the first time, as no bike is saved yet, the camera opens. Point it at the code. (To add another bike later: open <strong>Bike</strong> → <strong>Garage</strong> → <strong>Scan new bike</strong>.)</p>
           <div class="note warn">The QR under <strong>Information</strong> is not the right one: scan the one on the screen mirroring interface. Leave the dash on that screen while it connects.</div>
         </div>
         <img src="g7_qr.png" alt="Phone camera pointing at the dash QR code" loading="lazy">
@@ -186,7 +186,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
         <ul>
           <li>The bike's Wi‑Fi prompt appeared and wasn't accepted in time. Tap Connect again and accept straight away.</li>
           <li>If the prompt never shows up: the bike must be on and nearby, with the dash on the screen mirroring interface.</li>
-          <li>If it shows but never connects, check you scanned the QR on the screen mirroring interface and not the Information one. If in doubt, scan it again (<strong>Home</strong> → bike photo → <strong>Garage</strong> → <strong>Scan new bike</strong>).</li>
+          <li>If it shows but never connects, check you scanned the QR on the screen mirroring interface and not the Information one. If in doubt, scan it again (<strong>Bike</strong> → <strong>Garage</strong> → <strong>Scan new bike</strong>).</li>
         </ul>
       </details>
       <details>
@@ -234,12 +234,20 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <li>Group rides are still being tested. Tell us how they go for you: any feedback helps.</li>
           <li>They need mobile data: each rider's position goes through our server while the ride lasts and is deleted when it ends.</li>
           <li>With the phone in your pocket and the screen off, the ride keeps going while the app is open: you'll see a fixed notification with the <strong>Leave</strong> option. If you close the app, the ride resumes when you open it again.</li>
-          <li>If something goes wrong, tap <strong>❓ Help → Share logs</strong> right after and send it saying what happened.</li>
+          <li>If something goes wrong, tap <strong>⚙️ Settings → Help → Share logs</strong> right after and send it saying what happened.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Crash detection<small>Experimental</small></summary>
+        <ul>
+          <li>If the app notices a crash, it starts a countdown. Since 3.1 it also shows on the dash, as well as on the phone and the watch.</li>
+          <li><strong>To cancel it from the bike, press the same button 3 times in a row.</strong> A single press does not cancel it.</li>
+          <li>If nobody cancels it, it texts your contacts and then calls the first one. For the call, Android will ask you for the phone permission.</li>
         </ul>
       </details>
       <details>
         <summary>None of the above<small>How to get help</small></summary>
-        <p>In RideScreen tap <strong>❓ Help → Share logs</strong> right after the failure, and send it to the group saying which bike and phone you have. Logs don't include passwords or serial numbers.</p>
+        <p>In RideScreen tap <strong>⚙️ Settings → Help → Share logs</strong> right after the failure, and send it to the group saying which bike and phone you have. Logs don't include passwords or serial numbers.</p>
       </details>
     </div></div>
   </section>

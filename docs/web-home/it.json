@@ -48,8 +48,7 @@
     [
       "Percorsi GPX con soste",
       "Apri un GPX e seguilo sul display così com'è, con la prossima sosta. Se esci dal percorso, ti riporta sulla linea."
-    ]
-  ],
+    ], ["Display verticali", "I nostri design, la mappa e gli avvisi riempiono gli schermi verticali dall'alto in basso. Su Android, in fase di test."], ["Il gruppo, anche sull'orologio", "Su Apple Watch e Wear OS: messaggi rapidi al gruppo, il limite della strada e il riepilogo del viaggio."], ["La galleria, dentro l'app", "I design di questo sito, per temi e con la ricerca. E 26 nuovi caratteri per creare il tuo."]],
   "new_testing": "Le uscite di gruppo sono in fase di prova. Raccontaci come ti vanno: ogni commento ci aiuta.",
   "new_price": "Su Android è tutto gratis. Su iPhone creare un'uscita, unirti e vederla sul telefono è gratis; sul display serve lo sblocco.",
   "apps_h": "Due app, in base al tuo telefono.",

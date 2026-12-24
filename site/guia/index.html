@@ -86,7 +86,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Descarga el APK del móvil</h3>
-          <p>Toca el botón: se descarga directamente la última versión (<strong>RideScreen-AA-v3.0.apk</strong> o la que toque).</p>
+          <p>Toca el botón: se descarga directamente la última versión (<strong>RideScreen-AA-v3.1.apk</strong> o la que toque).</p>
           <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">Descargar el APK<span class="apk-meta"></span></a>
           <p>¿Prefieres GitHub? En la <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">página de la última versión</a>, en <strong>Assets</strong>, toca el APK que empieza por <strong>RideScreen-AA-v</strong>.</p>
           <div class="note warn">No descargues el que pone <strong>WearOS-reloj</strong>: es para el reloj y en el móvil da "el paquete no es válido".</div>
@@ -151,7 +151,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Escanea el QR del cuadro</h3>
-          <p>En el cuadro, cambia a la <strong>interfaz de screen mirroring</strong> (en la 125X, la 3): la pantalla de proyección del móvil, que muestra un código QR. En RideScreen toca <strong>Conectar</strong>: la primera vez, como todavía no hay ninguna moto guardada, se abre la cámara. Apúntala al código. (Para añadir otra moto más adelante: toca la foto de tu moto en <strong>Inicio</strong> → <strong>Garaje</strong> → <strong>Escanear una moto nueva</strong>.)</p>
+          <p>En el cuadro, cambia a la <strong>interfaz de screen mirroring</strong> (en la 125X, la 3): la pantalla de proyección del móvil, que muestra un código QR. En RideScreen toca <strong>Conectar</strong>: la primera vez, como todavía no hay ninguna moto guardada, se abre la cámara. Apúntala al código. (Para añadir otra moto más adelante: abre <strong>Moto</strong> → <strong>Garaje</strong> → <strong>Escanear una moto nueva</strong>.)</p>
           <div class="note warn">El QR que aparece en <strong>Información</strong> no es el bueno: escanea el de la interfaz de screen mirroring. Deja el cuadro en esa pantalla mientras conecta.</div>
         </div>
         <img src="g7_qr.png" alt="Cámara del móvil apuntando al código QR del cuadro" loading="lazy">
@@ -202,7 +202,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
         <ul>
           <li>Salió la ventana del Wi‑Fi de la moto y no se aceptó a tiempo. Toca Conectar otra vez y acepta enseguida.</li>
           <li>Si la ventana no llega a salir: la moto tiene que estar encendida y cerca, y el cuadro en la interfaz de screen mirroring.</li>
-          <li>Si sale pero nunca conecta, comprueba que escaneaste el QR de la interfaz de screen mirroring y no el de Información. Si dudas, vuelve a escanearlo (<strong>Inicio</strong> → foto de la moto → <strong>Garaje</strong> → <strong>Escanear una moto nueva</strong>).</li>
+          <li>Si sale pero nunca conecta, comprueba que escaneaste el QR de la interfaz de screen mirroring y no el de Información. Si dudas, vuelve a escanearlo (<strong>Moto</strong> → <strong>Garaje</strong> → <strong>Escanear una moto nueva</strong>).</li>
         </ul>
       </details>
       <details>
@@ -250,16 +250,24 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <li>Las salidas en grupo están en pruebas. Cuéntanos cómo te van: cualquier comentario nos ayuda.</li>
           <li>Necesitan datos móviles: la posición de cada uno pasa por nuestro servidor mientras dura la salida y se borra al terminar.</li>
           <li>Con el móvil en el bolsillo y la pantalla apagada, la salida sigue mientras la app esté abierta: verás un aviso fijo en la barra, con la opción <strong>Salir</strong>. Si cierras la app, la salida se reanuda al volver a abrirla.</li>
-          <li>Si algo falla, toca <strong>❓ Ayuda → Compartir registros</strong> justo después y mándalo diciendo qué pasó.</li>
+          <li>Si algo falla, toca <strong>⚙️ Ajustes → Ayuda → Compartir registros</strong> justo después y mándalo diciendo qué pasó.</li>
         </ul>
       </details>
       <details>
-        <summary>La llave contesta pero no abre ni bloquea<small>Ayuda → Bloquear / desbloquear</small></summary>
-        <p>Algunas motos piden también la <strong>contraseña Bluetooth</strong> de 6 dígitos que se puso al vincular la moto con la app oficial de Zontes. En RideScreen: <strong>❓ Ayuda → 🔒 Bloquear / desbloquear → cambiar McuID</strong> y rellena <em>Bluetooth password (optional, 6 digits)</em> debajo del McuID. Si no la recuerdas, prueba los <strong>últimos 6 dígitos del código PKE</strong> (el valor de fábrica). Si tu moto ya funciona, déjalo vacío. El campo está en inglés por ahora.</p>
+        <summary>La llave contesta pero no abre ni bloquea<small>Moto → Bloquear / desbloquear</small></summary>
+        <p>Algunas motos piden también la <strong>contraseña Bluetooth</strong> de 6 dígitos que se puso al vincular la moto con la app oficial de Zontes. En RideScreen: <strong>Moto → 🔒 Bloquear / desbloquear → Cambiar clave</strong> y rellena <em>Bluetooth password (optional, 6 digits)</em> debajo del McuID. Si no la recuerdas, prueba los <strong>últimos 6 dígitos del código PKE</strong> (el valor de fábrica). Si tu moto ya funciona, déjalo vacío. El campo está en inglés por ahora.</p>
+      </details>
+      <details>
+        <summary>Detección de caídas<small>Experimental</small></summary>
+        <ul>
+          <li>Si la app nota una caída, empieza una cuenta atrás. Desde la 3.1 sale también en el cuadro, además de en el móvil y el reloj.</li>
+          <li><strong>Para cancelarla desde la moto, pulsa 3 veces seguidas el mismo botón.</strong> Una sola pulsación no la cancela.</li>
+          <li>Si nadie la cancela, manda un SMS a tus contactos y después llama al primero. Para la llamada, Android te pedirá el permiso de teléfono.</li>
+        </ul>
       </details>
       <details>
         <summary>Nada de lo anterior<small>Cómo pedir ayuda</small></summary>
-        <p>En RideScreen toca <strong>❓ Ayuda → Compartir registros</strong> justo después del fallo, y mándalo al grupo diciendo tu moto y tu móvil. Los registros no incluyen contraseñas ni números de serie.</p>
+        <p>En RideScreen toca <strong>⚙️ Ajustes → Ayuda → Compartir registros</strong> justo después del fallo, y mándalo al grupo diciendo tu moto y tu móvil. Los registros no incluyen contraseñas ni números de serie.</p>
       </details>
     </div></div>
   </section>

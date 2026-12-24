@@ -70,7 +70,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Scarica l’APK per il telefono</h3>
-          <p>Tocca il pulsante: viene scaricata direttamente l’ultima versione (<strong>RideScreen-AA-v3.0.apk</strong> o quella corrente al momento).</p>
+          <p>Tocca il pulsante: viene scaricata direttamente l’ultima versione (<strong>RideScreen-AA-v3.1.apk</strong> o quella corrente al momento).</p>
           <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">Scarica l’APK<span class="apk-meta"></span></a>
           <p>Preferisci GitHub? Nella <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">pagina dell’ultima release</a>, nella sezione <strong>Assets</strong>tocca l’APK il cui nome inizia con <strong>RideScreen-AA-v</strong>.</p>
           <div class="note warn">Non scaricare quello indicato come <strong>WearOS-reloj</strong>: è per lo smartwatch e sul telefono mostra l’errore «pacchetto non valido».</div>
@@ -135,7 +135,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Scansiona il QR del display</h3>
-          <p>Sul display della moto, passa all’interfaccia <strong>di mirroring dello schermo</strong> (schermata 3 sulla 125X): quella che proietta il telefono e mostra un codice QR. In RideScreen tocca <strong>Collega</strong>: la prima volta, dato che non c’è ancora nessuna moto salvata, si apre la fotocamera. Inquadra il codice. (Per aggiungere un’altra moto più avanti: tocca la foto della tua moto in <strong>Home</strong> → <strong>Garage</strong> → <strong>Scansiona una nuova moto</strong>.)</p>
+          <p>Sul display della moto, passa all’interfaccia <strong>di mirroring dello schermo</strong> (schermata 3 sulla 125X): quella che proietta il telefono e mostra un codice QR. In RideScreen tocca <strong>Collega</strong>: la prima volta, dato che non c’è ancora nessuna moto salvata, si apre la fotocamera. Inquadra il codice. (Per aggiungere un’altra moto più avanti: apri <strong>Moto</strong> → <strong>Garage</strong> → <strong>Scansiona una nuova moto</strong>.)</p>
           <div class="note warn">Il QR nella sezione <strong>Informazioni</strong> non è quello corretto: scansiona quello dell’interfaccia di mirroring. Lascia il display su quella schermata durante la connessione.</div>
         </div>
         <img src="g7_qr.png" alt="Fotocamera del telefono puntata sul codice QR del display" loading="lazy">
@@ -186,7 +186,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
         <ul>
           <li>La richiesta Wi-Fi della moto è apparsa ma non è stata accettata in tempo. Tocca di nuovo Connetti e conferma subito.</li>
           <li>Se la richiesta non appare, la moto deve essere accesa e vicina e il display deve essere sull’interfaccia di mirroring.</li>
-          <li>Se appare ma non si connette, controlla di aver scansionato il QR dell’interfaccia di mirroring e non quello delle Informazioni. In caso di dubbio, scansionalo di nuovo (<strong>Home</strong> → foto della moto → <strong>Garage</strong> → <strong>Scansiona una nuova moto</strong>).</li>
+          <li>Se appare ma non si connette, controlla di aver scansionato il QR dell’interfaccia di mirroring e non quello delle Informazioni. In caso di dubbio, scansionalo di nuovo (<strong>Moto</strong> → <strong>Garage</strong> → <strong>Scansiona una nuova moto</strong>).</li>
         </ul>
       </details>
       <details>
@@ -234,12 +234,20 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <li>Le uscite di gruppo sono ancora in fase di test. Raccontaci come ti vanno: ogni commento ci aiuta.</li>
           <li>Servono i dati mobili: la posizione di ciascuno passa dal nostro server per tutta la durata dell’uscita e viene cancellata alla fine.</li>
           <li>Con il telefono in tasca e lo schermo spento, l’uscita continua finché l’app è aperta: vedrai una notifica fissa con l’opzione <strong>Esci</strong>. Se chiudi l’app, l’uscita riprende quando la riapri.</li>
-          <li>Se qualcosa non va, tocca <strong>❓ Aiuto → Condividi log</strong> subito dopo e inviali spiegando cosa è successo.</li>
+          <li>Se qualcosa non va, tocca <strong>⚙️ Impostazioni → Aiuto → Condividi log</strong> subito dopo e inviali spiegando cosa è successo.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Rilevamento cadute<small>Sperimentale</small></summary>
+        <ul>
+          <li>Se l’app rileva una caduta, parte un conto alla rovescia. Dalla 3.1 appare anche sul quadro, oltre che sul telefono e sullo smartwatch.</li>
+          <li><strong>Per annullarlo dalla moto, premi 3 volte di seguito lo stesso pulsante.</strong> Una sola pressione non lo annulla.</li>
+          <li>Se nessuno lo annulla, invia un SMS ai tuoi contatti e poi chiama il primo. Per la chiamata, Android ti chiederà il permesso del telefono.</li>
         </ul>
       </details>
       <details>
         <summary>Nessuna delle precedenti<small>Come chiedere aiuto</small></summary>
-        <p>In RideScreen tocca <strong>❓ Aiuto → Condividi log</strong> subito dopo l’errore e invia i log al gruppo indicando il modello della moto e del telefono. I log non includono password o numeri di serie.</p>
+        <p>In RideScreen tocca <strong>⚙️ Impostazioni → Aiuto → Condividi log</strong> subito dopo l’errore e invia i log al gruppo indicando il modello della moto e del telefono. I log non includono password o numeri di serie.</p>
       </details>
     </div></div>
   </section>

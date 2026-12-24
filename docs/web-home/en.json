@@ -48,8 +48,7 @@
     [
       "GPX routes with stops",
       "Open a GPX and follow it on the dash just as it comes, with the next stop. If you go off it, it takes you back to the line."
-    ]
-  ],
+    ], ["Portrait dashes", "Our designs, the map and the alerts fill portrait screens from top to bottom. On Android, being tested."], ["Your group on the watch too", "On Apple Watch and Wear OS: quick messages to the group, the road's limit and the ride summary."], ["The gallery, inside the app", "The designs on this site, by theme and with a search box. Plus 26 new typefaces to make your own."]],
   "new_testing": "Group rides are still being tested. Tell us how they go for you: any feedback helps.",
   "new_price": "On Android, everything is free. On iPhone, creating a ride, joining one and seeing it on your phone is free; on the dash it comes with the unlock.",
   "apps_h": "Two apps, depending on your phone.",

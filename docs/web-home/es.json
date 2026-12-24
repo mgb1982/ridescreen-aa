@@ -30,8 +30,7 @@
   "new_items": [
     ["Un navegador que aprende tus rutas", "Mapa y navegación propios en el cuadro, con voz. Cuando repites un camino, te propone el que de verdad te lleva menos tiempo."],
     ["Radares y límites", "Avisos de radares fijos y de tramo en tu ruta, en España, Portugal y Andorra; tu media en el tramo y el límite de la vía en pantalla."],
-    ["Rutas GPX con paradas", "Abre un GPX y síguelo en el cuadro tal como viene, con la siguiente parada. Si te sales, te lleva de vuelta a la línea."]
-  ],
+    ["Rutas GPX con paradas", "Abre un GPX y síguelo en el cuadro tal como viene, con la siguiente parada. Si te sales, te lleva de vuelta a la línea."], ["Cuadros verticales", "Nuestros diseños, el mapa y los avisos llenan las pantallas verticales de arriba abajo. En Android, en pruebas."], ["El grupo, también en el reloj", "En Apple Watch y Wear OS: mensajes rápidos al grupo, el límite de la vía y el resumen del viaje."], ["La galería, dentro de la app", "Los diseños de esta web, por temas y con buscador. Y 26 tipos de letra nuevos para hacer el tuyo."]],
   "new_testing": "Las salidas en grupo están en pruebas. Cuéntanos cómo te van: cualquier comentario nos ayuda.",
   "new_price": "En Android, todo gratis. En iPhone, crear una salida, unirte y verla en el móvil es gratis; en el cuadro va con el desbloqueo.",
   "apps_h": "Dos apps, según tu móvil.",

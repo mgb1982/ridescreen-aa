@@ -70,7 +70,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Die Handy-APK herunterladen</h3>
-          <p>Tippe auf den Button: Die neueste Version wird direkt heruntergeladen (<strong>RideScreen-AA-v3.0.apk</strong> oder die aktuelle).</p>
+          <p>Tippe auf den Button: Die neueste Version wird direkt heruntergeladen (<strong>RideScreen-AA-v3.1.apk</strong> oder die aktuelle).</p>
           <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">APK herunterladen<span class="apk-meta"></span></a>
           <p>Lieber GitHub? Tippe auf der <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">Seite der neuesten Version</a> unter <strong>Assets</strong> auf die APK, die mit <strong>RideScreen-AA-v</strong> beginnt.</p>
           <div class="note warn">Lade nicht die mit <strong>WearOS-reloj</strong> markierte herunter: Sie ist für die Uhr, und auf dem Handy heißt es, das Paket sei ungültig.</div>
@@ -135,7 +135,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Den QR-Code im Display scannen</h3>
-          <p>Wechsle im Display zur <strong>Spiegelungsansicht</strong> (Ansicht 3 bei der 125X): dem Bildschirm für die Handy-Projektion, der einen QR-Code zeigt. Tippe in RideScreen auf <strong>Verbinden</strong>: Beim ersten Mal, solange noch kein Motorrad gespeichert ist, öffnet sich die Kamera. Richte sie auf den Code. (Um später ein weiteres Motorrad hinzuzufügen: tippe auf das Foto deines Motorrads unter <strong>Heim</strong> → <strong>Garage</strong> → <strong>Neues Motorrad scannen</strong>.)</p>
+          <p>Wechsle im Display zur <strong>Spiegelungsansicht</strong> (Ansicht 3 bei der 125X): dem Bildschirm für die Handy-Projektion, der einen QR-Code zeigt. Tippe in RideScreen auf <strong>Verbinden</strong>: Beim ersten Mal, solange noch kein Motorrad gespeichert ist, öffnet sich die Kamera. Richte sie auf den Code. (Um später ein weiteres Motorrad hinzuzufügen: öffne <strong>Motorrad</strong> → <strong>Garage</strong> → <strong>Neues Motorrad scannen</strong>.)</p>
           <div class="note warn">Der QR unter <strong>Information</strong> ist nicht der richtige: Scanne den in der Spiegelungsansicht. Lass das Display auf diesem Bildschirm, während es sich verbindet.</div>
         </div>
         <img src="g7_qr.png" alt="Handykamera, die auf den QR-Code im Display zeigt" loading="lazy">
@@ -186,7 +186,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
         <ul>
           <li>Die WLAN-Abfrage des Motorrads kam und wurde nicht rechtzeitig bestätigt. Tippe erneut auf Verbinden und bestätige sofort.</li>
           <li>Wenn die Abfrage nie erscheint: Das Motorrad muss an und in der Nähe sein, mit dem Display in der Spiegelungsansicht.</li>
-          <li>Wenn sie erscheint, aber keine Verbindung zustande kommt, prüfe, ob du den QR in der Spiegelungsansicht gescannt hast und nicht den unter Information. Im Zweifel scanne ihn noch einmal (<strong>Heim</strong> → Foto des Motorrads → <strong>Garage</strong> → <strong>Neues Motorrad scannen</strong>).</li>
+          <li>Wenn sie erscheint, aber keine Verbindung zustande kommt, prüfe, ob du den QR in der Spiegelungsansicht gescannt hast und nicht den unter Information. Im Zweifel scanne ihn noch einmal (<strong>Motorrad</strong> → <strong>Garage</strong> → <strong>Neues Motorrad scannen</strong>).</li>
         </ul>
       </details>
       <details>
@@ -234,12 +234,20 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <li>Die Gruppenfahrten sind noch in der Testphase. Sag uns, wie sie bei dir laufen: Jedes Feedback hilft.</li>
           <li>Sie brauchen mobile Daten: Die Position jedes Fahrers läuft während der Fahrt über unseren Server und wird gelöscht, wenn sie endet.</li>
           <li>Mit dem Handy in der Tasche und ausgeschaltetem Bildschirm läuft die Fahrt weiter, solange die App geöffnet ist: Du siehst eine feste Benachrichtigung mit der Option <strong>Verlassen</strong>. Wenn du die App schließt, geht die Fahrt weiter, sobald du sie wieder öffnest.</li>
-          <li>Wenn etwas schiefgeht, tippe direkt danach auf <strong>❓ Hilfe → Protokolle teilen</strong> und schick es mit einer Beschreibung, was passiert ist.</li>
+          <li>Wenn etwas schiefgeht, tippe direkt danach auf <strong>⚙️ Einstellungen → Hilfe → Protokolle teilen</strong> und schick es mit einer Beschreibung, was passiert ist.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sturzerkennung<small>Experimentell</small></summary>
+        <ul>
+          <li>Wenn die App einen Sturz bemerkt, startet ein Countdown. Seit 3.1 erscheint er auch auf dem Display des Motorrads, nicht nur auf Handy und Uhr.</li>
+          <li><strong>Um ihn vom Motorrad aus abzubrechen, drück 3-mal hintereinander denselben Knopf.</strong> Einmal drücken bricht ihn nicht ab.</li>
+          <li>Bricht ihn niemand ab, schickt die App eine SMS an deine Kontakte und ruft dann den ersten an. Für den Anruf fragt Android nach der Telefon-Berechtigung.</li>
         </ul>
       </details>
       <details>
         <summary>Nichts davon<small>So bekommst du Hilfe</small></summary>
-        <p>Tippe in RideScreen direkt nach dem Fehler auf <strong>❓ Hilfe → Protokolle teilen</strong> und schick es an die Gruppe, mit deinem Motorrad und Handy. Die Protokolle enthalten keine Passwörter oder Seriennummern.</p>
+        <p>Tippe in RideScreen direkt nach dem Fehler auf <strong>⚙️ Einstellungen → Hilfe → Protokolle teilen</strong> und schick es an die Gruppe, mit deinem Motorrad und Handy. Die Protokolle enthalten keine Passwörter oder Seriennummern.</p>
       </details>
     </div></div>
   </section>

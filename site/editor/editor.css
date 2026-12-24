@@ -8,6 +8,33 @@
 @font-face { font-family: barlow_condensed_bold_italic; src: url(fonts/barlow_condensed_bold_italic.ttf); }
 @font-face { font-family: barlow_condensed_semibold_italic; src: url(fonts/barlow_condensed_semibold_italic.ttf); }
 @font-face { font-family: barlow_condensed_medium; src: url(fonts/barlow_condensed_medium.ttf); }
+/* 3.1 fonts. Variable ones: the single font-weight pins the wght axis (the app builds them with the same axes). Doto is a static Black instance with round dots (ROND 100). */
+@font-face { font-family: dseg7_classic_bold; src: url(fonts/dseg7_classic_bold.ttf); }
+@font-face { font-family: dseg7_classic_bold_italic; src: url(fonts/dseg7_classic_bold_italic.ttf); }
+@font-face { font-family: dseg14_classic_bold; src: url(fonts/dseg14_classic_bold.ttf); }
+@font-face { font-family: doto_black; src: url(fonts/doto_black.ttf); font-weight: 900; }
+@font-face { font-family: vt323; src: url(fonts/vt323.ttf); }
+@font-face { font-family: press_start_2p; src: url(fonts/press_start_2p.ttf); }
+@font-face { font-family: share_tech_mono; src: url(fonts/share_tech_mono.ttf); }
+@font-face { font-family: caveat_bold; src: url(fonts/caveat_bold.ttf); font-weight: 700; }
+@font-face { font-family: cabin_sketch_bold; src: url(fonts/cabin_sketch_bold.ttf); }
+@font-face { font-family: permanent_marker; src: url(fonts/permanent_marker.ttf); }
+@font-face { font-family: pacifico; src: url(fonts/pacifico.ttf); }
+@font-face { font-family: bebas_neue; src: url(fonts/bebas_neue.ttf); }
+@font-face { font-family: oswald_bold; src: url(fonts/oswald_bold.ttf); font-weight: 700; }
+@font-face { font-family: big_shoulders_stencil_black; src: url(fonts/big_shoulders_stencil_black.ttf); font-weight: 900; }
+@font-face { font-family: orbitron_black; src: url(fonts/orbitron_black.ttf); font-weight: 900; }
+@font-face { font-family: russo_one; src: url(fonts/russo_one.ttf); }
+@font-face { font-family: bangers; src: url(fonts/bangers.ttf); }
+@font-face { font-family: playfair_display_black; src: url(fonts/playfair_display_black.ttf); font-weight: 900; }
+@font-face { font-family: abril_fatface; src: url(fonts/abril_fatface.ttf); }
+@font-face { font-family: cinzel_bold; src: url(fonts/cinzel_bold.ttf); font-weight: 700; }
+@font-face { font-family: eb_garamond_bold; src: url(fonts/eb_garamond_bold.ttf); font-weight: 700; }
+@font-face { font-family: courier_prime_bold; src: url(fonts/courier_prime_bold.ttf); }
+@font-face { font-family: special_elite; src: url(fonts/special_elite.ttf); }
+@font-face { font-family: limelight; src: url(fonts/limelight.ttf); }
+@font-face { font-family: rye; src: url(fonts/rye.ttf); }
+@font-face { font-family: unifrakturmaguntia; src: url(fonts/unifrakturmaguntia.ttf); }
 
 :root {
   --bg: #121814; --surface: #1c2520; --surface-high: #26322b; --line: #34433a;

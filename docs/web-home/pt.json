@@ -48,8 +48,7 @@
     [
       "Rotas GPX com paragens",
       "Abre um GPX e segue-o no painel tal como vem, com a próxima paragem. Se saíres do trajeto, leva-te de volta à linha."
-    ]
-  ],
+    ], ["Painéis verticais", "Os nossos designs, o mapa e os avisos enchem os ecrãs verticais de cima a baixo. No Android, em testes."], ["O grupo, também no relógio", "No Apple Watch e no Wear OS: mensagens rápidas ao grupo, o limite da via e o resumo da viagem."], ["A galeria, dentro da app", "Os designs deste site, por temas e com pesquisa. E 26 tipos de letra novos para fazeres o teu."]],
   "new_testing": "As saídas em grupo estão em fase de testes. Conta-nos como te correm: qualquer comentário ajuda-nos.",
   "new_price": "No Android, tudo grátis. No iPhone, criar uma saída, juntares-te a ela e vê-la no telemóvel é grátis; no painel vem com o desbloqueio.",
   "apps_h": "Duas apps, conforme o teu telemóvel.",

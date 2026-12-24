@@ -30,8 +30,7 @@
   "new_items": [
     ["Un navigateur qui apprend tes itinéraires", "Carte et navigation à nous sur le tableau de bord, avec la voix. Quand tu refais un trajet, il te propose celui qui te fait vraiment gagner le plus de temps."],
     ["Limitations de vitesse à l’écran", "La limite de la route où tu roules, toujours visible sur le tableau de bord, et ta vitesse passe au rouge si tu la dépasses."],
-    ["Itinéraires GPX avec arrêts", "Ouvre un GPX et suis-le sur le tableau de bord tel quel, avec le prochain arrêt. Si tu t’en écartes, il te ramène sur la ligne."]
-  ],
+    ["Itinéraires GPX avec arrêts", "Ouvre un GPX et suis-le sur le tableau de bord tel quel, avec le prochain arrêt. Si tu t’en écartes, il te ramène sur la ligne."], ["Écrans verticaux", "Nos designs, la carte et les alertes remplissent les écrans verticaux de haut en bas. Sur Android, en test."], ["Le groupe, aussi sur la montre", "Sur Apple Watch et Wear OS : messages rapides au groupe, la limite de la route et le résumé du trajet."], ["La galerie, dans l’application", "Les designs de ce site, par thème et avec une recherche. Et 26 nouvelles polices pour créer le tien."]],
   "new_testing": "Les sorties en groupe sont en phase de test. Dis-nous comment ça se passe pour toi : tout retour nous aide.",
   "new_price": "Sur Android, tout est gratuit. Sur iPhone, créer une sortie, la rejoindre et la voir sur le téléphone est gratuit ; sur le tableau de bord, il faut le déblocage.",
   "apps_h": "Deux apps, selon ton téléphone.",

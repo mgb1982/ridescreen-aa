@@ -66,7 +66,7 @@ Estos servicios reciben la petición y tu dirección IP, como cualquier web que 
 | Calles de «Tus semáforos» | Nominatim | La posición de esos cruces, solo al abrir la pantalla |
 | Radares y límites de velocidad | ridescreen.app y, donde no hay datos nuestros, Overpass (OpenStreetMap) | La zona, de unos 5 km, y el país |
 | Semáforos, sitios y carreteras sin conexión | Overpass | La zona del mapa |
-| El tiempo y el aviso de lluvia | Open‑Meteo | Tu posición o la del aparcamiento, redondeada a 1 km |
+| El tiempo y el aviso de lluvia | Open‑Meteo | Tu posición o la del aparcamiento y, si ves el tiempo de una ruta, entre 2 y 8 puntos de ella; todo redondeado a 1 km |
 | Gasolineras de España | ridescreen.app | La zona, de unos 25 km |
 | Galería de diseños | ridescreen.app | Qué diseños miras o descargas, nada sobre ti |
 | Saber si hay versión nueva (solo la versión de ridescreen.app) | GitHub | Nada más |

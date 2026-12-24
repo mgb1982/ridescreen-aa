@@ -66,7 +66,7 @@ These services receive the request and your IP address, like any website you vis
 | Street names in “Your traffic lights” | Nominatim | The position of those junctions, only when you open the screen |
 | Speed cameras and speed limits | ridescreen.app and, where we have no data of our own, Overpass (OpenStreetMap) | The area, about 5 km, and the country |
 | Traffic lights, places and offline roads | Overpass | The map area |
-| Weather and rain alert | Open‑Meteo | Your position or your parking spot, rounded to 1 km |
+| Weather and rain alert | Open‑Meteo | Your position or your parking spot and, when you see the weather of a route, between 2 and 8 points of it; all rounded to 1 km |
 | Petrol stations in Spain | ridescreen.app | The area, about 25 km |
 | Design gallery | ridescreen.app | Which designs you view or download, nothing about you |
 | Checking for a new version (ridescreen.app version only) | GitHub | Nothing else |

@@ -4,3 +4,10 @@ Archivo (Black, ExtraBold, SemiBold, Medium, Regular) by Omnibus-Type.
 Barlow Condensed (Bold, Bold Italic, SemiBold Italic, Medium) by Jeremy Tribby.
 
 Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+
+Added with RideScreen AA 3.1 / RideScreen 1.5. The licence text of each one is in licenses/<name>.txt:
+
+DSEG7 Classic and DSEG14 Classic by keshikan; Doto, VT323, Press Start 2P, Share Tech Mono, Caveat, Cabin Sketch,
+Pacifico, Bebas Neue, Oswald, Big Shoulders Stencil, Orbitron, Russo One, Bangers, Playfair Display, Abril Fatface,
+Cinzel, EB Garamond, Courier Prime, Limelight, Rye and UnifrakturMaguntia: SIL Open Font License 1.1.
+Permanent Marker and Special Elite: Apache License 2.0.

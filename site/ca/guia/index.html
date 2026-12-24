@@ -70,7 +70,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Descarrega l'APK del mòbil</h3>
-          <p>Toca el botó: es descarrega directament l'última versió (<strong>RideScreen-AA-v3.0.apk</strong> o la que toqui).</p>
+          <p>Toca el botó: es descarrega directament l'última versió (<strong>RideScreen-AA-v3.1.apk</strong> o la que toqui).</p>
           <a class="btn" href="https://github.com/mgb1982/ridescreen-aa/releases/latest" data-apk="phone">Descarregar l'APK<span class="apk-meta"></span></a>
           <p>Prefereixes GitHub? A la <a href="https://github.com/mgb1982/ridescreen-aa/releases/latest">pàgina de l'última versió</a>, a <strong>Assets</strong>, toca l'APK que comença per <strong>RideScreen-AA-v</strong>.</p>
           <div class="note warn">No descarreguis el que diu <strong>WearOS-reloj</strong>: és per al rellotge i al mòbil dona "el paquet no és vàlid".</div>
@@ -135,7 +135,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
       <li class="step">
         <div class="txt">
           <h3>Escaneja el QR del quadre</h3>
-          <p>Al quadre, canvia a la <strong>interfície de screen mirroring</strong> (a la 125X, la 3): la pantalla de projecció del mòbil, que mostra un codi QR. A RideScreen toca <strong>Connecta</strong>: la primera vegada, com que encara no hi ha cap moto desada, s'obre la càmera. Apunta-la al codi. (Per afegir una altra moto més endavant: toca la foto de la teva moto a <strong>Inici</strong> → <strong>Garatge</strong> → <strong>Escanejar moto nova</strong>.)</p>
+          <p>Al quadre, canvia a la <strong>interfície de screen mirroring</strong> (a la 125X, la 3): la pantalla de projecció del mòbil, que mostra un codi QR. A RideScreen toca <strong>Connecta</strong>: la primera vegada, com que encara no hi ha cap moto desada, s'obre la càmera. Apunta-la al codi. (Per afegir una altra moto més endavant: obre <strong>Moto</strong> → <strong>Garatge</strong> → <strong>Escanejar moto nova</strong>.)</p>
           <div class="note warn">El QR que apareix a <strong>Informació</strong> no és el bo: escaneja el de la interfície de screen mirroring. Deixa el quadre en aquesta pantalla mentre connecta.</div>
         </div>
         <img src="g7_qr.png" alt="Càmera del mòbil apuntant al codi QR del quadre" loading="lazy">
@@ -186,7 +186,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
         <ul>
           <li>Va sortir la finestra del Wi‑Fi de la moto i no es va acceptar a temps. Toca Connecta un altre cop i accepta de seguida.</li>
           <li>Si la finestra no arriba a sortir: la moto ha d'estar engegada i a prop, i el quadre a la interfície de screen mirroring.</li>
-          <li>Si surt però no connecta mai, comprova que vas escanejar el QR de la interfície de screen mirroring i no el d'Informació. Si en dubtes, torna'l a escanejar (<strong>Inici</strong> → foto de la moto → <strong>Garatge</strong> → <strong>Escanejar moto nova</strong>).</li>
+          <li>Si surt però no connecta mai, comprova que vas escanejar el QR de la interfície de screen mirroring i no el d'Informació. Si en dubtes, torna'l a escanejar (<strong>Moto</strong> → <strong>Garatge</strong> → <strong>Escanejar moto nova</strong>).</li>
         </ul>
       </details>
       <details>
@@ -234,12 +234,20 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
           <li>Les sortides en grup estan en proves. Explica'ns com et van: qualsevol comentari ens ajuda.</li>
           <li>Necessiten dades mòbils: la posició de cadascú passa pel nostre servidor mentre dura la sortida i s'esborra en acabar.</li>
           <li>Amb el mòbil a la butxaca i la pantalla apagada, la sortida continua mentre l'app estigui oberta: veuràs un avís fix a la barra, amb l'opció <strong>Sortir</strong>. Si tanques l'app, la sortida es reprèn quan la tornis a obrir.</li>
-          <li>Si alguna cosa falla, toca <strong>❓ Ajuda → Compartir registres</strong> just després i envia-ho dient què ha passat.</li>
+          <li>Si alguna cosa falla, toca <strong>⚙️ Configuració → Ajuda → Compartir registres</strong> just després i envia-ho dient què ha passat.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Detecció de caigudes<small>Experimental</small></summary>
+        <ul>
+          <li>Si l'app nota una caiguda, comença un compte enrere. Des de la 3.1 surt també al quadre, a més de al mòbil i al rellotge.</li>
+          <li><strong>Per cancel·lar-lo des de la moto, prem 3 vegades seguides el mateix botó.</strong> Una sola pulsació no el cancel·la.</li>
+          <li>Si ningú no el cancel·la, envia un SMS als teus contactes i després truca al primer. Per a la trucada, Android et demanarà el permís de telèfon.</li>
         </ul>
       </details>
       <details>
         <summary>Res del que hi ha a dalt<small>Com demanar ajuda</small></summary>
-        <p>A RideScreen toca <strong>❓ Ajuda → Compartir registres</strong> just després de la fallada, i envia-ho al grup dient la teva moto i el teu mòbil. Els registres no inclouen contrasenyes ni números de sèrie.</p>
+        <p>A RideScreen toca <strong>⚙️ Configuració → Ajuda → Compartir registres</strong> just després de la fallada, i envia-ho al grup dient la teva moto i el teu mòbil. Els registres no inclouen contrasenyes ni números de sèrie.</p>
       </details>
     </div></div>
   </section>
