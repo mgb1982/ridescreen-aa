@@ -38,7 +38,7 @@ class AboutActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btn_thanks_discord).setOnClickListener { openUrl(URL_DISCORD) }
         findViewById<MaterialButton>(R.id.btn_thanks_kofi).apply {
             // Payment links to other people aren't allowed in the Play build; the thanks stay.
-            if (BuildConfig.EXTERNAL_DONATIONS) setOnClickListener { openUrl(URL_KOFI) }
+            if (BuildConfig.EXTERNAL_DONATIONS) setOnClickListener { openUrl(BuildConfig.KOFI_UPSTREAM_URL) }
             else visibility = android.view.View.GONE
         }
         findViewById<MaterialButton>(R.id.btn_about_github).setOnClickListener {
@@ -73,7 +73,6 @@ class AboutActivity : AppCompatActivity() {
         private const val URL_ISSUES = "https://github.com/mgb1982/ridescreen-aa/issues"
         private const val URL_UPSTREAM = "https://github.com/zanderp/open-cfmoto"
         private const val URL_DISCORD = "https://discord.gg/KNTjJhmFZ6"
-        const val URL_KOFI = "https://ko-fi.com/alexandrupopa"
         private const val URL_NOTICE =
             "https://github.com/mgb1982/ridescreen-aa/blob/main/NOTICE"
 

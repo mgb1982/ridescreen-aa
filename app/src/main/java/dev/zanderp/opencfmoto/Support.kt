@@ -13,8 +13,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
  * -PplayTips=true (see docs/PLAY-STORE.md); every entry point hides while [available] is false.
  */
 object Support {
-    const val KOFI_URL = "https://ko-fi.com/mgb1982"
-
     val available: Boolean get() = BuildConfig.TIPS
 
     fun open(activity: Activity) {
@@ -22,10 +20,10 @@ object Support {
         MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.support_title)
             .setMessage(R.string.support_body)
-            .setPositiveButton(R.string.support_kofi) { _, _ -> openUrl(activity, KOFI_URL) }
+            .setPositiveButton(R.string.support_kofi) { _, _ -> openUrl(activity, BuildConfig.KOFI_URL) }
             .apply {
                 if (BuildConfig.EXTERNAL_DONATIONS) {
-                    setNeutralButton(R.string.support_original) { _, _ -> openUrl(activity, AboutActivity.URL_KOFI) }
+                    setNeutralButton(R.string.support_original) { _, _ -> openUrl(activity, BuildConfig.KOFI_UPSTREAM_URL) }
                 }
             }
             .setNegativeButton(R.string.support_later, null)

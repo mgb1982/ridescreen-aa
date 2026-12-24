@@ -85,6 +85,8 @@ android {
             buildConfigField("boolean", "SELF_UPDATE", "true")
             buildConfigField("boolean", "TIPS", "true")
             buildConfigField("boolean", "EXTERNAL_DONATIONS", "true")
+            buildConfigField("String", "KOFI_URL", "\"https://ko-fi.com/mgb1982\"")
+            buildConfigField("String", "KOFI_UPSTREAM_URL", "\"https://ko-fi.com/alexandrupopa\"")
             buildConfigField("boolean", "VIDEO_PICKER", "false")
             if (slimApk || abiFilter.isNotEmpty()) {
                 ndk {
@@ -102,7 +104,11 @@ android {
             buildConfigField("boolean", "SELF_UPDATE", "false")
             // The tip button (Ko-fi, unlocks nothing) stays off until Google says yes in writing: in 2026 it refused
             // the updates of an open-source app over a donation link. -PplayTips=true turns it on.
-            buildConfigField("boolean", "TIPS", "${(project.findProperty("playTips") as String?) == "true"}")
+            val playTips = (project.findProperty("playTips") as String?) == "true"
+            buildConfigField("boolean", "TIPS", "$playTips")
+            // Our classes are kept whole by R8, so a link left in the code would still be in the bundle.
+            buildConfigField("String", "KOFI_URL", if (playTips) "\"https://ko-fi.com/mgb1982\"" else "\"\"")
+            buildConfigField("String", "KOFI_UPSTREAM_URL", "\"\"")
             buildConfigField("boolean", "EXTERNAL_DONATIONS", "false")
             buildConfigField("boolean", "VIDEO_PICKER", "true")
         }
