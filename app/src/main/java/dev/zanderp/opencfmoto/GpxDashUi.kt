@@ -92,7 +92,7 @@ class GpxDashUi(
             runCatching { GpxTrackCache.get(f) }.getOrElse { err ->
                 log("[GPX] parse failed: $err"); null
             }
-        }?.let { if (GpxSession.gpxReversed) it.reversed() else it }
+        }?.let { if (GpxSession.gpxReversed) GpxTrackCache.reversed(it) else it }
         // A route received from the group has no file: it is followed as it came.
         val sharedRoute = GpxSession.sharedRoute?.takeIf { mode == GpxSession.Mode.GPX && track == null }
         if (sharedRoute != null) track = GroupRouteLogic.toTrack(sharedRoute, GpxSession.trackName)

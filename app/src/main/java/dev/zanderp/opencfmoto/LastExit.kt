@@ -33,7 +33,23 @@ object LastExit {
             if (closedByPhone(info.reason, live)) ClosedByPhone.note(ctx, info.timestamp)
             // What Android says about it goes on a second line: on the first, every phone's own words made another error.
             if (worthReporting(info.reason, info.importance, live)) {
-                AnonymousTelemetry.reportError(ctx, "Previous process ended: $reason (${importanceName(info.importance, live)})\n${info.description.orEmpty().take(300)}")
+                val head = "Previous process ended: $reason (${importanceName(info.importance, live)})"
+                val description = info.description.orEmpty().take(300)
+                if (info.reason == REASON_ANR) {
+                    // The dump can be hundreds of KB: never in the start of the app.
+                    val app = ctx.applicationContext
+                    kotlin.concurrent.thread(name = "anr-trace", isDaemon = true) {
+                        val main = try {
+                            info.traceInputStream?.bufferedReader()?.use { AnrTrace.mainThread(it.lineSequence()) }
+                        } catch (e: Exception) {
+                            LogBus.log("[EXIT] could not read the thread dump: ${e.message}"); null
+                        }
+                        if (main != null) LogBus.log("[EXIT] main thread was at ${main.where}")
+                        AnonymousTelemetry.reportError(app, AnrTrace.report(head, description, main))
+                    }
+                } else {
+                    AnonymousTelemetry.reportError(ctx, "$head\n$description")
+                }
             }
         } catch (e: Exception) {
             LogBus.log("[EXIT] could not read the last exit reason: ${e.message}")

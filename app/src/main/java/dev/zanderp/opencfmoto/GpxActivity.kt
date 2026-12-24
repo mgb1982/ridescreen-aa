@@ -819,11 +819,18 @@ class GpxActivity : AppCompatActivity() {
         )
     }
 
+    /** The size of the tiles kept walks the whole folder: in the background, and the button fills in when it is known. */
+    private fun refreshRasterSize() {
+        kotlin.concurrent.thread(name = "tiles-size", isDaemon = true) {
+            val mb = runCatching { GpxOsmdroid.rasterCacheBytes(this) }.getOrDefault(0L) / (1024 * 1024)
+            runOnUiThread { if (!isDestroyed) offlineClearRasterBtn.text = getString(R.string.gpx_clear_cached_bike_tiles_mb, mb) }
+        }
+    }
+
     private fun refreshOfflineList() {
         val areas = OfflineAreasStore.list(this)
         offlineList.removeAllViews()
-        val rasterMb = GpxOsmdroid.rasterCacheBytes(this) / (1024 * 1024)
-        offlineClearRasterBtn.text = getString(R.string.gpx_clear_cached_bike_tiles_mb, rasterMb)
+        refreshRasterSize()
         if (areas.isEmpty()) {
             offlineList.addView(TextView(this).apply {
                 text = getString(R.string.gpx_no_offline_areas_yet)
@@ -924,9 +931,16 @@ class GpxActivity : AppCompatActivity() {
 
     private fun clearRasterCache() {
         if (offlineBusy) return
-        GpxOsmdroid.clearRasterCache(this)
-        refreshOfflineList()
-        Toast.makeText(this, getString(R.string.gpx_cached_bike_tiles_cleared), Toast.LENGTH_SHORT).show()
+        offlineClearRasterBtn.isEnabled = false
+        kotlin.concurrent.thread(name = "tiles-clear", isDaemon = true) {
+            GpxOsmdroid.clearRasterCache(this)
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                offlineClearRasterBtn.isEnabled = !offlineBusy
+                refreshOfflineList()
+                Toast.makeText(this, getString(R.string.gpx_cached_bike_tiles_cleared), Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun downloadAreaAroundMe() {
@@ -1215,6 +1229,8 @@ class GpxActivity : AppCompatActivity() {
                 setText(if (reversed) R.string.gpx_reverse_on else R.string.gpx_reverse)
                 setOnClickListener {
                     reversed = !reversed
+                    val t = parsed
+                    if (reversed && t != null) kotlin.concurrent.thread(name = "gpx-reverse", isDaemon = true) { runCatching { GpxTrackCache.warmReversed(t) } }
                     currentEntry?.let { e -> GpxLibrary.setReversed(this@GpxActivity, e.id, reversed); currentEntry = e.copy(reversed = reversed) }
                     renderRoutes()
                 }
@@ -1271,6 +1287,7 @@ class GpxActivity : AppCompatActivity() {
         kotlin.concurrent.thread(name = "gpx-open", isDaemon = true) {
             val track = runCatching { GpxParser.parse(file) }.getOrNull()
             val nav = track?.takeIf { it.points.size >= 2 }?.let { GpxNav(it) }
+            if (track != null && nav != null && e.reversed) GpxTrackCache.warmReversed(track)
             runOnUiThread {
                 progressBar.isVisible = false
                 if (track == null || nav == null) {

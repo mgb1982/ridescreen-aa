@@ -108,6 +108,28 @@ object GpxStops {
      */
     fun build(points: List<GpxPoint>, cumM: DoubleArray, waypoints: List<GpxPoint>): List<GpxStop> {
         if (points.size < 2 || waypoints.isEmpty()) return emptyList()
+        synchronized(built) { built.firstOrNull { it.points.get() === points && it.waypoints.get() === waypoints }?.let { return it.stops } }
+        val stops = compute(points, cumM, waypoints)
+        synchronized(built) {
+            built.addFirst(Built(java.lang.ref.WeakReference(points), java.lang.ref.WeakReference(waypoints), stops))
+            while (built.size > KEEP_BUILT) built.removeLast()
+        }
+        return stops
+    }
+
+    /**
+     * The stops of the last tracks, by the very same lists: the route screen works them out in the background and the
+     * map, which opens in the main thread, takes them from here.
+     */
+    private class Built(
+        val points: java.lang.ref.WeakReference<List<GpxPoint>>,
+        val waypoints: java.lang.ref.WeakReference<List<GpxPoint>>,
+        val stops: List<GpxStop>,
+    )
+    private const val KEEP_BUILT = 6
+    private val built = ArrayDeque<Built>()
+
+    private fun compute(points: List<GpxPoint>, cumM: DoubleArray, waypoints: List<GpxPoint>): List<GpxStop> {
         val out = ArrayList<GpxStop>(waypoints.size)
         for (w in distinct(waypoints)) {
             val (along, offset) = project(points, cumM, w)
@@ -147,7 +169,9 @@ object GpxStops {
         val t = DoubleArray(n)
         var nearest = Double.MAX_VALUE
         for (i in 0 until n) {
-            val (di, ti) = segment(points[i], points[i + 1], w, mLat, mLon)
+            val a = points[i]; val b = points[i + 1]
+            val ti = along(a, b, w, mLat, mLon)
+            val di = offset(a, b, w, mLat, mLon, ti)
             d[i] = di; t[i] = ti
             if (di < nearest) nearest = di
         }
@@ -183,21 +207,33 @@ object GpxStops {
             val mLat = 111_320.0
             val mLon = 111_320.0 * cos(Math.toRadians(w.lat))
             var nearest = Double.MAX_VALUE
-            for (i in 0 until points.size - 1) nearest = minOf(nearest, segment(points[i], points[i + 1], w, mLat, mLon).first)
+            for (i in 0 until points.size - 1) {
+                val a = points[i]; val b = points[i + 1]
+                nearest = minOf(nearest, offset(a, b, w, mLat, mLon, along(a, b, w, mLat, mLon)))
+            }
             if (metres(nearest) <= SHOWN_M) n++
         }
         return n
     }
 
-    /** Distance from [w] to the segment a-b (m) and where along it the nearest point is (0..1). */
-    private fun segment(a: GpxPoint, b: GpxPoint, w: GpxPoint, mLat: Double, mLon: Double): Pair<Double, Double> {
+    /** Where along the segment a-b (0..1) the point nearest to [w] is. Plain numbers, no objects: it runs for every
+     *  stop and every point of the track (300 stops on 100,000 points are 30 million times). */
+    private fun along(a: GpxPoint, b: GpxPoint, w: GpxPoint, mLat: Double, mLon: Double): Double {
         val bx = (b.lon - a.lon) * mLon
         val by = (b.lat - a.lat) * mLat
         val px = (w.lon - a.lon) * mLon
         val py = (w.lat - a.lat) * mLat
         val len2 = bx * bx + by * by
-        val t = if (len2 <= 0.0) 0.0 else ((px * bx + py * by) / len2).coerceIn(0.0, 1.0)
-        return hypot(px - t * bx, py - t * by) to t
+        return if (len2 <= 0.0) 0.0 else ((px * bx + py * by) / len2).coerceIn(0.0, 1.0)
+    }
+
+    /** Distance (m) from [w] to the point of the segment a-b at [t]. */
+    private fun offset(a: GpxPoint, b: GpxPoint, w: GpxPoint, mLat: Double, mLon: Double, t: Double): Double {
+        val bx = (b.lon - a.lon) * mLon
+        val by = (b.lat - a.lat) * mLat
+        val px = (w.lon - a.lon) * mLon
+        val py = (w.lat - a.lat) * mLat
+        return hypot(px - t * bx, py - t * by)
     }
 
     /** What happened to a stop at a fix. */

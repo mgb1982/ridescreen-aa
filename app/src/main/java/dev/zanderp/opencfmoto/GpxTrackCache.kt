@@ -27,6 +27,19 @@ internal object GpxTrackCache {
         }
     }
 
+    /**
+     * The route the other way round, made once: with the same object the map also finds its stops already worked out
+     * ([GpxStops.build]). [warmReversed] does both ahead of time; never in the main thread.
+     */
+    fun reversed(track: GpxTrack): GpxTrack {
+        synchronized(tracks) { turned?.let { (from, back) -> if (from === track) return back } }
+        return track.reversed().also { synchronized(tracks) { turned = track to it } }
+    }
+
+    fun warmReversed(track: GpxTrack) { GpxNav(reversed(track)) }
+
+    private var turned: Pair<GpxTrack, GpxTrack>? = null
+
     /** The parsed [file]: from here when it is the same file, otherwise parsed (and kept). Throws like [GpxParser.parse]. */
     fun get(file: File): GpxTrack {
         val k = keyOf(file)
