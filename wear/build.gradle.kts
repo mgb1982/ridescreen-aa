@@ -45,7 +45,7 @@ android {
         }
         create("play") {
             dimension = "store"
-            applicationId = "io.github.mgb1982.ridescreen"
+            applicationId = "app.ridescreen"
             // Same listing as the phone bundle, so Play wants a different number: the phone's + 500.
             versionCode = phoneVersionCode * 1000 + 500 + playBuild
         }

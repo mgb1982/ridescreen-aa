@@ -96,7 +96,7 @@ android {
         }
         create("play") {
             dimension = "store"
-            applicationId = "io.github.mgb1982.ridescreen"
+            applicationId = "app.ridescreen"
             // Every upload to Play needs a new number, and the watch bundle (same listing) one of its own:
             // phone 102001, 102002… (-PplayBuild=N), watch the same + 500 (see wear/build.gradle.kts).
             versionCode = defaultConfig.versionCode!! * 1000 + playBuild

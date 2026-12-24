@@ -33,7 +33,7 @@ class PlayBuildTest {
                 }
             }
         }.toByteArray()
-        val data = tmp.newFolder("io.github.mgb1982.ridescreen")
+        val data = tmp.newFolder("app.ridescreen")
         assertEquals(3, FullBackup.stage(zip.inputStream(), data))
         FullBackup.applyPending(data)
         assertEquals("<map/>", File(data, "shared_prefs/bikes.xml").readText())

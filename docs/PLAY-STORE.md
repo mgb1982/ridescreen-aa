@@ -4,7 +4,7 @@ Two builds come from the same code (Gradle product flavors, dimension `store`):
 
 | | `github` | `play` |
 |---|---|---|
-| applicationId | `dev.zanderp.opencfmoto` (unchanged, installs over v1/v1.1) | `io.github.mgb1982.ridescreen` |
+| applicationId | `dev.zanderp.opencfmoto` (unchanged, installs over v1/v1.1) | `app.ridescreen` |
 | versionCode | `102` (phone and watch) | phone `102001`, watch `102501`; `-PplayBuild=N` for the next uploads |
 | Updates | in-app check against GitHub Releases | Google Play only (self-update is against Play policy) |
 | Tips | Ko-fi link (+ original author's Ko-fi) | none; `-PplayTips=true` shows the maintainer's Ko-fi only |
@@ -36,7 +36,7 @@ an in-app donation link and wrote that donations are only for validated tax-exem
 there. So the button stays out until Google support answers in writing. Never link to it from the store listing.
 
 ## Pending
-- [ ] Play Console account (25 USD, identity verification).
+- [x] Play Console account, verified on 24 Dec 2026; app created as a draft (`app.ridescreen`, free, default language es-ES).
 - [ ] Upload key.
 - [ ] Listing (texts in `docs/store/`, checked by `docs/store/check.py`), icon 512 px, feature graphic 1024 × 500, screenshots
       (phone and Wear OS), privacy policy URL.
