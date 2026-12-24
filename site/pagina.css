@@ -107,6 +107,10 @@ kbd{font:inherit;font-weight:700;background:#2B332E;border-radius:7px;padding:1p
 .shots figure{flex:0 0 clamp(220px,20vw,290px);scroll-snap-align:start}
 .shots img{width:100%;height:auto;border-radius:24px}
 .shots figcaption{margin-top:12px;color:var(--muted);font-size:16px}
+.altos figure{flex-basis:clamp(180px,15vw,230px)}
+.altos img{border-radius:16px}
+.altos+.caption{margin-bottom:34px}
+.grid+.novedad{margin-top:44px}
 .duo{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(22px,2.6vw,44px);align-items:center}
 .duo .dash img{width:100%;height:auto;border-radius:14px}
 .caption{margin-top:12px;color:var(--muted);font-size:15.5px}
