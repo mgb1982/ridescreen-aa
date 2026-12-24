@@ -14,7 +14,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent.parent / "site"
-VERSION = "20261223a"        # changes the address of the css and js, so nobody mixes an old one with a new page
+VERSION = "20261223b"        # changes the address of the css and js, so nobody mixes an old one with a new page
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 APK = "https://github.com/mgb1982/ridescreen-aa/releases/latest"
 APP_STORE = "https://apps.apple.com/app/id6837837867"
@@ -78,7 +78,7 @@ def page(lang, names):
                     for q, r in t["faq"])
     steps = "\n".join("      <li><b>%s</b>%s</li>" % (html.escape(x, quote=False), html.escape(y, quote=False)) for x, y in t["steps"])
     js = {k: t[k] for k in ("pause", "resume", "dash_alt_day", "dash_alt_night", "design_alt", "a_btn_version", "bike_start", "bike_none", "bike_many",
-                            "bike_generic", "bike_125x", "bike_350", "bike_t350x", "bike_368g", "bike_368m", "bike_qj", "bike_gpx", "bike_dz3", "bike_900", "bike_trk702")}
+                            "bike_generic", "bike_125x", "bike_350", "bike_t350x", "bike_368g", "bike_368m", "bike_qj", "bike_qj1", "bike_gpx", "bike_dz3", "bike_900", "bike_trk702")}
     js["bike_place"] = "Zontes"
     fonts = "https://fonts.googleapis.com/css2?family=Archivo:wght@400..800" + ("&family=" + FONTS[lang] if lang in FONTS else "") + "&display=swap"
     ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RideScreen AA", "operatingSystem": "Android 10+",
