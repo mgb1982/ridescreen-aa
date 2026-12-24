@@ -11,7 +11,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a){try{localStorage.setItem("rs_lang",a.dataset.lang)}catch(_){}}});</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Come installare RideScreen AA su uno smartwatch Wear OS e controllare Android Auto sul display della moto.">>
+<meta name="description" content="Come installare RideScreen AA su uno smartwatch Wear OS e controllare Android Auto sul display della moto.">
 <title>Guida RideScreen AA per smartwatch Wear OS</title>
 <link rel="canonical" href="https://ridescreen.app/it/watch/">
 <link rel="alternate" hreflang="es" href="https://ridescreen.app/reloj/">
@@ -48,7 +48,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
 <p class="sub">Non hai ancora installato l’app sul telefono? Inizia dalla <a href="../guide/">guida per il telefono</a>.</p>
 <ul class="indice"><li><a href="#s2">Prima di iniziare</a></li><li><a href="#s3">Installa l’app sullo smartwatch</a></li><li><a href="#s4">Controlla Android Auto dallo smartwatch</a></li><li><a href="#s5">Le pagine dell’app</a></li><li><a href="#s6">Aggiorna lo smartwatch</a></li><li><a href="#s7">Problemi comuni</a></li></ul>
     </div>
-    <img class="round" src="r_viaje.png" alt="Smartwatch collegato al display, con 123 km/h, 48,6 km, 52:10, massima 123 e media 56" width="300" height="300">
+    <img class="round" src="r_viaje.png" alt="Pagina del viaggio: 72 km/h, limite 80 e prossima svolta tra 350 m" width="300" height="300">
   </div>
 </header>
 
@@ -56,8 +56,8 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
   <section id="s1">
     <div class="cab"><span class="eyebrow">Cosa offre</span><h2>Cosa vedrai sullo smartwatch</h2></div>
     <div class="cont"><div class="gallery">
-      <figure><img class="round" src="r_giro.png" alt="Prossima manovra tra 120 m a 47 km/h" loading="lazy" width="300" height="300"><figcaption><b>Prossima manovra</b><span>e vibrazione prima di ogni svolta</span></figcaption></figure>
-      <figure><img class="round" src="r_cruceta.png" alt="Pad direzionale con frecce, OK, indietro, home, microfono e dati" loading="lazy" width="300" height="300"><figcaption><b>Pad direzionale</b><span>per controllare Android Auto</span></figcaption></figure>
+      <figure><img class="round" src="r_viaje.png" alt="Prossima svolta tra 350 m, a 72 km/h e con limite 80" loading="lazy" width="300" height="300"><figcaption><b>Prossima manovra</b><span>e vibrazione prima di ogni svolta</span></figcaption></figure>
+      <figure><img class="round" src="r_cruceta.png" alt="Telecomando con OK, indietro e frecce" loading="lazy" width="300" height="300"><figcaption><b>Pad direzionale</b><span>per controllare Android Auto</span></figcaption></figure>
       <figure><img class="round" src="r_brujula.png" alt="Bussola che indica la moto parcheggiata a 350 m" loading="lazy" width="300" height="300"><figcaption><b>Bussola verso la moto</b><span>per ritrovarla quando torni a piedi</span></figcaption></figure>
       <figure><img class="round" src="r_tile.png" alt="Riquadro ON THE ROAD con 12,4 km, 18 min e media 41" loading="lazy" width="300" height="300"><figcaption><b>Riquadro e complicazione</b><span>dati del viaggio a colpo d’occhio</span></figcaption></figure>
       <figure><img class="round" src="r_viajes.png" alt="Elenco dei viaggi con chilometri, durata e velocità" loading="lazy" width="300" height="300"><figcaption><b>I tuoi viaggi</b><span>tocca un viaggio per aprirne la mappa</span></figcaption></figure>
@@ -193,11 +193,13 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
 
   <section id="s5">
     <div class="cab"><span class="eyebrow">Parte 3</span><h2>Le pagine dell’app</h2><p class="sub">Scorri a sinistra e a destra. I punti in basso indicano la pagina corrente.</p></div>
-    <div class="cont"><div class="pages">
-      <figure><img class="round" src="r_viaje.png" alt="Pagina del viaggio" loading="lazy" width="300" height="300"><figcaption><b>1 · Viaggio</b><span>velocità, km, tempo, velocità massima e media</span></figcaption></figure>
+    <div class="cont"><div class="gallery">
+      <figure><img class="round" src="r_viaje.png" alt="Pagina del viaggio" loading="lazy" width="300" height="300"><figcaption><b>1 · Viaggio</b><span>velocità, limite, prossima svolta, km e tempo</span></figcaption></figure>
       <figure><img class="round" src="r_cruceta.png" alt="Pagina del pad direzionale" loading="lazy" width="300" height="300"><figcaption><b>2 · Pad direzionale</b><span>per controllare Android Auto</span></figcaption></figure>
       <figure><img class="round" src="r_info.png" alt="Pagina informazioni" loading="lazy" width="300" height="300"><figcaption><b>3 · Info</b><span>ora, direzione, altitudine, batteria del telefono, volume e il pulsante 🔒 Blocca</span></figcaption></figure>
       <figure><img class="round" src="r_viajes.png" alt="Pagina viaggi" loading="lazy" width="300" height="300"><figcaption><b>4 · Viaggi</b><span>tocca un viaggio per vederne la mappa</span></figcaption></figure>
+      <figure><img class="round" src="r_grupo.png" alt="Gruppo" loading="lazy" width="300" height="300"><figcaption><b>Gruppo</b><span>solo in un’uscita di gruppo, dopo il pad direzionale; in fase di test</span></figcaption></figure>
+      <figure><img class="round" src="r_resumen.png" alt="Riepilogo" loading="lazy" width="300" height="300"><figcaption><b>Riepilogo</b><span>alla fine, nella pagina Viaggio</span></figcaption></figure>
     </div>
     <div class="two">
       <div class="card">
