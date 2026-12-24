@@ -349,6 +349,27 @@ SEED = {
     "noche-de-reyes": {
         "es": "La noche de Reyes en el desierto: la estrella cruza el cielo con las revoluciones y Melchor, Gaspar y Baltasar avanzan hacia Belén con la velocidad. En la zona roja, la estrella ilumina Belén y llueven caramelos. De día y de noche.",
         "platforms": ["android", "ios"]},
+    "abanico": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un abanico flamenco: las revoluciones lo abren varilla a varilla hasta enseñar toda la pintura, y la velocidad va en el país lacado. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "tesoro": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un mapa del tesoro: las revoluciones recorren el camino de puntos por la isla hasta la X, y la rosa de los vientos señala el norte de verdad. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "pinball": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Una máquina de pinball: la velocidad sale en el marcador de puntos, la bola rueda con las revoluciones y va encendiendo las letras de RIDE THE REDLINE. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "laboratorio": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un laboratorio de química: las revoluciones llenan el vaso detrás de la velocidad, el termómetro marca de verdad y en la zona roja la mezcla se desborda. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "astrolabio": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un reloj astronómico: el sol da una vuelta al día sobre un cielo que cambia con la hora, las revoluciones encienden el zodiaco y en la zona roja cruza un cometa. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "vidriera": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El rosetón de una catedral gótica: las revoluciones iluminan los cristales uno a uno y en la zona roja entran rayos de luz de colores. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "ultima-llamada": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El panel de salidas de un aeropuerto, con sus letras de láminas: el destino cambia según suben las revoluciones, y el último vuelo sale cancelado. De día y de noche.",
+        "platforms": ["android", "ios"]},
 }
 NEWEST = 12                   # designs in the "just arrived" row
 

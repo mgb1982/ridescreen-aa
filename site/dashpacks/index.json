@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "groups": [
     {
       "id": "gauges",
@@ -2068,6 +2068,31 @@
       "added": "2026-12-17"
     },
     {
+      "id": "pinball",
+      "version": 1,
+      "name": {
+        "es": "Pinball",
+        "en": "Pinball",
+        "ca": "Pinball"
+      },
+      "description": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Una máquina de pinball: la velocidad sale en el marcador de puntos, la bola rueda con las revoluciones y va encendiendo las letras de RIDE THE REDLINE. De día y de noche.",
+        "en": "Needs RideScreen AA 3.1 or, on iPhone, version 1.5. A pinball machine: the speed shows on the dot-matrix display, the ball rolls with the revs and lights up the letters of RIDE THE REDLINE. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "pinball.rsdash",
+      "size": 2368428,
+      "sha256": "a5825df44c2747655d9cbe735a274dec8037a170011c80c9cb9ba32074a8d104",
+      "preview": "pinball-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "neon-games",
+      "added": "2026-12-24"
+    },
+    {
       "id": "dragon",
       "version": 2,
       "name": {
@@ -2653,6 +2678,81 @@
       "added": "2026-12-22"
     },
     {
+      "id": "abanico",
+      "version": 1,
+      "name": {
+        "es": "Abanico",
+        "en": "Spanish Fan",
+        "ca": "Ventall"
+      },
+      "description": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un abanico flamenco: las revoluciones lo abren varilla a varilla hasta enseñar toda la pintura, y la velocidad va en el país lacado. De día y de noche.",
+        "en": "Needs RideScreen AA 3.1 or, on iPhone, version 1.5. A flamenco fan: the revs open it rib by rib until the whole painting shows, and the speed sits on the lacquered guard. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "abanico.rsdash",
+      "size": 3198111,
+      "sha256": "190a524b4240b8341bc1529d68690b0dd633ecf952dba37032b4aa1680683a3a",
+      "preview": "abanico-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "art",
+      "added": "2026-12-24"
+    },
+    {
+      "id": "tesoro",
+      "version": 1,
+      "name": {
+        "es": "Mapa del tesoro",
+        "en": "Treasure Map",
+        "ca": "Mapa del tresor"
+      },
+      "description": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un mapa del tesoro: las revoluciones recorren el camino de puntos por la isla hasta la X, y la rosa de los vientos señala el norte de verdad. De día y de noche.",
+        "en": "Needs RideScreen AA 3.1 or, on iPhone, version 1.5. A treasure map: the revs follow the dotted trail across the island to the X, and the compass rose points to the real north. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "tesoro.rsdash",
+      "size": 1261034,
+      "sha256": "f45c0b74d1c8dfc340c68b75b6fa897bcc744fa0d4e9b0ffd000a0ca454db1d0",
+      "preview": "tesoro-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "art",
+      "added": "2026-12-24"
+    },
+    {
+      "id": "vidriera",
+      "version": 1,
+      "name": {
+        "es": "Vidriera",
+        "en": "Stained Glass",
+        "ca": "Vitrall"
+      },
+      "description": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El rosetón de una catedral gótica: las revoluciones iluminan los cristales uno a uno y en la zona roja entran rayos de luz de colores. De día y de noche.",
+        "en": "Needs RideScreen AA 3.1 or, on iPhone, version 1.5. The rose window of a Gothic cathedral: the revs light it up pane by pane, and at the redline shafts of coloured light pour in. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "vidriera.rsdash",
+      "size": 4160012,
+      "sha256": "837f1845954cac8a60de24b4f10b2a1f537404d6a1de55d25d69c0da8e5a1ef8",
+      "preview": "vidriera-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "art",
+      "added": "2026-12-24"
+    },
+    {
       "id": "pasaporte",
       "version": 2,
       "name": {
@@ -3176,6 +3276,81 @@
       ],
       "group": "objects",
       "added": "2026-12-17"
+    },
+    {
+      "id": "laboratorio",
+      "version": 1,
+      "name": {
+        "es": "Laboratorio",
+        "en": "Laboratory",
+        "ca": "Laboratori"
+      },
+      "description": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un laboratorio de química: las revoluciones llenan el vaso detrás de la velocidad, el termómetro marca de verdad y en la zona roja la mezcla se desborda. De día y de noche.",
+        "en": "Needs RideScreen AA 3.1 or, on iPhone, version 1.5. A chemistry lab: the revs fill the beaker behind the speed, the thermometer is a real gauge and at the redline the mix boils over. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "laboratorio.rsdash",
+      "size": 964523,
+      "sha256": "88b5993ea5eb59d551a9c1fd26442a60173eaa1bbba45197043b99c554b2aec2",
+      "preview": "laboratorio-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "objects",
+      "added": "2026-12-24"
+    },
+    {
+      "id": "astrolabio",
+      "version": 1,
+      "name": {
+        "es": "Reloj astronómico",
+        "en": "Astronomical Clock",
+        "ca": "Rellotge astronòmic"
+      },
+      "description": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un reloj astronómico: el sol da una vuelta al día sobre un cielo que cambia con la hora, las revoluciones encienden el zodiaco y en la zona roja cruza un cometa. De día y de noche.",
+        "en": "Needs RideScreen AA 3.1 or, on iPhone, version 1.5. An astronomical clock: the sun goes round once a day over a sky that changes with the hour, the revs light the zodiac and at the redline a comet crosses. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "astrolabio.rsdash",
+      "size": 2594349,
+      "sha256": "a67e814ceacbacdf9a7c947777dae2f652124e5396c6a24d802fe4a86404cd9f",
+      "preview": "astrolabio-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "objects",
+      "added": "2026-12-24"
+    },
+    {
+      "id": "ultima-llamada",
+      "version": 1,
+      "name": {
+        "es": "Última llamada",
+        "en": "Last Call",
+        "ca": "Última crida"
+      },
+      "description": {
+        "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El panel de salidas de un aeropuerto, con sus letras de láminas: el destino cambia según suben las revoluciones, y el último vuelo sale cancelado. De día y de noche.",
+        "en": "Needs RideScreen AA 3.1 or, on iPhone, version 1.5. An airport split-flap departures board: the destination changes as the revs climb, and the last flight is cancelled. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "ultima-llamada.rsdash",
+      "size": 2339883,
+      "sha256": "8a96727e0849f6cae0cae6c90e74f1d593b00f0e399237c1f7ae8b3bbb93ecfd",
+      "preview": "ultima-llamada-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "objects",
+      "added": "2026-12-24"
     },
     {
       "id": "corona",

@@ -75,5 +75,12 @@
  "kuala-lumpur": ["#A6D8E2", "#0E3138", "#0B3336", "#FFD98A"],
  "cien-velas": ["#FFDCD0", "#5A1F3C", "#3A1533", "#FFB45A"],
  "ano-nuevo": ["#F3E8CF", "#143C36", "#1D1228", "#F0CC6A"],
- "noche-de-reyes": ["#8FD0E0", "#4A1F52", "#17205C", "#FFD98A"]
+ "noche-de-reyes": ["#8FD0E0", "#4A1F52", "#17205C", "#FFD98A"],
+ "abanico": ["#F3EBDD", "#5A1210", "#4A0A1C", "#FFE9C4"],
+ "tesoro": ["#E3C48E", "#3A2110", "#3A2210", "#FFD58A"],
+ "pinball": ["#FFB35C", "#3A1238", "#2A0F5C", "#5FE8FF"],
+ "laboratorio": ["#E6F1F7", "#12303F", "#0B2A22", "#8CF06A"],
+ "astrolabio": ["#EFE6D2", "#1E2A5A", "#10246E", "#F2D27A"],
+ "vidriera": ["#D9CCB2", "#2A2116", "#1A1822", "#F2B01E"],
+ "ultima-llamada": ["#FFD21F", "#17181C", "#1B1E22", "#FFD21F"]
 }

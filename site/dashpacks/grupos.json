@@ -163,7 +163,8 @@
         "nixie",
         "vhs",
         "holo",
-        "termo"
+        "termo",
+        "pinball"
       ]
     },
     {
@@ -237,7 +238,10 @@
         "vanguardia",
         "rejilla",
         "estarcido",
-        "moire"
+        "moire",
+        "abanico",
+        "tesoro",
+        "vidriera"
       ]
     },
     {
@@ -283,7 +287,10 @@
         "punto-cruz",
         "dorsal",
         "senal",
-        "asfalto"
+        "asfalto",
+        "laboratorio",
+        "astrolabio",
+        "ultima-llamada"
       ]
     },
     {

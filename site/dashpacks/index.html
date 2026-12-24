@@ -58,8 +58,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <h1><span>Cambia la cara</span> <span>de tu cuadro.</span></h1>
     <div class="mesa">
       <div>
-        <p class="lede">101 diseños para importar en las dos apps. Toca cualquiera para verlo en grande, de noche y de día.</p>
-        <div class="cta"><a class="btn" href="#grid">Ver los 101</a><a class="btn borde" href="../editor/">Crear el mío</a></div>
+        <p class="lede">108 diseños para importar en las dos apps. Toca cualquiera para verlo en grande, de noche y de día.</p>
+        <div class="cta"><a class="btn" href="#grid">Ver los 108</a><a class="btn borde" href="../editor/">Crear el mío</a></div>
       </div>
       <div class="cuadro"><div class="bisel" id="bisel"><img src="costa-sunset-mapa-noche-2x.jpg" width="1600" height="832" fetchpriority="high" alt="Costa Sunset · Mapa en el cuadro, mitad de día y mitad de noche"><input type="range" id="corte" min="0" max="100" value="50" aria-label="Repartir entre día y noche"></div></div>
     </div>
@@ -80,7 +80,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <label class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="busca" placeholder="Buscar diseños" aria-label="Buscar diseños" autocomplete="off" enterkeyhint="search"></label>
     <span class="count" id="count" aria-live="polite"></span>
     <div class="modo" id="modo" role="group" aria-label="Ver todos de día o de noche"><button type="button" data-m="dia" aria-pressed="false">Día</button><button type="button" data-m="noche" aria-pressed="true">Noche</button></div>
-    <nav class="temas" id="temas" aria-label="Temas"><a class="chip" href="#grid" data-g="" aria-current="true">Todos</a><button type="button" class="chip" id="mapa" aria-pressed="false">Con mapa</button><a class="chip" href="#gauges" data-g="gauges">Cuadros y relojes <small>17</small></a><a class="chip" href="#cities" data-g="cities">Ciudades <small>14</small></a><a class="chip" href="#cockpits" data-g="cockpits">Cabinas y espacio <small>11</small></a><a class="chip" href="#neon-games" data-g="neon-games">Neón y videojuegos <small>12</small></a><a class="chip" href="#nature" data-g="nature">Naturaleza y animales <small>8</small></a><a class="chip" href="#art" data-g="art">Arte y carteles <small>12</small></a><a class="chip" href="#objects" data-g="objects">Objetos <small>19</small></a><a class="chip" href="#festive" data-g="festive">Fiesta y fantasía <small>8</small></a></nav>
+    <nav class="temas" id="temas" aria-label="Temas"><a class="chip" href="#grid" data-g="" aria-current="true">Todos</a><button type="button" class="chip" id="mapa" aria-pressed="false">Con mapa</button><a class="chip" href="#gauges" data-g="gauges">Cuadros y relojes <small>17</small></a><a class="chip" href="#cities" data-g="cities">Ciudades <small>14</small></a><a class="chip" href="#cockpits" data-g="cockpits">Cabinas y espacio <small>11</small></a><a class="chip" href="#neon-games" data-g="neon-games">Neón y videojuegos <small>13</small></a><a class="chip" href="#nature" data-g="nature">Naturaleza y animales <small>8</small></a><a class="chip" href="#art" data-g="art">Arte y carteles <small>15</small></a><a class="chip" href="#objects" data-g="objects">Objetos <small>22</small></a><a class="chip" href="#festive" data-g="festive">Fiesta y fantasía <small>8</small></a></nav>
   </div>
 
   <main id="grid">
@@ -110,6 +110,55 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </div></section>
 <section class="estante" id="new" aria-labelledby="t-new"><header><h2 id="t-new">Recién llegados</h2><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
 <div class="riel">
+<article class="pack eco" style="--df:#FFD21F;--di:#17181C;--nf:#1B1E22;--ni:#FFD21F">
+<div class="cmp">
+<img class="n" src="ultima-llamada-noche.jpg" alt="Última llamada, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="ultima-llamada-dia.jpg" alt="Última llamada, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#ultima-llamada">Última llamada</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#D9CCB2;--di:#2A2116;--nf:#1A1822;--ni:#F2B01E">
+<div class="cmp">
+<img class="n" src="vidriera-noche.jpg" alt="Vidriera, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="vidriera-dia.jpg" alt="Vidriera, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#vidriera">Vidriera</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#EFE6D2;--di:#1E2A5A;--nf:#10246E;--ni:#F2D27A">
+<div class="cmp">
+<img class="n" src="astrolabio-noche.jpg" alt="Reloj astronómico, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="astrolabio-dia.jpg" alt="Reloj astronómico, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#astrolabio">Reloj astronómico</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#E6F1F7;--di:#12303F;--nf:#0B2A22;--ni:#8CF06A">
+<div class="cmp">
+<img class="n" src="laboratorio-noche.jpg" alt="Laboratorio, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="laboratorio-dia.jpg" alt="Laboratorio, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#laboratorio">Laboratorio</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#FFB35C;--di:#3A1238;--nf:#2A0F5C;--ni:#5FE8FF">
+<div class="cmp">
+<img class="n" src="pinball-noche.jpg" alt="Pinball, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="pinball-dia.jpg" alt="Pinball, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#pinball">Pinball</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#E3C48E;--di:#3A2110;--nf:#3A2210;--ni:#FFD58A">
+<div class="cmp">
+<img class="n" src="tesoro-noche.jpg" alt="Mapa del tesoro, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="tesoro-dia.jpg" alt="Mapa del tesoro, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#tesoro">Mapa del tesoro</a></h3><small></small></div>
+</article>
+<article class="pack eco" style="--df:#F3EBDD;--di:#5A1210;--nf:#4A0A1C;--ni:#FFE9C4">
+<div class="cmp">
+<img class="n" src="abanico-noche.jpg" alt="Abanico, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="abanico-dia.jpg" alt="Abanico, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#abanico">Abanico</a></h3><small></small></div>
+</article>
 <article class="pack eco" style="--df:#8FD0E0;--di:#4A1F52;--nf:#17205C;--ni:#FFD98A">
 <div class="cmp">
 <img class="n" src="noche-de-reyes-noche.jpg" alt="Noche de Reyes, de noche" width="800" height="416" loading="lazy">
@@ -144,55 +193,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <img class="d" data-src="bangkok-dia.jpg" alt="Bangkok, de día" width="800" height="416">
 </div>
 <div class="nom"><h3><a href="#bangkok">Bangkok</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#9CC8EA;--di:#13294A;--nf:#2A1550;--ni:#FF9ADB">
-<div class="cmp">
-<img class="n" src="shanghai-noche.jpg" alt="Shanghái, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="shanghai-dia.jpg" alt="Shanghái, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#shanghai">Shanghái</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#BBD8F0;--di:#13305C;--nf:#122458;--ni:#BFE4FF">
-<div class="cmp">
-<img class="n" src="moscu-noche.jpg" alt="Moscú, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="moscu-dia.jpg" alt="Moscú, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#moscu">Moscú</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#9FC4EE;--di:#12264E;--nf:#20265E;--ni:#FFCB9A">
-<div class="cmp">
-<img class="n" src="atenas-noche.jpg" alt="Atenas, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="atenas-dia.jpg" alt="Atenas, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#atenas">Atenas</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#F2BFA0;--di:#3A1A20;--nf:#3C1C54;--ni:#FFC07A">
-<div class="cmp">
-<img class="n" src="lisboa-noche.jpg" alt="Lisboa, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="lisboa-dia.jpg" alt="Lisboa, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#lisboa">Lisboa</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#EBC3A4;--di:#3A1C16;--nf:#3A1A4C;--ni:#FFC27A">
-<div class="cmp">
-<img class="n" src="madrid-noche.jpg" alt="Madrid, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="madrid-dia.jpg" alt="Madrid, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#madrid">Madrid</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#A9D0F0;--di:#141C40;--nf:#2C1048;--ni:#FF9AD8">
-<div class="cmp">
-<img class="n" src="berlin-noche.jpg" alt="Berlín, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="berlin-dia.jpg" alt="Berlín, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#berlin">Berlín</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#A6DCF4;--di:#12284C;--nf:#1E1458;--ni:#FF9AC8">
-<div class="cmp">
-<img class="n" src="tokio-noche.jpg" alt="Tokio, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="tokio-dia.jpg" alt="Tokio, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#tokio">Tokio</a></h3><small></small></div>
 </article>
 </div></section>
 <section class="estante" id="top" aria-labelledby="t-top"><header><h2 id="t-top">Los más descargados</h2><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
@@ -883,7 +883,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="actions"><button class="btn primary send" data-file="constelacion.rsdash" data-name="Constelación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="constelacion.rsdash" download>Descargar <span class="size">0,5 MB</span></a></div>
 </div></article>
 </div></section>
-<section class="estante" id="neon-games" data-g="neon-games" aria-labelledby="t-neon-games"><header><h2 id="t-neon-games">Neón y videojuegos</h2><a class="ver" href="#neon-games">Ver los 12</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
+<section class="estante" id="neon-games" data-g="neon-games" aria-labelledby="t-neon-games"><header><h2 id="t-neon-games">Neón y videojuegos</h2><a class="ver" href="#neon-games">Ver los 13</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
 <div class="riel">
 <article class="pack" data-id="vice-neon" data-map="0" data-k="vice-neon RideScreen Vice Neon" style="--df:#FD9FC9;--di:#2A161F;--nf:#1A1228;--ni:#FDA3D6">
 <div class="cmp">
@@ -1052,6 +1052,20 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Cámara térmica: el calor sube desde abajo con las revoluciones, en paleta de hierro al rojo, con mira en el centro y escala de color. De día, en blanco y negro.</p>
 <div class="actions"><button class="btn primary send" data-file="termo.rsdash" data-name="Termo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="termo.rsdash" download>Descargar <span class="size">0,9 MB</span></a></div>
 </div></article>
+<article class="pack" data-id="pinball" data-map="0" data-k="pinball RideScreen Pinball" style="--df:#FFB35C;--di:#3A1238;--nf:#2A0F5C;--ni:#5FE8FF">
+<div class="cmp">
+<img class="n" src="pinball-noche.jpg" alt="Pinball, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="pinball-dia.jpg" alt="Pinball, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Pinball: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-24">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#pinball">Pinball</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Pinball</h2>
+<p>Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Una máquina de pinball: la velocidad sale en el marcador de puntos, la bola rueda con las revoluciones y va encendiendo las letras de RIDE THE REDLINE. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="pinball.rsdash" data-name="Pinball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="pinball.rsdash" download>Descargar <span class="size">2,4 MB</span></a></div>
+</div></article>
 </div></section>
 <section class="estante" id="nature" data-g="nature" aria-labelledby="t-nature"><header><h2 id="t-nature">Naturaleza y animales</h2><a class="ver" href="#nature">Ver los 8</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
 <div class="riel">
@@ -1160,7 +1174,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="actions"><button class="btn primary send" data-file="magma.rsdash" data-name="Magma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="magma.rsdash" download>Descargar <span class="size">2,4 MB</span></a></div>
 </div></article>
 </div></section>
-<section class="estante" id="art" data-g="art" aria-labelledby="t-art"><header><h2 id="t-art">Arte y carteles</h2><a class="ver" href="#art">Ver los 12</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
+<section class="estante" id="art" data-g="art" aria-labelledby="t-art"><header><h2 id="t-art">Arte y carteles</h2><a class="ver" href="#art">Ver los 15</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
 <div class="riel">
 <article class="pack" data-id="ola" data-map="0" data-k="ola RideScreen La gran ola La gran onada The Great Wave" style="--df:#E9DDB9;--di:#17325C;--nf:#0C2A5E;--ni:#FF8A72">
 <div class="cmp">
@@ -1318,8 +1332,50 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <p>Dos tramas impresas, una quieta y otra que gira con las revoluciones: el dibujo que se mueve no existe, lo crea la interferencia entre las dos. De día y de noche.</p>
 <div class="actions"><button class="btn primary send" data-file="moire.rsdash" data-name="Moaré"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="moire.rsdash" download>Descargar <span class="size">3,5 MB</span></a></div>
 </div></article>
+<article class="pack" data-id="abanico" data-map="0" data-k="abanico RideScreen Abanico Spanish Fan Ventall" style="--df:#F3EBDD;--di:#5A1210;--nf:#4A0A1C;--ni:#FFE9C4">
+<div class="cmp">
+<img class="n" src="abanico-noche.jpg" alt="Abanico, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="abanico-dia.jpg" alt="Abanico, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Abanico: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-24">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#abanico">Abanico</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Abanico</h2>
+<p>Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un abanico flamenco: las revoluciones lo abren varilla a varilla hasta enseñar toda la pintura, y la velocidad va en el país lacado. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="abanico.rsdash" data-name="Abanico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="abanico.rsdash" download>Descargar <span class="size">3,2 MB</span></a></div>
+</div></article>
+<article class="pack" data-id="tesoro" data-map="0" data-k="tesoro RideScreen Mapa del tesoro Mapa del tresor Treasure Map" style="--df:#E3C48E;--di:#3A2110;--nf:#3A2210;--ni:#FFD58A">
+<div class="cmp">
+<img class="n" src="tesoro-noche.jpg" alt="Mapa del tesoro, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="tesoro-dia.jpg" alt="Mapa del tesoro, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Mapa del tesoro: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-24">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#tesoro">Mapa del tesoro</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Mapa del tesoro</h2>
+<p>Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un mapa del tesoro: las revoluciones recorren el camino de puntos por la isla hasta la X, y la rosa de los vientos señala el norte de verdad. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="tesoro.rsdash" data-name="Mapa del tesoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="tesoro.rsdash" download>Descargar <span class="size">1,3 MB</span></a></div>
+</div></article>
+<article class="pack" data-id="vidriera" data-map="0" data-k="vidriera RideScreen Stained Glass Vidriera Vitrall" style="--df:#D9CCB2;--di:#2A2116;--nf:#1A1822;--ni:#F2B01E">
+<div class="cmp">
+<img class="n" src="vidriera-noche.jpg" alt="Vidriera, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="vidriera-dia.jpg" alt="Vidriera, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Vidriera: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-24">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#vidriera">Vidriera</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Vidriera</h2>
+<p>Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El rosetón de una catedral gótica: las revoluciones iluminan los cristales uno a uno y en la zona roja entran rayos de luz de colores. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="vidriera.rsdash" data-name="Vidriera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="vidriera.rsdash" download>Descargar <span class="size">4,2 MB</span></a></div>
+</div></article>
 </div></section>
-<section class="estante" id="objects" data-g="objects" aria-labelledby="t-objects"><header><h2 id="t-objects">Objetos</h2><a class="ver" href="#objects">Ver los 19</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
+<section class="estante" id="objects" data-g="objects" aria-labelledby="t-objects"><header><h2 id="t-objects">Objetos</h2><a class="ver" href="#objects">Ver los 22</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
 <div class="riel">
 <article class="pack" data-id="pasaporte" data-map="0" data-k="pasaporte RideScreen Pasaporte Passaport Passport" style="--df:#EADFC8;--di:#2A2318;--nf:#140F2E;--ni:#7DF0C8">
 <div class="cmp">
@@ -1567,6 +1623,48 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <h2>Asfalto</h2>
 <p>La calzada vista desde arriba: la velocidad pintada en el carril como una marca vial y las revoluciones pintan de amarillo la línea central. De noche, asfalto mojado.</p>
 <div class="actions"><button class="btn primary send" data-file="asfalto.rsdash" data-name="Asfalto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="asfalto.rsdash" download>Descargar <span class="size">5,7 MB</span></a></div>
+</div></article>
+<article class="pack" data-id="laboratorio" data-map="0" data-k="laboratorio RideScreen Laboratori Laboratorio Laboratory" style="--df:#E6F1F7;--di:#12303F;--nf:#0B2A22;--ni:#8CF06A">
+<div class="cmp">
+<img class="n" src="laboratorio-noche.jpg" alt="Laboratorio, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="laboratorio-dia.jpg" alt="Laboratorio, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Laboratorio: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-24">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#laboratorio">Laboratorio</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Laboratorio</h2>
+<p>Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un laboratorio de química: las revoluciones llenan el vaso detrás de la velocidad, el termómetro marca de verdad y en la zona roja la mezcla se desborda. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="laboratorio.rsdash" data-name="Laboratorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="laboratorio.rsdash" download>Descargar <span class="size">1,0 MB</span></a></div>
+</div></article>
+<article class="pack" data-id="astrolabio" data-map="0" data-k="astrolabio RideScreen Astronomical Clock Rellotge astronòmic Reloj astronómico" style="--df:#EFE6D2;--di:#1E2A5A;--nf:#10246E;--ni:#F2D27A">
+<div class="cmp">
+<img class="n" src="astrolabio-noche.jpg" alt="Reloj astronómico, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="astrolabio-dia.jpg" alt="Reloj astronómico, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Reloj astronómico: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-24">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#astrolabio">Reloj astronómico</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Reloj astronómico</h2>
+<p>Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Un reloj astronómico: el sol da una vuelta al día sobre un cielo que cambia con la hora, las revoluciones encienden el zodiaco y en la zona roja cruza un cometa. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="astrolabio.rsdash" data-name="Reloj astronómico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="astrolabio.rsdash" download>Descargar <span class="size">2,6 MB</span></a></div>
+</div></article>
+<article class="pack" data-id="ultima-llamada" data-map="0" data-k="ultima-llamada RideScreen Last Call Última crida Última llamada" style="--df:#FFD21F;--di:#17181C;--nf:#1B1E22;--ni:#FFD21F">
+<div class="cmp">
+<img class="n" src="ultima-llamada-noche.jpg" alt="Última llamada, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="ultima-llamada-dia.jpg" alt="Última llamada, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Última llamada: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-24">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#ultima-llamada">Última llamada</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Última llamada</h2>
+<p>Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El panel de salidas de un aeropuerto, con sus letras de láminas: el destino cambia según suben las revoluciones, y el último vuelo sale cancelado. De día y de noche.</p>
+<div class="actions"><button class="btn primary send" data-file="ultima-llamada.rsdash" data-name="Última llamada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="ultima-llamada.rsdash" download>Descargar <span class="size">2,3 MB</span></a></div>
 </div></article>
 </div></section>
 <section class="estante" id="festive" data-g="festive" aria-labelledby="t-festive"><header><h2 id="t-festive">Fiesta y fantasía</h2><a class="ver" href="#festive">Ver los 8</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
