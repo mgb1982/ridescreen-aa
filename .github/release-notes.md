@@ -27,7 +27,7 @@ Basada en [OpenCfMoto](https://github.com/zanderp/open-cfmoto) de Alexandru (zan
 - Cambiar de ruta con el mapa ya en el cuadro no debería cortar la imagen. **(en pruebas)**
 
 **🕒 Reloj de la moto en Voge**
-- En las Voge de pantalla vertical (cuadro 37504), la app ya no debería poner la hora a cero al conectar. Gracias a hawak y a migueloporto por encontrar la causa, y a Marco por probarlo.
+- En las Voge de pantalla vertical (cuadro 37504), la app ya no debería poner la hora a cero al conectar. Gracias a hawak y a migueloporto por encontrar la causa, y a los testers que lo han probado.
 
 **⌚ Reloj Wear OS**
 - App renovada: tu **grupo** con mensajes rápidos, **radares y límite** en la muñeca, marcar un punto y **resumen del viaje**. Actualízala desde Ajustes → Ayuda → Actualizar la app del reloj.
@@ -36,7 +36,7 @@ Basada en [OpenCfMoto](https://github.com/zanderp/open-cfmoto) de Alexandru (zan
 - **Modo espejo**: corregidos los fallos que dejaban el cuadro sin imagen. **(en pruebas)**
 - El adaptador **OBD** se vuelve a encontrar solo cuando Android borra su emparejamiento.
 - Android Auto ya no se reinicia por error cuando la pantalla lleva un rato quieta.
-- Más de cien arreglos en viajes, copias de seguridad, llave, mapas, salidas en grupo y registros.
+- Decenas de arreglos en viajes, copias de seguridad, llave, mapas, salidas en grupo y registros.
 
 **🌍 Idiomas**: la app, el reloj y el editor, también en **ucraniano** y **chino simplificado**: ya son 20 idiomas. En China continental puedes usar el mapa de Tianditu con tu propia clave. **(sin probar allí)**
 
