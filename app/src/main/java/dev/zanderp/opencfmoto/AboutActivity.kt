@@ -44,6 +44,8 @@ class AboutActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btn_about_github).setOnClickListener {
             openUrl(URL_GITHUB)
         }
+        // Google Play asks for the policy inside the app too.
+        findViewById<MaterialButton>(R.id.btn_about_privacy).setOnClickListener { openUrl(URL_PRIVACY) }
         findViewById<MaterialButton>(R.id.btn_about_discord).setOnClickListener {
             openUrl(URL_ISSUES)
         }
@@ -71,6 +73,7 @@ class AboutActivity : AppCompatActivity() {
         // RideScreen AA (this fork) and the original OpenCfMoto it's based on.
         private const val URL_GITHUB = "https://github.com/mgb1982/ridescreen-aa"
         private const val URL_ISSUES = "https://github.com/mgb1982/ridescreen-aa/issues"
+        private const val URL_PRIVACY = "https://ridescreen.app/privacidad/android/"
         private const val URL_UPSTREAM = "https://github.com/zanderp/open-cfmoto"
         private const val URL_DISCORD = "https://discord.gg/KNTjJhmFZ6"
         private const val URL_NOTICE =

@@ -15,4 +15,5 @@
     <string name="rs_thanks_discord">OpenCfMoto 的 Discord</string>
     <string name="rs_bikes_tested_title">已用 RideScreen AA 测试过的车型</string>
     <string name="rs_bikes_tested">Zontes 125X（ZT125T-X）· 125V · 150X · 150V：全部功能正常，包括仪表时钟始终准确、Wear OS 应用和行程附加功能。仪表相同，只是外壳不同。\nZontes 368 G / 368 K / 368 E：已确认可用；从第一次连接起画面就能适配大屏。\n测试中：Zontes 125M（通过手机热点连接）和 Zontes 350D（Wi‑Fi Direct QR 码）。如果你有这两款车，你的日志能帮上忙。\nGPX DZ2（用户反馈可用）</string>
+    <string name="rs_about_privacy">隐私政策</string>
 </resources>
