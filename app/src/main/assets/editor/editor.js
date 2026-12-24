@@ -374,8 +374,9 @@ async function pictureFromFile(file, background) {
 }
 
 let pendingImage = null;
-$('#file-image').addEventListener('change', async (e) => {
-  const f = e.target.files[0]; e.target.value = '';
+$('#file-image').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; usePicked(f); });
+/** [f]: what was picked, a File or a Blob; it goes where it was asked for. */
+async function usePicked(f) {
   if (!pendingImage) { notePicture('not_expected'); if (f) pictureFailed(); return; }
   const job = pendingImage; pendingImage = null;
   if (!f || !f.size) { notePicture('empty', f ? f.type : 'no file'); pictureFailed(); return; }
@@ -383,10 +384,25 @@ $('#file-image').addEventListener('change', async (e) => {
   busy(true);
   try { await job(f); notePicture('placed'); } catch (err) { notePicture('failed', err && err.name); pictureFailed(); console.error(err); }
   busy(false);
-});
+}
 // Closed without a picture: the rider left, or the phone could not hand it over (it does not say which).
 $('#file-image').addEventListener('cancel', () => { pendingImage = null; notePicture('none'); });
-function pickImage(job) { pendingImage = job; notePicture('asked'); $('#file-image').click(); }
+/** The app shows its own list when it can (a list of the page's closes if the phone takes the page off the screen for a moment). */
+async function pickImage(job) {
+  pendingImage = job; notePicture('asked');
+  if (!APP || !APP.pickPicture) { $('#file-image').click(); return; }
+  let res, picked;
+  busy(true);
+  try {
+    res = JSON.parse(await APP.pickPicture(DP.MAX_SIDE)) || { error: 'no answer' };
+    if (res.ok) picked = new Blob([unb64(res.data)], { type: res.type });
+  } catch (e) { res = { error: e && e.name }; }
+  busy(false);
+  if (picked) { await usePicked(picked); return; }
+  pendingImage = null;
+  if (res.none) { notePicture('none'); return; }
+  notePicture('failed', res.error); pictureFailed();
+}
 /** Stays until it is read: a passing note at the bottom was easy to miss. */
 function pictureFailed() { dialog(el('p', { text: T('err_image') }), [['OK', null, 'primary']]); }
 
