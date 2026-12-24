@@ -2,6 +2,17 @@
 
 Changes for the RideScreen AA fork. Version 2.4 is currently a preview line, not a stable release.
 
+## 3.1
+
+- **Home and Routes:** simpler Home (big dash card, quick row, keyless controls in a sheet, swipe the preview to change the design); a Routes tab with place search, Home and Work, and the weather along the route; "twisty route" preference; mountain-pass passport.
+- **Portrait dashes:** built-in designs, own map, group screen and notices use the full height. Not tried on every dash.
+- **Designs:** gallery inside the app by theme and with search; 26 new fonts; designs with the group list; editor in Ukrainian and Chinese.
+- **Dash:** lean angle; battery voltage from the keyless box when the OBD gives none; crash countdown on the dash, cancelled by pressing the same bike button 3 times in a row; a new route on the map keeps the link.
+- **Voge (37504) clock:** nothing of ours is started on CAR_CTRL before the dash asks for the time, and Zontes session messages are left out. Found by hawak and migueloporto.
+- **Wear OS:** new Compose interface; group with quick messages, cameras and limit, marked spots, trip summary.
+- **Fixes:** mirror mode, OBD adapter found again after Android erases its pairing, needless decoder restarts after a still screen, falls, backup, reconnection, live sharing on Android 10 and 11, crash 4af33a73.
+- **Languages:** Ukrainian and Simplified Chinese (20 in all); optional Tianditu map in mainland China with the rider's own key, not tried there.
+
 ## 3.0
 
 - **Group rides (in testing):** create a group or join one with a code (`XXXX-XXXX`, typed, pasted, or scanned from a QR; a whole pasted invitation gives its code). See the riders on a map and in a list (state, speed, distance, ahead or behind, "no signal"), leave, and end it for everybody if you created it. Free, no accounts. Nothing is sent until you accept the consent text. Each rider picks a nickname and, optionally, a photo (none by default); colours are the same on every phone. Android and iPhone riders share the same group. Tested with simulated riders and two phones, not yet with several bikes on the road.

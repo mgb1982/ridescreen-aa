@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_31">Novinky ve verzi 3.1</string>
+    <string name="whats_new_body_31">🏠 Jednodušší úvodní obrazovka: dashboard ve velkém, rychlá tlačítka pro klíč, parkování, skupinu a nahrávání a záložka Trasy s vyhledáváním a počasím na cestě.\n\n📱 Svislé dashboardy: návrhy, mapa i upozornění se přizpůsobí celé výšce.\n\n🎨 Galerie návrhů přímo v aplikaci, podle témat a s vyhledáváním, a 26 nových písem.\n\n🏍️ Na dashboardu: úhel náklonu, napětí baterie bez adaptéru OBD, pokud má tvoje motorka kompatibilní klíč Bluetooth, a upozornění na pád, které můžeš zrušit trojím stisknutím stejného tlačítka na motorce po sobě.\n\n🛣️ Zatáčkovitější trasy a pas horských průsmyků.\n\n⌚ Obnovená aplikace pro Wear OS: tvoje skupina s rychlými zprávami, radary, limit a shrnutí jízdy.\n\n🕒 Voge se svislým displejem: opraveno nulování času při připojení.\n\n🔌 Mnoho oprav v připojení, zrcadlení a navigaci. Aplikace je teď i v ukrajinštině a zjednodušené čínštině.\n\nSkupinové jízdy jsou stále ve zkoušce. Když něco nefunguje, napiš nám.</string>
+</resources>

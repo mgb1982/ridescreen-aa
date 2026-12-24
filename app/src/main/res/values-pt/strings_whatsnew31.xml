@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_31">Novidades da v3.1</string>
+    <string name="whats_new_body_31">🏠 Início mais simples: o painel em grande, acessos rápidos a chave, estacionar, grupo e gravar, e um separador Rotas com pesquisa e o tempo ao longo do caminho.\n\n📱 Painéis verticais: os designs, o mapa e os avisos adaptam-se a toda a altura.\n\n🎨 Galeria de designs dentro da app, por temas e com pesquisa, e 26 tipos de letra novos.\n\n🏍️ No painel: ângulo de inclinação, tensão da bateria sem adaptador OBD se a tua mota tiver chave Bluetooth compatível, e aviso de queda que podes cancelar premindo 3 vezes seguidas o mesmo botão da mota.\n\n🛣️ Rotas com mais curvas e passaporte de passos de montanha.\n\n⌚ Relógio Wear OS renovado: o teu grupo com mensagens rápidas, radares, limite e resumo da viagem.\n\n🕒 Voge com ecrã vertical: corrigida a hora que ia a zero ao ligar.\n\n🔌 Ligação, modo espelho e navegação com muitas correções. A app também em ucraniano e em chinês simplificado.\n\nAs saídas em grupo continuam em testes. Se algo falhar, conta-nos.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_31">Noutăți în v3.1</string>
+    <string name="whats_new_body_31">🏠 Ecran de start mai simplu: bordul în format mare, acces rapid la cheie, parcare, grup și înregistrare, și o filă Trasee cu căutare și vremea de pe traseu.\n\n📱 Borduri verticale: designurile, harta și avertizările se adaptează la toată înălțimea.\n\n🎨 Galerie de designuri în aplicație, pe teme și cu căutare, și 26 de fonturi noi.\n\n🏍️ Pe bord: unghi de înclinare, tensiunea bateriei fără adaptor OBD dacă motocicleta ta are cheie Bluetooth compatibilă, și avertizare de cădere pe care o poți anula apăsând de 3 ori la rând același buton al motocicletei.\n\n🛣️ Trasee cu mai multe curbe și pașaport al pasurilor de munte.\n\n⌚ Ceas Wear OS reînnoit: grupul tău cu mesaje rapide, radare, limita de viteză și rezumatul călătoriei.\n\n🕒 Voge cu ecran vertical: corectată ora care se reseta la zero la conectare.\n\n🔌 Conexiune, mod oglindă și navigare cu multe corecturi. Aplicația și în ucraineană și chineză simplificată.\n\nIeșirile în grup sunt încă în testare. Dacă ceva nu merge, spune-ne.</string>
+</resources>

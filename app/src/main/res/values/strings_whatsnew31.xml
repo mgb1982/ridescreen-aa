@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_31">What\'s new in v3.1</string>
+    <string name="whats_new_body_31">🏠 A simpler Home: a big dash card, quick buttons for key, parking, group and recording, and a Routes tab with search and the weather along the way.\n\n📱 Portrait dashes: designs, map and notices use the full height.\n\n🎨 Design gallery inside the app, by theme and with search, and 26 new fonts.\n\n🏍️ On the dash: lean angle, battery voltage without an OBD adapter if your bike has a compatible Bluetooth key, and a crash notice you can cancel by pressing the same button on the bike 3 times in a row.\n\n🛣️ Twistier routes and a mountain-pass passport.\n\n⌚ Renewed Wear OS app: your group with quick messages, speed cameras, speed limit and trip summary.\n\n🕒 Voge with a portrait screen: fixed the clock that went to zero when connecting.\n\n🔌 Many fixes in connection, mirror mode and navigation. The app also speaks Ukrainian and Simplified Chinese.\n\nGroup rides are still being tested. If something fails, tell us.</string>
+</resources>

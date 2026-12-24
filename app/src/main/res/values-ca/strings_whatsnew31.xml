@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_31">Novetats de la v3.1</string>
+    <string name="whats_new_body_31">🏠 Inici més senzill: el quadre en gran, accessos ràpids a clau, aparcar, grup i gravar, i una pestanya de Rutes amb cercador i el temps del camí.\n\n📱 Quadres verticals: els dissenys, el mapa i els avisos s\'adapten a tota l\'alçada.\n\n🎨 Galeria de dissenys dins de l\'app, per temes i amb cercador, i 26 tipus de lletra nous.\n\n🏍️ Al quadre: angle d\'inclinació, voltatge de la bateria sense adaptador OBD si la teva moto té clau Bluetooth compatible, i avís de caiguda que pots cancel·lar prement 3 vegades seguides el mateix botó de la moto.\n\n🛣️ Rutes amb més corbes i passaport de passos de muntanya.\n\n⌚ Rellotge Wear OS renovat: el teu grup amb missatges ràpids, radars, límit i resum del viatge.\n\n🕒 Voge de pantalla vertical: corregida l\'hora que es posava a zero en connectar.\n\n🔌 Connexió, mode mirall i navegació amb molts arranjaments. L\'app, també en ucraïnès i en xinès simplificat.\n\nLes sortides en grup continuen en proves. Si alguna cosa falla, explica\'ns-ho.</string>
+</resources>

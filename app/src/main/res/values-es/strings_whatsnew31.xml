@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title_31">Novedades de la v3.1</string>
+    <string name="whats_new_body_31">🏠 Inicio más sencillo: el cuadro en grande, accesos rápidos a llave, aparcar, grupo y grabar, y una pestaña de Rutas con buscador y el tiempo del camino.\n\n📱 Cuadros verticales: los diseños, el mapa y los avisos se adaptan a toda la altura.\n\n🎨 Galería de diseños dentro de la app, por temas y con buscador, y 26 tipos de letra nuevos.\n\n🏍️ En el cuadro: ángulo de inclinación, voltaje de la batería sin adaptador OBD si tu moto tiene llave Bluetooth compatible, y aviso de caída que puedes cancelar pulsando 3 veces seguidas el mismo botón de la moto.\n\n🛣️ Rutas con más curvas y pasaporte de puertos de montaña.\n\n⌚ Reloj Wear OS renovado: tu grupo con mensajes rápidos, radares, límite y resumen del viaje.\n\n🕒 Voge de pantalla vertical: corregida la hora que se ponía a cero al conectar.\n\n🔌 Conexión, modo espejo y navegación con muchos arreglos. La app, también en ucraniano y en chino simplificado.\n\nLas salidas en grupo siguen en pruebas. Si algo falla, cuéntanoslo.</string>
+</resources>

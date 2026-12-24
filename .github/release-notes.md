@@ -6,6 +6,42 @@ Basada en [OpenCfMoto](https://github.com/zanderp/open-cfmoto) de Alexandru (zan
 >
 > 📱 [Guía del móvil](https://ridescreen.app/guia/) · ⌚ [Guía del reloj](https://ridescreen.app/reloj/)
 
+### Novedades de la v3.1
+
+**🏠 Inicio y Rutas**
+- **Inicio más sencillo**: el cuadro en grande, accesos rápidos (llave, aparcar, grupo y grabar) y los controles de la llave en su propia ventana. Deslizando la vista previa cambias de diseño.
+- Pestaña **Rutas** nueva: escribe el destino y toca un sitio de la lista, guarda Casa y Trabajo y mira **el tiempo que hará por el camino**.
+- Preferencia de **rutas con más curvas** y **pasaporte de puertos**: cada puerto de montaña que coronas queda sellado, también los de tus viajes anteriores.
+
+**📱 Cuadros verticales**
+- Los diseños de serie, el mapa, la pantalla de grupo y los avisos usan toda la altura de los cuadros verticales. **(en pruebas)**
+
+**🎨 Diseños**
+- **Galería dentro de la app**: los diseños de ridescreen.app ordenados por temas, con buscador, y se instalan con un toque.
+- **26 tipos de letra nuevos** para los .rsdash, y diseños con la lista del grupo.
+
+**🏍️ En el cuadro**
+- **Ángulo de inclinación** como dato del dashboard, con tus máximos del viaje.
+- **Voltaje de la batería sin adaptador OBD**, si la moto tiene llave Bluetooth compatible.
+- **Detector de caídas** (experimental): la cuenta atrás sale también en el cuadro y se cancela pulsando 3 veces seguidas el mismo botón de la moto, además de en el móvil y el reloj. Después del SMS, llama al primer contacto.
+- Cambiar de ruta con el mapa ya en el cuadro no debería cortar la imagen. **(en pruebas)**
+
+**🕒 Reloj de la moto en Voge**
+- En las Voge de pantalla vertical (cuadro 37504), la app ya no debería poner la hora a cero al conectar. Gracias a hawak y a migueloporto por encontrar la causa, y a Marco por probarlo.
+
+**⌚ Reloj Wear OS**
+- App renovada: tu **grupo** con mensajes rápidos, **radares y límite** en la muñeca, marcar un punto y **resumen del viaje**. Actualízala desde Ajustes → Ayuda → Actualizar la app del reloj.
+
+**🩹 Conexión y arreglos**
+- **Modo espejo**: corregidos los fallos que dejaban el cuadro sin imagen. **(en pruebas)**
+- El adaptador **OBD** se vuelve a encontrar solo cuando Android borra su emparejamiento.
+- Android Auto ya no se reinicia por error cuando la pantalla lleva un rato quieta.
+- Más de cien arreglos en viajes, copias de seguridad, llave, mapas, salidas en grupo y registros.
+
+**🌍 Idiomas**: la app, el reloj y el editor, también en **ucraniano** y **chino simplificado**: ya son 20 idiomas. En China continental puedes usar el mapa de Tianditu con tu propia clave. **(sin probar allí)**
+
+**Las salidas en grupo siguen en pruebas.** Si algo falla, cuéntanoslo: Ajustes → Ayuda → Compartir registros.
+
 ### Novedades de la v3.0
 
 **👥 Salidas en grupo (en pruebas)**
@@ -125,13 +161,13 @@ Basada en [OpenCfMoto](https://github.com/zanderp/open-cfmoto) de Alexandru (zan
 **Y todo lo de la v2.4**: la llave en el móvil, el lector OBD, el dashboard en el cuadro, los vídeos con datos del OBD, la copia de seguridad completa y mucho más.
 
 ### Instalación en el móvil
-1. Descarga **`RideScreen-AA-v2.5.apk`** (abajo, en *Assets*).
-2. Si vienes de la **v2.4.1** o de cualquier versión anterior (v1, v1.1, v2, v2.2, v2.3, v2.4, zontes-1/2), se instala **encima** sin perder nada. Si tienes la OpenCfMoto **oficial**, desinstálala primero: están firmadas con claves distintas.
+1. Descarga **`RideScreen-AA-v3.1.apk`** (abajo, en *Assets*).
+2. Si vienes de la **v3.0** o de cualquier versión anterior, se instala **encima** sin perder nada. Si tienes la OpenCfMoto **oficial**, desinstálala primero: están firmadas con claves distintas.
 3. Si sale el aviso de **Play Protect** ("app no segura" o "bloqueada"), es porque Google aún no conoce la app: **Más detalles → Instalar de todas formas**.
 4. Las próximas versiones te las ofrecerá la propia app.
 
 ### Instalación en el reloj (opcional, Wear OS)
-El reloj se actualiza **desde el móvil**: **Ajustes → Ayuda → ⌚ Actualizar la app del reloj** descarga **`RideScreen-AA-v2.5-WearOS-reloj.apk`** y se la envía por Bluetooth (tarda un par de minutos). Si es tu primera vez, la instalación inicial se hace por depuración inalámbrica: paso a paso en la [guía del reloj](https://ridescreen.app/reloj/). Para el pulso continuo, da el permiso del sensor en el reloj.
+El reloj se actualiza **desde el móvil**: **Ajustes → Ayuda → ⌚ Actualizar la app del reloj** descarga **`RideScreen-AA-v3.1-WearOS-reloj.apk`** y se la envía por Bluetooth (tarda un par de minutos). Si es tu primera vez, la instalación inicial se hace por depuración inalámbrica: paso a paso en la [guía del reloj](https://ridescreen.app/reloj/). Para el pulso continuo, da el permiso del sensor en el reloj.
 
 ### Si algo falla
 Mira la [guía del móvil](https://ridescreen.app/guia/) (tiene los mensajes de error más habituales y qué hacer). Si sigue, en la app **Ajustes → Ayuda → Compartir registros** y pásalo por el grupo contando qué ha pasado y a qué hora. Los registros ocultan números de serie y contraseñas.
