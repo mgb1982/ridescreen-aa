@@ -335,12 +335,33 @@ function uniqueName(base, ext) {
 }
 const canvasBytes = (c, type, q) => new Promise((ok) => c.toBlob(async (b) => ok(new Uint8Array(await b.arrayBuffer())), type, q));
 
+/** A line in the app's report about picking a picture: the step, and its type and size. Never its name or its contents. */
+function notePicture(step, detail = '') {
+  try { if (APP && APP.notePicture) Promise.resolve(APP.notePicture(step, String(detail).slice(0, 120))).catch(() => {}); } catch (e) { /* older app */ }
+}
+/** Longest file handed to the app, which gets it as text; a bigger one is opened here. */
+const MAX_TO_APP = 32 * 1024 * 1024;
+/**
+ * The picked file, opened. The app makes it small first when it can: a camera picture of 48 megapixels takes 190 MB
+ * opened at full size, enough for the phone to close this page. [side]: the longest side needed.
+ */
+async function openPicture(file, side) {
+  if (APP && APP.shrinkPicture && file.size <= MAX_TO_APP) {
+    try {
+      const res = JSON.parse(await APP.shrinkPicture(b64(new Uint8Array(await file.arrayBuffer())), side));
+      if (res.ok) return await createImageBitmap(new Blob([unb64(res.data)], { type: res.type }));
+      notePicture('not_shrunk', res.error);
+    } catch (e) { notePicture('not_shrunk', e && e.name); }
+  }
+  return createImageBitmap(file);
+}
+
 /**
  * A picture the rider picked. Background: kept whole (longest side up to 2048 px, JPEG) and placed to cover the
  * screen, so it can be framed later with a pinch; [rect] is where it starts. Sticker: ≤1024 px PNG.
  */
 async function pictureFromFile(file, background) {
-  const src = await createImageBitmap(file);
+  const src = await openPicture(file, background ? DP.MAX_SIDE : 1024);
   const c = document.createElement('canvas');
   const k = Math.min(1, (background ? DP.MAX_SIDE : 1024) / Math.max(src.width, src.height));
   c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
@@ -355,13 +376,19 @@ async function pictureFromFile(file, background) {
 let pendingImage = null;
 $('#file-image').addEventListener('change', async (e) => {
   const f = e.target.files[0]; e.target.value = '';
-  if (!f || !pendingImage) return;
+  if (!pendingImage) { notePicture('not_expected'); if (f) pictureFailed(); return; }
   const job = pendingImage; pendingImage = null;
+  if (!f || !f.size) { notePicture('empty', f ? f.type : 'no file'); pictureFailed(); return; }
+  notePicture('got', `${f.type || 'no type'}, ${Math.ceil(f.size / 1024)} KB`);
   busy(true);
-  try { await job(f); } catch (err) { toast(T('err_image')); console.error(err); }
+  try { await job(f); notePicture('placed'); } catch (err) { notePicture('failed', err && err.name); pictureFailed(); console.error(err); }
   busy(false);
 });
-function pickImage(job) { pendingImage = job; $('#file-image').click(); }
+// Closed without a picture: the rider left, or the phone could not hand it over (it does not say which).
+$('#file-image').addEventListener('cancel', () => { pendingImage = null; notePicture('none'); });
+function pickImage(job) { pendingImage = job; notePicture('asked'); $('#file-image').click(); }
+/** Stays until it is read: a passing note at the bottom was easy to miss. */
+function pictureFailed() { dialog(el('p', { text: T('err_image') }), [['OK', null, 'primary']]); }
 
 /** A dark gradient so a new design isn't empty. */
 async function defaultBackground() {

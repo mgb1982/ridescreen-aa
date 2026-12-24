@@ -169,6 +169,12 @@ class DashEditorActivity : AppCompatActivity() {
             return if (f.isFile) Base64.encodeToString(f.readBytes(), Base64.NO_WRAP) else ""
         }
 
+        /** A step of picking a picture, for the report: its type and size, never its name or its contents. */
+        @JavascriptInterface
+        fun notePicture(step: String?, detail: String?) {
+            LogBus.log("[editor] picture ${oneLine(step, 20)} ${oneLine(detail, 120)}".trimEnd())
+        }
+
         @JavascriptInterface
         fun setDirty(d: Boolean) { dirty = d }
 
@@ -177,6 +183,9 @@ class DashEditorActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** Text from the page as one short line of the report. */
+        internal fun oneLine(s: String?, max: Int): String = s.orEmpty().take(max).map { if (it.isISOControl()) ' ' else it }.joinToString("")
+
         const val EXTRA_PACK = "pack"
         /** A name that never reaches the network: every request to it is answered by [serve]. */
         private const val HOST = "appassets.androidplatform.net"
