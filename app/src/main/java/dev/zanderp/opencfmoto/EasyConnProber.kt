@@ -390,6 +390,9 @@ class EasyConnProber(
     /** True while the prober is live (started, not stopped). */
     val isRunning: Boolean get() = running
 
+    /** The dash has opened at least one connection since [start]. */
+    val dashSeen: Boolean get() = everConnected
+
     /** True once at least one frame has been delivered to the dash this session. */
     val isStreaming: Boolean
         get() = running && (framesSent > 0 || (yunmo?.framesSent ?: 0) > 0)
@@ -1299,8 +1302,10 @@ class EasyConnProber(
      * CAR_CTRL, which left CAR_DATA silent and produced the "7s after 0x104a0" flap.
      *
      * One sender thread per socket. Writes go through [PxcFrame.write]'s `synchronized(out)`, so
-     * they interleave safely with the read loop's acks. Harmless on bikes that ignore or ack
-     * 0x70000001.
+     * they interleave safely with the read loop's acks.
+     *
+     * Except on the portrait Voge ([PxcHandshake.noPhoneHeartbeat]): it heartbeats CAR_CTRL itself every
+     * second (Wi-Fi capture, 11 Dec 2026) and loses its hour if we start any there, so we only answer.
      */
     private fun startCtrlHeartbeat(sock: Socket, label: String) {
         val t = thread(name = "ec-pxc-hb-$label", isDaemon = true) {
@@ -1309,9 +1314,17 @@ class EasyConnProber(
                 log("[hb] $label: no stream: ${e.message}"); return@thread
             }
             var beats = 0
+            var quiet = false
             while (running && !sock.isClosed) {
                 try { Thread.sleep(PXC_HEARTBEAT_INTERVAL_MS) } catch (_: InterruptedException) { break }
                 if (!running || sock.isClosed) break
+                if (handshake.noPhoneHeartbeat()) {
+                    if (!quiet) {
+                        quiet = true
+                        log("[CLOCK] Voge: no 0x70000000 of ours on PXC $label, answering only (sent so far: $beats)")
+                    }
+                    continue
+                }
                 try {
                     PxcFrame(PxcFrame.CMD_HEARTBEAT, ByteArray(0)).write(out)
                     beats++

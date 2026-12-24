@@ -66,6 +66,28 @@ class ClockLabTest {
     }
 
     @Test
+    fun likeTheOfficialAppOnlyActsOnThePortraitVoge() {
+        val lab = ClockQueryMode.OFFICIAL
+        assertEquals(lab, ClockQueryMode.byId("official"))
+        assertEquals(true, PxcHandshake.officialClockLab(" 37504 ", lab))
+        assertEquals(lab, PxcHandshake.queryModeFor("37504", lab, phoneHotspotDash = false))
+        // With the option off that dash gets the standard time, never the Zontes one nor an empty ack.
+        assertEquals(false, PxcHandshake.officialClockLab("37504", ClockQueryMode.EMPTY))
+        assertEquals(ClockQueryMode.STANDARD, PxcHandshake.queryModeFor("37504", ClockQueryMode.EMPTY, false))
+        assertEquals(true, PxcHandshake.isVoge(" 37504 "))
+        assertEquals(false, PxcHandshake.isVoge("37501"))
+        assertEquals(false, PxcHandshake.isVoge(null))
+        // On other dashes the option is the default answer.
+        for (ch in listOf("37501", "21333", "", null)) {
+            assertEquals(false, PxcHandshake.officialClockLab(ch, lab))
+            assertEquals(ClockQueryMode.EMPTY, PxcHandshake.queryModeFor(ch, lab, false))
+        }
+        assertEquals(ClockQueryMode.ZONTES, PxcHandshake.queryModeFor("21340", lab, false))
+        assertEquals(ClockQueryMode.ZONTES, PxcHandshake.queryModeFor("21340", ClockQueryMode.EMPTY, false))
+        assertEquals(ClockQueryMode.NO_ACK, PxcHandshake.queryModeFor("21340", ClockQueryMode.NO_ACK, false))
+    }
+
+    @Test
     fun mixedKnobsHaveNoPreset() {
         ClockLab.applyFrom(ClockQueryMode.ZONTES, ClockTimeSyncMode.PHONE, true)
         assertNull(ClockLab.matchingPreset())

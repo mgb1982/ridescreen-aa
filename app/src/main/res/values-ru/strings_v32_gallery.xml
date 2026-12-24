@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Галерея дизайнов</string>
+    <string name="gallery_open">Галерея…</string>
+    <string name="gallery_search_hint">Название или автор</string>
+    <string name="gallery_with_map">С картой</string>
+    <string name="gallery_all">Все</string>
+    <string name="gallery_newest">Только что добавлены</string>
+    <string name="gallery_popular">Самые скачиваемые</string>
+    <string name="gallery_others">Другие дизайны</string>
+    <string name="gallery_see_all">Показать все %1$d</string>
+    <string name="gallery_new">Новый</string>
+    <string name="gallery_by">автор: %1$s</string>
+    <string name="gallery_none">По этому запросу дизайнов нет.</string>
+    <string name="gallery_failed">Не удалось загрузить галерею. Проверьте соединение.</string>
+    <string name="gallery_retry">Повторить</string>
+    <string name="gallery_offline">Нет соединения: это последний сохранённый список.</string>
+    <string name="gallery_app_update">Для этой галереи нужна более новая версия приложения.</string>
+    <string name="gallery_install">Установить · %1$s</string>
+    <string name="gallery_update">Обновить · %1$s</string>
+    <string name="gallery_use">Использовать</string>
+    <string name="gallery_in_use">Используется</string>
+    <string name="gallery_installed">Установлен</string>
+    <string name="gallery_downloading">Загрузка… %1$d%%</string>
+    <string name="gallery_versions">Версии</string>
+    <string name="gallery_labels">Надписи</string>
+    <string name="gallery_replace">«%1$s» уже есть в телефоне. Если заменить его дизайном из галереи, ваши изменения в нём пропадут.</string>
+    <string name="gallery_err_network">Не удалось скачать. Проверьте соединение и попробуйте ещё раз.</string>
+    <string name="gallery_err_verify">Скачанный файл не совпадает с файлом из галереи. Он не установлен.</string>
+</resources>

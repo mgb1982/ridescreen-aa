@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Galeria de dissenys</string>
+    <string name="gallery_open">Galeria…</string>
+    <string name="gallery_search_hint">Nom o autor</string>
+    <string name="gallery_with_map">Amb mapa</string>
+    <string name="gallery_all">Tot</string>
+    <string name="gallery_newest">Acabats d’arribar</string>
+    <string name="gallery_popular">Els més descarregats</string>
+    <string name="gallery_others">Més dissenys</string>
+    <string name="gallery_see_all">Mostra’ls tots (%1$d)</string>
+    <string name="gallery_new">Nou</string>
+    <string name="gallery_by">de %1$s</string>
+    <string name="gallery_none">No hi ha cap disseny amb aquesta cerca.</string>
+    <string name="gallery_failed">No s’ha pogut carregar la galeria. Comprova la connexió.</string>
+    <string name="gallery_retry">Torna-ho a provar</string>
+    <string name="gallery_offline">Sense connexió: aquesta és l’última llista desada.</string>
+    <string name="gallery_app_update">Aquesta galeria necessita una versió més nova de l’app.</string>
+    <string name="gallery_install">Instal·la · %1$s</string>
+    <string name="gallery_update">Actualitza · %1$s</string>
+    <string name="gallery_use">Fes servir</string>
+    <string name="gallery_in_use">En ús</string>
+    <string name="gallery_installed">Instal·lat</string>
+    <string name="gallery_downloading">S’està baixant… %1$d %%</string>
+    <string name="gallery_versions">Versions</string>
+    <string name="gallery_labels">Rètols</string>
+    <string name="gallery_replace">«%1$s» ja és al mòbil. Si el canvies pel de la galeria, es perden els canvis que hi hagis fet.</string>
+    <string name="gallery_err_network">No s’ha pogut baixar. Comprova la connexió i torna-ho a provar.</string>
+    <string name="gallery_err_verify">El fitxer baixat no coincideix amb el de la galeria. No s’ha instal·lat.</string>
+</resources>

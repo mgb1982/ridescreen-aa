@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Ontwerpgalerij</string>
+    <string name="gallery_open">Galerij…</string>
+    <string name="gallery_search_hint">Naam of maker</string>
+    <string name="gallery_with_map">Met kaart</string>
+    <string name="gallery_all">Alles</string>
+    <string name="gallery_newest">Net binnen</string>
+    <string name="gallery_popular">Meest gedownload</string>
+    <string name="gallery_others">Meer ontwerpen</string>
+    <string name="gallery_see_all">Alle %1$d bekijken</string>
+    <string name="gallery_new">Nieuw</string>
+    <string name="gallery_by">van %1$s</string>
+    <string name="gallery_none">Geen ontwerp gevonden met deze zoekopdracht.</string>
+    <string name="gallery_failed">De galerij kon niet worden geladen. Controleer de verbinding.</string>
+    <string name="gallery_retry">Opnieuw proberen</string>
+    <string name="gallery_offline">Offline: dit is de laatst opgeslagen lijst.</string>
+    <string name="gallery_app_update">Voor deze galerij is een nieuwere versie van de app nodig.</string>
+    <string name="gallery_install">Installeren · %1$s</string>
+    <string name="gallery_update">Bijwerken · %1$s</string>
+    <string name="gallery_use">Gebruiken</string>
+    <string name="gallery_in_use">In gebruik</string>
+    <string name="gallery_installed">Geïnstalleerd</string>
+    <string name="gallery_downloading">Downloaden… %1$d%%</string>
+    <string name="gallery_versions">Versies</string>
+    <string name="gallery_labels">Labels</string>
+    <string name="gallery_replace">‘%1$s’ staat al op deze telefoon. Als je het vervangt door dat uit de galerij, gaan je wijzigingen verloren.</string>
+    <string name="gallery_err_network">Downloaden mislukt. Controleer de verbinding en probeer het opnieuw.</string>
+    <string name="gallery_err_verify">Het gedownloade bestand komt niet overeen met dat uit de galerij. Het is niet geïnstalleerd.</string>
+</resources>

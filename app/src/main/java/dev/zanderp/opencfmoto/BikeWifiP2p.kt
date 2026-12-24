@@ -107,9 +107,16 @@ object BikeWifiP2p {
         // (a proven fallback), the caller passes a short value so a phone that can't form a P2P group
         // fails over in seconds instead of burning the full window. Default keeps prior behaviour.
         timeoutMs: Long = CONNECT_TIMEOUT_MS,
+        // Only the picture changes: use the group that is up (see [MapSwitch.keepGroup]).
+        keepGroup: Boolean = false,
+        // Whether the dash has opened a connection since the link was started; asked only after keeping a group.
+        dashAnswered: () -> Boolean = { true },
     ) {
+        val fresh = { connect(context, qr, onConnected, onFailed, log, timeoutMs) }
+        if (keepGroup && useGroupThatIsUp(context, qr, onConnected, onFailed, log, dashAnswered, fresh)) return
         stop(log) // clean any prior attempt
         active = true
+        joinedDash = dashKey(qr)
         connected = false
         connectIssued = false
         acceptedRetries = 0
@@ -152,6 +159,72 @@ object BikeWifiP2p {
         startTimeout(onFailed, log, timeoutMs)
         startRetries(ctx, mgr, chan, qr, log)
     }
+
+    /** The dash of the group in use, so that another bike's is never taken for it. */
+    @Volatile private var joinedDash: String? = null
+    /** Counts the kept groups: a check left from an older one does nothing. */
+    @Volatile private var keptSeq = 0
+
+    private fun dashKey(qr: QrData): String = "${qr.ssid}|${normalizeMac(qr.mac)}"
+
+    /**
+     * Start the next picture on the Wi‑Fi Direct group that is already up. A new join begins by removing the group and
+     * inviting the dash again: 5 to 8 s without a picture each time, and sometimes the dash was not found again
+     * (QJ ATR 125, 23 Dec 2026). False when there is no such group. If it turns out to be gone, or the dash has not
+     * called back [KEPT_ANSWER_MS] after the link started, [fresh] makes the join as always.
+     */
+    @SuppressLint("MissingPermission")
+    private fun useGroupThatIsUp(
+        context: Context,
+        qr: QrData,
+        onConnected: (Inet4Address, Inet4Address) -> Unit,
+        onFailed: (String) -> Unit,
+        log: (String) -> Unit,
+        dashAnswered: () -> Boolean,
+        fresh: () -> Unit,
+    ): Boolean {
+        val mgr = manager ?: return false
+        val chan = channel ?: return false
+        if (!isConnected || joinedDash != dashKey(qr)) return false
+        val main = android.os.Handler(Looper.getMainLooper())
+        val seq = ++keptSeq
+        fun again(why: String) = main.post {
+            if (seq != keptSeq || !active) return@post   // stopped, or joined anew, meanwhile
+            log("$TAG $why — joining again")
+            fresh()
+        }
+        // The old receiver would answer to the previous picture's callbacks.
+        val ctx = context.applicationContext
+        receiver?.let { try { ctx.unregisterReceiver(it) } catch (_: Exception) {} }
+        registerReceiver(ctx, mgr, chan, qr, onConnected, onFailed, log)
+        mgr.requestConnectionInfo(chan) { info ->
+            if (seq != keptSeq || !active) return@requestConnectionInfo
+            val gateway = info?.groupOwnerAddress?.let { asInet4(it) }
+            if (info == null || !info.groupFormed || info.isGroupOwner || gateway == null) {
+                again("the group was gone")
+                return@requestConnectionInfo
+            }
+            mgr.requestGroupInfo(chan) { group ->
+                val iface = group?.`interface`
+                thread(name = "p2p-kept", isDaemon = true) {
+                    val bindIp = localP2pIpv4(iface, log)
+                    if (seq != keptSeq || !active) return@thread
+                    if (bindIp == null) { again("no address of ours on $iface"); return@thread }
+                    log("$TAG group kept for the new picture: phone=${bindIp.hostAddress} bike(GO)=${gateway.hostAddress}")
+                    onConnected(bindIp, gateway)
+                    val until = android.os.SystemClock.elapsedRealtime() + KEPT_ANSWER_MS
+                    while (android.os.SystemClock.elapsedRealtime() < until) {
+                        if (seq != keptSeq || !active || dashAnswered()) return@thread
+                        try { Thread.sleep(250) } catch (_: InterruptedException) { return@thread }
+                    }
+                    if (!dashAnswered()) again("the dash did not call back on the group kept")
+                }
+            }
+        }
+        return true
+    }
+
+    private const val KEPT_ANSWER_MS = 8_000L
 
     /**
      * Some phones (MediaTek / Xiaomi, Zontes 350D field log 20 Oct 2026) reject the first
@@ -591,6 +664,7 @@ object BikeWifiP2p {
 
     /** Stay in the Wi-Fi Direct group (dash clock) — do not [removeGroup]. */
     fun park(log: (String) -> Unit) {
+        keptSeq++
         active = false
         connectIssued = false
         cancelTimeout()
@@ -598,6 +672,8 @@ object BikeWifiP2p {
     }
 
     fun stop(log: (String) -> Unit) {
+        keptSeq++
+        joinedDash = null
         active = false
         connected = false
         connectIssued = false

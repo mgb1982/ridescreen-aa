@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Design gallery</string>
+    <string name="gallery_open">Gallery…</string>
+    <string name="gallery_search_hint">Name or author</string>
+    <string name="gallery_with_map">With a map</string>
+    <string name="gallery_all">All</string>
+    <string name="gallery_newest">Just arrived</string>
+    <string name="gallery_popular">Most downloaded</string>
+    <string name="gallery_others">More designs</string>
+    <string name="gallery_see_all">See all %1$d</string>
+    <string name="gallery_new">New</string>
+    <string name="gallery_by">by %1$s</string>
+    <string name="gallery_none">No design matches that search.</string>
+    <string name="gallery_failed">The gallery could not be loaded. Check your connection.</string>
+    <string name="gallery_retry">Try again</string>
+    <string name="gallery_offline">Offline: this is the last list saved.</string>
+    <string name="gallery_app_update">This gallery needs a newer version of the app.</string>
+    <string name="gallery_install">Install · %1$s</string>
+    <string name="gallery_update">Update · %1$s</string>
+    <string name="gallery_use">Use</string>
+    <string name="gallery_in_use">In use</string>
+    <string name="gallery_installed">Installed</string>
+    <string name="gallery_downloading">Downloading… %1$d%%</string>
+    <string name="gallery_versions">Versions</string>
+    <string name="gallery_labels">Labels</string>
+    <string name="gallery_replace">“%1$s” is already on this phone. If you replace it with the gallery’s, any changes you made to it are lost.</string>
+    <string name="gallery_err_network">It could not be downloaded. Check your connection and try again.</string>
+    <string name="gallery_err_verify">The downloaded file does not match the gallery’s. It was not installed.</string>
+</resources>

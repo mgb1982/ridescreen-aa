@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Design-Galerie</string>
+    <string name="gallery_open">Galerie…</string>
+    <string name="gallery_search_hint">Name oder Autor</string>
+    <string name="gallery_with_map">Mit Karte</string>
+    <string name="gallery_all">Alle</string>
+    <string name="gallery_newest">Neu eingetroffen</string>
+    <string name="gallery_popular">Am häufigsten geladen</string>
+    <string name="gallery_others">Weitere Designs</string>
+    <string name="gallery_see_all">Alle %1$d ansehen</string>
+    <string name="gallery_new">Neu</string>
+    <string name="gallery_by">von %1$s</string>
+    <string name="gallery_none">Kein Design passt zu dieser Suche.</string>
+    <string name="gallery_failed">Die Galerie konnte nicht geladen werden. Prüfe die Verbindung.</string>
+    <string name="gallery_retry">Erneut versuchen</string>
+    <string name="gallery_offline">Offline: Das ist die zuletzt gespeicherte Liste.</string>
+    <string name="gallery_app_update">Diese Galerie braucht eine neuere Version der App.</string>
+    <string name="gallery_install">Installieren · %1$s</string>
+    <string name="gallery_update">Aktualisieren · %1$s</string>
+    <string name="gallery_use">Verwenden</string>
+    <string name="gallery_in_use">In Verwendung</string>
+    <string name="gallery_installed">Installiert</string>
+    <string name="gallery_downloading">Wird geladen… %1$d %%</string>
+    <string name="gallery_versions">Versionen</string>
+    <string name="gallery_labels">Beschriftung</string>
+    <string name="gallery_replace">„%1$s“ ist schon auf dem Handy. Wenn du es durch das aus der Galerie ersetzt, gehen deine Änderungen daran verloren.</string>
+    <string name="gallery_err_network">Download fehlgeschlagen. Prüfe die Verbindung und versuche es noch einmal.</string>
+    <string name="gallery_err_verify">Die geladene Datei stimmt nicht mit der aus der Galerie überein. Sie wurde nicht installiert.</string>
+</resources>

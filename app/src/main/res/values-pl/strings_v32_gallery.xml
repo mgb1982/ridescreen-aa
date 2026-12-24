@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Galeria wyglądów</string>
+    <string name="gallery_open">Galeria…</string>
+    <string name="gallery_search_hint">Nazwa lub autor</string>
+    <string name="gallery_with_map">Z mapą</string>
+    <string name="gallery_all">Wszystkie</string>
+    <string name="gallery_newest">Nowości</string>
+    <string name="gallery_popular">Najczęściej pobierane</string>
+    <string name="gallery_others">Więcej wyglądów</string>
+    <string name="gallery_see_all">Zobacz wszystkie (%1$d)</string>
+    <string name="gallery_new">Nowy</string>
+    <string name="gallery_by">autor: %1$s</string>
+    <string name="gallery_none">Nic nie pasuje do tego wyszukiwania.</string>
+    <string name="gallery_failed">Nie udało się wczytać galerii. Sprawdź połączenie.</string>
+    <string name="gallery_retry">Spróbuj ponownie</string>
+    <string name="gallery_offline">Brak połączenia: to ostatnia zapisana lista.</string>
+    <string name="gallery_app_update">Ta galeria wymaga nowszej wersji aplikacji.</string>
+    <string name="gallery_install">Zainstaluj · %1$s</string>
+    <string name="gallery_update">Zaktualizuj · %1$s</string>
+    <string name="gallery_use">Użyj</string>
+    <string name="gallery_in_use">W użyciu</string>
+    <string name="gallery_installed">Zainstalowany</string>
+    <string name="gallery_downloading">Pobieranie… %1$d%%</string>
+    <string name="gallery_versions">Wersje</string>
+    <string name="gallery_labels">Napisy</string>
+    <string name="gallery_replace">„%1$s” jest już w telefonie. Jeśli zastąpisz go wersją z galerii, stracisz wprowadzone zmiany.</string>
+    <string name="gallery_err_network">Nie udało się pobrać. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="gallery_err_verify">Pobrany plik nie zgadza się z plikiem z galerii. Nie został zainstalowany.</string>
+</resources>

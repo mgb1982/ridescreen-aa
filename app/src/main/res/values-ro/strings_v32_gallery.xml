@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Galerie de designuri</string>
+    <string name="gallery_open">Galerie…</string>
+    <string name="gallery_search_hint">Nume sau autor</string>
+    <string name="gallery_with_map">Cu hartă</string>
+    <string name="gallery_all">Toate</string>
+    <string name="gallery_newest">Abia sosite</string>
+    <string name="gallery_popular">Cele mai descărcate</string>
+    <string name="gallery_others">Alte designuri</string>
+    <string name="gallery_see_all">Vezi toate cele %1$d</string>
+    <string name="gallery_new">Nou</string>
+    <string name="gallery_by">de %1$s</string>
+    <string name="gallery_none">Niciun design nu corespunde căutării.</string>
+    <string name="gallery_failed">Galeria nu a putut fi încărcată. Verifică conexiunea.</string>
+    <string name="gallery_retry">Încearcă din nou</string>
+    <string name="gallery_offline">Fără conexiune: aceasta este ultima listă salvată.</string>
+    <string name="gallery_app_update">Această galerie are nevoie de o versiune mai nouă a aplicației.</string>
+    <string name="gallery_install">Instalează · %1$s</string>
+    <string name="gallery_update">Actualizează · %1$s</string>
+    <string name="gallery_use">Folosește</string>
+    <string name="gallery_in_use">În uz</string>
+    <string name="gallery_installed">Instalat</string>
+    <string name="gallery_downloading">Se descarcă… %1$d%%</string>
+    <string name="gallery_versions">Versiuni</string>
+    <string name="gallery_labels">Etichete</string>
+    <string name="gallery_replace">„%1$s” este deja pe telefon. Dacă îl înlocuiești cu cel din galerie, pierzi modificările făcute.</string>
+    <string name="gallery_err_network">Nu s-a putut descărca. Verifică conexiunea și încearcă din nou.</string>
+    <string name="gallery_err_verify">Fișierul descărcat nu corespunde cu cel din galerie. Nu a fost instalat.</string>
+</resources>

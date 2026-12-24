@@ -309,6 +309,11 @@
         <activity
             android:name=".ChronoActivity"
             android:exported="false" />
+        <!-- Design gallery: the dash packs published on ridescreen.app. -->
+        <activity
+            android:name=".DashGalleryActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false" />
         <!-- Group rides: create or join a group with a code and see the riders (Worker /v2/grp). -->
         <activity
             android:name=".ThemeActivity"

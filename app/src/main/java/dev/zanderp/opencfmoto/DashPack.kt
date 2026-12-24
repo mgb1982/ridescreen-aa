@@ -522,5 +522,6 @@ object DashPack {
     }
 
     /** Zip entry names a pack may contain: the manifest and pictures, no folders above the pack. */
+    fun isValidId(id: String): Boolean = ID.matches(id)
     fun isAllowedEntry(name: String): Boolean = name == MANIFEST || IMAGE_NAME.matches(name)
 }

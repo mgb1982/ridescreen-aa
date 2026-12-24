@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Галерея дизайнів</string>
+    <string name="gallery_open">Галерея…</string>
+    <string name="gallery_search_hint">Назва або автор</string>
+    <string name="gallery_with_map">З картою</string>
+    <string name="gallery_all">Усі</string>
+    <string name="gallery_newest">Щойно додані</string>
+    <string name="gallery_popular">Найпопулярніші</string>
+    <string name="gallery_others">Інші дизайни</string>
+    <string name="gallery_see_all">Показати всі %1$d</string>
+    <string name="gallery_new">Новий</string>
+    <string name="gallery_by">автор: %1$s</string>
+    <string name="gallery_none">За цим запитом дизайнів немає.</string>
+    <string name="gallery_failed">Не вдалося завантажити галерею. Перевірте з’єднання.</string>
+    <string name="gallery_retry">Спробувати ще раз</string>
+    <string name="gallery_offline">Немає з’єднання: це останній збережений список.</string>
+    <string name="gallery_app_update">Для цієї галереї потрібна новіша версія застосунку.</string>
+    <string name="gallery_install">Встановити · %1$s</string>
+    <string name="gallery_update">Оновити · %1$s</string>
+    <string name="gallery_use">Використати</string>
+    <string name="gallery_in_use">Використовується</string>
+    <string name="gallery_installed">Встановлено</string>
+    <string name="gallery_downloading">Завантаження… %1$d%%</string>
+    <string name="gallery_versions">Версії</string>
+    <string name="gallery_labels">Написи</string>
+    <string name="gallery_replace">«%1$s» уже є в телефоні. Якщо замінити його дизайном із галереї, ваші зміни в ньому буде втрачено.</string>
+    <string name="gallery_err_network">Не вдалося завантажити. Перевірте з’єднання та спробуйте ще раз.</string>
+    <string name="gallery_err_verify">Завантажений файл не збігається з файлом у галереї. Його не встановлено.</string>
+</resources>

@@ -2,4 +2,5 @@
 <!-- v2.5 · Clock lab: standard time answer. Non-English: AI translation, no native review. -->
 <resources>
     <string name="setup_clock_lab_query_standard">标准</string>
+    <string name="setup_clock_lab_query_official">与官方应用相同（仪表 37504）</string>
 </resources>

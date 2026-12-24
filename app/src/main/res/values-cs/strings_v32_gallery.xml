@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
+<resources>
+    <string name="gallery_title">Galerie vzhledů</string>
+    <string name="gallery_open">Galerie…</string>
+    <string name="gallery_search_hint">Název nebo autor</string>
+    <string name="gallery_with_map">S mapou</string>
+    <string name="gallery_all">Vše</string>
+    <string name="gallery_newest">Novinky</string>
+    <string name="gallery_popular">Nejstahovanější</string>
+    <string name="gallery_others">Další vzhledy</string>
+    <string name="gallery_see_all">Zobrazit všech %1$d</string>
+    <string name="gallery_new">Nové</string>
+    <string name="gallery_by">autor: %1$s</string>
+    <string name="gallery_none">Hledání neodpovídá žádný vzhled.</string>
+    <string name="gallery_failed">Galerii se nepodařilo načíst. Zkontrolujte připojení.</string>
+    <string name="gallery_retry">Zkusit znovu</string>
+    <string name="gallery_offline">Bez připojení: toto je poslední uložený seznam.</string>
+    <string name="gallery_app_update">Tato galerie vyžaduje novější verzi aplikace.</string>
+    <string name="gallery_install">Nainstalovat · %1$s</string>
+    <string name="gallery_update">Aktualizovat · %1$s</string>
+    <string name="gallery_use">Použít</string>
+    <string name="gallery_in_use">Používá se</string>
+    <string name="gallery_installed">Nainstalováno</string>
+    <string name="gallery_downloading">Stahování… %1$d %%</string>
+    <string name="gallery_versions">Verze</string>
+    <string name="gallery_labels">Popisky</string>
+    <string name="gallery_replace">„%1$s“ už v telefonu je. Když ho nahradíte tím z galerie, přijdete o své úpravy.</string>
+    <string name="gallery_err_network">Stažení se nezdařilo. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="gallery_err_verify">Stažený soubor neodpovídá souboru z galerie. Nebyl nainstalován.</string>
+</resources>

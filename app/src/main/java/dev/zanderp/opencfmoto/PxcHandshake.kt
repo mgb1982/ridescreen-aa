@@ -58,6 +58,22 @@ class PxcHandshake(
      */
     @Volatile var onPxcChannelSelected: ((Socket, String) -> Unit)? = null
 
+    /**
+     * Voge (channel 37504, SR450X dash, 12 Dec 2026): the cluster zeroed its hours on every connect,
+     * whatever 0x10451 said (empty, Carbit body, Zontes body, standard JSON). It keeps the phone's time,
+     * confirmed from a cold dash boot, when the session looks like Carbit Ride's: the Zontes session
+     * messages (APPSTATUS loop + CHECK_SN_RESULT on CAR_DATA), no unsolicited 0x70000000 of ours on
+     * CAR_DATA, only answers to the dash's own heartbeats on CAR_CTRL, and the standard 0x10451 JSON.
+     *
+     * Measured on a DS800 Rally (migueloporto, zanderp/open-cfmoto PR 44, 22 Dec 2026): any frame the phone
+     * STARTS on CAR_CTRL before the dash asks the time (0x10450), be it a heartbeat or CHECK_SN_RESULT, sends
+     * the hour to 00 whatever we answer (0 of 28 connections right; 4 of 4 with none). So not even one there.
+     */
+    private fun vogeDash(): Boolean = isVoge(lastClientInfo?.optString("channel"))
+
+    /** True when the phone must not start a 0x70000000 on either channel, only answer the dash's ([vogeDash]). */
+    fun noPhoneHeartbeat(): Boolean = vogeDash()
+
     /** Dispatch one inbound frame on a given socket (ctrl or media). */
     fun handle(tag: String, frame: PxcFrame, socket: Socket) {
         val out = socket.getOutputStream()
@@ -163,7 +179,7 @@ class PxcHandshake(
                 val channel = lastClientInfo?.optString("channel")?.trim().orEmpty()
                 // Only for a rider who is already troubleshooting touch (Setup ▸ force touch on): without this
                 // it would fire for anyone who simply doesn't tap the dash while riding.
-                if (!touchExpected || !BikeProfileHolder.forceTouch || clockFixDash(channel, ClockLab.phoneHotspotDash)) return@Thread
+                if (!touchExpected || !BikeProfileHolder.forceTouch || officialSession(channel)) return@Thread
                 var elapsed = 0
                 while (elapsed < TOUCH_FLAG_WAIT_MS && !socket.isClosed) { Thread.sleep(500); elapsed += 500 }
                 if (socket.isClosed || touchesThisSession > 0) return@Thread
@@ -196,7 +212,7 @@ class PxcHandshake(
                     Thread.sleep(100); waited += 100
                 }
                 val channel = lastClientInfo?.optString("channel")?.trim().orEmpty()
-                if (!clockFixDash(channel, ClockLab.phoneHotspotDash)) {
+                if (!officialSession(channel)) {
                     log("[APPSTATUS] not sending (channel=${channel.ifEmpty { "-" }}, only Zontes $ZONTES_CHANNEL, the 368, the 350D/350E, the T350X and the 125M)")
                     return@Thread
                 }
@@ -232,6 +248,10 @@ class PxcHandshake(
         }, "pxc-appstatus").apply { isDaemon = true }.start()
     }
 
+    /** This dash gets the official app's session messages: the Zontes family and the portrait Voge ([vogeDash]). */
+    private fun officialSession(channel: String?): Boolean =
+        clockFixDash(channel, ClockLab.phoneHotspotDash) || isVoge(channel)
+
     private fun logClockLabBanner() {
         if (clockLabBannerLogged) return
         clockLabBannerLogged = true
@@ -263,12 +283,18 @@ class PxcHandshake(
         // The Zontes 125M (Carbit dash on the phone's hotspot, channel 21322) counts from 00:00 at
         // every power-on until it gets a time (CLIENT_INFO currentHUTime = ms since boot), so it
         // needs the same answer (125M rider's log, 20 Oct 2026).
-        val autoZontes = ClockLab.query == ClockQueryMode.EMPTY && clockFixDash(channel, ClockLab.phoneHotspotDash)
-        val mode = if (autoZontes) ClockQueryMode.ZONTES else ClockLab.query
+        val mode = queryModeFor(channel, ClockLab.query, ClockLab.phoneHotspotDash)
+        val autoZontes = mode == ClockQueryMode.ZONTES && ClockLab.query != ClockQueryMode.ZONTES
+        if (mode == ClockQueryMode.STANDARD && ClockLab.query == ClockQueryMode.EMPTY) log("[CLOCK-LAB] channel $channel (Voge): default empty 0x10451 → standard JSON")
+        if (ClockLab.query == ClockQueryMode.OFFICIAL) {
+            log("[CLOCK-LAB] like the official app: " +
+                if (officialClockLab(channel, ClockLab.query)) "on for channel $channel (time JSON + APPSTATUS + CHECK_SN_RESULT on CAR_DATA)"
+                else "not for channel ${channel.ifEmpty { "-" }} (only $VOGE_PORTRAIT_CHANNEL), answering as usual")
+        }
         if (autoZontes) log("[CLOCK-LAB] channel $channel${if (channel == ZONTES_125M_CHANNEL) " (125M, phone hotspot)" else ""}: default empty 0x10451 → OEM Zontes JSON")
         val reply = when (mode) {
             ClockQueryMode.EMPTY -> "empty"
-            ClockQueryMode.STANDARD -> "json"
+            ClockQueryMode.STANDARD, ClockQueryMode.OFFICIAL -> "json"
             ClockQueryMode.CARBIT, ClockQueryMode.ZONTES -> "json"
             ClockQueryMode.NO_ACK -> "no-ack"
         }
@@ -280,7 +306,7 @@ class PxcHandshake(
                 log("[$tag] HU_QUERY_TIME (0x10450) len=${frame.payload.size} " +
                     "channel=${channel.ifEmpty { "-" }} → 0x10451 empty")
             }
-            ClockQueryMode.STANDARD -> {
+            ClockQueryMode.STANDARD, ClockQueryMode.OFFICIAL -> {
                 // v2.5 opt-in (Clock lab). MOTO-HUB's Voge log: a dash that asks once and gets an empty
                 // answer never learns the time. dateTime only when the dash itself advertises it.
                 val wantsDate = lastClientInfo?.optBoolean("supportSyncCorrectTime", false) == true
@@ -484,6 +510,8 @@ class PxcHandshake(
         log("[$tag] *** BikeProfile selected: ${profile.name} ***")
 
         val reply = profile.buildClientInfoReply(json, carHuid, phoneUuid)
+        // Clock lab, "like the official app": that app does not name this key at all.
+        if (officialClockLab(json.optString("channel"), ClockLab.query)) reply.remove("supportSyncCorrectTime")
         touchExpected = json.optBoolean("supportScreenTouch", false) && reply.optBoolean("supportScreenTouch", false)
         // 14 Nov (GPX DZ2: "touch doesn't work"): one line says what the dash declared and what we told it, so a log
         // alone tells "no touch panel / not enabled" from "we never asked for touch". Touch frames log as [..] TOUCH DOWN/UP.
@@ -545,6 +573,31 @@ class PxcHandshake(
                 ch == ZONTES_T350X_CHANNEL ||
                 (ch == ZONTES_125M_CHANNEL && phoneHotspotDash)
         }
+        /**
+         * Portrait Voge dash (channel 37504). On connecting, its clock hour goes to 00 and the minutes stay
+         * (several riders, Android and iPhone, Dec 2026), whatever we answer to QUERY_TIME. With the app closed
+         * and only Bluetooth it stays right, so it is our session. See [vogeDash] for what keeps it.
+         */
+        const val VOGE_PORTRAIT_CHANNEL = "37504"
+        fun isVoge(channel: String?): Boolean = channel?.trim() == VOGE_PORTRAIT_CHANNEL
+
+        /** Pure: the Clock lab's [ClockQueryMode.OFFICIAL] is on and this is the dash it is for. */
+        fun officialClockLab(channel: String?, query: ClockQueryMode): Boolean =
+            query == ClockQueryMode.OFFICIAL && isVoge(channel)
+
+        /**
+         * Pure: how to answer QUERY_TIME. The default (EMPTY), and OFFICIAL on a dash it is not for, send
+         * the Zontes JSON to the clock-fix dashes, the standard one to the portrait Voge and an empty ack to the
+         * rest; other lab choices are kept.
+         */
+        fun queryModeFor(channel: String?, query: ClockQueryMode, phoneHotspotDash: Boolean): ClockQueryMode = when {
+            officialClockLab(channel, query) -> ClockQueryMode.OFFICIAL
+            query != ClockQueryMode.EMPTY && query != ClockQueryMode.OFFICIAL -> query
+            clockFixDash(channel, phoneHotspotDash) -> ClockQueryMode.ZONTES
+            isVoge(channel) -> ClockQueryMode.STANDARD
+            else -> ClockQueryMode.EMPTY
+        }
+
         /** Master switch for the Zontes APPSTATUS loop. */
         const val APPSTATUS_ENABLED = true
         const val APPSTATUS_FOREGROUND = 0x20020      // ECP_P2C_APPSTATUS_FOREGROUND
@@ -658,7 +711,8 @@ class PxcHandshake(
             put("client_set", "easy_conn")
         }
         val body = result.toString().toByteArray(Charsets.UTF_8)
-        val zontes = clockFixDash(lastClientInfo?.optString("channel"), ClockLab.phoneHotspotDash)
+        val zontes = officialSession(lastClientInfo?.optString("channel"))
+        if (vogeDash()) { sendVogeSnResult(tag, body, sn); return }
         val p2c = carDataSocket
         if (CHECK_SN_RESULT_ON_CAR_DATA && zontes && p2c != null && !p2c.isClosed) {
             val where = if (p2c === socket) "CAR_DATA (same socket)" else "CAR_DATA (P2C, like official)"
@@ -675,6 +729,25 @@ class PxcHandshake(
         }
         log("[$tag] → CHECK_SN_RESULT isOk=true sn=$sn")
         PxcFrame(PxcFrame.CMD_CHECK_SN_RESULT, body).write(out)
+    }
+
+    /** CHECK_SN_RESULT for the portrait Voge: on CAR_DATA or not at all, never on CAR_CTRL ([vogeDash]). */
+    private fun sendVogeSnResult(tag: String, body: ByteArray, sn: String) {
+        Thread({
+            try {
+                var waited = 0
+                while (carDataSocket?.isClosed != false && waited < 5000) { Thread.sleep(50); waited += 50 }
+                val data = carDataSocket?.takeIf { !it.isClosed }
+                if (data == null) {
+                    log("[$tag] Voge: no CAR_DATA after $waited ms, CHECK_SN_RESULT not sent (never on CAR_CTRL)")
+                } else {
+                    PxcFrame(PxcFrame.CMD_CHECK_SN_RESULT, body).write(data.getOutputStream())
+                    log("[$tag] → CHECK_SN_RESULT via CAR_DATA ${sockId(data)} after $waited ms isOk=true sn=$sn")
+                }
+            } catch (e: Exception) {
+                log("[$tag] Voge: CHECK_SN_RESULT on CAR_DATA failed: ${e.javaClass.simpleName}: ${e.message}")
+            }
+        }, "pxc-voge-sn").apply { isDaemon = true }.start()
     }
 }
 

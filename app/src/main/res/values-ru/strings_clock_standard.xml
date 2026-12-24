@@ -2,4 +2,5 @@
 <!-- v2.5 · Clock lab: standard time answer. Non-English: AI translation, no native review. -->
 <resources>
     <string name="setup_clock_lab_query_standard">Стандартный</string>
+    <string name="setup_clock_lab_query_official">Как в официальном приложении (приборка 37504)</string>
 </resources>

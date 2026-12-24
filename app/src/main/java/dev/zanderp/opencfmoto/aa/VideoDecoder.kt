@@ -56,6 +56,7 @@ class VideoDecoder {
     /** When we last fed an input buffer — used to tell a real decoder stall (input flowing, no output)
      *  from Android Auto simply pausing video (no input) during a UI transition or call. */
     @Volatile private var lastInputMs = 0L
+    private val stall = DecoderStall()
 
     /** Invoked when the decoder must be re-primed — the transport requests a fresh keyframe. */
     var onDecoderError: (() -> Unit)? = null
@@ -257,6 +258,7 @@ class VideoDecoder {
             try { codec?.setVideoScalingMode(MediaCodec.VIDEO_SCALING_MODE_SCALE_TO_FIT) } catch (e: Exception) {}
             codec?.start()
 
+            stall.reset()
             running = true
             outputThread = Thread {
                 android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY)
@@ -330,6 +332,7 @@ class VideoDecoder {
             val pts = (System.nanoTime() - startTime) / 1000
             currentCodec.queueInputBuffer(inputIndex, 0, inputBuffer.limit(), pts, flags)
             lastInputMs = SystemClock.elapsedRealtime()
+            stall.onInput(lastInputMs)
             inputCount++
             silenceLogged = false
             return true
@@ -357,6 +360,7 @@ class VideoDecoder {
                     currentCodec.releaseOutputBuffer(outputIndex, true) // render=true → to Surface
                     lastFrameRenderedMs = SystemClock.elapsedRealtime()
                     lastOutputMs = lastFrameRenderedMs
+                    stall.onOutput(lastOutputMs)
                     consecutiveErrors = 0
                     onFirstFrameListener?.let { it(); onFirstFrameListener = null }
 
@@ -391,7 +395,7 @@ class VideoDecoder {
                         silenceLogged = true
                         AaLog.w("Android Auto sent no video for ${inputGap}ms (last output ${stallGap}ms ago, decoder $currentCodecName)")
                     }
-                    if (stallGap > 3000L && inputGap < 1000L) {
+                    if (stall.isStalled(now)) {
                         AaLog.w("Decoder stall detected (no output for ${stallGap}ms, input ${inputGap}ms ago). Forcing restart.")
                         scheduleRestart("sync_stall")
                         break
