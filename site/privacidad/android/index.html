@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" class="p-priva" data-modo="dia">
+<head>
+<meta charset="utf-8">
+<style>html,body{background:#E6DFCD}html[data-modo=noche],html[data-modo=noche] body{background:#161D18}
+/* Own copy of the font, so this page does not call Google Fonts. */
+@font-face{font-family:Archivo;src:url(../../editor/fonts/archivo_regular.ttf);font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(../../editor/fonts/archivo_medium.ttf);font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(../../editor/fonts/archivo_semibold.ttf);font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(../../editor/fonts/archivo_extrabold.ttf);font-weight:700 800;font-display:swap}</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de privacidad de RideScreen para Android</title>
+<meta name="description" content="Qué permisos pide RideScreen para Android, qué datos se quedan en tu móvil y qué conexiones a internet hace. Sin cuentas ni anuncios.">
+<link rel="canonical" href="https://ridescreen.app/privacidad/android/">
+<link rel="alternate" hreflang="es" href="https://ridescreen.app/privacidad/android/"><link rel="alternate" hreflang="en" href="https://ridescreen.app/en/privacy/android/">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.png" type="image/png"><link rel="apple-touch-icon" href="../../img/icon.png">
+<meta name="theme-color" content="#161D18">
+<link rel="stylesheet" href="../../estilo.css?v=20261217">
+<link rel="stylesheet" href="../../pagina.css?v=20261218">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="entrada">
+  <div class="top">
+    <a class="marca" href="../../"><img src="../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+    <nav aria-label="Principal"><a href="../../#apps">Android y iPhone</a><a href="../../guia/">Guía</a><a href="../../reloj/">Reloj</a><a class="op" href="../../dashpacks/">Diseños</a></nav>
+    <details class="idioma"><summary>Español</summary><div><a href="../../en/privacy/android/" lang="en" hreflang="en">English</a></div></details>
+  </div>
+  <div class="cuerpo">
+    <div class="dicho">
+<h1>Política de privacidad <span>de RideScreen para Android</span></h1>
+<p class="lede">RideScreen es una app para Android que muestra en el cuadro de tu moto Android Auto, un mapa propio o la pantalla del móvil, y te deja grabar viajes. La publica Manel García (GitHub: mgb1982), a título individual. Contacto: <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></p>
+<p class="facts">Última actualización: 24 de diciembre de 2026</p>
+<p class="facts">Vale para la versión de Google Play y para la que se descarga de ridescreen.app. Donde se diferencian, se dice.</p>
+<p class="facts"><a href="../">Política de privacidad de RideScreen para iPhone</a></p>
+<nav aria-label="En esta página"><ul class="indice"><li><a href="#resumen">En resumen</a></li><li><a href="#permisos">Permisos</a></li><li><a href="#movil">En tu móvil</a></li><li><a href="#llave">Caja sin llave</a></li><li><a href="#conexiones">Conexiones</a></li><li><a href="#servidor">Nuestro servidor</a></li><li><a href="#borrar">Borrar tus datos</a></li><li><a href="#menores">Menores</a></li><li><a href="#cambios">Cambios</a></li></ul></nav>
+    </div>
+  </div>
+</header>
+
+<main class="pagina" id="contenido">
+  <section id="resumen">
+    <div class="cab"><h2>En resumen</h2></div>
+    <div class="cont"><div class="check"><ul><li><strong>No hay cuentas ni anuncios.</strong> La app no te pide registrarte y no usa tus datos para publicidad.</li><li><strong>Tus viajes se quedan en tu móvil.</strong> Los viajes, las rutas, los ajustes y los datos de la moto se guardan en el propio teléfono.</li><li><strong>No se venden datos.</strong> Algunas funciones envían tu posición a servicios de mapas para poder funcionar; están todas en esta página.</li><li><strong>Los informes anónimos vienen activados</strong> y se apagan en Ajustes › Privacidad.</li></ul></div></div>
+  </section>
+  <section id="permisos">
+    <div class="cab"><h2>Qué permisos pide y para qué</h2></div>
+    <div class="cont"><table class="cmp permisos"><thead><tr><th scope="col">Permiso</th><th scope="col">Para qué se usa</th></tr></thead><tbody><tr><td><strong>Ubicación</strong></td><td>Encontrar la Wi‑Fi de la moto (Android lo exige), grabar viajes, guiarte, mostrar el mapa y guardar dónde aparcas.</td></tr><tr><td><strong>Ubicación en todo momento (opcional)</strong></td><td>La app arranca sola cuando el móvil se conecta a la moto, con el teléfono en el bolsillo. Con este permiso puede grabar el viaje, guardar dónde aparcas y vigilar una caída sin que la abras.</td></tr><tr><td><strong>Bluetooth y dispositivos cercanos</strong></td><td>Reconocer la moto, leer y manejar la caja sin llave, leer un adaptador OBD y conectar con el móvil de tu pasajero.</td></tr><tr><td><strong>Cámara</strong></td><td>Leer el código QR del cuadro y hacer la foto de dónde aparcas.</td></tr><tr><td><strong>Micrófono</strong></td><td>Pasar tu voz al asistente de Android Auto. La app no graba ni guarda audio.</td></tr><tr><td><strong>Calendario (opcional)</strong></td><td>Proponerte como destino el lugar de tu próxima cita. Se lee en el móvil y no se envía.</td></tr><tr><td><strong>Notificaciones</strong></td><td>Enseñar que la app está funcionando, con el botón para pararla, y los avisos.</td></tr><tr><td><strong>Mostrarse sobre otras apps (opcional)</strong></td><td>Retomar Android Auto después de una parada larga.</td></tr><tr><td><strong>Avisos a pantalla completa</strong></td><td>Que la alarma de caída se vea con la pantalla bloqueada.</td></tr><tr><td><strong>Captura de pantalla</strong></td><td>Android te pregunta cada vez que usas el modo espejo.</td></tr><tr><td><strong>Pulso (solo en el reloj, opcional)</strong></td><td>Apuntar tus pulsaciones en el viaje que se está grabando.</td></tr><tr><td><strong>Vídeos (solo en la versión de ridescreen.app)</strong></td><td>Encontrar los clips de un viaje para hacer su vídeo. En la versión de Google Play eliges tú los clips y no hace falta permiso.</td></tr><tr><td><strong>SMS y llamadas (solo en la versión de ridescreen.app)</strong></td><td>Avisar a tus contactos si hay una caída y no respondes. La versión de Google Play no manda mensajes ni llama.</td></tr></tbody></table>
+<p>Puedes quitar cualquiera de ellos en los ajustes de Android. Solo dejará de funcionar lo que depende de él.</p></div>
+  </section>
+  <section id="movil">
+    <div class="cab"><h2>Datos que se guardan en tu móvil</h2></div>
+    <div class="cont"><ul class="puntos"><li>Las motos que has añadido, con el nombre y la contraseña de su Wi‑Fi.</li><li>Los viajes: recorrido, distancia, tiempos, velocidades y, si usas el reloj, el pulso.</li><li>Rutas, sitios guardados, aparcamientos con su foto, mantenimiento, ajustes y diseños del cuadro.</li><li>El código de la caja sin llave, si lo pones.</li><li>Los contactos de emergencia y de llegada que elijas.</li><li>Un registro técnico de los últimos 7 días, sin contraseñas ni números de serie.</li><li>Si el detector de caídas nota un golpe, los segundos de antes y de después (como mucho, los 10 últimos golpes).</li></ul>
+<p>La app no sube nada de esto. Sale del móvil solo si tú lo compartes, por ejemplo al enviar un registro, exportar una ruta o hacer una copia completa. Lo borras desde la app o desinstalándola.</p>
+<p><strong>Copias de Android.</strong> Si tienes activada la copia de seguridad de Google, Android puede guardar en tu cuenta los viajes, los sitios y los ajustes. Quedan fuera las contraseñas de las Wi‑Fi, los contactos, el emparejamiento con el pasajero, el código de la caja sin llave y las grabaciones de caídas.</p></div>
+  </section>
+  <section id="llave">
+    <div class="cab"><h2>La caja sin llave de la moto</h2></div>
+    <div class="cont"><p>Si pones el código de tu moto, la app se conecta a su caja por Bluetooth. Lee el voltaje de la batería y si está bloqueada, y envía las órdenes que tú das: bloquear, desbloquear, abrir el asiento o el depósito. Todo va directo del móvil a la moto, sin pasar por ningún servidor.</p></div>
+  </section>
+  <section id="conexiones">
+    <div class="cab"><h2>Conexiones a internet</h2></div>
+    <div class="cont"><p>Estos servicios reciben la petición y tu dirección IP, como cualquier web que visitas. La app no les envía ningún identificador tuyo.</p>
+<table class="cmp permisos"><thead><tr><th scope="col">Para qué</th><th scope="col">A quién</th><th scope="col">Qué recibe</th></tr></thead><tbody><tr><td><strong>Mapa del cuadro y mapas sin conexión</strong></td><td data-app="A quién">OpenFreeMap</td><td data-app="Qué recibe">La zona que se ve o que descargas</td></tr><tr><td><strong>Mapa del cuadro en China continental, solo si pones tu clave</strong></td><td data-app="A quién">Tianditu (tianditu.gov.cn)</td><td data-app="Qué recibe">La zona que se ve y tu clave</td></tr><tr><td><strong>Mapa de un viaje guardado</strong></td><td data-app="A quién">OpenStreetMap</td><td data-app="Qué recibe">La zona del viaje</td></tr><tr><td><strong>Calcular rutas y la hora de llegada</strong></td><td data-app="A quién">Valhalla (FOSSGIS), OSRM u OpenRouteService si pones tu clave</td><td data-app="Qué recibe">Salida, destino y paradas</td></tr><tr><td><strong>Buscar un sitio</strong></td><td data-app="A quién">Photon (Komoot) y Nominatim (OpenStreetMap)</td><td data-app="Qué recibe">Lo que escribes y tu posición</td></tr><tr><td><strong>Nombre de los viajes</strong></td><td data-app="A quién">Nominatim</td><td data-app="Qué recibe">Inicio y final, redondeados a unos 100 m</td></tr><tr><td><strong>Calles de «Tus semáforos»</strong></td><td data-app="A quién">Nominatim</td><td data-app="Qué recibe">La posición de esos cruces, solo al abrir la pantalla</td></tr><tr><td><strong>Radares y límites de velocidad</strong></td><td data-app="A quién">ridescreen.app y, donde no hay datos nuestros, Overpass (OpenStreetMap)</td><td data-app="Qué recibe">La zona, de unos 5 km, y el país</td></tr><tr><td><strong>Semáforos, sitios y carreteras sin conexión</strong></td><td data-app="A quién">Overpass</td><td data-app="Qué recibe">La zona del mapa</td></tr><tr><td><strong>El tiempo y el aviso de lluvia</strong></td><td data-app="A quién">Open‑Meteo</td><td data-app="Qué recibe">Tu posición o la del aparcamiento, redondeada a 1 km</td></tr><tr><td><strong>Gasolineras de España</strong></td><td data-app="A quién">ridescreen.app</td><td data-app="Qué recibe">La zona, de unos 25 km</td></tr><tr><td><strong>Galería de diseños</strong></td><td data-app="A quién">ridescreen.app</td><td data-app="Qué recibe">Qué diseños miras o descargas, nada sobre ti</td></tr><tr><td><strong>Saber si hay versión nueva (solo la versión de ridescreen.app)</strong></td><td data-app="A quién">GitHub</td><td data-app="Qué recibe">Nada más</td></tr></tbody></table>
+<ul class="puntos"><li><strong>Radares y límites</strong> vienen activados. Se apagan en las opciones del mapa.</li><li><strong>País.</strong> Para saber si allí se pueden mostrar los radares, la app pregunta el país al propio Android. En la mayoría de los móviles responde Google.</li><li><strong>Android Auto</strong> y las apps que uses en él son de Google y de sus autores, con sus propias condiciones. RideScreen solo lleva su imagen y su sonido al cuadro.</li><li><strong>Modo pasajero.</strong> Los dos móviles hablan directamente entre ellos, sin servidor nuestro.</li><li><strong>Abrir en otra app.</strong> Si abres un sitio en Google Maps, Waze u otra app, esa app recibe el sitio.</li></ul></div>
+  </section>
+  <section id="servidor">
+    <div class="cab"><h2>Funciones que usan nuestro servidor</h2></div>
+    <div class="cont"><p>Usan un servicio propio de RideScreen alojado en Cloudflare. Su código es público, en la carpeta <code>telemetry</code> del proyecto.</p>
+<article class="apartado"><h3>Informes anónimos de uso y fallos</h3><p>Vienen activados. Se apagan en Ajustes › Privacidad.</p>
+<ul class="puntos"><li><strong>Qué se envía:</strong> un número al azar creado en tu móvil, la versión de la app y de Android, el idioma, el modelo de móvil y su memoria, el modelo y el tamaño del cuadro (un número que comparten muchas motos), si la imagen llegó al cuadro y, si algo falla, un texto técnico. Antes de enviarlo, la app quita contraseñas, nombres de Wi‑Fi y números de serie, y si hay una posición la redondea a unos 10 km.</li><li><strong>Qué no se envía:</strong> tu nombre, tu correo, tus viajes, tus destinos, ni nada que identifique a tu moto.</li><li><strong>Qué guarda el servidor:</strong> eso y el país desde el que te conectas. No guarda tu dirección IP.</li><li><strong>Aviso al desarrollador:</strong> cuando aparece un fallo nuevo, o se repite mucho, el servidor manda a un chat privado de Telegram del desarrollador el texto técnico y las versiones de la app y de Android, sin tu identificador. Así se puede arreglar pronto.</li><li><strong>Cuánto dura:</strong> en el servidor se borra tras 180 días sin actividad. Ese borrado no alcanza a los avisos de Telegram.</li></ul></article>
+<article class="apartado"><h3>Compartir mi viaje en directo</h3><p>Empieza solo cuando tú lo activas. Envía tu posición, tu velocidad y el nombre que pongas, cada pocos segundos. Quien tenga el enlace te ve en un mapa. Acaba cuando la paras, poco después de terminar el viaje o, como mucho, a las 12 horas. Las posiciones se borran 24 horas después de acabar.</p></article>
+<article class="apartado"><h3>Salidas en grupo</h3><p>No se envía nada hasta que creas un grupo o te unes a uno.</p>
+<ul class="puntos"><li><strong>Qué se envía:</strong> tu posición, velocidad, rumbo y el apodo que escribas. Si tú eliges una, también una foto pequeña tuya o de tu moto; si se ve la matrícula, el grupo la verá.</li><li><strong>Mensajes rápidos:</strong> si mandas uno desde el reloj (gasolina, espera, parada, ayuda o de acuerdo), el servidor lo pasa al grupo y caduca entre 2 y 30 minutos después.</li><li><strong>Quién lo ve:</strong> solo los miembros del grupo. Cualquiera con el código puede unirse, así que compártelo solo con quien sales.</li><li><strong>Ruta compartida (opcional):</strong> solo quien crea el grupo puede compartir una. Se envían su nombre, el trazado y las paradas. Si mide más de 2 km, se quitan los primeros y los últimos 300 metros.</li><li><strong>Cuánto dura:</strong> no se guarda ningún historial de posiciones. Tu apodo y tu foto se borran cuando sales. Todo lo del grupo se borra dos minutos después de que quien lo creó termine la salida, diez minutos después de salir el último y, en cualquier caso, a las 12 horas de crearlo.</li></ul>
+<p>Cloudflare, como alojamiento, guarda sus propios registros de peticiones hasta 7 días. Pueden incluir la dirección web de la petición (en los grupos, lleva el código del grupo) y datos de la conexión. RideScreen no escribe en ellos posiciones, apodos ni fotos.</p></article></div>
+  </section>
+  <section id="borrar">
+    <div class="cab"><h2>Pedir que se borren tus datos</h2></div>
+    <div class="cont"><ul class="puntos"><li><strong>Lo que hay en tu móvil</strong> lo borras tú.</li><li><strong>Los grupos y el viaje en directo</strong> se borran solos en los plazos de arriba.</li><li><strong>Los informes anónimos:</strong> escribe a <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a> con el identificador que aparece en Ajustes › Privacidad, y los borramos. Sin ese número no podemos saber cuáles son los tuyos. Los avisos de Telegram no llevan ese número, así que no podemos localizar los tuyos.</li></ul></div>
+  </section>
+  <section id="menores">
+    <div class="cab"><h2>Menores</h2></div>
+    <div class="cont"><p>RideScreen es para quien conduce una moto. No está dirigida a menores de 18 años.</p></div>
+  </section>
+  <section id="cambios">
+    <div class="cab"><h2>Cambios</h2></div>
+    <div class="cont"><p>Si cambia algo, se actualiza esta página y su fecha.</p></div>
+  </section>
+</main>
+
+<footer class="pie"><div>
+  <div class="enlaces"><a href="../../">RideScreen</a><a href="../../guia/">Guía</a><a href="../../ios/">iPhone</a><a href="../../reloj/">Reloj</a><a href="../../dashpacks/">Diseños</a><a href="../../editor/">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Código fuente</a><a href="./">Privacidad</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div>
+  <p>RideScreen para Android es una app independiente: no es oficial ni está afiliada con ningún fabricante de motos ni con Google. Android y Android Auto son marcas de Google LLC. Úsala con responsabilidad: la vista, siempre en la carretera.</p>
+</div></footer>
+
+</body>
+</html>

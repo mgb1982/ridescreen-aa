@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="p-priva" data-modo="dia">
+<head>
+<meta charset="utf-8">
+<style>html,body{background:#E6DFCD}html[data-modo=noche],html[data-modo=noche] body{background:#161D18}
+/* Own copy of the font, so this page does not call Google Fonts. */
+@font-face{font-family:Archivo;src:url(../../../editor/fonts/archivo_regular.ttf);font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(../../../editor/fonts/archivo_medium.ttf);font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(../../../editor/fonts/archivo_semibold.ttf);font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(../../../editor/fonts/archivo_extrabold.ttf);font-weight:700 800;font-display:swap}</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RideScreen for Android privacy policy</title>
+<meta name="description" content="Which permissions RideScreen for Android asks for, what data stays on your phone and which internet connections it makes. No accounts or ads.">
+<link rel="canonical" href="https://ridescreen.app/en/privacy/android/">
+<link rel="alternate" hreflang="es" href="https://ridescreen.app/privacidad/android/"><link rel="alternate" hreflang="en" href="https://ridescreen.app/en/privacy/android/">
+<link rel="icon" href="../../../img/icon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon.png" type="image/png"><link rel="apple-touch-icon" href="../../../img/icon.png">
+<meta name="theme-color" content="#161D18">
+<link rel="stylesheet" href="../../../estilo.css?v=20261217">
+<link rel="stylesheet" href="../../../pagina.css?v=20261218">
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<header class="entrada">
+  <div class="top">
+    <a class="marca" href="../../../en/"><img src="../../../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+    <nav aria-label="Main"><a href="../../../en/#apps">Android and iPhone</a><a href="../../../en/guide/">Guide</a><a href="../../../en/watch/">Watch</a><a class="op" href="../../dashpacks/">Designs</a></nav>
+    <details class="idioma"><summary>English</summary><div><a href="../../../privacidad/android/" lang="es" hreflang="es">Español</a></div></details>
+  </div>
+  <div class="cuerpo">
+    <div class="dicho">
+<h1>RideScreen for Android <span>privacy policy</span></h1>
+<p class="lede">RideScreen is an Android app that shows Android Auto, a map of its own or your phone's screen on your motorcycle's dash, and records your rides. It is published by Manel García (GitHub: mgb1982), as an individual. Contact: <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></p>
+<p class="facts">Last updated: 24 December 2026</p>
+<p class="facts">This covers both the Google Play version and the one downloaded from ridescreen.app. Where they differ, we say so.</p>
+<p class="facts"><a href="../">RideScreen for iPhone privacy policy</a></p>
+<nav aria-label="On this page"><ul class="indice"><li><a href="#summary">In short</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#phone">On your phone</a></li><li><a href="#keyless">Keyless box</a></li><li><a href="#connections">Connections</a></li><li><a href="#server">Our server</a></li><li><a href="#deletion">Deleting your data</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes</a></li></ul></nav>
+    </div>
+  </div>
+</header>
+
+<main class="pagina" id="contenido">
+  <section id="summary">
+    <div class="cab"><h2>In short</h2></div>
+    <div class="cont"><div class="check"><ul><li><strong>No accounts and no ads.</strong> The app never asks you to sign up and does not use your data for advertising.</li><li><strong>Your rides stay on your phone.</strong> Rides, routes, settings and bike data are stored on the phone itself.</li><li><strong>No data is sold.</strong> Some features send your position to map services in order to work; they are all listed on this page.</li><li><strong>Anonymous reports are on by default.</strong> You can turn them off in Settings › Privacy.</li></ul></div></div>
+  </section>
+  <section id="permissions">
+    <div class="cab"><h2>Permissions and what they are for</h2></div>
+    <div class="cont"><table class="cmp permisos"><thead><tr><th scope="col">Permission</th><th scope="col">What it is used for</th></tr></thead><tbody><tr><td><strong>Location</strong></td><td>Finding the bike's Wi‑Fi (Android requires it), recording rides, guiding you, showing the map and saving where you park.</td></tr><tr><td><strong>Location all the time (optional)</strong></td><td>The app starts by itself when the phone connects to the bike, with the phone in your pocket. With this permission it can record the ride, save where you park and watch for a crash without you opening it.</td></tr><tr><td><strong>Bluetooth and nearby devices</strong></td><td>Recognising the bike, reading and operating the keyless box, reading an OBD adapter and connecting to your passenger's phone.</td></tr><tr><td><strong>Camera</strong></td><td>Reading the dash's QR code and taking the photo of where you park.</td></tr><tr><td><strong>Microphone</strong></td><td>Passing your voice to Android Auto's assistant. The app does not record or store audio.</td></tr><tr><td><strong>Calendar (optional)</strong></td><td>Suggesting the place of your next appointment as a destination. It is read on the phone and never sent.</td></tr><tr><td><strong>Notifications</strong></td><td>Showing that the app is running, with the button to stop it, and its alerts.</td></tr><tr><td><strong>Display over other apps (optional)</strong></td><td>Resuming Android Auto after a long stop.</td></tr><tr><td><strong>Full-screen alerts</strong></td><td>Showing the crash alarm over the lock screen.</td></tr><tr><td><strong>Screen capture</strong></td><td>Android asks you each time you use mirror mode.</td></tr><tr><td><strong>Heart rate (watch only, optional)</strong></td><td>Adding your heart rate to the ride being recorded.</td></tr><tr><td><strong>Videos (ridescreen.app version only)</strong></td><td>Finding the clips of a ride to make its video. In the Google Play version you pick the clips yourself and no permission is needed.</td></tr><tr><td><strong>SMS and calls (ridescreen.app version only)</strong></td><td>Alerting your contacts if there is a crash and you do not respond. The Google Play version sends no messages and makes no calls.</td></tr></tbody></table>
+<p>You can remove any of them in Android's settings. Only what depends on it will stop working.</p></div>
+  </section>
+  <section id="phone">
+    <div class="cab"><h2>Data stored on your phone</h2></div>
+    <div class="cont"><ul class="puntos"><li>The bikes you have added, with the name and password of their Wi‑Fi.</li><li>Rides: track, distance, times, speeds and, if you use the watch, heart rate.</li><li>Routes, saved places, parking spots with their photo, maintenance, settings and dash designs.</li><li>The keyless box code, if you enter it.</li><li>The emergency and arrival contacts you choose.</li><li>A technical log of the last 7 days, without passwords or serial numbers.</li><li>If the crash detector notices an impact, the seconds before and after it (the last 10 impacts at most).</li></ul>
+<p>The app does not upload any of this. It leaves the phone only if you share it, for example by sending a log, exporting a route or making a full backup. You delete it in the app or by uninstalling it.</p>
+<p><strong>Android backups.</strong> If Google's backup is on, Android may keep your rides, places and settings in your account. Wi‑Fi passwords, contacts, the passenger pairing, the keyless box code and crash recordings are left out.</p></div>
+  </section>
+  <section id="keyless">
+    <div class="cab"><h2>The bike's keyless box</h2></div>
+    <div class="cont"><p>If you enter your bike's code, the app connects to its box over Bluetooth. It reads the battery voltage and whether the bike is locked, and sends the commands you give: lock, unlock, open the seat or the fuel cap. Everything goes straight from the phone to the bike, without any server.</p></div>
+  </section>
+  <section id="connections">
+    <div class="cab"><h2>Internet connections</h2></div>
+    <div class="cont"><p>These services receive the request and your IP address, like any website you visit. The app sends them no identifier of yours.</p>
+<table class="cmp permisos"><thead><tr><th scope="col">What for</th><th scope="col">Who</th><th scope="col">What they receive</th></tr></thead><tbody><tr><td><strong>Dash map and offline maps</strong></td><td data-app="Who">OpenFreeMap</td><td data-app="What they receive">The area shown or downloaded</td></tr><tr><td><strong>Dash map in mainland China, only if you add your own key</strong></td><td data-app="Who">Tianditu (tianditu.gov.cn)</td><td data-app="What they receive">The area shown and your key</td></tr><tr><td><strong>Map of a saved ride</strong></td><td data-app="Who">OpenStreetMap</td><td data-app="What they receive">The area of the ride</td></tr><tr><td><strong>Working out routes and arrival time</strong></td><td data-app="Who">Valhalla (FOSSGIS), OSRM, or OpenRouteService if you add your own key</td><td data-app="What they receive">Start, destination and stops</td></tr><tr><td><strong>Searching for a place</strong></td><td data-app="Who">Photon (Komoot) and Nominatim (OpenStreetMap)</td><td data-app="What they receive">What you type and your position</td></tr><tr><td><strong>Ride names</strong></td><td data-app="Who">Nominatim</td><td data-app="What they receive">Start and end, rounded to about 100 m</td></tr><tr><td><strong>Street names in “Your traffic lights”</strong></td><td data-app="Who">Nominatim</td><td data-app="What they receive">The position of those junctions, only when you open the screen</td></tr><tr><td><strong>Speed cameras and speed limits</strong></td><td data-app="Who">ridescreen.app and, where we have no data of our own, Overpass (OpenStreetMap)</td><td data-app="What they receive">The area, about 5 km, and the country</td></tr><tr><td><strong>Traffic lights, places and offline roads</strong></td><td data-app="Who">Overpass</td><td data-app="What they receive">The map area</td></tr><tr><td><strong>Weather and rain alert</strong></td><td data-app="Who">Open‑Meteo</td><td data-app="What they receive">Your position or your parking spot, rounded to 1 km</td></tr><tr><td><strong>Petrol stations in Spain</strong></td><td data-app="Who">ridescreen.app</td><td data-app="What they receive">The area, about 25 km</td></tr><tr><td><strong>Design gallery</strong></td><td data-app="Who">ridescreen.app</td><td data-app="What they receive">Which designs you view or download, nothing about you</td></tr><tr><td><strong>Checking for a new version (ridescreen.app version only)</strong></td><td data-app="Who">GitHub</td><td data-app="What they receive">Nothing else</td></tr></tbody></table>
+<ul class="puntos"><li><strong>Speed cameras and limits</strong> are on by default. You can turn them off in the map options.</li><li><strong>Country.</strong> To know whether speed cameras may be shown there, the app asks Android itself for the country. On most phones Google provides the answer.</li><li><strong>Android Auto</strong> and the apps you use in it belong to Google and their authors, under their own terms. RideScreen only carries their picture and sound to the dash.</li><li><strong>Passenger mode.</strong> The two phones talk directly to each other, with no server of ours.</li><li><strong>Opening in another app.</strong> If you open a place in Google Maps, Waze or another app, that app receives the place.</li></ul></div>
+  </section>
+  <section id="server">
+    <div class="cab"><h2>Features that use our server</h2></div>
+    <div class="cont"><p>They use RideScreen's own service, hosted on Cloudflare. Its code is public, in the project's <code>telemetry</code> folder.</p>
+<article class="apartado"><h3>Anonymous usage and crash reports</h3><p>On by default. You can turn them off in Settings › Privacy.</p>
+<ul class="puntos"><li><strong>What is sent:</strong> a random number created on your phone, the app and Android versions, the language, the phone model and its memory, the dash's model and size (a number shared by many bikes), whether the picture reached the dash and, if something fails, a technical text. Before sending it, the app removes passwords, Wi‑Fi names and serial numbers, and rounds any position to about 10 km.</li><li><strong>What is not sent:</strong> your name, your email, your rides, your destinations, or anything that identifies your bike.</li><li><strong>What the server keeps:</strong> that, and the country you connect from. It does not keep your IP address.</li><li><strong>Notice to the developer:</strong> when a new fault appears, or repeats often, the server sends the technical text and the app and Android versions to the developer's private Telegram chat, without your identifier. That way it can be fixed soon.</li><li><strong>How long:</strong> on the server it is deleted after 180 days without activity. That deletion does not reach the Telegram notices.</li></ul></article>
+<article class="apartado"><h3>Share my ride live</h3><p>It starts only when you turn it on. It sends your position, your speed and the name you enter, every few seconds. Anyone with the link sees you on a map. It ends when you stop it, shortly after the ride ends or after 12 hours at most. Positions are deleted 24 hours after it ends.</p></article>
+<article class="apartado"><h3>Group rides</h3><p>Nothing is sent until you create or join a group.</p>
+<ul class="puntos"><li><strong>What is sent:</strong> your position, speed, heading and the nickname you type. If you choose one, also a small photo of you or your bike; if the number plate is visible, the group will see it.</li><li><strong>Quick messages:</strong> if you send one from the watch (fuel, wait, stop, help or OK), the server passes it to the group and it expires 2 to 30 minutes later.</li><li><strong>Who sees it:</strong> only the members of the group. Anyone with the code can join, so share it only with people you ride with.</li><li><strong>Shared route (optional):</strong> only the person who creates the group can share one. Its name, line and stops are sent. If it is longer than 2 km, the first and last 300 metres are removed.</li><li><strong>How long:</strong> no position history is kept. Your nickname and photo are deleted when you leave. Everything about the group is deleted two minutes after its creator ends the ride, ten minutes after the last person leaves and, in any case, 12 hours after it was created.</li></ul>
+<p>Cloudflare, as the host, keeps its own request logs for up to 7 days. They may include the web address of the request (for groups, it contains the group's code) and connection details. RideScreen does not write positions, nicknames or photos to them.</p></article></div>
+  </section>
+  <section id="deletion">
+    <div class="cab"><h2>Asking for your data to be deleted</h2></div>
+    <div class="cont"><ul class="puntos"><li><strong>What is on your phone</strong> you delete yourself.</li><li><strong>Groups and live rides</strong> are deleted automatically within the times above.</li><li><strong>Anonymous reports:</strong> write to <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a> with the identifier shown in Settings › Privacy, and we will delete them. Without that number we cannot tell which ones are yours. The Telegram notices do not carry it, so we cannot find yours there.</li></ul></div>
+  </section>
+  <section id="children">
+    <div class="cab"><h2>Children</h2></div>
+    <div class="cont"><p>RideScreen is for people who ride a motorcycle. It is not aimed at anyone under 18.</p></div>
+  </section>
+  <section id="changes">
+    <div class="cab"><h2>Changes</h2></div>
+    <div class="cont"><p>If anything changes, this page and its date are updated.</p></div>
+  </section>
+</main>
+
+<footer class="pie"><div>
+  <div class="enlaces"><a href="../../../en/">RideScreen</a><a href="../../../en/guide/">Guide</a><a href="../../../en/ios/">iPhone</a><a href="../../../en/watch/">Watch</a><a href="../../dashpacks/">Designs</a><a href="../../../editor/?lang=en">Editor</a><a href="https://github.com/mgb1982/ridescreen-aa">Source code</a><a href="./">Privacy</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div>
+  <p>RideScreen for Android is an independent app: it is not official and is not affiliated with any motorcycle maker or with Google. Android and Android Auto are trademarks of Google LLC. Use it responsibly: eyes always on the road.</p>
+</div></footer>
+
+</body>
+</html>
