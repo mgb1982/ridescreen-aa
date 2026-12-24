@@ -41,7 +41,7 @@ You can remove any of them in Android's settings. Only what depends on it will s
 - The keyless box code, if you enter it.
 - The emergency and arrival contacts you choose.
 - A technical log of the last 7 days, without passwords or serial numbers.
-- If the crash detector notices an impact, the seconds before and after it (the last 10 impacts at most).
+- If the crash detector notices an impact, the seconds before and after it (at most, the last 10 impacts and the last 3 hard bumps).
 
 The app does not upload any of this. It leaves the phone only if you share it, for example by sending a log, exporting a route or making a full backup. You delete it in the app or by uninstalling it.
 

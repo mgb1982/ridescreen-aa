@@ -41,7 +41,7 @@ Puedes quitar cualquiera de ellos en los ajustes de Android. Solo dejará de fun
 - El código de la caja sin llave, si lo pones.
 - Los contactos de emergencia y de llegada que elijas.
 - Un registro técnico de los últimos 7 días, sin contraseñas ni números de serie.
-- Si el detector de caídas nota un golpe, los segundos de antes y de después (como mucho, los 10 últimos golpes).
+- Si el detector de caídas nota un golpe, los segundos de antes y de después (como mucho, los 10 últimos golpes y los 3 últimos baches fuertes).
 
 La app no sube nada de esto. Sale del móvil solo si tú lo compartes, por ejemplo al enviar un registro, exportar una ruta o hacer una copia completa. Lo borras desde la app o desinstalándola.
 
