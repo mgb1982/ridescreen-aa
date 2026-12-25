@@ -94,7 +94,7 @@ let lastSaved = '';
 function setDirty(d) {
   S.dirty = d;
   try { APP && APP.setDirty(d); } catch (e) { /* older app */ }
-  if (d) Draft.later();   // cleared only when saved or discarded, never by opening or starting a design
+  if (d) Draft.later(); else Draft.cancel();   // cleared only when saved or discarded, never by opening or starting a design
 }
 /** The design in progress, kept in the browser (IndexedDB) a moment after every change; cleared once saved. */
 const Draft = {
@@ -110,8 +110,12 @@ const Draft = {
       } catch (e) { ko(e); }
     });
   },
-  async tx(mode, fn) { const db = await this.open(); return new Promise((ok, ko) => { const t = db.transaction('draft', mode); const req = fn(t.objectStore('draft')); t.oncomplete = () => ok(req && req.result); t.onerror = () => ko(t.error); }); },
-  later() { clearTimeout(this.timer); this.timer = setTimeout(() => this.save(), 1500); },
+  async tx(mode, fn) { const db = await this.open(); return new Promise((ok, ko) => { const t = db.transaction('draft', mode); const req = fn(t.objectStore('draft')); if (mode === 'readwrite' && t.commit) t.commit(); t.oncomplete = () => ok(req && req.result); t.onerror = () => ko(t.error); }); },
+  later() { clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 1500); },
+  /** Nothing left to keep: a save still waiting would store a design without changes. */
+  cancel() { clearTimeout(this.timer); this.timer = 0; },
+  /** Save now what is waiting: the page may be closed by the system at any moment once hidden. */
+  flush() { if (!this.timer) return; this.cancel(); this.save(); },
   async save() {
     try {
       const L = [...(S.night || []), ...(S.day || [])];
@@ -121,7 +125,7 @@ const Draft = {
     } catch (e) { /* private mode or no storage: the editor still works */ }
   },
   async load() { try { return await this.tx('readonly', (st) => st.get('current')); } catch (e) { return null; } },
-  async clear() { clearTimeout(this.timer); try { await this.tx('readwrite', (st) => st.delete('current')); } catch (e) { /* nothing kept */ } },
+  async clear() { this.cancel(); try { await this.tx('readwrite', (st) => st.delete('current')); } catch (e) { /* nothing kept */ } },
 };
 async function restoreDraft(d) {
   S.images.clear();
@@ -1072,19 +1076,31 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') { S.sel = -1; refresh(); }
 });
 window.addEventListener('beforeunload', (e) => { if (S.dirty && !APP) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) Draft.flush(); });
+window.addEventListener('pagehide', () => Draft.flush());
 /** Called by the app when the rider presses Back: true = may close now. */
 window.editorCanLeave = () => !S.dirty;
-if (APP) { $('#btn-back').hidden = false; $('#btn-back').addEventListener('click', () => confirmThen(T('confirm_leave'), () => { setDirty(false); APP.close(); })); }
+/** Called by the app when the rider leaves without saving: the draft goes too. The promise ends when it is gone. */
+window.editorDiscard = () => Draft.clear();
+if (APP) { $('#btn-back').hidden = false; $('#btn-back').addEventListener('click', () => confirmThen(T('confirm_leave'), async () => {
+  setDirty(false);
+  await Promise.race([Draft.clear(), new Promise((ok) => setTimeout(ok, 700))]);   // storage that does not answer must not keep the page open
+  APP.close();
+})); }
 
 (async () => {
   translate();
   busy(true);
   try { await Promise.all(Object.values(DP.FONTS).map((f) => document.fonts.load(`20px "${f}"`))); } catch (e) { /* drawn with a fallback */ }
   busy(false);
-  const want = new URLSearchParams(location.search).get('pack');
-  if (APP && want) { try { const b = APP.readPack(want); if (b) { await openBytes(unb64(b), true); return; } } catch (e) { /* start blank */ } }
+  const query = new URLSearchParams(location.search), want = query.get('pack');
+  // Read before opening anything: the first change made afterwards replaces it.
   const d = await Draft.load();
-  await newPack();
+  // resume=1: the system closed the page while there were changes and the app has opened it again. Back to them without
+  // asking; the first setDirty the app gets says whether they were recovered (true) or not (false).
+  if (d && d.json && query.get('resume') === '1') { try { await restoreDraft(d); return; } catch (e) { /* start as usual */ } }
+  if (APP && want) { try { const b = APP.readPack(want); if (b) await openBytes(unb64(b), true); } catch (e) { /* start blank */ } }
+  if (S.savedId == null) await newPack();   // nothing asked for, or it could not be opened
   if (d && d.json) {
     const name = (() => { try { return JSON.parse(d.json).meta.name; } catch (e) { return ''; } })();
     dialog(el('p', { text: T('draft_found').replace('%s', name) }), [[T('draft_discard'), () => Draft.clear()], [T('draft_restore'), () => restoreDraft(d), 'primary']]);
