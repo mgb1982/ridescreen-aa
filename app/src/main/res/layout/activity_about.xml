@@ -108,7 +108,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/rs_thanks_kofi" />
+                    android:ellipsize="none"
+                    android:maxLines="2"
+                    android:paddingHorizontal="12dp"
+                    android:text="@string/rs_thanks_kofi"
+                    android:textSize="14sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_about_website"
@@ -203,7 +207,11 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:text="@string/support_button" />
+                        android:ellipsize="none"
+                        android:maxLines="2"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/support_button"
+                        android:textSize="14sp" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
