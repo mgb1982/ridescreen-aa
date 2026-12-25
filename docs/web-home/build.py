@@ -19,7 +19,14 @@ LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 APK = "https://github.com/mgb1982/ridescreen-aa/releases/latest"
 APP_STORE = "https://apps.apple.com/app/apple-store/id6837837867?pt=129846497&amp;ct=web&amp;mt=8"  # campaign "web" in App Store Connect; escaped for href
 THANKS = ("Melo, Luis Gil, Ricky, <a href=\"https://youtube.com/@inkyenmoto\">Inky en Moto</a>, Francisco Javier S., José Antonio R., Raul, "
-          "Juanma M., Alfonsomicra, Isra, Dionisios S., José Manuel, Karsten, Francesc Xavier M., Jon, Alberto")
+          "Juanma M., Alfonsomicra, Isra, Dionisios S., José Manuel, Karsten, Francesc Xavier M., Jon, Alberto, "
+          "Oscar P., Enrique A., Víctor, Carlos C., José Luis Á., BillieJoeA, Manu, Edu, Estrucher n1, Miguel G., Manuel, "
+          "Raúl T., Oscar M., Vicente, josejacjose, Jorge de O., Jose Luis C., Christophe R., Moisés, Vitigoose, Super Raul, "
+          "Luisfer, Fran @frankiwind, Lello79, fernandovictor74, Nibelungo Alex, Pacoflay, Pitoche, Armando G., IVI-ZONTES, "
+          "ang, Robert L., Francis R., Longa, Zontes 703 t narco, Rafael, Luis P., Takuma_RS, Cristóbal L., Jordi, Arturo O., "
+          "José Antonio, Javier H., Rober, Wilfly Canalla, Zontes 368M 2025, Enrique L., Parejamotoriders, Juan C., "
+          "Martin S., Josep Maria, Nelson D., David Z., Ale_Mtnz, Roberto C., Indio, DEP, Luis R., Rafa, Rieju Xplora, Bubu, "
+          "PDdiamond, JesusF, Ricardo, Voro G., Enrique G.")
 # Headline size against the Spanish one (wide screens, phones), so the longest line of each language fits.
 SIZE = json.loads((HERE / "size.json").read_text(encoding="utf-8")) if (HERE / "size.json").exists() else {}
 # Archivo has no Greek, Cyrillic or Thai.
