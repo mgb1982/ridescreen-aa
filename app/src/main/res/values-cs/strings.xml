@@ -425,7 +425,7 @@
     <string name="setup_toast_transport">Přenos Wi-Fi: %1$s</string>
     <string name="setup_privacy">Soukromí</string>
     <string name="setup_anonymous_telemetry">Anonymní hlášení použití a pádů</string>
-    <string name="setup_anonymous_telemetry_desc">Pro opravu chyb a zjištění, se kterými motorkami funguje, aplikace posílá anonymní hlášení: náhodné ID, verzi aplikace, model a paměť telefonu, verzi Androidu a jazyk, model a rozlišení palubní desky, zda obraz dorazil na palubní desku, a text chyb. Server doplní zemi připojení. Žádný účet, žádné trasy, žádná hesla k Wi‑Fi ani název či sériové číslo motorky.</string>
+    <string name="setup_anonymous_telemetry_desc">Pro opravu chyb a zjištění, se kterými motorkami funguje, aplikace posílá anonymní hlášení: náhodné ID, verzi aplikace, model a paměť telefonu, verzi Androidu a jazyk, model a rozlišení palubní desky, jak daleko se dostalo spojení s palubní deskou, a text chyb. Server doplní zemi připojení. Žádný účet, žádné trasy, žádná hesla k Wi‑Fi ani název či sériové číslo motorky.</string>
     <string name="setup_anonymous_telemetry_on">Zapnuto — anonymní pingy a pády</string>
     <string name="setup_anonymous_telemetry_off">Vypnuto — nic se neodesílá</string>
     <string name="setup_anonymous_id">Anonymní id: %1$s</string>

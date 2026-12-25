@@ -593,7 +593,7 @@
     <string name="setup_toast_transport">Transporte Wi-Fi: %1$s</string>
     <string name="setup_privacy">Privacidad</string>
     <string name="setup_anonymous_telemetry">Informes anónimos de uso y fallos</string>
-    <string name="setup_anonymous_telemetry_desc">Para arreglar fallos y saber en qué motos funciona, la app envía informes anónimos: un identificador aleatorio, la versión de la app, el modelo y la memoria del móvil, la versión de Android y el idioma, el modelo y la resolución del cuadro, si la imagen llegó al cuadro y el texto de los errores. El servidor añade el país de la conexión. Sin cuentas, sin rutas, sin contraseñas del Wi‑Fi y sin el nombre ni el número de serie de tu moto.</string>
+    <string name="setup_anonymous_telemetry_desc">Para arreglar fallos y saber en qué motos funciona, la app envía informes anónimos: un identificador aleatorio, la versión de la app, el modelo y la memoria del móvil, la versión de Android y el idioma, el modelo y la resolución del cuadro, hasta qué paso llegó la conexión con el cuadro y el texto de los errores. El servidor añade el país de la conexión. Sin cuentas, sin rutas, sin contraseñas del Wi‑Fi y sin el nombre ni el número de serie de tu moto.</string>
     <string name="setup_anonymous_telemetry_on">Activado — pings y fallos anónimos</string>
     <string name="setup_anonymous_telemetry_off">Desactivado — no se sube nada</string>
     <string name="setup_anonymous_id">Id anónimo: %1$s</string>

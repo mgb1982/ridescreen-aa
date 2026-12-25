@@ -33,6 +33,7 @@ object AnonymousTelemetry {
     private const val MAX_PAYLOAD = 40_000
     private const val PING_INTERVAL_MS = 20L * 60L * 60L * 1000L // ~daily-ish, 20h
     private const val ERROR_COOLDOWN_MS = 30L * 60L * 1000L
+    private const val ATTEMPT_FLUSH_DELAY_MS = 20_000L
 
     private val io = Executors.newSingleThreadExecutor { r ->
         Thread(r, "opencfmoto-telemetry").apply { isDaemon = true }
@@ -50,6 +51,7 @@ object AnonymousTelemetry {
                 ensureUuid(ctx)
                 enqueuePendingCrash(ctx)
                 maybeEnqueuePing(ctx)
+                maybeEnqueueAttempt(ctx)
                 flush(ctx)
             } catch (_: Exception) {
             }
@@ -145,6 +147,24 @@ object AnonymousTelemetry {
         enqueue(ctx, "ping", null)
     }
 
+    /** The one extra ping after the first attempt to connect ([DashReport.extraDue]). */
+    private fun maybeEnqueueAttempt(ctx: Context) {
+        if (!DashReport.extraDue(ctx)) return
+        // A ping still waiting for a network already carries whatever is known when it leaves.
+        val q = readQueue(ctx)
+        if ((0 until q.length()).none { q.optJSONObject(it)?.optString("type") == "ping" }) enqueue(ctx, "ping", null)
+        DashReport.extraQueued(ctx)
+    }
+
+    /**
+     * An attempt to connect ended (picture, stop or error). Sent a little later: the bike's Wi-Fi has no internet, and
+     * the mobile data uplink, or the way back to the home Wi-Fi, takes some seconds. If it fails it stays queued.
+     */
+    fun onAttemptEnded(ctx: Context) {
+        io.execute { try { maybeEnqueueAttempt(ctx) } catch (_: Exception) {} }
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ flushSoon(ctx) }, ATTEMPT_FLUSH_DELAY_MS)
+    }
+
     private fun enqueuePendingCrash(ctx: Context) {
         val text = CrashGuard.pendingCrashText(ctx) ?: return
         val fp = fingerprint(text)
@@ -210,7 +230,10 @@ object AnonymousTelemetry {
                 // Too old: not worth sending any more.
                 if (TelemetryQueueRules.isExpired(item.optLong("ts", 0L), System.currentTimeMillis())) continue
                 val dash = DashReport.outcome(ctx)
-                val outcome = postOne(ctx, url, uuid, item, dash)
+                val reached = DashReport.reached(ctx)
+                val fields = DashReport.fields(ctx, dash)
+                val step = DashReport.step(ctx, reached, fields?.dash)
+                val outcome = postOne(ctx, url, uuid, item, fields, step)
                 if (outcome == TelemetryQueueRules.Outcome.DROP) {
                     // The server rejected this very item (413/400…): it can never succeed, and kept it would block the rest.
                     continue
@@ -222,7 +245,7 @@ object AnonymousTelemetry {
                     }
                     break
                 } else if (item.optString("type") == "ping") {
-                    DashReport.delivered(ctx, dash)
+                    DashReport.delivered(ctx, dash, reached, step)
                     prefs(ctx).edit().putLong(KEY_LAST_PING_MS, System.currentTimeMillis())
                         .putString(KEY_PING_ENDPOINT, url).apply()
                 }
@@ -233,7 +256,7 @@ object AnonymousTelemetry {
         }
     }
 
-    private fun postOne(ctx: Context, url: String, uuid: String, item: JSONObject, dash: DashReport.Outcome?): TelemetryQueueRules.Outcome {
+    private fun postOne(ctx: Context, url: String, uuid: String, item: JSONObject, dash: DashReport.Fields?, step: DashReport.Step?): TelemetryQueueRules.Outcome {
         return try {
             val body = JSONObject()
             body.put("uuid", uuid)
@@ -242,8 +265,9 @@ object AnonymousTelemetry {
             body.put("versionCode", BuildConfig.VERSION_CODE)
             body.put("store", BuildConfig.STORE)
             body.put("platform", "android")
-            // Dash model, its screen size and whether the picture got there: the compatibility list.
-            DashReport.fields(ctx, dash)?.let { f ->
+            // Dash model, its screen size, whether the picture got there and, if not, how far it got: the compatibility list.
+            step?.let { body.put("step", it.id) }
+            dash?.let { f ->
                 body.put("dash", f.dash)
                 f.dashRes?.let { body.put("dashRes", it) }
                 body.put("link", f.link)

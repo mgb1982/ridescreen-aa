@@ -153,7 +153,7 @@ Vandaag: %2$d min van deur tot deur · gebruikelijk: %3$d min.</string>
     <string name="tv_music_dropped">Het nummer kon niet worden gemengd, dus de video is zonder muziek gemaakt. Stuur me alstublieft het log.</string>
     <string name="bb_outcome_test">Simulatie (test)</string>
     <string name="telemetry_notice_title">Anonieme meldingen</string>
-    <string name="telemetry_notice_body">Om fouten op te lossen en te weten met welke motoren de app werkt, stuurt de app anonieme meldingen: een willekeurig id, de appversie, het model en geheugen van de telefoon, de Android-versie en de taal, het model en de resolutie van het dashboard, of het beeld op het dashboard aankwam en de tekst van fouten. De server voegt het land van de verbinding toe. Geen account, geen routes, geen wifi-wachtwoorden en geen naam of serienummer van uw motor.\n\nU kunt dit nu of op elk moment uitschakelen via Instellingen → Privacy.</string>
+    <string name="telemetry_notice_body">Om fouten op te lossen en te weten met welke motoren de app werkt, stuurt de app anonieme meldingen: een willekeurig id, de appversie, het model en geheugen van de telefoon, de Android-versie en de taal, het model en de resolutie van het dashboard, hoe ver de verbinding met het dashboard kwam en de tekst van fouten. De server voegt het land van de verbinding toe. Geen account, geen routes, geen wifi-wachtwoorden en geen naam of serienummer van uw motor.\n\nU kunt dit nu of op elk moment uitschakelen via Instellingen → Privacy.</string>
     <string name="telemetry_notice_ok">OK</string>
     <string name="telemetry_notice_off">Uitschakelen</string>
     <string name="telemetry_notice_off_done">Anonieme meldingen uitgeschakeld</string>

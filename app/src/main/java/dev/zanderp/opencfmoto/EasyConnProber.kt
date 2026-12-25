@@ -749,6 +749,7 @@ class EasyConnProber(
                 log("[:$port] <<< bike connected from ${client.remoteSocketAddress}")
                 P2pClientDiscovery.stop("the dash connected back")
                 everConnected = true
+                DashReport.onDashAnswered()
                 if (port != PORT_PXC_CTRL) { mediaSeen = true; controlOnlySessions = 0 }
                 reconnectAttempts = 0            // a fresh connection resets the retry budget
                 liveConns.incrementAndGet()

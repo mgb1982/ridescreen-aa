@@ -113,8 +113,8 @@ When **Anonymous usage & crash reports** is on (Setup → Privacy):
 | Random UUID generated on the phone | Name, email, Google account |
 | App version / Android API level / UI locale | Bike SSID, Wi‑Fi password, QR secrets |
 | Phone model (e.g. “samsung SM-S918B”) and installed RAM, rounded | Serial numbers, IMEI, advertising ID |
-| Dash model id (a number shared by thousands of bikes), its screen size, and whether the picture reached it *(only after the notice that says so)* | Bike name, dash serial number, MAC address |
-| Occasional “still installed” heartbeat | GPS trip routes or destinations |
+| Dash model id (a number shared by thousands of bikes), its screen size, and how far the connection with it got: no pairing code saved, code saved, attempt, Android Auto ready, bike Wi‑Fi, dash answered or picture shown *(only after the notice that says so)* | Bike name, dash serial number, MAC address |
+| Occasional “still installed” heartbeat (about once a day at most, plus one after the first attempt to connect) | GPS trip routes or destinations |
 | Redacted crash stack / short error text | Dash video, camera frames, contacts |
 
 If the phone has no internet (or is only on the bike SoftAP), events stay in a

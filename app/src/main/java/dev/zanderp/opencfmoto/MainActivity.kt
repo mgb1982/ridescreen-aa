@@ -912,6 +912,7 @@ class MainActivity : AppCompatActivity() {
                 DashCards.farewell(this) { stopEverything() }
                 return@setOnClickListener
             }
+            DashReport.automatic = false
             if (DependencyPrompt.showForConnect(this, forScan = false)) {
                 log("→ Connect blocked — missing dependencies (see dialog)")
                 return@setOnClickListener
@@ -1265,6 +1266,7 @@ class MainActivity : AppCompatActivity() {
                     log("→ Auto-connect: Android Auto service running with no session (left over) — starting a fresh Connect")
                 }
                 if ((!AndroidAutoService.isRunning || AndroidAutoService.isOrphan) && !ConnectionState.phase.busy) {
+                    DashReport.automatic = true
                     activity.startConnect(saved)
                 }
             } catch (e: Exception) {

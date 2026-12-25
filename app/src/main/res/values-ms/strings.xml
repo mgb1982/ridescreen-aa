@@ -636,7 +636,7 @@
     <string name="setup_toast_transport">Pengangkutan Wi‑Fi: %1$s</string>
     <string name="setup_privacy">Privasi</string>
     <string name="setup_anonymous_telemetry">Laporan penggunaan &amp; ranap tanpa nama</string>
-    <string name="setup_anonymous_telemetry_desc">Untuk membaiki pepijat dan mengetahui motosikal yang sesuai dengan apl ini, apl menghantar laporan tanpa nama: id rawak, versi apl, model dan memori telefon, versi Android dan bahasa, model dan saiz skrin papan pemuka, sama ada gambar sampai ke papan pemuka, dan teks ralat. Pelayan menambah negara sambungan. Tiada akaun, tiada laluan, tiada kata laluan Wi‑Fi dan tiada nama atau nombor siri motosikal anda.</string>
+    <string name="setup_anonymous_telemetry_desc">Untuk membaiki pepijat dan mengetahui motosikal yang sesuai dengan apl ini, apl menghantar laporan tanpa nama: id rawak, versi apl, model dan memori telefon, versi Android dan bahasa, model dan saiz skrin papan pemuka, sejauh mana sambungan ke papan pemuka berjalan, dan teks ralat. Pelayan menambah negara sambungan. Tiada akaun, tiada laluan, tiada kata laluan Wi‑Fi dan tiada nama atau nombor siri motosikal anda.</string>
     <string name="setup_anonymous_telemetry_on">Hidup — ping &amp; laporan ranap tanpa nama</string>
     <string name="setup_anonymous_telemetry_off">Mati — tiada yang dimuat naik</string>
     <string name="setup_anonymous_id">Id tanpa nama: %1$s</string>

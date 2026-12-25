@@ -153,7 +153,7 @@ Hari ini: %2$d min dari pintu ke pintu · biasa: %3$d min.</string>
     <string name="tv_music_dropped">Lagu tidak dapat diadun, jadi video dibuat tanpa lagu. Tolong hantar log kepada saya.</string>
     <string name="bb_outcome_test">Simulasi (ujian)</string>
     <string name="telemetry_notice_title">Laporan tanpa nama</string>
-    <string name="telemetry_notice_body">Untuk membaiki pepijat dan tahu motosikal mana yang disokong apl ini, ia menghantar laporan tanpa nama: ID rawak, versi apl, model dan memori telefon, versi Android dan bahasa, model dan saiz skrin papan pemuka, sama ada gambar sampai ke papan pemuka, dan teks ralat. Pelayan menambah negara sambungan. Tiada akaun, tiada laluan, tiada kata laluan Wi‑Fi dan tiada nama atau nombor siri motosikal anda.\n\nAnda boleh mematikannya sekarang atau pada bila-bila masa dalam Tetapan → Privasi.</string>
+    <string name="telemetry_notice_body">Untuk membaiki pepijat dan tahu motosikal mana yang disokong apl ini, ia menghantar laporan tanpa nama: ID rawak, versi apl, model dan memori telefon, versi Android dan bahasa, model dan saiz skrin papan pemuka, sejauh mana sambungan ke papan pemuka berjalan, dan teks ralat. Pelayan menambah negara sambungan. Tiada akaun, tiada laluan, tiada kata laluan Wi‑Fi dan tiada nama atau nombor siri motosikal anda.\n\nAnda boleh mematikannya sekarang atau pada bila-bila masa dalam Tetapan → Privasi.</string>
     <string name="telemetry_notice_ok">OK</string>
     <string name="telemetry_notice_off">Matikan</string>
     <string name="telemetry_notice_off_done">Laporan tanpa nama dimatikan</string>

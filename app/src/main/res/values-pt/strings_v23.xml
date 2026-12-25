@@ -150,7 +150,7 @@
     <string name="tv_music_dropped">Não foi possível misturar a música, por isso o vídeo foi criado sem ela. Envia-me o registo.</string>
     <string name="bb_outcome_test">Simulação (teste)</string>
     <string name="telemetry_notice_title">Relatórios anónimos</string>
-    <string name="telemetry_notice_body">Para corrigir erros e saber em que motas funciona, a aplicação envia relatórios anónimos: um ID aleatório, a versão da aplicação, o modelo e a memória do telemóvel, a versão do Android e o idioma, o modelo e a resolução do painel, se a imagem chegou ao painel e o texto dos erros. O servidor acrescenta o país da ligação. Sem conta, sem rotas, sem palavras-passe do Wi‑Fi e sem o nome nem o número de série da tua mota.\n\nPodes desativá-los agora ou a qualquer momento em Definições → Privacidade.</string>
+    <string name="telemetry_notice_body">Para corrigir erros e saber em que motas funciona, a aplicação envia relatórios anónimos: um ID aleatório, a versão da aplicação, o modelo e a memória do telemóvel, a versão do Android e o idioma, o modelo e a resolução do painel, até que passo chegou a ligação ao painel e o texto dos erros. O servidor acrescenta o país da ligação. Sem conta, sem rotas, sem palavras-passe do Wi‑Fi e sem o nome nem o número de série da tua mota.\n\nPodes desativá-los agora ou a qualquer momento em Definições → Privacidade.</string>
     <string name="telemetry_notice_ok">OK</string>
     <string name="telemetry_notice_off">Desativar</string>
     <string name="telemetry_notice_off_done">Relatórios anónimos desativados</string>

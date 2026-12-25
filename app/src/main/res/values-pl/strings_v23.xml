@@ -150,7 +150,7 @@
     <string name="tv_music_dropped">Nie udało się zmiksować utworu, więc wideo powstało bez niego. Proszę, wyślij mi log.</string>
     <string name="bb_outcome_test">Symulacja (test)</string>
     <string name="telemetry_notice_title">Anonimowe raporty</string>
-    <string name="telemetry_notice_body">Aby naprawiać błędy i wiedzieć, z którymi motocyklami działa, aplikacja wysyła anonimowe raporty: losowy identyfikator, wersję aplikacji, model i pamięć telefonu, wersję Androida i język, model i rozdzielczość kokpitu, informację, czy obraz dotarł do kokpitu, oraz tekst błędów. Serwer dodaje kraj połączenia. Bez konta, bez tras, bez haseł Wi‑Fi oraz bez nazwy i numeru seryjnego motocykla.\n\nMożesz je wyłączyć teraz lub w dowolnym momencie w Ustawienia → Prywatność.</string>
+    <string name="telemetry_notice_body">Aby naprawiać błędy i wiedzieć, z którymi motocyklami działa, aplikacja wysyła anonimowe raporty: losowy identyfikator, wersję aplikacji, model i pamięć telefonu, wersję Androida i język, model i rozdzielczość kokpitu, informację, do którego etapu doszło połączenie z kokpitem, oraz tekst błędów. Serwer dodaje kraj połączenia. Bez konta, bez tras, bez haseł Wi‑Fi oraz bez nazwy i numeru seryjnego motocykla.\n\nMożesz je wyłączyć teraz lub w dowolnym momencie w Ustawienia → Prywatność.</string>
     <string name="telemetry_notice_ok">OK</string>
     <string name="telemetry_notice_off">Wyłącz</string>
     <string name="telemetry_notice_off_done">Anonimowe raporty wyłączone</string>

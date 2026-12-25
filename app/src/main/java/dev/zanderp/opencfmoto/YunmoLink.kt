@@ -211,6 +211,7 @@ class YunmoLink(
         video?.requestKeyframe(
             if (preferMapNav) "yunmo-after-map-navi-type-start" else "yunmo-after-start-mirror",
         )
+        DashReport.onDashAnswered()
         ConnectionState.set(
             Phase.PXC_CONNECTING,
             "Yunmo :$port ${encW}x${encH}" + if (preferMapNav) " map-nav" else " mirror",

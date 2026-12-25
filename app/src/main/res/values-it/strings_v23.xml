@@ -153,7 +153,7 @@ Oggi: %2$d min porta a porta · di solito: %3$d min.</string>
     <string name="tv_music_dropped">Non è stato possibile mixare la canzone, quindi il video è stato creato senza. Mandami il log, per favore.</string>
     <string name="bb_outcome_test">Simulazione (prova)</string>
     <string name="telemetry_notice_title">Rapporti anonimi</string>
-    <string name="telemetry_notice_body">Per correggere i bug e sapere su quali moto funziona, l’app invia rapporti anonimi: un id casuale, la versione dell’app, il modello e la memoria del telefono, la versione di Android e la lingua, il modello e la risoluzione del cruscotto, se l’immagine è arrivata al cruscotto e il testo degli errori. Il server aggiunge il paese della connessione. Nessun account, nessun percorso, nessuna password Wi‑Fi e nessun nome o numero di serie della tua moto.\n\nPuoi disattivarli ora o quando vuoi in Impostazioni → Privacy.</string>
+    <string name="telemetry_notice_body">Per correggere i bug e sapere su quali moto funziona, l’app invia rapporti anonimi: un id casuale, la versione dell’app, il modello e la memoria del telefono, la versione di Android e la lingua, il modello e la risoluzione del cruscotto, fino a che punto è arrivata la connessione con il cruscotto e il testo degli errori. Il server aggiunge il paese della connessione. Nessun account, nessun percorso, nessuna password Wi‑Fi e nessun nome o numero di serie della tua moto.\n\nPuoi disattivarli ora o quando vuoi in Impostazioni → Privacy.</string>
     <string name="telemetry_notice_ok">OK</string>
     <string name="telemetry_notice_off">Disattiva</string>
     <string name="telemetry_notice_off_done">Rapporti anonimi disattivati</string>
