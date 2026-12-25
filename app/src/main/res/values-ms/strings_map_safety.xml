@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_safety_radar">Kamera had laju</string>
+    <string name="map_safety_section_radar">Kamera zon</string>
+    <string name="map_safety_red_light">Kamera lampu merah</string>
+    <string name="map_safety_section">Zon</string>
+    <string name="map_safety_average">purata</string>
+    <string name="map_safety_voice_radar">Kamera had laju dalam %1$s</string>
+    <string name="map_safety_voice_section_radar">Kamera zon dalam %1$s</string>
+    <string name="map_safety_voice_red_light">Kamera lampu merah dalam %1$s</string>
+    <string name="map_safety_voice_metres">%1$d meter</string>
+    <string name="map_safety_voice_feet">%1$d kaki</string>
+    <string name="map_safety_voice_slow_down">Perlahankan</string>
+    <string name="map_safety_voice_limit_exceeded">Had laju dilebihi</string>
+    <string name="map_safety_settings_title">Kamera dan had laju</string>
+    <string name="map_safety_enabled">Kamera, zon dan had laju</string>
+    <string name="map_safety_voice_cameras">Suara: pengumuman kamera</string>
+    <string name="map_safety_voice_slow">Suara: “Perlahankan” dan had dilebihi</string>
+    <string name="map_safety_tolerance">Toleransi melebihi had: %1$d%%</string>
+    <string name="map_safety_minimum">Margin minimum: %1$d km/h</string>
+    <string name="map_safety_source">© Penyumbang OpenStreetMap (ODbL)</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="speed_volume_title">Kelantangan mengikut laju</string>
+    <string name="speed_volume_desc">Menaikkan kelantangan media telefon (suara navigasi dan muzik) apabila anda menunggang lebih laju, untuk mengatasi bunyi angin. Kelantangan anda sendiri ialah asas: ubah bila-bila masa dan penambahan kelantangan turut berubah. Dijeda semasa butang hendal mengawal Android Auto.</string>
+    <string name="speed_volume_off">Mati</string>
+    <string name="speed_volume_low">Rendah</string>
+    <string name="speed_volume_medium">Sederhana</string>
+    <string name="speed_volume_high">Tinggi</string>
+    <string name="speed_volume_status_off">Mati</string>
+    <string name="speed_volume_status_waiting">Menunggu sambungan motosikal…</string>
+    <string name="speed_volume_status_paused">Dijeda: butang hendal mengunci kelantangan</string>
+    <string name="speed_volume_status_no_gps">Aktif: menunggu kelajuan GPS…</string>
+    <string name="speed_volume_status_live">Aktif: %1$d km/h · tambahan +%2$d</string>
+    <string name="speed_volume_advanced_show">Lanjutan ▾</string>
+    <string name="speed_volume_advanced_hide">Lanjutan ▴</string>
+    <string name="speed_volume_custom">Lengkung tersuai (menggantikan lengkung tahap)</string>
+    <string name="speed_volume_start_label">Mula menambah pada: %1$d km/h</string>
+    <string name="speed_volume_step_label">Tambah satu langkah setiap: %1$d km/h</string>
+    <string name="speed_volume_max_label">Tambahan maksimum: +%1$d langkah</string>
+    <string name="speed_volume_custom_hint">Langkah mengikut skala kelantangan 15 langkah. Tahap selain Mati tetap mesti dipilih supaya lengkung tersuai berfungsi.</string>
+</resources>

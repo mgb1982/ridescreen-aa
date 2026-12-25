@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obd_odo_ask_msg">ECU menunjukkan %1$s. Guna sebagai jarak tempuh motosikal ini?</string>
+    <string name="obd_odo_yes">Ya, guna</string>
+    <string name="obd_odo_no">Tidak</string>
+    <string name="obd_odo_warn_msg">Km ECU berubah daripada %1$s kepada %2$s. Itu kelihatan pelik, jadi ia tidak digunakan. Guna nilai baharu?</string>
+    <string name="obd_odo_accept">Guna nilai baharu</string>
+    <string name="obd_odo_dismiss">Abaikan</string>
+    <string name="obd_odo_last">Bacaan ECU terakhir: %1$s (%2$s)</string>
+    <string name="obd_odo_take">Ambil jarak tempuh daripada ECU</string>
+    <string name="obd_odo_ask_cmp">ECU menunjukkan %1$s dan apl mempunyai %2$s. Guna nilai ECU sebagai jarak tempuh motosikal ini?</string>
+    <string name="obd_odo_take_confirm">ECU menunjukkan %1$s, lebih rendah daripada %2$s dalam apl. Gantikan jarak tempuh apl dengan nilai ECU?</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rs_about_tagline">Android Auto tanpa wayar pada papan pemuka motor anda (papan pemuka Carbit/EasyConnect), dengan pembaikan dan tambahan untuk Zontes 125X / ZT125T-X. Berdasarkan OpenCfMoto.</string>
+    <string name="rs_about_community">Soalan, log atau motosikal baharu? Buka isu di GitHub atau tanya dalam kumpulan. Derma membantu menampung kos.</string>
+    <string name="rs_about_issues">GitHub</string>
+    <string name="rs_about_copyright">© 2026 Alexandru (zanderp), OpenCfMoto\n© 2026 Manel (mgb1982), RideScreen AA</string>
+    <string name="rs_about_copyright_body">RideScreen AA diselenggara oleh Manel (mgb1982). Ia ialah terbitan OpenCfMoto, © 2026 Alexandru (zanderp), dan seperti itu, perisian bebas di bawah GNU AGPL v3 atau lebih baharu: lihat LICENSE dan NOTICE dalam repositori.</string>
+    <string name="rs_about_original">Projek asal: OpenCfMoto (zanderp)</string>
+    <string name="rs_about_source">Kod sumber RideScreen AA</string>
+    <string name="rs_about_credits">• Alexandru (zanderp) — pencipta OpenCfMoto, apl yang menjadi asas RideScreen AA. Terima kasih!\n• Manel (mgb1982) — RideScreen AA: pembaikan jam papan pemuka, apl Wear OS, reka bentuk baharu, tambahan perjalanan\n\nOpenCfMoto sendiri dibina atas komuniti open-cfmoto:\n• dcoletto / coletz — kerja asal QR &amp; EasyConn\n• BojanJ — integrasi penerima Android Auto\n• richardbizik — sokongan 1000 MT‑X\n• ionutradu252 / open-cflink — kawalan hendal, margin, sambung semula &amp; kemasan\n• eugen0309 — laluan Wi‑Fi Direct / CL‑C450\n• Martin Escudero (martinescudero) — laluan pelayan unit kepala Android Auto 17.4+\n• Glifaus — keep-alive Wi‑Fi Direct\n• sashop2001 — DPI AA, pencetus Bluetooth, Bulgaria\n• Authoritt — nota medan telemetri kenderaan\n• headunit-revived — tindanan unjuran Android Auto (AGPL)\n\nDan semua yang menguji motosikal, berkongsi log, dan mengemukakan isu.\n\nTerima kasih istimewa untuk versi 2.4:\n• Melo — kerana meminjamkan iPhone untuk ujian iOS\n• Inky en Moto — untuk log yang membuatkan T350X berfungsi dan videonya tentang apl ini (youtube.com/@inkyenmoto)\n• Luis Gil — atas bantuannya dengan pembaca OBD\n• Semua penguji binaan ujian 2.4\n\nPenyokong di Ko-fi — terima kasih!\n• Francisco Javier S.\n• José Antonio R.\n• Raul\n• Luis Gil\n• INKY\n• Juanma M.\n• Alfonsomicra\n• Isra\n• Dionisios S.\n• José Manuel\n• Karsten\n• Francesc Xavier M.\n• Jon\n• Alberto\n• Penyokong tanpa nama</string>
+    <string name="rs_thanks_title">Terima kasih, Alexandru</string>
+    <string name="rs_thanks_body">RideScreen AA wujud berkat OpenCfMoto, dicipta oleh Alexandru (zanderp). Sambungan ke papan pemuka, Android Auto tanpa wayar, peta, kawalan dan hampir semua yang apl ini lakukan adalah hasil kerjanya dan komuniti open-cfmoto yang dihimpunkannya. RideScreen AA hanya menambah beberapa perkara di atasnya. Jika apl ini berguna kepada anda, sokonglah dia juga.</string>
+    <string name="rs_thanks_kofi">❤ Sokong Alexandru (Ko-fi)</string>
+    <string name="rs_thanks_github">OpenCfMoto di GitHub</string>
+    <string name="rs_thanks_discord">Discord OpenCfMoto</string>
+    <string name="rs_bikes_tested_title">Diuji dengan RideScreen AA</string>
+    <string name="rs_bikes_tested">Zontes 125X (ZT125T-X) · 125V · 150X · 150V: semuanya berfungsi, termasuk jam papan pemuka yang sentiasa tepat, apl Wear OS dan tambahan perjalanan. Papan pemuka sama, fairing berbeza.\nZontes 368 G / 368 K / 368 E: disahkan berfungsi; imej muat pada skrin besar sejak sambungan pertama.\nDalam ujian: Zontes 125M (bersambung melalui hotspot telefon) dan Zontes 350D (QR Wi‑Fi Direct). Ada satu? Log anda membantu.\nGPX DZ2 (dilaporkan)</string>
+</resources>

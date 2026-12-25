@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_packs_title">Reka bentuk diimport</string>
+    <string name="dash_packs_hint">Reka bentuk ialah fail .rsdash. Buka satu daripada WhatsApp, Telegram atau Fail, atau import di sini.</string>
+    <string name="dash_pack_import">Import…</string>
+    <string name="dash_pack_share">Kongsi</string>
+    <string name="dash_pack_delete">Padam</string>
+    <string name="dash_pack_delete_confirm">Padam “%1$s” daripada telefon ini?</string>
+    <string name="dash_pack_imported">“%1$s” diimport</string>
+    <string name="dash_pack_updated">“%1$s” dikemas kini</string>
+    <string name="dash_pack_failed">Fail itu bukan reka bentuk RideScreen: %1$s</string>
+    <string name="dash_pack_unavailable">Tersedia %1$s</string>
+    <string name="dash_pack_use_now">Guna sekarang</string>
+    <string name="dash_pack_later">Nanti</string>
+    <string name="dash_pack_title">Reka bentuk RideScreen</string>
+    <string name="dash_pack_open_label">Reka bentuk RideScreen</string>
+    <string name="dash_pack_share_text">Reka bentuk papan pemuka “%1$s” untuk RideScreen AA. Buka fail dengan apl untuk mengimportnya.</string>
+    <string name="dash_pack_create">Cipta…</string>
+    <string name="dash_pack_edit">Sunting</string>
+    <string name="dash_editor_leave">Ada perubahan yang belum disimpan. Tinggalkan editor?</string>
+    <string name="dash_editor_leave_yes">Tinggalkan</string>
+    <string name="dash_style_prev">Reka bentuk sebelumnya</string>
+    <string name="dash_style_next">Reka bentuk seterusnya</string>
+    <string name="dash_style_swipe_hint">leret untuk tukar</string>
+    <string name="dash_sample_title">Nilai contoh (pratonton sahaja)</string>
+    <string name="dash_sample_speed">Kelajuan: %1$s km/h</string>
+    <string name="dash_sample_rpm">RPM: %1$s</string>
+    <string name="dash_sample_coolant">Penyejuk: %1$s °C</string>
+    <string name="dash_sample_volt">Voltan: %1$s V</string>
+    <string name="wait_aa_title">Menunggu Android Auto…</string>
+    <string name="wait_aa_hint">Buka Android Auto pada telefon. Jika tidak bermula, hentikan dan sambung semula.</string>
+</resources>

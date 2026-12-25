@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_clock_resync">Segerak semula jam papan pemuka (Zontes)</string>
+    <string name="setup_clock_resync_desc">Memutuskan sambungan beberapa saat dan menyambung semula supaya papan pemuka mengambil masa sekali lagi. Pintar: hanya apabila papan pemuka meminta masa terlewat (tanda segerak gagal), sehingga 3 kali. Sentiasa sekali: pada sambungan pertama setiap kali papan pemuka dimulakan. Hanya berfungsi pada papan pemuka Zontes.</string>
+    <string name="setup_clock_resync_smart">Pintar</string>
+    <string name="setup_clock_resync_once">Sentiasa sekali</string>
+    <string name="clock_resyncing">⏱ Melaraskan jam papan pemuka…</string>
+</resources>

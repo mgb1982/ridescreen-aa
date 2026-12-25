@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="safe_delete_task_title">Padam tugasan?</string>
+    <string name="safe_delete_task_msg">“%1$s” dan seluruh sejarahnya akan dipadam. Ini tidak boleh dibuat asal.</string>
+    <string name="safe_delete_place_title">Padam tempat?</string>
+    <string name="safe_delete_offline_title">Padam peta luar talian?</string>
+    <string name="safe_delete_confirm_msg">“%1$s” akan dipadam. Ini tidak boleh dibuat asal.</string>
+</resources>

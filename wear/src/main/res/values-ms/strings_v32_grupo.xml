@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_count">%1$d dalam kumpulan</string>
+    <string name="grp_next_stop">Hentian seterusnya %1$s</string>
+    <string name="grp_fuel">Petrol</string>
+    <string name="grp_wait">Tunggu saya</string>
+    <string name="grp_stop">Berhenti</string>
+    <string name="grp_help">Saya perlukan bantuan</string>
+    <string name="grp_ok">Semua baik</string>
+    <string name="grp_ago">%1$d min lalu</string>
+</resources>

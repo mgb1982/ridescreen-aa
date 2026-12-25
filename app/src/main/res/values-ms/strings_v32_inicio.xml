@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn32_mode_change">tukar antara Android Auto dan peta RideScreen</string>
+    <string name="hn32_style_next">Gaya seterusnya</string>
+    <string name="hn32_style_prev">Gaya sebelumnya</string>
+    <string name="hn32_recording_cd">Merakam perjalanan ini. Ketik untuk melihatnya atau menghentikannya</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_dash_title">Kemalangan? Memaklumkan kenalan anda dalam %1$d s</string>
+    <string name="crash_dash_cancel">Untuk membatalkan: ketik Saya OK pada telefon atau jam anda, atau tekan butang yang sama pada motosikal 3 kali berturut-turut</string>
+    <string name="crash_dash_test_tag">UJIAN</string>
+    <string name="crash_warn_call">Benarkan panggilan (ketik di sini)</string>
+</resources>

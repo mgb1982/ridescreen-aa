@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_dash_title">Papan pemuka</string>
+    <string name="home_dash_style">Gaya</string>
+    <string name="home_dash_sub_on">Memaparkan %1$s pada papan pemuka</string>
+    <string name="home_dash_sub_ready">%1$s · sedia dipaparkan pada papan pemuka</string>
+    <string name="home_dash_sub_off">%1$s · sambungkan motosikal untuk memaparkannya</string>
+    <string name="home_dash_at_connect_on">Dibuka dalam papan pemuka semasa menyambung: hidup</string>
+    <string name="home_dash_at_connect_off">Dibuka dalam papan pemuka semasa menyambung: mati</string>
+</resources>

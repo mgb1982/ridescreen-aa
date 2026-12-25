@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_hub_title">Tetapan</string>
+    <string name="settings_sec_connection">Sambungan</string>
+    <string name="settings_sec_connection_sub">Sambung auto, menunggu motosikal, bunyi, pembantu persediaan</string>
+    <string name="settings_sec_display">Skrin papan pemuka</string>
+    <string name="settings_sec_display_sub">Suaikan skrin dengan papan pemuka, tema siang/malam, mod kuasa</string>
+    <string name="settings_sec_dashboard">Papan pemuka</string>
+    <string name="settings_sec_dashboard_sub">Gaya, latar belakang, medan, susunan kad, warna, skala</string>
+    <string name="settings_sec_handlebar">Hendal dan kawalan</string>
+    <string name="settings_sec_handlebar_sub">Butang, lengah tekan, kelantangan mengikut kelajuan</string>
+    <string name="settings_sec_route">Di jalan raya</string>
+    <string name="settings_sec_route_sub">Log perjalanan, tempat letak, amaran hujan, getaran belokan</string>
+    <string name="settings_sec_watch">Jam (Wear OS)</string>
+    <string name="settings_sec_watch_sub">Panduan jam</string>
+    <string name="settings_sec_privacy">Privasi dan sandaran</string>
+    <string name="settings_sec_privacy_sub">Laporan tanpa nama, log, eksport, sandaran penuh</string>
+    <string name="settings_sec_advanced">Lanjutan</string>
+    <string name="settings_sec_advanced_sub">Diwarisi daripada OpenCfMoto: profil motosikal, resolusi, Wi-Fi, makmal jam</string>
+    <string name="settings_adv_notice">Tetapan diwarisi daripada OpenCfMoto: biasanya anda tidak perlu menyentuhnya.</string>
+    <string name="settings_reset_defaults">Kembali ke nilai lalai</string>
+    <string name="settings_reset_confirm">Pulihkan nilai lalai blok ini sahaja?</string>
+    <string name="settings_reset_done">Nilai lalai dipulihkan</string>
+    <string name="settings_initial_assistant">Pembantu persediaan</string>
+    <string name="settings_watch_desc">Pasang dan gunakan RideScreen pada jam Wear OS anda. Panduan menerangkan setiap langkah.</string>
+    <string name="settings_diag_title">Diagnostik</string>
+    <string name="dvr_probe_entry">Pengesan kamera dash (ujian)</string>
+    <string name="backup_full_desc">Sandaran penuh: setiap tetapan, perjalanan, tempat dan motosikal pada telefon ini dalam satu .zip — jaga kerahsiaannya, ia mengandungi kod Wi‑Fi dan kunci pintar.</string>
+    <string name="backup_full_save">Simpan sandaran penuh</string>
+    <string name="backup_full_restore">Pulihkan sandaran</string>
+    <string name="backup_restore_title">Pulihkan sandaran penuh?</string>
+    <string name="backup_restore_message">Sandaran daripada %1$s (RideScreen AA %2$s).\n\nIa menggantikan tetapan, perjalanan, tempat dan motosikal telefon ini dengan yang ada dalam sandaran. Apl dimulakan semula selepas itu.</string>
+    <string name="backup_restore_confirm">Pulihkan</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_fail_engine_running">Tidak dikunci: enjin sedang hidup.</string>
+    <string name="live_notif_title">Berkongsi lokasi anda</string>
+    <string name="live_notif_text">Sesiapa yang mempunyai pautan boleh melihat kedudukan anda</string>
+    <string name="live_notif_stop">Henti</string>
+</resources>

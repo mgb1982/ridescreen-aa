@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_parked_measured">%1$s · jarak pada %2$s</string>
+    <string name="widget_reading_old">Bacaan terakhir %1$s</string>
+    <string name="crash_contact_remove_desc">Alih keluar kenalan kecemasan %1$s</string>
+    <string name="crash_contact_remove_title">Alih keluar %1$s?</string>
+    <string name="crash_contact_remove_msg">Orang ini tidak akan lagi menerima mesej amaran kemalangan.</string>
+    <string name="crash_contact_remove_yes">Alih keluar</string>
+    <string name="bgloc_settings">Tetapan apl</string>
+    <string name="bgloc_already">Lokasi sudah dibenarkan sepanjang masa.</string>
+    <string name="bgloc_row_sub">Lokasi hanya dibenarkan semasa apl dibuka</string>
+</resources>

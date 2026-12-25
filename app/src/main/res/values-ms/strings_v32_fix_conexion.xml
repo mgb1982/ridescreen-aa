@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_port_busy">Penerima Android Auto tidak dapat dimulakan: port 5288 sedang digunakan. Tutup mana-mana salinan apl yang lain, tunggu beberapa saat dan ketik Sambung sekali lagi.</string>
+    <string name="conn_detail_mirror_ended">Android menamatkan perkongsian skrin (mengunci telefon boleh menyebabkannya). Mulakan pencerminan semula.</string>
+    <string name="main_mirror_ready_body">Berkongsi seluruh skrin paling sesuai untuk menunggang. Jika anda memilih satu apl, kekalkannya pada skrin: di latar belakang Android tidak menghantar gambar.\n\nJangan kunci telefon: Android mungkin menghentikan perkongsian.\n\nMenyentuh papan pemuka tidak mengawal apl telefon.</string>
+    <string name="main_mirror_already">Skrin sudah ada pada papan pemuka. Untuk mula semula, ketik Henti dahulu.</string>
+</resources>

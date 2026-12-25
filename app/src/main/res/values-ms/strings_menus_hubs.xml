@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Utama</string>
+    <string name="tab_trips">Perjalanan</string>
+    <string name="tab_bike">Motor</string>
+    <string name="tab_settings">Tetapan</string>
+    <string name="hub_map">Peta dan laluan</string>
+    <string name="hub_sub_map">Perjalanan bebas, laluan dan GPX</string>
+    <string name="hub_year">Rumusan tahun</string>
+    <string name="hub_sub_year">Km anda, perjalanan terbaik dan zon</string>
+    <string name="hub_sub_trips_list">Semua perjalanan anda</string>
+    <string name="hub_sub_garage">Motosikal dan QR anda</string>
+    <string name="hub_key_sub">Kunci pintar (PKE)</string>
+    <string name="hub_sub_obd">Bacaan langsung dan ujian pembaca</string>
+    <string name="hub_sub_crash">dan kotak hitam</string>
+    <string name="obd_throttle_reset_title">Tetap semula penentukuran pendikit</string>
+    <string name="obd_throttle_reset_sub">Pendikit penuh = %1$s %% daripada ECU</string>
+    <string name="obd_throttle_reset_confirm">Pendikit yang dipaparkan diskalakan semula mengikut nilai yang dipelajari daripada motosikal anda. Tetapkan semula kepada nilai lalai (65 %) supaya dipelajari semula dari perjalanan seterusnya?</string>
+    <string name="obd_throttle_reset_do">Tetap semula</string>
+</resources>

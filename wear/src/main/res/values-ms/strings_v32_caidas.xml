@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_cancelling">Membatalkan…</string>
+    <string name="crash_unconfirmed">Telefon tidak menjawab. Batalkan pada telefon.</string>
+    <string name="crash_sending">Menghantar SMS…</string>
+    <string name="crash_failed">SMS tidak dihantar. Minta bantuan jika perlu.</string>
+</resources>

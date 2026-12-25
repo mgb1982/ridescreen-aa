@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_coolant">Penyejuk</string>
+    <string name="dash_throttle">Pendikit</string>
+    <string name="dash_battery">Bateri</string>
+    <string name="dash_no_obd">Tiada data OBD</string>
+    <string name="dash_need_stream">Sambungkan motosikal dahulu: Android Auto belum ada pada papan pemuka</string>
+    <string name="dash_shortcut">Papan pemuka</string>
+    <string name="controls_dash_title">Papan pemuka</string>
+    <string name="controls_dash_desc">Memaparkan RPM, kelajuan, penyejuk, pendikit dan bateri daripada penyesuai OBD anda pada papan pemuka menggantikan Android Auto. Tanpa data OBD, kelajuan datang daripada GPS telefon.</string>
+    <string name="controls_dash_show">Papar papan pemuka pada skrin motor</string>
+    <string name="controls_dash_hide">Kembali ke Android Auto</string>
+    <string name="controls_dash_start">Mula di papan pemuka apabila motosikal bersambung</string>
+    <string name="controls_dash_fields">Medan kelihatan</string>
+    <string name="controls_dash_design">Gaya papan pemuka</string>
+    <string name="dash_design_sport">Sport</string>
+    <string name="dash_design_racing">Racing</string>
+    <string name="dash_design_touring">Touring</string>
+    <string name="controls_dash_card_order">Susunan kad</string>
+    <string name="controls_dash_card_order_title">Susunan kad</string>
+    <string name="controls_dash_card_up">Alih ke atas</string>
+    <string name="controls_dash_card_down">Alih ke bawah</string>
+    <string name="controls_dash_accent">Warna aksen</string>
+    <string name="controls_dash_accent_title">Warna aksen</string>
+    <string name="controls_dash_accent_style">Warna gaya</string>
+    <string-array name="dash_obd_field_names">
+        <item>RPM</item>
+        <item>Kelajuan</item>
+        <item>Penyejuk</item>
+        <item>Voltan</item>
+        <item>Beban dikira</item>
+        <item>Suhu udara masuk</item>
+        <item>Tekanan barometrik</item>
+        <item>Beban mutlak</item>
+        <item>Pendikit</item>
+    </string-array>
+    <string name="controls_dash_nav_arrow">Anak panah belokan seterusnya</string>
+    <string name="controls_dash_nav_arrow_hint">Membaca belokan seterusnya daripada Android Auto supaya papan pemuka dapat memaparkannya. Berkuat kuasa pada sambungan seterusnya.</string>
+</resources>

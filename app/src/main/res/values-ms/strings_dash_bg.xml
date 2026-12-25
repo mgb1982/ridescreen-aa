@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_bg_title">Latar belakang</string>
+    <string name="dash_bg_original">Asal</string>
+    <string name="dash_bg_image">Imej…</string>
+    <string name="dash_bg_fill">Penuhkan</string>
+    <string name="dash_bg_fit">Muat</string>
+    <string name="dash_bg_veil">Tirai: %1$d%%</string>
+    <string name="dash_bg_remove">Buang imej</string>
+    <string name="dash_bg_hint">Gambar anda sendiri, contohnya lambang pasukan anda. Ia kekal pada telefon ini.</string>
+    <string name="dash_bg_failed">Tidak dapat menggunakan imej itu. Cuba yang lain.</string>
+</resources>

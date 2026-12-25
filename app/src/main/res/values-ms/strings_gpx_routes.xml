@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gpx_open_with">Laluan GPX</string>
+    <string name="gpx_my_routes">Laluan saya</string>
+    <string name="gpx_reverse">Terbalikkan laluan</string>
+    <string name="gpx_reverse_on">Diterbalikkan · ketik untuk lalui seperti yang dirakam</string>
+    <string name="gpx_delete_route">Padam laluan</string>
+    <string name="gpx_stops_count">%1$d hentian</string>
+    <string name="gpx_stops_left_out">%1$d hentian ditinggalkan (paling banyak %2$d)</string>
+    <string name="gpx_has_jumps">%1$d lompatan antara bahagian trek</string>
+</resources>

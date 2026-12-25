@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_routes">Laluan</string>
+    <string name="rt_clear_dest">Alih keluar destinasi</string>
+    <string name="rt_options">Pilihan laluan</string>
+    <string name="rt_options_next">Terpakai pada laluan seterusnya yang anda kira</string>
+    <string name="rt_opt_fun">Laluan menarik (lebih banyak selekoh)</string>
+    <string name="rt_opt_tolls">Elak tol</string>
+    <string name="rt_opt_highways">Elak lebuh raya</string>
+    <string name="rt_opt_weather">Cuaca di laluan</string>
+    <string name="rt_wx_title">Cuaca di laluan</string>
+    <string name="rt_wx_loading">Menyemak cuaca…</string>
+    <string name="rt_wx_none">Cuaca tidak tersedia sekarang</string>
+    <string name="rt_wx_dry">Tiada hujan dijangka di laluan</string>
+    <string name="rt_wx_dry_partial">Tiada hujan dijangka pada titik yang ada data</string>
+    <string name="rt_wx_rain">Hujan sekitar %1$s, berhampiran km %2$d (%3$d %%)</string>
+    <string name="rt_wx_rain_start">Hujan tepat di permulaan (%1$d %%)</string>
+    <string name="rt_wx_start">Mula</string>
+    <string name="rt_wx_dest">Destinasi</string>
+    <string name="rt_wx_km">km %1$d</string>
+    <string name="rt_wx_no_data">Tiada data</string>
+    <string name="rt_my_routes">Laluan saya</string>
+    <string name="rt_my_routes_sub">Laluan GPX yang disimpan untuk diikuti, dengan panduan suara</string>
+    <string name="rt_planner">Perancang laluan</string>
+    <string name="rt_planner_sub">Pantas, menarik atau pergi balik</string>
+    <string name="rt_plan_fast">Pantas</string>
+    <string name="rt_plan_fun">Menarik</string>
+    <string name="rt_plan_circuit">Pergi balik</string>
+    <string name="rt_import">Import GPX</string>
+    <string name="rt_import_sub">Tambah laluan GPX ke Laluan saya</string>
+    <string name="rt_lights_sub">Tempat anda paling kerap berhenti dan berapa lama anda menunggu</string>
+    <string name="rt_pax_sub">Ambil destinasi pembonceng anda</string>
+    <string name="rt_connect_mode">Apa yang dipaparkan Sambung pada papan pemuka</string>
+    <string name="rt_connect_mode_locked">Tidak boleh diubah semasa menyambung atau memancar</string>
+</resources>

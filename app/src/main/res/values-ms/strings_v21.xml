@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trips_logging_off">Rakaman perjalanan dimatikan: perjalanan baharu tidak disimpan (dan tidak dikira untuk rekod, trofi atau penyelenggaraan).</string>
+    <string name="trips_logging_enable">Hidupkan</string>
+    <string name="trips_logging_enabled">Rakaman perjalanan dihidupkan — perjalanan anda yang seterusnya akan disimpan</string>
+    <string name="conn_detail_need_nearby">Benarkan Peranti berdekatan — Android Auto memerlukannya untuk bermula pada papan pemuka</string>
+    <string name="conn_detail_need_bt_on">Hidupkan Bluetooth — Android Auto memerlukannya untuk bermula pada papan pemuka</string>
+    <string name="conn_detail_wifi_off">Wi‑Fi telefon dimatikan — hidupkan untuk menyambung</string>
+    <string name="conn_detail_bike_wifi_not_found">Wi‑Fi motor tidak ditemui: hidupkan motor dan letakkan papan pemuka pada antara muka pencerminan skrin (skrin 3 pada 125X), kemudian Sambung</string>
+    <string name="wifi_picker_hint">Jika Android meminta untuk menyambung ke %1$s, ketik Sambung: itu Wi‑Fi motor anda</string>
+    <string name="wifi_off_title">Hidupkan Wi‑Fi</string>
+    <string name="wifi_off_message">RideScreen AA menyambung ke motor melalui Wi‑Fi, dan Wi‑Fi telefon anda dimatikan. Hidupkannya (anda tidak perlu menyertai sebarang rangkaian) dan Sambung akan diteruskan dengan sendiri.</string>
+    <string name="wifi_off_turn_on">Hidupkan Wi‑Fi</string>
+    <string name="fuel_title">Petrol berdekatan</string>
+    <string name="fuel_pill">⛽ Petrol berdekatan (harga 95)</string>
+    <string name="fuel_sort_price">Termurah</string>
+    <string name="fuel_sort_distance">Terdekat</string>
+    <string name="fuel_locating">Mencari lokasi anda…</string>
+    <string name="fuel_loading">Mendapatkan harga…</string>
+    <string name="fuel_no_location">Belum ada lokasi: benarkan lokasi untuk RideScreen AA dan hidupkan GPS.</string>
+    <string name="fuel_offline">Tidak dapat mendapatkan harga. Semak sambungan anda dan cuba lagi.</string>
+    <string name="fuel_only_spain">Harga petrol hanya tersedia di Sepanyol buat masa ini.</string>
+    <string name="fuel_none">Tiada stesen dengan 95 dalam lingkungan %1$d km.</string>
+    <string name="fuel_subtitle">Petrol 95 · dalam lingkungan %1$d km · harga Kementerian pada %2$s · ketik untuk navigasi</string>
+    <string name="fuel_cheapest">termurah</string>
+    <string name="help_pill">❓ Bantuan</string>
+    <string name="help_title">Bantuan</string>
+    <string name="help_guide">📖 Panduan pemasangan</string>
+    <string name="help_share_logs">📤 Kongsi log</string>
+    <string name="help_whats_new">✨ Yang baharu</string>
+    <string name="help_report">🐞 Laporkan masalah</string>
+    <string name="park_photo_button">📸 Letak motor dengan foto</string>
+    <string name="park_photo_no_camera">Tiada apl kamera tersedia</string>
+    <string name="park_photo_saved">Tempat letak motor disimpan bersama foto</string>
+    <string name="parked_options_title">Motor anda</string>
+    <string name="parked_walk">🚶 Berjalan ke sana</string>
+    <string name="parked_view_photo">📷 Lihat foto</string>
+    <string name="parked_add_photo">📸 Tambah foto</string>
+    <string name="parked_retake_photo">📸 Ambil foto semula</string>
+    <string name="parked_delete">🗑️ Lupakan tempat ini</string>
+    <string name="whats_new_title_25">Yang baharu dalam v2.5</string>
+    <string name="whats_new_title">Yang baharu dalam v2.6.1</string>
+    <string name="whats_new_body">🪟 Reka bentuk dengan tetingkap Android Auto: reka bentuk .rsdash boleh mengekalkan sebuah segi empat tepat tempat Android Auto dipaparkan, dengan data anda di sekelilingnya. Dalam editor, ia ialah lapisan “Android Auto”.
+
+🎵 Muzik terputus akibat penjimat papan pemuka: Android Auto tidak lagi dilancarkan semula apabila ia hanya senyap. (dalam ujian)
+
+🧠 Memori: cache gambar dilepaskan apabila sistem memintanya. (dalam ujian)
+
+🩹 Membetulkan ranap apabila notis kemas kini atau hotspot muncul pada skrin yang sudah tiada.
+
+⏳ Skrin menunggu: “Menunggu Android Auto… N s”, dengan petunjuk selepas 30 s.</string>
+    <string name="whats_new_ok">Faham</string>
+    <string name="whats_new_body_25">📊 Papan pemuka anda, cara anda: 9 reka bentuk baharu, warna aksen, foto latar belakang anda sendiri dan skrin terpisah dengan Android Auto + data.\n\n⏱️ Pemasa 0–60 dan 0–100 km/h dengan kiraan detik pada papan pemuka.\n\n🏍️ Perjalanan anda dirakam walaupun telefon dalam poket. Sudut condong, daya G dan kadar denyutan jantung dalam papan pemuka dan video, serta gaya video HUD baharu.\n\n⌚ Kunci motor dari jam anda, dan kemas kini apl jam dari telefon anda.\n\n🔌 OBD: jarak tempuh motor anda, dan pendikit diskalakan semula untuk mencapai 100 %.\n\n🏠 Menu baharu: Utama, Perjalanan, Motor dan Tetapan (Bantuan kini ada dalam Tetapan).\n\n☕ RideScreen AA percuma, tanpa iklan dan dibangunkan oleh seorang individu dengan bantuan anda. Jika ia menemani anda menunggang, anda boleh menyokongnya di bawah.</string>
+    <string name="park_photo_need_camera">Benarkan kamera untuk mengambil foto tempat letak motor</string>
+    <string name="fit_open">🎯 Suaikan skrin dengan papan pemuka (langsung)</string>
+    <string name="fit_open_hint">Anak panah pada telefon, hasil secara langsung pada motor. Sambung dahulu untuk melihatnya pada papan pemuka.</string>
+    <string name="fit_title">Suaikan dengan papan pemuka</string>
+    <string name="fit_status_live">● Langsung: lihat papan pemuka motor</string>
+    <string name="fit_status_offline">Tidak bersambung: anda boleh laras, tetapi sambung ke motor untuk melihatnya secara langsung.</string>
+    <string name="fit_how">Papan pemuka menunjukkan bingkai kuning: di situlah Android Auto dilukis. Gerakkan setiap tepi dengan anak panahnya sehingga garisan kuning tepat pada tepi skrin yang kelihatan, pada keempat-empat sisi. Tekan lama anak panah untuk bergerak lebih laju.</string>
+    <string name="fit_margins_now">Atas %1$d · bawah %2$d · kiri %3$d · kanan %4$d px\nKawasan Android Auto: %5$d × %6$d</string>
+    <string name="fit_step_fine">Halus (2 px)</string>
+    <string name="fit_step_coarse">Laju (10 px)</string>
+    <string name="fit_mode_title">Cara mengisi bingkai</string>
+    <string name="fit_mode_fill">Penuhkan</string>
+    <string name="fit_mode_fit">Imej penuh</string>
+    <string name="fit_mode_stretch">Regang</string>
+    <string name="fit_mode_hint">Penuhkan: tiada jalur hitam, mungkin terpotong sedikit. Imej penuh: tiada yang terpotong, ada jalur hitam. Regang: memenuhi segalanya, sedikit herot. Berubah secara langsung.</string>
+    <string name="fit_shape_title">Bentuk panel untuk Android Auto</string>
+    <string name="fit_shape_manual">Manual: %1$d × %2$d. Android Auto menyusun skrinnya mengikut bentuk ini.</string>
+    <string name="fit_shape_off">Mati: Android Auto menggunakan bentuk piawainya.</string>
+    <string name="fit_shape_auto_is">Automatik: %1$d × %2$d (daripada motor anda).</string>
+    <string name="fit_shape_auto_unknown">Automatik: belum diketahui (sambung sekali).</string>
+    <string name="fit_shape_from_frame">= bingkai</string>
+    <string name="fit_shape_save">Simpan saiz</string>
+    <string name="fit_shape_auto">Automatik</string>
+    <string name="fit_shape_hint">Jika peta kelihatan terpotong atau kemik selepas dibingkaikan, ketik “= bingkai kuning” supaya Android Auto melukis tepat pada saiz itu. Berfungsi untuk panel menegak juga. Yang ini memerlukan Android Auto dimulakan semula.</string>
+    <string name="fit_shape_invalid">Masukkan lebar dan tinggi (16 atau lebih)</string>
+    <string name="fit_shape_reconnect">Bentuk baharu dikenakan apabila Android Auto dimulakan semula. Mulakan semula sekarang? Papan pemuka menjadi hitam selama beberapa saat.</string>
+    <string name="fit_shape_reconnect_now">Mulakan semula sekarang</string>
+    <string name="fit_shape_reconnect_later">Nanti</string>
+    <string name="fit_shape_saved_next">Disimpan: dikenakan pada sambungan seterusnya</string>
+    <string name="fit_undo">Buat asal</string>
+    <string name="fit_reset">Lalai motor</string>
+    <string name="fit_done">Selesai</string>
+    <string name="fit_more_options">Resolusi, orientasi dan halaman margin lama: kembali dalam Tetapan → Skrin &amp; paparan ←</string>
+    <string name="bt_trigger_channel">Motor dikesan</string>
+    <string name="bt_trigger_title">%1$s dihidupkan</string>
+    <string name="bt_trigger_text">Ketik untuk menyambung ke papan pemuka</string>
+    <string name="mic_perm_title">Mikrofon untuk arahan suara</string>
+    <string name="mic_perm_message">Untuk menggunakan “Ok Google”, butang suara interkom atau jam semasa bersambung, RideScreen AA memerlukan mikrofon.\n\nPilih “Semasa menggunakan apl”. Dengan “Hanya kali ini” atau “Tanya setiap kali”, suara boleh berhenti berfungsi di tengah perjalanan.</string>
+    <string name="mic_perm_allow">Benarkan</string>
+    <string name="mic_perm_settings">Buka tetapan</string>
+    <string name="mic_perm_not_now">Bukan sekarang</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="motion_calib_title">Tentukur sudut condong</string>
+    <string name="motion_calib_sub_off">Belum ditentukur: condong tidak dirakam</string>
+    <string name="motion_calib_sub_on">Ditentukur pada %1$s</string>
+    <string name="motion_calib_msg">Letakkan telefon pada pemegangnya, dengan motosikal tegak dan berhenti, kemudian ketik Tentukur. Kekal diam selama 2 saat. Condong dan daya G hanya dirakam apabila telefon ditentukur pada pemegang; penentukuran tamat bersama perjalanan.</string>
+    <string name="motion_calib_go">Tentukur</string>
+    <string name="motion_calib_clear">Buang penentukuran</string>
+    <string name="motion_calib_running">Mengukur… kekalkan motosikal diam</string>
+    <string name="motion_calib_ok">Ditentukur. Condong dan daya G akan dirakam dalam perjalanan anda.</string>
+    <string name="motion_calib_moving">Motosikal sedang bergerak. Berhenti dan cuba lagi.</string>
+    <string name="motion_calib_notstill">Telefon bergerak. Kekalkan motosikal diam dan cuba lagi.</string>
+    <string name="motion_calib_nosensor">Telefon ini tiada giroskop atau penderia pecutan.</string>
+    <string name="tvl_lean">CONDONG</string>
+    <string name="tvl_pulse">DENYUTAN</string>
+</resources>

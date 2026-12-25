@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tune_title">Penalaan video (eksperimen)</string>
+    <string name="tune_heat">Hadkan video apabila telefon panas</string>
+    <string name="tune_heat_desc">Menghadkan kadar bit dan kadar bingkai berdasarkan suhu telefon, selain kawalan penyesuaian.</string>
+    <string name="tune_repeat">Kekalkan satu gambar setiap 0.1 s pada skrin pegun</string>
+    <string name="tune_repeat_desc">Membantu dok yang memotong video apabila tiada apa-apa bergerak. Tidak digunakan dalam Penjimat bateri.</string>
+    <string name="tune_loss">Kurangkan kualiti hanya apabila pautan tepu</string>
+    <string name="tune_loss_desc">Mengira pautan terputus berasingan daripada pautan perlahan, jadi Wi-Fi yang hilang tidak lagi menurunkan kualiti gambar.</string>
+    <string name="tune_intra">Intra-refresh (makmal)</string>
+    <string name="tune_intra_desc">Penyegaran bergulir dan bukannya bingkai kunci besar berkala, jika pengekod telefon menyokongnya.</string>
+</resources>

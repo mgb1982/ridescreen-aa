@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_route_title">Laluan kumpulan</string>
+    <string name="grp_route_follow">Ikut laluan ini</string>
+    <string name="grp_route_share">Kongsi laluan</string>
+    <string name="grp_route_stop">Henti berkongsi</string>
+    <string name="grp_route_newer">Ada laluan yang lebih baharu</string>
+    <string name="grp_route_consent">Laluan dan hentian yang anda kongsi dilihat oleh ahli kumpulan yang lain dan dipadam apabila perjalanan tamat.</string>
+    <string name="grp_route_none_saved">Buka GPX dalam Peta dahulu, supaya ia ada dalam “Laluan saya”.</string>
+    <string name="grp_route_wait">Tunggu %1$d s sebelum menukar laluan lagi.</string>
+    <string name="grp_route_failed">Laluan tidak dapat dikongsi.</string>
+    <string name="grp_route_sent">Laluan dikongsi dengan kumpulan.</string>
+    <string name="grp_route_keep">Simpan ke Laluan saya</string>
+    <string name="grp_route_kept">Disimpan ke Laluan saya.</string>
+    <string name="grp_route_common_stop">Hentian seterusnya kumpulan: %1$s</string>
+    <string name="grp_route_common_stop_at">Hentian seterusnya kumpulan: %1$s · %2$s</string>
+    <string name="grp_route_trim_note">Ia dihantar tanpa 300 m pertama dan terakhirnya.</string>
+    <string name="grp_route_trim_stops">Ia dihantar tanpa 300 m pertama dan terakhirnya, begitu juga %1$d hentian di dalamnya.</string>
+    <string name="grp_evt_last">%1$s paling belakang, %2$s di belakang</string>
+    <string name="grp_evt_behind_many">%1$d tertinggal, yang terjauh %2$s di belakang</string>
+</resources>

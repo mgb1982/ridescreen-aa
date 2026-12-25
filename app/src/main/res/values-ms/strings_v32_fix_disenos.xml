@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_pack_exists">“%1$s” sudah dipasang. Gantikan dengan fail ini?</string>
+    <string name="dash_pack_replace">Gantikan</string>
+    <string name="margins_too_big">Margin ini meninggalkan ruang terlalu sedikit pada papan pemuka. Yang sah terakhir dikekalkan.</string>
+</resources>

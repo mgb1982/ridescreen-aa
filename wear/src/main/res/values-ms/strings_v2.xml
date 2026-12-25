@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_title">🅿️ MOTOSIKAL ANDA</string>
+    <string name="find_waiting_gps">Mencari GPS…</string>
+    <string name="find_maps">Arah</string>
+    <string name="find_none">Belum ada tempat parkir disimpan</string>
+    <string name="find_parked_ago">Diparkir %1$s</string>
+    <string name="find_here">Anda betul-betul di situ! 🏍️</string>
+    <string name="status_hus_off">⚠️ Mulakan pelayan unit kepala AA</string>
+    <string name="tile_tap_compass">Ketik untuk mencarinya</string>
+    <string name="park_page_find">🧭 Cari</string>
+</resources>

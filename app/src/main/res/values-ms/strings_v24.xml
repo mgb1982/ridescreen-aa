@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dc_good_morning">Selamat pagi</string>
+    <string name="dc_good_afternoon">Selamat petang</string>
+    <string name="dc_good_evening">Selamat malam</string>
+    <string name="dc_streak_days">hari berturut-turut</string>
+    <string name="dc_rain_soon">Kemungkinan hujan: %1$d%% dalam beberapa jam akan datang</string>
+    <string name="dc_wx_clear">cerah</string>
+    <string name="dc_wx_cloudy">berawan</string>
+    <string name="dc_wx_fog">kabus</string>
+    <string name="dc_wx_rain">hujan</string>
+    <string name="dc_wx_snow">salji</string>
+    <string name="dc_wx_storm">ribut</string>
+    <string name="dc_bye_title">Jumpa lagi · ringkasan hari ini</string>
+    <string name="dc_km_today">km hari ini</string>
+    <string name="dc_min">min</string>
+    <string name="dc_kmh_avg">km/h purata</string>
+    <string name="dc_kmh_max">km/h maks</string>
+    <string name="dc_parked_photo">Diparkir · foto disimpan</string>
+    <string name="dc_parked">Diparkir</string>
+    <string name="dc_rain_tomorrow">Esok 8:00: %1$d%% kemungkinan hujan · bawa pakaian hujan</string>
+    <string name="pke_unlock_scan_code_too">Juga kod PKE (…%1$s).</string>
+</resources>

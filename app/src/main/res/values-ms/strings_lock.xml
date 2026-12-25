@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_ends_trip">Mengunci menamatkan perjalanan</string>
+    <string name="lock_ends_trip_desc">Apabila anda mengunci motosikal dari apl, ia menyimpan tempat anda meletak dan berhenti menayangkan. Tidak semasa bergerak (melebihi 5 km/h) atau dengan enjin hidup.</string>
+    <string name="pke_fail_moving">Tidak dikunci: motosikal sedang bergerak.</string>
+    <string name="pke_fail_moving_any">Tidak dilakukan: motosikal sedang bergerak.</string>
+</resources>

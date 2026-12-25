@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obd_entry">🔌 Pembaca OBD (ujian)</string>
+    <string name="obd_title">Pembaca OBD (ujian)</string>
+    <string name="obd_no_adapter">Tiada penyesuai OBD yang digandingkan ditemui.\n\nGandingkan ELM327 dahulu dalam Android → Bluetooth (PIN biasanya 1234 atau 0000) dan tutup sebarang apl OBD lain (Torque). Digandingkan sekarang: %1$s</string>
+    <string name="obd_pick_other">Pilih daripada senarai gandingan</string>
+    <string name="obd_pick_title">Yang mana satu penyesuai OBD?</string>
+    <string name="obd_intro">Membaca unit kawalan enjin melalui %1$s: data yang ditawarkan, nilai semasa, kod kerosakan tersimpan dan 20 s RPM, kelajuan, suhu dan pendikit secara langsung.\n\nBaca sahaja: ia tidak pernah memadam kod atau menghantar apa-apa ke motosikal. Kunci kontak dihidupkan (enjin hidup lebih baik) dan Torque ditutup.</string>
+    <string name="obd_start">Mula</string>
+    <string name="obd_connecting">Menyambung ke penyesuai…</string>
+    <string name="obd_fail_link">Tidak dapat menyambung ke penyesuai. Adakah ia digandingkan, berkuasa (kunci kontak hidup) dan tidak digunakan oleh apl lain?</string>
+    <string name="obd_fail_ecu">Penyesuai menjawab tetapi unit kawalan enjin tidak. Hidupkan kunci kontak (atau hidupkan enjin) dan cuba lagi.</string>
+    <string name="obd_share_hint">Semuanya juga ada dalam log: ❓ Bantuan → Kongsi log.</string>
+    <string name="obd_live_on">Guna penyesuai ini semasa unjuran</string>
+    <string name="obd_live_off">Berhenti menggunakannya semasa unjuran</string>
+    <string name="obd_live_enabled">Membaca %1$s semasa unjuran: enjin hidup/mati kini datang daripada RPM sebenar.</string>
+    <string name="obd_live_disabled">Bacaan berterusan dimatikan.</string>
+</resources>

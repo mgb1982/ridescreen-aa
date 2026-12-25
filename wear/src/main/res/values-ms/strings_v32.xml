@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pad_title">Kawalan papan pemuka</string>
+    <string name="pad_hint">Bezel: ke hadapan / ke belakang</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stat_clock_stuck">00:00? mula semula</string>
+    <string name="clock_stuck_body">Papan pemuka masih belum mengambil masa selepas beberapa percubaan, dan menyambung semula tidak membantu kali ini. Yang berkesan ialah memulakannya semula: dengan motosikal berhenti, kunci dan buka kunci (atau matikan dan hidupkan kunci). Cuba sekali lagi juga?</string>
+</resources>

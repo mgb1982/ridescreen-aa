@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_failed">📨 Mesej kepada %1$s tidak dihantar. Ketik tempat itu sekali lagi untuk mencuba semula.</string>
+    <string name="wear_update_busy">Kemas kini jam sedang berjalan.</string>
+    <string name="wear_update_wrong_app">Fail itu bukan apl jam bagi apl ini.</string>
+    <string name="wear_update_wrong_signature">Apl jam itu ditandatangani dengan kunci lain, jadi ia tidak dihantar.</string>
+</resources>

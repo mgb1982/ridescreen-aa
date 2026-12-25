@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_sending">Menghantar SMS kepada %1$s…</string>
+    <string name="crash_send_retry">SMS kepada %1$s belum dihantar. Mencuba lagi…</string>
+    <string name="crash_send_failed">Tidak dapat mengesahkan SMS kepada %1$s. Minta bantuan jika perlu.</string>
+    <string name="crash_warn_location">Hidupkan lokasi dan benarkan untuk apl: tanpanya, jatuh tidak dikesan (ketik di sini)</string>
+</resources>

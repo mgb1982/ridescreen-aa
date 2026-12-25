@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_phone_clock">Masa</string>
+    <string name="dash_phone_trip">Perjalanan</string>
+    <string name="dash_phone_moving">Masa bergerak</string>
+    <string name="dash_phone_avg">Purata</string>
+    <string name="dash_phone_max">Laju maks</string>
+    <string name="dash_phone_battery">Bateri telefon</string>
+    <string name="dash_phone_turn">Belokan seterusnya</string>
+    <string name="dash_phone_alt">Altitud</string>
+    <string name="dash_phone_heading">Arah</string>
+    <string name="dash_phone_outside">Luar</string>
+</resources>

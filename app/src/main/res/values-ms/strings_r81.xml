@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_gone_channel">Motosikal tidak ditemui</string>
+    <string name="bike_gone_title">Berhenti menunggu motosikal</string>
+    <string name="bike_gone_text">Motosikal dimatikan selama 20 minit, jadi apl berhenti mencarinya untuk menjimatkan bateri. Ketik Sambung apabila anda kembali ke motosikal.</string>
+    <string name="tr_channel">Trofi</string>
+    <string name="tr_unlocked_title">🏆 Trofi dibuka!</string>
+    <string name="tr_screen_title">Trofi</string>
+    <string name="tr_header">%1$d daripada %2$d dibuka</string>
+    <string name="tr_next">Seterusnya</string>
+    <string name="tr_earned_on">Diperoleh pada %1$s</string>
+    <string name="tr_card_line">🏆 Trofi: %1$d daripada %2$d · lihat semua ›</string>
+    <string name="tr_distance">Kilometer</string>
+    <string name="tr_distance_d">Tunggang sejauh %1$s km keseluruhannya</string>
+    <string name="tr_longest">Perjalanan jauh</string>
+    <string name="tr_longest_d">Satu perjalanan sejauh %1$s km atau lebih</string>
+    <string name="tr_speed">Laju tertinggi</string>
+    <string name="tr_speed_d">Capai %1$s km/h (GPS)</string>
+    <string name="tr_streak">Tak berhenti</string>
+    <string name="tr_streak_d">Tunggang %1$s hari berturut-turut</string>
+    <string name="tr_rides">Setia</string>
+    <string name="tr_rides_d">Simpan %1$s perjalanan</string>
+    <string name="tr_hours">Masa atas motor</string>
+    <string name="tr_hours_d">%1$s jam menunggang</string>
+    <string name="tr_months">Sepanjang tahun</string>
+    <string name="tr_months_d">Tunggang dalam %1$s bulan berbeza</string>
+    <string name="tr_early">Awal pagi</string>
+    <string name="tr_early_d">Mulakan perjalanan sebelum 7:00</string>
+    <string name="tr_night">Penunggang malam</string>
+    <string name="tr_night_d">Tamatkan perjalanan selepas 23:00</string>
+    <string name="tr_weekend">Penunggang hujung minggu</string>
+    <string name="tr_weekend_d">Tunggang pada hari Sabtu dan Ahad dalam hujung minggu yang sama</string>
+</resources>

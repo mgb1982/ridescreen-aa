@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chr_title">Pemasa 0–100</string>
+    <string name="chr_open">Pemasa 0–100</string>
+    <string name="chr_state_idle">Sedia. Hentikan motosikal, kemudian aktifkan pemasa.</string>
+    <string name="chr_state_armed">SEDIA · ketik “Mula”</string>
+    <string name="chr_state_countdown">Bersedia…</string>
+    <string name="chr_state_waiting">MULA! Menunggu anda bergerak…</string>
+    <string name="chr_state_running">Mengira masa…</string>
+    <string name="chr_state_done">Selesai</string>
+    <string name="chr_state_cancelled">Dibatalkan</string>
+    <string name="chr_warning">Hanya di jalan tertutup. Anda bertanggungjawab atas cara anda menunggang.</string>
+    <string name="chr_gps_warning">Kelajuan GPS: ketepatan ±0.2 s</string>
+    <string name="chr_btn_arm">Aktifkan</string>
+    <string name="chr_btn_go">Mula</string>
+    <string name="chr_btn_cancel">Batal</string>
+    <string name="chr_btn_clear">Kosongkan sejarah</string>
+    <string name="chr_clear_title">Kosongkan sejarah?</string>
+    <string name="chr_clear_msg">Ini memadam semua larian yang disimpan dan rekod peribadi.</string>
+    <string name="chr_clear_yes">Kosongkan</string>
+    <string name="chr_clear_no">Simpan</string>
+    <string name="chr_not_stopped">Hentikan motosikal dahulu (di bawah 1 km/h).</string>
+    <string name="chr_no_speed">Belum ada kelajuan (OBD atau GPS).</string>
+    <string name="chr_cancel_moved">Dibatalkan: anda bergerak sebelum permulaan.</string>
+    <string name="chr_cancel_rolling">Dibatalkan: bukan permulaan dari pegun.</string>
+    <string name="chr_cancel_timeout">Dibatalkan: sasaran tidak dicapai pada masanya.</string>
+    <string name="chr_cancel_user">Dibatalkan.</string>
+    <string name="chr_new_record">Rekod baharu!</string>
+    <string name="chr_record">Rekod</string>
+    <string name="chr_history">Larian terakhir</string>
+    <string name="chr_history_empty">Belum ada larian.</string>
+    <string name="chr_source_obd">OBD</string>
+    <string name="chr_source_gps">GPS</string>
+    <string name="chr_dash_go">MULA</string>
+    <string name="chr_dash_off_note">Kiraan detik besar dipaparkan pada papan pemuka hanya semasa ia dihidupkan.</string>
+    <string name="chr_seconds_fmt">%1$s s</string>
+</resources>

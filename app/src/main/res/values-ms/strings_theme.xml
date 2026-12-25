@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Warna</string>
+    <string name="theme_entry">Warna apl</string>
+    <string name="theme_preview">Beginilah rupanya nanti</string>
+    <string name="theme_preview_ready">Sedia untuk disambung</string>
+    <string name="theme_preview_connect">Sambung</string>
+    <string name="theme_presets">Gabungan</string>
+    <string name="theme_custom">Warna motor saya</string>
+    <string name="theme_body">Badan</string>
+    <string name="theme_accent">Hiasan</string>
+    <string name="theme_apply">Guna</string>
+    <string name="theme_body_green">Hijau matte</string>
+    <string name="theme_body_black">Hitam</string>
+    <string name="theme_body_blue">Biru malam</string>
+    <string name="theme_body_grey">Kelabu simen</string>
+    <string name="theme_body_burgundy">Merah burgundi</string>
+    <string name="theme_accent_gold">Emas</string>
+    <string name="theme_accent_red">Merah</string>
+    <string name="theme_accent_orange">Oren</string>
+    <string name="theme_accent_lime">Hijau limau</string>
+    <string name="theme_accent_silver">Perak</string>
+</resources>

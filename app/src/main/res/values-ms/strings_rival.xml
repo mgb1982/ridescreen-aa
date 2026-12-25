@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="main_rival_msg_installed">%1$s dipasang dan mungkin berjalan di latar belakang, memegang port sambungan motosikal (10920–10922), jadi papan pemuka kekal kosong. Tutupkannya, kemudian sambung semula.\n\n“Tutup &amp; cuba lagi” cuba menghentikannya untuk anda; jika papan pemuka masih kosong, guna “Tetapan apl” dan ketik Henti paksa.</string>
+    <string name="main_rival_msg_unknown">Ada sesuatu yang memegang port sambungan motosikal (10920–10922). Tutup apl rasmi motosikal anda (Zontes, CFMoto, Carbit Ride…) atau mana-mana apl EasyConnect lain: Tetapan → Apl → Henti paksa. Kemudian cuba lagi.</string>
+    <string name="main_rival_close_retry">Tutup &amp; cuba lagi</string>
+</resources>

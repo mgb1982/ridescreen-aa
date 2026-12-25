@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_title">Adakah anda kemalangan?</string>
+    <string name="crash_im_ok">SAYA OK</string>
+    <string name="crash_sent">Amaran dihantar kepada kenalan anda</string>
+    <string name="crash_close">Tutup</string>
+    <string name="wupd_title">Kemas kini RideScreen AA</string>
+    <string name="wupd_ready">Versi baharu diterima daripada telefon · ketik untuk memasang</string>
+    <string name="wupd_install">Pasang</string>
+    <string name="wupd_versions">Dipasang: %1$s
+Baharu: %2$s</string>
+    <string name="wupd_nothing">Tiada kemas kini menunggu. Hantar daripada telefon: ❓ Bantuan → ⌚ Kemas kini apl jam</string>
+    <string name="wupd_installing">Memasang… sahkan jika jam bertanya</string>
+    <string name="wupd_allow_unknown">Benarkan RideScreen AA memasang apl, kemudian kembali ke sini</string>
+    <string name="wupd_no_unknown_setting">Jam ini tidak membenarkan apl memasang kemas kini. Pasang daripada komputer, seperti kali pertama</string>
+    <string name="wupd_failed_signature">Versi ini ditandatangani secara berbeza daripada yang dipasang. Nyahpasang apl jam dan pasang semula daripada komputer</string>
+    <string name="wupd_cancelled">Pemasangan dibatalkan</string>
+    <string name="wupd_failed">Tidak dapat dipasang (%1$s)</string>
+    <string name="wupd_receiving">Menerima kemas kini daripada telefon…</string>
+</resources>

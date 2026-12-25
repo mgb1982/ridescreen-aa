@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gallery_title">Galeri reka bentuk</string>
+    <string name="gallery_open">Galeri…</string>
+    <string name="gallery_search_hint">Nama atau pencipta</string>
+    <string name="gallery_with_map">Dengan peta</string>
+    <string name="gallery_all">Semua</string>
+    <string name="gallery_newest">Baru tiba</string>
+    <string name="gallery_popular">Paling banyak dimuat turun</string>
+    <string name="gallery_others">Lebih banyak reka bentuk</string>
+    <string name="gallery_see_all">Lihat semua %1$d</string>
+    <string name="gallery_new">Baharu</string>
+    <string name="gallery_by">oleh %1$s</string>
+    <string name="gallery_none">Tiada reka bentuk sepadan dengan carian itu.</string>
+    <string name="gallery_failed">Galeri tidak dapat dimuatkan. Semak sambungan anda.</string>
+    <string name="gallery_retry">Cuba lagi</string>
+    <string name="gallery_offline">Luar talian: ini ialah senarai terakhir yang disimpan.</string>
+    <string name="gallery_app_update">Galeri ini memerlukan versi apl yang lebih baharu.</string>
+    <string name="gallery_install">Pasang · %1$s</string>
+    <string name="gallery_update">Kemas kini · %1$s</string>
+    <string name="gallery_use">Guna</string>
+    <string name="gallery_in_use">Sedang digunakan</string>
+    <string name="gallery_installed">Dipasang</string>
+    <string name="gallery_downloading">Memuat turun… %1$d%%</string>
+    <string name="gallery_versions">Versi</string>
+    <string name="gallery_labels">Label</string>
+    <string name="gallery_replace">“%1$s” sudah ada pada telefon ini. Jika anda menggantikannya dengan versi galeri, sebarang perubahan yang anda buat padanya akan hilang.</string>
+    <string name="gallery_err_network">Tidak dapat dimuat turun. Semak sambungan anda dan cuba lagi.</string>
+    <string name="gallery_err_verify">Fail yang dimuat turun tidak sepadan dengan fail galeri. Ia tidak dipasang.</string>
+</resources>

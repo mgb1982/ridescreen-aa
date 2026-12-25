@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="main_settings_desc">Tetapan</string>
+    <string name="stat_km_today">km hari ini</string>
+    <string name="stat_max_today">km/h maks</string>
+    <string name="stat_clock">jam papan pemuka</string>
+    <string name="stat_clock_ok">jam papan pemuka ✓</string>
+    <string name="stat_clock_adjusting">melaras…</string>
+    <string name="main_trips_pill">Perjalanan</string>
+    <string name="main_more">Lagi</string>
+</resources>

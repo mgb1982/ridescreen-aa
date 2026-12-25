@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pocket_dim">Malapkan skrin dalam poket</string>
+    <string name="pocket_dim_hint">Semasa peta berada pada papan pemuka dan apl di latar belakang, skrin telefon ditutup hitam pada kecerahan minimum untuk menjimatkan bateri. Ketik dua kali untuk membangunkan.</string>
+    <string name="pocket_dim_needs_permission">Memerlukan kebenaran “Paparan di atas apl lain” (Persediaan).</string>
+    <string name="pocket_hint">Ketik dua kali untuk bangun</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_design_clean">Clean</string>
+    <string name="dash_design_pit">Pit</string>
+    <string name="dash_design_classic">Classic</string>
+    <string name="dash_design_focus">Focus</string>
+    <string name="dash_design_window">Android Auto + data</string>
+    <string name="dash_design_map">Peta skrin penuh</string>
+    <string name="dash_design_led">LED</string>
+    <string name="dash_design_analog">Analog</string>
+    <string name="dash_design_vfd">VFD</string>
+    <string name="dash_design_minimal">Minimal</string>
+    <string name="dash_design_cockpit">Cockpit</string>
+    <string name="dash_window_crop_title">Tetingkap Android Auto: sembunyikan bar bawah</string>
+    <string name="dash_window_crop_off">Mati</string>
+    <string name="dash_window_crop_small">Kecil</string>
+    <string name="dash_window_crop_medium">Sederhana (lalai)</string>
+    <string name="dash_window_crop_large">Besar</string>
+    <string name="dash_window_crop_row">%1$s (%2$d %%)</string>
+    <string name="dash_window_crop_value">Sembunyikan %1$d %% bahagian bawah</string>
+    <string name="dash_window_crop_done">Selesai</string>
+    <string name="dash_window_crop_default">Lalai (%1$d %%)</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cuadro_title">Papan pemuka</string>
+    <string name="cuadro_back_desc">Kembali</string>
+    <string name="cuadro_fullscreen_desc">Skrin penuh</string>
+    <string name="cuadro_mode_aa">Android Auto</string>
+    <string name="cuadro_mode_dashboard">Papan pemuka</string>
+    <string name="cuadro_mode_map">Peta</string>
+    <string name="cuadro_connect_first">Sambungkan motosikal dahulu</string>
+    <string name="cuadro_hint_disconnected">Sambungkan motosikal untuk melihat di sini paparan yang sama seperti papan pemuka. Atau buka peta untuk pratonton tanpa motosikal.</string>
+    <string name="cuadro_pad_handle_open">Pad ▾</string>
+    <string name="cuadro_pad_handle_closed">Pad ▴</string>
+    <string name="cuadro_pad_voice">🎙 Suara</string>
+    <string name="cuadro_knob_back_desc">Putar ke belakang</string>
+    <string name="cuadro_knob_fwd_desc">Putar ke hadapan</string>
+    <string name="cuadro_up_desc">Atas</string>
+    <string name="cuadro_down_desc">Bawah</string>
+    <string name="cuadro_left_desc">Kiri</string>
+    <string name="cuadro_right_desc">Kanan</string>
+    <string name="cuadro_ok_desc">OK</string>
+    <string name="cuadro_bike_back_desc">Kembali</string>
+    <string name="cuadro_bike_home_desc">Utama</string>
+    <string name="cuadro_voice_desc">Pembantu suara</string>
+    <string name="cuadro_fullscreen_toast">Skrin penuh — tekan Kembali untuk keluar</string>
+    <string name="cuadro_aa_needs_bike">Kawalan AA memerlukan sambungan motosikal</string>
+    <string name="cuadro_map_preview">Pratonton peta</string>
+    <string name="cuadro_map_ui_failed">UI peta gagal dibuka</string>
+    <string name="cuadro_map_load_failed">Tidak dapat memuatkan peta — cuba lagi dari hab Peta</string>
+    <string name="cuadro_offline_notice">Pratonton dengan data contoh — motosikal tidak bersambung</string>
+</resources>

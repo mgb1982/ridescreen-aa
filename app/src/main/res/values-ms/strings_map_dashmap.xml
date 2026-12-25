@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_dashmap_title">Peta pada papan pemuka (dari sambungan seterusnya)</string>
+    <string name="map_dashmap_classic">Klasik</string>
+    <string name="map_dashmap_modern">Moden</string>
+</resources>

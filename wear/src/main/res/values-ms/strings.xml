@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideScreen AA</string>
+    <string name="status_no_phone">Tiada data daripada telefon</string>
+    <string name="status_streaming">● Bersambung ke papan pemuka</string>
+    <string name="status_reconnecting">● Menyambung semula…</string>
+    <string name="status_idle">Tidak menunggang</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="label_dist">km</string>
+    <string name="label_time">bergerak</string>
+    <string name="label_max">km/h maks</string>
+    <string name="label_avg">km/h purata</string>
+    <string name="hint_logging_off">Log perjalanan dimatikan pada telefon</string>
+    <string name="btn_ok">OK</string>
+    <string name="channel_ride">Perjalanan sedang berlangsung</string>
+    <string name="ride_active">Perjalanan sedang berlangsung — ketik untuk data perjalanan</string>
+    <string name="label_total">masa menunggang</string>
+    <string name="label_alt">altitud m</string>
+    <string name="label_heading">arah</string>
+    <string name="label_gps">GPS ±m</string>
+    <string name="label_battery">telefon</string>
+    <string name="label_volume">kelantangan</string>
+    <string name="status_clock_resync">⏱ Melaraskan jam papan pemuka…</string>
+    <string name="trips_title">Perjalanan</string>
+    <string name="trips_loading">Memuatkan perjalanan…</string>
+    <string name="trips_none">Belum ada perjalanan disimpan</string>
+    <string name="trips_no_phone">Tiada jawapan daripada telefon</string>
+    <string name="trip_line">%1$s · purata %2$d · maks %3$d</string>
+    <string name="map_loading">Melukis peta…</string>
+    <string name="map_no_phone">Belum ada peta — adakah telefon berdekatan?</string>
+    <string name="map_desc">Peta perjalanan</string>
+    <string name="pill_max">maks %d</string>
+    <string name="pill_avg">purata %d</string>
+    <string name="parked_line">🅿️ Motosikal diparkir %1$s · cari</string>
+    <string name="parked_no_maps">Tiada apl peta pada jam</string>
+    <string name="tile_label">Perjalanan</string>
+    <string name="tile_riding">MENUNGGANG</string>
+    <string name="tile_parked">🅿️ DIPARKIR</string>
+    <string name="tile_tap_directions">Ketik: buka, kemudian 🅿️ untuk arah</string>
+    <string name="tile_last_ride">PERJALANAN TERAKHIR</string>
+    <string name="tile_no_data">Belum ada perjalanan</string>
+    <string name="complication_label">RideScreen · km</string>
+    <string name="complication_desc">km perjalanan</string>
+    <string name="channel_heart">Kadar denyutan jantung</string>
+    <string name="heart_active">Kadar denyutan jantung untuk perjalanan anda</string>
+</resources>

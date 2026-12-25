@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pp_channel">Laluan gunung</string>
+    <string name="pp_stamped_title">⛰️ Laluan gunung baharu dicop!</string>
+    <string name="pp_title">Pasport laluan gunung</string>
+    <string name="pp_sub">Laluan gunung yang telah anda tunggangi</string>
+    <string name="pp_header">%1$d daripada %2$s laluan gunung</string>
+    <string name="pp_highest">Tertinggi: %1$s · %2$s</string>
+    <string name="pp_crossings">%1$d lintasan keseluruhan</string>
+    <string name="pp_scan">Menyemak perjalanan lepas anda… %1$d daripada %2$d</string>
+    <string name="pp_empty">Belum ada laluan gunung. Tunggang merentasi laluan gunung dan ia akan dicop di sini.</string>
+    <string name="pp_stamped_on">Dicop pada %1$s</string>
+    <string name="pp_sort">Isih: %1$s</string>
+    <string name="pp_sort_date">Terkini</string>
+    <string name="pp_sort_elev">Tertinggi</string>
+    <string name="pp_sort_name">A–Z</string>
+    <string name="pp_credit">Data laluan gunung © penyumbang OpenStreetMap (ODbL)</string>
+    <string name="pp_unavailable">Katalog laluan gunung tidak dapat dibaca.</string>
+</resources>

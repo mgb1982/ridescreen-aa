@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_maint_overdue">%1$s: tertunggak</string>
+    <string name="cd_maint_km_left">%1$s: tinggal %2$s</string>
+    <plurals name="cd_maint_days_left">
+        <item quantity="other">%1$s: tinggal %2$d hari</item>
+    </plurals>
+    <string name="cd_record_top_speed">Rekod baharu: kelajuan tertinggi %1$s</string>
+    <string name="cd_record_longest">Rekod baharu: perjalanan terpanjang %1$s</string>
+    <string name="cd_record_best_day">Rekod baharu: paling banyak km dalam sehari %1$s</string>
+    <string name="cd_battery_channel">Bateri motosikal</string>
+    <string name="cd_battery_title">Bateri motosikal rendah</string>
+    <string name="cd_battery_low">Bateri motosikal rendah: %1$s V. Ia mungkin tidak dapat dihidupkan selepas beberapa hari. Pertimbangkan untuk mencasnya.</string>
+</resources>

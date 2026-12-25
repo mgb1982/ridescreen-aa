@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_voice_switch">Suara kumpulan (percubaan)</string>
+    <string name="grp_voice_note">Ketik untuk bercakap, ketik lagi untuk selesai. Seorang penunggang pada satu masa. Suara dihantar dengan penyulitan dan tidak disimpan. Gunakan semasa motosikal berhenti.</string>
+    <string name="grp_voice_talk">Cakap</string>
+    <string name="grp_voice_stop">Bercakap · ketik untuk selesai</string>
+    <string name="grp_voice_wait">Membuka mikrofon…</string>
+    <string name="grp_voice_connecting">Menyambung suara…</string>
+    <string name="grp_voice_on">Penunggang dengan suara hidup: %1$d</string>
+    <string name="grp_voice_speaking">%1$s sedang bercakap</string>
+    <string name="grp_voice_busy">Penunggang lain sedang bercakap</string>
+    <string name="grp_voice_mic">Kebenaran mikrofon tiada</string>
+    <string name="grp_voice_failed">Mikrofon tidak dapat digunakan</string>
+</resources>

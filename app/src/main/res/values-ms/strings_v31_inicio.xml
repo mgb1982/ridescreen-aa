@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hn_quick_key">Kunci</string>
+    <string name="hn_key_more">Lagi…</string>
+    <string name="hn_quick_park">Parkir</string>
+    <string name="hn_quick_group">Kumpulan</string>
+    <string name="hn_quick_record">Rakam</string>
+    <string name="hn_quick_stop">Henti</string>
+    <string name="hn_hint_on">dipaparkan pada papan pemuka</string>
+    <string name="hn_hint_ready">sedia dipaparkan pada papan pemuka</string>
+    <string name="hn_hint_off">sambungkan motosikal untuk memaparkannya</string>
+</resources>

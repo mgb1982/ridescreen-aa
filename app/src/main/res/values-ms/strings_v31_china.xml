@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="china_map_title">Peta China (Tianditu)</string>
+    <string name="china_map_body">Di tanah besar China, peta biasa kurang terperinci. Tampal kunci percuma anda sendiri daripada Tianditu (tianditu.gov.cn, perkhidmatan peta kebangsaan) dan peta pada papan pemuka dan telefon akan menggunakannya semasa anda berada di tanah besar China. Di luar, atau tanpa kunci, peta biasa digunakan.</string>
+    <string name="china_map_hint">Kunci Tianditu (32 aksara)</string>
+    <string name="china_map_save">Simpan kunci peta China</string>
+    <string name="china_map_saved">Kunci peta China disimpan: digunakan semasa anda berada di tanah besar China</string>
+    <string name="china_map_cleared">Kunci peta China dialih keluar</string>
+    <string name="china_map_bad_key">Itu bukan kunci Tianditu: ia mempunyai 32 huruf dan digit</string>
+</resources>

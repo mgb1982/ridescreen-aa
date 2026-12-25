@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="crash_alert_info">
+        <item quantity="other">Jika anda tidak menjawab, SMS dengan lokasi anda dihantar kepada %1$d kenalan.</item>
+    </plurals>
+    <plurals name="crash_sim_done">
+        <item quantity="other">Simulasi: ini akan dihantar kepada %1$d kenalan. Tiada apa-apa dihantar.</item>
+    </plurals>
+    <plurals name="tv_found">
+        <item quantity="other">%1$d klip · %2$d min %3$d s</item>
+    </plurals>
+    <plurals name="tv_button_clips">
+        <item quantity="other">🎬 Video · %1$d klip</item>
+    </plurals>
+    <plurals name="fmt_backup_saved">
+        <item quantity="other">Sandaran disimpan: %1$d fail, %2$s MB</item>
+    </plurals>
+    <plurals name="fmt_backup_skipped">
+        <item quantity="other">(%1$d fail peta luar talian melebihi 100 MB tidak disertakan)</item>
+    </plurals>
+    <string name="fmt_gps_off">GPS dimatikan</string>
+    <string name="fmt_gps_acquiring">Mendapatkan GPS…</string>
+    <string name="fmt_gps_fix">Isyarat GPS</string>
+    <string name="fmt_gps_fix_accuracy">Isyarat GPS ±%1$d m</string>
+    <string name="fmt_gps_turn_on">Hidupkan GPS/Lokasi untuk merakam</string>
+    <string name="fmt_gps_start_failed">GPS tidak dapat dimulakan</string>
+    <string name="fmt_location_required">Kebenaran lokasi diperlukan untuk HUD perjalanan</string>
+    <string name="fmt_trip_not_found">Perjalanan tidak ditemui</string>
+    <string name="fmt_avg_max">purata %1$s · maks %2$s</string>
+    <string name="fmt_discard_title">Buang perjalanan ini?</string>
+    <string name="fmt_discard_message">Apa yang telah dirakam setakat ini akan hilang. Ini tidak boleh dibuat asal.</string>
+    <string name="fmt_discard_confirm">Buang</string>
+    <string name="fmt_yir_miles">batu dilalui</string>
+    <string name="fmt_yir_longest_short_mi">batu perjalanan terpanjang</string>
+</resources>

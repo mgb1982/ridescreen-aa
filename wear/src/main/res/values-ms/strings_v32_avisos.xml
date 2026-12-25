@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_tap_again">Ketik lagi untuk menghantar</string>
+    <string name="msg_sending">Menghantar…</string>
+    <string name="msg_sent">Dihantar</string>
+    <string name="msg_wait">Tunggu %1$d s</string>
+    <string name="msg_offline">Telefon tiada internet</string>
+    <string name="msg_nofix">Tiada GPS</string>
+    <string name="msg_nogroup">Tidak dalam kumpulan</string>
+    <string name="msg_failed">Tidak dihantar</string>
+    <string name="msg_unconfirmed">Tidak disahkan</string>
+    <string name="mark_spot">Tandakan tempat ini</string>
+    <string name="mark_ok">Tempat disimpan</string>
+</resources>

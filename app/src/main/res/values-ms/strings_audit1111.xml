@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controls_dash_saver">Jimat bateri dengan papan pemuka</string>
+    <string name="controls_dash_saver_hint">Android Auto berhenti menghantar video semasa papan pemuka dipaparkan pada skrin motor. Bunyi dan arah terus berjalan; kembali ke Android Auto mengambil masa kira-kira sesaat.</string>
+    <string name="dashcam_entry">Import klip kamera motosikal</string>
+    <string name="dashcam_title">Klip kamera motosikal</string>
+    <string name="dashcam_channel">Import kamera motosikal</string>
+    <string name="dashcam_stop_first_title">Hentikan unjuran?</string>
+    <string name="dashcam_stop_first_msg">Klip tidak dapat dimuat turun semasa motosikal memaparkan Android Auto atau peta: Wi-Fi-nya tidak dapat membawa kedua-duanya. Hentikan unjuran dan teruskan?</string>
+    <string name="dashcam_stop_and_continue">Henti dan teruskan</string>
+    <string name="dashcam_pick_trip">Import klip kamera untuk…</string>
+    <string name="dashcam_no_trips">Belum ada perjalanan</string>
+    <string name="dashcam_joining">Menyambung ke Wi-Fi motosikal…</string>
+    <string name="dashcam_join_failed">Tidak dapat mencapai kamera motosikal. Adakah motosikal dihidupkan, dengan papan pemuka menyala?</string>
+    <string name="dashcam_looking">Mencari klip…</string>
+    <string name="dashcam_none">Tiada klip kamera untuk perjalanan ini.</string>
+    <string name="dashcam_camera_front">Hadapan</string>
+    <string name="dashcam_camera_rear">Belakang</string>
+    <string name="dashcam_camera_both">Kedua-duanya</string>
+    <string name="dashcam_total">%1$d klip · %2$d MB</string>
+    <string name="dashcam_no_space">Ruang kosong tidak mencukupi: perlu %1$d MB, tersedia %2$d MB.</string>
+    <string name="dashcam_import">Import</string>
+    <string name="dashcam_progress">Klip %1$d daripada %2$d · %3$d MB</string>
+    <string name="dashcam_done">Diimport %1$d · sudah ada %2$d · gagal %3$d</string>
+    <string name="dashcam_done_hint">Buka pembuat video perjalanan: klip diletakkan mengikut masa.</string>
+    <string name="dashcam_already_running">Klip sedang diimport</string>
+    <string name="dashcam_wifi_lost">Wi-Fi motosikal terputus: %1$d diimport, %2$d berbaki. Cuba lagi dengan motosikal dihidupkan.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="support_button">❤ Sokong projek</string>
+    <string name="support_title">Sokong RideScreen AA</string>
+    <string name="support_title_play">Belanja saya…</string>
+    <string name="support_body">RideScreen AA percuma dan tiada iklan. Jika ia menambah baik perjalanan anda, anda boleh belanja saya kopi untuk membantu menampung kos (seperti akaun pembangun Google Play). Terima kasih!</string>
+    <string name="support_kofi">Belanja saya kopi (Ko-fi)</string>
+    <string name="support_original">Sokong pencipta OpenCfMoto</string>
+    <string name="support_later">Bukan sekarang</string>
+    <string name="support_coffee">☕ Secawan kopi</string>
+    <string name="support_sandwich">🥪 Sebuah sandwic</string>
+    <string name="support_tank">⛽ Tangki penuh</string>
+    <string name="support_thanks">Terima kasih banyak! 🙌</string>
+    <string name="support_unavailable">Derma tidak tersedia buat masa ini. Sila cuba lagi nanti.</string>
+    <string name="settings_support">Sokong RideScreen AA</string>
+    <string name="settings_support_sub">Percuma, tanpa iklan dan sumber terbuka. Secawan kopi membantunya terus berkembang.</string>
+</resources>

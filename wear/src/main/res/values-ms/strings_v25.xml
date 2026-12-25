@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_bike">🔒 Kunci</string>
+    <string name="lock_confirm">Ketik lagi untuk mengunci</string>
+    <string name="lock_sending">Mengunci…</string>
+    <string name="lock_no_answer">Tiada jawapan daripada telefon. Semak motosikal.</string>
+</resources>

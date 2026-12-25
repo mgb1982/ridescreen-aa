@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_retry">Cuba lagi</string>
+    <string name="ux_search_no_results_connection">Tiada hasil – semak sambungan anda</string>
+</resources>

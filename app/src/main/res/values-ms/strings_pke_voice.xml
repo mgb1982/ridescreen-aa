@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pke_voice_lock_short">Kunci motor</string>
+    <string name="pke_voice_lock_long">Kunci motosikal</string>
+    <string name="pke_voice_unlock_short">Buka kunci motor</string>
+    <string name="pke_voice_unlock_long">Buka kunci motosikal</string>
+    <string name="pke_voice_seat_short">Buka tempat duduk</string>
+    <string name="pke_voice_seat_long">Buka tempat duduk</string>
+    <string name="pke_voice_tank_short">Buka penutup tangki</string>
+    <string name="pke_voice_tank_long">Buka penutup tangki</string>
+</resources>
