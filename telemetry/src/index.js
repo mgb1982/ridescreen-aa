@@ -2,8 +2,8 @@
 // RideScreen AA — anonymous usage & crash-report receiver (Cloudflare Worker + D1).
 //
 //   POST /v1/ping        what the app sends (AnonymousTelemetry.kt): {uuid,type,version,versionCode,
-//                        androidSdk,locale,device?,ramMb?,platform?,dash?,dashRes?,link?,payload?};
-//                        type = ping | crash | error (platform/dash/dashRes/link: telemetry/README.md)
+//                        androidSdk,locale,device?,ramMb?,platform?,dash?,dashRes?,link?,step?,payload?};
+//                        type = ping | crash | error (platform/dash/dashRes/link/step: telemetry/README.md)
 //   POST /tg/<secret>    Telegram webhook (bot commands, only from TELEGRAM_CHAT_ID)
 //   POST /v1/apple       App Store Server Notifications v2 (iOS purchases/refunds → one Telegram line)
 //   POST /v1/web         anonymous website counters: page views, dash-pack downloads (src/web.js; always 204)
@@ -18,7 +18,7 @@
 import { handleLive, cleanupLive } from "./live.js";
 import { handleExport } from "./export.js";
 import { handleGrp } from "./grp/router.js";
-import { readDashFields, mergeDash, dashRows, groupDashes } from "./dashes.js";
+import { readDashFields, mergeDash, dashRows, groupDashes, stepRows, groupSteps, STEPS } from "./dashes.js";
 import { handleApple } from "./apple.js";
 import { handleWeb, cleanupWeb, webReport } from "./web.js";
 
@@ -162,19 +162,19 @@ async function ingest(request, env, ctx) {
   ).bind("u:" + uuid, bucket).first();
   if (r && r.n > MAX_EVENTS_PER_UUID_HOUR) return text("slow down", 429);
 
-  const old = await env.DB.prepare("SELECT dash, dash_res, link FROM installs WHERE uuid = ?").bind(uuid).first();
+  const old = await env.DB.prepare("SELECT dash, dash_res, link, step FROM installs WHERE uuid = ?").bind(uuid).first();
   const isNew = !old;
   const dm = mergeDash(old || {}, dashIn);
   const stmts = [
     env.DB.prepare(
       `INSERT INTO installs (uuid, first_seen, last_seen, version, version_code, sdk, locale, store, device, ram_mb,
-                             platform, dash, dash_res, link, country)
-       VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6, COALESCE(?7, 'github'), ?8, ?9, ?10, ?11, ?12, ?13, ?14)
+                             platform, dash, dash_res, link, country, step)
+       VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6, COALESCE(?7, 'github'), ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)
        ON CONFLICT(uuid) DO UPDATE SET last_seen = ?2, version = ?3, version_code = ?4, sdk = ?5, locale = ?6,
          store = COALESCE(?7, store), device = COALESCE(?8, device), ram_mb = COALESCE(?9, ram_mb),
-         platform = COALESCE(?10, platform), dash = ?11, dash_res = ?12, link = ?13,
+         platform = COALESCE(?10, platform), dash = ?11, dash_res = ?12, link = ?13, step = ?15,
          country = COALESCE(?14, country)`
-    ).bind(uuid, now, version, versionCode, sdk, locale, store, device, ramMb, dashIn.platform, dm.dash, dm.dashRes, dm.link, country),
+    ).bind(uuid, now, version, versionCode, sdk, locale, store, device, ramMb, dashIn.platform, dm.dash, dm.dashRes, dm.link, country, dm.step),
   ];
 
   let fp = null;
@@ -343,12 +343,30 @@ async function summary(env, days) {
 
 // Which dash models connect: per model, installs whose picture reached the dash / paired but never did / never tried.
 async function dashList(env, days) {
-  const list = groupDashes(await dashRows(env, Date.now() - days * 86_400_000));
+  const since = Date.now() - days * 86_400_000;
+  const list = groupDashes(await dashRows(env, since));
+  const steps = stepList(groupSteps(await stepRows(env, since)));
+  if (!list.length && steps) return `Cuadros (${days} d): ninguno con modelo todavía.` + steps;
   if (!list.length) return `Cuadros (${days} d): sin datos todavía (hace falta una versión de la app que los envíe).`;
   let s = `<b>Cuadros en ${days} días</b> (instalaciones: ✅ con imagen · ❌ sin imagen · ⏳ sin intentar)`;
   for (const d of list.slice(0, 25)) {
     s += `\n<code>${esc(d.dash)}</code> ✅${d.ok} ❌${d.fail} ⏳${d.none}`;
     if (d.android || d.ios) s += ` · Android ${d.android} · iOS ${d.ios}`;
+  }
+  return s + steps;
+}
+
+const STEP_LABELS = {
+  none: "sin código", qr: "código sin probar", try: "intento", aa: "Android Auto", wifi: "Wi‑Fi", dash: "cuadro contesta", picture: "imagen",
+};
+
+// How far each app's installs got, one line per platform; "" while no app version sends it.
+function stepList(groups) {
+  if (!groups.length) return "";
+  let s = "\n\n<b>Hasta dónde llega la conexión</b>";
+  for (const g of groups) {
+    const name = g.platform === "android" ? "Android" : g.platform === "ios" ? "iOS" : "?";
+    s += `\n${name} (${g.installs}): ` + STEPS.filter((k) => g[k]).map((k) => `${STEP_LABELS[k]} ${g[k]}`).join(" · ");
   }
   return s;
 }

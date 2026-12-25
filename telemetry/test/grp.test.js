@@ -576,13 +576,27 @@ test("dash fields: every rejection case becomes null", () => {
   for (const bad of ["OK", "success", "", 1, null, "ok "]) eq(dashes.cleanLink(bad), null);
   for (const bad of ["Android", "windows", null]) eq(dashes.cleanPlatform(bad), null);
 });
+test("step: the agreed values pass, anything else becomes null", () => {
+  for (const s of ["none", "qr", "try", "aa", "wifi", "dash", "picture"]) eq(dashes.cleanStep(s), s);
+  for (const bad of ["WIFI", "link", "", 3, null, undefined, ["wifi"], "constructor"]) eq([String(bad), dashes.cleanStep(bad)], [String(bad), null]);
+});
+test("step merge: the furthest for the same dash, restart for another, and it works without a dash", () => {
+  const f = (o, i) => dashes.mergeDash(o, { dash: null, dashRes: null, link: null, ...i }).step;
+  eq(f({}, { step: "none" }), "none");
+  eq(f({ step: "none" }, { step: "try" }), "try", "no dash model at all");
+  eq(f({ dash: "37426", step: "picture" }, { dash: "37426", step: "wifi" }), "picture");
+  eq(f({ dash: "37426", step: "wifi" }, { dash: "37426", step: "dash" }), "dash");
+  eq(f({ dash: "37426", step: "picture" }, { dash: "21340", step: "try" }), "try", "another bike");
+  eq(f({ dash: "37426", step: "wifi" }, {}), "wifi", "an old app version doesn't wipe it");
+  eq(f({ step: "qr" }, { dash: "37426", step: "aa" }), "aa", "first ping with a dash");
+});
 test("dash merge: best outcome for the same dash, restart for another", () => {
   const f = (o, i) => dashes.mergeDash(o, { dash: null, dashRes: null, link: null, ...i });
-  eq(f({}, { dash: "37426", link: "none" }), { dash: "37426", dashRes: null, link: "none" });
+  eq(f({}, { dash: "37426", link: "none" }), { dash: "37426", dashRes: null, link: "none", step: null });
   eq(f({ dash: "37426", link: "none" }, { dash: "37426", link: "fail" }).link, "fail");
   eq(f({ dash: "37426", link: "ok" }, { dash: "37426", link: "fail" }).link, "ok");
   eq(f({ dash: "37426", link: "ok" }, { link: "none" }).dash, "37426", "a ping without a dash keeps it");
-  eq(f({ dash: "37426", dash_res: "800x951", link: "ok" }, { dash: "21340", link: "fail" }), { dash: "21340", dashRes: null, link: "fail" });
+  eq(f({ dash: "37426", dash_res: "800x951", link: "ok" }, { dash: "21340", link: "fail" }), { dash: "21340", dashRes: null, link: "fail", step: null });
   eq(f({ dash: "37426", dash_res: "800x951", link: "ok" }, { dashRes: "1024x464" }).dashRes, "1024x464");
 });
 test("ping: valid dash fields are stored; bad ones are dropped, the rest of the ping still works", async () => {
@@ -629,6 +643,30 @@ test("dash summary: grouping by model, outcome and platform; /cuadros and /v1/ex
   const ex = await worker.fetch(new Request(BASE + "/v1/export", { headers: { authorization: "Bearer " + env.EXPORT_TOKEN } }), env, {});
   eq(ex.status, 200);
   eq((await ex.json()).installs.byDash[0], { dash: "37426", installs: 3, ok: 2, fail: 1, none: 0, android: 2, ios: 1 });
+});
+
+test("step: stored, a second ping the same day updates the same install, and the summaries count it", async () => {
+  const env = { ...mkEnv(), TELEGRAM_BOT_TOKEN: "123:TEST", TELEGRAM_CHAT_ID: "42", EXPORT_TOKEN: "t".repeat(40) };
+  const u = (n) => "00000000-0000-4000-8000-" + String(n).padStart(12, "0");
+  await ping(env, { platform: "android", step: "qr", link: "none", dash: "37426" }, u(1));
+  await ping(env, { platform: "android", step: "dash", link: "fail", dash: "37426" }, u(1));
+  eq([env.DB.installs.size, env.DB.installs.get(u(1)).step], [1, "dash"]);
+  await ping(env, { platform: "ios", step: "none" }, u(2)); // no dash: still counted
+  await ping(env, { platform: "ios", step: "picture", link: "ok", dash: "37426" }, u(3));
+  await ping(env, { platform: "ios", step: "bogus" }, u(4));
+  await ping(env, {}, u(5)); // old app
+  const zero = { none: 0, qr: 0, try: 0, aa: 0, wifi: 0, dash: 0, picture: 0 };
+  const want = [{ platform: "android", installs: 1, ...zero, dash: 1 }, { platform: "ios", installs: 2, ...zero, none: 1, picture: 1 }];
+  eq(dashes.groupSteps(await dashes.stepRows(env, 0)), want);
+  const ex = await worker.fetch(new Request(BASE + "/v1/export", { headers: { authorization: "Bearer " + env.EXPORT_TOKEN } }), env, {});
+  eq((await ex.json()).installs.byStep, want);
+  const sent = [], realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { sent.push(JSON.parse(init.body)); return new Response("{}"); };
+  try {
+    const secret = await webhookSecret(env.TELEGRAM_BOT_TOKEN);
+    await worker.fetch(new Request(BASE + "/tg/" + secret, { method: "POST", body: JSON.stringify({ message: { text: "/cuadros", chat: { id: 42 } } }) }), env, { waitUntil() {} });
+  } finally { globalThis.fetch = realFetch; }
+  ok(/Android \(1\): cuadro contesta 1\niOS \(2\): sin código 1 · imagen 1/.test(sent[0].text), sent[0] && sent[0].text);
 });
 
 // ------------------------------------------------------------------ country and App Store notifications (combined worker)

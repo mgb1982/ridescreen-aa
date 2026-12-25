@@ -69,11 +69,11 @@ export function fakeInstallsDb() {
   const rate = new Map(), installs = new Map();
   const run = (sql, a) => {
     if (/INSERT INTO rate/.test(sql)) { const k = a[0] + "|" + a[1]; rate.set(k, (rate.get(k) || 0) + 1); return { n: rate.get(k) }; }
-    if (/SELECT dash, dash_res, link FROM installs/.test(sql)) { const r = installs.get(a[0]); return r ? { dash: r.dash, dash_res: r.dash_res, link: r.link } : null; }
+    if (/SELECT dash, dash_res, link, step FROM installs/.test(sql)) { const r = installs.get(a[0]); return r ? { dash: r.dash, dash_res: r.dash_res, link: r.link, step: r.step } : null; }
     if (/INSERT INTO installs/.test(sql)) {
-      const [uuid, now, version, , , , , device, , platform, dash, dash_res, link, country] = a;
+      const [uuid, now, version, , , , , device, , platform, dash, dash_res, link, country, step] = a;
       const o = installs.get(uuid) || {};
-      installs.set(uuid, { ...o, uuid, last_seen: now, version, device: device ?? o.device ?? null, platform: platform ?? o.platform ?? null, dash, dash_res, link, country: country ?? o.country ?? null });
+      installs.set(uuid, { ...o, uuid, last_seen: now, version, device: device ?? o.device ?? null, platform: platform ?? o.platform ?? null, dash, dash_res, link, step, country: country ?? o.country ?? null });
       return null;
     }
     if (/FROM installs\s+WHERE dash IS NOT NULL/.test(sql)) {
@@ -82,6 +82,15 @@ export function fakeInstallsDb() {
         if (r.dash == null || r.last_seen < a[0]) continue;
         const k = [r.dash, r.platform, r.link].join("|");
         g.set(k, { dash: r.dash, platform: r.platform ?? null, link: r.link ?? null, n: (g.get(k)?.n || 0) + 1 });
+      }
+      return { results: [...g.values()] };
+    }
+    if (/FROM installs\s+WHERE step IS NOT NULL/.test(sql)) {
+      const g = new Map();
+      for (const r of installs.values()) {
+        if (r.step == null || r.last_seen < a[0]) continue;
+        const k = r.platform + "|" + r.step;
+        g.set(k, { platform: r.platform ?? null, step: r.step, n: (g.get(k)?.n || 0) + 1 });
       }
       return { results: [...g.values()] };
     }

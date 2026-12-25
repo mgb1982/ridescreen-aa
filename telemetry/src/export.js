@@ -8,7 +8,7 @@
 // salted hash so a phone can be followed across reports without exposing its id. Off (404) when the
 // EXPORT_TOKEN secret is not set.
 
-import { dashRows, groupDashes } from "./dashes.js";
+import { dashRows, groupDashes, stepRows, groupSteps } from "./dashes.js";
 
 const MAX_EVENTS = 500;
 const DAY = 86_400_000;
@@ -33,6 +33,8 @@ export async function handleExport(request, env, url) {
     byStore: await all("SELECT store, COUNT(*) AS n FROM installs WHERE last_seen >= ? GROUP BY store", now - 30 * DAY),
     // Dash models seen in the last 30 days: installs whose picture reached the dash (ok), paired but never got it (fail), never tried (none).
     byDash: groupDashes(await dashRows(env, now - 30 * DAY)),
+    // How far the connection got, by platform (same 30 days); also counts installs without a dash model.
+    byStep: groupSteps(await stepRows(env, now - 30 * DAY)),
     byLocale: await all("SELECT locale, COUNT(*) AS n FROM installs WHERE last_seen >= ? GROUP BY locale ORDER BY n DESC", now - 30 * DAY),
     byCountry: await all("SELECT country, COUNT(*) AS n FROM installs WHERE last_seen >= ? GROUP BY country ORDER BY n DESC", now - 30 * DAY),
   };
