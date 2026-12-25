@@ -17,7 +17,7 @@ SITE = HERE.parent.parent / "site"
 VERSION = "20261224b"        # changes the address of the css and js, so nobody mixes an old one with a new page
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 APK = "https://github.com/mgb1982/ridescreen-aa/releases/latest"
-APP_STORE = "https://apps.apple.com/app/id6837837867"
+APP_STORE = "https://apps.apple.com/app/apple-store/id6837837867?pt=129846497&amp;ct=web&amp;mt=8"  # campaign "web" in App Store Connect; escaped for href
 THANKS = ("Melo, Luis Gil, Ricky, <a href=\"https://youtube.com/@inkyenmoto\">Inky en Moto</a>, Francisco Javier S., José Antonio R., Raul, "
           "Juanma M., Alfonsomicra, Isra, Dionisios S., José Manuel, Karsten, Francesc Xavier M., Jon, Alberto")
 # Headline size against the Spanish one (wide screens, phones), so the longest line of each language fits.
