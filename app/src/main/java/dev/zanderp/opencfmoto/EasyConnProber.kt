@@ -170,6 +170,8 @@ class EasyConnProber(
     @Volatile private var mediaSeen = false
     /** Sessions where the dash only opened the control socket and hung up (19 Oct, realme/125X). */
     @Volatile private var controlOnlySessions = 0
+    /** Since when the dash is linked with the control socket alone ([DashWait]); 0 = not linked, or it asked for the picture. */
+    @Volatile private var controlOnlySinceMs = 0L
 
     /**
      * @param gatewayOverride when set (Wi‑Fi Direct P2P path), use this bike GO IP instead of
@@ -196,6 +198,7 @@ class EasyConnProber(
         emptySessions = 0
         mediaSeen = false
         controlOnlySessions = 0
+        controlOnlySinceMs = 0L
         liveConns.set(0)
         this.network = network
         dumpEnvironment(network)
@@ -535,7 +538,7 @@ class EasyConnProber(
      * them on its own thread. Shows "waiting for the dash" instead of an error meanwhile.
      */
     private fun waitForEarlyDiscovery() {
-        ConnectionState.set(Phase.PXC_CONNECTING, context.getString(R.string.conn_detail_waiting_dash))
+        ConnectionState.set(Phase.PXC_CONNECTING, context.getString(R.string.conn_detail_waiting_dash), passing = true)
         log("[P2P-WAIT] :$BIKE_PROBE_PORT still closed ${P2pClientDiscovery.elapsedText()} s after the group formed — " +
             "keeping the group and waiting up to ${P2pClientDiscovery.MDNS_WINDOW_MS / 1000} s")
         var lastLog = System.currentTimeMillis()
@@ -749,9 +752,11 @@ class EasyConnProber(
                 log("[:$port] <<< bike connected from ${client.remoteSocketAddress}")
                 P2pClientDiscovery.stop("the dash connected back")
                 everConnected = true
-                if (port != PORT_PXC_CTRL) { mediaSeen = true; controlOnlySessions = 0 }
+                if (port != PORT_PXC_CTRL) { mediaSeen = true; controlOnlySessions = 0; controlOnlySinceMs = 0L }
                 reconnectAttempts = 0            // a fresh connection resets the retry budget
-                liveConns.incrementAndGet()
+                if (liveConns.incrementAndGet() == 1 && port == PORT_PXC_CTRL) {
+                    controlOnlySinceMs = android.os.SystemClock.elapsedRealtime()
+                }
                 activeClients.add(client)
                 thread(name = "ec-conn-$port", isDaemon = true) {
                     try { readLoop(port, client) }
@@ -762,7 +767,7 @@ class EasyConnProber(
                     }
                     finally {
                         activeClients.remove(client)
-                        if (liveConns.decrementAndGet() == 0) onAllConnectionsClosed()
+                        if (liveConns.decrementAndGet() == 0) { controlOnlySinceMs = 0L; onAllConnectionsClosed() }
                     }
                 }
             }
@@ -788,7 +793,7 @@ class EasyConnProber(
                 ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_dash_no_media))
                 return
             }
-            ConnectionState.set(Phase.RECONNECTING, context.getString(R.string.conn_detail_dash_no_media_retry))
+            ConnectionState.set(Phase.RECONNECTING, context.getString(R.string.conn_detail_dash_no_media_retry), passing = true)
         } else {
             mediaSeen = false
             if (noFrames) emptySessions++ else emptySessions = 0
@@ -1339,6 +1344,21 @@ class EasyConnProber(
         ctrlHeartbeatThreads.add(t)
     }
 
+    /**
+     * 3.1.1 · The dash linked and stays linked, but never opens its picture ports: it isn't on its projection screen.
+     * It doesn't hang up either, so [onAllConnectionsClosed] never said so and the rider was left with "Linking to
+     * dashboard…" and no hint (QJ 125, channel 37501, 22 and 25 Dec 2026).
+     */
+    private fun hintIfDashOffScreen() {
+        val since = controlOnlySinceMs
+        val linkedForMs = if (since == 0L) 0L else android.os.SystemClock.elapsedRealtime() - since
+        if (!DashWait.hintDue(linkedForMs, yunmo != null, ConnectionState.phase)) return
+        val hint = context.getString(R.string.conn_detail_dash_no_media_retry)
+        if (ConnectionState.detail == hint) return
+        log("[link] dash linked ${linkedForMs / 1000} s ago and hasn't asked for the picture — probably not on its projection screen")
+        ConnectionState.set(ConnectionState.phase, hint, passing = true)
+    }
+
     private fun startHeartbeatLog() {
         heartbeatThread = thread(name = "ec-hb", isDaemon = true) {
             var i = 0
@@ -1354,6 +1374,7 @@ class EasyConnProber(
                             (if (yFrames > 0 || yunmo != null) " yunmoFrames=$yFrames" else "") +
                             " openServers=$open",
                     )
+                    hintIfDashOffScreen()
                 } catch (_: Exception) {}
             }
         }

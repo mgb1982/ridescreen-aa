@@ -43,7 +43,7 @@ class AapTransport(
         val readInstance = aapRead ?: return@Callback false
         val ret = readInstance.read()
         if (ret < 0) {
-            AaLog.i("Quitting because ret < 0 ($ret)")
+            AaLog.i("Quitting because ret < 0 ($ret)" + (if (pingsUnanswered > 0) " · $pingsUnanswered pings unanswered" else ""))
             this.quit(clean = (ret == -2))
             return@Callback true
         }
@@ -170,18 +170,38 @@ class AapTransport(
     /**
      * 2.6.1 · keep-alive pings while the dashboard saver holds Android Auto's screen ([dev.zanderp.opencfmoto.AaSilence]):
      * with video LOSS and the music on Bluetooth, Android Auto may send nothing for 15 s; its ping answers keep the read
-     * loop from taking a healthy session for dead (which relaunched AA and cut the music).
+     * loop from taking a healthy session for dead (which relaunched AA and cut the music). 3.1.1 · also whenever Android
+     * Auto goes quiet with its picture up (a still map).
      */
     private var lastPingAtMs = 0L
     private var pingingLogged = false
+    private var quietAnswerLogged = false
+    /** Pings since Android Auto last said anything: in the log it tells a real drop from a silent session. */
+    @Volatile private var pingsUnanswered = 0
+    /** When Android Auto last said anything ([AapMessageHandlerType]); 0 = nothing yet. */
+    @Volatile private var lastMessageAtMs = 0L
+
+    internal fun onMessageReceived() {
+        lastMessageAtMs = SystemClock.elapsedRealtime()
+        pingsUnanswered = 0
+    }
+
+    internal fun onPingAnswered() {
+        if (quietAnswerLogged || dev.zanderp.opencfmoto.AaVideoBridge.videoFocusHeld) return
+        quietAnswerLogged = true
+        AaLog.i("AapTransport: Android Auto was quiet but answers pings — session kept")
+    }
+
     private val keepAlive: Runnable = object : Runnable {
         override fun run() {
             if (!isAlive || onQuit == null) return
             val held = dev.zanderp.opencfmoto.AaVideoBridge.videoFocusHeld
             val now = SystemClock.elapsedRealtime()
-            if (dev.zanderp.opencfmoto.AaSilence.pingDue(held, now, lastPingAtMs)) {
+            val quiet = dev.zanderp.opencfmoto.AaSilence.quiet(dev.zanderp.opencfmoto.AaVideoBridge.aaSteady, now, lastMessageAtMs)
+            if (dev.zanderp.opencfmoto.AaSilence.pingDue(held, now, lastPingAtMs, quiet)) {
                 lastPingAtMs = now
-                if (!pingingLogged) { pingingLogged = true; AaLog.i("AapTransport: keep-alive pings every ${dev.zanderp.opencfmoto.AaSilence.PING_EVERY_MS / 1000} s while the dashboard saver holds the screen") }
+                pingsUnanswered++
+                if (held && !pingingLogged) { pingingLogged = true; AaLog.i("AapTransport: keep-alive pings every ${dev.zanderp.opencfmoto.AaSilence.PING_EVERY_MS / 1000} s while the dashboard saver holds the screen") }
                 try {
                     val ping = Control.PingRequest.newBuilder().setTimestamp(System.nanoTime()).build()
                     send(AapMessage(Channel.ID_CTR, Control.ControlMsgType.MESSAGE_PING_REQUEST_VALUE, ping))

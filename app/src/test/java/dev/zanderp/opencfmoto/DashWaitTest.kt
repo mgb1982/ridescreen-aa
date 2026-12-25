@@ -1,0 +1,42 @@
+package dev.zanderp.opencfmoto
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** QJ 125 (channel 37501), 22 and 25 Dec 2026: linked for minutes, never asked for the picture, and the app said nothing. */
+class DashWaitTest {
+
+    @Test fun aLinkedDashThatAsksForNothingGetsTheHint() {
+        assertTrue(DashWait.hintDue(8_000, yunmo = false, phase = Phase.PXC_CONNECTING))
+        assertTrue(DashWait.hintDue(60_000, yunmo = false, phase = Phase.RECONNECTING))
+    }
+
+    @Test fun ordinaryLinksNeverSeeIt() {
+        assertFalse(DashWait.hintDue(0, yunmo = false, phase = Phase.PXC_CONNECTING))      // not linked, or it asked
+        assertFalse(DashWait.hintDue(5_700, yunmo = false, phase = Phase.PXC_CONNECTING))  // the slowest ordinary one
+        assertFalse(DashWait.hintDue(60_000, yunmo = true, phase = Phase.PXC_CONNECTING))
+        for (p in listOf(Phase.STREAMING, Phase.MIRRORING, Phase.ERROR, Phase.STOPPED, Phase.IDLE)) {
+            assertFalse(p.name, DashWait.hintDue(60_000, yunmo = false, phase = p))
+        }
+    }
+
+    @Test fun theHintLeavesWithTheFirstPicture() {
+        val hint = ConnectionDetail("My bike").next(Phase.PXC_CONNECTING, "hint", newPassing = true)
+        assertEquals("hint", hint.text)
+        assertEquals("", hint.next(Phase.STREAMING, null, newPassing = false).text)
+    }
+
+    @Test fun theBikeNameStillStaysOnceConnected() {
+        val named = ConnectionDetail().next(Phase.PXC_CONNECTING, "My bike", newPassing = false)
+        assertEquals("My bike", named.next(Phase.STREAMING, null, newPassing = false).text)
+    }
+
+    @Test fun anErrorStillLeavesOnceThingsRecover() {
+        val error = ConnectionDetail("My bike").next(Phase.ERROR, "lost bike link", newPassing = false)
+        assertEquals("lost bike link", error.text)
+        assertEquals("", error.next(Phase.PXC_CONNECTING, null, newPassing = false).text)
+        assertEquals("My bike", error.next(Phase.STARTING_AA, "My bike", newPassing = false).text)
+    }
+}
