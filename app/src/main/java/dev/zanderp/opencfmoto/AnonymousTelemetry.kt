@@ -103,6 +103,7 @@ object AnonymousTelemetry {
         io.execute {
             try {
                 queueFile(ctx).delete()
+                DashReport.forget(ctx)
             } catch (_: Exception) {
             }
         }
@@ -208,7 +209,8 @@ object AnonymousTelemetry {
                 val item = arr.optJSONObject(i) ?: continue
                 // Too old: not worth sending any more.
                 if (TelemetryQueueRules.isExpired(item.optLong("ts", 0L), System.currentTimeMillis())) continue
-                val outcome = postOne(ctx, url, uuid, item)
+                val dash = DashReport.outcome(ctx)
+                val outcome = postOne(ctx, url, uuid, item, dash)
                 if (outcome == TelemetryQueueRules.Outcome.DROP) {
                     // The server rejected this very item (413/400…): it can never succeed, and kept it would block the rest.
                     continue
@@ -220,6 +222,7 @@ object AnonymousTelemetry {
                     }
                     break
                 } else if (item.optString("type") == "ping") {
+                    DashReport.delivered(ctx, dash)
                     prefs(ctx).edit().putLong(KEY_LAST_PING_MS, System.currentTimeMillis())
                         .putString(KEY_PING_ENDPOINT, url).apply()
                 }
@@ -230,7 +233,7 @@ object AnonymousTelemetry {
         }
     }
 
-    private fun postOne(ctx: Context, url: String, uuid: String, item: JSONObject): TelemetryQueueRules.Outcome {
+    private fun postOne(ctx: Context, url: String, uuid: String, item: JSONObject, dash: DashReport.Outcome?): TelemetryQueueRules.Outcome {
         return try {
             val body = JSONObject()
             body.put("uuid", uuid)
@@ -238,6 +241,13 @@ object AnonymousTelemetry {
             body.put("version", BuildConfig.VERSION_NAME)
             body.put("versionCode", BuildConfig.VERSION_CODE)
             body.put("store", BuildConfig.STORE)
+            body.put("platform", "android")
+            // Dash model, its screen size and whether the picture got there: the compatibility list.
+            DashReport.fields(ctx, dash)?.let { f ->
+                body.put("dash", f.dash)
+                f.dashRes?.let { body.put("dashRes", it) }
+                body.put("link", f.link)
+            }
             body.put("androidSdk", Build.VERSION.SDK_INT)
             body.put("locale", Locale.getDefault().toLanguageTag())
             // Phone model and RAM (public build info), to see which phones the low-memory kills concentrate on.

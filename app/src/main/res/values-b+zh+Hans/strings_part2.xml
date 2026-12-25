@@ -276,7 +276,7 @@
     <!-- Privacy / anonymous telemetry -->
     <string name="setup_privacy">隐私</string>
     <string name="setup_anonymous_telemetry">匿名使用情况和崩溃报告</string>
-    <string name="setup_anonymous_telemetry_desc">向 RideScreen AA 项目发送随机设备 ID、应用版本以及（如有）崩溃/错误文本，以便我们了解有多少手机在使用并修复崩溃。不需要账号，不含 GPS 路线、Wi‑Fi 密码和摩托车名称。关闭 = 不上传任何内容。</string>
+    <string name="setup_anonymous_telemetry_desc">为了修复问题并了解应用支持哪些摩托车，应用会发送匿名报告：随机 ID、应用版本、手机型号和内存、Android 版本和语言、仪表型号和分辨率、画面是否成功显示在仪表上，以及错误内容。服务器会添加连接所在的国家或地区。不含账号、路线、Wi‑Fi 密码，也不含摩托车的名称或序列号。</string>
     <string name="setup_anonymous_telemetry_on">开启 — 匿名统计和崩溃报告</string>
     <string name="setup_anonymous_telemetry_off">关闭 — 不上传任何内容</string>
     <string name="setup_anonymous_id">匿名 ID：%1$s</string>

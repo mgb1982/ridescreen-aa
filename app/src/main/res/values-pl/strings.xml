@@ -457,7 +457,7 @@
     <string name="setup_toast_transport">Transport Wi-Fi: %1$s</string>
     <string name="setup_privacy">Prywatność</string>
     <string name="setup_anonymous_telemetry">Anonimowe raporty użycia i awarii</string>
-    <string name="setup_anonymous_telemetry_desc">Wysyła losowe id urządzenia, wersję aplikacji oraz (jeśli są) tekst awarii/błędu do projektu RideScreen AA, aby oszacować liczbę telefonów i naprawiać błędy aplikacji. Bez konta, tras GPS, haseł Wi‑Fi ani nazwy motocykla. Wyłączone = nic nie jest wysyłane.</string>
+    <string name="setup_anonymous_telemetry_desc">Aby naprawiać błędy i wiedzieć, z którymi motocyklami działa, aplikacja wysyła anonimowe raporty: losowy identyfikator, wersję aplikacji, model i pamięć telefonu, wersję Androida i język, model i rozdzielczość kokpitu, informację, czy obraz dotarł do kokpitu, oraz tekst błędów. Serwer dodaje kraj połączenia. Bez konta, bez tras, bez haseł Wi‑Fi oraz bez nazwy i numeru seryjnego motocykla.</string>
     <string name="setup_anonymous_telemetry_on">Włączone — anonimowe pingi i awarie</string>
     <string name="setup_anonymous_telemetry_off">Wyłączone — nic nie jest wysyłane</string>
     <string name="setup_anonymous_id">Anonimowe id: %1$s</string>

@@ -455,7 +455,7 @@
     <!-- Privacy / anonymous telemetry -->
     <string name="setup_privacy">Gizlilik</string>
     <string name="setup_anonymous_telemetry">Anonim kullanım &amp; çökme raporları</string>
-    <string name="setup_anonymous_telemetry_desc">Uygulamayı kaç telefonun kullandığını görebilmemiz ve çökmeleri düzeltebilmemiz için RideScreen AA projesine rastgele bir cihaz kimliği, uygulama sürümü ve (varsa) çökme/hata metni gönderir. Hesap, GPS rotaları, Wi‑Fi şifreleri veya motor adı izlenmez. Kapalı = hiçbir şey yüklenmez.</string>
+    <string name="setup_anonymous_telemetry_desc">Hataları düzeltmek ve hangi motosikletlerde çalıştığını bilmek için uygulama anonim raporlar gönderir: rastgele bir kimlik, uygulama sürümü, telefonun modeli ve belleği, Android sürümü ve dil, gösterge panelinin modeli ve çözünürlüğü, görüntünün panele ulaşıp ulaşmadığı ve hata metni. Sunucu, bağlantının ülkesini ekler. Hesap, rota, Wi‑Fi şifresi, motosikletinin adı veya seri numarası gönderilmez.</string>
     <string name="setup_anonymous_telemetry_on">Açık — anonim veriler &amp; çökme raporları</string>
     <string name="setup_anonymous_telemetry_off">Kapalı — hiçbir şey yüklenmez</string>
     <string name="setup_anonymous_id">Anonim ID: %1$s</string>

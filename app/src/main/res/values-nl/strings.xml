@@ -425,7 +425,7 @@
     <string name="setup_toast_transport">Wi-Fi-transport: %1$s</string>
     <string name="setup_privacy">Privacy</string>
     <string name="setup_anonymous_telemetry">Anonieme gebruiks- &amp; crashrapporten</string>
-    <string name="setup_anonymous_telemetry_desc">Stuurt een willekeurig apparaat-id, appversie en (indien aanwezig) crash-/fouttekst naar het RideScreen AA-project zodat we kunnen zien hoeveel telefoons de app gebruiken en crashes kunnen oplossen. Geen account, geen GPS-routes, geen wifi-wachtwoorden, geen motornaam. Uit = er wordt niets geüpload.</string>
+    <string name="setup_anonymous_telemetry_desc">Om fouten op te lossen en te weten met welke motoren de app werkt, stuurt de app anonieme meldingen: een willekeurig id, de appversie, het model en geheugen van de telefoon, de Android-versie en de taal, het model en de resolutie van het dashboard, of het beeld op het dashboard aankwam en de tekst van fouten. De server voegt het land van de verbinding toe. Geen account, geen routes, geen wifi-wachtwoorden en geen naam of serienummer van uw motor.</string>
     <string name="setup_anonymous_telemetry_on">Aan — anonieme pings &amp; crashes</string>
     <string name="setup_anonymous_telemetry_off">Uit — niets wordt geüpload</string>
     <string name="setup_anonymous_id">Anoniem id: %1$s</string>

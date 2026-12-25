@@ -150,7 +150,7 @@
     <string name="tv_music_dropped">Impossible de mixer la chanson ; la vidéo a donc été créée sans musique. Merci de m’envoyer le journal.</string>
     <string name="bb_outcome_test">Simulation (test)</string>
     <string name="telemetry_notice_title">Rapports anonymes</string>
-    <string name="telemetry_notice_body">Pour corriger les bugs, l’application envoie des rapports d’erreur anonymes : un identifiant aléatoire, la version de l’application et le texte de l’erreur. Aucun compte, aucun itinéraire, aucun mot de passe Wi-Fi et aucune donnée permettant de t’identifier ou d’identifier ta moto.\n\nTu peux les désactiver maintenant ou à tout moment dans Paramètres → Confidentialité.</string>
+    <string name="telemetry_notice_body">Pour corriger les bugs et savoir avec quelles motos elle fonctionne, l’application envoie des rapports anonymes : un identifiant aléatoire, la version de l’application, le modèle et la mémoire du téléphone, la version d’Android et la langue, le modèle et la résolution du tableau de bord, si l’image est arrivée au tableau de bord et le texte des erreurs. Le serveur ajoute le pays de la connexion. Aucun compte, aucun itinéraire, aucun mot de passe Wi-Fi, ni le nom ni le numéro de série de ta moto.\n\nTu peux les désactiver maintenant ou à tout moment dans Paramètres → Confidentialité.</string>
     <string name="telemetry_notice_ok">OK</string>
     <string name="telemetry_notice_off">Désactiver</string>
     <string name="telemetry_notice_off_done">Rapports anonymes désactivés</string>

@@ -153,7 +153,7 @@ Today: %2$d min door to door · usual: %3$d min.</string>
     <string name="tv_music_dropped">The song couldn\'t be mixed in, so the video was made without it. Please send me the log.</string>
     <string name="bb_outcome_test">Simulation (test)</string>
     <string name="telemetry_notice_title">Anonymous reports</string>
-    <string name="telemetry_notice_body">To fix bugs, the app sends anonymous error reports: a random id, the app version and the error text. No account, no routes, no Wi‑Fi passwords and nothing that identifies you or your bike.\n\nYou can turn them off now or anytime in Settings → Privacy.</string>
+    <string name="telemetry_notice_body">To fix bugs and know which bikes the app works on, it sends anonymous reports: a random id, the app version, the phone model and memory, the Android version and the language, the dash model and screen size, whether the picture reached the dash, and the error text. The server adds the country of the connection. No account, no routes, no Wi‑Fi passwords and no name or serial number of your bike.\n\nYou can turn them off now or anytime in Settings → Privacy.</string>
     <string name="telemetry_notice_ok">OK</string>
     <string name="telemetry_notice_off">Turn off</string>
     <string name="telemetry_notice_off_done">Anonymous reports turned off</string>

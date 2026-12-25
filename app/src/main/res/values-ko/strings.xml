@@ -455,7 +455,7 @@
     <!-- Privacy / anonymous telemetry -->
     <string name="setup_privacy">Privacy</string>
     <string name="setup_anonymous_telemetry">Anonymous usage &amp; crash reports</string>
-    <string name="setup_anonymous_telemetry_desc">Sends a random device id, app version, and (if any) crash/error text to the RideScreen AA project so we can see how many phones use the app and fix crashes. No account, no GPS routes, no Wi‑Fi passwords, no bike name. Off = nothing is uploaded.</string>
+    <string name="setup_anonymous_telemetry_desc">버그를 고치고 어떤 오토바이에서 작동하는지 알기 위해 앱은 익명 보고서를 보냅니다. 임의의 ID, 앱 버전, 휴대전화 모델과 메모리, Android 버전과 언어, 계기판 모델과 해상도, 화면이 계기판에 표시되었는지 여부, 오류 내용이 포함됩니다. 서버는 접속 국가를 추가합니다. 계정, 경로, Wi‑Fi 비밀번호, 오토바이 이름이나 일련번호는 보내지 않습니다.</string>
     <string name="setup_anonymous_telemetry_on">On — anonymous pings &amp; crash reports</string>
     <string name="setup_anonymous_telemetry_off">Off — nothing uploaded</string>
     <string name="setup_anonymous_id">Anonymous id: %1$s</string>

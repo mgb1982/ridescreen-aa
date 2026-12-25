@@ -153,7 +153,7 @@ Azi: %2$d min de la plecare la sosire · de obicei: %3$d min.</string>
     <string name="tv_music_dropped">Melodia nu a putut fi amestecată, deci videoclipul a fost făcut fără ea. Te rog trimite-mi jurnalul.</string>
     <string name="bb_outcome_test">Simulare (test)</string>
     <string name="telemetry_notice_title">Rapoarte anonime</string>
-    <string name="telemetry_notice_body">Ca să reparăm erori, aplicația trimite rapoarte anonime de eroare: un id aleatoriu, versiunea aplicației și textul erorii. Fără cont, fără trasee, fără parole Wi‑Fi și nimic care să te identifice pe tine sau moto.\n\nPoți să le dezactivezi acum sau oricând în Setări → Confidențialitate.</string>
+    <string name="telemetry_notice_body">Ca să reparăm erori și să știm pe ce motociclete funcționează, aplicația trimite rapoarte anonime: un id aleatoriu, versiunea aplicației, modelul și memoria telefonului, versiunea Android și limba, modelul și rezoluția bordului, dacă imaginea a ajuns pe bord și textul erorilor. Serverul adaugă țara conexiunii. Fără cont, fără trasee, fără parole Wi‑Fi și fără numele sau seria motocicletei tale.\n\nPoți să le dezactivezi acum sau oricând în Setări → Confidențialitate.</string>
     <string name="telemetry_notice_ok">OK</string>
     <string name="telemetry_notice_off">Dezactivează</string>
     <string name="telemetry_notice_off_done">Rapoartele anonime au fost dezactivate</string>

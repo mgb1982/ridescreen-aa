@@ -646,7 +646,7 @@
     <!-- Privacy / anonymous telemetry -->
     <string name="setup_privacy">Privacitat</string>
     <string name="setup_anonymous_telemetry">Informes anònims d\'ús i errors</string>
-    <string name="setup_anonymous_telemetry_desc">Envia un id aleatori, la versió de l\'app i (si n\'hi ha) text de fallada/error al projecte RideScreen AA per veure quants mòbils l\'utilitzen i corregir errors. Sense compte, sense rutes GPS, sense contrasenyes Wi‑Fi, sense nom de moto. Desactivat = no es puja res.</string>
+    <string name="setup_anonymous_telemetry_desc">Per arreglar errors i saber en quines motos funciona, l’app envia informes anònims: un identificador aleatori, la versió de l’app, el model i la memòria del mòbil, la versió d’Android i l’idioma, el model i la resolució del quadre, si la imatge va arribar al quadre i el text dels errors. El servidor hi afegeix el país de la connexió. Sense comptes, sense rutes, sense contrasenyes del Wi‑Fi i sense el nom ni el número de sèrie de la teva moto.</string>
     <string name="setup_anonymous_telemetry_on">Activat — pings i errors anònims</string>
     <string name="setup_anonymous_telemetry_off">Desactivat — no es puja res</string>
     <string name="setup_anonymous_id">Id anònim: %1$s</string>
