@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// RideScreen website counters: anonymous daily totals of page views and dash-pack downloads.
+// RideScreen website counters: anonymous daily totals of page views, dash-pack downloads and clicks on the download buttons.
 //
 //   POST /v1/web      body (JSON sent as text/plain, so navigator.sendBeacon needs no preflight):
-//                       {"k":"dl"|"send"|"big","id":"<pack id>"}  or  {"k":"view"|"visit","p":"/path/"}
+//                       {"k":"dl"|"send"|"big","id":"<pack id>"}  or
+//                       {"k":"view"|"visit"|"appstore"|"android","p":"/path/"}  (the last two: a click on the App Store
+//                       link or on the link to the Android releases page, with the page where it was made)
 //   OPTIONS /v1/web   CORS preflight
 //
 // Always answers 204 (never an error page): invalid input, other origins, bots and over-budget clients store nothing.
@@ -14,7 +16,7 @@ const MAX_BODY = 300;
 const MAX_KEYS_PER_DAY_KIND = 300;
 const RETENTION_DAYS = 400;
 const PACK_KINDS = new Set(["dl", "send", "big"]);
-const PAGE_KINDS = new Set(["view", "visit"]);
+const PAGE_KINDS = new Set(["view", "visit", "appstore", "android"]);
 const BOT = /bot|crawl|spider|slurp|headless|curl|wget|python|preview|monitor/i;
 
 export const SQL = {
@@ -26,7 +28,7 @@ export const SQL = {
                          THEN ?3 ELSE '_other' END, 1
      WHERE true
      ON CONFLICT(day, kind, key) DO UPDATE SET n = n + 1`,
-  totals: "SELECT kind, SUM(n) AS n FROM web_stats WHERE day >= ? AND kind IN ('view', 'visit') GROUP BY kind",
+  totals: "SELECT kind, SUM(n) AS n FROM web_stats WHERE day >= ? AND kind IN ('view', 'visit', 'appstore', 'android') GROUP BY kind",
   pages: "SELECT key, SUM(n) AS n FROM web_stats WHERE day >= ? AND kind = 'view' GROUP BY key ORDER BY n DESC, key LIMIT 8",
   packs:
     `SELECT key, SUM(CASE WHEN kind = 'dl' THEN n ELSE 0 END) AS dl, SUM(CASE WHEN kind = 'send' THEN n ELSE 0 END) AS send,
@@ -152,10 +154,10 @@ export async function webReport(env, days) {
   const since = dayOf(now(env) - (days - 1) * 86_400_000);
   const q = (sql) => env.DB.prepare(sql).bind(since).all();
   const [tot, pages, packs] = await Promise.all([q(SQL.totals), q(SQL.pages), q(SQL.packs)]);
-  const t = { view: 0, visit: 0 };
+  const t = { view: 0, visit: 0, appstore: 0, android: 0 };
   for (const r of tot.results) t[r.kind] = r.n;
-  if (!t.view && !t.visit && !packs.results.length) return `🌐 Web (${days} d): sin datos todavía.`;
-  let s = `🌐 <b>Web en ${days} días</b>\nVisitas: ${t.visit} · páginas vistas: ${t.view}`;
+  if (!t.view && !t.visit && !t.appstore && !t.android && !packs.results.length) return `🌐 Web (${days} d): sin datos todavía.`;
+  let s = `🌐 <b>Web en ${days} días</b>\nVisitas: ${t.visit} · páginas vistas: ${t.view}\nClics de descarga: App Store ${t.appstore} · Android ${t.android}`;
   if (pages.results.length) {
     s += "\n\n<b>Páginas más vistas</b>";
     for (const r of pages.results) s += `\n${r.n}× <code>${esc(r.key)}</code>`;

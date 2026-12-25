@@ -15,7 +15,7 @@ Telegram commands (only answered in `TELEGRAM_CHAT_ID`): `/resumen [días]`, `/f
 A weekly summary arrives on Mondays.
 
 `POST /v1/web` (`src/web.js`, migration `0006_web.sql`): anonymous daily counters for the website (page views, visits, dash-pack
-downloads/sends/big views), only from `Origin: https://ridescreen.app`, always answers 204; `/web [días]` reports them in Telegram.
+downloads/sends/big views, clicks on the App Store link `appstore` and on the Android releases link `android`, both by page), only from `Origin: https://ridescreen.app`, always answers 204; `/web [días]` reports them in Telegram.
 Stores `(day, kind, key, n)` only (no IP, no User-Agent, no id); 400-day retention (weekly cron).
 
 ## Dash model in the ping (compatibility list)

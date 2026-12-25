@@ -28,7 +28,7 @@ function webDb() {
     }
     const agg = (pred) => { const m = new Map(); for (const [kk, n] of rows) { const [d, kd, x] = split(kk); if (d >= a[0] && pred(kd)) { const o = m.get(x) || { key: x, dl: 0, send: 0, big: 0, n: 0 }; o.n += n; if (kd in o) o[kd] += n; m.set(x, o); } } return [...m.values()]; };
     if (sql === SQL.totals) {
-      const t = {}; for (const [kk, n] of rows) { const [d, kd] = split(kk); if (d >= a[0] && (kd === "view" || kd === "visit")) t[kd] = (t[kd] || 0) + n; }
+      const t = {}; for (const [kk, n] of rows) { const [d, kd] = split(kk); if (d >= a[0] && ["view", "visit", "appstore", "android"].includes(kd)) t[kd] = (t[kd] || 0) + n; }
       return { results: Object.entries(t).map(([kind, n]) => ({ kind, n })) };
     }
     if (sql === SQL.pages) return { results: agg((k) => k === "view").map(({ key, n }) => ({ key, n })).sort((p, q) => q.n - p.n || (p.key < q.key ? -1 : 1)).slice(0, 8) };
@@ -73,13 +73,14 @@ const DAY = "2026-12-14";
 
 test("valid events are counted and aggregated per day, kind and key", async () => {
   const { post, db } = mk();
-  for (const b of [{ k: "dl", id: "arcade" }, { k: "dl", id: "arcade" }, { k: "send", id: "arcade" }, { k: "big", id: "cinta" }, { k: "view", p: "/dashpacks/" }, { k: "view", p: "/dashpacks/" }, { k: "visit", p: "/guia/" }]) {
+  for (const b of [{ k: "dl", id: "arcade" }, { k: "dl", id: "arcade" }, { k: "send", id: "arcade" }, { k: "big", id: "cinta" }, { k: "view", p: "/dashpacks/" }, { k: "view", p: "/dashpacks/" }, { k: "visit", p: "/guia/" }, { k: "appstore", p: "/ios/" }, { k: "android", p: "/en/" }, { k: "android", p: "/en/" }]) {
     const r = await post(b);
     eq(r.status, 204);
   }
   eq(db.get(DAY, "dl", "arcade"), 2); eq(db.get(DAY, "send", "arcade"), 1); eq(db.get(DAY, "big", "cinta"), 1);
   eq(db.get(DAY, "view", "/dashpacks/"), 2); eq(db.get(DAY, "visit", "/guia/"), 1);
-  eq(db.rows.size, 5);
+  eq(db.get(DAY, "appstore", "/ios/"), 1); eq(db.get(DAY, "android", "/en/"), 2);
+  eq(db.rows.size, 7);
 });
 
 test("a new UTC day starts new rows", async () => {
@@ -256,7 +257,7 @@ test("/web report: totals, top pages, packs sorted by downloads+sends", async ()
   const ev = [];
   const add = (n, b) => { for (let i = 0; i < n; i++) ev.push(b); };
   add(5, { k: "view", p: "/" }); add(3, { k: "view", p: "/guia/" }); add(1, { k: "view", p: "/dashpacks/" });
-  add(4, { k: "visit", p: "/" });
+  add(4, { k: "visit", p: "/" }); add(2, { k: "appstore", p: "/ios/" }); add(3, { k: "android", p: "/en/" });
   add(2, { k: "dl", id: "arcade" }); add(3, { k: "send", id: "arcade" }); add(9, { k: "big", id: "arcade" });
   add(1, { k: "dl", id: "cinta" }); add(20, { k: "big", id: "cinta" });
   let ip = 0;
@@ -266,7 +267,7 @@ test("/web report: totals, top pages, packs sorted by downloads+sends", async ()
   eq(sent.length, 1);
   const t = sent[0];
   ok(t.includes("Web en 7 días"), t);
-  ok(t.includes("Visitas: 4 · páginas vistas: 9"), t);
+  ok(t.includes("Visitas: 4 · páginas vistas: 9\nClics de descarga: App Store 2 · Android 3"), t);
   ok(t.indexOf("5× <code>/</code>") < t.indexOf("3× <code>/guia/</code>"), t);
   ok(t.indexOf("<code>arcade</code> ⬇️2 · 📤3 · 🔍9") > 0, t);
   ok(t.indexOf("<code>arcade</code>") < t.indexOf("<code>cinta</code> ⬇️1 · 📤0 · 🔍20"), t);

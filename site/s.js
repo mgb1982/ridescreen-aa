@@ -8,11 +8,22 @@
     E = E.replace(/\/+$/, "") + "/v1/web";
     window.rsStat = function (k, v) {
       try {
-        var b = JSON.stringify(k == "view" || k == "visit" ? { k: k, p: v } : { k: k, id: v });
+        var b = JSON.stringify(/^(view|visit|appstore|android)$/.test(k) ? { k: k, p: v } : { k: k, id: v });
         if (!(n.sendBeacon && n.sendBeacon(E, b))) fetch(E, { method: "POST", body: b, keepalive: true, mode: "no-cors" });
       } catch (e) {}
     };
     rsStat("view", location.pathname);
+    // Clicks on the two download buttons, by page: "appstore" = the App Store link, "android" = the GitHub releases page.
+    var go = function (ev) {
+      try {
+        if (ev.type == "auxclick" && ev.button != 1) return; // middle click opens a tab; right click does not count
+        var a = ev.target.closest && ev.target.closest("a[href]"), u = a ? a.href : "";
+        if (/^https:\/\/apps\.apple\.com\//.test(u)) rsStat("appstore", location.pathname);
+        else if (/^https:\/\/github\.com\/mgb1982\/ridescreen-aa\/releases\b/.test(u)) rsStat("android", location.pathname);
+      } catch (e) {}
+    };
+    document.addEventListener("click", go, true);
+    document.addEventListener("auxclick", go, true);
     try { if (!sessionStorage.rs_v) { sessionStorage.rs_v = 1; rsStat("visit", location.pathname); } } catch (e) {}
   } catch (e) {}
 })();

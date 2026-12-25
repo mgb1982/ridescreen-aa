@@ -38,6 +38,7 @@ class Site(http.server.SimpleHTTPRequestHandler):
         self.send_response(200); self.send_header("content-type", ctype); self.send_header("content-length", str(len(data))); self.end_headers(); self.wfile.write(data)
 
 class S(http.server.ThreadingHTTPServer):
+    request_queue_size = 256  # the gallery asks for more than a hundred pictures at once
     def handle_error(self, *a): pass
 srv = S(("127.0.0.1", 0), functools.partial(Site, directory=SITE))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -46,14 +47,18 @@ BASE = f"http://127.0.0.1:{srv.server_address[1]}"
 results = []
 def check(name, cond, extra=""):
     results.append((name, bool(cond), extra))
-def events():
-    time.sleep(0.4)
+def events(want=0):
+    """What the collector got. Beacons can take seconds on a slow PC: wait for `want` of them, then a bit more for extra ones."""
+    end = time.time() + 15
+    while len(got) < want and time.time() < end: time.sleep(0.05)
+    time.sleep(1.0)
     return [json.loads(g["body"]) for g in got]
 def reset(): got.clear()
 
 TEST = "window.__rsStatTest = true;"
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM") or None, args=["--unsafely-treat-insecure-origin-as-secure"] )
+    b = p.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM") or None, args=["--unsafely-treat-insecure-origin-as-secure",
+        "--host-resolver-rules=MAP apps.apple.com ~NOTFOUND, MAP github.com ~NOTFOUND"])  # the stores are never contacted
     # 1) first load: view + visit; reload in the same tab: view only
     ctx = b.new_context(accept_downloads=True)
     ctx.add_init_script(TEST)
@@ -66,38 +71,56 @@ with sync_playwright() as p:
     check("posts go to /v1/web", all(g["path"] == "/v1/web" for g in got))
     reset(); pg.reload(); pg.wait_for_load_state("load"); ev = events()
     check("reload in the same tab: only a view", [e["k"] for e in ev] == ["view"], ev)
-    # 2) plain download link
+    # 2) open a design from its card (the buttons live in the open design since the gallery of 23 Dec 2026)
     reset()
-    first_file = pg.eval_on_selector("a[download]", "a => a.getAttribute('href')")
-    pid = first_file.replace(".rsdash", "")
+    pg.locator(".pack:visible h3 a").first.click()
+    pg.wait_for_selector("dialog[open] a[download]")
+    pid = pg.locator("dialog[open] a[download]").first.get_attribute("href").split("/")[-1].replace(".rsdash", "")
+    ev = events()
+    check("opening a card counts big with the pack id", ev == [{"k": "big", "id": pid}], ev)
+    # 3) plain download link
+    reset()
     with pg.expect_download():
-        pg.eval_on_selector("a[download]", "a => a.click()")
+        pg.locator("dialog[open] a[download]").first.click()
     ev = events()
     check("clicking a download link counts dl with the pack id", ev == [{"k": "dl", "id": pid}], ev)
-    # 3) big view: tap on a preview
-    reset()
-    pg.locator(".pack:not([hidden]) .cmp").first.click()   # a still tap, not a drag
-    pg.wait_for_selector("dialog[open]")
-    ev = events()
-    check("tapping a preview counts big with the pack id", len(ev) == 1 and ev[0]["k"] == "big" and ev[0]["id"] == pid, ev)
-    pg.keyboard.press("Escape")
     # 4) send: fallback download (headless has no file share) counts dl once
     reset()
     with pg.expect_download():
-        pg.locator(".pack:not([hidden]) .send").first.click()
+        pg.locator("dialog[open] .send").first.click()
     ev = events()
     check("Enviar with no share sheet falls back to a download: one dl", ev == [{"k": "dl", "id": pid}], ev)
     # 5) send: share resolves -> send; cancelled share -> nothing
     pg.evaluate("navigator.canShare = () => true; navigator.share = () => Promise.resolve();")
-    reset(); pg.locator(".pack:not([hidden]) .send").first.click(); ev = events()
+    reset(); pg.locator("dialog[open] .send").first.click(); ev = events()
     check("share sheet resolved: one send, no dl", ev == [{"k": "send", "id": pid}], ev)
     pg.evaluate("void (navigator.share = () => Promise.reject(Object.assign(new Error('x'), {name: 'AbortError'})))")
-    reset(); pg.locator(".pack:not([hidden]) .send").first.click(); ev = events()
+    reset(); pg.locator("dialog[open] .send").first.click(); ev = events()
     check("cancelled share (AbortError): nothing counted", ev == [], ev)
     check("no page errors", not errs, errs)
     # 6) a new tab (new context = new sessionStorage) visits again; other page works too
     reset(); pg2 = ctx.new_page(); pg2.goto(BASE + "/guia/"); pg2.wait_for_load_state("load"); ev = events()
     check("another tab of the same context: view + visit for /guia/", sorted(e["k"] for e in ev) == ["view", "visit"] and all(e["p"] in ("/guia/", "/en/guide/") for e in ev), ev)  # /guia/ may redirect to the visitor language
+    # 6b) the download buttons: every App Store / Android releases link of these pages counts once, with its page; the
+    #     repository link, a right click and other links do not.
+    ctx.add_init_script("document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a) e.preventDefault(); });")
+    for lang in ("", "en/", "ca/", "it/", "el/", "ru/", "de/", "fr/", "pt/", "th/"):
+        path = "/" + lang
+        pg3 = ctx.new_page(); pg3.add_init_script(f"localStorage.setItem('rs_lang', '{lang.strip('/') or 'es'}')")
+        reset(); pg3.goto(BASE + path); pg3.wait_for_load_state("load"); events(2)
+        for kind, sel in (("appstore", "a[href^='https://apps.apple.com/']"), ("android", "a[href*='/ridescreen-aa/releases']")):
+            n = pg3.locator(sel).count(); reset()
+            pg3.eval_on_selector_all(sel, "as => as.forEach(a => (a.querySelector('*') || a).dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})))")
+            ev = events(n)
+            check(f"{path}: {n} {kind} links, one event each with the page", n > 0 and ev == [{"k": kind, "p": path}] * n, ev)
+        reset()
+        pg3.eval_on_selector_all("a[href]", "as => as.filter(a => !/apps\\.apple\\.com|ridescreen-aa\\/releases/.test(a.href)).forEach(a => a.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})))")
+        check(f"{path}: the other links count nothing", events() == [], events())
+        pg3.close()
+    reset(); pg4 = ctx.new_page(); pg4.goto(BASE + "/ios/"); pg4.wait_for_load_state("load"); events(2); where = pg4.evaluate("location.pathname"); reset()
+    pg4.eval_on_selector("a[href^='https://apps.apple.com/']", "a => { for (const b of [1, 2]) a.dispatchEvent(new MouseEvent('auxclick', {bubbles: true, cancelable: true, button: b})); }")
+    ev = events(1)
+    check("middle click counts, right click does not", ev == [{"k": "appstore", "p": where}], ev)
     ctx.close()
     # 7) Do Not Track / Global Privacy Control: nothing, and rsStat is not even defined
     for label, js in [("doNotTrack=1", "Object.defineProperty(navigator,'doNotTrack',{get:()=>'1'});"), ("globalPrivacyControl", "Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true});")]:

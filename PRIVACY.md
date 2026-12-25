@@ -138,8 +138,9 @@ project's service ([opencfmoto-telemetry](https://github.com/zanderp/opencfmoto-
 
 ## Website
 
-The website (ridescreen.app) counts page views and dash-pack downloads as **daily totals** (for example "page /guia/
-seen 12 times today", "pack X downloaded 3 times today"). It sets no cookies and stores no identifier and no IP address; a
+The website (ridescreen.app) counts page views, dash-pack downloads and clicks on the App Store and Android download buttons
+as **daily totals** (for example "page /guia/ seen 12 times today", "pack X downloaded 3 times today", "App Store button
+clicked 5 times today on page /ios/"). It sets no cookies and stores no identifier and no IP address; a
 visit is told apart from a page view only by a flag that lives in the open tab (session storage) and disappears when it is
 closed. Nothing is sent if your browser sends Do Not Track or Global Privacy Control. The counters are received by the same
 open-source Worker as the anonymous reports (source under [`telemetry/`](telemetry/), see `src/web.js`) and rows are deleted

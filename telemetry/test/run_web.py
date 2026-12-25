@@ -52,10 +52,10 @@ count("2026-12-14", "view", "/x/")
 check("other kind own budget", db.execute("select n from web_stats where kind='view' and key='/x/'").fetchone(), (1,))
 check("other day own budget", db.execute("select count(*) from web_stats where day='2026-12-15'").fetchone(), (1,))
 db.execute("delete from web_stats")
-for k, key, n in [("view", "/", 5), ("view", "/guia/", 3), ("visit", "/", 4), ("dl", "a", 2), ("send", "a", 3), ("big", "a", 9), ("dl", "b", 1), ("big", "b", 20), ("dl", "c", 9)]:
+for k, key, n in [("view", "/", 5), ("view", "/guia/", 3), ("visit", "/", 4), ("dl", "a", 2), ("send", "a", 3), ("big", "a", 9), ("dl", "b", 1), ("big", "b", 20), ("dl", "c", 9), ("appstore", "/ios/", 2), ("android", "/en/", 6)]:
     for _ in range(n): count("2026-12-14", k, key)
 for _ in range(7): count("2026-12-01", "view", "/old/")
-check("totals", sorted(db.execute(sql["totals"], ("2026-12-08",)).fetchall()), [("view", 8), ("visit", 4)])
+check("totals", sorted(db.execute(sql["totals"], ("2026-12-08",)).fetchall()), [("android", 6), ("appstore", 2), ("view", 8), ("visit", 4)])
 check("pages", db.execute(sql["pages"], ("2026-12-08",)).fetchall(), [("/", 5), ("/guia/", 3)])
 check("pages (wide window)", db.execute(sql["pages"], ("2026-11-01",)).fetchall()[:2], [("/old/", 7), ("/", 5)])
 check("packs", db.execute(sql["packs"], ("2026-12-08",)).fetchall(), [("c", 9, 0, 0), ("a", 2, 3, 9), ("b", 1, 0, 20)])
