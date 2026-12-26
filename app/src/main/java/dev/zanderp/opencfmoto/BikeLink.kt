@@ -189,7 +189,8 @@ object BikeLink {
         bikeNetwork = network
         p2pBindIp = bindIp
         p2pGatewayIp = gatewayIp
-        networkReady = true
+        // [networkReady] is left as it was: true with Android Auto, false with Map / Mirror. Set to true here, the second
+        // stop of a mirroring session was taken for an Android Auto one, and waited for a video that never comes.
         proberStarted = true
         appContext?.let { DashClockBle.start(it) }
         try {
