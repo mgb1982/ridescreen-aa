@@ -66,8 +66,16 @@ object ObdLive {
         prevSpeed != null && now - prevSpeedAtMs <= SPEED_FRESH_MS -> prevSpeed to prevSpeedAtMs
         else -> null to 0L
     }
+
+    /** The same, but a 0 known to be false ([ObdZeroSpeed]) is no speed, and neither is the one before it. */
+    internal fun speedOf(got: Double?, prev: Snapshot?, zero: ObdZeroSpeed, now: Long): Pair<Double?, Long> =
+        if (zero.stuck) null to 0L else carrySpeed(got, prev?.speed, prev?.speedAtMs ?: 0L, now)
+
     private const val ENGINE_ON_RPM = 400.0
     private const val RETRY_MIN_MS = 5_000L
+    private const val FIX_EVERY_MS = 1_000L
+    /** A fix worse than this proves nothing about the speed (the trip recorder's own limit). */
+    private const val FIX_MAX_ERROR_M = 35f
     /** With the contact off the link stays open and the ECU is asked again this often (no reconnects). */
     private const val CONTACT_POLL_MS = 10_000L
 
@@ -246,11 +254,13 @@ object ObdLive {
 
     private fun loop(ctx: Context, adapterName: String) {
         var failures = 0
+        val zero = ObdZeroSpeed(runCatching { ObdAdapterStore.zeroSpeed(ctx, adapterName) }.getOrDefault(false))
         log("live reader on for '$adapterName' (read only)")
+        if (zero.stuck) log("live reader: last time this bike's speed was a 0 that never moved — the phone's until it gives one")
         while (!stopping()) {
             if (pkeBusy()) { waitForPke(); continue }
             yieldedToPke = false
-            val ok = try { session(ctx, adapterName) } catch (e: InterruptedException) { break } catch (e: Exception) { log("live reader error: $e"); false }
+            val ok = try { session(ctx, adapterName, zero) } catch (e: InterruptedException) { break } catch (e: Exception) { log("live reader error: $e"); false }
             if (stopping()) break
             latest = null
             setEngine(null)
@@ -304,8 +314,33 @@ object ObdLive {
         return true
     }
 
+    /** When the phone's position was last looked at, for [judgeSpeed]. */
+    private var fixAskedAt = 0L
+
+    /** Is the bike's 0 a real one? The GPS says: looked at once a second at most, and only while the answer is a 0 in doubt. */
+    private fun judgeSpeed(ctx: Context, zero: ObdZeroSpeed, kmh: Double?, now: Long) {
+        val before = zero.stuck
+        zero.onObd(kmh, now)
+        if (zero.wantsFix(now) && now - fixAskedAt >= FIX_EVERY_MS) {
+            fixAskedAt = now
+            phoneSpeed(ctx)?.let { (gps, at) -> zero.onGps(gps, at, now) }
+        }
+        if (zero.stuck == before) return
+        log(if (zero.stuck) "live reader: the bike answers speed 0 while the GPS sees it moving — the phone's speed from now on"
+            else "live reader: the bike gives a speed after all — back to it")
+        runCatching { ObdAdapterStore.setZeroSpeed(ctx, zero.stuck) }
+    }
+
+    /** The phone's own speed (km/h) and when it was measured, from a fix good enough to be believed. */
+    private fun phoneSpeed(ctx: Context): Pair<Double, Long>? {
+        val l = runCatching { RideExtras.lastSpeedFix(ctx) }.getOrNull() ?: return null
+        if (l.hasAccuracy() && l.accuracy > FIX_MAX_ERROR_M) return null
+        if (Build.VERSION.SDK_INT >= 31 && l.isMock) return null
+        return l.speed * 3.6 to l.elapsedRealtimeNanos / 1_000_000L
+    }
+
     /** One connection: true if it ran and was lost after reading, false if it never got going. */
-    private fun session(ctx: Context, adapterName: String): Boolean {
+    private fun session(ctx: Context, adapterName: String, zero: ObdZeroSpeed): Boolean {
         val bt = ctx.getSystemService(BluetoothManager::class.java)?.adapter
         if (bt == null || !bt.isEnabled) return false
         val paired = runCatching { bt.bondedDevices.firstOrNull { runCatching { it.name }.getOrNull() == adapterName } }.getOrNull()
@@ -393,6 +428,7 @@ object ObdLive {
                 val t0 = SystemClock.elapsedRealtime()
                 val got = readRound(elm, mode, pids, round)
                 val now = SystemClock.elapsedRealtime()
+                judgeSpeed(ctx, zero, got[0x0D], now)
                 if (got.isEmpty()) {
                     if (++failed >= 5) { log("live reader: 5 empty rounds in a row — reconnecting"); return true }
                     // Nothing answered: the last snapshot keeps its other values, but its speed must not stay "fresh".
@@ -412,7 +448,7 @@ object ObdLive {
                         throttlePeak.take()?.let { log(ThrottlePeak.line(it, throttleCap)) }
                     }
                     val relThrottle = got[0x45]?.let { ThrottleScale.scale(it, throttleCap) } ?: prev?.relativeThrottle
-                    val (speed, speedAt) = carrySpeed(got[0x0D], prev?.speed, prev?.speedAtMs ?: 0L, now)
+                    val (speed, speedAt) = speedOf(got[0x0D], prev, zero, now)
                     val snapshot = Snapshot(
                         got[0x0C], speed, got[0x05] ?: prev?.coolant,
                         got[0x11] ?: prev?.throttle, now, got[0x42] ?: prev?.volt,

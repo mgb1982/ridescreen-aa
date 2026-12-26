@@ -602,6 +602,8 @@ class TripLook(
     // ── v2.4 Gauges look: dials from the OBD samples recorded with the trip (English labels until 2.5)
 
     private val obd = trip.obdSamples
+    /** Not with a bike whose OBD said 0 from end to end ([ObdZeroSpeed]): then the route's speed, as without OBD. */
+    private val obdSpeed = !ObdZeroSpeed.wholeTrip(obd, pts)
     private val hasRpm = obd.any { it.rpm != null }
     private val rpmScaleK: Int = run {
         val seen = obd.mapNotNull { it.rpm }.maxOrNull() ?: 0.0
@@ -637,7 +639,7 @@ class TripLook(
         return (a.speedMs + (b.speedMs - a.speedMs) * f) * 3.6
     }
 
-    private fun speedKmhAt(tMs: Long): Double = obdValue(tMs) { it.speedKmh } ?: gpsKmh(tMs)
+    private fun speedKmhAt(tMs: Long): Double = (if (obdSpeed) obdValue(tMs) { it.speedKmh } else null) ?: gpsKmh(tMs)
 
     /** Longitudinal acceleration in g, from the speed 1.5 s either side (smooths sensor noise). */
     private fun accelG(tMs: Long): Double = (speedKmhAt(tMs + 1_500) - speedKmhAt(tMs - 1_500)) / 3.6 / 3.0 / 9.81

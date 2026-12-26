@@ -14,6 +14,7 @@ internal object ObdAdapterStore {
     private const val K_NAME = "name"
     private const val K_ADDR = "addr"
     private const val K_LINK = "link"
+    private const val K_ZERO = "zero_speed"
 
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -37,6 +38,15 @@ internal object ObdAdapterStore {
         if (!ObdAdapterPolicy.needsSave(p.getString(K_NAME, null), p.getString(K_ADDR, null), p.getString(K_LINK, null), name, address, link)) return false
         p.edit().putString(K_NAME, name).putString(K_ADDR, address).putString(K_LINK, link).apply()
         return true
+    }
+
+    /** With this adapter the bike's speed was a 0 that never moved ([ObdZeroSpeed]). Goes with it: another adapter may be on another bike. */
+    fun zeroSpeed(ctx: Context, name: String): Boolean =
+        addressFor(ctx, name)?.let { it == prefs(ctx).getString(K_ZERO, null) } ?: false
+
+    fun setZeroSpeed(ctx: Context, stuck: Boolean) {
+        val p = prefs(ctx)
+        p.edit().putString(K_ZERO, if (stuck) p.getString(K_ADDR, null) else null).apply()
     }
 
     fun clear(ctx: Context) {
