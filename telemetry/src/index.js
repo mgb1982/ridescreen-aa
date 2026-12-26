@@ -8,6 +8,7 @@
 //   POST /v1/apple       App Store Server Notifications v2 (iOS purchases/refunds → one Telegram line)
 //   POST /v1/web         anonymous website counters: page views, dash-pack downloads (src/web.js; always 204)
 //   POST /v2/grp...      group rides (src/grp/, docs/GROUP-RIDES.md)
+//   GET  /apk/<tag>.apk  the installer of the edition for China (src/apk.js)
 //   GET  /               health check
 //   cron                 weekly summary to Telegram + 180-day retention cleanup
 //
@@ -21,6 +22,7 @@ import { handleGrp } from "./grp/router.js";
 import { readDashFields, mergeDash, dashRows, groupDashes } from "./dashes.js";
 import { handleApple } from "./apple.js";
 import { handleWeb, cleanupWeb, webReport } from "./web.js";
+import { handleApk } from "./apk.js";
 
 // Durable Object classes (group rides) must be exported from the entry module.
 export { GroupRoom } from "./grp/room.js";
@@ -69,6 +71,7 @@ export default {
       if (request.method === "GET" && url.pathname === "/") return text("RideScreen AA telemetry: ok");
       if (request.method === "GET" && url.pathname === "/v1/export") return await handleExport(request, env, url);
       if (url.pathname === "/v2/grp" || url.pathname.startsWith("/v2/grp/")) return await handleGrp(request, env, url);
+      if (url.pathname.startsWith("/apk/")) return await handleApk(request, url);
       if (url.pathname.startsWith("/v1/live") || url.pathname.startsWith("/l/")) {
         const r = await handleLive(request, env, url);
         if (r) return r;
