@@ -569,7 +569,7 @@
     <!-- Privacy / anonymous telemetry -->
     <string name="setup_privacy">Adatvédelem</string>
     <string name="setup_anonymous_telemetry">Névtelen használat és összeomlás jelentések</string>
-    <string name="setup_anonymous_telemetry_desc">A hibák javításához, és hogy tudjuk, mely motorokkal működik, az alkalmazás névtelen jelentéseket küld: egy véletlen azonosítót, az alkalmazás verzióját, a telefon típusát és memóriáját, az Android verzióját és a nyelvet, a műszerfal típusát és felbontását, azt, hogy meddig jutott a kapcsolódás a műszerfalhoz, és a hibák szövegét. A szerver hozzáadja a kapcsolat országát. Nincs fiók, útvonal, Wi‑Fi-jelszó, sem a motor neve vagy sorozatszáma.</string>
+    <string name="setup_anonymous_telemetry_desc">A hibák javításához, és hogy tudjuk, mely motorokkal működik, az alkalmazás névtelen jelentéseket küld: egy véletlen azonosítót, az alkalmazás verzióját, a telefon típusát és memóriáját, az Android verzióját és a nyelvet, a műszerfal típusát és felbontását, azt, hogy meddig jutott a kapcsolódás a műszerfalhoz, és a hibák szövegét. A szerver hozzáadja a kapcsolat országát. Emellett, ha telepítesz egy kinézetet a galériából, eggyel nő annak a kinézetnek a számlálója: csak a kinézet nevét küldi el, az azonosító nélkül. Nincs fiók, útvonal, Wi‑Fi-jelszó, sem a motor neve vagy sorozatszáma.</string>
     <string name="setup_anonymous_telemetry_on">Bekapcsolva — névtelen pingek és összeomlás jelentések</string>
     <string name="setup_anonymous_telemetry_off">Kikapcsolva — semmi sem töltődik fel</string>
     <string name="setup_anonymous_id">Névtelen azonosító: %1$s</string>

@@ -117,6 +117,9 @@ When **Anonymous usage & crash reports** is on (Setup → Privacy):
 | Occasional “still installed” heartbeat (about once a day at most, plus one after the first attempt to connect) | GPS trip routes or destinations |
 | Redacted crash stack / short error text | Dash video, camera frames, contacts |
 
+When a design is installed from the gallery inside the app, the app also reports which design it was *(only after the
+notice that says so)*. It is sent without the random UUID, and only a daily total per design and platform is kept.
+
 If the phone has no internet (or is only on the bike SoftAP), events stay in a
 small local queue and upload later over cellular/home Wi‑Fi. Turning the toggle
 **Off** stops uploads and clears the outbound queue.

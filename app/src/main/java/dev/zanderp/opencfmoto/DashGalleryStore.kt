@@ -16,8 +16,9 @@ import java.security.MessageDigest
 
 /**
  * Downloads of the design gallery ([DashGallery]): the catalogue, the pictures and the designs. Call off the UI thread.
- * Nothing about the rider is sent: plain GETs to ridescreen.app, no identifiers and no cookies. A design goes through the
- * same import as a file from a chat ([DashPackStore.importFile]) once its size and SHA-256 are the catalogue's.
+ * Nothing about the rider is sent: plain GETs to ridescreen.app, no identifiers and no cookies. What ends up installed is
+ * counted apart, by its name alone ([AnonymousTelemetry.countDesign]). A design goes through the same import as a file from
+ * a chat ([DashPackStore.importFile]) once its size and SHA-256 are the catalogue's.
  */
 object DashGalleryStore {
     private const val DIR = "dash_gallery"
@@ -153,6 +154,7 @@ object DashGalleryStore {
                 DashboardMode.packsChanged()
                 prefs(ctx).edit().putString("from_${item.id}", "${item.sha256}|${r.installed.folder.lastModified()}")
                     .putBoolean("english_${item.id}", item.isEnglish).apply()
+                AnonymousTelemetry.countDesign(ctx, item.fileUrl)
             }
             return Installed.Done(r)
         } catch (_: Stopped) {

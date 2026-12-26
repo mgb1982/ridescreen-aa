@@ -99,6 +99,22 @@ object AnonymousTelemetry {
         return true
     }
 
+    /**
+     * One more for a gallery design just installed in the app: its name and nothing else, not even the install's id. It
+     * doesn't go through the queue: a count that can't leave now is lost, instead of staying on the phone.
+     */
+    fun countDesign(ctx: Context, fileUrl: String) {
+        val id = DashGallery.countId(fileUrl) ?: return
+        val base = BuildConfig.TELEMETRY_URL.trim().trimEnd('/')
+        if (base.isEmpty() || !allowed(ctx) || !TelemetryNotice.designsSeen(ctx)) return
+        io.execute {
+            try {
+                AppHttp.postJson("$base/v1/web", JSONObject().put("k", "dl-android").put("id", id).toString())
+            } catch (_: Exception) {
+            }
+        }
+    }
+
     fun flushSoon(ctx: Context) {
         if (!allowed(ctx)) return
         io.execute {

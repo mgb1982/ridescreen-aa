@@ -426,7 +426,7 @@
 
     <string name="setup_privacy">Confidențialitate</string>
     <string name="setup_anonymous_telemetry">Rapoarte anonime de utilizare &amp; crash</string>
-    <string name="setup_anonymous_telemetry_desc">Ca să reparăm erori și să știm pe ce motociclete funcționează, aplicația trimite rapoarte anonime: un id aleatoriu, versiunea aplicației, modelul și memoria telefonului, versiunea Android și limba, modelul și rezoluția bordului, până la ce pas a ajuns conexiunea cu bordul și textul erorilor. Serverul adaugă țara conexiunii. Fără cont, fără trasee, fără parole Wi‑Fi și fără numele sau seria motocicletei tale.</string>
+    <string name="setup_anonymous_telemetry_desc">Ca să reparăm erori și să știm pe ce motociclete funcționează, aplicația trimite rapoarte anonime: un id aleatoriu, versiunea aplicației, modelul și memoria telefonului, versiunea Android și limba, modelul și rezoluția bordului, până la ce pas a ajuns conexiunea cu bordul și textul erorilor. Serverul adaugă țara conexiunii. În plus, când instalezi un design din galerie, contorul acelui design crește cu unu: se trimite doar numele designului, fără id. Fără cont, fără trasee, fără parole Wi‑Fi și fără numele sau seria motocicletei tale.</string>
     <string name="setup_anonymous_telemetry_on">Pornit — ping-uri &amp; crash-uri anonime</string>
     <string name="setup_anonymous_telemetry_off">Oprit — nu se încarcă nimic</string>
     <string name="setup_anonymous_id">Id anonim: %1$s</string>

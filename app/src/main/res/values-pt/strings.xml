@@ -425,7 +425,7 @@
     <string name="setup_toast_transport">Transporte Wi-Fi: %1$s</string>
     <string name="setup_privacy">Privacidade</string>
     <string name="setup_anonymous_telemetry">Relatórios anónimos de uso e crashes</string>
-    <string name="setup_anonymous_telemetry_desc">Para corrigir erros e saber em que motas funciona, a aplicação envia relatórios anónimos: um ID aleatório, a versão da aplicação, o modelo e a memória do telemóvel, a versão do Android e o idioma, o modelo e a resolução do painel, até que passo chegou a ligação ao painel e o texto dos erros. O servidor acrescenta o país da ligação. Sem conta, sem rotas, sem palavras-passe do Wi‑Fi e sem o nome nem o número de série da tua mota.</string>
+    <string name="setup_anonymous_telemetry_desc">Para corrigir erros e saber em que motas funciona, a aplicação envia relatórios anónimos: um ID aleatório, a versão da aplicação, o modelo e a memória do telemóvel, a versão do Android e o idioma, o modelo e a resolução do painel, até que passo chegou a ligação ao painel e o texto dos erros. O servidor acrescenta o país da ligação. Além disso, quando instalas um design da galeria, soma-se um à contagem desse design: só é enviado o nome do design, sem o ID. Sem conta, sem rotas, sem palavras-passe do Wi‑Fi e sem o nome nem o número de série da tua mota.</string>
     <string name="setup_anonymous_telemetry_on">Ligado — pings e crashes anónimos</string>
     <string name="setup_anonymous_telemetry_off">Desligado — nada é enviado</string>
     <string name="setup_anonymous_id">Id anónimo: %1$s</string>
