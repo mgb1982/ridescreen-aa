@@ -1411,7 +1411,8 @@ class EasyConnProber(
      * they interleave safely with the read loop's acks.
      *
      * Except on the portrait Voge ([PxcHandshake.noPhoneHeartbeat]): it heartbeats CAR_CTRL itself every
-     * second (Wi-Fi capture, 11 Dec 2026) and loses its hour if we start any there, so we only answer.
+     * second (Wi-Fi capture, 11 Dec 2026) and loses its hour if we start any there, so we only answer. Same for a dash
+     * trying the Clock lab's "like the official app".
      * And on the 125X the first one waits until the dash has asked the time ([PxcHandshake.holdFirstBeat]).
      */
     private fun startCtrlHeartbeat(sock: Socket, label: String) {
@@ -1431,7 +1432,7 @@ class EasyConnProber(
                 if (handshake.noPhoneHeartbeat()) {
                     if (!quiet) {
                         quiet = true
-                        log("[CLOCK] Voge: no 0x70000000 of ours on PXC $label, answering only (sent so far: $beats)")
+                        log("[CLOCK] like the official app: no 0x70000000 of ours on PXC $label, answering only (sent so far: $beats)")
                     }
                     continue
                 }

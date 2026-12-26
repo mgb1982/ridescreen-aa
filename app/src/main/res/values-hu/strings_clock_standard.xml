@@ -2,5 +2,5 @@
 <!-- v2.5 · Clock lab: standard time answer. Non-English: AI translation, no native review. -->
 <resources>
     <string name="setup_clock_lab_query_standard">Szabványos</string>
-    <string name="setup_clock_lab_query_official">Mint a hivatalos app (műszerfal 37504)</string>
+    <string name="setup_clock_lab_query_official">Mint a hivatalos app (műszerfal 37501 / 37504)</string>
 </resources>

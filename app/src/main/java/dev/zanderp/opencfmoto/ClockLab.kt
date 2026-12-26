@@ -16,9 +16,10 @@ enum class ClockQueryMode(val id: String) {
     /** v2.5 · time + currentTime + currentTimeZone (+ dateTime only if the dash asks): opt-in, Clock lab. */
     STANDARD("standard"),
     /**
-     * v3.1 test · Opt-in, only acts on channel 37504 ([PxcHandshake.officialClockLab]): the [STANDARD] answer
-     * plus the two session messages the official app sends to every dash (APPSTATUS on CAR_DATA and
-     * CHECK_SN_RESULT on CAR_DATA). On any other dash it is the same as [EMPTY]. Not tried on a bike yet.
+     * v3.1 test · Opt-in, only acts on channels 37504 and 37501 ([PxcHandshake.officialClockLab]): the [STANDARD]
+     * answer plus the two session messages the official app sends to every dash (APPSTATUS on CAR_DATA and
+     * CHECK_SN_RESULT on CAR_DATA), and no heartbeat of ours. The 37504 has all that anyway. On any other dash it is
+     * the same as [EMPTY]. Not tried on a 37501 yet.
      */
     OFFICIAL("official"),
     ;

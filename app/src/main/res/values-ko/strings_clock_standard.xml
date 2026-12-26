@@ -2,5 +2,5 @@
 <!-- v2.5 · Clock lab: standard time answer. Non-English: AI translation, no native review. -->
 <resources>
     <string name="setup_clock_lab_query_standard">표준</string>
-    <string name="setup_clock_lab_query_official">공식 앱과 같이 (계기판 37504)</string>
+    <string name="setup_clock_lab_query_official">공식 앱과 같이 (계기판 37501 / 37504)</string>
 </resources>
