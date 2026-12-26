@@ -62,6 +62,17 @@ object ButtonPresencePrefs {
     fun shouldPinVolume(ctx: Context): Boolean =
         volumeRocker(ctx) != ButtonPresence.ABSENT
 
+    /** The same as [summarize], in the rider's language. */
+    fun describe(ctx: Context): String {
+        fun say(p: ButtonPresence) = ctx.getString(when (p) {
+            ButtonPresence.UNKNOWN -> R.string.btn_untested
+            ButtonPresence.PRESENT -> R.string.btn_works
+            ButtonPresence.ABSENT -> R.string.btn_absent
+        })
+        return "▲/▼ ${say(volumeRocker(ctx))} · ◀/▶ ${say(trackKeys(ctx))}"
+    }
+
+    /** For the log. */
     fun summarize(ctx: Context): String {
         fun label(p: ButtonPresence) = when (p) {
             ButtonPresence.UNKNOWN -> "untested"

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">아무 동작 안 함</string>
+    <string name="btn_act_next">노브: 다음 항목</string>
+    <string name="btn_act_prev">노브: 이전 항목</string>
+    <string name="btn_act_select">선택 (OK)</string>
+    <string name="btn_act_dpad">화살표 %1$s</string>
+    <string name="btn_act_nav_unset">저장된 장소 %1$d 길 안내 (미설정)</string>
+    <string name="btn_act_nav">길 안내: %1$s</string>
+    <string name="btn_g_back">이전</string>
+    <string name="btn_g_fwd">다음</string>
+    <string name="btn_g_select">선택</string>
+    <string name="btn_g_hold">%1$s (길게 누름)</string>
+    <string name="btn_hint_volume">%1$s 또는 터치 없는 계기판의 음량 키 %2$s</string>
+    <string name="btn_hint_tap">%1$s 빠르게 한 번 누름</string>
+    <string name="btn_hint_hold">%1$s 길게 누르기</string>
+    <string name="btn_hint_hold_track">%1$s 길게 누르기 (트랙 키가 있는 계기판만)</string>
+    <string name="btn_hint_double">%1$s 빠르게 두 번 누름</string>
+    <string name="btn_sources">핸들바 키: %1$s</string>
+    <string name="btn_untested">미확인</string>
+    <string name="btn_works">동작함</string>
+    <string name="btn_absent">없음</string>
+</resources>

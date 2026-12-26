@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">ไม่ทำอะไร</string>
+    <string name="btn_act_next">ปุ่มหมุน: รายการถัดไป</string>
+    <string name="btn_act_prev">ปุ่มหมุน: รายการก่อนหน้า</string>
+    <string name="btn_act_select">เลือก (OK)</string>
+    <string name="btn_act_dpad">ลูกศร %1$s</string>
+    <string name="btn_act_nav_unset">นำทางไปยังสถานที่ที่บันทึกไว้ %1$d (ยังไม่ได้ตั้งค่า)</string>
+    <string name="btn_act_nav">นำทาง: %1$s</string>
+    <string name="btn_g_back">ก่อนหน้า</string>
+    <string name="btn_g_fwd">ถัดไป</string>
+    <string name="btn_g_select">เลือก</string>
+    <string name="btn_g_hold">%1$s (กดค้าง)</string>
+    <string name="btn_hint_volume">%1$s หรือปุ่มเสียง %2$s บนหน้าปัดที่ไม่มีระบบสัมผัส</string>
+    <string name="btn_hint_tap">กด %1$s เร็ว ๆ หนึ่งครั้ง</string>
+    <string name="btn_hint_hold">กด %1$s ค้าง</string>
+    <string name="btn_hint_hold_track">กด %1$s ค้าง (เฉพาะหน้าปัดที่มีปุ่มเปลี่ยนเพลง)</string>
+    <string name="btn_hint_double">กด %1$s เร็ว ๆ สองครั้ง</string>
+    <string name="btn_sources">ปุ่มบนแฮนด์: %1$s</string>
+    <string name="btn_untested">ยังไม่ทดสอบ</string>
+    <string name="btn_works">ใช้งานได้</string>
+    <string name="btn_absent">ไม่มี</string>
+</resources>

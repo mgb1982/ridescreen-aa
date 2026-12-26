@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">No fer res</string>
+    <string name="btn_act_next">Roda: següent</string>
+    <string name="btn_act_prev">Roda: anterior</string>
+    <string name="btn_act_select">Selecciona (OK)</string>
+    <string name="btn_act_dpad">Fletxa %1$s</string>
+    <string name="btn_act_nav_unset">Navega al lloc desat %1$d (sense definir)</string>
+    <string name="btn_act_nav">Navega: %1$s</string>
+    <string name="btn_g_back">Anterior</string>
+    <string name="btn_g_fwd">Següent</string>
+    <string name="btn_g_select">Selecciona</string>
+    <string name="btn_g_hold">%1$s (mantingut)</string>
+    <string name="btn_hint_volume">%1$s, o la tecla de volum %2$s en quadres sense pantalla tàctil</string>
+    <string name="btn_hint_tap">una pulsació curta de %1$s</string>
+    <string name="btn_hint_hold">mantén premut %1$s</string>
+    <string name="btn_hint_hold_track">mantén premut %1$s (només en quadres amb tecles de pista)</string>
+    <string name="btn_hint_double">dues pulsacions ràpides de %1$s</string>
+    <string name="btn_sources">Tecles del manillar: %1$s</string>
+    <string name="btn_untested">no provat</string>
+    <string name="btn_works">funcionen</string>
+    <string name="btn_absent">absents</string>
+</resources>

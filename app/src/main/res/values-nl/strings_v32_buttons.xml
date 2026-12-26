@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Niets doen</string>
+    <string name="btn_act_next">Draaiknop: volgende</string>
+    <string name="btn_act_prev">Draaiknop: vorige</string>
+    <string name="btn_act_select">Selecteren (OK)</string>
+    <string name="btn_act_dpad">Pijl %1$s</string>
+    <string name="btn_act_nav_unset">Navigeer naar opgeslagen plaats %1$d (nog niet ingesteld)</string>
+    <string name="btn_act_nav">Navigeer: %1$s</string>
+    <string name="btn_g_back">Vorige</string>
+    <string name="btn_g_fwd">Volgende</string>
+    <string name="btn_g_select">Selecteren</string>
+    <string name="btn_g_hold">%1$s (ingedrukt houden)</string>
+    <string name="btn_hint_volume">%1$s, of de volumetoets %2$s op dashboards zonder touchscreen</string>
+    <string name="btn_hint_tap">één keer kort indrukken van %1$s</string>
+    <string name="btn_hint_hold">houd %1$s ingedrukt</string>
+    <string name="btn_hint_hold_track">houd %1$s ingedrukt (alleen op dashboards met tracktoetsen)</string>
+    <string name="btn_hint_double">twee keer snel indrukken van %1$s</string>
+    <string name="btn_sources">Stuurtoetsen: %1$s</string>
+    <string name="btn_untested">ongetest</string>
+    <string name="btn_works">werkt</string>
+    <string name="btn_absent">afwezig</string>
+</resources>

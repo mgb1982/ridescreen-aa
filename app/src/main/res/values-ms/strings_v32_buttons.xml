@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Jangan buat apa-apa</string>
+    <string name="btn_act_next">Tombol: item seterusnya</string>
+    <string name="btn_act_prev">Tombol: item sebelumnya</string>
+    <string name="btn_act_select">Pilih (OK)</string>
+    <string name="btn_act_dpad">Anak panah %1$s</string>
+    <string name="btn_act_nav_unset">Navigasi ke tempat disimpan %1$d (belum ditetapkan)</string>
+    <string name="btn_act_nav">Navigasi: %1$s</string>
+    <string name="btn_g_back">Sebelumnya</string>
+    <string name="btn_g_fwd">Seterusnya</string>
+    <string name="btn_g_select">Pilih</string>
+    <string name="btn_g_hold">%1$s (tahan)</string>
+    <string name="btn_hint_volume">%1$s, atau kekunci kelantangan %2$s pada papan pemuka tanpa sentuhan</string>
+    <string name="btn_hint_tap">satu tekanan pantas pada %1$s</string>
+    <string name="btn_hint_hold">tekan dan tahan %1$s</string>
+    <string name="btn_hint_hold_track">tekan dan tahan %1$s (hanya pada papan pemuka dengan kekunci lagu)</string>
+    <string name="btn_hint_double">dua tekanan pantas pada %1$s</string>
+    <string name="btn_sources">Kekunci hendal: %1$s</string>
+    <string name="btn_untested">belum diuji</string>
+    <string name="btn_works">berfungsi</string>
+    <string name="btn_absent">tiada</string>
+</resources>

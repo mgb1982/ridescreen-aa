@@ -26,12 +26,22 @@ enum class ButtonAction(val id: String, val label: String) {
     NAV_2("nav2", "Navigate to saved place 2"),
     NAV_3("nav3", "Navigate to saved place 3");
 
-    /** Nav actions read better as the place's own name once one is saved. */
+    /** What the rider reads ([label] is for the log). Nav actions read better as the place's own name once one is saved. */
     fun displayLabel(context: Context): String = when (this) {
+        NONE -> context.getString(R.string.btn_act_none)
+        KNOB_FORWARD -> context.getString(R.string.btn_act_next)
+        KNOB_BACK -> context.getString(R.string.btn_act_prev)
+        SELECT -> context.getString(R.string.btn_act_select)
+        BACK -> context.getString(R.string.controls_back)
+        HOME -> context.getString(R.string.controls_home)
+        ASSISTANT -> context.getString(R.string.controls_voice)
+        DPAD_UP -> context.getString(R.string.btn_act_dpad, "▲")
+        DPAD_DOWN -> context.getString(R.string.btn_act_dpad, "▼")
+        DPAD_LEFT -> context.getString(R.string.btn_act_dpad, "◀")
+        DPAD_RIGHT -> context.getString(R.string.btn_act_dpad, "▶")
         NAV_1 -> SavedPlaces.actionLabel(context, 0)
         NAV_2 -> SavedPlaces.actionLabel(context, 1)
         NAV_3 -> SavedPlaces.actionLabel(context, 2)
-        else -> label
     }
 
     companion object {
@@ -53,24 +63,52 @@ enum class ButtonAction(val id: String, val label: String) {
  *     works the same on all bikes.
  *   • **Holds** — optional; many pods never send a real key-up (especially ▲/▼ volume).
  *
- * [label] is the semantic name (with the physical buttons that trigger it); [hint] explains it.
+ * [title] is the semantic name (with the physical buttons that trigger it) and [hint] explains it; [label] is for the log.
  */
 enum class ButtonGesture(
     val id: String,
     val label: String,
-    val hint: String,
     val default: ButtonAction,
 ) {
     // Universal 3-control model: single = knob, ×2 = D-pad left/right, Select = OK / ×2 Back.
-    NAV_BACK("navBack", "Backward  ◀ / ▲", "◀ left, or the ▲ volume press on non-touch dashes", ButtonAction.KNOB_BACK),
-    NAV_FWD("navFwd", "Forward  ▶ / ▼", "▶ right, or the ▼ volume press on non-touch dashes", ButtonAction.KNOB_FORWARD),
-    SELECT_PRESS("selectPress", "Select  Enter / ★", "a quick tap of the OK / ★ start button", ButtonAction.SELECT),
-    NAV_BACK_LONG("navBackLong", "Backward (hold)  ◀", "press and hold ◀ (track-key dashes only)", ButtonAction.NONE),
-    NAV_FWD_LONG("navFwdLong", "Forward (hold)  ▶", "press and hold ▶ (track-key dashes only)", ButtonAction.NONE),
-    SELECT_LONG("selectLong", "Select (hold)  Enter / ★", "press and hold the OK / ★ button", ButtonAction.HOME),
-    NAV_BACK_DOUBLE("navBackDouble", "Backward ×2", "double-tap backward within a short window", ButtonAction.DPAD_LEFT),
-    NAV_FWD_DOUBLE("navFwdDouble", "Forward ×2", "double-tap forward within a short window", ButtonAction.DPAD_RIGHT),
-    SELECT_DOUBLE("selectDouble", "Select ×2", "double-tap the OK / ★ button", ButtonAction.BACK),
+    NAV_BACK("navBack", "Backward  ◀ / ▲", ButtonAction.KNOB_BACK),
+    NAV_FWD("navFwd", "Forward  ▶ / ▼", ButtonAction.KNOB_FORWARD),
+    SELECT_PRESS("selectPress", "Select  Enter / ★", ButtonAction.SELECT),
+    NAV_BACK_LONG("navBackLong", "Backward (hold)  ◀", ButtonAction.NONE),
+    NAV_FWD_LONG("navFwdLong", "Forward (hold)  ▶", ButtonAction.NONE),
+    SELECT_LONG("selectLong", "Select (hold)  Enter / ★", ButtonAction.HOME),
+    NAV_BACK_DOUBLE("navBackDouble", "Backward ×2", ButtonAction.DPAD_LEFT),
+    NAV_FWD_DOUBLE("navFwdDouble", "Forward ×2", ButtonAction.DPAD_RIGHT),
+    SELECT_DOUBLE("selectDouble", "Select ×2", ButtonAction.BACK);
+
+    fun title(ctx: Context): String {
+        val name = ctx.getString(when (this) {
+            NAV_BACK, NAV_BACK_LONG, NAV_BACK_DOUBLE -> R.string.btn_g_back
+            NAV_FWD, NAV_FWD_LONG, NAV_FWD_DOUBLE -> R.string.btn_g_fwd
+            SELECT_PRESS, SELECT_LONG, SELECT_DOUBLE -> R.string.btn_g_select
+        })
+        return when (this) {
+            NAV_BACK -> "$name  ◀ / ▲"
+            NAV_FWD -> "$name  ▶ / ▼"
+            SELECT_PRESS -> "$name  Enter / ★"
+            NAV_BACK_LONG -> ctx.getString(R.string.btn_g_hold, name) + "  ◀"
+            NAV_FWD_LONG -> ctx.getString(R.string.btn_g_hold, name) + "  ▶"
+            SELECT_LONG -> ctx.getString(R.string.btn_g_hold, name) + "  Enter / ★"
+            NAV_BACK_DOUBLE, NAV_FWD_DOUBLE, SELECT_DOUBLE -> "$name ×2"
+        }
+    }
+
+    fun hint(ctx: Context): String = when (this) {
+        NAV_BACK -> ctx.getString(R.string.btn_hint_volume, "◀", "▲")
+        NAV_FWD -> ctx.getString(R.string.btn_hint_volume, "▶", "▼")
+        SELECT_PRESS -> ctx.getString(R.string.btn_hint_tap, "OK / ★")
+        NAV_BACK_LONG -> ctx.getString(R.string.btn_hint_hold_track, "◀")
+        NAV_FWD_LONG -> ctx.getString(R.string.btn_hint_hold_track, "▶")
+        SELECT_LONG -> ctx.getString(R.string.btn_hint_hold, "OK / ★")
+        NAV_BACK_DOUBLE -> ctx.getString(R.string.btn_hint_double, "◀ / ▲")
+        NAV_FWD_DOUBLE -> ctx.getString(R.string.btn_hint_double, "▶ / ▼")
+        SELECT_DOUBLE -> ctx.getString(R.string.btn_hint_double, "OK / ★")
+    }
 }
 
 /**

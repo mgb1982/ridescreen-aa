@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Nu face nimic</string>
+    <string name="btn_act_next">Rotiță: următorul</string>
+    <string name="btn_act_prev">Rotiță: precedentul</string>
+    <string name="btn_act_select">Selectează (OK)</string>
+    <string name="btn_act_dpad">Săgeată %1$s</string>
+    <string name="btn_act_nav_unset">Navighează la locul salvat %1$d (nesetat)</string>
+    <string name="btn_act_nav">Navighează: %1$s</string>
+    <string name="btn_g_back">Anterior</string>
+    <string name="btn_g_fwd">Următor</string>
+    <string name="btn_g_select">Selectează</string>
+    <string name="btn_g_hold">%1$s (ținut apăsat)</string>
+    <string name="btn_hint_volume">%1$s sau tasta de volum %2$s pe tablourile de bord fără ecran tactil</string>
+    <string name="btn_hint_tap">o apăsare scurtă pe %1$s</string>
+    <string name="btn_hint_hold">ține apăsat %1$s</string>
+    <string name="btn_hint_hold_track">ține apăsat %1$s (doar pe tablourile de bord cu taste de pistă)</string>
+    <string name="btn_hint_double">două apăsări rapide pe %1$s</string>
+    <string name="btn_sources">Taste pe ghidon: %1$s</string>
+    <string name="btn_untested">netestat</string>
+    <string name="btn_works">funcționează</string>
+    <string name="btn_absent">lipsă</string>
+</resources>

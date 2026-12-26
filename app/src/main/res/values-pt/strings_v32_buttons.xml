@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Não fazer nada</string>
+    <string name="btn_act_next">Roda: seguinte</string>
+    <string name="btn_act_prev">Roda: anterior</string>
+    <string name="btn_act_select">Selecionar (OK)</string>
+    <string name="btn_act_dpad">Seta %1$s</string>
+    <string name="btn_act_nav_unset">Navegar para o local guardado %1$d (por definir)</string>
+    <string name="btn_act_nav">Navegar: %1$s</string>
+    <string name="btn_g_back">Anterior</string>
+    <string name="btn_g_fwd">Seguinte</string>
+    <string name="btn_g_select">Selecionar</string>
+    <string name="btn_g_hold">%1$s (premido)</string>
+    <string name="btn_hint_volume">%1$s, ou a tecla de volume %2$s em painéis sem ecrã tátil</string>
+    <string name="btn_hint_tap">uma pressão curta em %1$s</string>
+    <string name="btn_hint_hold">mantém premido %1$s</string>
+    <string name="btn_hint_hold_track">mantém premido %1$s (só em painéis com teclas de faixa)</string>
+    <string name="btn_hint_double">duas pressões rápidas em %1$s</string>
+    <string name="btn_sources">Teclas do guiador: %1$s</string>
+    <string name="btn_untested">não testado</string>
+    <string name="btn_works">funciona</string>
+    <string name="btn_absent">ausente</string>
+</resources>
