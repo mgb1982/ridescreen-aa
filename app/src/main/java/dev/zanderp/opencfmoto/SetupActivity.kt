@@ -829,6 +829,7 @@ class SetupActivity : AppCompatActivity() {
             val on = value == selected
             btn.backgroundTintList = ColorStateList.valueOf(if (on) onColor else offColor)
             btn.setTextColor(if (on) onText else offText)
+            btn.fitWords()
         }
     }
 

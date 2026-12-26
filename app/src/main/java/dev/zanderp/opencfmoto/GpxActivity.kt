@@ -515,6 +515,7 @@ class GpxActivity : AppCompatActivity() {
             val on = value == selected
             btn.backgroundTintList = ColorStateList.valueOf(if (on) onColor else offColor)
             btn.setTextColor(if (on) onText else offText)
+            btn.fitWords()
             if (id in OFFLINE_SEGMENT_IDS) {
                 btn.isEnabled = !offlineBusy
                 btn.alpha = if (offlineBusy) 0.45f else 1f

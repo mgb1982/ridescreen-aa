@@ -287,6 +287,7 @@ class ControlsActivity : AppCompatActivity() {
             val on = value == selected
             btn.backgroundTintList = android.content.res.ColorStateList.valueOf(if (on) onColor else offColor)
             btn.setTextColor(if (on) onText else offText)
+            btn.fitWords()
         }
     }
 
@@ -387,6 +388,7 @@ class ControlsActivity : AppCompatActivity() {
             val on = level == selected
             btn.backgroundTintList = android.content.res.ColorStateList.valueOf(if (on) onColor else offColor)
             btn.setTextColor(if (on) onText else offText)
+            btn.fitWords()
         }
         renderSpeedVolumeStatus()
     }
@@ -582,6 +584,7 @@ class ControlsActivity : AppCompatActivity() {
             val on = t == current
             btn.backgroundTintList = android.content.res.ColorStateList.valueOf(if (on) onColor else offColor)
             btn.setTextColor(if (on) onText else offText)
+            btn.fitWords()
         }
     }
 
