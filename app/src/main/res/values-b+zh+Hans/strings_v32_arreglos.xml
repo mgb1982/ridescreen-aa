@@ -8,4 +8,5 @@
     <string name="closed_notif_text">点按以继续在仪表上显示</string>
     <string name="conn_not_connected">未连接</string>
     <string name="conn_detail_looking">仍在寻找摩托车：请打开摩托车，把仪表切到投屏界面（125X 上是第 3 屏）</string>
+    <string name="grp_issue_not_reachable_once">无法连接车队服务器，请重试。</string>
 </resources>

@@ -8,4 +8,5 @@
     <string name="closed_notif_text">눌러서 계기판에 계속 표시하기</string>
     <string name="conn_not_connected">연결되지 않음</string>
     <string name="conn_detail_looking">오토바이를 계속 찾는 중입니다: 오토바이를 켜고 계기판을 화면 미러링 화면(125X에서는 3번 화면)으로 설정하세요</string>
+    <string name="grp_issue_not_reachable_once">그룹 서버에 연결할 수 없습니다. 다시 시도하세요.</string>
 </resources>

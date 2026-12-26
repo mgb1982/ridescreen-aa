@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Motorun ekranında devam etmek için dokun</string>
     <string name="conn_not_connected">Bağlı değil</string>
     <string name="conn_detail_looking">Motor hâlâ aranıyor: motoru aç ve ekranı yansıtma arayüzüne al (125X\'te 3. ekran)</string>
+    <string name="grp_issue_not_reachable_once">Grup sunucusuna ulaşılamıyor. Tekrar dene.</string>
 </resources>

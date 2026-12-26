@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Toca para seguir en el cuadro</string>
     <string name="conn_not_connected">Sin conectar</string>
     <string name="conn_detail_looking">Sigo buscando la moto: enciéndela y pon el cuadro en la interfaz de screen mirroring (en la 125X, la 3)</string>
+    <string name="grp_issue_not_reachable_once">No hay conexión con el servidor del grupo. Vuelve a intentarlo.</string>
 </resources>

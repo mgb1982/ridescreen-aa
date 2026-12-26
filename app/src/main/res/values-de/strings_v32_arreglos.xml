@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Tippe, um auf dem Motorrad-Display weiterzumachen</string>
     <string name="conn_not_connected">Nicht verbunden</string>
     <string name="conn_detail_looking">Das Motorrad wird noch gesucht: Schalte es ein und öffne auf dem Display die Bildschirmspiegelung (beim 125X Bildschirm 3)</string>
+    <string name="grp_issue_not_reachable_once">Keine Verbindung zum Gruppenserver. Versuch es erneut.</string>
 </resources>

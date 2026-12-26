@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Tap to go on with the dash</string>
     <string name="conn_not_connected">Not connected</string>
     <string name="conn_detail_looking">Still looking for the bike: switch it on and put the dash on its screen mirroring interface (screen 3 on the 125X)</string>
+    <string name="grp_issue_not_reachable_once">Cannot reach the group server. Try again.</string>
 </resources>

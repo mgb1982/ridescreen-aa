@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Нажми, чтобы продолжить на дисплее мотоцикла</string>
     <string name="conn_not_connected">Нет подключения</string>
     <string name="conn_detail_looking">Поиск мотоцикла продолжается: включи его и открой на дисплее режим зеркалирования (экран 3 на 125X)</string>
+    <string name="grp_issue_not_reachable_once">Нет связи с сервером группы. Попробуй ещё раз.</string>
 </resources>

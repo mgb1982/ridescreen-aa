@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Торкніться, щоб продовжити на панелі</string>
     <string name="conn_not_connected">Не під’єднано</string>
     <string name="conn_detail_looking">Пошук мотоцикла триває: увімкніть його й відкрийте на панелі інтерфейс дзеркалення екрана (екран 3 на 125X)</string>
+    <string name="grp_issue_not_reachable_once">Немає зв’язку із сервером групи. Спробуйте ще раз.</string>
 </resources>

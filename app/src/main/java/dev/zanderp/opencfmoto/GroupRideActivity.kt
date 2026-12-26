@@ -216,7 +216,7 @@ class GroupRideActivity : AppCompatActivity() {
                 .setTitle(R.string.grp_end)
                 .setMessage(R.string.grp_end_confirm)
                 .setPositiveButton(R.string.grp_end_action) { _, _ ->
-                    GroupRide.end { issue -> if (issue != null) statusView.apply { setText(issueText(issue)); visibility = View.VISIBLE } }
+                    GroupRide.end { issue -> if (issue != null) statusView.apply { setText(askedOnceText(issue)); visibility = View.VISIBLE } }
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
@@ -327,11 +327,15 @@ class GroupRideActivity : AppCompatActivity() {
     }
 
     private fun showOutIssue(issue: GroupIssue) {
-        busyView.setText(issueText(issue))
+        busyView.setText(askedOnceText(issue))
         busyView.setTextColor(RideColors.of(this, R.color.status_error))
         busyView.visibility = View.VISIBLE
         for (b in listOf(createBtn, joinBtn, scanBtn)) b.isEnabled = true
     }
+
+    /** Creating, joining and ending are asked once: unlike the ride itself, nobody tries them again but the rider. */
+    private fun askedOnceText(issue: GroupIssue): Int =
+        if (issue == GroupIssue.NOT_REACHABLE) R.string.grp_issue_not_reachable_once else issueText(issue)
 
     private fun issueText(issue: GroupIssue): Int = when (issue) {
         GroupIssue.NOT_REACHABLE -> R.string.grp_issue_not_reachable

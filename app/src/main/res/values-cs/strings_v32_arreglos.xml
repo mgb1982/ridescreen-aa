@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Klepnutím pokračujte na displeji motorky</string>
     <string name="conn_not_connected">Nepřipojeno</string>
     <string name="conn_detail_looking">Motocykl se stále hledá: zapněte ho a přepněte desku na rozhraní zrcadlení obrazovky (obrazovka 3 u 125X)</string>
+    <string name="grp_issue_not_reachable_once">Nelze se spojit se serverem skupiny. Zkuste to znovu.</string>
 </resources>

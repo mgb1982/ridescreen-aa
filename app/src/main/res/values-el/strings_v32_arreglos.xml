@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Πάτησε για συνέχεια στο ταμπλό</string>
     <string name="conn_not_connected">Χωρίς σύνδεση</string>
     <string name="conn_detail_looking">Η αναζήτηση της μοτοσικλέτας συνεχίζεται: άναψέ την και βάλε το ταμπλό στην οθόνη κατοπτρισμού (οθόνη 3 στο 125X)</string>
+    <string name="grp_issue_not_reachable_once">Δεν υπάρχει σύνδεση με τον διακομιστή της ομάδας. Δοκίμασε ξανά.</string>
 </resources>

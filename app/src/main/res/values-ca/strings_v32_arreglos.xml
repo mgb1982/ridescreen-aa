@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Toca per continuar al quadre</string>
     <string name="conn_not_connected">Sense connectar</string>
     <string name="conn_detail_looking">Continuo buscant la moto: encén-la i posa el quadre a la interfície de screen mirroring (a la 125X, la 3)</string>
+    <string name="grp_issue_not_reachable_once">No hi ha connexió amb el servidor del grup. Torna-ho a provar.</string>
 </resources>

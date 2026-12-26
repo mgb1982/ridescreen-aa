@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Tik om verder te gaan op het dashboard</string>
     <string name="conn_not_connected">Niet verbonden</string>
     <string name="conn_detail_looking">De motor wordt nog gezocht: zet hem aan en zet het dashboard op de schermspiegelingsinterface (scherm 3 op de 125X)</string>
+    <string name="grp_issue_not_reachable_once">Geen verbinding met de groepsserver. Probeer het opnieuw.</string>
 </resources>

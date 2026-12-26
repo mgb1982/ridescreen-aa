@@ -8,4 +8,5 @@
     <string name="closed_notif_text">Докоснете, за да продължите на таблото</string>
     <string name="conn_not_connected">Няма връзка</string>
     <string name="conn_detail_looking">Моторът все още се търси: включете го и поставете таблото на интерфейса за огледално предаване на екрана (екран 3 при 125X)</string>
+    <string name="grp_issue_not_reachable_once">Няма връзка със сървъра на групата. Опитайте отново.</string>
 </resources>

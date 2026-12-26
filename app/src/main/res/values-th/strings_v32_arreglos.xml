@@ -8,4 +8,5 @@
     <string name="closed_notif_text">แตะเพื่อใช้งานบนหน้าปัดต่อ</string>
     <string name="conn_not_connected">ยังไม่ได้เชื่อมต่อ</string>
     <string name="conn_detail_looking">กำลังค้นหารถอยู่: เปิดรถและตั้งหน้าปัดไว้ที่อินเทอร์เฟซฉายหน้าจอ (หน้าจอ 3 บน 125X)</string>
+    <string name="grp_issue_not_reachable_once">เชื่อมต่อเซิร์ฟเวอร์ของกลุ่มไม่ได้ โปรดลองอีกครั้ง</string>
 </resources>
