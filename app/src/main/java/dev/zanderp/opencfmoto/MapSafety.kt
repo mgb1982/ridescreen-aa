@@ -161,6 +161,8 @@ class MapSafety(
         average = app.getString(R.string.map_safety_average),
     )
     private val cameraAlert = SpeedCameraAlertLogic()
+    /** Cameras by order of appearance, for the log: their id is where they are, and so where the rider went. */
+    private val cameraNumbers = HashMap<String, Int>()
     private val limitAlert = SpeedLimitAlertLogic()
     private var drawnKey: String? = null
     private var drawnVersion = -1
@@ -290,7 +292,7 @@ class MapSafety(
         cameraAlert.nextWarning(here, heading, speedKmh, route, warnable, now, tol)?.takeIf { talk }?.let { w ->
             when (w.phase) {
                 SpeedCameraWarning.Phase.ANNOUNCE -> {
-                    log("[SAFETY] camera ${w.camera.kind.tag} announced at ${MapSafetyText.logDistance(w.distance)} m (${w.camera.id})")
+                    log("[SAFETY] camera ${w.camera.kind.tag} announced at ${MapSafetyText.logDistance(w.distance)} m (#${cameraNumbers.getOrPut(w.camera.id) { cameraNumbers.size + 1 }})")
                     if (service.voiceCameras()) {
                         val (n, metres) = MapSafetyText.spokenDistance(w.distance, u)
                         val texts = spokenTexts(app)

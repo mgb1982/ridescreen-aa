@@ -179,7 +179,7 @@ class GpxActivity : AppCompatActivity() {
                     MapPlace(displayName, track.points.first().lat, track.points.first().lon, "gpx", "GPX track"),
                 )
                 refreshLists()
-                LogBus.log("→ GPX loaded: $displayName (${track.points.size} points)")
+                LogBus.log("→ GPX loaded (name: ${PrivateNames.letters(displayName)}, ${track.points.size} points)")
                 Toast.makeText(this, getString(R.string.gpx_loaded_toast, getString(R.string.gpx_open_gpx_on_map)), Toast.LENGTH_LONG).show()
             }
         }

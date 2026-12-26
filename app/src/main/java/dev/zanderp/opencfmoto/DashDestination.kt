@@ -30,7 +30,7 @@ object DashDestination {
                     MaterialAlertDialogBuilder(activity)
                         .setTitle(dest)
                         .setItems(labels) { _, i ->
-                            LogBus.log("[search] phone → dash: ${list[i].name}")
+                            LogBus.log("[search] phone → dash: a place (${PrivateNames.letters(list[i].name)})")
                             if (!GpxNavSync.request(list[i])) noMap()
                         }
                         .setNegativeButton(android.R.string.cancel, null)

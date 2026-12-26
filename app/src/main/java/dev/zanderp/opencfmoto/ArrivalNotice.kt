@@ -67,9 +67,9 @@ object ArrivalNotice {
         val c = contact(activity, slot) ?: return
         val p = prefs(activity)
         val now = System.currentTimeMillis()
-        if (now - p.getLong("sent$slot", 0L) < REPEAT_MS) { LogBus.log("[ARRIVE] already told ${c.name} recently"); return }
+        if (now - p.getLong("sent$slot", 0L) < REPEAT_MS) { LogBus.log("[ARRIVE] already told recently (place $slot)"); return }
         // One attempt at a time per place (the answer of the network can take a while).
-        if (now - (attempts[slot] ?: 0L) < ATTEMPT_MS) { LogBus.log("[ARRIVE] still sending to ${c.name}"); return }
+        if (now - (attempts[slot] ?: 0L) < ATTEMPT_MS) { LogBus.log("[ARRIVE] still sending (place $slot)"); return }
         attempts[slot] = now
         val query = SavedPlaces.query(activity, slot)
         val app = activity.applicationContext
@@ -77,7 +77,7 @@ object ArrivalNotice {
             val here = RideExtras.lastLocation(app, 10 * 60_000L)
             if (here == null) { LogBus.log("[ARRIVE] no location, not sending"); attempts.remove(slot); return@Thread }
             val dest = destination(app, slot, query, here.latitude, here.longitude)
-            if (dest == null) { LogBus.log("[ARRIVE] couldn't find \"$query\""); attempts.remove(slot); return@Thread }
+            if (dest == null) { LogBus.log("[ARRIVE] couldn't find the place (${PrivateNames.letters(query)})"); attempts.remove(slot); return@Thread }
             val straight = metres(here.latitude, here.longitude, dest.first, dest.second)
             if (straight < NEAR_M) { LogBus.log("[ARRIVE] already there"); attempts.remove(slot); return@Thread }
             val seconds = try {

@@ -67,7 +67,7 @@ object AnonymousTelemetry {
         lastErrorEnqueueMs = now
         io.execute {
             try {
-                enqueue(ctx, "error", redact(detail).take(2_000))
+                enqueue(ctx, "error", redact(ctx, detail).take(2_000))
                 flush(ctx)
             } catch (_: Exception) {
             }
@@ -169,7 +169,7 @@ object AnonymousTelemetry {
         val text = CrashGuard.pendingCrashText(ctx) ?: return
         val fp = fingerprint(text)
         if (prefs(ctx).getString(KEY_CRASH_SENT, null) == fp) return
-        enqueue(ctx, "crash", redact(text))
+        enqueue(ctx, "crash", redact(ctx, text))
         prefs(ctx).edit().putString(KEY_CRASH_SENT, fp).apply()
     }
 
@@ -302,8 +302,8 @@ object AnonymousTelemetry {
     }
 
     /** Strip secrets even if Share Logs has "include secrets" on. */
-    private fun redact(text: String): String {
-        var s = text
+    private fun redact(ctx: Context, text: String): String {
+        var s = PrivateNames.mask(text, PrivateNames.known(ctx))
         // Wi‑Fi / QR style secrets
         s = s.replace(Regex("""(?i)(pwd|password|passphrase)\s*[=:]\s*\S+"""), "$1=***")
         s = s.replace(Regex("""(?i)"pwd"\s*:\s*"[^"]*""""), "\"pwd\":\"***\"")

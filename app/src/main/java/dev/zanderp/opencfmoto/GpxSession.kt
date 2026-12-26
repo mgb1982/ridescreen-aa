@@ -53,6 +53,8 @@ object GpxSession {
     }
 
     @Volatile var trackName: String = ""
+    /** What the map is doing, for the log: never where to. */
+    val logName: String get() = "$mode (${PrivateNames.letters(trackName)})"
         private set
 
     /** Destination for NAV_TO (and optional marker while on a GPX). */
@@ -136,7 +138,7 @@ object GpxSession {
      */
     fun abandonStaleNavigation(reason: String = "stale") {
         if (!active || mode != Mode.NAV_TO) return
-        LogBus.log("[GPX] abandon NAV_TO '${destination?.name}' ($reason) → free ride")
+        LogBus.log("[GPX] abandon NAV_TO (${PrivateNames.letters(destination?.name)}, $reason) → free ride")
         finishToFreeRide()
     }
 

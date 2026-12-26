@@ -94,7 +94,7 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
                     if (executedIdx != turn.index) {
                         executedIdx = turn.index
                         preparedIdx = turn.index // don't fire the heads-up afterwards
-                        speak(phrase.replaceFirstChar { it.uppercase() })
+                        speak(phrase.replaceFirstChar { it.uppercase() }, logged = "turn ${turn.dir} now")
                     }
                 }
                 // Heads-up once when we first cross the prepare distance.
@@ -102,7 +102,7 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
                     if (preparedIdx != turn.index) {
                         preparedIdx = turn.index
                         val dist = GpxNav.roundedSpokenDistance(d, units)
-                        speak(MapPhrases.current().inDistance(dist, phrase))
+                        speak(MapPhrases.current().inDistance(dist, phrase), logged = "turn ${turn.dir} in $dist")
                     }
                 }
             }
@@ -114,7 +114,7 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
             val key = "${wpt.lat},${wpt.lon}"
             if (key != lastWptKey) {
                 lastWptKey = key
-                speak(MapPhrases.current().approaching(wpt.name?.takeIf { it.isNotBlank() }))
+                speak(MapPhrases.current().approaching(wpt.name?.takeIf { it.isNotBlank() }), logged = "waypoint in ${wptM.toInt()} m")
             }
         }
     }
@@ -132,17 +132,19 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
         lastJoinDir = dir
         lastOffTrackSpeakMs = now
         val dist = GpxNav.formatDistance(offTrackM, units)
-        speak("${GpxNav.joinRouteSpeak(dir).replaceFirstChar { it.uppercase() }}, $dist")
+        speak("${GpxNav.joinRouteSpeak(dir).replaceFirstChar { it.uppercase() }}, $dist", logged = "back to the route: $dir, $dist")
     }
 
     /** Speaks a text of the app, in the voice's language (see [spokenTexts]). */
-    fun say(textId: Int, vararg args: Any) = speak(spokenTexts(context).getString(textId, *args))
+    fun say(textId: Int, vararg args: Any) =
+        speak(spokenTexts(context).getString(textId, *args), logged = context.resources.getResourceEntryName(textId))
 
-    fun speak(text: String) {
+    /** [logged]: what the log says of it. The text itself can name streets and places, and logs are shared. */
+    fun speak(text: String, logged: String = PrivateNames.letters(text)) {
         if (!ready || muted()) return
         val id = "gpx-${System.currentTimeMillis()}"
         // What was said and when: "too many prompts" could not be judged from a log that did not have them.
-        LogBus.log("[VOICE] ${text.take(80)}")
+        LogBus.log("[VOICE] ${logged.take(80)}")
         try {
             if (focus.begin(id)) audio?.requestAudioFocus(focusRequest)
             if (tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) ended(id)

@@ -107,7 +107,7 @@ object MapOfflineManager {
             stopWatchdog()
             current?.let { runCatching { it.setObserver(null) } }
             current = null
-            LogBus.log("[MAP] offline attempt failed: $name — $message (${created.size} region(s) to delete)")
+            LogBus.log("[MAP] offline attempt failed: $message (${created.size} region(s) to delete)")
             discardRegions(created.toList()) {
                 activeRegions.removeAll(created.toSet())
                 created.clear()

@@ -511,7 +511,7 @@ class HudViewActivity : AppCompatActivity() {
             GpxSession.Mode.NAV_TO -> "Nav · ${GpxSession.trackName}"
             GpxSession.Mode.FREE_RIDE -> getString(R.string.cuadro_map_preview)
         }
-        LogBus.log("[HUD] Map preview bound (${GpxSession.mode} '${GpxSession.trackName}')")
+        LogBus.log("[HUD] Map preview bound: ${GpxSession.logName}")
     }
 
     private fun stopGpxPreview() {

@@ -106,7 +106,7 @@ class GpxDashUi(
         var voiceOn = MapPrefs.voicePrompts(context)
         var autoFinish = MapPrefs.autoFinishOnArrive(context)
         var buildings3d = MapPrefs.buildings3d(context)
-        val safety = MapSafety(context, projected, speak = { if (voiceOn) voiceLocal.speak(it) }, units = { units })
+        val safety = MapSafety(context, projected, speak = { if (voiceOn) voiceLocal.speak(it, logged = it) }, units = { units })
             .also { mapSafety = it; it.start() }
         var destArrivedSpoken = false
         var liveMode = mode
@@ -801,7 +801,7 @@ class GpxDashUi(
             refreshChrome()
             onChromeFocus?.invoke("end")
             if (voiceOn) voiceLocal.say(R.string.map_dash_voice_navigating_to, place.name)
-            log("[GPX] Go → ${place.name} (cached=${cached != null}${if (adopting) ", from the other map" else ""}, ${if (projected) "dash" else "phone"})")
+            log("[GPX] Go → a place (${PrivateNames.letters(place.name)}, cached=${cached != null}${if (adopting) ", from the other map" else ""}, ${if (projected) "dash" else "phone"})")
             if (!adopting) navPeer?.let { GpxNavSync.started(it, place, cached) }
         }
         navPeer = object : NavSync.Peer<MapPlace, OsrmRouter.Route> {
@@ -2562,7 +2562,7 @@ class GpxDashUi(
                     if (text != null) {
                         stopNotice = text
                         stopNoticeUntil = android.os.SystemClock.elapsedRealtime() + 10_000L
-                        if (voiceOn) voiceLocal.speak(text)
+                        if (voiceOn) voiceLocal.speak(text, logged = "stop ${if (e is GpxStops.Event.Reached) "reached" else "off the route"}")
                     }
                 }
                 val noticeNow = stopNotice?.takeIf { android.os.SystemClock.elapsedRealtime() < stopNoticeUntil }

@@ -3229,7 +3229,7 @@ class MainActivity : AppCompatActivity() {
         val saved = BikeMemory.lastQr(this)
         val onDash = VideoPipeline.liveMap
         if (MapSwitch.inPlace(ConnectionState.phase, onDash != null, restart) && onDash?.changeMap() == true) {
-            log("→ Map: ${GpxSession.mode} '${GpxSession.trackName}' on the map already on the dash (same connection)")
+            log("→ Map: ${GpxSession.logName} on the map already on the dash (same connection)")
             return
         }
         if (wantBike && saved != null) {
@@ -3244,7 +3244,7 @@ class MainActivity : AppCompatActivity() {
             joinWifi(saved, gateOnAaSteady = false)
             return
         }
-        log("→ Map: phone Dash preview (${GpxSession.mode} '${GpxSession.trackName}')")
+        log("→ Map: phone Dash preview, ${GpxSession.logName}")
         HudViewActivity.startGpxPreview(this)
     }
 

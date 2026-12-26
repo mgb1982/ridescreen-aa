@@ -526,7 +526,7 @@ object BikeWifiP2p {
                             var matched: WifiP2pDevice? = null
                             for (d: WifiP2pDevice in peers.deviceList) {
                                 log(
-                                    "$TAG peer: name='${d.deviceName}' addr=${d.deviceAddress} " +
+                                    "$TAG peer: name='${if (isDash(qr, d.deviceAddress, d.deviceName)) d.deviceName else PrivateNames.other(d.deviceName)}' addr=${d.deviceAddress} " +
                                         "status=${deviceStatus(d.status)} isGO=${d.isGroupOwner} wps=${P2pWarmUp.wpsMethods(d)}",
                                 )
                                 if (hasAddressOf(qr, d.deviceAddress)) matched = d

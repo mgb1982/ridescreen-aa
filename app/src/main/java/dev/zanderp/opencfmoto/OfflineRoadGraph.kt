@@ -128,7 +128,7 @@ object OfflineRoadGraph {
         }
         save(fileFor(ctx, name), south, west, north, east, built)
         synchronized(cache) { cache.clear() }
-        LogBus.log("[route] offline graph built for \"$name\": ${built.nodeCount} nodes, ${built.edgeFrom.size} edges")
+        LogBus.log("[route] offline graph built (area name: ${PrivateNames.letters(name)}): ${built.nodeCount} nodes, ${built.edgeFrom.size} edges")
     }
 
     private fun fetchRoads(south: Double, west: Double, north: Double, east: Double): RoadNetworkReader.Network {
