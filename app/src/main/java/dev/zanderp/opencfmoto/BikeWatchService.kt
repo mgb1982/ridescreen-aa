@@ -113,8 +113,8 @@ class BikeWatchService : Service() {
             }
             val wm = applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
             val wifiOn = wm?.isWifiEnabled == true
-            // LONG (hours): only read the results of the scans Android does anyway (screen on etc.).
-            // Asking for a Wi-Fi scan every minute for 14 h cost real battery.
+            // LONG (an hour): only read the results of the scans Android does anyway (screen on etc.).
+            // Asking for a Wi-Fi scan every minute costs real battery.
             val seen = BikeWifi.isSsidInRange(this@BikeWatchService, ssid, refresh = mode == Mode.SHORT)
             // v2.2 field test: logs showed "waiting…" and then nothing, so we couldn't tell "bike off"
             // from "phone Wi-Fi off" from "the process died". Log every check (SHORT) / every 10th
@@ -287,7 +287,11 @@ class BikeWatchService : Service() {
         private const val NOTIF_ID = 4402
         private const val EXTRA_MODE = "mode"
         private const val ACTION_STOP = "dev.zanderp.opencfmoto.WATCH_STOP"
-        private const val LONG_MAX_MS = 14 * 3600_000L
+        /**
+         * An hour covers a stop for lunch. It was 14: in 29 long waits it never found the bike (with the screen off
+         * Android hardly scans), and left a fixed notice on the phone all day (25 Dec 2026).
+         */
+        private const val LONG_MAX_MS = 3600_000L
         private const val LONG_EVERY_MS = 60_000L
         private const val LONG_ALARM_MS = 5 * 60_000L
         private const val ACTION_TICK = "dev.zanderp.opencfmoto.WATCH_TICK"
