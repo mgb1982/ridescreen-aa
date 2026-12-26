@@ -76,6 +76,17 @@ object P2pClientDiscovery {
     }
 
     /**
+     * v2.4 test · Zontes 350E (QR action=8, phone is a client of the dash's group): look for the dash's EasyConn endpoint
+     * the way the official app does, from the moment the group is up — not after Android Auto's video.
+     */
+    fun startFor(context: Context, qr: QrData, bindIp: Inet4Address, goIp: Inet4Address) {
+        if (qr.action != 8 || !BikeWifiP2p.clientOfGroup) return
+        val prober = BikeLink.prober ?: return
+        prober.clearOffered()
+        start(context, bindIp, goIp, qr.ip) { ep -> (BikeLink.prober ?: prober).offerEndpoint(ep) }
+    }
+
+    /**
      * @param bindIp the phone's address in the group, @param goIp the dash (group owner),
      * @param qrIp the `ip=` of the QR or null, @param onEndpoint where to send what was found.
      */

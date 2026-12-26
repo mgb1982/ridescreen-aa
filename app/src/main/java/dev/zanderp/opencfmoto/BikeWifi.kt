@@ -464,7 +464,7 @@ object BikeWifi {
      * How long to keep asking for the bike's Wi-Fi. With the OBD reader saying the engine is off, or its
      * adapter gone, the bike was switched off: a few minutes cover a quick stop. Without that, longer.
      */
-    private fun giveUpAfterMs(): Long =
+    internal fun giveUpAfterMs(): Long =
         if (ObdLive.engineRunning() == false || ObdLive.linkLost) GIVE_UP_ENGINE_OFF_MS else GIVE_UP_AFTER_MS
 
     private fun giveUp() {

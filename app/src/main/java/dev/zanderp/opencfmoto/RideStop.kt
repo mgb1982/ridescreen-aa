@@ -42,6 +42,7 @@ object RideStop {
         try { ProjectionService.stop(app) } catch (_: Exception) {}
         try { DashClockBle.stop() } catch (_: Exception) {}
         try { BikeWifi.leave(app, LogBus::log) } catch (_: Exception) {}
+        try { BikeWifiP2p.stop(LogBus::log) } catch (_: Exception) {}
         ConnectionState.set(Phase.STOPPED, "")
         if (!watching && notify) notifyStopped(app)
     }

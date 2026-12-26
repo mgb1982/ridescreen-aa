@@ -135,8 +135,19 @@ object BikeLink {
      * owned by [AndroidAutoService] and survives), then start again so it rebinds and re-probes. Called
      * by [BikeWifi] on every re-acquisition after the first.
      */
+    fun onWifiReacquired(network: Network?) = linkBack(network, null, null)
+
+    /** The same for a dash on Wi‑Fi Direct: its group is up again ([BikeWifiP2p]). */
+    fun onGroupReacquired(bindIp: Inet4Address, gatewayIp: Inet4Address) = linkBack(null, bindIp, gatewayIp)
+
+    /** The bike's network, whichever it is, for a session that is being resumed. */
+    fun markBikeReady() {
+        val group = BikeWifiP2p.addresses
+        if (group != null) markP2pReady(group.first, group.second) else markWifiReady(BikeWifi.currentNetwork)
+    }
+
     @Synchronized
-    fun onWifiReacquired(network: Network?) {
+    private fun linkBack(network: Network?, bindIp: Inet4Address?, gatewayIp: Inet4Address?) {
         // If the service parked Android Auto (long outage → torn down to save battery), it must rebuild
         // AA before the bike link is useful — hand off to the service instead of restarting the prober
         // against a dead (stopped) pipeline.
@@ -157,6 +168,8 @@ object BikeLink {
             LogBus.log("→ Wi-Fi back but Android Auto has no video yet — holding the dash link until it does")
             try { p.stop() } catch (_: Exception) {}
             bikeNetwork = network
+            p2pBindIp = bindIp
+            p2pGatewayIp = gatewayIp
             networkReady = true
             proberStarted = false
             // Right after Connect, Android often swaps the bike network once (e.g. the watch-mode
@@ -174,11 +187,13 @@ object BikeLink {
         say(Phase.PXC_CONNECTING, R.string.conn_detail_reconnecting, "reconnecting")
         try { p.stop() } catch (_: Exception) {}
         bikeNetwork = network
+        p2pBindIp = bindIp
+        p2pGatewayIp = gatewayIp
         networkReady = true
         proberStarted = true
         appContext?.let { DashClockBle.start(it) }
         try {
-            p.start(network)
+            p.start(network, gatewayOverride = gatewayIp, bindIpOverride = bindIp)
         } catch (e: Exception) {
             LogBus.log("prober restart failed: $e")
             say(Phase.ERROR, R.string.conn_detail_connect_failed, "prober restart failed")

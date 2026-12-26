@@ -92,6 +92,10 @@ object BikeWifiP2p {
     /** True only while Android reports an active Wi-Fi Direct group. */
     val isConnected: Boolean get() = active && connected
 
+    /** Our address and the dash's in the group that is up, null without one. */
+    @Volatile var addresses: Pair<Inet4Address, Inet4Address>? = null
+        private set
+
     /**
      * @param onConnected called with (phoneBindIp, bikeGatewayIp) once the group is formed and
      *   both addresses are known. Pass these straight to [EasyConnProber.start].
@@ -112,6 +116,7 @@ object BikeWifiP2p {
         // Whether the dash has opened a connection since the link was started; asked only after keeping a group.
         dashAnswered: () -> Boolean = { true },
     ) {
+        P2pWarmUp.stop("connecting")   // its end would cut the search below
         val fresh = { connect(context, qr, onConnected, onFailed, log, timeoutMs) }
         if (keepGroup && useGroupThatIsUp(context, qr, onConnected, onFailed, log, dashAnswered, fresh)) return
         stop(log) // clean any prior attempt
@@ -211,6 +216,7 @@ object BikeWifiP2p {
                     if (seq != keptSeq || !active) return@thread
                     if (bindIp == null) { again("no address of ours on $iface"); return@thread }
                     log("$TAG group kept for the new picture: phone=${bindIp.hostAddress} bike(GO)=${gateway.hostAddress}")
+                    addresses = bindIp to gateway
                     onConnected(bindIp, gateway)
                     val until = android.os.SystemClock.elapsedRealtime() + KEPT_ANSWER_MS
                     while (android.os.SystemClock.elapsedRealtime() < until) {
@@ -225,6 +231,52 @@ object BikeWifiP2p {
     }
 
     private const val KEPT_ANSWER_MS = 8_000L
+
+    // ---- The dash is back
+    // A group goes with the dash (a stop with the ignition off) and Android does not form it again by itself. Nobody
+    // called the dash back: 16 of 16 links lost over Wi‑Fi Direct needed the rider (logs up to 25 Dec 2026).
+    /** Goes up with every stop, join and wait: a call left from an older one does nothing. */
+    @Volatile private var againSeq = 0
+    @Volatile private var lostAt = 0L
+    @Volatile private var againCount = 0
+    /** One search for the dash. Shorter than the first join's: Android knows it already. */
+    private const val AGAIN_TIMEOUT_MS = 20_000L
+
+    /** The ride is still on and the group is gone: call the dash at [RejoinSchedule]'s pace, as [BikeWifi] does with its Wi-Fi. */
+    private fun joinAgain(ctx: Context, qr: QrData, log: (String) -> Unit) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (lostAt == 0L) lostAt = now
+        val lost = lostAt
+        val n = ++againCount
+        val seq = ++againSeq
+        val main = android.os.Handler(Looper.getMainLooper())
+        if (now - lost > BikeWifi.giveUpAfterMs()) {
+            log("$TAG dash not seen for ${(now - lost) / 60_000} min ($n tries) — stopping to save battery")
+            stop(log)
+            main.post { BikeWifi.onGiveUp?.invoke(ctx) ?: ConnectionState.set(Phase.STOPPED, "") }
+            return
+        }
+        main.postDelayed({
+            if (seq != againSeq) return@postDelayed
+            log("$TAG calling the dash again (try $n) … [down ${(android.os.SystemClock.elapsedRealtime() - lost) / 1000}s]")
+            // Don't stomp the WAITING_FOR_BIKE the service sets once Android Auto is parked.
+            if (ConnectionState.phase != Phase.WAITING_FOR_BIKE) {
+                ConnectionState.set(Phase.RECONNECTING, ctx.getString(R.string.conn_detail_waiting_bike_wifi), "waiting for bike Wi-Fi")
+            }
+            connect(
+                context = ctx, qr = qr, log = log, timeoutMs = AGAIN_TIMEOUT_MS,
+                onConnected = { bindIp, gatewayIp ->
+                    lostAt = 0L
+                    againCount = 0
+                    P2pClientDiscovery.startFor(ctx, qr, bindIp, gatewayIp)
+                    BikeLink.onGroupReacquired(bindIp, gatewayIp)
+                },
+                onFailed = { joinAgain(ctx, qr, log) },
+            )
+            lostAt = lost   // connect() began by clearing everything
+            againCount = n
+        }, RejoinSchedule.pauseAfterAttempt(now - lost, n))
+    }
 
     /**
      * Some phones (MediaTek / Xiaomi, Zontes 350D field log 20 Oct 2026) reject the first
@@ -511,7 +563,9 @@ object BikeWifiP2p {
                                 onGroupFormed(mgr, chan, info, onConnected, onFailed, log)
                             } else if (!info.groupFormed && connected) {
                                 connected = false
+                                addresses = null
                                 log("$TAG group lost")
+                                joinAgain(ctx, qr, log)
                             }
                         }
                     }
@@ -596,6 +650,7 @@ object BikeWifiP2p {
                 }
                 if (!active || connected) return@thread
                 connected = true
+                addresses = bindIp to gateway
                 cancelTimeout()
                 log("$TAG *** connected: phone=${bindIp.hostAddress} bike(GO)=${gateway.hostAddress} — starting PXC ***")
                 onConnected(bindIp, gateway)
@@ -665,6 +720,9 @@ object BikeWifiP2p {
     /** Stay in the Wi-Fi Direct group (dash clock) — do not [removeGroup]. */
     fun park(log: (String) -> Unit) {
         keptSeq++
+        againSeq++
+        lostAt = 0L
+        againCount = 0
         active = false
         connectIssued = false
         cancelTimeout()
@@ -673,6 +731,10 @@ object BikeWifiP2p {
 
     fun stop(log: (String) -> Unit) {
         keptSeq++
+        againSeq++
+        lostAt = 0L
+        againCount = 0
+        addresses = null
         joinedDash = null
         active = false
         connected = false

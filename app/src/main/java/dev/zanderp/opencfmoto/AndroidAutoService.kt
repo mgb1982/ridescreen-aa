@@ -438,7 +438,7 @@ class AndroidAutoService : Service() {
             LogBus.log("→ Android Auto video is live (resume)")
             BikeLink.markAaVideoSteady()
         }
-        BikeLink.markWifiReady(BikeWifi.currentNetwork)
+        BikeLink.markBikeReady()
         dev.zanderp.opencfmoto.aa.AaSelfMode.trigger(applicationContext, log = LogBus::log)
 
         // If AA can't self-start from the background (BAL), retry once then hand off to the foreground.

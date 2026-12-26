@@ -2452,6 +2452,7 @@ class MainActivity : AppCompatActivity() {
         // Wi‑Fi Direct discovery running alongside (see [P2pWarmUp]).
         val p2pGroupAsAp = qr.supportsP2p && !qr.supportsAp && qr.pwd.isNotEmpty() &&
             !qr.ssid.startsWith("DIRECT-", ignoreCase = true)
+        BikeWifiP2p.stop(LogBus::log)   // another bike's group, or the wait for it
         if (p2pGroupAsAp) P2pWarmUp.start(applicationContext, qr, LogBus::log)
         // Zontes T350X on a Samsung A56 / Android 16 (Inky, 21 Oct 2026): the dash was in the scan cache at
         // -40 dBm yet the "hidden SSID" request never matched it (picker: "no device found"), 90 s at a
@@ -2730,18 +2731,7 @@ class MainActivity : AppCompatActivity() {
                 WifiGate.cancelNotification(applicationContext)
                 // P2P actually formed a group for this bike → remember it (some DIRECT-* bikes need P2P).
                 BikeMemory.setWinningTransport(applicationContext, qr.ssid, "P2P")
-                // v2.4 test · Zontes 350E (QR action=8, phone is a client of the dash's group): look for the dash's
-                // EasyConn endpoint the way the official app does, from now on — not after Android Auto's video.
-                if (qr.action == 8 && BikeWifiP2p.clientOfGroup) {
-                    (BikeLink.prober ?: prober).clearOffered()
-                    P2pClientDiscovery.start(
-                        context = applicationContext,
-                        bindIp = bindIp,
-                        goIp = gatewayIp,
-                        qrIp = qr.ip,
-                        onEndpoint = { ep -> (BikeLink.prober ?: prober).offerEndpoint(ep) },
-                    )
-                }
+                P2pClientDiscovery.startFor(applicationContext, qr, bindIp, gatewayIp)
                 if (gateOnAaSteady) {
                     LogBus.log("→ P2P bound (waiting for AA video); bike=${gatewayIp.hostAddress}")
                     BikeLink.markP2pReady(bindIp, gatewayIp)
