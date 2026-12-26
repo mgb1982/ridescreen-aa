@@ -365,6 +365,7 @@ class SetupActivity : AppCompatActivity() {
             SettingsBlock.PRIVACY to R.id.card_privacy,
             SettingsBlock.ADV_PROFILE to R.id.card_adv_profile,
             SettingsBlock.ADV_LAYOUT to R.id.card_adv_layout,
+            SettingsBlock.ADV_VIDEO to R.id.card_video_tuning,
             SettingsBlock.ADV_RESOLUTION to R.id.card_adv_res,
             SettingsBlock.ADV_TOUCH to R.id.card_adv_touch,
             SettingsBlock.ADV_TRANSPORT to R.id.card_adv_transport,

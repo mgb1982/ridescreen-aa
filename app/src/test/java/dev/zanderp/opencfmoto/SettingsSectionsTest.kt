@@ -9,6 +9,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SettingsSectionsTest {
+    /** A card the screen does not know of is never hidden: the video one was in every section (3.1). */
+    @Test fun everyCardOfTheScreenHasItsSection() {
+        val cards = Regex("""@\+id/(card_\w+)""").findAll(java.io.File("src/main/res/layout/activity_setup.xml").readText()).map { it.groupValues[1] }.toList()
+        val screen = java.io.File("src/main/java/dev/zanderp/opencfmoto/SetupActivity.kt").readText()
+        assertTrue(cards.size > 15)
+        for (id in cards) assertTrue(id, Regex("""SettingsBlock\.\w+ to R\.id\.$id,""").containsMatchIn(screen))
+    }
+
     @Test fun everySectionHasBlocks() {
         for (s in SettingsSection.entries) assertTrue(s.name, SettingsSections.blocksFor(s).isNotEmpty())
     }
