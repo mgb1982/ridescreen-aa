@@ -68,7 +68,9 @@ object HeadUnitServer {
             LogBus.log("[HUS] Android Auto's server is not running — telling the rider; still calling")
         }
         val hint = ctx.getString(R.string.conn_detail_aa_server_off)
-        if (ConnectionState.phase.busy && ConnectionState.detail != hint) ConnectionState.set(ConnectionState.phase, hint, passing = true)
+        if (ConnectionState.phase.busy && ConnectionState.detail != hint) ConnectionState.set(
+            ConnectionState.phase, hint, "Android Auto's server is off, waiting for the rider to start it", passing = true,
+        )
     }
 
     /** It answered, or this connect is over. */

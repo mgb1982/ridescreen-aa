@@ -377,7 +377,7 @@ class AndroidAutoService : Service() {
         PocketCover.hide("map parked")
         try { BikeLink.prober?.stop() } catch (_: Exception) {}
         ConnectionState.set(Phase.WAITING_FOR_BIKE, getString(R.string.status_resume_when_bike_back))
-        updateNotification("Waiting for bike", "Map paused — resumes when the bike is back")
+        updateNotification(getString(R.string.conn_waiting_for_bike), getString(R.string.notif_map_paused))
     }
 
     private fun unparkMap(why: String) {
@@ -401,8 +401,8 @@ class AndroidAutoService : Service() {
         ConnectionState.set(Phase.WAITING_FOR_BIKE, getString(R.string.status_resume_when_bike_back))
         tearDownAaKeepService()
         updateNotification(
-            "Waiting for bike",
-            "Projection paused to save battery — resumes when the bike is back",
+            getString(R.string.conn_waiting_for_bike),
+            getString(R.string.notif_aa_paused_battery),
         )
     }
 
@@ -458,7 +458,7 @@ class AndroidAutoService : Service() {
         if (!isRunning || resumeSteadyReached) return
         aaParked = true
         LogBus.log("[AA] background AA relaunch blocked — parking + prompting tap-to-resume")
-        ConnectionState.set(Phase.WAITING_FOR_BIKE, "tap to resume")
+        ConnectionState.set(Phase.WAITING_FOR_BIKE, getString(R.string.notif_tap_resume), "tap to resume")
         tearDownAaKeepService()
         postResumeFallbackNotification()
     }
@@ -638,7 +638,7 @@ class AndroidAutoService : Service() {
     private fun postResumeFallbackNotification() {
         LogBus.log("[AA] auto-resume couldn't relaunch Android Auto in the background — prompting to tap")
         val hint = if (!SetupHelper.canAutoResume(this))
-            "Tap to resume — or enable “Display over other apps” in Setup for hands-free resume"
+            getString(R.string.notif_tap_resume_overlay)
         else
             getString(R.string.notif_tap_resume)
         updateNotification(getString(R.string.notif_bike_reconnected), hint, resume = true)
@@ -852,7 +852,9 @@ class AndroidAutoService : Service() {
             ConnectionState.set(Phase.STREAMING)
         } else {
             LogBus.log("[AA→MAP] Map attach failed — try Stop then Map")
-            ConnectionState.set(Phase.ERROR, "Map switch failed — Stop, then Map")
+            ConnectionState.set(
+                Phase.ERROR, getString(R.string.conn_detail_map_switch_failed), "Map switch failed — Stop, then Map",
+            )
         }
         return ok
     }

@@ -4,6 +4,7 @@
 package dev.zanderp.opencfmoto
 
 import android.content.Context
+import androidx.annotation.StringRes
 
 /**
  * Recommended handlebar mappings for the common CFMOTO left-switch clusters. Physical hardware
@@ -19,8 +20,8 @@ import android.content.Context
  */
 enum class ButtonClusterPreset(
     val id: String,
-    val title: String,
-    val summary: String,
+    @StringRes val titleRes: Int,
+    @StringRes val summaryRes: Int,
     /**
      * When true, [MediaButtonBridge] fires singles immediately (no double-tap wait). Use for
      * clusters that cannot express discrete ×2 — waiting only adds lag.
@@ -29,25 +30,21 @@ enum class ButtonClusterPreset(
 ) {
     FIVE_WAY(
         id = "five_way",
-        title = "5-way Explore (Fn / ★ / voice)",
-        summary = "◀/▶ = knob (move) · ◀◀/▶▶ = D-pad ←/→ (into apps) · ★ = Select · " +
-            "★★ = Back · ★ hold = Home. Singles fire immediately (no lag waiting for ×2).",
+        titleRes = R.string.buttons_preset_five_title,
+        summaryRes = R.string.buttons_preset_five_summary,
         // Eager singles: waiting for ×2 made every BT echo look like D-pad and felt "dead".
         instantSingles = true,
     ),
     MODE_ENT(
         id = "mode_ent",
-        title = "MODE / ENT cluster",
-        summary = "Same AA navigation as 5-way: knob · ×2 = D-pad ←/→ · ★★ = Back. " +
-            "Singles are snappy; a second tap in the window still fires ×2.",
+        titleRes = R.string.buttons_preset_mode_title,
+        summaryRes = R.string.buttons_preset_mode_summary,
         instantSingles = true,
     ),
     BACK_SET(
         id = "back_set",
-        title = "BACK / SET diamond (limited)",
-        summary = "Snappy singles (no double-tap wait). Discrete hold / Select ×2 usually don't " +
-            "exist — but a hard ▲▲ / ▼▼ volume flick often coalesces into ×2 → Back / Home. " +
-            "On-screen pad covers anything else.",
+        titleRes = R.string.buttons_preset_back_title,
+        summaryRes = R.string.buttons_preset_back_summary,
         instantSingles = true,
     );
 

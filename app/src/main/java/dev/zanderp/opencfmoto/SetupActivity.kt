@@ -450,9 +450,10 @@ class SetupActivity : AppCompatActivity() {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 clipData = android.content.ClipData.newUri(contentResolver, file.name, uri)
             }
-            startActivity(Intent.createChooser(send, "Share settings JSON"))
+            startActivity(Intent.createChooser(send, getString(R.string.main_share)))
         } catch (e: Exception) {
-            Toast.makeText(this, "Share failed: $e", Toast.LENGTH_LONG).show()
+            LogBus.log("[SETUP] share settings failed: $e")
+            Toast.makeText(this, R.string.setup_share_failed, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -460,27 +461,23 @@ class SetupActivity : AppCompatActivity() {
         try {
             val text = contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
             if (text.isNullOrBlank()) {
-                Toast.makeText(this, "Empty file", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.setup_import_empty, Toast.LENGTH_SHORT).show()
                 return
             }
-            val onto = BikeMemory.lastBikeName(this) ?: "the selected bike"
+            val onto = BikeMemory.lastBikeName(this) ?: getString(R.string.setup_import_selected_bike)
             AlertDialog.Builder(this)
-                .setTitle("Import settings?")
-                .setMessage(
-                    "Replace bike tuning for $onto — profile, resolution, fit, power, margins, " +
-                        "handlebar buttons, Control AA, non-touch, Wi‑Fi transport?\n\n" +
-                        "Personal prefs (map theme, saved places, auto-connect, …) are left alone. " +
-                        "Wi‑Fi passwords are never imported."
-                )
+                .setTitle(R.string.setup_import_title)
+                .setMessage(getString(R.string.setup_import_message, onto))
                 .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton("Import") { _, _ ->
+                .setPositiveButton(R.string.dashcam_import) { _, _ ->
                     val result = SettingsBackup.importJson(this, text)
                     refreshOptions()
                     Toast.makeText(this, result.message, Toast.LENGTH_LONG).show()
                 }
                 .show()
         } catch (e: Exception) {
-            Toast.makeText(this, "Import failed: $e", Toast.LENGTH_LONG).show()
+            LogBus.log("[SETUP] import settings failed: $e")
+            Toast.makeText(this, R.string.setup_import_failed, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -558,19 +555,19 @@ class SetupActivity : AppCompatActivity() {
     private fun setAutoConnect(on: Boolean) {
         AppSettings.setAutoConnect(this, on)
         refreshOptions()
-        Toast.makeText(this, "Auto-connect ${if (on) "on" else "off"}", Toast.LENGTH_SHORT).show()
+        sayOnOff(R.string.setup_auto_connect_on_launch, on)
     }
 
     private fun setAutoRecovery(on: Boolean) {
         AppSettings.setAutoRecovery(this, on)
         refreshOptions()
-        Toast.makeText(this, "Auto-recovery ${if (on) "on" else "off"}", Toast.LENGTH_SHORT).show()
+        sayOnOff(R.string.setup_auto_recovery_watchdog, on)
     }
 
     private fun setBtClock(on: Boolean) {
         AppSettings.setBluetoothClockSync(this, on)
         refreshOptions()
-        Toast.makeText(this, "Bluetooth clock ${if (on) "on" else "off"}", Toast.LENGTH_SHORT).show()
+        sayOnOff(R.string.setup_clock_lab_bt, on)
     }
 
     private fun setClockLabPreset(preset: ClockLabPreset) {
@@ -586,7 +583,7 @@ class SetupActivity : AppCompatActivity() {
         if (mode == ClockQueryMode.STANDARD) {
             Toast.makeText(
                 this,
-                "Standard puede poner el reloj a 0:00 en Voge/QJ/X-Cape — solo pruebas",
+                R.string.setup_clock_standard_warning,
                 Toast.LENGTH_LONG,
             ).show()
         }
@@ -601,7 +598,7 @@ class SetupActivity : AppCompatActivity() {
     private fun setKeepWifi(on: Boolean) {
         AppSettings.setKeepWifiAfterDisconnect(this, on)
         refreshOptions()
-        Toast.makeText(this, "Keep bike Wi-Fi ${if (on) "on" else "off"}", Toast.LENGTH_SHORT).show()
+        sayOnOff(R.string.setup_keep_wifi, on)
     }
 
     private val smartThresholdButtons = listOf(
@@ -619,25 +616,25 @@ class SetupActivity : AppCompatActivity() {
     private fun setLogTrips(on: Boolean) {
         AppSettings.setLogTrips(this, on)
         refreshOptions()
-        Toast.makeText(this, "Trip logging ${if (on) "on" else "off"}", Toast.LENGTH_SHORT).show()
+        sayOnOff(R.string.setup_log_trips_automatically, on)
     }
 
     private fun setForceNonTouch(on: Boolean) {
         AppSettings.setForceNonTouch(this, on)
         refreshOptions()
-        toast("Disable touchscreen: ${if (on) "on" else "off"}")
+        toast(onOff(R.string.setup_disable_touchscreen, on))
     }
 
     private fun setForceTouch(on: Boolean) {
         AppSettings.setForceTouch(this, on)
         refreshOptions()
-        toast("Force touchscreen: ${if (on) "on" else "off"}")
+        toast(onOff(R.string.setup_force_touchscreen, on))
     }
 
     private fun setProfileOverride(ov: ProfileOverride) {
         ProfilePrefs.set(this, ov)
         refreshOptions()
-        toast("Bike profile: ${ov.shortLabel}")
+        toast("${getString(R.string.setup_bike_profile)}: ${ov.shortLabel}")
     }
 
     private fun setTransport(t: WifiTransport) {
@@ -651,8 +648,7 @@ class SetupActivity : AppCompatActivity() {
         refreshOptions()
         Toast.makeText(
             this,
-            if (on) "Shared logs will include secrets — turn off before posting publicly"
-            else "Log redaction on",
+            if (on) R.string.setup_secrets_on else R.string.setup_secrets_off,
             Toast.LENGTH_SHORT,
         ).show()
     }
@@ -670,7 +666,14 @@ class SetupActivity : AppCompatActivity() {
     }
 
     private fun toast(msg: String) =
-        Toast.makeText(this, "$msg (applies next connect)", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.setup_next_connect, msg), Toast.LENGTH_SHORT).show()
+
+    /** "Auto-connect on launch: on", with the name the setting has on this screen. */
+    private fun onOff(setting: Int, on: Boolean): String =
+        getString(if (on) R.string.setup_option_on else R.string.setup_option_off, getString(setting))
+
+    private fun sayOnOff(setting: Int, on: Boolean) =
+        Toast.makeText(this, onOff(setting, on), Toast.LENGTH_SHORT).show()
 
     /** Update every selector's description + highlight the active segment. */
     private fun refreshOptions() {

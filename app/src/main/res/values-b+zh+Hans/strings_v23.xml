@@ -42,7 +42,7 @@
     <string name="arrive_no_sms">没有短信权限时，会打开短信应用并填好文字，等你发送。</string>
     <string name="pax_entry">👥 乘客模式</string>
     <string name="pax_title">👥 乘客模式</string>
-    <string name="pax_intro">乘客用自己的手机控制 Android Auto：输入目的地、浏览菜单、切换音乐。两部手机通过 Bluetooth 直接通信，无需互联网，只需配对一次。</string>
+    <string name="pax_intro">乘客用自己的手机控制 Android Auto：输入目的地、浏览菜单、切换音乐。两部手机通过蓝牙直接通信，无需互联网，只需配对一次。</string>
     <string name="pax_as_passenger">我是乘客</string>
     <string name="pax_as_passenger_d">骑手连接摩托车后，点按“查找”并选择骑手。第一次时，两部手机会显示相同的代码。</string>
     <string name="pax_search">🔍 查找摩托车</string>
@@ -72,7 +72,7 @@
     <string name="pax_home">⌂ 主页</string>
     <string name="pax_music_title">音乐</string>
     <string name="pax_disconnect">断开连接</string>
-    <string name="pax_perms_needed">乘客模式需要“附近的设备”（Bluetooth）和“位置信息”权限才能找到另一部手机。</string>
+    <string name="pax_perms_needed">乘客模式需要“附近的设备”（蓝牙）和“位置信息”权限才能找到另一部手机。</string>
     <string name="pax_code_title">与 %1$s 配对？</string>
     <string name="pax_code_msg">请确认另一部手机显示的代码相同：
 
@@ -165,20 +165,20 @@
     <string name="remote_service_summary">让你选择的车把遥控器在仪表上操作 Android Auto。</string>
     <string name="remote_service_desc">只读取你在 RideScreen AA → 控制 中选择的遥控器的按键，而且只在仪表显示 Android Auto 时读取。不会读取屏幕内容、你输入的文字或其他应用。其他遥控器、摩托车和头盔对讲机照常工作。</string>
     <string name="remote_dedicated_title">Android Auto 专用遥控器</string>
-    <string name="remote_dedicated_desc">选择一个 Bluetooth 车把遥控器：仪表显示 Android Auto 时，它的按键用于在 Android Auto 中移动（+/− 上/下，‹/› 左/右，中键 = 确定，长按 = 主页，双击 = 返回），绝不会改动音乐或音量。头盔对讲机继续控制音乐。</string>
+    <string name="remote_dedicated_desc">选择一个蓝牙车把遥控器：仪表显示 Android Auto 时，它的按键用于在 Android Auto 中移动（+/− 上/下，‹/› 左/右，中键 = 确定，长按 = 主页，双击 = 返回），绝不会改动音乐或音量。头盔对讲机继续控制音乐。</string>
     <string name="remote_dedicated_pick">选择遥控器…</string>
     <string name="remote_dedicated_service">开启权限</string>
     <string name="remote_dedicated_none">未选择遥控器。</string>
     <string name="remote_dedicated_needs_service">%1$s · 需要无障碍权限，才能在手机放在口袋里时使用。</string>
     <string name="remote_dedicated_ready">✓ %1$s 正在控制 Android Auto。</string>
-    <string name="remote_dedicated_no_devices">没有已连接的遥控器。请在 Android 的 Bluetooth 设置中配对，按下它的任意按键后再试。（头盔对讲机和耳机不会出现在这里：它们继续控制音乐。）</string>
+    <string name="remote_dedicated_no_devices">没有已连接的遥控器。请在 Android 的蓝牙设置中配对，按下它的任意按键后再试。（头盔对讲机和耳机不会出现在这里：它们继续控制音乐。）</string>
     <string name="remote_dedicated_remove">移除</string>
     <string name="remote_dedicated_service_explain">要在手机锁屏时使用遥控器，请在“无障碍”中开启“RideScreen AA · 车把遥控器”。它只在仪表显示 Android Auto 时读取该遥控器的按键。</string>
     <string name="help_interfaces">💡 连接时查看原厂仪表</string>
     <string name="help_interfaces_title">💡 连接时查看原厂仪表</string>
     <string name="help_interfaces_body">像平常一样在仪表的投屏界面上连接（125X 上是第 3 个界面）。仪表显示 Android Auto 后，你可以切换到其他界面查看摩托车的原厂仪表：应用保持连接并继续记录行程，Android Auto 也在后台继续运行。\n\n切回投屏界面，Android Auto 会立即出现。\n\n仪表只在投屏界面打开 Wi‑Fi，所以第一次连接必须在那里进行。</string>
     <string name="nearby_upfront_title">连接摩托车</string>
-    <string name="nearby_upfront_body">为了连接仪表（它的 Wi‑Fi 和 Bluetooth），Android 需要“附近的设备”权限。应用不会将其用于其他用途。</string>
+    <string name="nearby_upfront_body">为了连接仪表（它的 Wi‑Fi 和蓝牙），Android 需要“附近的设备”权限。应用不会将其用于其他用途。</string>
     <string name="nearby_upfront_ok">继续</string>
     <string name="nearby_upfront_later">稍后</string>
     <string name="conn_detail_dash_no_media">仪表没有请求画面：请切换到仪表的投屏界面（125X 上是第 3 个界面），然后点按“连接”（如果仍然不行，请关闭再打开点火开关）</string>
@@ -189,7 +189,7 @@
     <string name="ext_control_copy">复制动作名称</string>
     <string name="ext_control_copied">已复制</string>
     <string name="xiaomi_autostart_title">小米手机上自动连接</string>
-    <string name="xiaomi_autostart_body">在小米、Redmi 和 POCO 手机上，只有开启“自启动”后，RideScreen AA 才能在摩托车的 Bluetooth 连接时自动启动。\n\n请在下一个页面为 RideScreen AA 开启它。顺便把省电策略设为“无限制”。</string>
+    <string name="xiaomi_autostart_body">在小米、Redmi 和 POCO 手机上，只有开启“自启动”后，RideScreen AA 才能在摩托车的蓝牙连接时自动启动。\n\n请在下一个页面为 RideScreen AA 开启它。顺便把省电策略设为“无限制”。</string>
     <string name="xiaomi_autostart_open">打开设置</string>
     <string name="stat_clock_fix">检查 ⚠ 点按</string>
     <string name="clock_fix_title">校准仪表时间</string>
@@ -201,18 +201,18 @@
     <string name="pke_entry">🔋 电瓶（无钥匙模块）</string>
     <string name="pke_title">摩托车电瓶</string>
     <string name="pke_code_title">无钥匙（PKE）码</string>
-    <string name="pke_code_body">要通过 Bluetooth 读取电瓶电压，请输入你的摩托车的 PKE 码。可以在官方 Zontes Smart 应用 → 车辆管理 中找到，就在摩托车下方。读取电瓶绝不会锁车、解锁或更改摩托车上的任何设置（那是单独的操作，每次都需要确认，在 帮助 → 🔒 锁车 / 解锁 中）。</string>
+    <string name="pke_code_body">要通过蓝牙读取电瓶电压，请输入你的摩托车的 PKE 码。可以在官方 Zontes Smart 应用 → 车辆管理 中找到，就在摩托车下方。读取电瓶绝不会锁车、解锁或更改摩托车上的任何设置（那是单独的操作，每次都需要确认，在 帮助 → 🔒 锁车 / 解锁 中）。</string>
     <string name="pke_code_invalid">请输入 PKE 码（仅限数字）</string>
     <string name="pke_change_code">更改 PKE 码</string>
-    <string name="pke_reading">正在通过 Bluetooth 读取无钥匙模块… 摩托车必须在附近。</string>
+    <string name="pke_reading">正在通过蓝牙读取无钥匙模块… 摩托车必须在附近。</string>
     <string name="pke_volts">🔋 %1$s V</string>
     <string name="pke_no_volts">未返回电瓶电压</string>
     <string name="pke_result">%1$s\n\n读取于 %2$s。</string>
     <string name="pke_locked">已锁车。</string>
     <string name="pke_unlocked">已解锁车辆。</string>
     <string name="pke_low">⚠️ 电压低——如果摩托车已停放一段时间，可能需要骑一圈或充电。</string>
-    <string name="pke_need_nearby">请允许“附近的设备”权限，以便应用通过 Bluetooth 连接无钥匙模块，然后重试。</string>
-    <string name="pke_bt_off">Bluetooth 已关闭——请打开后重试。</string>
+    <string name="pke_need_nearby">请允许“附近的设备”权限，以便应用通过蓝牙连接无钥匙模块，然后重试。</string>
+    <string name="pke_bt_off">蓝牙已关闭——请打开后重试。</string>
     <string name="pke_fail_no_code">尚未设置 PKE 码。</string>
     <string name="pke_fail_not_found">找不到无钥匙模块。请靠近摩托车，确认官方应用没有连接它，然后重试。</string>
     <string name="pke_fail_no_answer">模块有响应，但没有返回电压。请把日志发给我。</string>
@@ -225,7 +225,7 @@
     <string name="pke_unlock_title">锁车 / 解锁</string>
     <string name="pke_unlock_need_code">请先在 帮助 → 🔋 电瓶（无钥匙模块）中设置 PKE 码。</string>
     <string name="pke_unlock_mcu_title">设备密钥（McuID）</string>
-    <string name="pke_unlock_mcu_body">只需设置一次，仅用于锁车、解锁以及打开坐垫和油箱盖。可以在摩托车的信息 QR 码中找到：扫描后复制 McuID（32 位十六进制数字）。无法通过 Bluetooth 读取。</string>
+    <string name="pke_unlock_mcu_body">只需设置一次，仅用于锁车、解锁以及打开坐垫和油箱盖。可以在摩托车的信息二维码中找到：扫描后复制 McuID（32 位十六进制数字）。无法通过蓝牙读取。</string>
     <string name="pke_unlock_mcu_invalid">请输入正好 32 位十六进制字符的 McuID（16 字节）</string>
     <string name="pke_unlock_change_mcu">更改设备密钥</string>
     <string name="pke_unlock_action_unlock">🔓 解锁车辆</string>
@@ -233,9 +233,9 @@
     <string name="pke_unlock_action_oilbox">⛽ 打开油箱盖</string>
     <string name="pke_unlock_action_cushion">🪑 打开坐垫</string>
     <string name="pke_unlock_confirm_title">%1$s：向摩托车发送这条指令？</string>
-    <string name="pke_unlock_confirm_body">这会立即通过 Bluetooth 向摩托车发送一条真实指令。摩托车必须在附近，且官方应用不能连接着它。</string>
+    <string name="pke_unlock_confirm_body">这会立即通过蓝牙向摩托车发送一条真实指令。摩托车必须在附近，且官方应用不能连接着它。</string>
     <string name="pke_unlock_confirm_yes">%1$s</string>
-    <string name="pke_unlock_sending">正在通过 Bluetooth 发送指令… 摩托车必须在附近。</string>
+    <string name="pke_unlock_sending">正在通过蓝牙发送指令… 摩托车必须在附近。</string>
     <string name="pke_unlock_sent">指令已发送。请查看摩托车确认。如果没有反应，请把日志发给我。</string>
     <string name="pke_unlock_need_mcu">尚未设置设备密钥（McuID）。</string>
     <string name="pke_unlock_fail_no_challenge">模块没有响应握手，因此没有发送任何指令。请靠近摩托车，确认官方应用没有连接它，然后重试。</string>
@@ -259,10 +259,10 @@
     <string name="widget_state_locked">已锁车</string>
     <string name="widget_state_unlocked">已解锁</string>
     <string name="widget_state_none">暂无读数</string>
-    <string name="pke_unlock_scan">扫描 QR 码</string>
-    <string name="pke_unlock_scan_confirm">在 QR 码中找到这个设备密钥：\n\n%1$s\n\n保存吗？</string>
+    <string name="pke_unlock_scan">扫描二维码</string>
+    <string name="pke_unlock_scan_confirm">在二维码中找到这个设备密钥：\n\n%1$s\n\n保存吗？</string>
     <string name="pke_unlock_scan_saved">设备密钥已保存</string>
-    <string name="pke_unlock_scan_not_found">该 QR 码中没有找到设备密钥（McuID）。请扫描摩托车的信息 QR 码，或手动输入。</string>
+    <string name="pke_unlock_scan_not_found">该二维码中没有找到设备密钥（McuID）。请扫描摩托车的信息二维码，或手动输入。</string>
     <string name="engine_running">发动机运转中</string>
     <string name="engine_stopped">发动机已熄火</string>
     <string name="trips_import">📥 导入行程（GPX）</string>

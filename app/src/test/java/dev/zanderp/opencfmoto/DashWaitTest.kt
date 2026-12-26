@@ -39,4 +39,12 @@ class DashWaitTest {
         assertEquals("", error.next(Phase.PXC_CONNECTING, null, newPassing = false).text)
         assertEquals("My bike", error.next(Phase.STARTING_AA, "My bike", newPassing = false).text)
     }
+
+    @Test fun logsKeepTheEnglishOfAMessageInAnotherLanguage() {
+        val shown = ConnectionDetail("My bike").next(Phase.ERROR, "se perdió el enlace", false, "lost bike link")
+        assertEquals("se perdió el enlace", shown.text)
+        assertEquals("lost bike link", shown.english)
+        assertEquals("", shown.next(Phase.STREAMING, null, false).english)
+        assertEquals("My bike", ConnectionDetail("My bike").next(Phase.STREAMING, null, false).english)
+    }
 }

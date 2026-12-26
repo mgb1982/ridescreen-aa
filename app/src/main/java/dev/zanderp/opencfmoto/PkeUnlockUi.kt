@@ -47,13 +47,13 @@ object PkeUnlockUi {
         val input = EditText(activity).apply {
             inputType = InputType.TYPE_CLASS_TEXT
             setText(PkeUnlock.mcuId(activity))
-            hint = "32 hexadecimal digits"
+            hint = activity.getString(R.string.pke_key_hint)
         }
-        // Optional Bluetooth password of the keyless box (English only until 2.5).
+        // Optional Bluetooth password of the keyless box.
         val pwdInput = EditText(activity).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             setText(PkeUnlock.btPassword(activity))
-            hint = "Bluetooth password (optional, 6 digits)"
+            hint = activity.getString(R.string.pke_bt_password_hint)
         }
         val box = android.widget.LinearLayout(activity).apply {
             orientation = android.widget.LinearLayout.VERTICAL
@@ -70,7 +70,7 @@ object PkeUnlockUi {
                 val id = input.text?.toString()?.trim().orEmpty()
                 if (!PkeUnlock.isValidMcuId(id)) { Toast.makeText(activity, R.string.pke_unlock_mcu_invalid, Toast.LENGTH_LONG).show(); return@setPositiveButton }
                 val pwd = pwdInput.text?.toString()?.trim().orEmpty()
-                if (!PkeUnlock.isValidBtPassword(pwd)) { Toast.makeText(activity, "Bluetooth password: 6 digits, or leave it empty", Toast.LENGTH_LONG).show(); return@setPositiveButton }
+                if (!PkeUnlock.isValidBtPassword(pwd)) { Toast.makeText(activity, R.string.pke_bt_password_invalid, Toast.LENGTH_LONG).show(); return@setPositiveButton }
                 PkeUnlock.setMcuId(activity, id)
                 PkeUnlock.setBtPassword(activity, pwd)
                 then()

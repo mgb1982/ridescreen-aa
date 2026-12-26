@@ -67,8 +67,8 @@
     <string name="controls_low">Niska</string>
     <string name="controls_prev">⟲ Poprzedni</string>
     <string name="controls_next">Następny ⟳</string>
-    <string name="controls_back">Z powrotem</string>
-    <string name="controls_home">Dom</string>
+    <string name="controls_back">Wstecz</string>
+    <string name="controls_home">Home</string>
     <string name="controls_voice">Głos</string>
     <string name="controls_handlebar_buttons">Przyciski na kierownicy</string>
     <string name="controls_your_dash_is_a_touchscreen_just_tap_the_screen_t">Ekran twojego motocykla to ekran dotykowy — wystarczy dotknąć ekranu, aby nawigować. Sterowanie za pomocą przycisków na kierownicy jest przeznaczone dla ekranów niedotykowych (np. 450SR); w tym motocyklu nie można przesuwać menu, a jedynie wstrzymywać odtwarzanie muzyki.</string>

@@ -40,6 +40,9 @@ object ConnectionState {
 
     @Volatile private var current = ConnectionDetail()
 
+    /** [detail] as support reads it: the English text when the one on screen is translated. Logs, reports and checks use it. */
+    val logDetail: String get() = current.english
+
     /** Observer (MainActivity) — receives (phase, detail) on every transition, on any thread. */
     @Volatile
     var listener: ((Phase, String) -> Unit)? = null
@@ -50,11 +53,16 @@ object ConnectionState {
      * component can flip to [Phase.STREAMING] without knowing which bike it is). [passing]: the detail is only a hint
      * for now and goes once things move on, like an error's ([ConnectionDetail]).
      */
-    fun set(newPhase: Phase, newDetail: String? = null, passing: Boolean = false) {
+    fun set(newPhase: Phase, newDetail: String? = null, passing: Boolean = false) = move(newPhase, newDetail, newDetail, passing)
+
+    /** [shown] is in the rider's language; [english] is what logs and reports keep, so support can read them. */
+    fun set(newPhase: Phase, shown: String, english: String, passing: Boolean = false) = move(newPhase, shown, english, passing)
+
+    private fun move(newPhase: Phase, newDetail: String?, english: String?, passing: Boolean) {
         phase = newPhase
-        current = current.next(newPhase, newDetail, passing)
+        current = current.next(newPhase, newDetail, passing, english)
         val d = detail
-        val text = if (d.isBlank()) newPhase.logLabel else "${newPhase.logLabel} — $d"
+        val text = if (d.isBlank()) newPhase.logLabel else "${newPhase.logLabel} — $logDetail"
         LogBus.log("[state] $text")
         try { ConnectSound.onPhase(newPhase) } catch (_: Exception) {}
         try { ConnectWidget.onPhase(newPhase) } catch (_: Exception) {}

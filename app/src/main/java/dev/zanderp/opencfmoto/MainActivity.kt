@@ -969,7 +969,7 @@ class MainActivity : AppCompatActivity() {
                     @Suppress("DEPRECATION")
                     (getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator)?.vibrate(40)
                 } catch (_: Exception) {}
-                Toast.makeText(this, "Bike search open — type here. Results appear on the dash.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, R.string.main_bike_search_open_toast, Toast.LENGTH_LONG).show()
             }
         }
         // 3.1: the destination field moved to the Routes tab; the old row stays in the layout, hidden, so no id is lost.
@@ -2189,7 +2189,7 @@ class MainActivity : AppCompatActivity() {
         bikeView.text = if (detail.isNotBlank()) detail else bikeLabelText()
         if (phase == Phase.ERROR && detail.isNotBlank() && !isHusConnectNoise(detail)) {
             try {
-                AnonymousTelemetry.reportError(this, detail, oncePerDay = true)
+                AnonymousTelemetry.reportError(this, ConnectionState.logDetail.ifBlank { detail }, oncePerDay = true)
             } catch (_: Exception) {
             }
         }
@@ -2213,7 +2213,7 @@ class MainActivity : AppCompatActivity() {
         // Only a confirmed kill-switch with a live internet VPN — Map↔AA blips can leave a stale
         // "kill-switch" detail without an actual VPN; don't nag in that case.
         if (phase == Phase.ERROR &&
-            detail.contains("kill-switch", ignoreCase = true) &&
+            ConnectionState.logDetail == EasyConnProber.VPN_BLOCKING &&
             BikeWifi.isVpnActive(this)
         ) {
             if (!vpnPromptShown) { vpnPromptShown = true; promptVpnKillSwitch() }
@@ -2333,28 +2333,20 @@ class MainActivity : AppCompatActivity() {
      */
     private fun promptVpnKillSwitch() {
         com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-            .setTitle("VPN is blocking the bike")
-            .setMessage(
-                "Android Auto reached the phone, but a VPN kill-switch is blocking the bike Wi‑Fi " +
-                    "(Network.bindSocket → EPERM).\n\n" +
-                    "Fix (any one):\n" +
-                    "• Turn the VPN off for this ride\n" +
-                    "• Disable Always-on VPN → \"Block connections without VPN\"\n" +
-                    "• Allow LAN / local network in the VPN app (PCAPdroid, AdGuard, etc.)\n\n" +
-                    "Then tap Connect again."
-            )
-            .setPositiveButton("VPN settings") { _, _ ->
+            .setTitle(R.string.vpn_dialog_title)
+            .setMessage(R.string.vpn_dialog_message)
+            .setPositiveButton(R.string.vpn_dialog_settings) { _, _ ->
                 try {
                     startActivity(Intent("android.net.vpn.SETTINGS"))
                 } catch (_: Exception) {
                     try {
                         startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
                     } catch (_: Exception) {
-                        Toast.makeText(this, "Open Settings ▸ Network ▸ VPN", Toast.LENGTH_LONG).show()
+                        Toast.makeText(this, R.string.main_vpn_hint, Toast.LENGTH_LONG).show()
                     }
                 }
             }
-            .setNegativeButton("Dismiss", null)
+            .setNegativeButton(R.string.crash_dialog_dismiss, null)
             .setCancelable(true)
             .show()
     }
@@ -2569,7 +2561,11 @@ class MainActivity : AppCompatActivity() {
                     hotspotHandOff(bind, peer, gateOnAaSteady)
                 } catch (e: Exception) {
                     LogBus.log("[HOTSPOT] direct hand-off failed: $e")
-                    runOnUiThread { ConnectionState.set(Phase.ERROR, "hotspot hand-off failed") }
+                    runOnUiThread {
+                        ConnectionState.set(
+                            Phase.ERROR, getString(R.string.conn_detail_hotspot_handoff), "hotspot hand-off failed",
+                        )
+                    }
                 }
             }, "phone-hotspot-direct").apply { isDaemon = true }.start()
             return
@@ -2665,7 +2661,7 @@ class MainActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 LogBus.log("[HOTSPOT] failed: $e")
                 runOnUiThread {
-                    ConnectionState.set(Phase.ERROR, "hotspot scan failed")
+                    ConnectionState.set(Phase.ERROR, getString(R.string.main_phone_hotspot_no_peer), "hotspot scan failed")
                 }
             }
         }, "phone-hotspot-scan").apply { isDaemon = true }.start()
@@ -2803,7 +2799,9 @@ class MainActivity : AppCompatActivity() {
                     }
                     if (seen.isEmpty()) LogBus.log("[P2P] no network from the dash in the scan cache (name '${qr.name ?: qr.ssid}', address ${qr.mac})")
                     LogBus.log("P2P join failed: $reason — no SoftAP credentials to fall back to")
-                    ConnectionState.set(Phase.ERROR, "Wi‑Fi Direct failed")
+                    ConnectionState.set(
+                        Phase.ERROR, getString(R.string.conn_detail_wifi_direct_failed), "Wi‑Fi Direct failed",
+                    )
                     return@connect
                 }
                 LogBus.log("P2P join failed: $reason — falling back to AP join")
@@ -3013,7 +3011,7 @@ class MainActivity : AppCompatActivity() {
                 notes.forEach { log(it) }
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 try {
-                    startActivity(Intent.createChooser(send, "Share log").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                    startActivity(Intent.createChooser(send, getString(R.string.main_share)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
                 } catch (e: Exception) { log("share failed: $e") }
             }
         } catch (e: Exception) {
@@ -3061,17 +3059,17 @@ class MainActivity : AppCompatActivity() {
 
     private fun showUpdateDialog(release: UpdateChecker.Release) = showSafely("update dialog") {
         val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle("Update ${release.version}")
+            .setTitle(getString(R.string.update_dialog_title, release.version))
             .setMessage(ReleaseNotes.toSpanned(release.notes))
-            .setPositiveButton("Download") { _, _ ->
+            .setPositiveButton(R.string.update_dialog_download) { _, _ ->
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.downloadUrl)))
                 } catch (_: Exception) {
                     Toast.makeText(this, R.string.main_download_failed, Toast.LENGTH_SHORT).show()
                 }
             }
-            .setNegativeButton("Skip") { _, _ -> UpdateChecker.skip(this, release.version) }
-            .setNeutralButton("Later", null)
+            .setNegativeButton(R.string.update_dialog_skip) { _, _ -> UpdateChecker.skip(this, release.version) }
+            .setNeutralButton(R.string.dep_btn_later, null)
             .show()
         // Headings/bullets/bold come from [ReleaseNotes]; make markdown links tappable too.
         dialog.findViewById<TextView>(android.R.id.message)?.movementMethod =
@@ -3130,7 +3128,7 @@ class MainActivity : AppCompatActivity() {
                 appendLine("forceNonTouch=${BikeProfileHolder.forceNonTouch}")
                 appendLine("forceTouch=${BikeProfileHolder.forceTouch}")
                 appendLine("ssid=${BikeMemory.lastQr(this@MainActivity)?.ssid ?: "—"}")
-                appendLine("phase=${ConnectionState.phase} ${ConnectionState.detail}")
+                appendLine("phase=${ConnectionState.phase} ${ConnectionState.logDetail}")
             }
             val text = ProblemReport.file(
                 problem = problem.ifBlank { "(not specified)" },

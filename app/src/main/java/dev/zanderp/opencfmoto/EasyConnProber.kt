@@ -45,6 +45,8 @@ class EasyConnProber(
         /** How many times to auto re-probe after a link drop before giving up (user taps Connect). */
         /** Cap before Phase.ERROR; watchdog [rearmFromError] resets this so a bike back in range recovers. */
         private const val MAX_RECONNECT_ATTEMPTS = 20
+        /** What the log says when a VPN blocks the bike's Wi‑Fi; MainActivity knows that case by it. */
+        const val VPN_BLOCKING = "VPN kill-switch blocking bike Wi‑Fi"
         private const val MAX_EMPTY_SESSIONS = 3
         private const val MAX_CONTROL_ONLY_SESSIONS = 12
         /** Proactive PXC heartbeat interval on each :10922 channel socket (CAR_CTRL + CAR_DATA). */
@@ -250,7 +252,7 @@ class EasyConnProber(
             if (BikeWifi.isVpnBindBlocked(context, bindErr)) {
                 log("!! VPN kill-switch is blocking bike Wi-Fi (EPERM on Network.bindSocket). " +
                     "Disable Always-on VPN → 'Block connections without VPN', allow LAN, or turn the VPN off.")
-                ConnectionState.set(Phase.ERROR, "VPN kill-switch blocking bike Wi‑Fi")
+                ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_vpn_blocking), VPN_BLOCKING)
                 stop()
                 return
             }
@@ -283,11 +285,11 @@ class EasyConnProber(
         if (bindConflict) {
             // Name the app that most likely holds them (MOTO-HUB does the same): a Zontes rider was told "CFMoto".
             val holders = try { RivalClient.installedLabels(context) } catch (_: Exception) { emptyList() }
-            val who = holders.joinToString(", ").ifEmpty { "the official CFMoto/Zontes/Carbit app" }
+            val who = holders.joinToString(", ").ifEmpty { context.getString(R.string.conn_detail_rival_fallback) }
             log("!! link ports are held by another app (installed official apps: ${holders.joinToString(", ").ifEmpty { "none found" }}). " +
                 "Close it (force-stop) and reconnect — RideScreen AA needs ports ${LISTEN_PORTS.toList()}.")
             RivalClient.portsHeld = true
-            ConnectionState.set(Phase.ERROR, "close $who, then reconnect")
+            ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_close_rival, who), "close $who, then reconnect")
             stop()
             return
         }
@@ -526,7 +528,7 @@ class EasyConnProber(
             val bindErr = BikeWifi.testBikeSocketBind(context)
             if (BikeWifi.isVpnBindBlocked(context, bindErr)) {
                 log("!! VPN kill-switch blocked bike bind after probe failure: ${bindErr?.message}")
-                ConnectionState.set(Phase.ERROR, "VPN kill-switch blocking bike Wi‑Fi")
+                ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_vpn_blocking), VPN_BLOCKING)
             } else if (BikeWifi.isVpnActive(context)) {
                 log("!! probe never reached the bike; an internet VPN is also active " +
                     "(${BikeWifi.vpnNetworksSummary(context)}). If this keeps happening, turn the VPN " +
@@ -651,7 +653,7 @@ class EasyConnProber(
                 if (everConnected) {
                     log("!! ignoring VPN bind blip — bike already linked this session; will retry")
                 } else {
-                    ConnectionState.set(Phase.ERROR, "VPN kill-switch blocking bike Wi‑Fi")
+                    ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_vpn_blocking), VPN_BLOCKING)
                     return
                 }
             } catch (e: Exception) {
@@ -820,12 +822,14 @@ class EasyConnProber(
         }
         if (emptySessions >= MAX_EMPTY_SESSIONS) {
             log("[reconnect] dash hung up $emptySessions times without getting a single frame — no video source (Android Auto not running?). Stopping the re-probe loop.")
-            ConnectionState.set(Phase.ERROR, "Android Auto isn't sending video — tap Connect")
+            ConnectionState.set(
+                Phase.ERROR, context.getString(R.string.conn_detail_aa_no_video), "Android Auto isn't sending video — tap Connect",
+            )
             return
         }
         if (reconnectAttempts >= MAX_RECONNECT_ATTEMPTS) {
             log("[reconnect] gave up after $reconnectAttempts attempts — tap Connect to retry")
-            ConnectionState.set(Phase.ERROR, "lost bike link")
+            ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_lost_link), "lost bike link")
             return
         }
         reprobing = true
@@ -833,7 +837,12 @@ class EasyConnProber(
             try {
                 while (ReprobePolicy.goOn(running, liveConns.get(), yunmo != null, reconnectAttempts, MAX_RECONNECT_ATTEMPTS)) {
                     reconnectAttempts++
-                    if (controlOnlySessions == 0) ConnectionState.set(Phase.RECONNECTING, "attempt $reconnectAttempts")
+                    if (controlOnlySessions == 0) {
+                        ConnectionState.set(
+                            Phase.RECONNECTING,
+                            context.getString(R.string.conn_detail_attempt, reconnectAttempts), "attempt $reconnectAttempts",
+                        )
+                    }
                     // Faster early retries (1s, 1.5s, 2s…) then cap — don't burn the budget on long waits.
                     val backoff = minOf(500L + 500L * reconnectAttempts, 4_000L)
                     log("[reconnect] link lost — re-probing (attempt $reconnectAttempts/$MAX_RECONNECT_ATTEMPTS) in ${backoff}ms")
@@ -864,7 +873,7 @@ class EasyConnProber(
                 }
                 if (ReprobePolicy.gaveUp(running, liveConns.get(), yunmo != null, reconnectAttempts, MAX_RECONNECT_ATTEMPTS)) {
                     log("[reconnect] gave up after $reconnectAttempts attempts — tap Connect to retry")
-                    ConnectionState.set(Phase.ERROR, "lost bike link")
+                    ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_lost_link), "lost bike link")
                 }
             } finally {
                 reprobing = false

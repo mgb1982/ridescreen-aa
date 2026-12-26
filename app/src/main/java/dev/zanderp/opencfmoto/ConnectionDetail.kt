@@ -7,10 +7,15 @@ package dev.zanderp.opencfmoto
  * ERROR said, or "put the dash on its mirroring screen") goes with the next phase that brings no text of its own, so
  * it doesn't stick to "Connected".
  */
-internal data class ConnectionDetail(val text: String = "", val passing: Boolean = false) {
-    fun next(phase: Phase, newText: String?, newPassing: Boolean): ConnectionDetail = when {
-        phase == Phase.ERROR -> ConnectionDetail(newText ?: text, passing = true)
-        newText != null -> ConnectionDetail(newText, newPassing)
+internal data class ConnectionDetail(
+    val text: String = "",
+    val passing: Boolean = false,
+    /** [text] in English when it is in the rider's language. */
+    val english: String = text,
+) {
+    fun next(phase: Phase, newText: String?, newPassing: Boolean, newEnglish: String? = newText): ConnectionDetail = when {
+        newText != null -> ConnectionDetail(newText, newPassing || phase == Phase.ERROR, newEnglish ?: newText)
+        phase == Phase.ERROR -> copy(passing = true)
         passing -> ConnectionDetail()
         else -> this
     }

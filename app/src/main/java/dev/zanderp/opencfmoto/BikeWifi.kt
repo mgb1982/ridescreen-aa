@@ -339,7 +339,7 @@ object BikeWifi {
                         val ctx = appContext
                         val inRange = if (ctx != null) isSsidInRange(ctx, ssid) else null
                         val detail = when {
-                            ctx == null -> "approve the Wi‑Fi / device picker, then Connect again"
+                            ctx == null -> "Approve the phone's Wi‑Fi / device picker, then Connect again"
                             inRange == false -> {
                                 logCb?.invoke("[WIFI] bike Wi‑Fi $ssid not in a fresh scan — bike off / dash not on the phone screen?")
                                 ctx.getString(R.string.conn_detail_bike_wifi_not_found)
@@ -450,7 +450,11 @@ object BikeWifi {
             logCb?.invoke("re-requesting bike Wi-Fi (attempt $rejoinAttempts) … [down ${lostForS}s]")
             // Don't stomp the WAITING_FOR_BIKE state the service sets once AA is parked.
             if (ConnectionState.phase != Phase.WAITING_FOR_BIKE) {
-                ConnectionState.set(Phase.RECONNECTING, "waiting for bike Wi-Fi")
+                ConnectionState.set(
+                    Phase.RECONNECTING,
+                    appContext?.getString(R.string.conn_detail_waiting_bike_wifi) ?: "waiting for bike Wi-Fi",
+                    "waiting for bike Wi-Fi",
+                )
             }
             registerCallback()
         }, delay)

@@ -74,7 +74,7 @@ class ControlsActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btn_nav_go).setOnClickListener {
             val dest = nav.text?.toString()?.trim().orEmpty()
             if (dest.isEmpty()) {
-                Toast.makeText(this, "Type a destination first", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.main_type_place, Toast.LENGTH_SHORT).show()
             } else {
                 NavLauncher.navigate(this, dest, LogBus::log)
             }
@@ -235,8 +235,7 @@ class ControlsActivity : AppCompatActivity() {
             refreshPressDelays()
             Toast.makeText(
                 this,
-                if (on) "Hold detection on"
-                else "Hold detection off — long presses count as taps / ×2",
+                if (on) R.string.controls_hold_on else R.string.controls_hold_off,
                 Toast.LENGTH_SHORT,
             ).show()
         }
@@ -453,12 +452,12 @@ class ControlsActivity : AppCompatActivity() {
             }
         }
 
-        btnPadFullscreen.text = if (on) "Exit" else "Fullscreen"
+        btnPadFullscreen.setText(if (on) R.string.controls_exit_fullscreen else R.string.controls_fullscreen)
 
         if (on) {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             insetsController.hide(SafeInsets.BARS)
-            Toast.makeText(this, "Pad fullscreen — screen stays on. Press Back to exit.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.controls_pad_fullscreen, Toast.LENGTH_SHORT).show()
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             insetsController.show(SafeInsets.BARS)
@@ -593,7 +592,7 @@ class ControlsActivity : AppCompatActivity() {
         }
         val sink = AaVideoBridge.keySink
         if (sink == null) {
-            Toast.makeText(this, "Start Android Auto or Map first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.controls_connect_first, Toast.LENGTH_SHORT).show()
         } else {
             sink(code)
         }
@@ -607,7 +606,7 @@ class ControlsActivity : AppCompatActivity() {
         }
         val sink = AaVideoBridge.scrollSink
         if (sink == null) {
-            Toast.makeText(this, "Start Android Auto or Map first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.controls_connect_first, Toast.LENGTH_SHORT).show()
         } else {
             sink(delta)
         }

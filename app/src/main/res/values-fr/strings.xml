@@ -64,8 +64,8 @@
     <string name="controls_low">Faible</string>
     <string name="controls_prev">⟲ Précédent</string>
     <string name="controls_next">Suivant ⟳</string>
-    <string name="controls_back">Dos</string>
-    <string name="controls_home">Maison</string>
+    <string name="controls_back">Retour</string>
+    <string name="controls_home">Accueil</string>
     <string name="controls_voice">Voix</string>
     <string name="controls_handlebar_buttons">Boutons du guidon</string>
     <string name="controls_your_dash_is_a_touchscreen_just_tap_the_screen_t">Ton tableau de bord est un écran tactile : appuie directement sur l’écran pour naviguer. La commande au guidon est destinée aux tableaux de bord non tactiles (par exemple la 450SR) ; sur cette moto, elle ne permet pas de parcourir le menu et sert uniquement à mettre la musique en pause.</string>
