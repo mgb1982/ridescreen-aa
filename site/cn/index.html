@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Downloads for riders in China: the Android build without Google and the App Store link. Not linked from the site, not in the sitemap. Loads nothing from other hosts. -->
 <meta name="robots" content="noindex">
-<title>RideScreen 中国版</title>
+<title>RideScreen</title>
 <meta name="description" content="面向中国车友：安卓版和 iPhone 版下载。">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/img/icon.png">
 <style>
@@ -37,6 +37,8 @@ main a[data-normal],.nota a,.nb{white-space:nowrap}
 ul{padding:0 0 18px;list-style:none}
 li{padding:14px 0;border-top:1px solid var(--line)}
 li:first-child{border-top:0;padding-top:0}
+section li:last-child{padding-bottom:0}
+section ul{padding-bottom:0}
 main section{border-top:1px solid var(--line);padding:24px 0}
 h2{font-size:21px;line-height:1.4;margin-bottom:6px}
 .otro{color:var(--muted);font-size:14.5px;line-height:1.6;display:grid;gap:10px}
@@ -47,17 +49,18 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;padd
 </head>
 <body>
 <header><div class="w">
-<div class="cab"><img src="/img/icon.svg" alt="" width="44" height="44"><h1>RideScreen 中国版</h1></div>
+<div class="cab"><img src="/img/icon.svg" alt="" width="44" height="44"><h1>RideScreen</h1></div>
 <div class="dos" id="dos">
-<section class="blo" id="android"><h2>安卓</h2>
+<section class="blo" id="android"><h2>安卓 · 中国版</h2>
 <p>不需要 Android Auto，也不需要 Google 服务。</p>
 <a class="btn b1" href="https://api.ridescreen.app/apk/RideScreen-china.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>下载 RideScreen-china.apk <span class="nb">(43 MB)</span></span></a>
 <a class="btn b2" href="https://github.com/mgb1982/ridescreen-china/releases/latest">备用下载（GitHub）</a>
 <p class="nota">如果您的手机已有 Android Auto，请使用<a data-normal href="https://github.com/mgb1982/ridescreen-aa/releases/latest">普通版</a>。</p>
 </section>
-<section class="blo" id="iphone"><h2>iPhone</h2>
-<p>需要 iOS 16 或更高版本。</p>
-<a class="btn b1" href="https://apps.apple.com/cn/app/ridescreen/id6837837867?pt=129846497&amp;ct=cn&amp;mt=8">App Store 下载</a>
+<section class="blo" id="iphone"><h2>iPhone 版</h2>
+<p>需要 iOS 16 或更高版本；摩托车仪表支持亿连（EasyConn）投屏。</p>
+<a class="btn b1" href="https://apps.apple.com/cn/app/ridescreen/id6837837867?pt=129846497&amp;ct=web-cn&amp;mt=8">前往 App Store 下载</a>
+<p class="nota">可免费下载。投屏功能需一次性付费解锁，付款前可先免费检测能否连接您的摩托车。</p>
 </section>
 </div>
 <script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))dos.insertBefore(iphone,android)</script>
@@ -66,17 +69,30 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;padd
 <main class="w">
 <ul>
 <li>在摩托车仪表上显示 RideScreen 地图、导航和自定义仪表样式。</li>
-<li>要求：摩托车仪表支持亿连（EasyConn）投屏。</li>
 <li>我们还没有在中国的手机和摩托车上测试过，欢迎反馈。</li>
 </ul>
-<section><h2>安卓版要求</h2><p>安卓 10 或更高版本，64 位手机。HarmonyOS 5 及以上版本无法安装安卓应用。</p><p>地图使用 OpenStreetMap 数据，部分地区细节较少。</p></section>
-<section><h2>安卓版安装</h2><p>打开下载的文件并安装。系统可能会提示“未知来源”，请选择允许。如已安装普通版，会被替换，设置保留。</p></section>
-<section><h2>反馈</h2><p>在应用中点“报告问题”，把报告发送到 <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>，并写明摩托车型号和年份、手机型号、系统版本。</p></section>
+<section id="mas-android"><h2>安卓版</h2>
+<ul>
+<li>要求：安卓 10 或更高版本，64 位手机；摩托车仪表支持亿连（EasyConn）投屏。</li>
+<li>HarmonyOS 5 及以上版本无法安装安卓应用。</li>
+<li>安卓版地图使用 OpenStreetMap 数据，部分地区细节较少。</li>
+<li><b>安装：</b>打开下载的文件并安装。系统可能会提示“未知来源”，请选择允许。如已安装普通版，会被替换，设置保留。</li>
+<li><b>反馈：</b>在应用中点“报告问题”，把报告发送到 <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>，并写明摩托车型号和年份、手机型号、系统版本。</li>
+</ul></section>
+<section id="mas-iphone"><h2>iPhone 版</h2>
+<ul>
+<li>iPhone 锁屏放在口袋里，也能继续投屏。</li>
+<li>仪表上显示的是 RideScreen 自己的画面，地图来自 Apple 地图；它不是 CarPlay。</li>
+<!-- Until iPhone 1.6.1 is out: the App Store page is still in Spanish. Then this line goes. -->
+<li>App Store 页面目前是西班牙文，应用内已支持简体中文。</li>
+<li><b>反馈：</b>打开“设置”›“帮助”，点“发送报告”，把报告发送到 <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>，并写明摩托车型号和年份、手机型号、系统版本。</li>
+</ul></section>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){var m=document.getElementById("mas-android");m.parentNode.insertBefore(document.getElementById("mas-iphone"),m)}</script>
 <section class="otro">
 <p lang="en"><b>Do you use Android Auto? This Android version is not for you.</b> It is only for phones without Google services (China) and has no Android Auto. The normal app is <a data-normal href="https://github.com/mgb1982/ridescreen-aa/releases/latest">here</a>.</p>
 <p lang="es"><b>Si usas Android Auto, esta versión de Android no es la tuya.</b> Es solo para móviles sin los servicios de Google (China) y no lleva Android Auto. La app normal está <a data-normal href="https://github.com/mgb1982/ridescreen-aa/releases/latest">aquí</a>.</p>
 </section>
 </main>
-<footer><div class="w">RideScreen 是个人开发的免费开源软件<span class="nb">（AGPL-3.0）</span>，与任何摩托车品牌无关。源代码：<a href="https://github.com/mgb1982/ridescreen-china">https://github.com/mgb1982/ridescreen-china</a></div></footer>
+<footer><div class="w">RideScreen 由个人开发，与任何摩托车品牌无关。安卓版是免费开源软件<span class="nb">（AGPL-3.0）</span>，源代码：<a href="https://github.com/mgb1982/ridescreen-china">https://github.com/mgb1982/ridescreen-china</a></div></footer>
 </body>
 </html>
