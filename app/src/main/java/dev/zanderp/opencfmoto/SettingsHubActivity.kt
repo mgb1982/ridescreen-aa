@@ -76,7 +76,7 @@ class SettingsHubActivity : AppCompatActivity() {
             HubHooks.openHome(this)
         }
         list.addView(help)
-        for (section in SettingsSection.entries) {
+        for (section in Edition.settings()) {
             val row = LayoutInflater.from(this).inflate(R.layout.row_settings_section, list, false)
             row.findViewById<TextView>(R.id.row_icon).text = section.icon
             row.findViewById<TextView>(R.id.row_title).setText(section.titleRes)

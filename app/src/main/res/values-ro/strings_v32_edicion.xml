@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_send_to">Trimite raportul la %1$s</string>
+    <string name="setup_map_edition">Această versiune afișează pe motocicletă harta RideScreen. Nu are nevoie nici de Android Auto, nici de serviciile Google.</string>
+</resources>

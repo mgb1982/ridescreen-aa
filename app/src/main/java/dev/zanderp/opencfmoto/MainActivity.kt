@@ -1405,7 +1405,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun checkHeadUnitServer() {
         val banner = findViewById<View?>(R.id.hus_banner) ?: return
-        if (!HeadUnitServer.androidAutoInstalled(this)) return
+        if (Edition.noGoogle || !HeadUnitServer.androidAutoInstalled(this)) return
         Thread({
             val running = HeadUnitServer.probe(this)
             runOnUiThread {
@@ -1599,7 +1599,7 @@ class MainActivity : AppCompatActivity() {
         add(getString(if (logPanel.visibility == View.VISIBLE) R.string.main_hide_logs else R.string.help_view_logs) to { toggleLogBtn.performClick(); Unit })
         add(getString(R.string.help_about) to { AboutActivity.start(this@MainActivity); Unit })
         if (BuildConfig.SELF_UPDATE) add(getString(R.string.help_check_update) to { checkUpdateManual(); Unit })
-        if (BuildConfig.SELF_UPDATE) add(getString(R.string.help_update_watch) to {
+        if (BuildConfig.SELF_UPDATE && !Edition.noGoogle) add(getString(R.string.help_update_watch) to {
             WearUpdater.showDialog(this@MainActivity) {
                 try { wearApkLauncher.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream", "*/*")) }
                 catch (_: Exception) { Toast.makeText(this@MainActivity, R.string.open_failed, Toast.LENGTH_SHORT).show() }
@@ -1814,7 +1814,8 @@ class MainActivity : AppCompatActivity() {
         slot("key", R.drawable.ic_line_lock) { openPkeSheet() }
         slot("park", R.drawable.ic_line_camera) { takeParkingPhoto(thenStop = true) }
         slot("group", R.drawable.ic_line_people) { GroupRideActivity.start(this) }
-        slot("mode", R.drawable.ic_line_nav, R.drawable.ic_line_swap) { switchConnectMode() }
+        // The edition without Google has only the map to show: nothing to switch.
+        if (!Edition.noGoogle) slot("mode", R.drawable.ic_line_nav, R.drawable.ic_line_swap) { switchConnectMode() }
         quick["mode"]?.box?.let {
             it.contentDescription = getString(R.string.rt_connect_mode)
             ViewCompat.replaceAccessibilityAction(
@@ -3085,7 +3086,10 @@ class MainActivity : AppCompatActivity() {
         }
         androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle(R.string.main_report_a_problem)
-            .setMessage(R.string.main_report_problem_message)
+            .setMessage(
+                getString(R.string.main_report_problem_message) +
+                    if (Edition.noGoogle) "\n\n" + getString(R.string.report_send_to, Edition.CONTACT) else "",
+            )
             .setView(box)
             .setPositiveButton(R.string.main_share) { _, _ ->
                 shareProblemReport(
@@ -3127,6 +3131,7 @@ class MainActivity : AppCompatActivity() {
             val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
             val send = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
+                if (Edition.noGoogle) putExtra(Intent.EXTRA_EMAIL, arrayOf(Edition.CONTACT))
                 putExtra(Intent.EXTRA_SUBJECT, ProblemReport.subject(model, BuildConfig.VERSION_NAME))
                 putExtra(Intent.EXTRA_TEXT, ProblemReport.body(problem, model, year, diagnostics))
                 putExtra(Intent.EXTRA_STREAM, uri)

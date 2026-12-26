@@ -95,10 +95,18 @@ jobs:
           set +e
           # Keep prerelease builds unminified and arm64-only for Android 16 device compatibility.
           # Branches ending in -slim build exactly like a public release (R8 + resource shrinking), to test it.
+          TASKS="assembleGithubRelease bundlePlayRelease"
+          if [[ "$GITHUB_REF" == refs/heads/prerelease/china* ]]; then
+            # The edition without Google (Edition.kt): only the phone's APK, and our server by the name that opens in China
+            # (the workers.dev one is blocked there).
+            TASKS=":app:assembleGithubRelease"
+            export TELEMETRY_URL="https://api.ridescreen.app"
+            echo "::notice::Edition without Google, server $TELEMETRY_URL"
+          fi
           if [[ "$GITHUB_REF" == refs/heads/prerelease/* && "$GITHUB_REF" != *-slim ]]; then
-            ./gradlew assembleGithubRelease bundlePlayRelease -PslimApk=false -Pabi=arm64-v8a -PappVersion="$APP_VERSION" -PversionSuffix="$VERSION_SUFFIX" -PbuildTag="$BUILD_TAG" > release-build.log 2>&1
+            ./gradlew $TASKS -PslimApk=false -Pabi=arm64-v8a -PappVersion="$APP_VERSION" -PversionSuffix="$VERSION_SUFFIX" -PbuildTag="$BUILD_TAG" > release-build.log 2>&1
           else
-            ./gradlew assembleGithubRelease bundlePlayRelease -PappVersion="$APP_VERSION" -PversionSuffix="$VERSION_SUFFIX" -PbuildTag="$BUILD_TAG" > release-build.log 2>&1
+            ./gradlew $TASKS -PappVersion="$APP_VERSION" -PversionSuffix="$VERSION_SUFFIX" -PbuildTag="$BUILD_TAG" > release-build.log 2>&1
           fi
           rc=$?
           if [ $rc -ne 0 ]; then
@@ -155,9 +163,12 @@ jobs:
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           mkdir -p predist
           cp "$(find app/build/outputs/apk/github/release -name '*.apk' | head -1)" "predist/RideScreen-AA-${TAG}.apk"
-          # Watch APK too (the pre-release page is the only place a tester without a GitHub login can get it).
-          W="$(find wear/build/outputs/apk/github/release -name '*.apk' | head -1)"
-          [ -n "$W" ] && cp "$W" "predist/RideScreen-AA-${TAG}-WearOS-reloj.apk"
+          # Watch APK too (the pre-release page is the only place a tester without a GitHub login can get it). The edition
+          # without Google has none.
+          if [ -d wear/build/outputs/apk/github/release ]; then
+            W="$(find wear/build/outputs/apk/github/release -name '*.apk' | head -1)"
+            if [ -n "$W" ]; then cp "$W" "predist/RideScreen-AA-${TAG}-WearOS-reloj.apk"; fi
+          fi
       - name: Hand the test files to the publish job
         if: steps.pre.outputs.tag != ''
         uses: actions/upload-artifact@v4

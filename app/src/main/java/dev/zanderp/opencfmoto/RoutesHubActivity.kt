@@ -486,7 +486,7 @@ class RoutesHubActivity : AppCompatActivity() {
 
     private fun renderEntries() {
         entriesBox.removeAllViews()
-        for (slot in HubEntries.routes(LiveShare.available && GroupRide.available)) entriesBox.addView(entry(slot.item))
+        for (slot in Edition.hubRows(HubEntries.routes(LiveShare.available && GroupRide.available))) entriesBox.addView(entry(slot.item))
     }
 
     private class Row(val icon: String, val title: String, val sub: String, val value: String = "", val onClick: () -> Unit)

@@ -180,6 +180,10 @@ class HudViewActivity : AppCompatActivity() {
         hint = findViewById(R.id.hud_hint)
         titleView = findViewById(R.id.hud_title)
         modeGroup = findViewById(R.id.hud_mode_group)
+        if (Edition.noGoogle) {   // no Android Auto to go back to
+            findViewById<View>(R.id.hud_mode_aa).visibility = View.GONE
+            hint.setText(R.string.cuadro_connect_first)
+        }
         body = findViewById(R.id.hud_body)
         controlsPanel = findViewById(R.id.hud_controls)
         pad = findViewById(R.id.hud_pad)

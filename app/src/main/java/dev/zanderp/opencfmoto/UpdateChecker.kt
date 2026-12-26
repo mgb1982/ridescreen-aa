@@ -5,6 +5,7 @@
 package dev.zanderp.opencfmoto
 
 import android.content.Context
+import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -22,6 +23,9 @@ object UpdateChecker {
     const val REPO = "mgb1982/ridescreen-aa"
 
     private const val API = "https://api.github.com/repos/$REPO/releases/latest"
+    /** The edition without Google ([Edition]) is published as pre-releases of its own: it looks for a newer one of those. */
+    private const val EDITION_TAGS = "https://api.github.com/repos/$REPO/git/matching-refs/tags/test-china"
+    private const val BY_TAG = "https://api.github.com/repos/$REPO/releases/tags/"
     private const val PREF = "updates"
     private const val KEY_LAST_CHECK = "lastCheckMs"
     private const val KEY_SKIPPED = "skippedVersion"
@@ -39,6 +43,7 @@ object UpdateChecker {
     /** Blocking; call off the main thread. Null = nothing newer / offline / rate-limited. */
     fun check(context: Context, manual: Boolean): Release? {
         if (!manual && !dueForCheck(context)) return null
+        if (Edition.noGoogle) return checkEdition(context, manual)
         val release = fetch() ?: return null
         markChecked(context)
         val newer = isNewerFork(release.version, BuildConfig.VERSION_NAME, manual)
@@ -48,41 +53,80 @@ object UpdateChecker {
         return release
     }
 
-    private fun fetch(): Release? = try {
-        val conn = (URL(API).openConnection() as HttpURLConnection).apply {
+    /** Never the normal release: it would bring back what this edition leaves out. */
+    private fun checkEdition(context: Context, manual: Boolean): Release? {
+        val tags = getText(EDITION_TAGS) ?: return null
+        val tag = newestEditionTag(refsIn(tags), BuildConfig.BUILD_TAG)
+        if (tag == null) { markChecked(context); return null }
+        val release = fetch(BY_TAG + tag) ?: return null
+        markChecked(context)
+        if (!manual && release.version == skipped(context)) return null
+        return release
+    }
+
+    private fun refsIn(json: String): List<String> = try {
+        val a = JSONArray(json)
+        (0 until a.length()).map { a.getJSONObject(it).optString("ref") }
+    } catch (_: Exception) {
+        emptyList()
+    }
+
+    /** Build number of a tag of the edition ("test-china-slim-655" is 655; also as "refs/tags/..."), null for any other tag. */
+    internal fun editionBuild(tag: String): Int? =
+        Regex("^(?:refs/tags/)?test-china[A-Za-z0-9._-]*-(\\d+)$").find(tag.trim())?.groupValues?.get(1)?.toIntOrNull()
+
+    /** The newest tag of the edition above the installed one, null when there is none. A build without a tag is older than any. */
+    internal fun newestEditionTag(refs: List<String>, installedTag: String): String? {
+        val mine = editionBuild(installedTag) ?: 0
+        return refs.mapNotNull { ref -> editionBuild(ref)?.let { it to ref.trim().removePrefix("refs/tags/") } }
+            .filter { it.first > mine }
+            .maxByOrNull { it.first }
+            ?.second
+    }
+
+    /** What GitHub answers, or null: no network, rate limit, not there. */
+    private fun getText(url: String): String? = try {
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 8000
             readTimeout = 8000
             setRequestProperty("Accept", "application/vnd.github+json")
             setRequestProperty("User-Agent", "RideScreenAA")
         }
         try {
-            if (conn.responseCode != 200) null else {
-                val json = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
-                val assets = json.optJSONArray("assets")
-                var apk: String? = null
-                if (assets != null) {
-                    for (i in 0 until assets.length()) {
-                        val a = assets.getJSONObject(i)
-                        val name = a.optString("name")
-                        // Releases also carry the Wear OS companion: never offer that to the phone.
-                        if (name.endsWith(".apk", ignoreCase = true) && !name.contains("wear", ignoreCase = true)) {
-                            apk = a.optString("browser_download_url")
-                            break
-                        }
-                    }
-                }
-                Release(
-                    version = json.optString("tag_name").ifBlank { json.optString("name") },
-                    notes = json.optString("body").trim(),
-                    apkUrl = apk,
-                    pageUrl = json.optString("html_url", "https://github.com/$REPO/releases"),
-                )
-            }
+            if (conn.responseCode != 200) null else conn.inputStream.bufferedReader().use { it.readText() }
         } finally {
             conn.disconnect()
         }
     } catch (_: Exception) {
         null
+    }
+
+    private fun fetch(url: String = API): Release? {
+        val text = getText(url) ?: return null
+        return try {
+            val json = JSONObject(text)
+            val assets = json.optJSONArray("assets")
+            var apk: String? = null
+            if (assets != null) {
+                for (i in 0 until assets.length()) {
+                    val a = assets.getJSONObject(i)
+                    val name = a.optString("name")
+                    // Releases also carry the Wear OS companion: never offer that to the phone.
+                    if (name.endsWith(".apk", ignoreCase = true) && !name.contains("wear", ignoreCase = true)) {
+                        apk = a.optString("browser_download_url")
+                        break
+                    }
+                }
+            }
+            Release(
+                version = json.optString("tag_name").ifBlank { json.optString("name") },
+                notes = json.optString("body").trim(),
+                apkUrl = apk,
+                pageUrl = json.optString("html_url", "https://github.com/$REPO/releases"),
+            )
+        } catch (_: Exception) {
+            null
+        }
     }
 
     /**

@@ -24,8 +24,18 @@ android {
         // the About screen and the log's [BUILD] line tell which fork build is installed.
         // RideScreen AA: CI passes -PappVersion (from the release tag, e.g. "1", "1.1") and
         // -PversionSuffix ("" for a release, "-dev" otherwise). Shown as "v<versionName>".
-        versionName = ((project.findProperty("appVersion") as String?) ?: "1") +
-            ((project.findProperty("versionSuffix") as String?) ?: "-dev")
+        // Tag of the pre-release this build is published as ("" for other builds), set by CI (-PbuildTag).
+        val buildTag = ((project.findProperty("buildTag") as String?) ?: "").filter { it.isLetterOrDigit() || it in "._-" }
+        // The edition for phones without Google's services (China first), see Edition.kt: any pre-release named china*,
+        // or -PnoGoogle=true. Same package and same key as the normal app, so each installs over the other.
+        val noGoogle = buildTag.startsWith("test-china") || (project.findProperty("noGoogle") as String?) == "true"
+        versionName = if (noGoogle) {
+            "3.1-china" + (Regex("-(\\d+)$").find(buildTag)?.let { "." + it.groupValues[1] } ?: "")
+        } else {
+            ((project.findProperty("appVersion") as String?) ?: "1") +
+                ((project.findProperty("versionSuffix") as String?) ?: "-dev")
+        }
+        buildConfigField("boolean", "NO_GOOGLE", "$noGoogle")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -55,8 +65,6 @@ android {
             val t = text.trim()
             if (t.matches(Regex("[0-9a-f]{4,40}"))) t else "unknown"
         }.orElse("unknown")
-        // Tag of the pre-release this build is published as ("" for other builds), set by CI (-PbuildTag).
-        val buildTag = ((project.findProperty("buildTag") as String?) ?: "").filter { it.isLetterOrDigit() || it in "._-" }
         buildConfigField("String", "BUILD_TAG", "\"$buildTag\"")
         buildConfigField("String", "GIT_HASH", "\"${gitHash.get()}\"")
 

@@ -849,7 +849,7 @@ class SetupActivity : AppCompatActivity() {
             else tick(aaOk) + " " + getString(R.string.setup_1_android_auto)
         step1Btn.text = if (aaOk) getString(R.string.setup_open_android_auto) else getString(R.string.setup_install_android_auto)
         // Not a dead end on a phone that cannot have it: the RideScreen map needs none of this.
-        findViewById<TextView>(R.id.step1_desc).text = if (onlyMap) getString(R.string.setup_only_map)
+        findViewById<TextView>(R.id.step1_desc).text = if (onlyMap) getString(if (Edition.noGoogle) R.string.setup_map_edition else R.string.setup_only_map)
             else getString(R.string.setup_android_auto_runs_maps_waze_opencfmoto_relays_it) +
                 if (aaOk) "" else "\n" + getString(R.string.dep_map_hint)
 

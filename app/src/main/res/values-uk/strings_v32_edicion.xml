@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_send_to">Надішліть звіт на %1$s</string>
+    <string name="setup_map_edition">Ця версія показує на мотоциклі карту RideScreen. Їй не потрібні ні Android Auto, ні сервіси Google.</string>
+</resources>

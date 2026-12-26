@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_send_to">Raporu %1$s adresine gönder</string>
+    <string name="setup_map_edition">Bu sürüm motosiklette RideScreen haritasını gösterir. Ne Android Auto’ya ne de Google hizmetlerine ihtiyaç duyar.</string>
+</resources>

@@ -27,8 +27,12 @@ object SetupHelper {
 
     fun hasPlayStore(ctx: Context): Boolean = packageInstalled(ctx, PLAY_STORE_PACKAGE, on = true)
 
-    /** This phone has no Android Auto nor a shop to get it from (Huawei, phones sold in China): the RideScreen map is what it can show. */
-    fun onlyTheMap(ctx: Context): Boolean = GoogleApps.onlyTheMap(isAndroidAutoInstalled(ctx), hasPlayStore(ctx))
+    /**
+     * This phone has no Android Auto nor a shop to get it from (Huawei, phones sold in China), or this is the edition
+     * without Google: the RideScreen map is what it can show.
+     */
+    fun onlyTheMap(ctx: Context): Boolean =
+        Edition.noGoogle || GoogleApps.onlyTheMap(isAndroidAutoInstalled(ctx), hasPlayStore(ctx))
 
     /** [on]: installed is not enough, it must not be switched off. */
     private fun packageInstalled(ctx: Context, pkg: String, on: Boolean = false): Boolean = try {

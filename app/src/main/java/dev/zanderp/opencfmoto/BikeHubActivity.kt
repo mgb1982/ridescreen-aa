@@ -7,7 +7,7 @@ class BikeHubActivity : HubActivity() {
     override val tab = NavTab.BIKE
     override val titleRes = R.string.tab_bike
 
-    override fun slots() = HubEntries.bike()
+    override fun slots() = Edition.hubRows(HubEntries.bike())
 
     override fun describe(item: HubItem): HubRow = when (item) {
         HubItem.GARAGE -> HubRow(R.drawable.ic_line_seat, 0xFF5B8DEF.toInt(), getString(R.string.garage_garage), getString(R.string.hub_sub_garage))

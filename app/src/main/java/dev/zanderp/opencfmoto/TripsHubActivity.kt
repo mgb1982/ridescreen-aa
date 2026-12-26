@@ -9,7 +9,7 @@ class TripsHubActivity : HubActivity() {
     override val tab = NavTab.TRIPS
     override val titleRes = R.string.tab_trips
 
-    override fun slots() = HubEntries.trips(LiveShare.available)
+    override fun slots() = Edition.hubRows(HubEntries.trips(LiveShare.available))
 
     override fun describe(item: HubItem): HubRow = when (item) {
         HubItem.TRIPS_LIST -> HubRow(R.drawable.ic_line_trips, 0xFF5B8DEF.toInt(), getString(R.string.home_tile_trips), getString(R.string.hub_sub_trips_list))

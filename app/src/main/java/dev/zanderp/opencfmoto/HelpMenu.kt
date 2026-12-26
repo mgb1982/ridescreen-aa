@@ -20,14 +20,15 @@ object HelpMenu {
     const val WATCH_GUIDE_URL = "https://ridescreen.app/reloj/"
 
     fun show(activity: Activity, shareLogs: () -> Unit, reportProblem: () -> Unit, extras: List<Pair<String, () -> Unit>> = emptyList()) {
-        val items = listOf(
-            activity.getString(R.string.help_guide) to { openGuide(activity) },
-            activity.getString(R.string.help_interfaces) to { showInterfacesTip(activity) },
-            activity.getString(R.string.help_watch_guide) to { openUrl(activity, WATCH_GUIDE_URL) },
-            activity.getString(R.string.help_share_logs) to shareLogs,
-            activity.getString(R.string.help_whats_new) to { WhatsNew.show(activity) },
-            activity.getString(R.string.help_report) to reportProblem,
-        ) + extras
+        val items = buildList {
+            add(activity.getString(R.string.help_guide) to { openGuide(activity) })
+            add(activity.getString(R.string.help_interfaces) to { showInterfacesTip(activity) })
+            if (!Edition.noGoogle) add(activity.getString(R.string.help_watch_guide) to { openUrl(activity, WATCH_GUIDE_URL) })
+            add(activity.getString(R.string.help_share_logs) to shareLogs)
+            add(activity.getString(R.string.help_whats_new) to { WhatsNew.show(activity) })
+            add(activity.getString(R.string.help_report) to reportProblem)
+            addAll(extras)
+        }
         MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.help_title)
             .setItems(items.map { it.first }.toTypedArray()) { _, which -> items[which].second() }

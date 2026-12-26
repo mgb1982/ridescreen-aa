@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_send_to">%1$s 주소로 보고서를 보내세요</string>
+    <string name="setup_map_edition">이 버전은 오토바이에 RideScreen 지도를 표시합니다. Android Auto도 Google 서비스도 필요하지 않습니다.</string>
+</resources>

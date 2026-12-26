@@ -23,6 +23,7 @@ enum class ConnectMode(val stored: String) {
 
         /** Never chosen on a phone that cannot have Android Auto: the map, or its first Connect would ask for what it can't install. */
         fun load(context: Context): ConnectMode {
+            if (Edition.noGoogle) return MAP   // whatever the normal app had stored before this edition went over it
             val stored = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
             return if (stored == null && SetupHelper.onlyTheMap(context)) MAP else fromStored(stored)
         }

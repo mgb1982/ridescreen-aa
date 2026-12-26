@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_send_to">Küldd el a jelentést ide: %1$s</string>
+    <string name="setup_map_edition">Ez a verzió a RideScreen térképet mutatja a motoron. Nem kell hozzá sem Android Auto, sem Google-szolgáltatás.</string>
+</resources>

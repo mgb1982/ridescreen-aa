@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_send_to">Send the report to %1$s</string>
+    <string name="setup_map_edition">This version shows the RideScreen map on the bike. It needs neither Android Auto nor Google services.</string>
+</resources>

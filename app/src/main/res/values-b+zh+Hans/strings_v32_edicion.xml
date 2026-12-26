@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_send_to">将报告发送到 %1$s</string>
+    <string name="setup_map_edition">此版本在摩托车仪表上显示 RideScreen 地图：既不需要 Android Auto，也不需要 Google 服务。</string>
+</resources>

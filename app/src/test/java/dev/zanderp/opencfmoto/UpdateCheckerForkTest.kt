@@ -58,4 +58,24 @@ class UpdateCheckerForkTest {
         assertEquals(false, UpdateChecker.isNewerFork("v2.5.1", "2.5.1", manual = false))
         assertEquals(false, UpdateChecker.isNewerFork("v2.5", "2.5.1", manual = false))
     }
+
+    @Test
+    fun editionBuildNumberComesFromItsTagOnly() {
+        assertEquals(655, UpdateChecker.editionBuild("test-china-slim-655"))
+        assertEquals(655, UpdateChecker.editionBuild("refs/tags/test-china-slim-655"))
+        assertEquals(12, UpdateChecker.editionBuild("test-china-12"))
+        assertNull(UpdateChecker.editionBuild("test-hora-900"))
+        assertNull(UpdateChecker.editionBuild("v3.2"))
+        assertNull(UpdateChecker.editionBuild("test-china-slim"))
+        assertNull(UpdateChecker.editionBuild(""))
+    }
+
+    @Test
+    fun editionIsOfferedOnlyANewerBuildOfItself() {
+        val refs = listOf("refs/tags/test-china-slim-655", "refs/tags/test-china-slim-1002", "refs/tags/test-china-slim-99", "refs/tags/v9")
+        assertEquals("test-china-slim-1002", UpdateChecker.newestEditionTag(refs, "test-china-slim-655"))
+        assertNull(UpdateChecker.newestEditionTag(refs, "test-china-slim-1002"))
+        assertNull(UpdateChecker.newestEditionTag(emptyList(), "test-china-slim-655"))
+        assertEquals("a local build has no tag", "test-china-slim-1002", UpdateChecker.newestEditionTag(refs, ""))
+    }
 }

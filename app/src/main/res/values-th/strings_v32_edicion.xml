@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_send_to">ส่งรายงานไปที่ %1$s</string>
+    <string name="setup_map_edition">เวอร์ชันนี้แสดงแผนที่ RideScreen บนรถ โดยไม่ต้องใช้ทั้ง Android Auto และบริการของ Google</string>
+</resources>

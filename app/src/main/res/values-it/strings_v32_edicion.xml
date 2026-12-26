@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_send_to">Invia la segnalazione a %1$s</string>
+    <string name="setup_map_edition">Questa versione mostra sulla moto la mappa RideScreen. Non richiede né Android Auto né i servizi Google.</string>
+</resources>
