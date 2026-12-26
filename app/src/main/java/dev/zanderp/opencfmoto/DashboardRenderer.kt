@@ -624,7 +624,7 @@ internal object DashboardRenderer {
             fill.shader = null
             fill.color = 0xFFE53935.toInt(); c.drawCircle(348f, h - 54f, 38f, fill)
             fill.color = WHITE; c.drawCircle(348f, h - 54f, 29f, fill)
-            centerText(c, "50", 348f, h - 42f, 32f, 0xFF111111.toInt(), fValue)
+            centerText(c, if (miles) "30" else "50", 348f, h - 42f, 32f, 0xFF111111.toInt(), fValue)
             txt(c, speedUnit, 150f, h - 28f, 20f, p.muted, fLabel)
         }
         live { txt(c, d.speedKmh?.let { Math.round(it).toString() } ?: "—", 20f, h - 28f, 84f, p.fg, fValue) }
@@ -1374,7 +1374,7 @@ internal object DashboardRenderer {
             fill.color = 0xE61B2430.toInt(); c.drawCircle(650f, 340f, 56f, fill)   // the speed, and the limit in the corner
             fill.color = 0xFFE53935.toInt(); c.drawCircle(748f, 356f, 40f, fill)
             fill.color = WHITE; c.drawCircle(748f, 356f, 31f, fill)
-            centerText(c, "50", 748f, 368f, 34f, 0xFF111111.toInt(), fValue)
+            centerText(c, if (miles) "30" else "50", 748f, 368f, 34f, 0xFF111111.toInt(), fValue)
             centerText(c, speedUnit, 650f, 376f, 18f, 0xFFB0B8C0.toInt(), fLabel)
         }
         live { centerText(c, d.speedKmh?.let { Math.round(it).toString() } ?: "—", 650f, 354f, 46f, WHITE, fValue) }
@@ -1454,7 +1454,7 @@ internal object DashboardRenderer {
         mapPath.close()
         fill.color = p.fg
         c.drawPath(mapPath, fill)
-        txt(c, "300 m", cx0 + 52f * k, ay + 8f * k, 24f * k, p.fg, fValue)
+        txt(c, FmtCore.short(300, miles, Locale.getDefault()), cx0 + 52f * k, ay + 8f * k, 24f * k, p.fg, fValue)
         stroke.style = Paint.Style.STROKE
     }
 
