@@ -13,13 +13,14 @@
       } catch (e) {}
     };
     rsStat("view", location.pathname);
-    // Clicks on the two download buttons, by page: "appstore" = the App Store link, "android" = the GitHub releases page.
+    // Clicks on the two download buttons, by page: "appstore" = the App Store link, "android" = the GitHub releases page or
+    // the APK on our server. On /cn/ the links to the normal version (data-normal) do not count: only its two buttons do.
     var go = function (ev) {
       try {
         if (ev.type == "auxclick" && ev.button != 1) return; // middle click opens a tab; right click does not count
         var a = ev.target.closest && ev.target.closest("a[href]"), u = a ? a.href : "";
         if (/^https:\/\/apps\.apple\.com\//.test(u)) rsStat("appstore", location.pathname);
-        else if (/^https:\/\/github\.com\/mgb1982\/ridescreen-aa\/releases\b/.test(u)) rsStat("android", location.pathname);
+        else if (/^https:\/\/(github\.com\/mgb1982\/ridescreen-(aa|china)\/releases|api\.ridescreen\.app\/apk)\b/.test(u) && !a.hasAttribute("data-normal")) rsStat("android", location.pathname);
       } catch (e) {}
     };
     document.addEventListener("click", go, true);
