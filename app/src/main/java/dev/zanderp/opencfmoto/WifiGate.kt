@@ -44,7 +44,7 @@ object WifiGate {
             clearOffState(activity)
             return true
         }
-        ConnectionState.set(Phase.ERROR, activity.getString(R.string.conn_detail_wifi_off))
+        ConnectionState.fail(Cause.WIFI_OFF, activity.getString(R.string.conn_detail_wifi_off))
         // v2.3 · The rider tapped Connect: open Android's Wi‑Fi switch straight away (one tap, then
         // Connect carries on by itself in onResume) instead of a dialog that only points to it.
         if (direct && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !activity.isFinishing && !activity.isDestroyed) {
@@ -66,7 +66,7 @@ object WifiGate {
             return true
         }
         LogBus.log("[WIFI] phone Wi‑Fi is OFF — posting Wi‑Fi settings notification")
-        ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_wifi_off))
+        ConnectionState.fail(Cause.WIFI_OFF, context.getString(R.string.conn_detail_wifi_off))
         if (!notifiedWhileOff) {
             notifiedWhileOff = true
             postNotification(context)

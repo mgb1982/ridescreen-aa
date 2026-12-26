@@ -10,10 +10,10 @@ import android.content.Context
 import android.net.ConnectivityManager
 import dev.zanderp.opencfmoto.AaVideoBridge
 import dev.zanderp.opencfmoto.BikeWifi
+import dev.zanderp.opencfmoto.Cause
 import dev.zanderp.opencfmoto.ConnectionState
 import dev.zanderp.opencfmoto.DashNight
 import dev.zanderp.opencfmoto.NightPrefs
-import dev.zanderp.opencfmoto.Phase
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.view.Surface
@@ -494,8 +494,8 @@ class AaReceiver(
             val waited = dev.zanderp.opencfmoto.HeadUnitServer.waitingForRider
             dev.zanderp.opencfmoto.HeadUnitServer.doneWaiting()
             // MainActivity's 18 s check left this connect alone while the rider was being waited for.
-            if (waited && ConnectionState.phase.busy) ConnectionState.set(
-                Phase.ERROR, context.getString(dev.zanderp.opencfmoto.R.string.conn_detail_aa_not_started),
+            if (waited && ConnectionState.phase.busy) ConnectionState.fail(
+                Cause.AA_NOT_ATTACHED, context.getString(dev.zanderp.opencfmoto.R.string.conn_detail_aa_not_started),
             )
             log(
                 "[AA] head unit server never answered on :$HEADUNIT_SERVER_PORT — in Android Auto " +

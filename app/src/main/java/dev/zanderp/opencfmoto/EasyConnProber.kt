@@ -45,8 +45,6 @@ class EasyConnProber(
         /** How many times to auto re-probe after a link drop before giving up (user taps Connect). */
         /** Cap before Phase.ERROR; watchdog [rearmFromError] resets this so a bike back in range recovers. */
         private const val MAX_RECONNECT_ATTEMPTS = 20
-        /** What the log says when a VPN blocks the bike's Wi‑Fi; MainActivity knows that case by it. */
-        const val VPN_BLOCKING = "VPN kill-switch blocking bike Wi‑Fi"
         private const val MAX_EMPTY_SESSIONS = 3
         private const val MAX_CONTROL_ONLY_SESSIONS = 12
         /** Proactive PXC heartbeat interval on each :10922 channel socket (CAR_CTRL + CAR_DATA). */
@@ -197,7 +195,7 @@ class EasyConnProber(
             // operator's gateway called as if it were the dash, and our ports open there. Its return starts the link
             // ([BikeLink.onWifiReacquired]).
             log("the bike's network is not there — not calling the dash over another one")
-            if (!BikeWifi.isActive) ConnectionState.set(Phase.ERROR, DashScreenHint.text(context, R.string.conn_detail_bike_wifi_not_found))
+            if (!BikeWifi.isActive) ConnectionState.fail(Cause.BIKE_WIFI_GONE, DashScreenHint.text(context, R.string.conn_detail_bike_wifi_not_found))
             return
         }
         RivalClient.portsHeld = false
@@ -218,7 +216,7 @@ class EasyConnProber(
         val myIp = bindIpOverride ?: network?.let { pickBikeInterfaceIp(it) }
         if (myIp == null) {
             log("could not resolve our IPv4 on the bike network; aborting")
-            ConnectionState.set(Phase.ERROR, DashScreenHint.text(context, R.string.conn_detail_bike_wifi_not_found))
+            ConnectionState.fail(Cause.BIKE_WIFI_GONE, DashScreenHint.text(context, R.string.conn_detail_bike_wifi_not_found))
             return
         }
         val bikeIp = gatewayOverride ?: network?.let { resolveGateway(it) }
@@ -228,7 +226,7 @@ class EasyConnProber(
                     (if (network != null) " — if Wi‑Fi is up, open MotoPlay / show the pairing QR on the dash"
                     else ""),
             )
-            ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_easyconn_offline))
+            ConnectionState.fail(Cause.DASH_SILENT, context.getString(R.string.conn_detail_easyconn_offline), "no gateway on the bike Wi-Fi")
             return
         }
         this.myIp = myIp
@@ -252,7 +250,7 @@ class EasyConnProber(
             if (BikeWifi.isVpnBindBlocked(context, bindErr)) {
                 log("!! VPN kill-switch is blocking bike Wi-Fi (EPERM on Network.bindSocket). " +
                     "Disable Always-on VPN → 'Block connections without VPN', allow LAN, or turn the VPN off.")
-                ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_vpn_blocking), VPN_BLOCKING)
+                ConnectionState.fail(Cause.VPN, context.getString(R.string.conn_detail_vpn_blocking))
                 stop()
                 return
             }
@@ -289,7 +287,7 @@ class EasyConnProber(
             log("!! link ports are held by another app (installed official apps: ${holders.joinToString(", ").ifEmpty { "none found" }}). " +
                 "Close it (force-stop) and reconnect — RideScreen AA needs ports ${LISTEN_PORTS.toList()}.")
             RivalClient.portsHeld = true
-            ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_close_rival, who), "close $who, then reconnect")
+            ConnectionState.fail(Cause.PORTS_HELD, context.getString(R.string.conn_detail_close_rival, who), "close $who, then reconnect")
             stop()
             return
         }
@@ -528,12 +526,12 @@ class EasyConnProber(
             val bindErr = BikeWifi.testBikeSocketBind(context)
             if (BikeWifi.isVpnBindBlocked(context, bindErr)) {
                 log("!! VPN kill-switch blocked bike bind after probe failure: ${bindErr?.message}")
-                ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_vpn_blocking), VPN_BLOCKING)
+                ConnectionState.fail(Cause.VPN, context.getString(R.string.conn_detail_vpn_blocking))
             } else if (BikeWifi.isVpnActive(context)) {
                 log("!! probe never reached the bike; an internet VPN is also active " +
                     "(${BikeWifi.vpnNetworksSummary(context)}). If this keeps happening, turn the VPN " +
                     "off or allow LAN — not treating as hard VPN error (bind still works).")
-                ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_easyconn_offline))
+                ConnectionState.fail(Cause.DASH_SILENT, context.getString(R.string.conn_detail_easyconn_offline))
             } else {
                 log(
                     "!! bike link is up (Wi‑Fi or Wi‑Fi Direct) but EasyConn never answered (NSD empty, :$BIKE_PROBE_PORT " +
@@ -541,10 +539,7 @@ class EasyConnProber(
                         "Keep Nav QR open on the dash. If this is Kove/Thinkerride, check " +
                         "[DISC] thinkerride-scan in Share Logs.",
                 )
-                ConnectionState.set(
-                    Phase.ERROR,
-                    context.getString(R.string.conn_detail_easyconn_offline),
-                )
+                ConnectionState.fail(Cause.DASH_SILENT, context.getString(R.string.conn_detail_easyconn_offline))
             }
         }
     }
@@ -653,7 +648,7 @@ class EasyConnProber(
                 if (everConnected) {
                     log("!! ignoring VPN bind blip — bike already linked this session; will retry")
                 } else {
-                    ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_vpn_blocking), VPN_BLOCKING)
+                    ConnectionState.fail(Cause.VPN, context.getString(R.string.conn_detail_vpn_blocking))
                     return
                 }
             } catch (e: Exception) {
@@ -812,7 +807,7 @@ class EasyConnProber(
             mediaSeen = false
             log("[reconnect] dash hung up without asking for the picture ($controlOnlySessions×) — Android Auto is live; the dash is probably not on screen 3")
             if (controlOnlySessions >= MAX_CONTROL_ONLY_SESSIONS) {
-                ConnectionState.set(Phase.ERROR, DashScreenHint.text(context, R.string.conn_detail_dash_no_media))
+                ConnectionState.fail(Cause.DASH_NO_PICTURE, DashScreenHint.text(context, R.string.conn_detail_dash_no_media))
                 return
             }
             ConnectionState.set(Phase.RECONNECTING, context.getString(R.string.conn_detail_dash_no_media_retry), passing = true)
@@ -822,14 +817,12 @@ class EasyConnProber(
         }
         if (emptySessions >= MAX_EMPTY_SESSIONS) {
             log("[reconnect] dash hung up $emptySessions times without getting a single frame — no video source (Android Auto not running?). Stopping the re-probe loop.")
-            ConnectionState.set(
-                Phase.ERROR, context.getString(R.string.conn_detail_aa_no_video), "Android Auto isn't sending video — tap Connect",
-            )
+            ConnectionState.fail(Cause.AA_NO_VIDEO, context.getString(R.string.conn_detail_aa_no_video))
             return
         }
         if (reconnectAttempts >= MAX_RECONNECT_ATTEMPTS) {
             log("[reconnect] gave up after $reconnectAttempts attempts — tap Connect to retry")
-            ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_lost_link), "lost bike link")
+            ConnectionState.fail(Cause.LINK_LOST, context.getString(R.string.conn_detail_lost_link))
             return
         }
         reprobing = true
@@ -873,7 +866,7 @@ class EasyConnProber(
                 }
                 if (ReprobePolicy.gaveUp(running, liveConns.get(), yunmo != null, reconnectAttempts, MAX_RECONNECT_ATTEMPTS)) {
                     log("[reconnect] gave up after $reconnectAttempts attempts — tap Connect to retry")
-                    ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_lost_link), "lost bike link")
+                    ConnectionState.fail(Cause.LINK_LOST, context.getString(R.string.conn_detail_lost_link))
                 }
             } finally {
                 reprobing = false

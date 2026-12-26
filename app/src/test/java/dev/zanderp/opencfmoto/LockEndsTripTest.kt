@@ -38,13 +38,15 @@ class LockEndsTripTest {
 
     @Test
     fun lastExitOnlyReportsKillsWhileInUse() {
-        assertTrue(LastExit.worthReporting(3, 125))    // low memory while projecting
-        assertTrue(LastExit.worthReporting(3, 100))
-        assertFalse(LastExit.worthReporting(3, 400))   // cached in the background: normal
-        assertFalse(LastExit.worthReporting(2, 300))
-        assertTrue(LastExit.worthReporting(5, 400))    // native crash: always
-        assertTrue(LastExit.worthReporting(6, 400))    // ANR: always
-        assertFalse(LastExit.worthReporting(10, 100))  // user requested: never
+        assertTrue(LastExit.worthReporting(3, 125, live = true))     // low memory while projecting
+        assertTrue(LastExit.worthReporting(3, 100, live = false))    // in front, on a menu
+        assertFalse(LastExit.worthReporting(3, 125, live = false))   // the night waiting for the bike
+        assertFalse(LastExit.worthReporting(2, 230, live = false))   // swiped out of the recents list
+        assertFalse(LastExit.worthReporting(3, 400, live = false))   // cached in the background: normal
+        assertFalse(LastExit.worthReporting(2, 300, live = false))
+        assertTrue(LastExit.worthReporting(5, 400, live = false))    // native crash: always
+        assertTrue(LastExit.worthReporting(6, 400, live = false))    // ANR: always
+        assertFalse(LastExit.worthReporting(10, 100, live = true))   // user requested: never
     }
 
     @Test

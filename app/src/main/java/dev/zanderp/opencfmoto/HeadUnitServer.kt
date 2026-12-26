@@ -66,6 +66,7 @@ object HeadUnitServer {
         if (!waitingForRider) {
             waitingForRider = true
             LogBus.log("[HUS] Android Auto's server is not running — telling the rider; still calling")
+            DashReport.onCause(Cause.AA_SERVER_OFF)
         }
         val hint = ctx.getString(R.string.conn_detail_aa_server_off)
         if (ConnectionState.phase.busy && ConnectionState.detail != hint) ConnectionState.set(

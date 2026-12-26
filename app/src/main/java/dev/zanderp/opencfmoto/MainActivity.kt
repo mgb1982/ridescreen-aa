@@ -291,21 +291,19 @@ class MainActivity : AppCompatActivity() {
                 if (HeadUnitServer.waitingForRider) return@later
                 // Still no AA after retries — stop thrashing (bike SoftAP may already be up).
                 log("[AA] Android Auto never attached — stopping silent retry")
-                val detail = if (AaVideoBridge.husWedged) {
-                    getString(R.string.conn_detail_hus_wedged)
-                } else if (AaVideoBridge.aaSessionSeen) {
-                    getString(R.string.conn_detail_aa_dropped)
-                } else {
-                    getString(R.string.conn_detail_aa_not_started)
+                val (cause, text) = when {
+                    AaVideoBridge.husWedged -> Cause.AA_FROZEN to R.string.conn_detail_hus_wedged
+                    AaVideoBridge.aaSessionSeen -> Cause.AA_DROPPED to R.string.conn_detail_aa_dropped
+                    else -> Cause.AA_NOT_ATTACHED to R.string.conn_detail_aa_not_started
                 }
-                ConnectionState.set(Phase.ERROR, detail)
+                ConnectionState.fail(cause, getString(text))
             }
             // Kick off the Wi-Fi join right away, in parallel with AA boot.
             joinWifi(qr, gateOnAaSteady = true)
         } catch (e: Exception) {
             log("Connect failed (app stays open): $e")
             CrashGuard.persistSession(this)
-            ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_connect_failed))
+            ConnectionState.fail(Cause.NOT_STARTED, getString(R.string.conn_detail_connect_failed))
         }
     }
 
@@ -327,7 +325,7 @@ class MainActivity : AppCompatActivity() {
             ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) !=
             PackageManager.PERMISSION_GRANTED
         if (needNearby) {
-            ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_need_nearby))
+            ConnectionState.fail(Cause.NEARBY_PERMISSION, getString(R.string.conn_detail_need_nearby))
             val asked = getSharedPreferences(PREFS_PERMS, MODE_PRIVATE).getBoolean(KEY_BT_SYSTEM_ASKED, false)
             if (NearbyAsk.canAskSystem(asked, ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.BLUETOOTH_CONNECT))) {
                 // The system dialog alone; Connect carries on by itself once it's granted.
@@ -347,7 +345,7 @@ class MainActivity : AppCompatActivity() {
             return false
         }
         // Permission fine, Bluetooth off: one tap on Android's own "turn on Bluetooth?" dialog.
-        ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_need_bt_on))
+        ConnectionState.fail(Cause.BLUETOOTH_OFF, getString(R.string.conn_detail_need_bt_on))
         log("→ Bluetooth is off — asking to turn it on")
         try {
             @Suppress("MissingPermission")
@@ -531,7 +529,7 @@ class MainActivity : AppCompatActivity() {
         }
         localNetAsked = true
         log("→ Android 17: local network access needed to talk to the dash — asking")
-        ConnectionState.set(Phase.ERROR, getString(R.string.conn_local_network))
+        ConnectionState.fail(Cause.LOCAL_NETWORK, getString(R.string.conn_local_network))
         ActivityCompat.requestPermissions(this, arrayOf(PERM_LOCAL_NETWORK), REQ_LOCAL_NET)
         return false
     }
@@ -609,7 +607,7 @@ class MainActivity : AppCompatActivity() {
                 joinWifiP2p(p.first, p.second)
             } else if (!ok) {
                 log("→ Wi‑Fi Direct permission denied — can't reach a Wi‑Fi Direct dash")
-                ConnectionState.set(Phase.ERROR, getString(R.string.conn_p2p_permission))
+                ConnectionState.fail(Cause.NEARBY_PERMISSION, getString(R.string.conn_p2p_permission))
             }
             return
         }
@@ -1291,7 +1289,7 @@ class MainActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 LogBus.log("auto-connect failed (app stays open): $e")
                 CrashGuard.persistSession(activity)
-                ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_auto_connect_failed))
+                ConnectionState.fail(Cause.NOT_STARTED, getString(R.string.conn_detail_auto_connect_failed))
             }
         }, 1200)
     }
@@ -1368,13 +1366,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** AA 17.4 HUS banner — riders see it often; don't flood telemetry. */
-    private fun isHusConnectNoise(detail: String): Boolean {
-        if (detail == getString(R.string.conn_detail_aa_not_started)) return true
-        val d = detail.lowercase()
-        return d.contains("head unit server") || d.contains("start head unit")
-    }
-
     /** Visual test: the active bike's Garage photo as the hero (a faint bike glyph without one). */
     private fun refreshHero() {
         val photo = findViewById<android.widget.ImageView?>(R.id.hero_photo) ?: return
@@ -1426,7 +1417,7 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 // Only warn on a definite "no"; while connected we can't look (and it's clearly running).
-                val aaError = ConnectionState.phase == Phase.ERROR && isHusConnectNoise(ConnectionState.detail)
+                val aaError = ConnectionState.cause?.aaServer == true
                 banner.visibility = if (running == false || aaError) View.VISIBLE else View.GONE
             }
         }, "hus-probe").start()
@@ -2194,12 +2185,6 @@ class MainActivity : AppCompatActivity() {
             (if ((phase == Phase.STREAMING || phase == Phase.MIRRORING) && engineState() == true)
                 " · " + getString(R.string.engine_running) else "")
         bikeView.text = if (detail.isNotBlank()) detail else bikeLabelText()
-        if (phase == Phase.ERROR && detail.isNotBlank() && !isHusConnectNoise(detail)) {
-            try {
-                AnonymousTelemetry.reportError(this, ConnectionState.logDetail.ifBlank { detail }, oncePerDay = true)
-            } catch (_: Exception) {
-            }
-        }
         val color = when (phase) {
             Phase.STREAMING, Phase.MIRRORING -> ContextCompat.getColor(this, R.color.status_live)
             Phase.ERROR -> RideColors.of(this, R.color.status_error)
@@ -2220,7 +2205,7 @@ class MainActivity : AppCompatActivity() {
         // Only a confirmed kill-switch with a live internet VPN — Map↔AA blips can leave a stale
         // "kill-switch" detail without an actual VPN; don't nag in that case.
         if (phase == Phase.ERROR &&
-            ConnectionState.logDetail == EasyConnProber.VPN_BLOCKING &&
+            ConnectionState.cause == Cause.VPN &&
             BikeWifi.isVpnActive(this)
         ) {
             if (!vpnPromptShown) { vpnPromptShown = true; promptVpnKillSwitch() }
@@ -2260,11 +2245,7 @@ class MainActivity : AppCompatActivity() {
         // v2.2: "Android Auto didn't attach / attached then dropped" is almost always its head unit
         // server (stopped, or hung after the last session). Put the shortcut right under the error
         // instead of waiting for the 15 s probe, which can't see the hung case at all.
-        val aaFailed = phase == Phase.ERROR && (
-            ConnectionState.detail == getString(R.string.conn_detail_aa_not_started) ||
-                ConnectionState.detail == getString(R.string.conn_detail_aa_dropped) ||
-                ConnectionState.detail == getString(R.string.conn_detail_hus_wedged) ||
-                isHusConnectNoise(ConnectionState.detail))
+        val aaFailed = ConnectionState.cause?.aaServer == true
         findViewById<View?>(R.id.hus_banner)?.let { banner ->
             if (aaFailed || HeadUnitServer.waitingForRider) {
                 banner.visibility = View.VISIBLE
@@ -2573,7 +2554,7 @@ class MainActivity : AppCompatActivity() {
             qr = qr,
             onContinue = { startPhoneHotspotScan(gateOnAaSteady) },
             onCancel = {
-                ConnectionState.set(Phase.ERROR, getString(R.string.main_phone_hotspot_cancelled))
+                ConnectionState.fail(Cause.HOTSPOT_SETUP, getString(R.string.main_phone_hotspot_cancelled))
             },
         )
     }
@@ -2593,9 +2574,7 @@ class MainActivity : AppCompatActivity() {
                 } catch (e: Exception) {
                     LogBus.log("[HOTSPOT] direct hand-off failed: $e")
                     runOnUiThread {
-                        ConnectionState.set(
-                            Phase.ERROR, getString(R.string.conn_detail_hotspot_handoff), "hotspot hand-off failed",
-                        )
+                        ConnectionState.fail(Cause.HOTSPOT_NO_DASH, getString(R.string.conn_detail_hotspot_handoff), "hotspot hand-off failed")
                     }
                 }
             }, "phone-hotspot-direct").apply { isDaemon = true }.start()
@@ -2652,7 +2631,7 @@ class MainActivity : AppCompatActivity() {
                             "and set the dash SSID/password, then Connect again",
                     )
                     runOnUiThread {
-                        ConnectionState.set(Phase.ERROR, getString(R.string.main_phone_hotspot_no_iface))
+                        ConnectionState.fail(Cause.HOTSPOT_SETUP, getString(R.string.main_phone_hotspot_no_iface))
                         // The scan runs ~45 s; the screen may be gone by now (BadTokenException in 2.3 and, with only
                         // the isFinishing check, still in 2.4.1).
                         showSafely("hotspot dialog") {
@@ -2679,7 +2658,7 @@ class MainActivity : AppCompatActivity() {
                     ?: PhoneHotspotScan.findEasyConnPeer(subnet, LogBus::log)
                 if (peer == null) {
                     runOnUiThread {
-                        ConnectionState.set(Phase.ERROR, getString(R.string.main_phone_hotspot_no_peer))
+                        ConnectionState.fail(Cause.HOTSPOT_NO_DASH, getString(R.string.main_phone_hotspot_no_peer))
                         Toast.makeText(
                             this,
                             getString(R.string.main_phone_hotspot_no_peer),
@@ -2692,7 +2671,7 @@ class MainActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 LogBus.log("[HOTSPOT] failed: $e")
                 runOnUiThread {
-                    ConnectionState.set(Phase.ERROR, getString(R.string.main_phone_hotspot_no_peer), "hotspot scan failed")
+                    ConnectionState.fail(Cause.HOTSPOT_NO_DASH, getString(R.string.main_phone_hotspot_no_peer), "hotspot scan failed")
                 }
             }
         }, "phone-hotspot-scan").apply { isDaemon = true }.start()
@@ -2819,9 +2798,7 @@ class MainActivity : AppCompatActivity() {
                     }
                     if (seen.isEmpty()) LogBus.log("[P2P] no network from the dash in the scan cache (name '${qr.name ?: qr.ssid}', address ${qr.mac})")
                     LogBus.log("P2P join failed: $reason — no SoftAP credentials to fall back to")
-                    ConnectionState.set(
-                        Phase.ERROR, getString(R.string.conn_detail_wifi_direct_failed), "Wi‑Fi Direct failed",
-                    )
+                    ConnectionState.fail(Cause.WIFI_DIRECT, getString(R.string.conn_detail_wifi_direct_failed))
                     return@connect
                 }
                 LogBus.log("P2P join failed: $reason — falling back to AP join")

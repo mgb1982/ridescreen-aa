@@ -469,7 +469,7 @@ class YunmoLink(
             if (!sendAccessUnit(out, toSend, encW, encH, metaW, metaH, port, force = false)) break
         }
         if (running) {
-            ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_lost_link), "Yunmo link dropped")
+            ConnectionState.fail(Cause.LINK_LOST, context.getString(R.string.conn_detail_lost_link), "Yunmo link dropped")
         }
     }
 

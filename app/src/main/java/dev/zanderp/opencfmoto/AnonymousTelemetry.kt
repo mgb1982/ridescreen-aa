@@ -32,14 +32,12 @@ object AnonymousTelemetry {
     private const val MAX_QUEUE = 24
     private const val MAX_PAYLOAD = 40_000
     private const val PING_INTERVAL_MS = 20L * 60L * 60L * 1000L // ~daily-ish, 20h
-    private const val ERROR_COOLDOWN_MS = 30L * 60L * 1000L
     private const val ATTEMPT_FLUSH_DELAY_MS = 20_000L
 
     private val io = Executors.newSingleThreadExecutor { r ->
         Thread(r, "opencfmoto-telemetry").apply { isDaemon = true }
     }
     private val flushRunning = AtomicBoolean(false)
-    @Volatile private var lastErrorEnqueueMs = 0L
 
     /** On in Settings, and the rider has already been told: nothing leaves the phone before the notice. */
     private fun allowed(ctx: Context) = AppSettings.anonymousTelemetry(ctx) && TelemetryNotice.seen(ctx)
@@ -58,13 +56,24 @@ object AnonymousTelemetry {
         }
     }
 
-    /** Queue a non-fatal connection/UI error (rate-limited). No-op when telemetry is off. */
-    fun reportError(ctx: Context, detail: String, oncePerDay: Boolean = false) {
+    /**
+     * Queue why a connection ended or can't start, by its fixed name: one per cause and day, so a hint shown first (Wi-Fi
+     * off) doesn't keep the failure that comes a minute later from being told.
+     */
+    fun reportCause(ctx: Context, cause: Cause) {
+        if (!allowed(ctx) || !firstToday(ctx, cause.title, System.currentTimeMillis())) return
+        io.execute {
+            try {
+                enqueue(ctx, "error", cause.title)
+                flush(ctx)
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    /** Queue how the previous process ended ([LastExit]). No-op when telemetry is off. */
+    fun reportError(ctx: Context, detail: String) {
         if (!allowed(ctx)) return
-        val now = System.currentTimeMillis()
-        if (oncePerDay && !firstToday(ctx, detail, now)) return
-        if (now - lastErrorEnqueueMs < ERROR_COOLDOWN_MS) return
-        lastErrorEnqueueMs = now
         io.execute {
             try {
                 enqueue(ctx, "error", redact(ctx, detail).take(2_000))
@@ -76,8 +85,8 @@ object AnonymousTelemetry {
 
     /**
      * v2.4 · Status hints shown to the rider ("phone Wi‑Fi is off", "allow Nearby devices") were ~half
-     * of all error reports (Cloudflare, 31 Oct 2026). They are guidance, not bugs: one per message per
-     * install per day is enough to see how often riders hit them.
+     * of all error reports (Cloudflare, 31 Oct 2026). One per cause per install per day is enough to see
+     * how often riders hit them.
      */
     private fun firstToday(ctx: Context, detail: String, now: Long): Boolean {
         val p = ctx.getSharedPreferences("telemetry_hints", Context.MODE_PRIVATE)

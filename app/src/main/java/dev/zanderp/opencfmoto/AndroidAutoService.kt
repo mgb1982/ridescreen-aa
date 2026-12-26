@@ -785,7 +785,7 @@ class AndroidAutoService : Service() {
                 AaVideoBridge.pipeline = null
                 try { vp.stop() } catch (_: Exception) {}
                 pipeline = null
-                ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_aa_port_busy))
+                ConnectionState.fail(Cause.AA_PORT_BUSY, getString(R.string.conn_detail_aa_port_busy))
                 stopSelf(lastStartId)
                 return false
             }
@@ -869,9 +869,7 @@ class AndroidAutoService : Service() {
             ConnectionState.set(Phase.STREAMING)
         } else {
             LogBus.log("[AA→MAP] Map attach failed — try Stop then Map")
-            ConnectionState.set(
-                Phase.ERROR, getString(R.string.conn_detail_map_switch_failed), "Map switch failed — Stop, then Map",
-            )
+            ConnectionState.fail(Cause.MAP_SWITCH, getString(R.string.conn_detail_map_switch_failed))
         }
         return ok
     }
@@ -895,7 +893,7 @@ class AndroidAutoService : Service() {
                 // it worse and, as a session was always "starting", the message never came up (15 Dec 2026).
                 LogBus.log("[AA] Android Auto's head unit server is hung — not dialling again until it is restarted")
                 AaVideoBridge.husWedged = true
-                ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_hus_wedged))
+                ConnectionState.fail(Cause.AA_FROZEN, getString(R.string.conn_detail_hus_wedged))
                 return
             }
             LogBus.log("[AA] session dropped — receiver still listening for reconnect")

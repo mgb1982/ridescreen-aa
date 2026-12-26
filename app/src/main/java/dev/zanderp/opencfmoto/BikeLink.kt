@@ -124,7 +124,7 @@ object BikeLink {
             p.start(bikeNetwork, gatewayOverride = p2pGatewayIp, bindIpOverride = p2pBindIp)
         } catch (e: Exception) {
             LogBus.log("prober start failed: $e")
-            say(Phase.ERROR, R.string.conn_detail_connect_failed, "prober start failed")
+            fail(Cause.NOT_STARTED, R.string.conn_detail_connect_failed)
         }
     }
 
@@ -179,7 +179,7 @@ object BikeLink {
             if (connectStartedAt > 0 && sinceStart < 45_000L) {
                 say(Phase.STARTING_AA, R.string.conn_detail_waiting_aa_video, "waiting for Android Auto video")
             } else {
-                say(Phase.ERROR, R.string.conn_detail_aa_no_video, "Android Auto isn't sending video — tap Connect")
+                fail(Cause.AA_NO_VIDEO, R.string.conn_detail_aa_no_video)
             }
             return
         }
@@ -196,11 +196,13 @@ object BikeLink {
             p.start(network, gatewayOverride = gatewayIp, bindIpOverride = bindIp)
         } catch (e: Exception) {
             LogBus.log("prober restart failed: $e")
-            say(Phase.ERROR, R.string.conn_detail_connect_failed, "prober restart failed")
+            fail(Cause.NOT_STARTED, R.string.conn_detail_connect_failed)
         }
     }
 
     /** The status line in the rider's language; the log keeps [english]. */
     private fun say(phase: Phase, text: Int, english: String) =
         ConnectionState.set(phase, appContext?.getString(text) ?: english, english)
+
+    private fun fail(cause: Cause, text: Int) = ConnectionState.fail(cause, appContext?.getString(text) ?: cause.id)
 }

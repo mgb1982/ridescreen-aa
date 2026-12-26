@@ -31,8 +31,9 @@ object LastExit {
                 "importance=${info.importance}, dash ${if (live) "live" else "not live"}, pss=${info.pss / 1024} MB) ${info.description.orEmpty().take(200)}"
             LogBus.log(line)
             if (closedByPhone(info.reason, live)) ClosedByPhone.note(ctx, info.timestamp)
-            if (worthReporting(info.reason, info.importance)) {
-                AnonymousTelemetry.reportError(ctx, "Previous process ended: $reason (${importanceName(info.importance, live)}) · ${info.description.orEmpty().take(300)}")
+            // What Android says about it goes on a second line: on the first, every phone's own words made another error.
+            if (worthReporting(info.reason, info.importance, live)) {
+                AnonymousTelemetry.reportError(ctx, "Previous process ended: $reason (${importanceName(info.importance, live)})\n${info.description.orEmpty().take(300)}")
             }
         } catch (e: Exception) {
             LogBus.log("[EXIT] could not read the last exit reason: ${e.message}")
@@ -42,12 +43,13 @@ object LastExit {
     /**
      * v2.4 · Cloudflare, 31 Oct 2026: 4,889 "LOW MEMORY" reports from 628 installs, mostly the system
      * reclaiming the app while it sat cached in the background — normal, not a bug. Memory / signal
-     * kills only count when the app was in use (foreground, projection service, visible or
-     * perceptible: importance ≤ 230); crashes, ANRs and the rest always do.
+     * kills only count with the dash live or the app in front; crashes, ANRs and the rest always do.
+     * Until 3.1 any app still "perceptible" counted, and on Xiaomi phones that is each swipe out of the
+     * recents list: 255 of them in a week.
      */
-    internal fun worthReporting(reason: Int, importance: Int): Boolean = when (reason) {
+    internal fun worthReporting(reason: Int, importance: Int, live: Boolean): Boolean = when (reason) {
         REASON_CRASH_NATIVE, REASON_ANR, REASON_EXCESSIVE_RESOURCE_USAGE, REASON_INITIALIZATION_FAILURE -> true
-        REASON_LOW_MEMORY, REASON_SIGNALED -> importance in 1..IN_USE_MAX
+        REASON_LOW_MEMORY, REASON_SIGNALED -> live || importance in 1..IN_FRONT
         else -> false
     }
 
@@ -57,9 +59,9 @@ object LastExit {
 
     /** Waiting for the bike also runs a foreground service, all night sometimes: until 3.1 it counted as projecting. */
     internal fun importanceName(i: Int, live: Boolean): String = when {
-        i <= 100 -> "in front"
+        i <= IN_FRONT -> "in front"
         i <= 125 -> if (live) "projecting / foreground service" else "foreground service, dash not live"
-        i <= IN_USE_MAX -> "visible"
+        i <= PERCEPTIBLE -> "visible"
         else -> "background"
     }
 
@@ -70,7 +72,8 @@ object LastExit {
     private const val REASON_ANR = 6
     private const val REASON_INITIALIZATION_FAILURE = 7
     private const val REASON_EXCESSIVE_RESOURCE_USAGE = 9
-    private const val IN_USE_MAX = 230   // IMPORTANCE_PERCEPTIBLE
+    private const val IN_FRONT = 100
+    private const val PERCEPTIBLE = 230
 
     @androidx.annotation.RequiresApi(30)
     private fun reasonName(r: Int): String = when (r) {

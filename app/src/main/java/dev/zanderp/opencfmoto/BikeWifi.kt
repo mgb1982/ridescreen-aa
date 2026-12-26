@@ -382,7 +382,7 @@ object BikeWifi {
         // Tell the two cases apart: picker ignored vs. the bike's Wi‑Fi not around.
         val away = isSsidInRange(ctx, ssid) == false
         if (away) logCb?.invoke("[WIFI] bike Wi‑Fi $ssid not in a fresh scan — bike off / dash not on the phone screen?")
-        if (rejoinAttempts == 0) DashReport.onNotJoined()
+        if (rejoinAttempts == 0) DashReport.onNotJoined(away)
         // Android Auto's own error comes first, and a parked session already says it waits for the bike.
         if (ConnectionState.phase == Phase.ERROR || ConnectionState.phase == Phase.WAITING_FOR_BIKE) return
         val text = if (away) DashScreenHint.text(ctx, R.string.conn_detail_looking) else ctx.getString(R.string.wifi_picker_hint, ssid)

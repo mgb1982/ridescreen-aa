@@ -505,7 +505,7 @@ class VideoPipeline(
             ProjectionHolder.watchEnd(projection, main) {
                 LogBus.log("[MIRROR] Android ended the screen capture")
                 try { BikeLink.prober?.stop() } catch (_: Exception) {}
-                ConnectionState.set(Phase.ERROR, app.getString(R.string.conn_detail_mirror_ended))
+                ConnectionState.fail(Cause.CAPTURE_ENDED, app.getString(R.string.conn_detail_mirror_ended))
             }
 
             val flags = DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR

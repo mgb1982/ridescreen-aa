@@ -44,6 +44,11 @@ object ConnectionState {
 
     @Volatile private var current = ConnectionDetail()
 
+    /** Why [phase] is [Phase.ERROR]; null in any other. */
+    @Volatile
+    var cause: Cause? = null
+        private set
+
     /** A picture has got to the dash since this connection was asked for. */
     @Volatile
     var pictured = false
@@ -84,7 +89,15 @@ object ConnectionState {
     /** [shown] is in the rider's language; [english] is what logs and reports keep, so support can read them. */
     fun set(newPhase: Phase, shown: String, english: String, passing: Boolean = false) = move(newPhase, shown, english, passing)
 
+    /** The connection ended, or can't start, because of [why]. [shown] is in the rider's language; the log keeps [english]. */
+    fun fail(why: Cause, shown: String, english: String = why.id) {
+        cause = why
+        move(Phase.ERROR, shown, english, false)
+        try { DashReport.onCause(why) } catch (_: Exception) {}
+    }
+
     private fun move(newPhase: Phase, newDetail: String?, english: String?, passing: Boolean) {
+        if (newPhase != Phase.ERROR) cause = null
         pictured = picturedAfter(newPhase, pictured)
         phase = newPhase
         current = current.next(newPhase, newDetail, passing, english)

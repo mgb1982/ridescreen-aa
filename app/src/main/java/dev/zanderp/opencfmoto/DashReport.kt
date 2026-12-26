@@ -172,9 +172,15 @@ internal object DashReport {
      * The bike's Wi-Fi was not joined at the first try. The app goes on by itself, so no phase ends the attempt, but whoever
      * closes it now has to count as somebody who tried.
      */
-    fun onNotJoined() {
+    fun onNotJoined(away: Boolean) {
         val ctx = app ?: return
+        onCause(if (!away) Cause.BIKE_WIFI_NOT_JOINED else if (automatic) Cause.BIKE_AWAY else Cause.BIKE_WIFI_NOT_SEEN)
         if (attempting && allowed(ctx)) AnonymousTelemetry.onAttemptEnded(ctx)
+    }
+
+    /** Why a connection ended, or can't start, for the anonymous report. */
+    fun onCause(cause: Cause) {
+        AnonymousTelemetry.reportCause(app ?: return, cause)
     }
 
     /** The dash opened a connection to the phone (or took the picture's settings, on Yunmo dashes). */
