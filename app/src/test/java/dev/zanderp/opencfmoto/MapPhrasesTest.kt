@@ -3,17 +3,57 @@ package dev.zanderp.opencfmoto
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Test
+import java.util.Locale
 
 class MapPhrasesTest {
     private val en = MapPhrases.English
     private val es = MapPhrases.Spanish
     private val ca = MapPhrases.Catalan
+    private val zh = MapPhrases.Chinese
 
     @Test fun languageChoiceFallsBackToEnglish() {
         assertSame(es, MapPhrases.forLanguage("es"))
         assertSame(ca, MapPhrases.forLanguage("CA"))
         assertSame(en, MapPhrases.forLanguage("de"))
         assertSame(en, MapPhrases.forLanguage(null))
+    }
+
+    @Test fun chineseIsTheSimplifiedOneOnly() {
+        for (tag in listOf("zh-CN", "zh-Hans-CN", "zh-SG", "zh", "zh-Hans-HK")) assertSame(tag, zh, MapPhrases.forLocale(Locale.forLanguageTag(tag)))
+        for (tag in listOf("zh-TW", "zh-HK", "zh-Hant-TW", "zh-Hant", "zh-MO")) assertSame(tag, en, MapPhrases.forLocale(Locale.forLanguageTag(tag)))
+        assertSame(es, MapPhrases.forLocale(Locale.forLanguageTag("es-MX")))
+        assertSame(en, MapPhrases.forLocale(Locale.forLanguageTag("th-TH")))
+    }
+
+    @Test fun chineseTurns() {
+        assertEquals("右转进入天府大道", zh.instruction("turn", "right", "天府大道", null))
+        assertEquals("向左后方转弯", zh.instruction("turn", "sharp left", null, null))
+        assertEquals("直行", zh.instruction("turn", "straight", null, null))
+        assertEquals("掉头", zh.instruction("turn", "uturn", null, null))
+        assertEquals("继续沿G318行驶", zh.instruction("new name", null, "G318", null))
+        assertEquals("继续直行", zh.instruction("continue", null, null, null))
+        assertEquals("您已到达目的地", zh.instruction("arrive", null, null, null))
+        assertEquals("在道路尽头左转进入人民路", zh.instruction("end of road", "left", "人民路", null))
+    }
+
+    @Test fun chineseRoundaboutsAndRamps() {
+        assertEquals("进入环岛，从第2个出口驶出", zh.instruction("roundabout", "right", null, 2))
+        assertEquals("进入环岛，从第3个出口驶出，进入滨江路", zh.instruction("rotary", null, "滨江路", 3))
+        assertEquals("进入环岛，直行", zh.instruction("roundabout", null, null, null))
+        assertEquals("从右侧出口驶出，前往成都", zh.instruction("off ramp", "slight right", "成都", null))
+        assertEquals("向左进入匝道", zh.instruction("on ramp", "left", null, null))
+        assertEquals("向左汇入主路", zh.instruction("merge", "slight left", null, null))
+        assertEquals("向左汇入G5", zh.instruction("merge", "slight left", "G5", null))
+        assertEquals("靠右行驶", zh.instruction("fork", "slight right", null, null))
+    }
+
+    @Test fun chineseDistances() {
+        assertEquals("前方300米，左转", zh.inDistance(zh.meters(300), "左转"))
+        assertEquals("1.2公里", zh.kilometers(1.2))
+        assertEquals("2公里", zh.kilometers(2.0))
+        assertEquals("停靠点：观景台", zh.stopReached("观景台"))
+        assertEquals("观景台，距路线800米", zh.stopOffRoute("观景台", "800米"))
+        assertEquals("即将到达途经点", zh.approaching(null))
     }
 
     @Test fun englishKeepsTheOriginalWording() {
@@ -63,7 +103,7 @@ class MapPhrasesTest {
     }
 
     @Test fun everyDirectionHasWordsInEveryLanguage() {
-        for (p in listOf(en, es, ca)) for (d in GpxNav.TurnDir.entries) {
+        for (p in listOf(en, es, ca, zh)) for (d in GpxNav.TurnDir.entries) {
             assert(p.dirPhrase(d).isNotBlank())
             assert(p.joinRouteWord(d).isNotBlank())
             assert(p.joinRouteSpeak(d).isNotBlank())
