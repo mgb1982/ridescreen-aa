@@ -16,7 +16,7 @@ import androidx.core.app.NotificationCompat
  */
 object RideStop {
     private const val CHANNEL = "bike_gone"
-    private const val NOTIF_ID = 4401
+    private const val NOTIF_ID = 4403   // 4401 is the maintenance notice, which this one used to replace at the end of the ride
 
     fun install() {
         BikeWifi.onGiveUp = { ctx -> stopAll(ctx) }
