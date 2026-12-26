@@ -132,7 +132,7 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
         if (!changed && !due) return
         lastJoinDir = dir
         lastOffTrackSpeakMs = now
-        val dist = GpxNav.formatDistance(offTrackM, units)
+        val dist = GpxNav.roundedSpokenDistance(offTrackM, units)   // in words: a voice may read "300 m" letter by letter
         speak("${GpxNav.joinRouteSpeak(dir).replaceFirstChar { it.uppercase() }}, $dist")
     }
 

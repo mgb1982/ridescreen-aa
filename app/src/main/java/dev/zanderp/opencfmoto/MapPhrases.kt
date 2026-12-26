@@ -8,7 +8,7 @@ import java.util.Locale
  * The words of the map's guidance (spoken turns, the join-the-route cues, the status line) in the
  * rider's language. Pure Kotlin on purpose: [GpxNav] builds its texts without a Context, and a turn
  * instruction is grammar ("gira a la derecha por Calle Mayor"), not a fixed string.
- * English is the original wording and the fallback; Spanish and Catalan are complete.
+ * English is the original wording and the fallback; Spanish, Catalan and (Simplified) Chinese are complete.
  */
 abstract class MapPhrases(val language: String) {
     /** Locale the prompts must be spoken in (a Spanish voice reading English is what this fixes). */
@@ -62,11 +62,18 @@ abstract class MapPhrases(val language: String) {
         fun forLanguage(language: String?): MapPhrases = when (language?.lowercase()) {
             "es" -> Spanish
             "ca" -> Catalan
+            "zh" -> Chinese
             else -> English
         }
 
+        /** The app's Chinese is the Simplified one: a phone in Traditional Chinese shows the app in English, and so does the guidance. */
+        fun forLocale(locale: Locale): MapPhrases {
+            val traditional = locale.script == "Hant" || (locale.script.isEmpty() && locale.country in setOf("TW", "HK", "MO"))
+            return if (locale.language == "zh" && traditional) English else forLanguage(locale.language)
+        }
+
         /** Read on every use: the phone's language can change while the app is alive. */
-        fun current(): MapPhrases = forLanguage(Locale.getDefault().language)
+        fun current(): MapPhrases = forLocale(Locale.getDefault())
     }
 
     object English : MapPhrases("en") {
@@ -417,5 +424,130 @@ abstract class MapPhrases(val language: String) {
         override fun stopReached(name: String?) = "Parada: ${name ?: "punt de pas"}"
         override fun stopOffRoute(name: String?, distance: String) = "${name ?: "Parada"}, a $distance de la ruta"
         override val route = "Ruta"
+    }
+
+    /** Simplified Chinese, in the words of the navigation apps used there. No spaces between the words, full-width comma. */
+    object Chinese : MapPhrases("zh") {
+        private fun turn(m: String?): String = when (m) {
+            "sharp left" -> "向左后方转弯"
+            "sharp right" -> "向右后方转弯"
+            "slight left" -> "向左前方行驶"
+            "slight right" -> "向右前方行驶"
+            "left" -> "左转"
+            "right" -> "右转"
+            "uturn" -> "掉头"
+            else -> "直行"
+        }
+
+        override fun instruction(type: String, modifier: String?, road: String?, exit: Int?): String {
+            val m = modifier?.lowercase()
+            val s = side(m)
+            val into = if (road != null) "进入$road" else ""
+            val toward = if (road != null) "，前往$road" else ""
+            return when (type.lowercase()) {
+                "roundabout", "rotary", "roundabout turn" ->
+                    if (exit != null) "进入环岛，从第${exit}个出口驶出" + (if (road != null) "，进入$road" else "")
+                    else "进入环岛，" + turn(m) + into
+                "merge" -> when (s) {
+                    Side.LEFT -> "向左汇入"
+                    Side.RIGHT -> "向右汇入"
+                    null -> "汇入"
+                } + (road ?: "主路")
+                "fork" -> when (s) {
+                    Side.LEFT -> "靠左行驶"
+                    Side.RIGHT -> "靠右行驶"
+                    null -> "直行"
+                } + (if (road != null) "，进入$road" else "")
+                "on ramp" -> when (s) {
+                    Side.LEFT -> "向左进入匝道"
+                    Side.RIGHT -> "向右进入匝道"
+                    null -> "进入匝道"
+                } + toward
+                "off ramp" -> when (s) {
+                    Side.LEFT -> "从左侧出口驶出"
+                    Side.RIGHT -> "从右侧出口驶出"
+                    null -> "从出口驶出"
+                } + toward
+                "end of road" -> "在道路尽头" + when (s) {
+                    Side.LEFT -> "左转"
+                    Side.RIGHT -> "右转"
+                    null -> "直行"
+                } + into
+                "new name", "continue" -> if (road != null) "继续沿${road}行驶" else "继续直行"
+                "arrive" -> "您已到达目的地"
+                else -> turn(m) + into
+            }
+        }
+
+        override fun bendWord(dir: GpxNav.TurnDir) = when (dir) {
+            GpxNav.TurnDir.LEFT -> "左转"
+            GpxNav.TurnDir.RIGHT -> "右转"
+            GpxNav.TurnDir.SHARP_LEFT -> "左急弯"
+            GpxNav.TurnDir.SHARP_RIGHT -> "右急弯"
+            else -> "直行"
+        }
+
+        override fun bendLabel(dir: GpxNav.TurnDir) = when (dir) {
+            GpxNav.TurnDir.LEFT -> "← 左转"
+            GpxNav.TurnDir.RIGHT -> "右转 →"
+            GpxNav.TurnDir.SHARP_LEFT -> "←← 急弯"
+            GpxNav.TurnDir.SHARP_RIGHT -> "急弯 →→"
+            else -> "↑"
+        }
+
+        override fun dirPhrase(dir: GpxNav.TurnDir) = when (dir) {
+            GpxNav.TurnDir.LEFT -> "左转"
+            GpxNav.TurnDir.RIGHT -> "右转"
+            GpxNav.TurnDir.SHARP_LEFT -> "向左后方转弯"
+            GpxNav.TurnDir.SHARP_RIGHT -> "向右后方转弯"
+            GpxNav.TurnDir.SLIGHT_LEFT -> "靠左行驶"
+            GpxNav.TurnDir.SLIGHT_RIGHT -> "靠右行驶"
+            GpxNav.TurnDir.UTURN -> "掉头"
+            GpxNav.TurnDir.ROUNDABOUT -> "进入环岛"
+            GpxNav.TurnDir.MERGE_LEFT -> "向左汇入"
+            GpxNav.TurnDir.MERGE_RIGHT -> "向右汇入"
+            GpxNav.TurnDir.FORK_LEFT -> "在岔路口靠左行驶"
+            GpxNav.TurnDir.FORK_RIGHT -> "在岔路口靠右行驶"
+            GpxNav.TurnDir.ARRIVE -> "您已到达目的地"
+            GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> "直行"
+        }
+
+        override fun joinRouteWord(dir: GpxNav.TurnDir) = when (dir) {
+            GpxNav.TurnDir.LEFT -> "左转"
+            GpxNav.TurnDir.RIGHT -> "右转"
+            GpxNav.TurnDir.SHARP_LEFT -> "左后方"
+            GpxNav.TurnDir.SHARP_RIGHT -> "右后方"
+            GpxNav.TurnDir.SLIGHT_LEFT -> "左前方"
+            GpxNav.TurnDir.SLIGHT_RIGHT -> "右前方"
+            GpxNav.TurnDir.UTURN -> "掉头"
+            GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> "直行"
+            else -> "前往路线"
+        }
+
+        override fun joinRouteSpeak(dir: GpxNav.TurnDir) = when (dir) {
+            GpxNav.TurnDir.LEFT -> "左转返回路线"
+            GpxNav.TurnDir.RIGHT -> "右转返回路线"
+            GpxNav.TurnDir.SHARP_LEFT -> "向左后方转弯返回路线"
+            GpxNav.TurnDir.SHARP_RIGHT -> "向右后方转弯返回路线"
+            GpxNav.TurnDir.SLIGHT_LEFT -> "向左前方行驶返回路线"
+            GpxNav.TurnDir.SLIGHT_RIGHT -> "向右前方行驶返回路线"
+            GpxNav.TurnDir.UTURN -> "掉头返回路线"
+            GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> "直行返回路线"
+            else -> "请返回路线"
+        }
+
+        override fun inDistance(distance: String, phrase: String) = "前方$distance，$phrase"
+        override fun approaching(name: String?) = "即将到达${name ?: "途经点"}"
+        override fun meters(n: Int) = "${n}米"
+        override fun kilometers(km: Double) = "${decimal(km).removeSuffix(".0")}公里"
+        override fun feet(n: Int) = "${n}英尺"
+        override fun miles(mi: Double) = "${decimal(mi).removeSuffix(".0")}英里"
+        override val off = "偏航"
+        override val avg = "平均"
+        override val waypointShort = "途经点"
+        override val nextStop = "下一站"
+        override fun stopReached(name: String?) = "停靠点：${name ?: "途经点"}"
+        override fun stopOffRoute(name: String?, distance: String) = "${name ?: "停靠点"}，距路线$distance"
+        override val route = "路线"
     }
 }
