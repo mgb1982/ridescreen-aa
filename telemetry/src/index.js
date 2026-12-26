@@ -8,7 +8,7 @@
 //   POST /v1/apple       App Store Server Notifications v2 (iOS purchases/refunds → one Telegram line)
 //   POST /v1/web         anonymous website counters: page views, dash-pack downloads (src/web.js; always 204)
 //   POST /v2/grp...      group rides (src/grp/, docs/GROUP-RIDES.md)
-//   GET  /apk/<tag>.apk  the installer of the edition for China (src/apk.js)
+//   GET  /apk/RideScreen-china.apk  the installer of the edition for China (src/apk.js)
 //   GET  /               health check
 //   cron                 weekly summary to Telegram + 180-day retention cleanup
 //
