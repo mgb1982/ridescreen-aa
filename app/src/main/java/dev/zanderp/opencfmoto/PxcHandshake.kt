@@ -72,7 +72,8 @@ class PxcHandshake(
      * STARTS on CAR_CTRL before the dash asks the time (0x10450), be it a heartbeat or CHECK_SN_RESULT, sends
      * the hour to 00 whatever we answer (0 of 28 connections right; 4 of 4 with none). So not even one there.
      */
-    private fun vogeDash(): Boolean = isVoge(lastClientInfo?.optString("channel"))
+    private fun vogeDash(): Boolean =
+        lastClientInfo?.optString("channel").let { isVoge(it) || officialClockLab(it, ClockLab.query) }
 
     /** True when the phone must not start a 0x70000000 on either channel, only answer the dash's ([vogeDash]). */
     fun noPhoneHeartbeat(): Boolean = vogeDash()
@@ -269,7 +270,7 @@ class PxcHandshake(
 
     /** This dash gets the official app's session messages: the Zontes family and the portrait Voge ([vogeDash]). */
     private fun officialSession(channel: String?): Boolean =
-        clockFixDash(channel, ClockLab.phoneHotspotDash) || isVoge(channel)
+        clockFixDash(channel, ClockLab.phoneHotspotDash) || isVoge(channel) || officialClockLab(channel, ClockLab.query)
 
     private fun logClockLabBanner() {
         if (clockLabBannerLogged) return
@@ -308,7 +309,7 @@ class PxcHandshake(
         if (ClockLab.query == ClockQueryMode.OFFICIAL) {
             log("[CLOCK-LAB] like the official app: " +
                 if (officialClockLab(channel, ClockLab.query)) "on for channel $channel (time JSON + APPSTATUS + CHECK_SN_RESULT on CAR_DATA)"
-                else "not for channel ${channel.ifEmpty { "-" }} (only $VOGE_PORTRAIT_CHANNEL), answering as usual")
+                else "not for channel ${channel.ifEmpty { "-" }} (only $QJ_CHANNEL and $VOGE_PORTRAIT_CHANNEL), answering as usual")
         }
         if (autoZontes) log("[CLOCK-LAB] channel $channel${if (channel == ZONTES_125M_CHANNEL) " (125M, phone hotspot)" else ""}: default empty 0x10451 → OEM Zontes JSON")
         val reply = when (mode) {
@@ -602,6 +603,14 @@ class PxcHandshake(
         const val VOGE_PORTRAIT_CHANNEL = "37504"
         fun isVoge(channel: String?): Boolean = channel?.trim() == VOGE_PORTRAIT_CHANNEL
 
+        /**
+         * QJ 125 dash. Its clock sometimes shows 00:00 once the app is closed (two riders, Dec 2026). It asks the time in some
+         * connections only, 2 of the 9 we have logs of, and 12 and 109 ms before that our CHECK_SN_RESULT had left on CAR_CTRL,
+         * which on the Voge is enough to lose the hour; no heartbeat had. So the Clock lab lets it try the Voge's session.
+         * Not tried on the bike. Unlike the Voge it sends no heartbeat of its own: if it hangs up, that is why.
+         */
+        const val QJ_CHANNEL = "37501"
+
         /** How long the first heartbeat waits for the time question. The slowest dash asked after 3.7 s; the 800NK hangs up after ~7 s of silence. */
         const val FIRST_BEAT_CAP_MS = 5_000L
 
@@ -609,9 +618,9 @@ class PxcHandshake(
         fun holdsFirstBeat(channel: String?, timeAsked: Boolean, sinceCtrlMs: Long): Boolean =
             channel?.trim() == ZONTES_CHANNEL && !timeAsked && sinceCtrlMs in 0 until FIRST_BEAT_CAP_MS
 
-        /** Pure: the Clock lab's [ClockQueryMode.OFFICIAL] is on and this is the dash it is for. */
+        /** Pure: the Clock lab's [ClockQueryMode.OFFICIAL] is on and this is a dash it is for. */
         fun officialClockLab(channel: String?, query: ClockQueryMode): Boolean =
-            query == ClockQueryMode.OFFICIAL && isVoge(channel)
+            query == ClockQueryMode.OFFICIAL && (isVoge(channel) || channel?.trim() == QJ_CHANNEL)
 
         /**
          * Pure: how to answer QUERY_TIME. The default (EMPTY), and OFFICIAL on a dash it is not for, send
@@ -759,7 +768,7 @@ class PxcHandshake(
         PxcFrame(PxcFrame.CMD_CHECK_SN_RESULT, body).write(out)
     }
 
-    /** CHECK_SN_RESULT for the portrait Voge: on CAR_DATA or not at all, never on CAR_CTRL ([vogeDash]). */
+    /** CHECK_SN_RESULT for a [vogeDash]: on CAR_DATA or not at all, never on CAR_CTRL. */
     private fun sendVogeSnResult(tag: String, body: ByteArray, sn: String) {
         Thread({
             try {
@@ -767,13 +776,13 @@ class PxcHandshake(
                 while (carDataSocket?.isClosed != false && waited < 5000) { Thread.sleep(50); waited += 50 }
                 val data = carDataSocket?.takeIf { !it.isClosed }
                 if (data == null) {
-                    log("[$tag] Voge: no CAR_DATA after $waited ms, CHECK_SN_RESULT not sent (never on CAR_CTRL)")
+                    log("[$tag] no CAR_DATA after $waited ms, CHECK_SN_RESULT not sent (never on CAR_CTRL)")
                 } else {
                     PxcFrame(PxcFrame.CMD_CHECK_SN_RESULT, body).write(data.getOutputStream())
                     log("[$tag] → CHECK_SN_RESULT via CAR_DATA ${sockId(data)} after $waited ms isOk=true sn=$sn")
                 }
             } catch (e: Exception) {
-                log("[$tag] Voge: CHECK_SN_RESULT on CAR_DATA failed: ${e.javaClass.simpleName}: ${e.message}")
+                log("[$tag] CHECK_SN_RESULT on CAR_DATA failed: ${e.javaClass.simpleName}: ${e.message}")
             }
         }, "pxc-voge-sn").apply { isDaemon = true }.start()
     }

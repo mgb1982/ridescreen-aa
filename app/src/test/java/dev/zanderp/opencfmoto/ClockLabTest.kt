@@ -73,7 +73,7 @@ class ClockLabTest {
     }
 
     @Test
-    fun likeTheOfficialAppOnlyActsOnThePortraitVoge() {
+    fun likeTheOfficialAppOnlyActsOnTheVogeAndTheQj() {
         val lab = ClockQueryMode.OFFICIAL
         assertEquals(lab, ClockQueryMode.byId("official"))
         assertEquals(true, PxcHandshake.officialClockLab(" 37504 ", lab))
@@ -84,8 +84,13 @@ class ClockLabTest {
         assertEquals(true, PxcHandshake.isVoge(" 37504 "))
         assertEquals(false, PxcHandshake.isVoge("37501"))
         assertEquals(false, PxcHandshake.isVoge(null))
+        // The QJ keeps its empty answer unless its rider turns the option on.
+        assertEquals(true, PxcHandshake.officialClockLab(" 37501 ", lab))
+        assertEquals(lab, PxcHandshake.queryModeFor("37501", lab, phoneHotspotDash = false))
+        assertEquals(false, PxcHandshake.officialClockLab("37501", ClockQueryMode.EMPTY))
+        assertEquals(ClockQueryMode.EMPTY, PxcHandshake.queryModeFor("37501", ClockQueryMode.EMPTY, false))
         // On other dashes the option is the default answer.
-        for (ch in listOf("37501", "21333", "", null)) {
+        for (ch in listOf("37502", "21333", "", null)) {
             assertEquals(false, PxcHandshake.officialClockLab(ch, lab))
             assertEquals(ClockQueryMode.EMPTY, PxcHandshake.queryModeFor(ch, lab, false))
         }
