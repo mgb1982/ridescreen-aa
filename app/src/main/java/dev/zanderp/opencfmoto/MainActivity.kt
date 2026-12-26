@@ -285,6 +285,9 @@ class MainActivity : AppCompatActivity() {
                     p == Phase.STREAMING || p == Phase.MIRRORING
                 ) return@postDelayed
                 if (AaVideoBridge.aaSessionLive || AaVideoBridge.aaDecoding) return@postDelayed
+                // The rider has been told to start Android Auto's server and it is still being called: not an error yet
+                // ([AaReceiver] ends the wait).
+                if (HeadUnitServer.waitingForRider) return@postDelayed
                 // Still no AA after retries — stop thrashing (bike SoftAP may already be up).
                 log("[AA] Android Auto never attached — stopping silent retry")
                 val detail = if (AaVideoBridge.husWedged) {
@@ -2225,11 +2228,11 @@ class MainActivity : AppCompatActivity() {
                 ConnectionState.detail == getString(R.string.conn_detail_hus_wedged) ||
                 isHusConnectNoise(ConnectionState.detail))
         findViewById<View?>(R.id.hus_banner)?.let { banner ->
-            if (aaFailed) {
+            if (aaFailed || HeadUnitServer.waitingForRider) {
                 banner.visibility = View.VISIBLE
                 findViewById<View>(R.id.hus_open).setOnClickListener { HeadUnitServer.openSettings(this) }
                 findViewById<View>(R.id.hus_how).setOnClickListener { HeadUnitServer.showHowTo(this) }
-            } else if (sessionAlive(phase)) banner.visibility = View.GONE
+            } else if (sessionAlive(phase) || (phase.busy && HeadUnitServer.lastKnown == true)) banner.visibility = View.GONE
         }
     }
 

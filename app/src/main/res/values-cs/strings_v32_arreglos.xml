@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_server_off">Server Android Auto neběží. Spusť ho tlačítkem níže a aplikace se připojí sama</string>
+</resources>

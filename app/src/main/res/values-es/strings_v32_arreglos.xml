@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_server_off">El servidor de Android Auto está parado. Arráncalo con el botón de abajo y se conectará solo</string>
+</resources>

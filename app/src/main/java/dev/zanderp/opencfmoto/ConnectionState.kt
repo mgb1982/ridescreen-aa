@@ -64,6 +64,13 @@ object ConnectionState {
         }
     }
 
+    /** A [passing] hint that no longer applies goes, with the phase as it is. */
+    fun dropHint() {
+        if (!current.passing || phase == Phase.ERROR) return
+        current = ConnectionDetail()
+        refresh()
+    }
+
     /** Re-notify the observer without a transition (e.g. the clock-resync hint changed). */
     fun refresh() {
         try {

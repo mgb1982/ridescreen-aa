@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_server_off">Der Headunit-Server von Android Auto läuft nicht. Starte ihn über die Schaltfläche unten, dann verbindet sich die App von selbst</string>
+</resources>

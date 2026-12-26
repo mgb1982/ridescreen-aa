@@ -45,6 +45,12 @@ object AaSelfMode {
         val app = context.applicationContext
         val gen = triggerGeneration.incrementAndGet()
         logGearheadVersion(app, log)
+        // 17.4 and later swallow all of this, and [AaReceiver] is already calling their server: a poke now could only
+        // close the session that call has just opened.
+        if (dev.zanderp.opencfmoto.HeadUnitServer.isOnlyWay(app)) {
+            log("[AA] self-mode skip — this Android Auto only answers on its head unit server")
+            return
+        }
 
         val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val networkToUse: Parcelable? = (cm.activeNetwork as? Parcelable) ?: createFakeNetwork(0)

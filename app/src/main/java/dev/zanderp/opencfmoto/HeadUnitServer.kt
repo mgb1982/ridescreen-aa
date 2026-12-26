@@ -54,6 +54,45 @@ object HeadUnitServer {
     }
 
     /**
+     * This connect is waiting for the rider to start the server: the calls so far were turned down. The app goes on
+     * calling ([AaReceiver]) and connects by itself once it is started, so this is a hint and not an error.
+     */
+    @Volatile var waitingForRider = false
+        private set
+
+    /** Called after every call turned down: the bike's side goes on meanwhile, and its messages take this one's place. */
+    fun waitForRider(ctx: android.content.Context) {
+        report(false)
+        if (!waitingForRider) {
+            waitingForRider = true
+            LogBus.log("[HUS] Android Auto's server is not running — telling the rider; still calling")
+        }
+        val hint = ctx.getString(R.string.conn_detail_aa_server_off)
+        if (ConnectionState.phase.busy && ConnectionState.detail != hint) ConnectionState.set(ConnectionState.phase, hint, passing = true)
+    }
+
+    /** It answered, or this connect is over. */
+    fun doneWaiting() {
+        if (!waitingForRider) return
+        waitingForRider = false
+        ConnectionState.dropHint()
+    }
+
+    /**
+     * Android Auto 17.4 and later can only be reached through this server: it ignores every other way of waking it,
+     * so there is nothing to wait for before calling, and a call turned down means that the rider has to start it.
+     */
+    fun isOnlyWay(ctx: android.content.Context): Boolean = isOnlyWay(
+        try { ctx.packageManager.getPackageInfo(GEARHEAD, 0).versionName } catch (_: Exception) { null },
+    )
+
+    internal fun isOnlyWay(versionName: String?): Boolean {
+        val (major, minor) = Regex("""^(\d+)\.(\d+)""").find(versionName.orEmpty())?.destructured ?: return false
+        val n = major.toIntOrNull() ?: return false
+        return n > 17 || (n == 17 && (minor.toIntOrNull() ?: 0) >= 4)
+    }
+
+    /**
      * true when a LISTEN socket on :5277 shows in /proc/net/tcp{,6}. Never a "no": Android 10+ hides
      * the table or only lists our own sockets, so absence proves nothing.
      */

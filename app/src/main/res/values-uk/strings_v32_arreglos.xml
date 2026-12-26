@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_server_off">Сервер Android Auto зупинено. Запустіть його кнопкою нижче, і застосунок під’єднається сам</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_detail_aa_server_off">Az Android Auto szervere nem fut. Indítsd el az alábbi gombbal, és az alkalmazás magától csatlakozik</string>
+</resources>

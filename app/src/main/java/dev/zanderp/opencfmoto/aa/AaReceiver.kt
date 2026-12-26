@@ -10,8 +10,10 @@ import android.content.Context
 import android.net.ConnectivityManager
 import dev.zanderp.opencfmoto.AaVideoBridge
 import dev.zanderp.opencfmoto.BikeWifi
+import dev.zanderp.opencfmoto.ConnectionState
 import dev.zanderp.opencfmoto.DashNight
 import dev.zanderp.opencfmoto.NightPrefs
+import dev.zanderp.opencfmoto.Phase
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.view.Surface
@@ -82,8 +84,14 @@ class AaReceiver(
 
         /** Let the three AaSelfMode pokes (~3.6 s of escalation) play out before dialling out. */
         private const val FIRST_DIAL_DELAY_MS = 4_000L
+        /** Android Auto 17.4 and later ignore the pokes ([HeadUnitServer.isOnlyWay]): up to 3.7 s sooner on the dash. */
+        private const val FIRST_DIAL_SERVER_ONLY_MS = 200L
         private const val DIAL_INTERVAL_MS = 2_000L
         private const val DIAL_ATTEMPTS = 20
+        /** Turned down for this long: the server is not running, and only the rider can start it. */
+        private const val TELL_RIDER_AFTER_MS = 4_000L
+        /** How long the calls go on while the rider is on the way to starting it. */
+        const val WAIT_FOR_RIDER_MS = 3 * 60_000L
         private const val DIAL_TIMEOUT_MS = 800
         /** Two dials without an answer (some 14 s) and the server is taken for hung. */
         private const val MAX_MUTED_DIALS = 2
@@ -242,6 +250,7 @@ class AaReceiver(
         serverSocket = null
         acceptThread?.interrupt(); acceptThread = null
         dialThread?.interrupt(); dialThread = null
+        dev.zanderp.opencfmoto.HeadUnitServer.doneWaiting()
         releaseSession()
         AaLog.sink = null
         log("[AA] receiver stopped")
@@ -439,9 +448,13 @@ class AaReceiver(
      * (tap Version 10x, then the overflow menu).
      */
     private fun dialHeadunitServerLoop(reportMiss: Boolean = true) {
-        Thread.sleep(FIRST_DIAL_DELAY_MS)
+        val onlyWay = dev.zanderp.opencfmoto.HeadUnitServer.isOnlyWay(context)
+        val startedAt = android.os.SystemClock.elapsedRealtime()
+        // A drop is not a fresh start: Android Auto may be closing, so that one keeps its few seconds.
+        Thread.sleep(if (onlyWay && reportMiss) FIRST_DIAL_SERVER_ONLY_MS else FIRST_DIAL_DELAY_MS)
+        val attempts = if (onlyWay && reportMiss) (WAIT_FOR_RIDER_MS / DIAL_INTERVAL_MS).toInt() else DIAL_ATTEMPTS
         var attempt = 0
-        while (running && attempt < DIAL_ATTEMPTS) {
+        while (running && attempt < attempts) {
             attempt++
             if (transport != null || sessionStarting) return
             // The last receiver's handshake is still being finished: one caller at a time.
@@ -453,9 +466,12 @@ class AaReceiver(
                 if (attempt == 1 || attempt % 5 == 0) {
                     log(
                         "[AA] head unit server :$HEADUNIT_SERVER_PORT no answer " +
-                            "(try $attempt/$DIAL_ATTEMPTS) — ${e.javaClass.simpleName}: ${e.message}",
+                            "(try $attempt/$attempts) — ${e.javaClass.simpleName}: ${e.message}",
                     )
                 }
+                if (onlyWay && reportMiss && running &&
+                    android.os.SystemClock.elapsedRealtime() - startedAt >= TELL_RIDER_AFTER_MS
+                ) dev.zanderp.opencfmoto.HeadUnitServer.waitForRider(context)
                 null
             }
             if (sock != null) {
@@ -464,6 +480,7 @@ class AaReceiver(
                     return
                 }
                 dev.zanderp.opencfmoto.HeadUnitServer.report(true)
+                dev.zanderp.opencfmoto.HeadUnitServer.doneWaiting()
                 log("[AA] >>> dialled OUT to Android Auto head unit server :$HEADUNIT_SERVER_PORT (AA 17.4 path)")
                 thread(name = "aa-session", isDaemon = true) { handleConnection(sock) }
                 return
@@ -474,6 +491,12 @@ class AaReceiver(
         // may simply be closed because the rider left, and that would show a false "start the server" hint.
         if (running && transport == null) {
             if (reportMiss) dev.zanderp.opencfmoto.HeadUnitServer.report(false)
+            val waited = dev.zanderp.opencfmoto.HeadUnitServer.waitingForRider
+            dev.zanderp.opencfmoto.HeadUnitServer.doneWaiting()
+            // MainActivity's 18 s check left this connect alone while the rider was being waited for.
+            if (waited && ConnectionState.phase.busy) ConnectionState.set(
+                Phase.ERROR, context.getString(dev.zanderp.opencfmoto.R.string.conn_detail_aa_not_started),
+            )
             log(
                 "[AA] head unit server never answered on :$HEADUNIT_SERVER_PORT — in Android Auto " +
                     "tap Version 10x, then overflow menu → Start head unit server",
