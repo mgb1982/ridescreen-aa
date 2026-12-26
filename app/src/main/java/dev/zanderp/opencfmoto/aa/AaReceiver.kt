@@ -450,6 +450,8 @@ class AaReceiver(
     private fun dialHeadunitServerLoop(reportMiss: Boolean = true) {
         val onlyWay = dev.zanderp.opencfmoto.HeadUnitServer.isOnlyWay(context)
         val startedAt = android.os.SystemClock.elapsedRealtime()
+        // A Stop in the same instant as a call turned down could leave the last connect's wait on.
+        if (reportMiss) dev.zanderp.opencfmoto.HeadUnitServer.doneWaiting()
         // A drop is not a fresh start: Android Auto may be closing, so that one keeps its few seconds.
         Thread.sleep(if (onlyWay && reportMiss) FIRST_DIAL_SERVER_ONLY_MS else FIRST_DIAL_DELAY_MS)
         val attempts = if (onlyWay && reportMiss) (WAIT_FOR_RIDER_MS / DIAL_INTERVAL_MS).toInt() else DIAL_ATTEMPTS
