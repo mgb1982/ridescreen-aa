@@ -86,6 +86,8 @@ object ClockLab {
 
     /** Last QUERY_TIME delay after CAR_CTRL (ms, -1 unknown) and resyncs this dash boot, for the log. */
     @Volatile var lastQueryTimeAfterMs: Long = -1L
+    /** A heartbeat of ours had left before that question (log only). */
+    @Volatile var lastBeatFirst: Boolean = false
     @Volatile var resyncsThisBoot: Int = 0
 
     /** Estimated phone-clock time (epoch ms) when the dash booted (0 unknown) and connections this dash boot (log only). */
@@ -104,7 +106,7 @@ object ClockLab {
         // Dash uptime *now* (the button is pressed long after the CLIENT_INFO that gave the boot time).
         val up = if (lastDashBootEpochMs > 0L && nowMs >= lastDashBootEpochMs) "~${(nowMs - lastDashBootEpochMs) / 1000L} s" else "?"
         return "[RESYNC] rider fixed clock by hand ($source) — last QUERY_TIME after ${lastQueryTimeAfterMs}ms, " +
-            "threshold ${smartThresholdMs}ms, resyncs this boot $resyncsThisBoot, " +
+            "our heartbeat before it: ${if (lastBeatFirst) "yes" else "no"}, resyncs this boot $resyncsThisBoot, " +
             "dash up $up, connection $connsThisBoot of this boot"
     }
 

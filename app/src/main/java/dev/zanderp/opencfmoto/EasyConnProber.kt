@@ -49,6 +49,8 @@ class EasyConnProber(
         private const val MAX_CONTROL_ONLY_SESSIONS = 12
         /** Proactive PXC heartbeat interval on each :10922 channel socket (CAR_CTRL + CAR_DATA). */
         private const val PXC_HEARTBEAT_INTERVAL_MS = 2000L
+        /** How often the first one looks again whether it may leave ([PxcHandshake.holdFirstBeat]). */
+        private const val FIRST_BEAT_STEP_MS = 100L
 
         // Ghost-touch filtering for the 800NK digitizer — one finger can appear as two contacts
         // during a press or drag. Without filtering, AA reads the extras as stray taps / pinch.
@@ -1326,6 +1328,7 @@ class EasyConnProber(
      *
      * Except on the portrait Voge ([PxcHandshake.noPhoneHeartbeat]): it heartbeats CAR_CTRL itself every
      * second (Wi-Fi capture, 11 Dec 2026) and loses its hour if we start any there, so we only answer.
+     * And on the 125X the first one waits until the dash has asked the time ([PxcHandshake.holdFirstBeat]).
      */
     private fun startCtrlHeartbeat(sock: Socket, label: String) {
         val t = thread(name = "ec-pxc-hb-$label", isDaemon = true) {
@@ -1336,7 +1339,10 @@ class EasyConnProber(
             var beats = 0
             var quiet = false
             while (running && !sock.isClosed) {
-                try { Thread.sleep(PXC_HEARTBEAT_INTERVAL_MS) } catch (_: InterruptedException) { break }
+                try {
+                    Thread.sleep(PXC_HEARTBEAT_INTERVAL_MS)
+                    while (running && !sock.isClosed && handshake.holdFirstBeat()) Thread.sleep(FIRST_BEAT_STEP_MS)
+                } catch (_: InterruptedException) { break }
                 if (!running || sock.isClosed) break
                 if (handshake.noPhoneHeartbeat()) {
                     if (!quiet) {
@@ -1346,6 +1352,7 @@ class EasyConnProber(
                     continue
                 }
                 try {
+                    handshake.onOwnBeat()
                     PxcFrame(PxcFrame.CMD_HEARTBEAT, ByteArray(0)).write(out)
                     beats++
                     if (beats <= 3 || beats % 15 == 0) {

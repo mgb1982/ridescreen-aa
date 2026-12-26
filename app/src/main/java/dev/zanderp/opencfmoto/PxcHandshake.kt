@@ -44,6 +44,9 @@ class PxcHandshake(
     @Volatile private var checkSnThisSession = false
     /** When the bike picked CAR_CTRL in this session — the reference for how late QUERY_TIME comes. */
     @Volatile private var ctrlSelectedAt = 0L
+    /** The dash has asked the time on this connection, and whether a heartbeat of ours had left before ([holdFirstBeat]). */
+    @Volatile private var timeAsked = false
+    @Volatile private var beatBeforeTime = false
 
     /** Asks the prober to drop every bike socket so its reconnect path re-probes (clock resync). */
     @Volatile var onResyncRequested: ((String) -> Unit)? = null
@@ -74,6 +77,20 @@ class PxcHandshake(
     /** True when the phone must not start a 0x70000000 on either channel, only answer the dash's ([vogeDash]). */
     fun noPhoneHeartbeat(): Boolean = vogeDash()
 
+    /**
+     * 3.2 · The 125X (21340) seems to lose its hour for the Voge's reason: the phone starts a frame before the dash asks the
+     * time. Our first 0x70000000 left 2.0 s after CAR_CTRL, which is where "asked late, clock wrong" began in the field logs
+     * (24 October), and of 70 links in December the 10 asked after our beat are the 10 that were cut to set the clock. So the
+     * first one waits for the question, [FIRST_BEAT_CAP_MS] at most in case it never comes.
+     */
+    fun holdFirstBeat(): Boolean =
+        holdsFirstBeat(lastClientInfo?.optString("channel"), timeAsked, System.currentTimeMillis() - ctrlSelectedAt)
+
+    /** A 0x70000000 of ours is leaving. */
+    fun onOwnBeat() {
+        if (!timeAsked) beatBeforeTime = true
+    }
+
     /** Dispatch one inbound frame on a given socket (ctrl or media). */
     fun handle(tag: String, frame: PxcFrame, socket: Socket) {
         val out = socket.getOutputStream()
@@ -84,6 +101,8 @@ class PxcHandshake(
                 DashNight.reset()   // a new connection: the dash tells day/night again right after CLIENT_INFO
                 checkSnThisSession = false
                 ctrlSelectedAt = System.currentTimeMillis()
+                timeAsked = false
+                beatBeforeTime = false
                 PxcFrame(PxcFrame.CMD_CHANNEL_CAR_CTRL + 1, ByteArray(0)).write(out)
                 onPxcChannelSelected?.invoke(socket, "CAR_CTRL")
             }
@@ -329,6 +348,7 @@ class PxcHandshake(
                     "→ 0x10451 zontes dateTime=${ack.dateTime} currentTime=${ack.currentTime} zone=${ack.timeZone}")
             }
         }
+        timeAsked = true
         maybeScheduleResync(channel)
     }
 
@@ -341,7 +361,9 @@ class PxcHandshake(
      * asks again) gets a fresh chance. So SMART drops the link only after a late ask, up to
      * [MAX_RESYNCS_PER_BOOT] times per dash boot; ONCE keeps the zontes-1 behaviour (always once,
      * first session of a boot). We answer QUERY_TIME within ~2 ms either way — the lateness is the
-     * dash's; why it then ignores our time is not known.
+     * dash's.
+     * 3.2: what spoils the hour looks like our own heartbeat getting there first ([holdFirstBeat]), so
+     * that is what counts as late now, and with the heartbeat held it should hardly ever happen.
      */
     private fun maybeScheduleResync(channel: String) {
         val mode = ClockLab.resyncMode
@@ -351,9 +373,9 @@ class PxcHandshake(
         ClockLab.resyncGaveUp = false
         ConnectionState.refresh()
         val askedAfterMs = if (ctrlSelectedAt > 0) System.currentTimeMillis() - ctrlSelectedAt else -1L
-        val threshold = ClockLab.smartThresholdMs
-        val slow = askedAfterMs >= threshold
+        val slow = beatBeforeTime
         ClockLab.lastQueryTimeAfterMs = askedAfterMs
+        ClockLab.lastBeatFirst = slow
         // v2.5 · Was this connection rebuilt by a resync (automatic or the rider's)? Then a late ask
         // means that resync didn't help; two in a row and the dash looks stuck for this boot.
         val afterResync = reconnectFromResync
@@ -367,7 +389,7 @@ class PxcHandshake(
         val upNow = if (dashInfoAtEpochMs > 0L) {
             DashBoot.fmtSeconds(DashBoot.uptimeNowMs(dashUptimeAtInfoMs, dashInfoAtEpochMs, System.currentTimeMillis()))
         } else null
-        log("[CLOCK] QUERY_TIME after ${askedAfterMs} ms from CAR_CTRL · dash up ${if (upNow != null) "~$upNow" else "?"} · " +
+        log("[CLOCK] QUERY_TIME after ${askedAfterMs} ms from CAR_CTRL · our heartbeat before it: ${if (slow) "yes" else "no"} · dash up ${if (upNow != null) "~$upNow" else "?"} · " +
             "connection $connsThisBoot of this boot · resyncs this boot $resyncsThisBoot/$MAX_RESYNCS_PER_BOOT")
         val reason: String = when (mode) {
             ClockResyncMode.ONCE -> {
@@ -380,12 +402,11 @@ class PxcHandshake(
             }
             else -> {
                 if (!slow) {
-                    log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms (< ${threshold}ms) — " +
-                        "looks good, no resync")
+                    log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms, before any heartbeat of ours — looks good, no resync")
                     return
                 }
                 if (ClockLab.dashLooksStuck(slowAfterResync)) {
-                    log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms (≥ ${threshold}ms) — still late after " +
+                    log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms, after our heartbeat — still late after " +
                         "$slowAfterResync resync(s) in a row this dash boot; the dash looks stuck, not dropping the link " +
                         "again. Rider: with the bike stopped, lock + unlock (or key off/on) to reboot the dash")
                     ClockLab.resyncStuck = true
@@ -394,13 +415,13 @@ class PxcHandshake(
                     return
                 }
                 if (resyncsThisBoot >= MAX_RESYNCS_PER_BOOT) {
-                    log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms (≥ ${threshold}ms) but already resynced " +
+                    log("[RESYNC] smart: QUERY_TIME after ${askedAfterMs}ms, after our heartbeat, but already resynced " +
                         "$resyncsThisBoot× this dash boot — giving up (the rider can tap the dash clock to retry)")
                     ClockLab.resyncGaveUp = true
                     ConnectionState.refresh()
                     return
                 }
-                "smart: QUERY_TIME after ${askedAfterMs}ms (≥ ${threshold}ms) — " +
+                "smart: QUERY_TIME after ${askedAfterMs}ms, after our heartbeat — " +
                     "resync ${resyncsThisBoot + 1}/$MAX_RESYNCS_PER_BOOT"
             }
         }
@@ -580,6 +601,13 @@ class PxcHandshake(
          */
         const val VOGE_PORTRAIT_CHANNEL = "37504"
         fun isVoge(channel: String?): Boolean = channel?.trim() == VOGE_PORTRAIT_CHANNEL
+
+        /** How long the first heartbeat waits for the time question. The slowest dash asked after 3.7 s; the 800NK hangs up after ~7 s of silence. */
+        const val FIRST_BEAT_CAP_MS = 5_000L
+
+        /** Pure: our first heartbeat has to wait for the dash's time question ([holdFirstBeat]). */
+        fun holdsFirstBeat(channel: String?, timeAsked: Boolean, sinceCtrlMs: Long): Boolean =
+            channel?.trim() == ZONTES_CHANNEL && !timeAsked && sinceCtrlMs in 0 until FIRST_BEAT_CAP_MS
 
         /** Pure: the Clock lab's [ClockQueryMode.OFFICIAL] is on and this is the dash it is for. */
         fun officialClockLab(channel: String?, query: ClockQueryMode): Boolean =
