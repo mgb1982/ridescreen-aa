@@ -720,6 +720,9 @@
     <string name="dep_btn_overlay">Overlay aktivieren</string>
     <string name="dep_btn_open_setup">Einstellungen öffnen</string>
     <string name="dep_btn_later">Später</string>
+    <string name="dep_map_hint">Wenn du es nicht installieren kannst, nimm die RideScreen-Karte: Sie braucht weder Android Auto noch Google-Dienste.</string>
+    <string name="dep_btn_use_map">RideScreen-Karte verwenden</string>
+    <string name="setup_only_map">Dieses Handy hat kein Google Play, deshalb zeigt das Motorrad die RideScreen-Karte. Sie braucht weder Android Auto noch Google-Dienste.</string>
     <string name="dep_toast_open_setup">Öffne die Einstellungen, um die Voraussetzungen zu erfüllen</string>
     <string name="dep_toast_no_play">Play Store konnte nicht geöffnet werden</string>
     <string name="dep_toast_no_app_settings">App-Einstellungen konnten nicht geöffnet werden</string>

@@ -722,6 +722,9 @@
     <string name="dep_btn_overlay">Włącz nakładkę</string>
     <string name="dep_btn_open_setup">Otwórz ustawienia</string>
     <string name="dep_btn_later">Później</string>
+    <string name="dep_map_hint">Jeśli nie możesz tego zainstalować, użyj mapy RideScreen: nie wymaga Android Auto ani usług Google.</string>
+    <string name="dep_btn_use_map">Użyj mapy RideScreen</string>
+    <string name="setup_only_map">Ten telefon nie ma Google Play, więc motocykl pokaże mapę RideScreen. Nie wymaga ona Android Auto ani usług Google.</string>
     <string name="dep_toast_open_setup">Otwórz ustawienia, aby dokończyć wymagania</string>
     <string name="dep_toast_no_play">Nie udało się otworzyć Play Store</string>
     <string name="dep_toast_no_app_settings">Nie udało się otworzyć ustawień aplikacji</string>

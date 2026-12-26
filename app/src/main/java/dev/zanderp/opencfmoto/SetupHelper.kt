@@ -18,14 +18,22 @@ import androidx.core.content.ContextCompat
 object SetupHelper {
     const val GEARHEAD_PACKAGE = "com.google.android.projection.gearhead"
     const val PLAY_SERVICES_PACKAGE = "com.google.android.gms"
+    const val PLAY_STORE_PACKAGE = "com.android.vending"
 
     fun isAndroidAutoInstalled(ctx: Context): Boolean = packageInstalled(ctx, GEARHEAD_PACKAGE)
 
-    fun isPlayServicesPresent(ctx: Context): Boolean = packageInstalled(ctx, PLAY_SERVICES_PACKAGE)
+    /** Switched off counts as missing: phones sold in China often carry Google's services turned off. */
+    fun isPlayServicesPresent(ctx: Context): Boolean = packageInstalled(ctx, PLAY_SERVICES_PACKAGE, on = true)
 
-    private fun packageInstalled(ctx: Context, pkg: String): Boolean = try {
-        ctx.packageManager.getPackageInfo(pkg, 0)
-        true
+    fun hasPlayStore(ctx: Context): Boolean = packageInstalled(ctx, PLAY_STORE_PACKAGE, on = true)
+
+    /** This phone has no Android Auto nor a shop to get it from (Huawei, phones sold in China): the RideScreen map is what it can show. */
+    fun onlyTheMap(ctx: Context): Boolean = GoogleApps.onlyTheMap(isAndroidAutoInstalled(ctx), hasPlayStore(ctx))
+
+    /** [on]: installed is not enough, it must not be switched off. */
+    private fun packageInstalled(ctx: Context, pkg: String, on: Boolean = false): Boolean = try {
+        val info = ctx.packageManager.getPackageInfo(pkg, 0)
+        !on || info.applicationInfo?.enabled != false
     } catch (_: PackageManager.NameNotFoundException) {
         false
     } catch (_: Exception) {

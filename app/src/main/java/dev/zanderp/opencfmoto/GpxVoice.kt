@@ -54,6 +54,7 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
 
     override fun onInit(status: Int) {
         ready = status == TextToSpeech.SUCCESS
+        if (!ready) LogBus.log("[VOICE] this phone's voice engine did not start: directions are only on the screen")
         if (ready) {
             // Speak in the language the prompts are written in (English when the phone's has no phrases yet).
             tts?.language = MapPhrases.current().speechLocale

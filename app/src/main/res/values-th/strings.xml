@@ -726,6 +726,9 @@
     <string name="dep_btn_overlay">เปิดการซ้อนทับ</string>
     <string name="dep_btn_open_setup">เปิดการตั้งค่า</string>
     <string name="dep_btn_later">ภายหลัง</string>
+    <string name="dep_map_hint">หากติดตั้งไม่ได้ ให้ใช้แผนที่ RideScreen ซึ่งไม่ต้องใช้ทั้ง Android Auto และบริการของ Google</string>
+    <string name="dep_btn_use_map">ใช้แผนที่ RideScreen</string>
+    <string name="setup_only_map">โทรศัพท์เครื่องนี้ไม่มี Google Play รถจึงจะแสดงแผนที่ RideScreen ซึ่งไม่ต้องใช้ทั้ง Android Auto และบริการของ Google</string>
     <string name="dep_toast_open_setup">เปิดการตั้งค่าเพื่อทำข้อกำหนดเบื้องต้นให้เสร็จ</string>
     <string name="dep_toast_no_play">เปิด Play Store ไม่ได้</string>
     <string name="dep_toast_no_app_settings">เปิดการตั้งค่าแอปไม่ได้</string>

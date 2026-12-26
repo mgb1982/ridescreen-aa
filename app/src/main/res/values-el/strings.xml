@@ -727,6 +727,9 @@
     <string name="dep_btn_overlay">Ενεργοποίηση επικάλυψης</string>
     <string name="dep_btn_open_setup">Άνοιγμα ρύθμισης</string>
     <string name="dep_btn_later">Αργότερα</string>
+    <string name="dep_map_hint">Αν δεν μπορείς να το εγκαταστήσεις, χρησιμοποίησε τον χάρτη RideScreen: δεν χρειάζεται ούτε το Android Auto ούτε τις υπηρεσίες Google.</string>
+    <string name="dep_btn_use_map">Χρήση του χάρτη RideScreen</string>
+    <string name="setup_only_map">Αυτό το κινητό δεν έχει Google Play, οπότε η μοτοσυκλέτα θα δείχνει τον χάρτη RideScreen. Δεν χρειάζεται ούτε το Android Auto ούτε τις υπηρεσίες Google.</string>
     <string name="dep_toast_open_setup">Άνοιξε τη Ρύθμιση για να ολοκληρώσεις τις προϋποθέσεις</string>
     <string name="dep_toast_no_play">Δεν ήταν δυνατό το άνοιγμα του Play Store</string>
     <string name="dep_toast_no_app_settings">Δεν ήταν δυνατό το άνοιγμα των ρυθμίσεων εφαρμογής</string>

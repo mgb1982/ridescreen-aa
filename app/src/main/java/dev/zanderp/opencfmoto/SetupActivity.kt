@@ -836,8 +836,19 @@ class SetupActivity : AppCompatActivity() {
 
     private fun refresh() {
         val aaOk = SetupHelper.isAndroidAutoInstalled(this)
-        step1Title.text = tick(aaOk) + " " + getString(R.string.setup_1_android_auto)
+        // A phone that cannot have Android Auto: the map takes its place, with nothing to install or to set up in Android Auto.
+        val onlyMap = SetupHelper.onlyTheMap(this)
+        for (id in intArrayOf(R.id.step1_btn, R.id.step3_title, R.id.step3_desc, R.id.step3_desc_17_4, R.id.step3_btn)) {
+            findViewById<android.view.View>(id).visibility = if (onlyMap) android.view.View.GONE else android.view.View.VISIBLE
+        }
+        if (onlyMap) findViewById<android.view.View>(R.id.setup_subtitle).visibility = android.view.View.GONE   // it is about Android Auto
+        step1Title.text = if (onlyMap) tick(true) + " 1. " + getString(R.string.connect_mode_map)
+            else tick(aaOk) + " " + getString(R.string.setup_1_android_auto)
         step1Btn.text = if (aaOk) getString(R.string.setup_open_android_auto) else getString(R.string.setup_install_android_auto)
+        // Not a dead end on a phone that cannot have it: the RideScreen map needs none of this.
+        findViewById<TextView>(R.id.step1_desc).text = if (onlyMap) getString(R.string.setup_only_map)
+            else getString(R.string.setup_android_auto_runs_maps_waze_opencfmoto_relays_it) +
+                if (aaOk) "" else "\n" + getString(R.string.dep_map_hint)
 
         val permsOk = SetupHelper.permissionsGranted(this)
         step2Title.text = tick(permsOk) + " " + getString(R.string.setup_2_permissions)

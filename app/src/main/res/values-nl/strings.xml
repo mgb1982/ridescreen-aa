@@ -719,6 +719,9 @@
     <string name="dep_btn_overlay">Overlay inschakelen</string>
     <string name="dep_btn_open_setup">Installatie openen</string>
     <string name="dep_btn_later">Later</string>
+    <string name="dep_map_hint">Kunt u het niet installeren? Gebruik dan de RideScreen-kaart: die heeft geen Android Auto of Google-services nodig.</string>
+    <string name="dep_btn_use_map">RideScreen-kaart gebruiken</string>
+    <string name="setup_only_map">Deze telefoon heeft geen Google Play, dus de motor toont de RideScreen-kaart. Die heeft geen Android Auto of Google-services nodig.</string>
     <string name="dep_toast_open_setup">Open Installatie om de vereisten af te ronden</string>
     <string name="dep_toast_no_play">Play Store kon niet worden geopend</string>
     <string name="dep_toast_no_app_settings">App-instellingen konden niet worden geopend</string>

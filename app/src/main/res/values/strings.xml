@@ -731,6 +731,9 @@
     <string name="dep_btn_overlay">Enable overlay</string>
     <string name="dep_btn_open_setup">Open Setup</string>
     <string name="dep_btn_later">Later</string>
+    <string name="dep_map_hint">If you can\'t install it, use the RideScreen map: it needs neither Android Auto nor Google services.</string>
+    <string name="dep_btn_use_map">Use the RideScreen map</string>
+    <string name="setup_only_map">This phone has no Google Play, so the bike will show the RideScreen map. It needs neither Android Auto nor Google services.</string>
     <string name="dep_toast_open_setup">Open Setup to finish prerequisites</string>
     <string name="dep_toast_no_play">Couldn\'t open the Play Store</string>
     <string name="dep_toast_no_app_settings">Couldn\'t open app settings</string>

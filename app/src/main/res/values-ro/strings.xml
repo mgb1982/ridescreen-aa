@@ -720,6 +720,9 @@
     <string name="dep_btn_overlay">Activează suprapunerea</string>
     <string name="dep_btn_open_setup">Deschide configurarea</string>
     <string name="dep_btn_later">Mai târziu</string>
+    <string name="dep_map_hint">Dacă nu o poți instala, folosește harta RideScreen: nu are nevoie nici de Android Auto, nici de serviciile Google.</string>
+    <string name="dep_btn_use_map">Folosește harta RideScreen</string>
+    <string name="setup_only_map">Acest telefon nu are Google Play, așa că motocicleta va afișa harta RideScreen. Nu are nevoie nici de Android Auto, nici de serviciile Google.</string>
     <string name="dep_toast_open_setup">Deschide configurarea pentru a finaliza cerințele</string>
     <string name="dep_toast_no_play">Nu s-a putut deschide Play Store</string>
     <string name="dep_toast_no_app_settings">Nu s-au putut deschide setările aplicației</string>

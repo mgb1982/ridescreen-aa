@@ -36,4 +36,12 @@ class SearchTicketsTest {
         t.next(SearchTickets.key("", liveOnly = true)) // another letter typed afterwards
         assertTrue(t.isLatest(SearchTickets.key("", liveOnly = false), go))
     }
+
+    @Test fun aServerThatCannotBeReachedIsLeftAloneForAWhile() {
+        val p = ServerPause(600_000L)
+        assertFalse("asked the first time", p.on(1_000L))
+        p.start(1_000L)
+        assertTrue(p.on(2_000L) && p.on(600_999L))
+        assertFalse("and again later", p.on(601_000L))
+    }
 }

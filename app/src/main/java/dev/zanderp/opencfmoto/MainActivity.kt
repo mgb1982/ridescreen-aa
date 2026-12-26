@@ -57,7 +57,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var prober: EasyConnProber
     private var bleWakeUp: BleWakeUp? = null
     private val ts = SimpleDateFormat("HH:mm:ss.SSS", Locale.US)
-    /** True when the pending QR scan should kick off the Android Auto flow (vs the mirror path). */
+    /** True when the pending QR scan should end in a Connect (Android Auto or the map, see [ConnectMode]), not in the mirror. */
     private var pendingAaStart = false
     /** Guards the "close the official CFMoto app" prompt so it shows once per error, not every redraw. */
     private var rivalPromptShown = false
@@ -97,7 +97,7 @@ class MainActivity : AppCompatActivity() {
 
         if (pendingAaStart) {
             pendingAaStart = false
-            startAaFlow(qr)
+            startConnect(qr)
         } else {
             // Mirror path (screen projection already armed): connect straight away.
             applyProfile(qr)
@@ -861,7 +861,14 @@ class MainActivity : AppCompatActivity() {
         }
         maybeShowCrashRecovery()
         // Soft dep check after auto-connect has had time to start — never race Connect.
-        logView.postDelayed({ DependencyPrompt.showOnLaunchIfNeeded(this) }, 2500)
+        logView.postDelayed({
+            DependencyPrompt.showOnLaunchIfNeeded(this) {
+                useMapInstead()
+                Toast.makeText(
+                    this, getString(R.string.rt_connect_mode) + ": " + getString(R.string.connect_mode_map), Toast.LENGTH_LONG,
+                ).show()
+            }
+        }, 2500)
         // Opening the home screen must not resume a killed NAV_TO (looks like "Arrived at X").
         val startingGpx = intent?.getBooleanExtra(EXTRA_START_GPX, false) == true
         val projecting = ConnectionState.phase == Phase.STREAMING ||
@@ -912,7 +919,11 @@ class MainActivity : AppCompatActivity() {
                 DashCards.farewell(this) { stopEverything() }
                 return@setOnClickListener
             }
-            if (DependencyPrompt.showForConnect(this, forScan = false)) {
+            val blocked = DependencyPrompt.showForConnect(this, forScan = false) {
+                useMapInstead()
+                connectBtn.performClick()
+            }
+            if (blocked) {
                 log("→ Connect blocked — missing dependencies (see dialog)")
                 return@setOnClickListener
             }
@@ -1211,7 +1222,7 @@ class MainActivity : AppCompatActivity() {
 
     /**
      * Auto-connect on launch: if the rider left the feature on, a bike is paired, Android Auto is
-     * installed, nothing is already running, and the bike's Wi-Fi looks in range, kick off the same
+     * installed (when it is what Connect shows), nothing is already running, and the bike's Wi-Fi looks in range, kick off the same
      * one-tap Connect flow automatically. Fires at most once per process ([autoConnectStarted]) — but
      * only that success latches it, so a "not in range yet" launch is retried from [onResume] once the
      * bike's Wi-Fi appears. Never interrupts an active session or the setup wizard.
@@ -1228,7 +1239,7 @@ class MainActivity : AppCompatActivity() {
             logAutoConnectSkipOnce("no bike paired")
             return
         }
-        if (!SetupHelper.isAndroidAutoInstalled(this)) {
+        if (ConnectMode.load(this) == ConnectMode.ANDROID_AUTO && !SetupHelper.isAndroidAutoInstalled(this)) {
             logAutoConnectSkipOnce("Android Auto not installed")
             return
         }
@@ -1311,15 +1322,28 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
-    /** Launch the QR scanner for the Android Auto path (profile is chosen from the scan result). */
+    /** In the "no Android Auto" notice the rider picked the RideScreen map: from now on it is what Connect shows. */
+    private fun useMapInstead() {
+        ConnectMode.save(this, ConnectMode.MAP)
+        log("→ Connect mode: ${ConnectMode.MAP.stored} (picked in the missing-apps notice)")
+        renderQuickRow()
+        renderDashCard()
+    }
+
+    /** First Connect with no saved bike: scan the dash QR (the profile is chosen from it), then [startConnect]. */
     private fun startAaScan() {
-        if (DependencyPrompt.showForConnect(this, forScan = true)) {
+        val blocked = DependencyPrompt.showForConnect(this, forScan = true) {
+            useMapInstead()
+            startAaScan()
+        }
+        if (blocked) {
             log("→ Scan blocked — missing dependencies (see dialog)")
             return
         }
-        log("→ Android Auto: scan the bike QR first so we pick the right screen profile.")
+        log("→ ${if (ConnectMode.load(this) == ConnectMode.MAP) "RideScreen map" else "Android Auto"}: " +
+            "scan the bike QR first so we pick the right screen profile.")
         pendingAaStart = true
-        ProjectionHolder.projection = null   // bike uses the AA pipeline, not mirror
+        ProjectionHolder.projection = null   // the bike gets Android Auto or the map, not the mirror
         ensureLocationPermission()
         try {
             scanLauncher.launch(Intent(this, QrScanActivity::class.java))

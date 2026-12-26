@@ -729,6 +729,9 @@
     <string name="dep_btn_overlay">Включить наложение</string>
     <string name="dep_btn_open_setup">Открыть настройки</string>
     <string name="dep_btn_later">Позже</string>
+    <string name="dep_map_hint">Если установить не получается, используйте карту RideScreen: ей не нужны ни Android Auto, ни сервисы Google.</string>
+    <string name="dep_btn_use_map">Использовать карту RideScreen</string>
+    <string name="setup_only_map">На этом телефоне нет Google Play, поэтому мотоцикл покажет карту RideScreen. Ей не нужны ни Android Auto, ни сервисы Google.</string>
     <string name="dep_toast_open_setup">Откройте настройки, чтобы выполнить требования</string>
     <string name="dep_toast_no_play">Не удалось открыть Play Store</string>
     <string name="dep_toast_no_app_settings">Не удалось открыть настройки приложения</string>

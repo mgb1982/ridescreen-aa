@@ -42,8 +42,20 @@ object DependencyPrompt {
         OPEN_SETUP,
     }
 
-    fun audit(ctx: android.content.Context, forScan: Boolean = false): List<Issue> = buildList {
-        if (!SetupHelper.isAndroidAutoInstalled(ctx)) {
+    /**
+     * What stands between the rider and Connect / Scan. Google's two apps are only asked for when what is about to start
+     * is Android Auto ([needsAndroidAuto]; by default, what Connect is set to show). The RideScreen map runs without them:
+     * a phone sold with no Google services at all could neither scan the dash nor connect, whatever it had chosen.
+     */
+    fun audit(
+        ctx: android.content.Context,
+        forScan: Boolean = false,
+        needsAndroidAuto: Boolean = ConnectMode.load(ctx) == ConnectMode.ANDROID_AUTO,
+    ): List<Issue> = buildList {
+        val apps = GoogleApps.missing(
+            needsAndroidAuto, SetupHelper.isAndroidAutoInstalled(ctx), SetupHelper.isPlayServicesPresent(ctx),
+        )
+        if (Action.INSTALL_ANDROID_AUTO in apps) {
             add(
                 Issue(
                     id = "aa",
@@ -54,7 +66,7 @@ object DependencyPrompt {
                 ),
             )
         }
-        if (!SetupHelper.isPlayServicesPresent(ctx)) {
+        if (Action.INSTALL_PLAY_SERVICES in apps) {
             add(
                 Issue(
                     id = "gms",
@@ -119,14 +131,18 @@ object DependencyPrompt {
         }
     }
 
-    fun requiredMissing(ctx: android.content.Context, forScan: Boolean = false): List<Issue> =
-        audit(ctx, forScan).filter { it.required }
+    fun requiredMissing(
+        ctx: android.content.Context,
+        forScan: Boolean = false,
+        needsAndroidAuto: Boolean = ConnectMode.load(ctx) == ConnectMode.ANDROID_AUTO,
+    ): List<Issue> = audit(ctx, forScan, needsAndroidAuto).filter { it.required }
 
     /**
      * Soft launch hint — only for hard blockers (AA / Play services), and never while a connect
      * is already starting. Permissions are handled on Connect / Scan so we don't race auto-connect.
+     * [onUseMap]: the rider picked the RideScreen map instead of installing them.
      */
-    fun showOnLaunchIfNeeded(activity: Activity): Boolean {
+    fun showOnLaunchIfNeeded(activity: Activity, onUseMap: () -> Unit): Boolean {
         if (shownThisProcess) return false
         if (ConnectionState.phase.busy) return false
         val missing = requiredMissing(activity, forScan = false).filter {
@@ -134,19 +150,31 @@ object DependencyPrompt {
         }
         if (missing.isEmpty()) return false
         shownThisProcess = true
-        show(activity, missing, alsoOptional = false)
+        show(activity, missing, alsoOptional = false, onUseMap = onUseMap)
         return true
     }
 
-    /** Block Connect / Scan when something truly required is missing. */
-    fun showForConnect(activity: Activity, forScan: Boolean = false): Boolean {
-        val missing = requiredMissing(activity, forScan)
+    /**
+     * Block Connect / Scan when something truly required is missing. Whoever starts the app's own map passes
+     * [needsAndroidAuto] = false. [onUseMap]: the rider picked the RideScreen map instead of installing Android Auto.
+     */
+    fun showForConnect(
+        activity: Activity,
+        forScan: Boolean = false,
+        needsAndroidAuto: Boolean = ConnectMode.load(activity) == ConnectMode.ANDROID_AUTO,
+        onUseMap: (() -> Unit)? = null,
+    ): Boolean {
+        val missing = requiredMissing(activity, forScan, needsAndroidAuto)
         if (missing.isEmpty()) return false
-        show(activity, missing, alsoOptional = false)
+        show(activity, missing, alsoOptional = false, onUseMap = onUseMap)
         return true
     }
 
-    private fun show(activity: Activity, required: List<Issue>, alsoOptional: Boolean) {
+    private fun show(activity: Activity, required: List<Issue>, alsoOptional: Boolean, onUseMap: (() -> Unit)?) {
+        val actions = required.map { it.action }
+        // Android Auto (or what it needs) is missing: the app's own map is the way out that needs no installing.
+        val useMap = onUseMap?.takeIf { GoogleApps.mapIsAnOption(actions) }
+        val store = SetupHelper.hasPlayStore(activity)
         val optional = if (alsoOptional) {
             audit(activity).filter { !it.required }
         } else {
@@ -158,6 +186,7 @@ object DependencyPrompt {
                 append("\n• ").append(issue.title)
                 append("\n  ").append(issue.detail)
             }
+            if (useMap != null) append("\n\n").append(activity.getString(R.string.dep_map_hint))
             if (optional.isNotEmpty()) {
                 append("\n\n").append(activity.getString(R.string.dep_recommended))
                 for (issue in optional) {
@@ -176,15 +205,22 @@ object DependencyPrompt {
             Action.OPEN_SETUP, null -> activity.getString(R.string.dep_btn_open_setup)
         }
         try {
-            AlertDialog.Builder(activity)
+            val dialog = AlertDialog.Builder(activity)
                 .setTitle(R.string.dep_dialog_title)
                 .setMessage(body)
-                .setPositiveButton(positiveLabel) { _, _ ->
-                    primary?.let { fix(activity, it) } ?: SetupActivity.start(activity)
-                }
-                .setNeutralButton(R.string.dep_btn_open_setup) { _, _ -> SetupActivity.start(activity) }
                 .setNegativeButton(R.string.dep_btn_later, null)
-                .show()
+            fun fixIt() { primary?.let { fix(activity, it) } ?: SetupActivity.start(activity) }
+            when {
+                useMap == null -> dialog.setPositiveButton(positiveLabel) { _, _ -> fixIt() }
+                    .setNeutralButton(R.string.dep_btn_open_setup) { _, _ -> SetupActivity.start(activity) }
+                // No shop to install it from: no button for that, it led nowhere.
+                !store -> dialog.setPositiveButton(R.string.dep_btn_use_map) { _, _ -> useMap() }
+                GoogleApps.mapFirst(actions) -> dialog.setPositiveButton(R.string.dep_btn_use_map) { _, _ -> useMap() }
+                    .setNeutralButton(positiveLabel) { _, _ -> fixIt() }
+                else -> dialog.setPositiveButton(positiveLabel) { _, _ -> fixIt() }
+                    .setNeutralButton(R.string.dep_btn_use_map) { _, _ -> useMap() }
+            }
+            dialog.show()
         } catch (e: Exception) {
             LogBus.log("[deps] dialog failed: $e")
             Toast.makeText(activity, R.string.dep_toast_open_setup, Toast.LENGTH_LONG).show()
@@ -277,4 +313,25 @@ object DependencyPrompt {
             }
         }
     }
+}
+
+/** Pure part (JVM-tested): Google's apps and when they really are in the way. */
+internal object GoogleApps {
+    fun missing(needsAndroidAuto: Boolean, androidAuto: Boolean, playServices: Boolean): List<DependencyPrompt.Action> {
+        if (!needsAndroidAuto) return emptyList()
+        return buildList {
+            if (!androidAuto) add(DependencyPrompt.Action.INSTALL_ANDROID_AUTO)
+            if (!playServices) add(DependencyPrompt.Action.INSTALL_PLAY_SERVICES)
+        }
+    }
+
+    /** Neither Android Auto nor the shop it comes from: nothing to choose, the bike shows the RideScreen map. */
+    fun onlyTheMap(androidAuto: Boolean, playStore: Boolean): Boolean = !androidAuto && !playStore
+
+    /** The notice is about Android Auto (not only about permissions), so the RideScreen map gets the rider going. */
+    fun mapIsAnOption(missing: List<DependencyPrompt.Action>): Boolean =
+        DependencyPrompt.Action.INSTALL_ANDROID_AUTO in missing || DependencyPrompt.Action.INSTALL_PLAY_SERVICES in missing
+
+    /** With no Play services, installing Android Auto leads nowhere: the map is the main button. */
+    fun mapFirst(missing: List<DependencyPrompt.Action>): Boolean = DependencyPrompt.Action.INSTALL_PLAY_SERVICES in missing
 }

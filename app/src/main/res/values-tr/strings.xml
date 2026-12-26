@@ -726,6 +726,9 @@
     <string name="dep_btn_overlay">Üst katmanı etkinleştir</string>
     <string name="dep_btn_open_setup">Kurulumu aç</string>
     <string name="dep_btn_later">Sonra</string>
+    <string name="dep_map_hint">Yükleyemiyorsan RideScreen haritasını kullan: ne Android Auto\'ya ne de Google hizmetlerine ihtiyaç duyar.</string>
+    <string name="dep_btn_use_map">RideScreen haritasını kullan</string>
+    <string name="setup_only_map">Bu telefonda Google Play yok, bu yüzden motosiklet RideScreen haritasını gösterecek. Ne Android Auto\'ya ne de Google hizmetlerine ihtiyaç duyar.</string>
     <string name="dep_toast_open_setup">Ön koşulları tamamlamak için Kurulumu aç</string>
     <string name="dep_toast_no_play">Play Store açılamadı</string>
     <string name="dep_toast_no_app_settings">Uygulama ayarları açılamadı</string>

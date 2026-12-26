@@ -708,7 +708,7 @@ class GpxActivity : AppCompatActivity() {
 
     /** Primary Start: free ride projected to the bike (own-content, no Android Auto). */
     private fun startFreeRide() {
-        if (DependencyPrompt.showForConnect(this, forScan = false)) return
+        if (DependencyPrompt.showForConnect(this, needsAndroidAuto = false)) return
         ensureLocationPermission()
         ProjectionHolder.projection?.let { try { it.stop() } catch (_: Exception) {} }
         ProjectionHolder.projection = null
@@ -747,7 +747,7 @@ class GpxActivity : AppCompatActivity() {
 
     private fun startGpxProjection() {
         val file = cachedFile ?: return
-        if (DependencyPrompt.showForConnect(this, forScan = false)) return
+        if (DependencyPrompt.showForConnect(this, needsAndroidAuto = false)) return
         if (BikeMemory.lastQr(this) == null) {
             Toast.makeText(this, getString(R.string.gpx_no_bike_open_phone_map), Toast.LENGTH_LONG).show()
             openGpxOnPhoneMap()
@@ -768,7 +768,7 @@ class GpxActivity : AppCompatActivity() {
 
     /** Navigate to a searched place. [toBike] projects to the bike; false keeps it on the phone. */
     private fun navigateTo(place: MapPlace, toBike: Boolean = true) {
-        if (toBike && DependencyPrompt.showForConnect(this, forScan = false)) return
+        if (toBike && DependencyPrompt.showForConnect(this, needsAndroidAuto = false)) return
         ensureLocationPermission()
         ProjectionHolder.projection?.let { try { it.stop() } catch (_: Exception) {} }
         ProjectionHolder.projection = null

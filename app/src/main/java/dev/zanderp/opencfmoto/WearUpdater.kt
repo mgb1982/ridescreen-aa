@@ -187,6 +187,7 @@ object WearUpdater {
 
     /** Blocking: stream the APK to the first connected watch that runs our app. */
     private fun send(ctx: Context, file: File) {
+        if (!WearBridge.available(ctx)) { fail(ctx, R.string.wear_update_no_watch); return }
         try {
             val nodes = Tasks.await(Wearable.getCapabilityClient(ctx)
                 .getCapability(WATCH_CAPABILITY, com.google.android.gms.wearable.CapabilityClient.FILTER_REACHABLE), 10, TimeUnit.SECONDS).nodes

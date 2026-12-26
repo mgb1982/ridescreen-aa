@@ -728,6 +728,9 @@
     <string name="dep_btn_overlay">Megjelenítés engedélyezése</string>
     <string name="dep_btn_open_setup">Beállítás megnyitása</string>
     <string name="dep_btn_later">Később</string>
+    <string name="dep_map_hint">Ha nem tudod telepíteni, használd a RideScreen térképet: nem kell hozzá sem Android Auto, sem Google-szolgáltatás.</string>
+    <string name="dep_btn_use_map">A RideScreen térkép használata</string>
+    <string name="setup_only_map">Ezen a telefonon nincs Google Play, ezért a motor a RideScreen térképet mutatja. Nem kell hozzá sem Android Auto, sem Google-szolgáltatás.</string>
     <string name="dep_toast_open_setup">Nyisd meg a beállítást az előfeltételek teljesítéséhez</string>
     <string name="dep_toast_no_play">A Play Store nem nyitható meg</string>
     <string name="dep_toast_no_app_settings">Az alkalmazásbeállítások nem nyithatók meg</string>
