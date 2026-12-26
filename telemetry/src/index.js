@@ -44,6 +44,11 @@ const RETENTION_DAYS = 180;
 const WEEKLY_CRON = "0 7 * * 1";
 // Re-alert on the Nth occurrence of the same fingerprint (1st = full alert).
 const REALERT_AT = new Set([5, 25, 100, 500]);
+// The apps say why a connection ended by a fixed name. "Notice: ..." is something for the rider to do first (Wi-Fi off, a
+// permission) or nothing wrong at all: it is counted, but apart from the failures, and it alerts nobody.
+const isNotice = (title) => String(title).startsWith("Notice: ");
+const NO_NOTICE = "COALESCE(f.title, '') NOT LIKE 'Notice: %'";
+const iconOf = (r) => (r.type === "crash" ? "💥" : isNotice(r.title) ? "ℹ️" : "⚠️");
 
 export default {
   async fetch(request, env, ctx) {
@@ -196,7 +201,7 @@ async function ingest(request, env, ctx) {
   if (fp) {
     const row = await env.DB.prepare("SELECT count FROM fingerprints WHERE id = ?").bind(fp.id).first();
     const n = row ? row.count : 1;
-    if (n === 1 || REALERT_AT.has(n)) ctx.waitUntil(alert(env, type, fp, n, version, sdk, platform, payload));
+    if (!isNotice(fp.title) && (n === 1 || REALERT_AT.has(n))) ctx.waitUntil(alert(env, type, fp, n, version, sdk, platform, payload));
   }
   if (isNew && type === "ping") ctx.waitUntil(newInstallNote(env, version));
   return text("ok");
@@ -310,12 +315,12 @@ async function summary(env, days) {
     q("SELECT COUNT(*) n FROM installs"),
     q("SELECT COUNT(*) n FROM installs WHERE first_seen >= ?", since),
     q("SELECT COUNT(*) n FROM events WHERE type='crash' AND ts >= ?", since),
-    q("SELECT COUNT(*) n FROM events WHERE type='error' AND ts >= ?", since),
-    q("SELECT COUNT(DISTINCT uuid) n FROM events WHERE ts >= ?", since),
+    q(`SELECT COUNT(*) n FROM events e LEFT JOIN fingerprints f ON f.id = e.fp WHERE e.type='error' AND e.ts >= ? AND ${NO_NOTICE}`, since),
+    q(`SELECT COUNT(DISTINCT e.uuid) n FROM events e LEFT JOIN fingerprints f ON f.id = e.fp WHERE e.ts >= ? AND ${NO_NOTICE}`, since),
   ]);
   const top = await env.DB.prepare(
     `SELECT e.fp, f.type, f.title, COUNT(*) n FROM events e JOIN fingerprints f ON f.id = e.fp
-     WHERE e.ts >= ? GROUP BY e.fp ORDER BY n DESC LIMIT 3`
+     WHERE e.ts >= ? AND ${NO_NOTICE} GROUP BY e.fp ORDER BY n DESC LIMIT 3`
   ).bind(since).all();
   let s =
     `👥 Activos: ${d1.n} hoy · ${dN.n} en ${days} d · ${d30.n} en 30 d\n` +
@@ -323,7 +328,7 @@ async function summary(env, days) {
     `💥 Cierres: ${crashes.n} · ⚠️ errores: ${errors.n} (en ${phones.n} móviles)`;
   if (top.results.length) {
     s += "\n\nMás frecuentes:";
-    for (const r of top.results) s += `\n${r.type === "crash" ? "💥" : "⚠️"} ${r.n}× ${esc(r.title.slice(0, 70))} /ver_${r.fp}`;
+    for (const r of top.results) s += `\n${iconOf(r)} ${r.n}× ${esc(r.title.slice(0, 70))} /ver_${r.fp}`;
   }
   s += "\n\n" + (await versions(env, 4));
   const stores = await env.DB.prepare(
@@ -380,18 +385,26 @@ async function versions(env, limit = 10) {
 }
 
 async function topFailures(env, days) {
+  const since = Date.now() - days * 86_400_000;
   const rows = await env.DB.prepare(
     `SELECT e.fp, f.type, f.title, COUNT(*) n, COUNT(DISTINCT e.uuid) phones, MAX(e.version) v
-     FROM events e JOIN fingerprints f ON f.id = e.fp WHERE e.ts >= ?
+     FROM events e JOIN fingerprints f ON f.id = e.fp WHERE e.ts >= ? AND ${NO_NOTICE}
      GROUP BY e.fp ORDER BY n DESC LIMIT 15`
-  ).bind(Date.now() - days * 86_400_000).all();
-  if (!rows.results.length) return `✅ Ningún fallo en ${days} días.`;
+  ).bind(since).all();
+  const notices = await env.DB.prepare(
+    `SELECT f.title, COUNT(*) n, COUNT(DISTINCT e.uuid) phones
+     FROM events e JOIN fingerprints f ON f.id = e.fp WHERE e.ts >= ? AND f.title LIKE 'Notice: %'
+     GROUP BY e.fp ORDER BY n DESC LIMIT 10`
+  ).bind(since).all();
+  let apart = notices.results.length ? "\n\n<b>Avisos, que no son fallos</b>" : "";
+  for (const r of notices.results) apart += `\nℹ️ ${r.n}× en ${r.phones} móvil(es): ${esc(r.title.slice(8, 120))}`;
+  if (!rows.results.length) return `✅ Ningún fallo en ${days} días.` + apart;
   let s = `<b>Fallos en ${days} días</b>`;
   for (const r of rows.results) {
-    s += `\n\n${r.type === "crash" ? "💥" : "⚠️"} <b>${r.n}×</b> en ${r.phones} móvil(es), última v${esc(r.v || "?")}\n` +
+    s += `\n\n${iconOf(r)} <b>${r.n}×</b> en ${r.phones} móvil(es), última v${esc(r.v || "?")}\n` +
       `<code>${esc(r.title.slice(0, 120))}</code>\n/ver_${r.fp}`;
   }
-  return s;
+  return s + apart;
 }
 
 async function showFailure(env, id) {
@@ -406,7 +419,7 @@ async function showFailure(env, id) {
     return text("ok");
   }
   const head =
-    `${f.type === "crash" ? "💥" : "⚠️"} <code>${esc(f.title)}</code>\n` +
+    `${iconOf(f)} <code>${esc(f.title)}</code>\n` +
     `${f.count} veces · primera ${fmtDate(f.first_seen)} · última ${fmtDate(f.last_seen)}\n` +
     `Último: v${esc(e.version || "?")} · Android API ${e.sdk}`;
   if (e.payload.length <= 3300) {

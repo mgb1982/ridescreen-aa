@@ -52,6 +52,12 @@ export async function runAll() {
     eq("crash alerts stop at 10", sent.filter((t) => t.includes("💥")).length, 10);
     await post(e, "10.0.2.1", crash(20, "error"));
     eq("an error still alerts", sent.filter((t) => t.includes("⚠️")).length, 1);
+    // Something for the rider to do first is counted, but wakes nobody up.
+    sent.length = 0;
+    eq("a notice is taken", await post(e, "10.0.2.2", { uuid: uuid(), type: "error", version: "3.2", payload: "Notice: phone Wi-Fi off" }), 200);
+    eq("and doesn't alert", sent.length, 0);
+    await post(e, "10.0.2.3", { uuid: uuid(), type: "error", version: "3.2", payload: "Connection: Android Auto did not attach" });
+    eq("a failed connection does", sent.filter((t) => t.includes("⚠️") && t.includes("did not attach")).length, 1);
     eq("the purchase budget is untouched", [...e.DB.rate.keys()].some((k) => k.startsWith("alerts:apple")), false);
 
     // The per-install limit stays.
