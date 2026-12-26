@@ -6,4 +6,6 @@
     <string name="closed_body">Alguns telemóveis fecham apps para poupar bateria ou memória, mesmo quando estão a ser usadas.\n\nPara o evitar: abre as definições da app, toca em Bateria e escolhe a opção sem restrições.\n\nSe foste tu que a fechaste, ignora este aviso.</string>
     <string name="closed_notif_title">O telemóvel fechou o RideScreen</string>
     <string name="closed_notif_text">Toca para continuar no painel</string>
+    <string name="conn_not_connected">Não ligado</string>
+    <string name="conn_detail_looking">Ainda à procura da mota: liga-a e coloca o painel na interface de espelhamento (ecrã 3 na 125X)</string>
 </resources>

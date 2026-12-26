@@ -175,7 +175,6 @@
     <string name="main_aa_need_nearby_message">Android Auto 连接需要“附近的设备”（蓝牙）权限，手机才能启动无线投屏。请授予该权限、打开蓝牙，然后再次点按“连接”。\n\n镜像和地图不需要此权限。</string>
     <string name="main_aa_need_bt_on_message">请打开蓝牙，然后再次点按“连接”。在较新版本的 Android Auto 上，Android Auto 连接需要用蓝牙启动无线投屏。\n\n镜像和地图不需要蓝牙。</string>
     <string name="main_aa_need_nearby_settings">打开设置</string>
-    <string name="conn_detail_wifi_picker">在手机的 Wi‑Fi / 设备选择框中点同意（不要让它一直开着），然后再次连接</string>
     <string name="conn_detail_easyconn_offline">摩托车的 Wi‑Fi 已开启，但 EasyConn 离线 — 请让仪表一直显示配对二维码</string>
     <string name="conn_detail_waiting_dash">正在等待仪表打开连接 — 最长可能需要一分钟。请不要再次点按“连接”。</string>
 

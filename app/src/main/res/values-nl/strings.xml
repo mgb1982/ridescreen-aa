@@ -629,7 +629,6 @@
     <string name="main_aa_need_nearby_message">Android Auto Verbinden heeft Apparaten in de buurt (Bluetooth) nodig zodat de telefoon draadloos kan gaan projecteren. Geef toestemming voor Apparaten in de buurt, zet Bluetooth aan en tik daarna opnieuw op Verbinden.\n\nSpiegelen en Kaart hebben dit niet nodig.</string>
     <string name="main_aa_need_bt_on_message">Zet Bluetooth aan en tik daarna opnieuw op Verbinden. Android Auto Verbinden gebruikt Bluetooth om draadloos projecteren te starten op nieuwere versies van Android Auto.\n\nSpiegelen en Kaart hebben dit niet nodig.</string>
     <string name="main_aa_need_nearby_settings">Instellingen openen</string>
-    <string name="conn_detail_wifi_picker">Keur de Wi‑Fi-/apparaatkiezer van de telefoon goed (laat hem niet openstaan) en tik daarna opnieuw op Verbinden</string>
     <string name="conn_detail_easyconn_offline">De Wi‑Fi van de motor is actief maar EasyConn is offline — houd de koppelings-QR op het dashboard open</string>
     <string name="conn_detail_waiting_dash">Wachten tot het dashboard de link opent — dit kan tot een minuut duren. Tik niet opnieuw op Verbinden.</string>
     <string name="main_phone_hotspot_hint">Zet de Android-hotspot aan met de SSID en het wachtwoord die op het dashboard staan, en wacht — de motor verbindt met uw telefoon</string>

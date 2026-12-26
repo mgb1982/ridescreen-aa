@@ -638,7 +638,6 @@
     <string name="main_aa_need_nearby_message">Az Android Auto Csatlakozáshoz kell a Közeli eszközök (Bluetooth) engedély, hogy a telefon el tudja indítani a vezeték nélküli vetítést. Engedélyezd a Közelit, kapcsold be a Bluetooth-t, majd koppints újra a Csatlakozásra.\n\nA Tükrözéshez és a Térképhez ez nem kell.</string>
     <string name="main_aa_need_bt_on_message">Kapcsold be a Bluetooth-t, majd koppints újra a Csatlakozásra. Az Android Auto Csatlakozás az újabb Android Auto-verziókon a Bluetooth-t használja a vezeték nélküli vetítés indításához.\n\nA Tükrözéshez és a Térképhez ez nem kell.</string>
     <string name="main_aa_need_nearby_settings">Beállítások megnyitása</string>
-    <string name="conn_detail_wifi_picker">Hagyd jóvá a telefon Wi‑Fi / eszközválasztóját (ne hagyd nyitva), majd koppints újra a Csatlakozásra</string>
     <string name="conn_detail_easyconn_offline">A motor Wi‑Fi-je működik, de az EasyConn offline — tartsd nyitva a párosító QR-kódot a műszerfalon</string>
     <string name="conn_detail_waiting_dash">Várakozás, amíg a műszerfal megnyitja a kapcsolatot — ez akár egy percet is igénybe vehet. Ne koppints újra a Csatlakozásra.</string>
     <string name="main_phone_hotspot_hint">Kapcsold be az Android hotspotot a műszerfalon látható SSID-vel és jelszóval, majd várj — a motor a telefonodhoz csatlakozik</string>

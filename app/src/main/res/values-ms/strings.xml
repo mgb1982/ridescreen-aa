@@ -543,7 +543,6 @@
     <string name="main_aa_need_nearby_message">Sambung Android Auto memerlukan Peranti berdekatan (Bluetooth) supaya telefon boleh memulakan unjuran wayarles. Berikan Peranti berdekatan, hidupkan Bluetooth, kemudian ketik Sambung semula.\n\nCermin dan Peta tidak memerlukan ini.</string>
     <string name="main_aa_need_bt_on_message">Hidupkan Bluetooth, kemudian ketik Sambung semula. Sambung Android Auto menggunakan Bluetooth untuk memulakan unjuran wayarles pada binaan Android Auto yang lebih baharu.\n\nCermin dan Peta tidak memerlukan ini.</string>
     <string name="main_aa_need_nearby_settings">Buka tetapan</string>
-    <string name="conn_detail_wifi_picker">Luluskan pemilih Wi‑Fi / peranti telefon (jangan biarkan terbuka), kemudian Sambung semula</string>
     <string name="conn_detail_easyconn_offline">Wi‑Fi motosikal aktif tetapi EasyConn di luar talian — biarkan QR gandingan terbuka pada papan pemuka</string>
     <string name="conn_detail_waiting_dash">Menunggu papan pemuka membuka pautan — boleh mengambil masa sehingga seminit. Jangan ketik Sambung lagi.</string>
     <string name="main_hide_logs">Sembunyi log</string>

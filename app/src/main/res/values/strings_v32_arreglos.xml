@@ -6,4 +6,6 @@
     <string name="closed_body">Some phones close apps to save battery or memory, even while they are in use.\n\nTo avoid it: open the app\'s settings, tap Battery and choose the option without restrictions.\n\nIf you closed it yourself, ignore this.</string>
     <string name="closed_notif_title">The phone closed RideScreen</string>
     <string name="closed_notif_text">Tap to go on with the dash</string>
+    <string name="conn_not_connected">Not connected</string>
+    <string name="conn_detail_looking">Still looking for the bike: switch it on and put the dash on its screen mirroring interface (screen 3 on the 125X)</string>
 </resources>

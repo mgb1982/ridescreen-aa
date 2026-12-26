@@ -624,7 +624,6 @@
     <string name="main_aa_need_nearby_message">A ligação Android Auto precisa da permissão Dispositivos próximos (Bluetooth) para o telemóvel iniciar a projeção sem fios. Concede a permissão, ativa o Bluetooth e toca novamente em Ligar.\n\nEspelho e Mapa não precisam desta permissão.</string>
     <string name="main_aa_need_bt_on_message">Ativa o Bluetooth e toca novamente em Ligar. As versões recentes do Android Auto usam Bluetooth para iniciar a projeção sem fios.\n\nEspelho e Mapa não precisam disto.</string>
     <string name="main_aa_need_nearby_settings">Abrir definições</string>
-    <string name="conn_detail_wifi_picker">Aprova o seletor de Wi-Fi / dispositivos do telemóvel (não o deixes aberto) e toca novamente em Ligar.</string>
     <string name="conn_detail_easyconn_offline">O Wi-Fi da mota está ativo, mas o EasyConn está offline; mantém aberto o QR de emparelhamento no painel.</string>
     <string name="conn_detail_waiting_dash">À espera que o painel abra a ligação: pode demorar até um minuto. Não toques novamente em Ligar.</string>
     <string name="main_phone_hotspot_hint">Ativa o ponto de acesso Android com o SSID e a palavra-passe apresentados no painel da mota e espera que a mota se ligue ao telemóvel.</string>

@@ -632,7 +632,6 @@
     <string name="main_aa_need_nearby_message">Połączenie Android Auto wymaga uprawnienia Urządzenia w pobliżu (Bluetooth), aby telefon mógł rozpocząć projekcję bezprzewodową. Przyznaj uprawnienie Urządzenia w pobliżu, włącz Bluetooth, a następnie ponownie dotknij Połącz.\n\nLustro i Mapa nie wymagają tego.</string>
     <string name="main_aa_need_bt_on_message">Włącz Bluetooth, a następnie ponownie dotknij Połącz. Połączenie Android Auto używa Bluetooth do uruchomienia projekcji bezprzewodowej w nowszych wersjach Android Auto.\n\nLustro i Mapa nie wymagają tego.</string>
     <string name="main_aa_need_nearby_settings">Otwórz ustawienia</string>
-    <string name="conn_detail_wifi_picker">Zatwierdź okno wyboru Wi‑Fi / urządzenia w telefonie (nie zostawiaj go otwartego), a następnie ponownie dotknij Połącz</string>
     <string name="conn_detail_easyconn_offline">Wi‑Fi motocykla działa, ale EasyConn jest offline — zostaw otwarty kod QR parowania na ekranie motocykla</string>
     <string name="conn_detail_waiting_dash">Czekam, aż ekran motocykla otworzy łącze — może to potrwać do minuty. Nie dotykaj ponownie Połącz.</string>
     <string name="main_phone_hotspot_hint">Włącz hotspot Androida z SSID i hasłem pokazanymi na ekranie motocykla, a potem czekaj — motocykl dołączy do telefonu</string>

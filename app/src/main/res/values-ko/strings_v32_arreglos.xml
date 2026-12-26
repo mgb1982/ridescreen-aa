@@ -6,4 +6,6 @@
     <string name="closed_body">일부 휴대폰은 배터리나 메모리를 아끼려고 사용 중인 앱도 종료합니다.\n\n이를 막으려면 앱 설정을 열고 배터리를 누른 다음 제한 없음 옵션을 선택하세요.\n\n직접 종료했다면 무시하세요.</string>
     <string name="closed_notif_title">휴대폰이 RideScreen을 종료했습니다</string>
     <string name="closed_notif_text">눌러서 계기판에 계속 표시하기</string>
+    <string name="conn_not_connected">연결되지 않음</string>
+    <string name="conn_detail_looking">오토바이를 계속 찾는 중입니다: 오토바이를 켜고 계기판을 화면 미러링 화면(125X에서는 3번 화면)으로 설정하세요</string>
 </resources>

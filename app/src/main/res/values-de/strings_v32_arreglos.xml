@@ -6,4 +6,6 @@
     <string name="closed_body">Manche Telefone schließen Apps, um Akku oder Speicher zu sparen, auch wenn sie gerade benutzt werden.\n\nSo vermeidest du das: Öffne die App-Einstellungen, tippe auf Akku und wähle die Option ohne Einschränkungen.\n\nFalls du sie selbst geschlossen hast, ignoriere diesen Hinweis.</string>
     <string name="closed_notif_title">Das Telefon hat RideScreen beendet</string>
     <string name="closed_notif_text">Tippe, um auf dem Motorrad-Display weiterzumachen</string>
+    <string name="conn_not_connected">Nicht verbunden</string>
+    <string name="conn_detail_looking">Das Motorrad wird noch gesucht: Schalte es ein und öffne auf dem Display die Bildschirmspiegelung (beim 125X Bildschirm 3)</string>
 </resources>

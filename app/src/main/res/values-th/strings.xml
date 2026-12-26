@@ -545,7 +545,6 @@
     <string name="main_aa_need_nearby_message">การเชื่อมต่อ Android Auto ต้องใช้สิทธิ์อุปกรณ์ใกล้เคียง (Bluetooth) เพื่อให้โทรศัพท์เริ่มฉายภาพแบบไร้สาย อนุญาตสิทธิ์อุปกรณ์ใกล้เคียง เปิด Bluetooth แล้วแตะเชื่อมต่ออีกครั้ง\n\nฉายหน้าจอและแผนที่ไม่ต้องใช้สิทธิ์นี้</string>
     <string name="main_aa_need_bt_on_message">เปิด Bluetooth แล้วแตะเชื่อมต่ออีกครั้ง การเชื่อมต่อ Android Auto ใช้ Bluetooth เพื่อเริ่มฉายภาพแบบไร้สายใน Android Auto รุ่นใหม่\n\nฉายหน้าจอและแผนที่ไม่ต้องใช้สิทธิ์นี้</string>
     <string name="main_aa_need_nearby_settings">เปิดการตั้งค่า</string>
-    <string name="conn_detail_wifi_picker">อนุมัติหน้าต่างเลือก Wi‑Fi / อุปกรณ์ของโทรศัพท์ (อย่าปล่อยหน้าต่างนี้ค้างไว้) แล้วแตะเชื่อมต่ออีกครั้ง</string>
     <string name="conn_detail_easyconn_offline">Wi‑Fi ของรถทำงานอยู่ แต่ EasyConn ออฟไลน์ เปิด QR สำหรับจับคู่ค้างไว้บนหน้าปัด</string>
     <string name="conn_detail_waiting_dash">กำลังรอให้หน้าปัดเปิดการเชื่อมต่อ อาจใช้เวลาถึงหนึ่งนาที อย่าแตะเชื่อมต่ออีกครั้ง</string>
 

@@ -546,7 +546,6 @@
     <string name="main_aa_need_nearby_message">Android Auto Connect needs Nearby devices (Bluetooth) so the phone can start wireless projection. Grant Nearby, turn Bluetooth on, then tap Connect again.\n\nMirror and Map do not need this.</string>
     <string name="main_aa_need_bt_on_message">Turn Bluetooth on, then tap Connect again. Android Auto Connect uses Bluetooth to start wireless projection on newer Android Auto builds.\n\nMirror and Map do not need this.</string>
     <string name="main_aa_need_nearby_settings">Open settings</string>
-    <string name="conn_detail_wifi_picker">Approve the phone\'s Wi‑Fi / device picker (don\'t leave it open), then Connect again</string>
     <string name="conn_detail_easyconn_offline">Bike Wi‑Fi is up but EasyConn is offline — keep the pairing QR open on the dash</string>
     <string name="conn_detail_waiting_dash">Waiting for the dash to open the link — it can take up to a minute. Don\'t tap Connect again.</string>
 

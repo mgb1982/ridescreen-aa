@@ -630,7 +630,6 @@
     <string name="main_aa_need_nearby_message">Připojení Android Auto potřebuje Zařízení v okolí (Bluetooth), aby telefon mohl spustit bezdrátové promítání. Udělte Zařízení v okolí, zapněte Bluetooth a pak znovu klepněte na Připojit.\n\nZrcadlení a mapa to nepotřebují.</string>
     <string name="main_aa_need_bt_on_message">Zapněte Bluetooth a pak znovu klepněte na Připojit. Připojení Android Auto používá Bluetooth ke spuštění bezdrátového promítání u novějších verzí Android Auto.\n\nZrcadlení a mapa to nepotřebují.</string>
     <string name="main_aa_need_nearby_settings">Otevřít nastavení</string>
-    <string name="conn_detail_wifi_picker">Potvrďte výběr Wi‑Fi / zařízení v telefonu (nenechávejte ho otevřený) a pak znovu klepněte na Připojit</string>
     <string name="conn_detail_easyconn_offline">Wi‑Fi motocyklu běží, ale EasyConn je offline – nechte párovací QR otevřený na desce</string>
     <string name="conn_detail_waiting_dash">Čeká se, až deska otevře odkaz – může to trvat až minutu. Znovu neklepejte na Připojit.</string>
     <string name="main_phone_hotspot_hint">Zapněte hotspot Androidu s SSID a heslem zobrazeným na desce a počkejte – motocykl se připojí k vašemu telefonu</string>

@@ -6,4 +6,6 @@
     <string name="closed_body">Alguns mòbils tanquen apps per estalviar bateria o memòria, encara que s\'estiguin fent servir.\n\nPer evitar-ho: obre la configuració de l\'app, toca Bateria i tria l\'opció sense restriccions.\n\nSi la vas tancar tu, no en facis cas.</string>
     <string name="closed_notif_title">El mòbil ha tancat RideScreen</string>
     <string name="closed_notif_text">Toca per continuar al quadre</string>
+    <string name="conn_not_connected">Sense connectar</string>
+    <string name="conn_detail_looking">Continuo buscant la moto: encén-la i posa el quadre a la interfície de screen mirroring (a la 125X, la 3)</string>
 </resources>

@@ -86,7 +86,7 @@ internal object DashReport {
         if (dash == null) return old
         return when (phase) {
             Phase.STREAMING -> Outcome(dash, OK)
-            // MIRRORING is where the map and mirroring modes start, before any connection; their first frame says STREAMING.
+            // MIRRORING is where the map and mirroring modes started until 3.1, before any connection; their first frame says STREAMING.
             Phase.MIRRORING, Phase.JOINING_WIFI, Phase.PXC_CONNECTING -> if (old?.dash == dash) old else Outcome(dash, FAIL)
             else -> old
         }
@@ -166,6 +166,15 @@ internal object DashReport {
             automatic = false
             if (allowed(ctx)) AnonymousTelemetry.onAttemptEnded(ctx)
         }
+    }
+
+    /**
+     * The bike's Wi-Fi was not joined at the first try. The app goes on by itself, so no phase ends the attempt, but whoever
+     * closes it now has to count as somebody who tried.
+     */
+    fun onNotJoined() {
+        val ctx = app ?: return
+        if (attempting && allowed(ctx)) AnonymousTelemetry.onAttemptEnded(ctx)
     }
 
     /** The dash opened a connection to the phone (or took the picture's settings, on Yunmo dashes). */

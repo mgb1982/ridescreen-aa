@@ -6,4 +6,6 @@
     <string name="closed_body">Certains téléphones ferment des applis pour économiser la batterie ou la mémoire, même quand elles sont utilisées.\n\nPour l’éviter : ouvre les paramètres de l’appli, touche Batterie et choisis l’option sans restriction.\n\nSi c’est toi qui l’as fermée, ignore ce message.</string>
     <string name="closed_notif_title">Le téléphone a fermé RideScreen</string>
     <string name="closed_notif_text">Touche pour reprendre sur le tableau de bord</string>
+    <string name="conn_not_connected">Non connecté</string>
+    <string name="conn_detail_looking">Je cherche toujours la moto : allume-la et affiche l’interface de duplication d’écran du tableau de bord (écran 3 sur la 125X)</string>
 </resources>

@@ -6,4 +6,6 @@
     <string name="closed_body">Alcuni telefoni chiudono le app per risparmiare batteria o memoria, anche mentre le usi.\n\nPer evitarlo: apri le impostazioni dell\'app, tocca Batteria e scegli l\'opzione senza restrizioni.\n\nSe l\'hai chiusa tu, ignora questo avviso.</string>
     <string name="closed_notif_title">Il telefono ha chiuso RideScreen</string>
     <string name="closed_notif_text">Tocca per riprendere sul cruscotto</string>
+    <string name="conn_not_connected">Non collegato</string>
+    <string name="conn_detail_looking">Sto ancora cercando la moto: accendila e metti il cruscotto sull\'interfaccia di screen mirroring (la schermata 3 sulla 125X)</string>
 </resources>

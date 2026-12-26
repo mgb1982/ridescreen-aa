@@ -6,4 +6,6 @@
     <string name="closed_body">Egyes telefonok akkumulátor- vagy memóriatakarékosságból bezárják az alkalmazásokat, még használat közben is.\n\nÍgy kerülheted el: nyisd meg az alkalmazás beállításait, koppints az Akkumulátor elemre, és válaszd a korlátozás nélküli lehetőséget.\n\nHa te zártad be, hagyd figyelmen kívül.</string>
     <string name="closed_notif_title">A telefon bezárta a RideScreent</string>
     <string name="closed_notif_text">Koppints a folytatáshoz a műszerfalon</string>
+    <string name="conn_not_connected">Nincs kapcsolat</string>
+    <string name="conn_detail_looking">A motor keresése még tart: kapcsold be, és állítsd a műszerfalat a képtükrözési felületre (a 125X-en a 3. képernyő)</string>
 </resources>

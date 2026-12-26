@@ -510,7 +510,6 @@
     <string name="main_aa_need_nearby_message">Свързването на Android Auto изисква Устройства наблизо (Bluetooth), за да може телефонът да стартира безжично прожектиране. Предоставете достъп до Устройства наблизо, включете Bluetooth и след това докоснете Свързване отново.\n\nОгледален и Карта не се нуждаят от това.</string>
     <string name="main_aa_need_bt_on_message">Включете Bluetooth, след което докоснете Свързване отново. Свързването на Android Auto използва Bluetooth за стартиране на безжично прожектиране при по-нови версии на Android Auto.\n\nОгледален и Карта не се нуждаят от това.</string>
     <string name="main_aa_need_nearby_settings">Отвори настройките</string>
-    <string name="conn_detail_wifi_picker">Одобрете изскачащия прозорец за Wi‑Fi / избор на устройство на телефона (не го оставяйте отворен), след което се свържете отново</string>
     <string name="conn_detail_easyconn_offline">Wi‑Fi мрежата на мотора е активна, но EasyConn е офлайн — дръжте екрана за сдвояване с QR кода отворен на таблото</string>
     <string name="conn_detail_waiting_dash">Изчакване таблото да отвори връзката — може да отнеме до минута. Не натискайте отново „Свързване“.</string>
 

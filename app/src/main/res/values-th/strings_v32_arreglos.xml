@@ -6,4 +6,6 @@
     <string name="closed_body">โทรศัพท์บางรุ่นปิดแอปเพื่อประหยัดแบตเตอรี่หรือหน่วยความจำ แม้กำลังใช้งานอยู่\n\nวิธีป้องกัน: เปิดการตั้งค่าของแอป แตะแบตเตอรี่ แล้วเลือกตัวเลือกที่ไม่มีข้อจำกัด\n\nถ้าคุณปิดเอง ไม่ต้องสนใจข้อความนี้</string>
     <string name="closed_notif_title">โทรศัพท์ปิด RideScreen</string>
     <string name="closed_notif_text">แตะเพื่อใช้งานบนหน้าปัดต่อ</string>
+    <string name="conn_not_connected">ยังไม่ได้เชื่อมต่อ</string>
+    <string name="conn_detail_looking">กำลังค้นหารถอยู่: เปิดรถและตั้งหน้าปัดไว้ที่อินเทอร์เฟซฉายหน้าจอ (หน้าจอ 3 บน 125X)</string>
 </resources>

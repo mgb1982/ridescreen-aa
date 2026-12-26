@@ -623,7 +623,6 @@
     <string name="main_aa_need_nearby_message">La connexion Android Auto nécessite l’autorisation Appareils à proximité (Bluetooth) pour démarrer la projection sans fil. Autorise-la, active Bluetooth, puis appuie de nouveau sur Connect.\n\nMirror et Carte n’en ont pas besoin.</string>
     <string name="main_aa_need_bt_on_message">Active Bluetooth, puis appuie de nouveau sur Connect. Les versions récentes d’Android Auto utilisent Bluetooth pour démarrer la projection sans fil.\n\nMirror et Carte n’en ont pas besoin.</string>
     <string name="main_aa_need_nearby_settings">Ouvrir les paramètres</string>
-    <string name="conn_detail_wifi_picker">Valide le sélecteur Wi‑Fi / appareils du téléphone (ne le laisse pas ouvert), puis appuie de nouveau sur Connect</string>
     <string name="conn_detail_easyconn_offline">Le Wi‑Fi de la moto fonctionne, mais EasyConn est hors ligne : laisse le QR d’association affiché sur l’écran de la moto</string>
     <string name="conn_detail_waiting_dash">En attente de l\'ouverture de la liaison par le tableau de bord : cela peut prendre jusqu\'à une minute. N\'appuie pas de nouveau sur Connecter.</string>
     <string name="main_phone_hotspot_hint">Active le point d’accès Android avec le SSID et le mot de passe affichés sur l’écran de la moto, puis attends que la moto se connecte au téléphone</string>

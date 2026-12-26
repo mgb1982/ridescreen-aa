@@ -22,13 +22,13 @@ class DashScreenHintTest {
         val dirs = File("src/main/res").listFiles { f -> f.name.startsWith("values") }!!
         var seen = 0
         for (d in dirs) for (f in d.listFiles { x -> x.extension == "xml" }!!) {
-            for (m in Regex("""<string name="(conn_detail_bike_wifi_not_found|conn_detail_dash_no_media|help_interfaces_body)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).findAll(f.readText())) {
+            for (m in Regex("""<string name="(conn_detail_bike_wifi_not_found|conn_detail_looking|conn_detail_dash_no_media|help_interfaces_body)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).findAll(f.readText())) {
                 seen++
                 assertTrue("${d.name} ${m.groupValues[1]}", "125X" in m.groupValues[2])
                 val out = DashScreenHint.fit(m.groupValues[2], "37504")
                 assertFalse("${d.name} ${m.groupValues[1]}: $out", "125X" in out || "  " in out || " ," in out)
             }
         }
-        assertTrue("$seen", seen >= 3 * 20)
+        assertTrue("$seen", seen >= 4 * 20)
     }
 }

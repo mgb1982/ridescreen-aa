@@ -6,4 +6,6 @@
     <string name="closed_body">Některé telefony zavírají aplikace, aby šetřily baterii nebo paměť, i když se právě používají.\n\nJak tomu předejít: otevřete nastavení aplikace, klepněte na Baterie a vyberte možnost bez omezení.\n\nPokud jste ji zavřeli sami, nevšímejte si toho.</string>
     <string name="closed_notif_title">Telefon zavřel RideScreen</string>
     <string name="closed_notif_text">Klepnutím pokračujte na displeji motorky</string>
+    <string name="conn_not_connected">Nepřipojeno</string>
+    <string name="conn_detail_looking">Motocykl se stále hledá: zapněte ho a přepněte desku na rozhraní zrcadlení obrazovky (obrazovka 3 u 125X)</string>
 </resources>

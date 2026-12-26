@@ -6,4 +6,6 @@
     <string name="closed_body">有些手机为了省电或释放内存，会关闭正在使用的应用。\n\n避免方法：打开应用设置，点“电池”，选择不受限制的选项。\n\n如果是自己关闭的，请忽略。</string>
     <string name="closed_notif_title">手机关闭了 RideScreen</string>
     <string name="closed_notif_text">点按以继续在仪表上显示</string>
+    <string name="conn_not_connected">未连接</string>
+    <string name="conn_detail_looking">仍在寻找摩托车：请打开摩托车，把仪表切到投屏界面（125X 上是第 3 屏）</string>
 </resources>

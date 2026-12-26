@@ -636,7 +636,6 @@
     <string name="main_aa_need_nearby_message">Android Auto Bağlan, telefonun kablosuz yansıtmayı başlatabilmesi için Yakındaki cihazlara (Bluetooth) ihtiyaç duyar. Yakındakilere izin ver, Bluetooth\'u aç, sonra tekrar Bağlan\'a dokun.\n\nYansıtma ve Harita bunu gerektirmez.</string>
     <string name="main_aa_need_bt_on_message">Bluetooth\'u aç, sonra tekrar Bağlan\'a dokun. Android Auto Bağlan, yeni Android Auto sürümlerinde kablosuz yansıtmayı başlatmak için Bluetooth kullanır.\n\nYansıtma ve Harita bunu gerektirmez.</string>
     <string name="main_aa_need_nearby_settings">Ayarları aç</string>
-    <string name="conn_detail_wifi_picker">Telefonun Wi‑Fi / cihaz seçicisini onayla (açık bırakma), sonra tekrar Bağlan</string>
     <string name="conn_detail_easyconn_offline">Motor Wi‑Fi\'si açık ama EasyConn çevrimdışı — eşleştirme QR\'ını ekranda açık tut</string>
     <string name="conn_detail_waiting_dash">Ekranın bağlantıyı açması bekleniyor — bir dakikaya kadar sürebilir. Tekrar Bağlan\'a dokunma.</string>
     <string name="main_phone_hotspot_hint">Android erişim noktasını ekranda gösterilen SSID ve şifreyle aç, sonra bekle — motor telefonuna bağlanır</string>

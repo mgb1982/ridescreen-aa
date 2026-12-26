@@ -623,7 +623,6 @@
     <string name="main_aa_need_nearby_message">Die Android-Auto-Verbindung benötigt die Berechtigung für Geräte in der Nähe (Bluetooth), damit das Telefon die drahtlose Projektion starten kann. Erteile die Berechtigung, aktiviere Bluetooth und tippe erneut auf Verbinden.\n\nMirror und Karte benötigen diese Berechtigung nicht.</string>
     <string name="main_aa_need_bt_on_message">Aktiviere Bluetooth und tippe erneut auf Verbinden. Neuere Versionen von Android Auto verwenden Bluetooth, um die drahtlose Projektion zu starten.\n\nMirror und Karte benötigen dies nicht.</string>
     <string name="main_aa_need_nearby_settings">Einstellungen öffnen</string>
-    <string name="conn_detail_wifi_picker">Bestätige den WLAN- / Geräteauswahldialog des Telefons (lass ihn nicht geöffnet), und tippe erneut auf Connect.</string>
     <string name="conn_detail_easyconn_offline">Das Motorrad-WLAN ist aktiv, aber EasyConn ist offline. Lass den Kopplungs-QR-Code auf dem Motorraddisplay geöffnet.</string>
     <string name="conn_detail_waiting_dash">Warte, bis das Cockpit die Verbindung öffnet – das kann bis zu einer Minute dauern. Nicht erneut auf Verbinden tippen.</string>
     <string name="main_phone_hotspot_hint">Aktiviere den Android-Hotspot mit der SSID und dem Passwort, die auf dem Motorraddisplay angezeigt werden, und warte, bis sich das Motorrad mit deinem Telefon verbindet.</string>

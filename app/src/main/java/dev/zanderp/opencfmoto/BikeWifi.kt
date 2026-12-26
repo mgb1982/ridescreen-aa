@@ -328,27 +328,14 @@ object BikeWifi {
                     else "Wi-Fi join unavailable after ${timeoutSec}s " +
                         "(bike off, out of range, declined, or system picker timed out) — will retry",
                 )
-                // First join often means the system Wi‑Fi / Nearby picker was ignored — surface it.
+                // First join often means the system Wi‑Fi / Nearby picker was ignored — surface it. Not when the other
+                // transport takes over: that one says what it is doing.
                 if (!firstDelivered) {
                     logCb?.invoke(
                         "→ TAP the phone's Wi‑Fi / device picker NOW (SSID of the bike), " +
-                            "or join that network in Settings → Wi‑Fi, then Connect again",
+                            "or join that network in Settings → Wi‑Fi",
                     )
-                    try {
-                        // Tell the two cases apart: picker ignored vs. the bike's Wi‑Fi not around.
-                        val ctx = appContext
-                        val inRange = if (ctx != null) isSsidInRange(ctx, ssid) else null
-                        val detail = when {
-                            ctx == null -> "Approve the phone's Wi‑Fi / device picker, then Connect again"
-                            inRange == false -> {
-                                logCb?.invoke("[WIFI] bike Wi‑Fi $ssid not in a fresh scan — bike off / dash not on the phone screen?")
-                                DashScreenHint.text(ctx, R.string.conn_detail_bike_wifi_not_found)
-                            }
-                            else -> ctx.getString(R.string.conn_detail_wifi_picker)
-                        }
-                        ConnectionState.set(Phase.ERROR, detail)
-                    } catch (_: Exception) {
-                    }
+                    if (onFirstJoinFailedCb == null) try { stillLooking() } catch (_: Exception) {}
                 }
                 // Join timed out with no live Network — make sure we aren't still pinned to a
                 // previous dead bike AP (resume / auto-connect path).
@@ -383,6 +370,27 @@ object BikeWifi {
             // or a permission taken away: the app used to close here. The next Connect asks again.
             logCb?.invoke("[WIFI] the phone did not take the Wi-Fi request: ${e.javaClass.simpleName}")
         }
+    }
+
+    /**
+     * The bike hasn't been joined yet and its Wi‑Fi is asked for again in a few seconds, without the rider: what to do
+     * meanwhile, and not an error. Until 3.1 it was one for four seconds ("switch it on and tap Connect") and then "link
+     * dropped", with nothing ever linked.
+     */
+    private fun stillLooking() {
+        val ctx = appContext ?: return
+        // Tell the two cases apart: picker ignored vs. the bike's Wi‑Fi not around.
+        val away = isSsidInRange(ctx, ssid) == false
+        if (away) logCb?.invoke("[WIFI] bike Wi‑Fi $ssid not in a fresh scan — bike off / dash not on the phone screen?")
+        if (rejoinAttempts == 0) DashReport.onNotJoined()
+        // Android Auto's own error comes first, and a parked session already says it waits for the bike.
+        if (ConnectionState.phase == Phase.ERROR || ConnectionState.phase == Phase.WAITING_FOR_BIKE) return
+        val text = if (away) DashScreenHint.text(ctx, R.string.conn_detail_looking) else ctx.getString(R.string.wifi_picker_hint, ssid)
+        if (ConnectionState.phase == Phase.JOINING_WIFI && ConnectionState.detail == text) return
+        ConnectionState.set(
+            Phase.JOINING_WIFI, text,
+            if (away) "the bike's Wi-Fi is not around, still looking" else "the bike's Wi-Fi was not joined, asking again", passing = true,
+        )
     }
 
     @Volatile private var linkLogged = false
@@ -448,8 +456,8 @@ object BikeWifi {
             if (!active) return@postDelayed
             val lostForS = if (down > 0L) (android.os.SystemClock.elapsedRealtime() - down) / 1000 else 0L
             logCb?.invoke("re-requesting bike Wi-Fi (attempt $rejoinAttempts) … [down ${lostForS}s]")
-            // Don't stomp the WAITING_FOR_BIKE state the service sets once AA is parked.
-            if (ConnectionState.phase != Phase.WAITING_FOR_BIKE) {
+            // Don't stomp the WAITING_FOR_BIKE state the service sets once AA is parked. Never joined: see [stillLooking].
+            if (firstDelivered && ConnectionState.phase != Phase.WAITING_FOR_BIKE) {
                 ConnectionState.set(
                     Phase.RECONNECTING,
                     appContext?.getString(R.string.conn_detail_waiting_bike_wifi) ?: "waiting for bike Wi-Fi",

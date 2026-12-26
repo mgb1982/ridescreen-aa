@@ -630,7 +630,6 @@
     <string name="main_aa_need_nearby_message">Conectarea Android Auto are nevoie de Dispozitive din apropiere (Bluetooth) ca telefonul să poată porni proiecția wireless. Acordă permisiunea Dispozitive din apropiere, pornește Bluetooth, apoi atinge din nou Conectează.\n\nOglindirea și Harta nu au nevoie de asta.</string>
     <string name="main_aa_need_bt_on_message">Pornește Bluetooth, apoi atinge din nou Conectează. Conectarea Android Auto folosește Bluetooth ca să pornească proiecția wireless pe versiunile mai noi de Android Auto.\n\nOglindirea și Harta nu au nevoie de asta.</string>
     <string name="main_aa_need_nearby_settings">Deschide setările</string>
-    <string name="conn_detail_wifi_picker">Aprobă selectorul de Wi‑Fi / dispozitiv al telefonului (nu-l lăsa deschis), apoi conectează-te din nou</string>
     <string name="conn_detail_easyconn_offline">Wi‑Fi-ul moto e activ, dar EasyConn e offline — ține deschis QR-ul de asociere pe bord</string>
     <string name="conn_detail_waiting_dash">Se așteaptă ca bordul să deschidă legătura — poate dura până la un minut. Nu atinge din nou Conectează.</string>
     <string name="main_phone_hotspot_hint">Pornește hotspotul Android cu SSID-ul și parola afișate pe bord, apoi așteaptă — moto se conectează la telefonul tău</string>

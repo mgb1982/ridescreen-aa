@@ -19,6 +19,10 @@ enum class Phase(@StringRes val labelRes: Int, val logLabel: String, val busy: B
     JOINING_WIFI(R.string.conn_joining_wifi, "Connecting to bike Wi-Fi…", true),
     PXC_CONNECTING(R.string.conn_pxc_connecting, "Linking to dashboard…", true),
     STREAMING(R.string.conn_streaming, "Connected — projecting to dash", false),
+    /**
+     * Not set any more (3.2). The map and mirroring modes went through it before connecting, so the chime and the widget
+     * said "connected" at once and the map was called a mirrored screen. Their picture is [STREAMING], as with Android Auto.
+     */
     MIRRORING(R.string.conn_mirroring, "Mirroring screen to dash", false),
     RECONNECTING(R.string.conn_reconnecting, "Link dropped — reconnecting…", true),
     WAITING_FOR_BIKE(R.string.conn_waiting_for_bike, "Bike out of range — waiting…", true),
@@ -40,6 +44,28 @@ object ConnectionState {
 
     @Volatile private var current = ConnectionDetail()
 
+    /** A picture has got to the dash since this connection was asked for. */
+    @Volatile
+    var pictured = false
+        private set
+
+    /** What the present phase is called on screen. */
+    val labelRes: Int get() = labelOf(phase, pictured, detail.isNotBlank())
+
+    /** Before the first picture nothing was "dropped", and an error that explains itself doesn't send anybody to the logs. */
+    internal fun labelOf(phase: Phase, pictured: Boolean, explained: Boolean): Int = when {
+        phase == Phase.RECONNECTING && !pictured -> Phase.PXC_CONNECTING.labelRes
+        phase == Phase.ERROR && explained -> R.string.conn_not_connected
+        else -> phase.labelRes
+    }
+
+    /** Whether a picture has been seen once in [phase]; a connection asked for anew, or over, starts again. */
+    internal fun picturedAfter(phase: Phase, before: Boolean): Boolean = when (phase) {
+        Phase.STREAMING -> true
+        Phase.STARTING_AA, Phase.JOINING_WIFI, Phase.STOPPED, Phase.IDLE -> false
+        else -> before
+    }
+
     /** [detail] as support reads it: the English text when the one on screen is translated. Logs, reports and checks use it. */
     val logDetail: String get() = current.english
 
@@ -59,6 +85,7 @@ object ConnectionState {
     fun set(newPhase: Phase, shown: String, english: String, passing: Boolean = false) = move(newPhase, shown, english, passing)
 
     private fun move(newPhase: Phase, newDetail: String?, english: String?, passing: Boolean) {
+        pictured = picturedAfter(newPhase, pictured)
         phase = newPhase
         current = current.next(newPhase, newDetail, passing, english)
         val d = detail

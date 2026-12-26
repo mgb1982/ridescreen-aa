@@ -36,7 +36,7 @@ class DashReportTest {
         assertEquals(Outcome("37426", OK), DashReport.next(started, "37426", Phase.STREAMING))
     }
 
-    /** The map and mirroring modes say MIRRORING before they connect, so by itself it is no picture. */
+    /** The map and mirroring modes said MIRRORING before they connected, so by itself it is no picture. */
     @Test fun startingToMirrorIsNotAPicture() {
         val started = DashReport.next(null, "37426", Phase.MIRRORING)
         assertEquals(Outcome("37426", FAIL), started)

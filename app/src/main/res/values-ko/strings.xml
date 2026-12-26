@@ -633,7 +633,6 @@
     <string name="main_aa_need_nearby_message">Android Auto 연결에는 휴대폰이 무선 프로젝션을 시작할 수 있도록 근처 기기(Bluetooth) 권한이 필요합니다. 근처 기기를 허용하고, Bluetooth를 켠 다음 연결을 다시 누르세요.\n\n미러링과 지도에는 필요하지 않습니다.</string>
     <string name="main_aa_need_bt_on_message">Bluetooth를 켠 다음 연결을 다시 누르세요. 최신 Android Auto에서는 Android Auto 연결이 무선 프로젝션을 시작할 때 Bluetooth를 사용합니다.\n\n미러링과 지도에는 필요하지 않습니다.</string>
     <string name="main_aa_need_nearby_settings">설정 열기</string>
-    <string name="conn_detail_wifi_picker">휴대폰의 Wi‑Fi / 기기 선택 창을 승인하고(열어 두지 마세요), 연결을 다시 누르세요</string>
     <string name="conn_detail_easyconn_offline">오토바이 Wi‑Fi는 켜져 있지만 EasyConn이 오프라인입니다 — 계기판에 페어링 QR을 계속 띄워 두세요</string>
     <string name="conn_detail_waiting_dash">계기판이 연결을 열기를 기다리는 중입니다. 최대 1분이 걸릴 수 있으니 연결을 다시 누르지 마세요.</string>
     <string name="main_phone_hotspot_hint">계기판에 표시된 SSID와 비밀번호로 Android 핫스팟을 켠 뒤 기다리세요 — 오토바이가 휴대폰에 연결됩니다</string>

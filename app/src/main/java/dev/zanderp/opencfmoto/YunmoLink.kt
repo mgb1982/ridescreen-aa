@@ -213,7 +213,7 @@ class YunmoLink(
         )
         DashReport.onDashAnswered()
         ConnectionState.set(
-            Phase.PXC_CONNECTING,
+            Phase.PXC_CONNECTING, BikeMemory.lastBikeName(context).orEmpty(),
             "Yunmo :$port ${encW}x${encH}" + if (preferMapNav) " map-nav" else " mirror",
         )
 
@@ -497,7 +497,7 @@ class YunmoLink(
             if (oemMapMode) unackedSinceAck++
             lastFrameAt = System.currentTimeMillis()
             if (framesSent == 1) {
-                ConnectionState.set(Phase.STREAMING, "Yunmo :$port ${encW}x${encH}")
+                ConnectionState.set(Phase.STREAMING, BikeMemory.lastBikeName(context).orEmpty(), "Yunmo :$port ${encW}x${encH}")
             }
             onFrameSent?.invoke()
             val nal = YunmoFrame.annexBNalType(au)

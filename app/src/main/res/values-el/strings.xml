@@ -546,7 +546,6 @@
     <string name="main_aa_need_nearby_message">Η σύνδεση Android Auto χρειάζεται την άδεια Κοντινές συσκευές (Bluetooth), ώστε το τηλέφωνο να ξεκινήσει ασύρματη προβολή. Δώσε την άδεια, ενεργοποίησε το Bluetooth και πάτησε ξανά Σύνδεση.\n\nΟ Κατοπτρισμός και ο Χάρτης δεν τη χρειάζονται.</string>
     <string name="main_aa_need_bt_on_message">Ενεργοποίησε το Bluetooth και πάτησε ξανά Σύνδεση. Οι νεότερες εκδόσεις Android Auto χρησιμοποιούν Bluetooth για να ξεκινήσουν την ασύρματη προβολή.\n\nΟ Κατοπτρισμός και ο Χάρτης δεν το χρειάζονται.</string>
     <string name="main_aa_need_nearby_settings">Άνοιγμα ρυθμίσεων</string>
-    <string name="conn_detail_wifi_picker">Επιβεβαίωσε το παράθυρο επιλογής Wi‑Fi / συσκευής του τηλεφώνου (μην το αφήσεις ανοιχτό) και μετά πάτησε ξανά Σύνδεση</string>
     <string name="conn_detail_easyconn_offline">Το Wi‑Fi της μοτοσικλέτας λειτουργεί, αλλά το EasyConn είναι εκτός σύνδεσης — άφησε ανοιχτό το QR σύζευξης στο ταμπλό</string>
     <string name="conn_detail_waiting_dash">Αναμονή για να ανοίξει τη σύνδεση ο πίνακας οργάνων — μπορεί να πάρει έως ένα λεπτό. Μην πατήσετε ξανά Σύνδεση.</string>
 

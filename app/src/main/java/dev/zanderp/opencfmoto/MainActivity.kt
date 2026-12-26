@@ -102,7 +102,7 @@ class MainActivity : AppCompatActivity() {
             // Mirror path (screen projection already armed): connect straight away.
             applyProfile(qr)
             MirrorOrientationLock.apply(this)
-            ConnectionState.set(Phase.MIRRORING, BikeMemory.lastBikeName(this) ?: qr.ssid)
+            ConnectionState.set(Phase.JOINING_WIFI, BikeMemory.lastBikeName(this) ?: qr.ssid)
             joinWifi(qr, gateOnAaSteady = false)
             // Same as startMirrorLink: single-app capture needs the shared app visible.
             moveTaskToBack(true)
@@ -2188,7 +2188,7 @@ class MainActivity : AppCompatActivity() {
     /** Update the big status header + Connect button label from a [ConnectionState] transition. */
     private fun renderStatus(phase: Phase, detail: String) {
         maybeStartLive()
-        statusView.text = getString(phase.labelRes) +
+        statusView.text = getString(ConnectionState.labelRes) +
             (if (ClockLab.resyncInProgress() && phase != Phase.STOPPED && phase != Phase.IDLE)
                 " · " + getString(R.string.clock_resyncing) else "") +
             (if ((phase == Phase.STREAMING || phase == Phase.MIRRORING) && engineState() == true)
@@ -2947,8 +2947,7 @@ class MainActivity : AppCompatActivity() {
         // parsec82 TRK 702 X (2026-07-30): tapping Mirror again while frames were still flowing
         // tore down a live PXC session (freeze → second tap recovery). Ignore duplicate taps
         // when mirroring and we sent a frame recently; allow retry when stalled/frozen.
-        val mirroring =
-            ConnectionState.phase == Phase.MIRRORING || ConnectionState.phase == Phase.RECONNECTING
+        val mirroring = ProjectionHolder.projection != null && ConnectionState.phase == Phase.RECONNECTING
         val ms = BikeLink.prober?.msSinceLastFrame() ?: Long.MAX_VALUE
         if (mirroring && ms < 15_000L) {
             log("→ Mirror: already mirroring (last frame ${ms}ms ago) — ignore duplicate tap")
@@ -3187,7 +3186,7 @@ class MainActivity : AppCompatActivity() {
             tearDownForModeSwitch(clearMap = true, clearMirror = false)
             applyProfile(saved)
             MirrorOrientationLock.apply(this)
-            ConnectionState.set(Phase.MIRRORING, BikeMemory.lastBikeName(this) ?: saved.ssid)
+            ConnectionState.set(Phase.JOINING_WIFI, BikeMemory.lastBikeName(this) ?: saved.ssid)
             joinWifi(saved, gateOnAaSteady = false)
             // Single-app MediaProjection only emits while the shared app is visible. Leaving this
             // Activity on top → capture visible=false → black dash / framesSent=0.
@@ -3240,7 +3239,7 @@ class MainActivity : AppCompatActivity() {
             // Stop AA / mirror / old sockets, keep Wi‑Fi + GpxSession, then fresh PXC.
             tearDownForModeSwitch(clearMap = false, clearMirror = true)
             applyProfile(saved)
-            ConnectionState.set(Phase.MIRRORING, BikeMemory.lastBikeName(this) ?: saved.ssid)
+            ConnectionState.set(Phase.JOINING_WIFI, BikeMemory.lastBikeName(this) ?: saved.ssid)
             joinWifi(saved, gateOnAaSteady = false)
             return
         }

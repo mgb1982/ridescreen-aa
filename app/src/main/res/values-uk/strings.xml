@@ -544,7 +544,6 @@
     <string name="main_aa_need_nearby_message">Для під’єднання Android Auto потрібен дозвіл «Пристрої поблизу» (Bluetooth), щоб телефон міг запустити бездротову проєкцію. Надайте його, увімкніть Bluetooth і знову торкніться «Під’єднати».\n\nДзеркалу й карті це не потрібно.</string>
     <string name="main_aa_need_bt_on_message">Увімкніть Bluetooth і знову торкніться «Під’єднати». У нових версіях Android Auto Bluetooth потрібен для запуску бездротової проєкції.\n\nДзеркалу й карті це не потрібно.</string>
     <string name="main_aa_need_nearby_settings">Відкрити налаштування</string>
-    <string name="conn_detail_wifi_picker">Підтвердьте вибір Wi‑Fi або пристрою на телефоні (не залишайте його відкритим) і знову торкніться «Під’єднати»</string>
     <string name="conn_detail_easyconn_offline">Wi‑Fi мотоцикла працює, але EasyConn не в мережі — залиште QR-код сполучення відкритим на панелі</string>
     <string name="conn_detail_waiting_dash">Чекаємо, поки панель відкриє з’єднання — це може тривати до хвилини. Не торкайтеся «Під’єднати» знову.</string>
     <string name="main_hide_logs">Сховати журнали</string>

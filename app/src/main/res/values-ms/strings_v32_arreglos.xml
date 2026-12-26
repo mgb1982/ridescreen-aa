@@ -6,4 +6,6 @@
     <string name="closed_body">Sesetengah telefon menutup aplikasi untuk menjimatkan bateri atau memori, walaupun ketika digunakan.\n\nUntuk mengelakkannya: buka tetapan aplikasi, ketik Bateri dan pilih pilihan tanpa sekatan.\n\nJika anda sendiri yang menutupnya, abaikan mesej ini.</string>
     <string name="closed_notif_title">Telefon menutup RideScreen</string>
     <string name="closed_notif_text">Ketik untuk sambung pada papan pemuka</string>
+    <string name="conn_not_connected">Tidak bersambung</string>
+    <string name="conn_detail_looking">Masih mencari motor: hidupkan motor dan letakkan papan pemuka pada antara muka pencerminan skrin (skrin 3 pada 125X)</string>
 </resources>
