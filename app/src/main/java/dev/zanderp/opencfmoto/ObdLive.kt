@@ -336,7 +336,8 @@ object ObdLive {
         val l = runCatching { RideExtras.lastSpeedFix(ctx) }.getOrNull() ?: return null
         if (l.hasAccuracy() && l.accuracy > FIX_MAX_ERROR_M) return null
         if (Build.VERSION.SDK_INT >= 31 && l.isMock) return null
-        return l.speed * 3.6 to l.elapsedRealtimeNanos / 1_000_000L
+        val error = l.speedAccuracyMetersPerSecond.takeIf { l.hasSpeedAccuracy() }
+        return ObdZeroSpeed.provenKmh(l.speed, error) to l.elapsedRealtimeNanos / 1_000_000L
     }
 
     /** One connection: true if it ran and was lost after reading, false if it never got going. */
