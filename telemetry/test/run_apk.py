@@ -7,7 +7,8 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SRC = open(os.path.join(ROOT, "src", "apk.js"), encoding="utf-8").read()
 ORIGIN = "https://apk.test"
-FILE = "https://github.com/mgb1982/ridescreen-aa/releases/download/test-china-slim-656/RideScreen-AA-test-china-slim-656.apk"
+FILE = "https://github.com/mgb1982/ridescreen-china/releases/latest/download/RideScreen-china.apk"
+PATH = "/apk/RideScreen-china.apk"
 
 ASK = """async ([path, method, range, github]) => {
   const { handleApk } = await import('/apk.js');
@@ -39,31 +40,31 @@ with sync_playwright() as p:
     page.goto(ORIGIN + "/")
     ask = lambda path, method="GET", range=None, github=200: page.evaluate(ASK, [path, method, range, github])
 
-    r = ask("/apk/test-china-slim-656.apk")
+    r = ask(PATH)
     check("the file, whole", (r["status"], r["body"]), (200, "ABCDEFGH"))
-    check("GitHub's file of that tag", r["asked"], [[FILE, "GET", None]])
+    check("GitHub's latest file", r["asked"], [[FILE, "GET", None]])
     check("an installer, with its name", (r["headers"]["content-type"], r["headers"]["content-disposition"]),
-          ("application/vnd.android.package-archive", 'attachment; filename="RideScreen-china-656.apk"'))
+          ("application/vnd.android.package-archive", 'attachment; filename="RideScreen-china.apk"'))
     check("size and mark, for the progress", (r["headers"].get("content-length"), r["headers"].get("etag")), ("8", '"1"'))
     check("none of the other headers", [h for h in ("x-other", "set-cookie") if h in r["headers"]], [])
+    check("asked again next time: it may be another version", "no-cache" in r["headers"]["cache-control"], True)
 
-    r = ask("/apk/test-china-slim-656.apk", range="bytes=2-4", github=206)
+    r = ask(PATH, range="bytes=2-4", github=206)
     check("a cut download goes on", (r["status"], r["body"], r["headers"].get("content-range")), (206, "CDE", "bytes 2-4/8"))
     check("the range is passed on", r["asked"][0][2], "bytes=2-4")
 
-    r = ask("/apk/test-china-slim-656.apk", method="HEAD")
+    r = ask(PATH, method="HEAD")
     check("only the headers", (r["status"], r["body"], r["asked"][0][1], r["headers"].get("content-length")), (200, "", "HEAD", "8"))
 
-    for path in ("/apk/v3.1.apk", "/apk/test-arreglos-movil-slim-700.apk", "/apk/test-china-slim-656", "/apk/test-china-slim-656.apk/x", "/apk/", "/apk/test-china.apk",
-                 "/apk/test-china-slim-656%2F..%2Fx.apk", "/apk/../v1/export", "/apk/test-china-SLIM-1.apk", "/apk/test-china-slim-6561234567.apk"):
+    for path in ("/apk/v3.1.apk", "/apk/RideScreen-AA-v3.1.apk", "/apk/RideScreen-china", "/apk/RideScreen-china.apk/x", "/apk/", "/apk/ridescreen-china.apk",
+                 "/apk/x%2F..%2FRideScreen-china.apk", "/apk/../v1/export", "//apk/RideScreen-china.apk"):
         r = ask(path)
         check(f"nothing else: {path}", (r["status"], r["asked"]), (404, []))
-    r = ask("/apk/test-china-slim-656.apk", method="POST")
+    r = ask(PATH, method="POST")
     check("only to read", (r["status"], r["asked"]), (405, []))
 
-    check("a version that is not there", ask("/apk/test-china-slim-1.apk", github=404)["status"], 404)
-    for github in (500, 403, "down"):
-        r = ask("/apk/test-china-slim-656.apk", github=github)
+    for github in (500, 403, 404, "down"):
+        r = ask(PATH, github=github)
         check(f"GitHub {github}: the phone tries by itself", (r["status"], r["headers"].get("location")), (302, FILE))
     b.close()
 
