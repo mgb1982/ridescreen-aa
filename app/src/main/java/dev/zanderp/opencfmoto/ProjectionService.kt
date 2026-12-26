@@ -66,6 +66,11 @@ class ProjectionService : Service() {
             LogBus.log("[MIRROR] could not go foreground (no screen-capture permission?): ${e.message}")
             stopSelf()
         }
+        if (gate.arrived()) {
+            LogBus.log("[MIRROR] it was stopped while it was starting — leaving now that it is up")
+            isForeground = false
+            stopSelf(startId)
+        }
         return START_NOT_STICKY
     }
 
@@ -142,11 +147,17 @@ class ProjectionService : Service() {
         @Volatile var isForeground = false
             private set
 
+        private val gate = StartGate()
+
         fun start(ctx: Context) {
             isForeground = false
-            val i = Intent(ctx, ProjectionService::class.java)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(i)
-            else ctx.startService(i)
+            gate.starting(android.os.SystemClock.elapsedRealtime())
+            try {
+                ctx.startForegroundService(Intent(ctx, ProjectionService::class.java))
+            } catch (e: Exception) {
+                gate.startFailed()
+                throw e
+            }
         }
 
         fun stop(ctx: Context) {
@@ -154,6 +165,7 @@ class ProjectionService : Service() {
             // mediaProjection after teardown and crashes (no active MediaProjection). onDestroy
             // already releases the wake lock.
             isForeground = false
+            if (!gate.mayStop(android.os.SystemClock.elapsedRealtime())) return   // it leaves as soon as it is up ([StartGate])
             try {
                 ctx.stopService(Intent(ctx, ProjectionService::class.java))
             } catch (_: Exception) {

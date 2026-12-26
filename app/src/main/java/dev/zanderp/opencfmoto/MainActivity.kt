@@ -166,6 +166,8 @@ class MainActivity : AppCompatActivity() {
         log("[RESTART] new projection requested · state was '${ConnectionState.phase.logLabel}'" +
             if (P2pClientDiscovery.isActive) " · Wi‑Fi Direct discovery had been waiting ${P2pClientDiscovery.elapsedText()} s" else "")
         phaseBeforeSwitch = ConnectionState.phase
+        AaStartTimers.clear()
+        cancelLaterConnect()
         try { AaVideoBridge.onSteadyVideo = null } catch (_: Exception) {}
         AaVideoBridge.pipeline = null
         AaVideoBridge.touchSink = null
@@ -254,21 +256,21 @@ class MainActivity : AppCompatActivity() {
             // safe on Android 12+/15), after giving the service's :5288 server time to bind.
             // AA 16.4+/17.4+ often need the broadcast fallbacks; retry once if video never arrives
             // (common when the first WirelessStartupReceiver is ignored).
-            logView.postDelayed({
+            AaStartTimers.later(900) {
                 try {
                     dev.zanderp.opencfmoto.aa.AaSelfMode.trigger(this, log = ::log)
                 } catch (e: Exception) {
                     log("AA self-mode trigger failed: $e")
                 }
-            }, 900)
+            }
             // Additive retry for AA 16.4+/17.4+ that ignore the first broadcast — skipped if
             // a session is already live (re-firing START_WIRELESS_PROJECTION kills AAP).
-            logView.postDelayed({
+            AaStartTimers.later(4_500) {
                 if (aaAlreadyLiveOrTerminal()) {
                     if (AaVideoBridge.aaSessionLive || AaVideoBridge.aaDecoding) {
                         log("[AA] skip re-trigger — AA already connected/decoding")
                     }
-                    return@postDelayed
+                    return@later
                 }
                 try {
                     log("[AA] no video yet — re-triggering self-mode (AA 16.4+/17.4+ fallbacks)")
@@ -276,17 +278,17 @@ class MainActivity : AppCompatActivity() {
                 } catch (e: Exception) {
                     log("AA self-mode re-trigger failed: $e")
                 }
-            }, 4_500)
+            }
             // Give up the silent black/QR reconnect loop — surface a clear error after several tries.
-            logView.postDelayed({
+            AaStartTimers.later(18_000) {
                 val p = ConnectionState.phase
                 if (p == Phase.IDLE || p == Phase.STOPPED || p == Phase.ERROR ||
                     p == Phase.STREAMING || p == Phase.MIRRORING
-                ) return@postDelayed
-                if (AaVideoBridge.aaSessionLive || AaVideoBridge.aaDecoding) return@postDelayed
+                ) return@later
+                if (AaVideoBridge.aaSessionLive || AaVideoBridge.aaDecoding) return@later
                 // The rider has been told to start Android Auto's server and it is still being called: not an error yet
                 // ([AaReceiver] ends the wait).
-                if (HeadUnitServer.waitingForRider) return@postDelayed
+                if (HeadUnitServer.waitingForRider) return@later
                 // Still no AA after retries — stop thrashing (bike SoftAP may already be up).
                 log("[AA] Android Auto never attached — stopping silent retry")
                 val detail = if (AaVideoBridge.husWedged) {
@@ -297,7 +299,7 @@ class MainActivity : AppCompatActivity() {
                     getString(R.string.conn_detail_aa_not_started)
                 }
                 ConnectionState.set(Phase.ERROR, detail)
-            }, 18_000)
+            }
             // Kick off the Wi-Fi join right away, in parallel with AA boot.
             joinWifi(qr, gateOnAaSteady = true)
         } catch (e: Exception) {
@@ -1067,7 +1069,7 @@ class MainActivity : AppCompatActivity() {
             intent.removeExtra(EXTRA_RECONNECT)
             log("→ Fit to dash: restarting Android Auto with the new panel shape")
             stopEverything()
-            connectBtn.postDelayed({ reconnectSavedBike() }, 2500)
+            connectLater(2500)
         }
         if (intent.getBooleanExtra(EXTRA_START_GPX, false)) {
             intent.removeExtra(EXTRA_START_GPX)
@@ -2312,7 +2314,7 @@ class MainActivity : AppCompatActivity() {
                     val killed = RivalClient.closeBestEffort(this)
                     log(if (killed) "→ asked Android to close the official bike app ($appName); retrying…"
                         else "→ couldn't auto-close the official bike app ($appName) — open its settings to Force stop.")
-                    connectBtn.postDelayed({ reconnectSavedBike() }, 1500)
+                    connectLater(1500)
                 }
                 .setNeutralButton(R.string.setup_app_settings) { _, _ ->
                     if (!RivalClient.openAppInfo(this)) {
@@ -2352,6 +2354,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** Re-run the one-tap Connect for the saved bike (used after closing the rival app). */
+    /** A Connect put off a moment (the official app is being closed, the panel changes shape). Any other Connect or a Stop takes its place. */
+    private var laterConnect: Runnable? = null
+
+    private fun connectLater(ms: Long) {
+        cancelLaterConnect()
+        laterConnect = Runnable { laterConnect = null; reconnectSavedBike() }.also { connectBtn.postDelayed(it, ms) }
+    }
+
+    private fun cancelLaterConnect() {
+        laterConnect?.let { connectBtn.removeCallbacks(it) }
+        laterConnect = null
+    }
+
     private fun reconnectSavedBike() {
         val saved = BikeMemory.lastQr(this) ?: return
         ProjectionHolder.projection = null
@@ -2888,6 +2903,8 @@ class MainActivity : AppCompatActivity() {
     private fun stopEverything() {
         DashboardMode.reset()
         log("→ stopping everything (Android Auto + bike)")
+        AaStartTimers.clear()
+        cancelLaterConnect()
         try { AaVideoBridge.onSteadyVideo = null } catch (_: Exception) {}
         try { AndroidAutoService.stop(this) } catch (e: Exception) { log("AA stop: $e") }
         try { if (::prober.isInitialized) prober.stop() } catch (e: Exception) { log("prober stop: $e") }

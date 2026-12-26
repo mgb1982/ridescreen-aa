@@ -73,6 +73,8 @@ class AndroidAutoService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         active = this
+        lastStartId = startId
+        val counted = intent?.getBooleanExtra(StartGate.EXTRA_COUNTED, false) == true
         when (intent?.action) {
             // Notification "Stop" — same full teardown as the main screen's Stop button.
             ACTION_STOP -> {
@@ -88,8 +90,10 @@ class AndroidAutoService : Service() {
                 // publish AaVideoBridge.pipeline and steal the bike's next REQ_RV_DATA_START away
                 // from the owned GPX VideoPipeline (blank / stuck "connected" dash).
                 if (!tryStartAsForeground(allowMicrophone = false)) {
+                    if (counted) gate.arrived()
                     return START_NOT_STICKY
                 }
+                if (counted && gate.arrived()) return stopOnArrival()
                 ensureMediaButtons()
                 startWatchdog()
                 isRunning = true
@@ -113,12 +117,14 @@ class AndroidAutoService : Service() {
             LogBus.log("[AA] restarted by Android after the app closed — no session to resume, stopping (auto-connect / Bluetooth trigger take over)")
             try { tryStartAsForeground(allowMicrophone = false) } catch (_: Exception) {}
             if (active === this) active = null
-            stopSelf()
+            stopSelf(startId)   // not if the app, just opened, is starting it as well: that one is the good one
             return START_NOT_STICKY
         }
         if (!tryStartAsForeground(allowMicrophone = !stickyRestart)) {
+            if (counted) gate.arrived()
             return START_NOT_STICKY
         }
+        if (counted && gate.arrived()) return stopOnArrival()
         if (!startReceiver()) {
             // Port 5288 unusable (or surface missing): ConnectionState carries the error, the service is stopping.
             return START_NOT_STICKY
@@ -128,6 +134,16 @@ class AndroidAutoService : Service() {
         pwrSessionStart()
         ObdLive.start(this)   // no-op unless the rider turned on continuous OBD reading
         return START_STICKY
+    }
+
+    /** The newest start this service has seen. stopSelf() with it does nothing if a newer one is on its way (see [StartGate]). */
+    private var lastStartId = 0
+
+    /** Stopped while it was starting: it had to go foreground first, and now it can leave. */
+    private fun stopOnArrival(): Int {
+        LogBus.log("[AA] it was stopped while it was starting — leaving now that it is up")
+        stopSelf(lastStartId)
+        return START_NOT_STICKY
     }
 
     private val tickFailLogAt = HashMap<String, Long>()
@@ -721,7 +737,7 @@ class AndroidAutoService : Service() {
         ensureChannel()
         if (!updateForegroundType(allowMicrophone)) {
             LogBus.log("[AA] cannot start foreground service — stopping (won't sticky-loop)")
-            try { stopSelf() } catch (_: Exception) {}
+            try { stopSelf(lastStartId) } catch (_: Exception) {}
             return false
         }
         reacquireLocks()
@@ -753,7 +769,7 @@ class AndroidAutoService : Service() {
             if (surface == null) {
                 LogBus.log("[AA] compositor input surface null — cannot start receiver")
                 vp.stop()
-                stopSelf()
+                stopSelf(lastStartId)
                 return false
             }
             pipeline = vp
@@ -769,7 +785,7 @@ class AndroidAutoService : Service() {
                 try { vp.stop() } catch (_: Exception) {}
                 pipeline = null
                 ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_aa_port_busy))
-                stopSelf()
+                stopSelf(lastStartId)
                 return false
             }
             receiver = rx
@@ -778,7 +794,7 @@ class AndroidAutoService : Service() {
             return true
         } catch (e: Exception) {
             LogBus.log("[AA] receiver start failed: $e")
-            stopSelf()
+            stopSelf(lastStartId)
             return false
         }
     }
@@ -920,6 +936,7 @@ class AndroidAutoService : Service() {
      * notification ACTION_STOP — not by swiping the app away ([onTaskRemoved] keeps the HUD streaming).
      */
     private fun fullTeardown() {
+        AaStartTimers.clear()
         AaVideoBridge.onSteadyVideo = null
         try { BikeLink.prober?.stop() } catch (_: Exception) {}
         try { ProjectionHolder.projection?.stop() } catch (_: Exception) {}
@@ -932,7 +949,7 @@ class AndroidAutoService : Service() {
         try { TripAutoLog.sync(this) } catch (_: Exception) {}
         try { SpeedVolume.sync(this) } catch (_: Exception) {}
         try { WearBridge.sync(this) } catch (_: Exception) {}
-        stopSelf()   // onDestroy tears down the receiver, pipeline, and wake lock
+        stopSelf(lastStartId)   // onDestroy tears down the receiver, pipeline, and wake lock
     }
 
     /**
@@ -1091,10 +1108,8 @@ class AndroidAutoService : Service() {
             }
             if (!on) return
             // Bring the FGS up (wake path) so backgrounding can't kill the VirtualDisplay.
-            val i = Intent(ctx, AndroidAutoService::class.java).setAction(ACTION_GPX_WAKE)
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(i)
-                else ctx.startService(i)
+                ask(ctx, Intent(ctx, AndroidAutoService::class.java).setAction(ACTION_GPX_WAKE))
                 LogBus.log("[GPX] starting FGS for Presentation stay-alive")
             } catch (e: Exception) {
                 LogBus.log("[GPX] could not start FGS for wake: $e")
@@ -1122,41 +1137,27 @@ class AndroidAutoService : Service() {
         const val ACTION_STOP = "dev.zanderp.opencfmoto.ACTION_STOP_AA"
         const val ACTION_GPX_WAKE = "dev.zanderp.opencfmoto.ACTION_GPX_WAKE"
 
-        /** A start request younger than this may not have reached startForeground() yet. */
-        private const val START_GRACE_MS = 2_500L
-        @Volatile private var lastStartRequestMs = 0L
-        private var pendingStop: Runnable? = null
-        private val mainHandler = Handler(Looper.getMainLooper())
+        private val gate = StartGate()
 
-        fun start(ctx: Context) {
-            // A fresh start cancels any stop that was deferred (e.g. the teardown of a mode switch).
-            pendingStop?.let { mainHandler.removeCallbacks(it); pendingStop = null }
-            lastStartRequestMs = android.os.SystemClock.elapsedRealtime()
-            val i = Intent(ctx, AndroidAutoService::class.java)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(i)
-            else ctx.startService(i)
+        fun start(ctx: Context) = ask(ctx, Intent(ctx, AndroidAutoService::class.java))
+
+        private fun ask(ctx: Context, i: Intent) {
+            gate.starting(android.os.SystemClock.elapsedRealtime())
+            try {
+                ctx.startForegroundService(i.putExtra(StartGate.EXTRA_COUNTED, true))
+            } catch (e: Exception) {
+                gate.startFailed()
+                throw e
+            }
         }
 
-        /**
-         * Stopping a service whose startForegroundService() hasn't reached startForeground() yet makes
-         * Android kill the whole app (ForegroundServiceDidNotStartInTimeException, seen 21 Oct when the
-         * Bluetooth trigger and a stop crossed 100 ms apart). So a stop that arrives right after a start
-         * waits until the service has had time to go foreground.
-         */
+        /** Stops it, or lets it stop by itself if a start is still on its way (see [StartGate]). */
         fun stop(ctx: Context) {
-            val app = ctx.applicationContext
-            val since = android.os.SystemClock.elapsedRealtime() - lastStartRequestMs
-            if (!isRunning && since in 0 until START_GRACE_MS) {
-                LogBus.log("[AA] stop requested ${since} ms after start — waiting for the service to go foreground")
-                pendingStop?.let { mainHandler.removeCallbacks(it) }
-                val r = Runnable {
-                    pendingStop = null
-                    try { app.stopService(Intent(app, AndroidAutoService::class.java)) } catch (_: Exception) {}
-                }
-                pendingStop = r
-                mainHandler.postDelayed(r, START_GRACE_MS - since + 300)
+            if (!gate.mayStop(android.os.SystemClock.elapsedRealtime())) {
+                LogBus.log("[AA] stop asked while the service is starting — it will leave as soon as it is up")
                 return
             }
+            val app = ctx.applicationContext
             app.stopService(Intent(app, AndroidAutoService::class.java))
         }
     }

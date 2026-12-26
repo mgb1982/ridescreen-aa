@@ -43,7 +43,11 @@ class BikeWatchService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    /** The newest start seen: stopSelf() with it does nothing if a newer one is on its way, which would close the app ([StartGate]). */
+    private var lastStartId = 0
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        lastStartId = startId
         // Started with startForegroundService(): Android kills the whole app if we stop before calling
         // startForeground() (Cloudflare, 31 Oct 2026: ForegroundServiceDidNotStartInTime in BikeWatchService
         // on 2.3). So go foreground first, even on the paths that stop straight away.
@@ -68,7 +72,7 @@ class BikeWatchService : Service() {
         if (intent?.action == ACTION_STOP) { stopNow("rider"); return START_NOT_STICKY }
         val newMode = runCatching { Mode.valueOf(intent?.getStringExtra(EXTRA_MODE) ?: "LONG") }.getOrDefault(Mode.LONG)
         if (ssid.isBlank()) { stopNow("no saved bike"); return START_NOT_STICKY }
-        if (!promoted) { stopSelf(); return START_NOT_STICKY }
+        if (!promoted) { stopSelf(startId); return START_NOT_STICKY }
         val now = SystemClock.elapsedRealtime()
         if (running && mode == Mode.LONG && newMode == Mode.SHORT) {
             // The dash's Bluetooth just connected during the all-day LONG wait. That used to be
@@ -267,7 +271,7 @@ class BikeWatchService : Service() {
         LogBus.log("[WATCH] stopped ($why)")
         if (instance === this) instance = null
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-        stopSelf()
+        stopSelf(lastStartId)
     }
 
     override fun onDestroy() {

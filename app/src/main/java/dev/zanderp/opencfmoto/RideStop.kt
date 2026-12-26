@@ -32,6 +32,7 @@ object RideStop {
         // v2.2: keep waiting for the bike's Wi-Fi in low-power mode (started before the AA service
         // stops, while we're still allowed to start a foreground service).
         val watching = AppSettings.waitForBike(app) && BikeWatchService.start(app, BikeWatchService.Mode.LONG)
+        AaStartTimers.clear()
         try { AaVideoBridge.onSteadyVideo = null } catch (_: Exception) {}
         try { DashboardMode.reset() } catch (_: Exception) {}
         try { AndroidAutoService.stop(app) } catch (_: Exception) {}
