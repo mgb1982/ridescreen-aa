@@ -4,6 +4,7 @@ import worker from "../src/index.js";
 import { RateGuard } from "../src/grp/guard.js";
 import { FakeNamespace } from "./mock.js";
 import { SQL, normPath, dayOf, resetBudget } from "../src/web.js";
+import { parsePricesTime, fuelWarning, checkFuel } from "../src/fuel.js";
 
 export { SQL };
 const T0 = Date.UTC(2026, 11, 14, 10, 0, 0);
@@ -314,6 +315,34 @@ test("weekly cleanup deletes rows older than 400 days", async () => {
   const keys = [...db.rows.keys()];
   ok(!keys.some((k) => k.endsWith("|old")), "old gone");
   ok(keys.some((k) => k.endsWith("|mid")), "recent kept");
+});
+
+test("fuel prices: silent when they are fresh, one line when they stand still", async () => {
+  const now = Date.UTC(2026, 11, 26, 8, 17);
+  eq(parsePricesTime("26/12/2026 14:43:56"), Date.UTC(2026, 11, 26, 14, 43, 56));
+  eq(parsePricesTime("9/12/2026 7:05:00"), Date.UTC(2026, 11, 9, 7, 5, 0));
+  for (const bad of ["31/02/2026 10:00:00", "2026-12-26", "", null, undefined, 5]) eq(parsePricesTime(bad), null, String(bad));
+  eq(await fuelWarning(now, async () => "26/12/2026 08:43:56"), null, "today");
+  eq(await fuelWarning(now, async () => "25/12/2026 09:30:00"), null, "last night's, under a day");
+  const one = await fuelWarning(now, async () => "25/12/2026 07:00:00"); ok(one.includes("un día") && one.includes("25/12/2026"), one);
+  const many = await fuelWarning(now, async () => "09/12/2026 07:00:00"); ok(many.includes("17 días") && many.includes("09/12/2026"), many);
+  let n = 0;
+  eq(await fuelWarning(now, async () => { if (n++ === 0) throw new Error("net"); return "26/12/2026 08:00:00"; }), null, "one failure is tried again");
+  ok((await fuelWarning(now, async () => { throw new Error("net"); })).includes("No he podido leer"));
+  ok((await fuelWarning(now, async () => "ayer")).includes("no entiendo"));
+});
+
+test("fuel prices: looked at once a day by the hourly cron, never by the weekly one", async () => {
+  const { env, clock } = mk({ TELEGRAM_BOT_TOKEN: "tok", TELEGRAM_CHAT_ID: "7" });
+  env.DB.batch = async () => [];
+  const realNow = Date.now, realFetch = globalThis.fetch, seen = [];
+  globalThis.fetch = async (u, o) => { seen.push(String(u)); return String(u).includes("ridescreen.app") ? new Response(JSON.stringify({ t: "09/12/2026 07:00:00" })) : new Response("{}"); };
+  Date.now = () => clock.t;
+  try {
+    for (let h = 0; h < 24; h++) { clock.t = Date.UTC(2026, 11, 26, h, 17); await worker.scheduled({ cron: "17 * * * *" }, env, {}); }
+  } finally { Date.now = realNow; globalThis.fetch = realFetch; }
+  eq(seen.filter((u) => u.startsWith("https://ridescreen.app/fuel/index.json")).length, 1, "one look");
+  eq(seen.filter((u) => u.includes("/sendMessage")).length, 1, "one line");
 });
 
 export async function runAll() {

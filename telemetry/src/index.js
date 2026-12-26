@@ -10,7 +10,7 @@
 //   POST /v2/grp...      group rides (src/grp/, docs/GROUP-RIDES.md)
 //   GET  /apk/RideScreen-china.apk  the installer of the edition for China (src/apk.js)
 //   GET  /               health check
-//   cron                 weekly summary to Telegram + 180-day retention cleanup
+//   cron                 weekly summary to Telegram + 180-day retention cleanup; daily look at the fuel prices (src/fuel.js)
 //
 // Privacy: no IP and no headers are stored — only what the app sends, which is a random UUID,
 // version info and an already-redacted crash/error text, plus the country Cloudflare derives from
@@ -23,6 +23,7 @@ import { readDashFields, mergeDash, dashRows, groupDashes, stepRows, groupSteps,
 import { handleApple } from "./apple.js";
 import { handleWeb, cleanupWeb, webReport } from "./web.js";
 import { handleApk } from "./apk.js";
+import { checkFuel } from "./fuel.js";
 
 // Durable Object classes (group rides) must be exported from the entry module.
 export { GroupRoom } from "./grp/room.js";
@@ -94,7 +95,10 @@ export default {
     } catch (e) {
       console.log("live cleanup", e && e.stack);
     }
-    if (event.cron !== WEEKLY_CRON) return; // the hourly trigger only cleans live-location links
+    if (event.cron !== WEEKLY_CRON) { // the hourly trigger: live-location links, and once a day the fuel prices
+      try { await checkFuel(env, Date.now(), (line) => tgSend(env, line)); } catch (e) { console.log("fuel check", e && e.stack); }
+      return;
+    }
     try {
       await cleanupWeb(env);
     } catch (e) {

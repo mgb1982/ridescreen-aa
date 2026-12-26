@@ -12,7 +12,8 @@ Cloudflare Worker + D1 that receives the app's anonymous pings and crash/error r
 
 Telegram commands (only answered in `TELEGRAM_CHAT_ID`): `/resumen [días]`, `/fallos [días]`,
 `/ver_<id>`, `/versiones`, `/cuadros [días]` (dash models: how many installs connected, failed or never tried; default 30 days).
-A weekly summary arrives on Mondays.
+A weekly summary arrives on Mondays. Once a day (08:17 UTC) the hourly cron looks at the fuel prices published on the site
+(`src/fuel.js`) and sends one line if they are over a day old or cannot be read.
 
 `POST /v1/web` (`src/web.js`, migration `0006_web.sql`): anonymous daily counters for the website (page views, visits, dash-pack
 downloads/sends/big views, clicks on the App Store link `appstore` and on the Android releases link `android`, both by page), only from `Origin: https://ridescreen.app`, always answers 204; `/web [días]` reports them in Telegram.
