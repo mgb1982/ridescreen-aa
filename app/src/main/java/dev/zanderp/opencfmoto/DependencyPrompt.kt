@@ -149,7 +149,6 @@ object DependencyPrompt {
             it.action == Action.INSTALL_ANDROID_AUTO || it.action == Action.INSTALL_PLAY_SERVICES
         }
         if (missing.isEmpty()) return false
-        shownThisProcess = true
         show(activity, missing, alsoOptional = false, onUseMap = onUseMap)
         return true
     }
@@ -171,6 +170,7 @@ object DependencyPrompt {
     }
 
     private fun show(activity: Activity, required: List<Issue>, alsoOptional: Boolean, onUseMap: (() -> Unit)?) {
+        shownThisProcess = true   // Connect tapped in the first two seconds: the launch hint came on top, saying the same
         val actions = required.map { it.action }
         // Android Auto (or what it needs) is missing: the app's own map is the way out that needs no installing.
         val useMap = onUseMap?.takeIf { GoogleApps.mapIsAnOption(actions) }
