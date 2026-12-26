@@ -647,6 +647,10 @@ class YunmoLink(
     private fun openSocket(captured: Network?): Socket? {
         // Never pin to a network Android has lost or replaced (EPERM): see BikeWifi.liveNetworkFor.
         val network = BikeWifi.liveNetworkFor(captured)
+        if (captured != null && network == null) {
+            log("[YUNMO] the bike's network is gone, and the dash is on no other")
+            return null
+        }
         if (network != null) {
             try {
                 return network.socketFactory.createSocket()

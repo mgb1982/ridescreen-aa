@@ -13,7 +13,6 @@ import java.io.IOException
 import java.io.OutputStream
 import java.net.Inet4Address
 import java.net.InetSocketAddress
-import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
 import java.nio.ByteBuffer
@@ -155,6 +154,8 @@ class EasyConnProber(
     @Volatile private var myIp: Inet4Address? = null
     @Volatile private var bikeIp: Inet4Address? = null
     @Volatile private var network: Network? = null
+    /** Started on a Wi‑Fi Direct group, which has no [Network] of its own. */
+    @Volatile private var overWifiDirect = false
     private val liveConns = AtomicInteger(0)
     @Volatile private var everConnected = false
     @Volatile private var reprobing = false
@@ -189,6 +190,14 @@ class EasyConnProber(
             log("already running — forcing PXC restart for clean mode switch")
             stop()
         }
+        if (network == null && bindIpOverride == null) {
+            // The bike's network went away again before we got here. This used to go on over whatever the phone had: the
+            // operator's gateway called as if it were the dash, and our ports open there. Its return starts the link
+            // ([BikeLink.onWifiReacquired]).
+            log("the bike's network is not there — not calling the dash over another one")
+            if (!BikeWifi.isActive) ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_bike_wifi_not_found))
+            return
+        }
         RivalClient.portsHeld = false
         probed = false
         framesSent = 0
@@ -201,15 +210,16 @@ class EasyConnProber(
         controlOnlySinceMs = 0L
         liveConns.set(0)
         this.network = network
+        overWifiDirect = network == null && BikeWifiP2p.isConnected
         dumpEnvironment(network)
 
-        val myIp = bindIpOverride ?: pickBikeInterfaceIp(network)
+        val myIp = bindIpOverride ?: network?.let { pickBikeInterfaceIp(it) }
         if (myIp == null) {
             log("could not resolve our IPv4 on the bike network; aborting")
             ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_bike_wifi_not_found))
             return
         }
-        val bikeIp = gatewayOverride ?: resolveGateway(network)
+        val bikeIp = gatewayOverride ?: network?.let { resolveGateway(it) }
         if (bikeIp == null) {
             log(
                 "could not resolve bike gateway IP; aborting" +
@@ -497,6 +507,10 @@ class EasyConnProber(
             probeTarget(bikeIp, port, myIp, network, attempts = 2)
         }
         if (probed || !running) return
+        if (!bikeNetworkUp()) {
+            log("[DISC] the bike's network went away meanwhile — its return starts the link again")
+            return
+        }
 
         if (!everConnected) {
             // X-Cape 1200 / MOTOMORINI SoftAP speaks Yunmo on :8200, not EasyConn :10930.
@@ -659,7 +673,7 @@ class EasyConnProber(
     private fun openOnBikeNetwork(captured: Network?, myIp: Inet4Address): Socket {
         val network = BikeWifi.liveNetworkFor(captured)
         if (captured != null && network == null) {
-            log("[PROBE] bike network $captured is gone (waiting to re-join) — not pinning to it")
+            throw IOException("the bike's network is gone, and the dash is on no other")
         } else if (captured != null && network != captured) {
             log("[PROBE] bike network replaced: $captured → $network")
         }
@@ -701,9 +715,14 @@ class EasyConnProber(
             }
         }
         val s = Socket()
-        try { s.bind(InetSocketAddress(myIp, 0)) } catch (_: Exception) {}
+        // Fails when that address of ours is gone, and with it the bike's network: unbound, it would go out over another.
+        s.bind(InetSocketAddress(myIp, 0))
         return s
     }
+
+    /** Is the bike's network still there? With the dash on the phone's own hotspot that can't be told: yes. */
+    private fun bikeNetworkUp(): Boolean =
+        if (network != null) BikeWifi.currentNetwork != null else !overWifiDirect || BikeWifiP2p.isConnected
 
     private fun JSONProbe(packageName: String? = null): String =
         "{\"phoneType\":\"Android\",\"packageName\":\"${packageName ?: SPOOFED_PACKAGE}\"}"
@@ -820,6 +839,10 @@ class EasyConnProber(
                     log("[reconnect] link lost — re-probing (attempt $reconnectAttempts/$MAX_RECONNECT_ATTEMPTS) in ${backoff}ms")
                     try { Thread.sleep(backoff) } catch (_: InterruptedException) { return@thread }
                     if (!running || liveConns.get() > 0) return@thread
+                    if (!bikeNetworkUp()) {
+                        log("[reconnect] the bike's network is gone too — its return starts the link again")
+                        return@thread
+                    }
                     val bi = bikeIp; val mi = myIp
                     if (bi == null || mi == null) { log("[reconnect] no cached IPs — abort"); return@thread }
                     probed = false
@@ -1220,10 +1243,9 @@ class EasyConnProber(
         pendingUpId = -1
     }
 
-    private fun resolveGateway(network: Network?): Inet4Address? {
+    private fun resolveGateway(network: Network): Inet4Address? {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val target = network ?: cm.activeNetwork ?: return null
-        val lp = cm.getLinkProperties(target) ?: return null
+        val lp = cm.getLinkProperties(network) ?: return null
 
         // 1. Explicit default-route gateway. Present on most phones — the DHCP server on the
         //    bike's Wi-Fi Direct group advertises itself as the router.
@@ -1273,22 +1295,12 @@ class EasyConnProber(
         }
     }
 
-    private fun pickBikeInterfaceIp(network: Network?): Inet4Address? {
-        if (network != null) {
-            val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-            cm.getLinkProperties(network)?.linkAddresses
-                ?.map(LinkAddress::getAddress)
-                ?.filterIsInstance<Inet4Address>()
-                ?.firstOrNull { !it.isLoopbackAddress }
-                ?.let { return it }
-        }
-        for (nic in NetworkInterface.getNetworkInterfaces()) {
-            if (!nic.isUp || nic.isLoopback) continue
-            for (addr in nic.inetAddresses) {
-                if (addr is Inet4Address && !addr.isLoopbackAddress) return addr
-            }
-        }
-        return null
+    private fun pickBikeInterfaceIp(network: Network): Inet4Address? {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        return cm.getLinkProperties(network)?.linkAddresses
+            ?.map(LinkAddress::getAddress)
+            ?.filterIsInstance<Inet4Address>()
+            ?.firstOrNull { !it.isLoopbackAddress }
     }
 
     private fun acquireMulticastLock() {
