@@ -22,6 +22,15 @@ class DashWaitTest {
         }
     }
 
+    @Test fun aGreetedDashThatDoesNotCallIsGreetedAgain() {
+        // 95 % call back within 0.8 s, so an ordinary one never gets a second greeting.
+        assertEquals(5_000L, DashWait.nextGreetingAfter(1))
+        assertEquals(5_000L, DashWait.nextGreetingAfter(6))
+        // It goes on for as long as the rider waits, less often.
+        assertEquals(15_000L, DashWait.nextGreetingAfter(7))
+        assertEquals(15_000L, DashWait.nextGreetingAfter(500))
+    }
+
     @Test fun theHintLeavesWithTheFirstPicture() {
         val hint = ConnectionDetail("My bike").next(Phase.PXC_CONNECTING, "hint", newPassing = true)
         assertEquals("hint", hint.text)

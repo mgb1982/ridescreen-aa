@@ -166,7 +166,7 @@ object BikeLink {
         if (GpxSession.active) AndroidAutoService.mapBikeBack()
         if (networkReady && !aaVideoSteady && !GpxSession.active) {
             LogBus.log("→ Wi-Fi back but Android Auto has no video yet — holding the dash link until it does")
-            try { p.stop() } catch (_: Exception) {}
+            try { p.stop(keepLooking = bindIp != null) } catch (_: Exception) {}
             bikeNetwork = network
             p2pBindIp = bindIp
             p2pGatewayIp = gatewayIp
@@ -185,7 +185,7 @@ object BikeLink {
         }
         LogBus.log("→ restarting bike link on re-acquired Wi-Fi")
         say(Phase.PXC_CONNECTING, R.string.conn_detail_reconnecting, "reconnecting")
-        try { p.stop() } catch (_: Exception) {}
+        try { p.stop(keepLooking = bindIp != null) } catch (_: Exception) {}
         bikeNetwork = network
         p2pBindIp = bindIp
         p2pGatewayIp = gatewayIp

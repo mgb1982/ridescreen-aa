@@ -190,7 +190,7 @@ class EasyConnProber(
             // Mode switches (AA↔Map↔Mirror) must never no-op on a half-dead session
             // (logs: "already running" + framesSent=0). Always rebuild PXC cleanly.
             log("already running — forcing PXC restart for clean mode switch")
-            stop()
+            stop(keepLooking = network == null)
         }
         if (network == null && bindIpOverride == null) {
             // The bike's network went away again before we got here. This used to go on over whatever the phone had: the
@@ -235,6 +235,7 @@ class EasyConnProber(
         this.bikeIp = bikeIp
         log("our IP=${myIp.hostAddress}  bike IP=${bikeIp.hostAddress}")
 
+        val mine = starts.incrementAndGet()
         running = true
         acquireMulticastLock()
 
@@ -296,7 +297,7 @@ class EasyConnProber(
 
         // 2. Discover EasyConn (NSD → :10930 wake → nearby port scan), then MDNS_RESPOND.
         thread(name = "ec-probe", isDaemon = true) {
-            discoverAndProbe(bikeIp, myIp, network)
+            discoverAndProbe(mine, bikeIp, myIp, network)
         }
         startHeartbeatLog()
         stitchExec = java.util.concurrent.Executors.newSingleThreadScheduledExecutor { r ->
@@ -369,10 +370,17 @@ class EasyConnProber(
         return true
     }
 
-    fun stop() {
+    /**
+     * @param keepLooking to start again at once on a Wi‑Fi Direct group: the search for the dash began with the group, and
+     *   what it has found or will find is for the next [start]. Stopping it left a dash that takes its time (36 s, a 350E)
+     *   with 17 s to open its port after every stop on the road.
+     */
+    fun stop(keepLooking: Boolean = false) {
         running = false
-        offered = null
-        P2pClientDiscovery.stop("PXC flow stopped")
+        if (!keepLooking) {
+            offered = null
+            P2pClientDiscovery.stop("PXC flow stopped")
+        }
         probed = false
         everConnected = false
         reprobing = false
@@ -460,20 +468,20 @@ class EasyConnProber(
      * Find where EasyConn is listening, then send MDNS_RESPOND so the bike dials back.
      * Order: NSD `_EasyConn._tcp.` → classic `:10930` on gateway → TCP scan 10915–10935.
      */
-    private fun discoverAndProbe(bikeIp: Inet4Address, myIp: Inet4Address, network: Network?) {
+    private fun discoverAndProbe(mine: Int, bikeIp: Inet4Address, myIp: Inet4Address, network: Network?) {
         BikeWifi.rebindProcessToBike(context)
 
         // Wi‑Fi Direct client (350E): the early discovery already runs mDNS IPv4 + :10930 in parallel, like the
         // official app. Use what it found first; the system NSD never heard the dash on a Wi‑Fi Direct group.
         val early = P2pClientDiscovery.isActive
         offered?.let { probeOffered(it) }
-        if (probed || !running) return
+        if (probed || !stillOn(mine)) return
 
         val nsd = if (early) {
             log("[DISC] system NSD skipped — early mDNS IPv4 discovery is running on this group")
             null
         } else EasyConnDiscovery.discoverNsd(context, log)
-        if (!running) return
+        if (!stillOn(mine)) return
         if (nsd != null) {
             probeTarget(nsd.host, nsd.port, myIp, network, attempts = 3)
             if (probed) return
@@ -481,7 +489,7 @@ class EasyConnProber(
             log("[DISC] NSD endpoint did not accept probe — re-discovering…")
             BikeWifi.rebindProcessToBike(context)
             val nsd2 = EasyConnDiscovery.discoverNsd(context, log)
-            if (!running) return
+            if (!stillOn(mine)) return
             if (nsd2 != null) {
                 probeTarget(nsd2.host, nsd2.port, myIp, network, attempts = 3)
                 if (probed) return
@@ -490,40 +498,37 @@ class EasyConnProber(
 
         // Classic wake port on the SoftAP / P2P gateway.
         probeTarget(bikeIp, BIKE_PROBE_PORT, myIp, network, attempts = 5)
-        if (probed || !running) return
+        if (probed || !stillOn(mine)) return
 
         // Wi‑Fi Direct client (350D/350E): the dash can take over 30 s to open EasyConn after the group
         // forms. Keep the group and wait for the early discovery (mDNS + :10930 every second) instead of
         // declaring "EasyConn offline", which made riders tap Connect and restart the whole wait.
-        if (early) waitForEarlyDiscovery()
-        if (probed || !running) return
+        if (early) waitForEarlyDiscovery(mine)
+        if (probed || !stillOn(mine) || bikeNetworkGone()) return
 
         // Peer alive but :10930 closed (common on Morini SoftAP) — scan nearby ports.
         val open = EasyConnDiscovery.scanOpenPorts(
             bikeIp, network, myIp, ::openOnBikeNetwork, log,
         )
-        if (!running) return
+        if (!stillOn(mine)) return
         val ordered = open.sortedBy { if (it == BIKE_PROBE_PORT) 0 else 1 }
         for (port in ordered) {
-            if (!running || probed) break
+            if (!stillOn(mine) || probed) break
             probeTarget(bikeIp, port, myIp, network, attempts = 2)
         }
-        if (probed || !running) return
-        if (!bikeNetworkUp()) {
-            log("[DISC] the bike's network went away meanwhile — its return starts the link again")
-            return
-        }
+        if (probed || !stillOn(mine) || bikeNetworkGone()) return
 
         if (!everConnected) {
             // X-Cape 1200 / MOTOMORINI SoftAP speaks Yunmo on :8200, not EasyConn :10930.
             if (tryYunmoFallback(bikeIp, network)) return
 
             // Kove / Thinkerride SoftAP: neither EasyConn nor Yunmo — log open ports for RE.
-            if (running) {
+            if (stillOn(mine)) {
                 EasyConnDiscovery.scanThinkerridePorts(
                     bikeIp, network, myIp, ::openOnBikeNetwork, log,
                 )
             }
+            if (!stillOn(mine)) return   // its error would land on the attempt that took over
 
             val bindErr = BikeWifi.testBikeSocketBind(context)
             if (BikeWifi.isVpnBindBlocked(context, bindErr)) {
@@ -547,26 +552,46 @@ class EasyConnProber(
     }
 
     /**
-     * Wait while [P2pClientDiscovery] is still looking; its finds reach [offerEndpoint], which probes
-     * them on its own thread. Shows "waiting for the dash" instead of an error meanwhile.
+     * Wait while [P2pClientDiscovery] is still looking, for as long as the group lasts; its finds reach [offerEndpoint],
+     * which probes them on its own thread. Shows "waiting for the dash" instead of an error meanwhile, and past the
+     * minute it speaks of, what the dash probably needs.
      */
-    private fun waitForEarlyDiscovery() {
+    private fun waitForEarlyDiscovery(mine: Int) {
         ConnectionState.set(Phase.PXC_CONNECTING, context.getString(R.string.conn_detail_waiting_dash), passing = true)
         log("[P2P-WAIT] :$BIKE_PROBE_PORT still closed ${P2pClientDiscovery.elapsedText()} s after the group formed — " +
-            "keeping the group and waiting up to ${P2pClientDiscovery.MDNS_WINDOW_MS / 1000} s")
+            "keeping the group and asking until it opens")
         var lastLog = System.currentTimeMillis()
-        while (running && !probed && P2pClientDiscovery.isActive) {
+        var hinted = false
+        var greeted = offered
+        var greetings = 0
+        var greetedAt = lastLog
+        while (stillOn(mine) && !probed && P2pClientDiscovery.isActive) {
             Thread.sleep(250)
             val now = System.currentTimeMillis()
-            if (now - lastLog >= 10_000) {
+            val waited = P2pClientDiscovery.elapsedMs
+            if (!hinted && waited >= DashWait.CLOSED_HINT_AFTER_MS) {
+                hinted = askForMirroring("the dash hasn't taken us ${waited / 1000} s after the group formed")
+            }
+            val found = offered
+            if (found != greeted) {
+                // Just found: [offerEndpoint] is greeting it right now.
+                greeted = found; greetings = 0; greetedAt = now
+            } else if (found != null && now - greetedAt >= DashWait.nextGreetingAfter(greetings)) {
+                // It didn't take the greeting. The search is over once something is found, so nobody else would try again.
+                greetings++
+                probeOffered(found)
+                greetedAt = System.currentTimeMillis()
+            }
+            if (now - lastLog >= (if (waited < P2pClientDiscovery.MDNS_WINDOW_MS) 10_000 else 60_000)) {
                 lastLog = now
                 log("[P2P-WAIT] still waiting for the dash (${P2pClientDiscovery.elapsedText()} s since the group formed)")
             }
         }
+        if (!stillOn(mine)) return
         // An endpoint found at the very end may still be being greeted on the offer thread.
-        if (!probed && running) synchronized(offerLock) {}
+        if (!probed) synchronized(offerLock) {}
         log(if (probed) "[P2P-WAIT] linked ${P2pClientDiscovery.elapsedText()} s after the group formed"
-            else "[P2P-WAIT] gave up after ${P2pClientDiscovery.elapsedText()} s — falling back to the port scan")
+            else "[P2P-WAIT] the search ended ${P2pClientDiscovery.elapsedText()} s after the group formed")
     }
 
     /** Try MOTOMORINI Yunmo TCP after EasyConn discovery fails. */
@@ -612,39 +637,19 @@ class EasyConnProber(
         attempts: Int,
         packageName: String? = null,
     ) {
+        val mine = starts.get()
         var attempt = 0
-        while (running && attempt < attempts && !probed) {
+        while (stillOn(mine) && attempt < attempts && !probed) {
             attempt++
             try {
-                BikeWifi.rebindProcessToBike(context)
                 log("[PROBE] connect #$attempt -> ${host.hostAddress}:$port")
-                // CRITICAL: do NOT Socket.bind(local) before Network.bindSocket — Android requires
-                // the socket unbound. Prefer the network's SocketFactory (bypasses VPN).
-                val sock = openOnBikeNetwork(network, myIp)
-                sock.connect(InetSocketAddress(host, port), 3000)
-                sock.soTimeout = 5000
-
-                val json = JSONProbe(packageName)
-                log("[PROBE] -> MDNS_RESPOND (0x70000010) $json" +
-                    if (packageName != null) " (package announced by the dash)" else "")
-                PxcFrame(PxcFrame.CMD_MDNS_RESPOND, json.toByteArray(Charsets.UTF_8))
-                    .write(sock.getOutputStream())
-
-                val resp = PxcFrame.read(sock.getInputStream())
-                if (resp == null) {
-                    log("[PROBE] bike closed before responding")
-                } else {
-                    val body = String(resp.payload, Charsets.UTF_8)
-                    log("[PROBE] <- cmd=0x${resp.cmd.toUInt().toString(16)} $body")
-                    if (resp.cmd == PxcFrame.CMD_MDNS_RESPOND_ACK && body.contains("true")) {
-                        log("[PROBE] *** accepted — bike should now connect back to our ports ***")
+                if (greet(host, port, myIp, network, packageName)) {
+                    if (stillOn(mine)) {
                         probed = true
-                    } else {
-                        log("[PROBE] !! not accepted: $body")
+                        greetUntilItCalls(mine, host, port, myIp, network, packageName)
                     }
+                    return
                 }
-                try { sock.close() } catch (_: IOException) {}
-                if (probed) return
             } catch (e: VpnBypassBlockedException) {
                 log("!! ${e.message}")
                 if (everConnected) {
@@ -659,6 +664,79 @@ class EasyConnProber(
             }
             try { Thread.sleep(750L * attempt) } catch (_: InterruptedException) { return }
         }
+    }
+
+    /** One MDNS_RESPOND to the dash. True: it took it, and should call our ports back now. */
+    private fun greet(host: Inet4Address, port: Int, myIp: Inet4Address, network: Network?, packageName: String?): Boolean {
+        BikeWifi.rebindProcessToBike(context)
+        // CRITICAL: do NOT Socket.bind(local) before Network.bindSocket — Android requires
+        // the socket unbound. Prefer the network's SocketFactory (bypasses VPN).
+        val sock = openOnBikeNetwork(network, myIp)
+        try {
+            sock.connect(InetSocketAddress(host, port), 3000)
+            sock.soTimeout = 5000
+
+            val json = JSONProbe(packageName)
+            log("[PROBE] -> MDNS_RESPOND (0x70000010) $json" +
+                if (packageName != null) " (package announced by the dash)" else "")
+            PxcFrame(PxcFrame.CMD_MDNS_RESPOND, json.toByteArray(Charsets.UTF_8))
+                .write(sock.getOutputStream())
+
+            val resp = PxcFrame.read(sock.getInputStream())
+            if (resp == null) {
+                log("[PROBE] bike closed before responding")
+                return false
+            }
+            val body = String(resp.payload, Charsets.UTF_8)
+            log("[PROBE] <- cmd=0x${resp.cmd.toUInt().toString(16)} $body")
+            if (resp.cmd != PxcFrame.CMD_MDNS_RESPOND_ACK || !body.contains("true")) {
+                log("[PROBE] !! not accepted: $body")
+                return false
+            }
+            log("[PROBE] *** accepted — bike should now connect back to our ports ***")
+            return true
+        } finally {
+            try { sock.close() } catch (_: IOException) {}
+        }
+    }
+
+    /** Counts the [start]s. A thread of an earlier one has to end, not go on, when the link is started again under it. */
+    private val starts = AtomicInteger(0)
+    private fun stillOn(start: Int): Boolean = running && starts.get() == start
+
+    /** The last [start] with a thread in [greetUntilItCalls]. */
+    private val greeterOf = AtomicInteger(0)
+
+    /**
+     * The dash took the greeting, so it should call at once. If it doesn't, it gets another one, and so on until it calls
+     * ([DashWait.nextGreetingAfter]). Only before the first link: after a drop [onAllConnectionsClosed] sees to it.
+     */
+    private fun greetUntilItCalls(
+        mine: Int, host: Inet4Address, port: Int, myIp: Inet4Address, network: Network?, packageName: String?,
+    ) {
+        if (everConnected || greeterOf.getAndSet(mine) == mine) return
+        thread(name = "ec-greet", isDaemon = true) {
+            var greetings = 1
+            while (true) {
+                try { Thread.sleep(DashWait.nextGreetingAfter(greetings)) } catch (_: InterruptedException) { return@thread }
+                if (!stillOn(mine) || everConnected || bikeNetworkGone()) return@thread
+                if (greetings == DashWait.HINT_AFTER_GREETINGS) askForMirroring("the dash took the greeting twice and doesn't call back")
+                greetings++
+                log("[PROBE] the dash took the greeting but doesn't call back — greeting #$greetings")
+                try { greet(host, port, myIp, network, packageName) } catch (e: Exception) { log("[PROBE] failed: ${e.javaClass.simpleName}: ${e.message}") }
+            }
+        }
+    }
+
+    /** What the dash probably needs, on the Home screen, while it is the dash we are waiting for. True: it says so now. */
+    private fun askForMirroring(why: String): Boolean {
+        val phase = ConnectionState.phase
+        if (!DashWait.waitingFor(phase)) return false
+        val hint = context.getString(R.string.conn_detail_dash_no_media_retry)
+        if (ConnectionState.detail == hint) return true
+        log("[link] $why — probably not on its projection screen")
+        ConnectionState.set(phase, hint, "put the dash on its mirroring screen", passing = true)
+        return true
     }
 
     /** Thrown when Always-on VPN lockdown refuses [Network.bindSocket] (EPERM). */
@@ -722,6 +800,12 @@ class EasyConnProber(
     /** Is the bike's network still there? With the dash on the phone's own hotspot that can't be told: yes. */
     private fun bikeNetworkUp(): Boolean =
         if (network != null) BikeWifi.currentNetwork != null else !overWifiDirect || BikeWifiP2p.isConnected
+
+    private fun bikeNetworkGone(): Boolean {
+        if (bikeNetworkUp()) return false
+        log("[DISC] the bike's network went away meanwhile — its return starts the link again")
+        return true
+    }
 
     private fun JSONProbe(packageName: String? = null): String =
         "{\"phoneType\":\"Android\",\"packageName\":\"${packageName ?: SPOOFED_PACKAGE}\"}"
@@ -1375,10 +1459,7 @@ class EasyConnProber(
         val since = controlOnlySinceMs
         val linkedForMs = if (since == 0L) 0L else android.os.SystemClock.elapsedRealtime() - since
         if (!DashWait.hintDue(linkedForMs, yunmo != null, ConnectionState.phase)) return
-        val hint = context.getString(R.string.conn_detail_dash_no_media_retry)
-        if (ConnectionState.detail == hint) return
-        log("[link] dash linked ${linkedForMs / 1000} s ago and hasn't asked for the picture — probably not on its projection screen")
-        ConnectionState.set(ConnectionState.phase, hint, passing = true)
+        askForMirroring("dash linked ${linkedForMs / 1000} s ago and hasn't asked for the picture")
     }
 
     private fun startHeartbeatLog() {
