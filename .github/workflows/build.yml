@@ -152,9 +152,11 @@ jobs:
       # Pushing a branch prerelease/<name> publishes a GitHub *pre-release* with a direct APK link for
       # testers without a GitHub account. The in-app updater only reads releases/latest, which skips
       # pre-releases, and a "-dev" build is never nagged to update — so nobody else is offered it.
+      # Not the edition without Google (prerelease/china*): here it was the first of the list and people looking for the normal
+      # app could take it. Its APK is only the artifact below, published by hand in mgb1982/ridescreen-china.
       - name: Prepare test pre-release
         id: pre
-        if: startsWith(github.ref, 'refs/heads/prerelease/')
+        if: startsWith(github.ref, 'refs/heads/prerelease/') && !startsWith(github.ref, 'refs/heads/prerelease/china')
         shell: bash
         run: |
           NAME="${GITHUB_REF_NAME#prerelease/}"
@@ -163,8 +165,7 @@ jobs:
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           mkdir -p predist
           cp "$(find app/build/outputs/apk/github/release -name '*.apk' | head -1)" "predist/RideScreen-AA-${TAG}.apk"
-          # Watch APK too (the pre-release page is the only place a tester without a GitHub login can get it). The edition
-          # without Google has none.
+          # Watch APK too (the pre-release page is the only place a tester without a GitHub login can get it).
           if [ -d wear/build/outputs/apk/github/release ]; then
             W="$(find wear/build/outputs/apk/github/release -name '*.apk' | head -1)"
             if [ -n "$W" ]; then cp "$W" "predist/RideScreen-AA-${TAG}-WearOS-reloj.apk"; fi

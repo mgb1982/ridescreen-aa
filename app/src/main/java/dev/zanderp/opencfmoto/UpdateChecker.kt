@@ -5,7 +5,6 @@
 package dev.zanderp.opencfmoto
 
 import android.content.Context
-import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -22,10 +21,12 @@ object UpdateChecker {
      */
     const val REPO = "mgb1982/ridescreen-aa"
 
+    /** The edition without Google ([Edition]) has a project of its own, so nobody looking for the normal app takes it by mistake. */
+    const val EDITION_REPO = "mgb1982/ridescreen-china"
+
     private const val API = "https://api.github.com/repos/$REPO/releases/latest"
-    /** The edition without Google ([Edition]) is published as pre-releases of its own: it looks for a newer one of those. */
-    private const val EDITION_TAGS = "https://api.github.com/repos/$REPO/git/matching-refs/tags/test-china"
-    private const val BY_TAG = "https://api.github.com/repos/$REPO/releases/tags/"
+    private const val EDITION_API = "https://api.github.com/repos/$EDITION_REPO/releases/latest"
+    const val PAGE = "https://github.com/$REPO/releases/latest"
     private const val PREF = "updates"
     private const val KEY_LAST_CHECK = "lastCheckMs"
     private const val KEY_SKIPPED = "skippedVersion"
@@ -55,34 +56,25 @@ object UpdateChecker {
 
     /** Never the normal release: it would bring back what this edition leaves out. */
     private fun checkEdition(context: Context, manual: Boolean): Release? {
-        val tags = getText(EDITION_TAGS) ?: return null
-        val tag = newestEditionTag(refsIn(tags), BuildConfig.BUILD_TAG)
-        if (tag == null) { markChecked(context); return null }
-        val release = fetch(BY_TAG + tag) ?: return null
+        val release = fetch(EDITION_API) ?: return null
         markChecked(context)
+        if (!isNewerEdition(release.version, BuildConfig.VERSION_NAME)) return null
         if (!manual && release.version == skipped(context)) return null
         return release
     }
 
-    private fun refsIn(json: String): List<String> = try {
-        val a = JSONArray(json)
-        (0 until a.length()).map { a.getJSONObject(it).optString("ref") }
-    } catch (_: Exception) {
-        emptyList()
+    /** Build number of a version of the edition ("3.1-china.656", and its tag "v3.1-china.656", are 656), null for any other. */
+    internal fun editionBuild(version: String): Int? =
+        Regex("^v?\\d+(?:\\.\\d+)*-china\\.(\\d+)$").find(version.trim())?.groupValues?.get(1)?.toIntOrNull()
+
+    /** A local build has no number: older than any published one. */
+    internal fun isNewerEdition(latestTag: String, installedVersion: String): Boolean {
+        val latest = editionBuild(latestTag) ?: return false
+        return latest > (editionBuild(installedVersion) ?: 0)
     }
 
-    /** Build number of a tag of the edition ("test-china-slim-655" is 655; also as "refs/tags/..."), null for any other tag. */
-    internal fun editionBuild(tag: String): Int? =
-        Regex("^(?:refs/tags/)?test-china[A-Za-z0-9._-]*-(\\d+)$").find(tag.trim())?.groupValues?.get(1)?.toIntOrNull()
-
-    /** The newest tag of the edition above the installed one, null when there is none. A build without a tag is older than any. */
-    internal fun newestEditionTag(refs: List<String>, installedTag: String): String? {
-        val mine = editionBuild(installedTag) ?: 0
-        return refs.mapNotNull { ref -> editionBuild(ref)?.let { it to ref.trim().removePrefix("refs/tags/") } }
-            .filter { it.first > mine }
-            .maxByOrNull { it.first }
-            ?.second
-    }
+    /** Where the normal app is, for whoever has the edition by mistake ([EditionNotice]). Blocking; its page if GitHub doesn't answer. */
+    fun normalApp(): String = fetch(API)?.downloadUrl ?: PAGE
 
     /** What GitHub answers, or null: no network, rate limit, not there. */
     private fun getText(url: String): String? = try {
