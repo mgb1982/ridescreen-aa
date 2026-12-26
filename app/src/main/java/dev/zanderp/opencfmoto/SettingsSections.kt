@@ -44,6 +44,7 @@ enum class SettingsBlock(val section: SettingsSection?, val host: SettingsHost) 
     PRIVACY(SettingsSection.PRIVACY, SettingsHost.SETUP),
     ADV_PROFILE(SettingsSection.ADVANCED, SettingsHost.SETUP),
     ADV_LAYOUT(SettingsSection.ADVANCED, SettingsHost.SETUP),
+    ADV_VIDEO(SettingsSection.ADVANCED, SettingsHost.SETUP),
     ADV_RESOLUTION(SettingsSection.ADVANCED, SettingsHost.SETUP),
     ADV_TOUCH(SettingsSection.ADVANCED, SettingsHost.SETUP),
     ADV_TRANSPORT(SettingsSection.ADVANCED, SettingsHost.SETUP),
