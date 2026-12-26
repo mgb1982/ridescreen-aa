@@ -43,6 +43,8 @@ object BikeWifi {
         private set
 
     @Volatile private var active = false
+    /** Stopped by the rider, who wants the Wi-Fi kept: still joined, but nobody is waiting for it any more ([park]). */
+    @Volatile private var parked = false
     @Volatile private var firstDelivered = false
     private var rejoinAttempts = 0
     private var requestedAt = 0L
@@ -123,6 +125,7 @@ object BikeWifi {
         this.onLostCb = onLost
         this.logCb = log
         this.active = true
+        this.parked = false
         this.firstDelivered = false
         this.rejoinAttempts = 0
         this.refusedInARow = 0
@@ -210,7 +213,9 @@ object BikeWifi {
         onFirstJoinFailed: (() -> Unit)? = null,
     ) {
         val net = currentNetwork
-        if (active && net != null && this.ssid.equals(ssid, ignoreCase = true)) {
+        if ((active || parked) && net != null && this.ssid.equals(ssid, ignoreCase = true)) {
+            active = true
+            parked = false
             this.onAvailableCb = onAvailable
             this.onLostCb = onLost
             this.logCb = log
@@ -271,6 +276,11 @@ object BikeWifi {
         // Drop the process bind immediately. Leaving it pinned to a dead Network causes
         // ENONET on loopback binds (AA :5288) and probes until the rider taps Stop.
         unbindProcess()
+        if (parked) {
+            // Stopped with "keep the bike's Wi-Fi": the bike has gone, and so has the reason to keep anything.
+            appContext?.let { leave(it) { m -> logCb?.invoke("$m (it was only kept for the dash clock)") } }
+            return
+        }
         onLostCb?.invoke()
         if (active) scheduleRejoin()
     }
@@ -529,12 +539,20 @@ if (refresh) try { wm.startScan() } catch (_: Exception) {}
      */
     fun park(context: Context, log: (String) -> Unit) {
         val cm = this.cm ?: (context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager)
+        handler.removeCallbacksAndMessages(null)
+        if (currentNetwork == null) {   // not on it: nothing to keep, and no reason to go on asking for it
+            leave(context, log)
+            return
+        }
+        active = false
+        parked = true
         unbindProcess(cm)
         log("Wi-Fi kept after disconnect (dash clock) — process unbound, SoftAP still associated")
     }
 
     fun leave(context: Context, log: (String) -> Unit) {
         active = false
+        parked = false
         handler.removeCallbacksAndMessages(null)
         val cm = this.cm ?: (context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager)
         callback?.let {
