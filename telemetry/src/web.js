@@ -5,6 +5,8 @@
 //                       {"k":"dl"|"send"|"big","id":"<pack id>"}  or
 //                       {"k":"view"|"visit"|"appstore"|"android","p":"/path/"}  (the last two: a click on the App Store
 //                       link or on the link to the Android releases page, with the page where it was made)
+//                     from the apps' own galleries (no Origin header), a design just installed:
+//                       {"k":"dl-ios"|"dl-android","id":"<pack id>"}
 //   OPTIONS /v1/web   CORS preflight
 //
 // Always answers 204 (never an error page): invalid input, other origins, bots and over-budget clients store nothing.
@@ -16,6 +18,7 @@ const MAX_BODY = 300;
 const MAX_KEYS_PER_DAY_KIND = 300;
 const RETENTION_DAYS = 400;
 const PACK_KINDS = new Set(["dl", "send", "big"]);
+const APP_KINDS = new Set(["dl-ios", "dl-android"]); // designs installed from the gallery inside the apps
 const PAGE_KINDS = new Set(["view", "visit", "appstore", "android"]);
 const BOT = /bot|crawl|spider|slurp|headless|curl|wget|python|preview|monitor/i;
 
@@ -28,13 +31,13 @@ export const SQL = {
                          THEN ?3 ELSE '_other' END, 1
      WHERE true
      ON CONFLICT(day, kind, key) DO UPDATE SET n = n + 1`,
-  totals: "SELECT kind, SUM(n) AS n FROM web_stats WHERE day >= ? AND kind IN ('view', 'visit', 'appstore', 'android') GROUP BY kind",
+  totals: "SELECT kind, SUM(n) AS n FROM web_stats WHERE day >= ? AND kind IN ('view', 'visit', 'appstore', 'android', 'dl', 'dl-ios', 'dl-android') GROUP BY kind",
   pages: "SELECT key, SUM(n) AS n FROM web_stats WHERE day >= ? AND kind = 'view' GROUP BY key ORDER BY n DESC, key LIMIT 8",
   packs:
     `SELECT key, SUM(CASE WHEN kind = 'dl' THEN n ELSE 0 END) AS dl, SUM(CASE WHEN kind = 'send' THEN n ELSE 0 END) AS send,
-            SUM(CASE WHEN kind = 'big' THEN n ELSE 0 END) AS big
-     FROM web_stats WHERE day >= ? AND kind IN ('dl', 'send', 'big')
-     GROUP BY key ORDER BY dl + send DESC, big DESC, key LIMIT 15`,
+            SUM(CASE WHEN kind = 'big' THEN n ELSE 0 END) AS big, SUM(CASE WHEN kind IN ('dl-ios', 'dl-android') THEN n ELSE 0 END) AS app
+     FROM web_stats WHERE day >= ? AND kind IN ('dl', 'send', 'big', 'dl-ios', 'dl-android')
+     GROUP BY key ORDER BY dl + send + app DESC, big DESC, key LIMIT 15`,
   cleanup: "DELETE FROM web_stats WHERE day < ?",
 };
 
@@ -61,7 +64,7 @@ export function normPath(p) {
 export function parseEvent(b) {
   if (!b || typeof b !== "object" || Array.isArray(b)) return null;
   const k = b.k;
-  if (PACK_KINDS.has(k)) return typeof b.id === "string" && /^[a-z0-9-]{1,40}$/.test(b.id) ? { kind: k, key: b.id } : null;
+  if (PACK_KINDS.has(k) || APP_KINDS.has(k)) return typeof b.id === "string" && /^[a-z0-9-]{1,40}$/.test(b.id) ? { kind: k, key: b.id } : null;
   if (PAGE_KINDS.has(k)) {
     const p = normPath(b.p);
     return p ? { kind: k, key: p } : null;
@@ -70,7 +73,8 @@ export function parseEvent(b) {
 }
 
 export async function handleWeb(request, env) {
-  const origin = allowedOrigin(env, request.headers.get("origin"));
+  const from = request.headers.get("origin");
+  const origin = allowedOrigin(env, from);
   const headers = { "cache-control": "no-store" };
   if (origin) { headers["access-control-allow-origin"] = origin; headers["vary"] = "Origin"; }
   const done = () => new Response(null, { status: 204, headers });
@@ -79,7 +83,7 @@ export async function handleWeb(request, env) {
     return done();
   }
   try {
-    if (!origin || request.method !== "POST") return done();
+    if ((!origin && from) || request.method !== "POST") return done(); // another website
     const ua = request.headers.get("user-agent") || "";
     if (!ua || BOT.test(ua)) return done();
     const raw = await readCapped(request, MAX_BODY);
@@ -87,7 +91,7 @@ export async function handleWeb(request, env) {
     let b = null;
     try { b = JSON.parse(raw); } catch { return done(); }
     const ev = parseEvent(b);
-    if (!ev) return done();
+    if (!ev || APP_KINDS.has(ev.kind) !== !from) return done(); // the site always sends an Origin, the apps never do
     if (overBudget(env, request)) return done();
     await env.DB.prepare(SQL.count).bind(dayOf(now(env)), ev.kind, ev.key).run();
   } catch (e) {
@@ -154,7 +158,7 @@ export async function webReport(env, days) {
   const since = dayOf(now(env) - (days - 1) * 86_400_000);
   const q = (sql) => env.DB.prepare(sql).bind(since).all();
   const [tot, pages, packs] = await Promise.all([q(SQL.totals), q(SQL.pages), q(SQL.packs)]);
-  const t = { view: 0, visit: 0, appstore: 0, android: 0 };
+  const t = { view: 0, visit: 0, appstore: 0, android: 0, dl: 0, "dl-ios": 0, "dl-android": 0 };
   for (const r of tot.results) t[r.kind] = r.n;
   if (!t.view && !t.visit && !t.appstore && !t.android && !packs.results.length) return `🌐 Web (${days} d): sin datos todavía.`;
   let s = `🌐 <b>Web en ${days} días</b>\nVisitas: ${t.visit} · páginas vistas: ${t.view}\nClics de descarga: App Store ${t.appstore} · Android ${t.android}`;
@@ -163,8 +167,9 @@ export async function webReport(env, days) {
     for (const r of pages.results) s += `\n${r.n}× <code>${esc(r.key)}</code>`;
   }
   if (packs.results.length) {
-    s += "\n\n<b>Diseños</b> (descargas · enviados · vista grande)";
-    for (const r of packs.results) s += `\n<code>${esc(r.key)}</code> ⬇️${r.dl} · 📤${r.send} · 🔍${r.big}`;
+    s += "\n\n<b>Diseños</b> (descargas en la web · enviados · vista grande · instalados desde las apps)";
+    s += `\nTotal: web ${t.dl} · iPhone ${t["dl-ios"]} · Android ${t["dl-android"]}`;
+    for (const r of packs.results) s += `\n<code>${esc(r.key)}</code> ⬇️${r.dl} · 📤${r.send} · 🔍${r.big} · 📱${r.app}`;
   }
   return s;
 }

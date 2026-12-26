@@ -16,6 +16,8 @@ A weekly summary arrives on Mondays.
 
 `POST /v1/web` (`src/web.js`, migration `0006_web.sql`): anonymous daily counters for the website (page views, visits, dash-pack
 downloads/sends/big views, clicks on the App Store link `appstore` and on the Android releases link `android`, both by page), only from `Origin: https://ridescreen.app`, always answers 204; `/web [días]` reports them in Telegram.
+From the gallery inside the apps, once a design has been installed: `{"k":"dl-ios","id":"<pack id>"}` or `{"k":"dl-android","id":"<pack id>"}`,
+with a User-Agent and **without** `Origin`. Only when the rider's anonymous reports are on; no UUID goes with it. An app must ignore the answer and never retry.
 Stores `(day, kind, key, n)` only (no IP, no User-Agent, no id); 400-day retention (weekly cron).
 
 `GET /apk/RideScreen-china.apk` (`src/apk.js`): the installer of the edition for China, always the latest release of

@@ -26,13 +26,13 @@ function webDb() {
       rows.set(key(day, kind, use), (rows.get(key(day, kind, use)) || 0) + 1);
       return { results: [] };
     }
-    const agg = (pred) => { const m = new Map(); for (const [kk, n] of rows) { const [d, kd, x] = split(kk); if (d >= a[0] && pred(kd)) { const o = m.get(x) || { key: x, dl: 0, send: 0, big: 0, n: 0 }; o.n += n; if (kd in o) o[kd] += n; m.set(x, o); } } return [...m.values()]; };
+    const agg = (pred) => { const m = new Map(); for (const [kk, n] of rows) { const [d, kd, x] = split(kk); if (d >= a[0] && pred(kd)) { const o = m.get(x) || { key: x, dl: 0, send: 0, big: 0, app: 0, n: 0 }; o.n += n; if (kd in o) o[kd] += n; if (kd.startsWith("dl-")) o.app += n; m.set(x, o); } } return [...m.values()]; };
     if (sql === SQL.totals) {
-      const t = {}; for (const [kk, n] of rows) { const [d, kd] = split(kk); if (d >= a[0] && ["view", "visit", "appstore", "android"].includes(kd)) t[kd] = (t[kd] || 0) + n; }
+      const t = {}; for (const [kk, n] of rows) { const [d, kd] = split(kk); if (d >= a[0] && ["view", "visit", "appstore", "android", "dl", "dl-ios", "dl-android"].includes(kd)) t[kd] = (t[kd] || 0) + n; }
       return { results: Object.entries(t).map(([kind, n]) => ({ kind, n })) };
     }
     if (sql === SQL.pages) return { results: agg((k) => k === "view").map(({ key, n }) => ({ key, n })).sort((p, q) => q.n - p.n || (p.key < q.key ? -1 : 1)).slice(0, 8) };
-    if (sql === SQL.packs) return { results: agg((k) => ["dl", "send", "big"].includes(k)).sort((p, q) => q.dl + q.send - (p.dl + p.send) || q.big - p.big || (p.key < q.key ? -1 : 1)).slice(0, 15) };
+    if (sql === SQL.packs) return { results: agg((k) => ["dl", "send", "big", "dl-ios", "dl-android"].includes(k)).sort((p, q) => q.dl + q.send + q.app - (p.dl + p.send + p.app) || q.big - p.big || (p.key < q.key ? -1 : 1)).slice(0, 15) };
     if (sql === SQL.cleanup) { for (const kk of [...rows.keys()]) if (split(kk)[0] < a[0]) rows.delete(kk); return { results: [] }; }
     throw new Error("unexpected SQL in web test: " + sql.slice(0, 60));
   };
@@ -121,6 +121,18 @@ test("wrong or missing origin stores nothing, still 204 without CORS header", as
     eq(r.status, 204, String(origin)); eq(r.headers.get("access-control-allow-origin"), null, String(origin));
   }
   eq(db.rows.size, 0);
+});
+
+test("apps' galleries: dl-ios and dl-android count without an Origin, and only then", async () => {
+  const { post, db } = mk();
+  const ios = { origin: null, ua: "RideScreen/57 CFNetwork/3826 Darwin/26.0.0" }, and = { origin: null, ua: "RideScreen-AA" };
+  await post({ k: "dl-ios", id: "arcade" }, ios); await post({ k: "dl-ios", id: "arcade" }, ios);
+  await post({ k: "dl-android", id: "arcade-en" }, and);
+  eq(db.get(DAY, "dl-ios", "arcade"), 2); eq(db.get(DAY, "dl-android", "arcade-en"), 1); eq(db.get(DAY, "dl", "arcade"), 0);
+  for (const origin of ["https://ridescreen.app", "https://evil.example", "null"]) eq((await post({ k: "dl-ios", id: "x" }, { origin })).status, 204);
+  for (const b of [{ k: "dl", id: "x" }, { k: "view", p: "/" }, { k: "appstore", p: "/" }, { k: "dl-ios", id: "X Y" }, { k: "dl-ios" }, { k: "dl-web", id: "x" }]) await post(b, ios);
+  await post({ k: "dl-ios", id: "x" }, { origin: null, ua: null });
+  eq(db.rows.size, 2);
 });
 
 test("localhost origins count only when WEB_DEV is set", async () => {
@@ -259,9 +271,9 @@ test("/web report: totals, top pages, packs sorted by downloads+sends", async ()
   add(5, { k: "view", p: "/" }); add(3, { k: "view", p: "/guia/" }); add(1, { k: "view", p: "/dashpacks/" });
   add(4, { k: "visit", p: "/" }); add(2, { k: "appstore", p: "/ios/" }); add(3, { k: "android", p: "/en/" });
   add(2, { k: "dl", id: "arcade" }); add(3, { k: "send", id: "arcade" }); add(9, { k: "big", id: "arcade" });
-  add(1, { k: "dl", id: "cinta" }); add(20, { k: "big", id: "cinta" });
+  add(1, { k: "dl", id: "cinta" }); add(4, { k: "dl-ios", id: "arcade" }); add(2, { k: "dl-android", id: "arcade" }); add(20, { k: "big", id: "cinta" });
   let ip = 0;
-  for (const b of ev) await post(b, { ip: "10.0.0." + (ip++ % 200) });
+  for (const b of ev) await post(b, { origin: b.k.startsWith("dl-") ? null : "https://ridescreen.app", ip: "10.0.0." + (ip++ % 200) });
   const sent = [];
   eq(await tgCall(env, "/web", sent), 200);
   eq(sent.length, 1);
@@ -269,7 +281,8 @@ test("/web report: totals, top pages, packs sorted by downloads+sends", async ()
   ok(t.includes("Web en 7 días"), t);
   ok(t.includes("Visitas: 4 · páginas vistas: 9\nClics de descarga: App Store 2 · Android 3"), t);
   ok(t.indexOf("5× <code>/</code>") < t.indexOf("3× <code>/guia/</code>"), t);
-  ok(t.indexOf("<code>arcade</code> ⬇️2 · 📤3 · 🔍9") > 0, t);
+  ok(t.indexOf("<code>arcade</code> ⬇️2 · 📤3 · 🔍9 · 📱6") > 0, t);
+  ok(t.includes("\nTotal: web 3 · iPhone 4 · Android 2\n"), t);
   ok(t.indexOf("<code>arcade</code>") < t.indexOf("<code>cinta</code> ⬇️1 · 📤0 · 🔍20"), t);
   const s2 = []; await tgCall(env, "/web 500", s2); ok(s2[0].includes("Web en 90 días"), "max 90");
   const s3 = []; await tgCall(env, "/web 0", s3); ok(s3[0].includes("Web en 7 días"), "default 7");
