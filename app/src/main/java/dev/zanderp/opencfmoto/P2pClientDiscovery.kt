@@ -28,8 +28,8 @@ import kotlin.concurrent.thread
  * The system `NsdManager` never heard the 350E on Wi‑Fi Direct (every log says "NSD timed out").
  *
  * This object only DISCOVERS. When something answers it hands the endpoint to [EasyConnProber.offerEndpoint],
- * which sends MDNS_RESPOND as soon as the phone's listening ports are up. If nothing shows up in 60 s it
- * TCP-scans 1–65535 on the dash so the log shows where the dash really listens.
+ * which sends MDNS_RESPOND as soon as the phone's listening ports are up. If nothing shows up in two minutes it
+ * TCP-scans 1–65535 on the dash so the log shows where the dash really listens, and goes on asking, less often.
  * Nothing here touches other bikes: it is started only for `action=8` after a group where we are a client.
  */
 object P2pClientDiscovery {
@@ -38,13 +38,19 @@ object P2pClientDiscovery {
     private const val MDNS_PORT = 5353
     const val SERVICE = "_EasyConn._tcp.local"
     /**
-     * How long the early discovery keeps asking. 350D/350E logs (4 Nov 2026): the dash opened :10930
+     * How long the early discovery asks at full pace. 350D/350E logs (4 Nov 2026): the dash opened :10930
      * 35.6 s after the group formed (Ricky, build 434) — the official app's 10 tries (~10 s) and our
      * old 60 s window were not always enough, and the rider tapped Connect again, which tore the group
      * down and restarted the wait. Two minutes, polling :10930 every second the whole time.
      */
     const val MDNS_WINDOW_MS = 120_000L
     private const val QUERY_EVERY_MS = 1_500L
+    /**
+     * With nothing found by then, asking goes on for as long as the group lasts, only less often: the rider may put the
+     * dash on its mirroring screen at any moment. It used to end here, with the app still "waiting" (QJ 125, 26 Dec 2026).
+     */
+    private const val LATE_QUERY_EVERY_MS = 5_000L
+    private const val LATE_PORT_EVERY_MS = 3_000L
     private const val PROBE_PORT = EasyConnProber.BIKE_PROBE_PORT
     private const val MAX_ANSWER_LOGS = 40
 
@@ -61,8 +67,11 @@ object P2pClientDiscovery {
     @Volatile var startedAt = 0L
         private set
 
-    /** Seconds since the current group formed, one decimal. */
-    fun elapsedText(): String = String.format(java.util.Locale.US, "%.1f", (System.currentTimeMillis() - startedAt) / 1000.0)
+    /** Time since the current group formed. */
+    val elapsedMs: Long get() = System.currentTimeMillis() - startedAt
+
+    /** The same in seconds, one decimal. */
+    fun elapsedText(): String = String.format(java.util.Locale.US, "%.1f", elapsedMs / 1000.0)
 
     /** True while a session is running for the current Wi‑Fi Direct group. */
     val isActive: Boolean get() = current?.stopped == false
@@ -124,7 +133,7 @@ object P2pClientDiscovery {
         }
 
         log("$TAG early discovery on the Wi‑Fi Direct group: phone=${bindIp.hostAddress} dash=${goIp.hostAddress} " +
-            "(mDNS IPv4 and :$PROBE_PORT every second for ${MDNS_WINDOW_MS / 1000}s) — not waiting for Android Auto")
+            "(mDNS IPv4 and :$PROBE_PORT every second for ${MDNS_WINDOW_MS / 1000}s, then less often) — not waiting for Android Auto")
 
         thread(name = "p2p-mdns4", isDaemon = true) {
             try { mdnsLoop(app, s, bindIp, own, offer, log) } catch (e: Exception) { log("[MDNS4] stopped: $e") }
@@ -176,12 +185,12 @@ object P2pClientDiscovery {
             var nextQuery = 0L
             var sent = 0; var packets = 0; var others = 0; var logged = 0
             val buf = ByteArray(2048)
-            while (!s.stopped && System.currentTimeMillis() < end) {
+            while (!s.stopped && (System.currentTimeMillis() < end || !foundSomething)) {
                 val now = System.currentTimeMillis()
                 if (now >= nextQuery) {
                     try { sock.send(DatagramPacket(query, query.size, group, MDNS_PORT)); sent++ }
                     catch (e: Exception) { if (sent == 0) log("[MDNS4] send failed: ${e.message}") }
-                    nextQuery = now + QUERY_EVERY_MS
+                    nextQuery = now + if (now < end) QUERY_EVERY_MS else LATE_QUERY_EVERY_MS
                 }
                 val pkt = DatagramPacket(buf, buf.size)
                 try { sock.receive(pkt) } catch (_: java.net.SocketTimeoutException) { continue }
@@ -213,7 +222,7 @@ object P2pClientDiscovery {
         }
     }
 
-    // ── :10930 on the dash (400 ms, then every second for the whole window; the official app stops at 10)
+    // ── :10930 on the dash (400 ms, then every second for the whole window and slower after it; the official app stops at 10)
 
     private fun portLoop(
         s: Session, bindIp: Inet4Address, goIp: Inet4Address, target: Inet4Address,
@@ -222,18 +231,19 @@ object P2pClientDiscovery {
         Thread.sleep(400)
         val end = startedAt + MDNS_WINDOW_MS
         var n = 0
-        while (System.currentTimeMillis() < end) {
+        while (!s.stopped) {
+            val late = System.currentTimeMillis() >= end
+            if (late && foundSomething) return
             n++
-            if (s.stopped) return
             // The QR address first; when it differs from the group owner, alternate so a wrong ip= cannot hide the dash.
             val host = if (target == goIp || n % 2 == 1) target else goIp
             val r = tryConnect(bindIp, host, PROBE_PORT, 800)
-            if (n <= 10 || n % 10 == 0 || r.first == "open") log("$TAG :$PROBE_PORT on ${host.hostAddress} #$n → ${r.first} (${elapsedText()} s)")
+            if (n <= 10 || n % (if (late) 50 else 10) == 0 || r.first == "open") log("$TAG :$PROBE_PORT on ${host.hostAddress} #$n → ${r.first} (${elapsedText()} s)")
             if (r.first == "open") {
                 offer(Endpoint(host, PROBE_PORT, null, "tcp$PROBE_PORT"))
                 return
             }
-            Thread.sleep(1000)
+            Thread.sleep(if (late) LATE_PORT_EVERY_MS else 1000)
         }
     }
 
@@ -241,7 +251,8 @@ object P2pClientDiscovery {
     private fun tryConnect(bindIp: Inet4Address, host: Inet4Address, port: Int, timeoutMs: Int, banner: Boolean = false): Pair<String, String> {
         val sock = Socket()
         try {
-            try { sock.bind(InetSocketAddress(bindIp, 0)) } catch (_: Exception) {}
+            // Fails when that address is gone, and the group with it: unbound, it would go out over another network.
+            sock.bind(InetSocketAddress(bindIp, 0))
             sock.connect(InetSocketAddress(host, port), timeoutMs)
             var text = ""
             if (banner) {

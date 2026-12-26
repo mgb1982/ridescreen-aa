@@ -572,6 +572,7 @@ object BikeWifiP2p {
                             } else if (!info.groupFormed && connected) {
                                 connected = false
                                 addresses = null
+                                P2pClientDiscovery.stop("the group is gone")
                                 if (active) {
                                     log("$TAG group lost")
                                     joinAgain(ctx, qr, log)
