@@ -199,7 +199,11 @@ class FuelActivity : AppCompatActivity() {
         list.removeAllViews()
         if (r.outsideSpain) { sub.setText(R.string.fuel_only_spain); return }
         if (r.stations.isEmpty()) { sub.text = getString(R.string.fuel_none, r.radiusKm); return }
-        val old = FuelStations.olderThanToday(r.sourceTime, System.currentTimeMillis())
+        val now = System.currentTimeMillis()
+        val old = FuelStations.olderThanToday(r.sourceTime, now)
+        // Last night's prices just after midnight are fine; over a day old, something is wrong and it has to be seen.
+        val stuck = old != null && now - old > 24 * 60 * 60_000L
+        sub.setTextColor(RideColors.of(this, if (stuck) R.color.brand_gold else R.color.text_secondary))
         sub.text = if (old != null) getString(R.string.fuel_subtitle_day, r.radiusKm, dayAndTime(old))
             else getString(R.string.fuel_subtitle, r.radiusKm, r.sourceTime.substringAfter(' ').substringBeforeLast(':').ifBlank { r.sourceTime })
         val cheapest = r.stations.minOf { it.price }
