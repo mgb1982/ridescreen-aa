@@ -53,9 +53,9 @@ object GpxSession {
     }
 
     @Volatile var trackName: String = ""
+        private set
     /** What the map is doing, for the log: never where to. */
     val logName: String get() = "$mode (${PrivateNames.letters(trackName)})"
-        private set
 
     /** Destination for NAV_TO (and optional marker while on a GPX). */
     @Volatile var destination: MapPlace? = null
