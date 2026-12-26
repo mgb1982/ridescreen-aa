@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Server Android Auto neběží. Spusť ho tlačítkem níže a aplikace se připojí sama</string>
     <string name="stop_wait_toast">Aby se předešlo nechtěnému klepnutí, „%1$s“ funguje až po 3 sekundách</string>
+    <string name="closed_title">Telefon zavřel RideScreen během jízdy</string>
+    <string name="closed_body">Některé telefony zavírají aplikace, aby šetřily baterii nebo paměť, i když se právě používají.\n\nJak tomu předejít: otevřete nastavení aplikace, klepněte na Baterie a vyberte možnost bez omezení.\n\nPokud jste ji zavřeli sami, nevšímejte si toho.</string>
+    <string name="closed_notif_title">Telefon zavřel RideScreen</string>
+    <string name="closed_notif_text">Klepnutím pokračujte na displeji motorky</string>
 </resources>

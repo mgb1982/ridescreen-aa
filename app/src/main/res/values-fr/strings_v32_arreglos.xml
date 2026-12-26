@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Le serveur d’Android Auto est arrêté. Démarre-le avec le bouton ci-dessous et la connexion se fera toute seule</string>
     <string name="stop_wait_toast">Pour éviter les appuis involontaires, « %1$s » fonctionne après 3 secondes</string>
+    <string name="closed_title">Ton téléphone a fermé RideScreen pendant un trajet</string>
+    <string name="closed_body">Certains téléphones ferment des applis pour économiser la batterie ou la mémoire, même quand elles sont utilisées.\n\nPour l’éviter : ouvre les paramètres de l’appli, touche Batterie et choisis l’option sans restriction.\n\nSi c’est toi qui l’as fermée, ignore ce message.</string>
+    <string name="closed_notif_title">Le téléphone a fermé RideScreen</string>
+    <string name="closed_notif_text">Touche pour reprendre sur le tableau de bord</string>
 </resources>

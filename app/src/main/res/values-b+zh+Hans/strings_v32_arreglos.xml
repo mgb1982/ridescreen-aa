@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Android Auto 的车机服务器未启动。点按下方按钮启动它，应用会自动连接</string>
     <string name="stop_wait_toast">为防止误触，“%1$s”在 3 秒后才可用</string>
+    <string name="closed_title">骑行途中手机关闭了 RideScreen</string>
+    <string name="closed_body">有些手机为了省电或释放内存，会关闭正在使用的应用。\n\n避免方法：打开应用设置，点“电池”，选择不受限制的选项。\n\n如果是自己关闭的，请忽略。</string>
+    <string name="closed_notif_title">手机关闭了 RideScreen</string>
+    <string name="closed_notif_text">点按以继续在仪表上显示</string>
 </resources>

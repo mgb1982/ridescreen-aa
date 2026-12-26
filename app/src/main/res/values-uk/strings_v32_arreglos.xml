@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Сервер Android Auto зупинено. Запустіть його кнопкою нижче, і застосунок під’єднається сам</string>
     <string name="stop_wait_toast">Щоб уникнути випадкових дотиків, «%1$s» працює через 3 секунди</string>
+    <string name="closed_title">Телефон закрив RideScreen під час поїздки</string>
+    <string name="closed_body">Деякі телефони закривають застосунки, щоб заощадити заряд або пам’ять, навіть коли вони використовуються.\n\nЩоб цього уникнути: відкрийте налаштування застосунку, торкніться «Батарея» і виберіть варіант без обмежень.\n\nЯкщо ви закрили його самі, не зважайте.</string>
+    <string name="closed_notif_title">Телефон закрив RideScreen</string>
+    <string name="closed_notif_text">Торкніться, щоб продовжити на панелі</string>
 </resources>

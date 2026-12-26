@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Pelayan Android Auto tidak berjalan. Mulakannya dengan butang di bawah dan aplikasi akan bersambung sendiri</string>
     <string name="stop_wait_toast">Untuk mengelakkan sentuhan tidak sengaja, “%1$s” berfungsi selepas 3 saat</string>
+    <string name="closed_title">Telefon anda menutup RideScreen semasa menunggang</string>
+    <string name="closed_body">Sesetengah telefon menutup aplikasi untuk menjimatkan bateri atau memori, walaupun ketika digunakan.\n\nUntuk mengelakkannya: buka tetapan aplikasi, ketik Bateri dan pilih pilihan tanpa sekatan.\n\nJika anda sendiri yang menutupnya, abaikan mesej ini.</string>
+    <string name="closed_notif_title">Telefon menutup RideScreen</string>
+    <string name="closed_notif_text">Ketik untuk sambung pada papan pemuka</string>
 </resources>

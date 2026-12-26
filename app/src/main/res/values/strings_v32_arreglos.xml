@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Android Auto’s server is off. Start it with the button below and it will connect by itself</string>
     <string name="stop_wait_toast">To avoid accidental taps, “%1$s” works after 3 seconds</string>
+    <string name="closed_title">Your phone closed RideScreen during a ride</string>
+    <string name="closed_body">Some phones close apps to save battery or memory, even while they are in use.\n\nTo avoid it: open the app\'s settings, tap Battery and choose the option without restrictions.\n\nIf you closed it yourself, ignore this.</string>
+    <string name="closed_notif_title">The phone closed RideScreen</string>
+    <string name="closed_notif_text">Tap to go on with the dash</string>
 </resources>

@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">De server van Android Auto staat uit. Start hem met de knop hieronder, dan maakt de app vanzelf verbinding</string>
     <string name="stop_wait_toast">Om per ongeluk tikken te voorkomen, werkt ‘%1$s’ pas na 3 seconden</string>
+    <string name="closed_title">Je telefoon heeft RideScreen tijdens een rit afgesloten</string>
+    <string name="closed_body">Sommige telefoons sluiten apps af om batterij of geheugen te sparen, ook als ze in gebruik zijn.\n\nZo voorkom je dat: open de app-instellingen, tik op Batterij en kies de optie zonder beperkingen.\n\nHeb je de app zelf afgesloten? Dan kun je dit negeren.</string>
+    <string name="closed_notif_title">De telefoon heeft RideScreen afgesloten</string>
+    <string name="closed_notif_text">Tik om verder te gaan op het dashboard</string>
 </resources>

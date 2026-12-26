@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Сервер Android Auto остановлен. Запусти его кнопкой ниже, и приложение подключится само</string>
     <string name="stop_wait_toast">Чтобы не было случайных нажатий, «%1$s» работает через 3 секунды</string>
+    <string name="closed_title">Телефон закрыл RideScreen во время поездки</string>
+    <string name="closed_body">Некоторые телефоны закрывают приложения ради экономии заряда или памяти, даже когда они используются.\n\nЧтобы этого не было: открой настройки приложения, нажми «Батарея» и выбери вариант без ограничений.\n\nЕсли приложение закрыто тобой, не обращай внимания.</string>
+    <string name="closed_notif_title">Телефон закрыл RideScreen</string>
+    <string name="closed_notif_text">Нажми, чтобы продолжить на дисплее мотоцикла</string>
 </resources>

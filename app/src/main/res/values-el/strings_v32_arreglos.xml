@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Ο διακομιστής του Android Auto είναι σταματημένος. Ξεκίνησέ τον με το κουμπί παρακάτω και η σύνδεση θα γίνει μόνη της</string>
     <string name="stop_wait_toast">Για να αποφεύγονται τα κατά λάθος αγγίγματα, το «%1$s» λειτουργεί μετά από 3 δευτερόλεπτα</string>
+    <string name="closed_title">Το τηλέφωνο έκλεισε το RideScreen ενώ οδηγούσες</string>
+    <string name="closed_body">Μερικά τηλέφωνα κλείνουν εφαρμογές για να εξοικονομήσουν μπαταρία ή μνήμη, ακόμη κι όταν χρησιμοποιούνται.\n\nΓια να το αποφύγεις: άνοιξε τις ρυθμίσεις της εφαρμογής, πάτησε Μπαταρία και διάλεξε την επιλογή χωρίς περιορισμούς.\n\nΑν την έκλεισες εσύ, αγνόησέ το.</string>
+    <string name="closed_notif_title">Το τηλέφωνο έκλεισε το RideScreen</string>
+    <string name="closed_notif_text">Πάτησε για συνέχεια στο ταμπλό</string>
 </resources>

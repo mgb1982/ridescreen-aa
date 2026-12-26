@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Сървърът на Android Auto е спрян. Стартирай го с бутона по-долу и приложението ще се свърже само</string>
     <string name="stop_wait_toast">За да няма случайни докосвания, „%1$s“ работи след 3 секунди</string>
+    <string name="closed_title">Телефонът затвори RideScreen по време на каране</string>
+    <string name="closed_body">Някои телефони затварят приложения, за да пестят батерия или памет, дори докато се използват.\n\nЗа да го избегнете: отворете настройките на приложението, докоснете Батерия и изберете опцията без ограничения.\n\nАко сте го затворили вие, не обръщайте внимание.</string>
+    <string name="closed_notif_title">Телефонът затвори RideScreen</string>
+    <string name="closed_notif_text">Докоснете, за да продължите на таблото</string>
 </resources>

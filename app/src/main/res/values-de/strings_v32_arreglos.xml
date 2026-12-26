@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Der Headunit-Server von Android Auto läuft nicht. Starte ihn über die Schaltfläche unten, dann verbindet sich die App von selbst</string>
     <string name="stop_wait_toast">Damit nichts aus Versehen passiert, funktioniert „%1$s“ erst nach 3 Sekunden</string>
+    <string name="closed_title">Dein Telefon hat RideScreen während der Fahrt beendet</string>
+    <string name="closed_body">Manche Telefone schließen Apps, um Akku oder Speicher zu sparen, auch wenn sie gerade benutzt werden.\n\nSo vermeidest du das: Öffne die App-Einstellungen, tippe auf Akku und wähle die Option ohne Einschränkungen.\n\nFalls du sie selbst geschlossen hast, ignoriere diesen Hinweis.</string>
+    <string name="closed_notif_title">Das Telefon hat RideScreen beendet</string>
+    <string name="closed_notif_text">Tippe, um auf dem Motorrad-Display weiterzumachen</string>
 </resources>

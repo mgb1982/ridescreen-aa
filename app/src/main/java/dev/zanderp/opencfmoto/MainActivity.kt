@@ -1093,7 +1093,7 @@ class MainActivity : AppCompatActivity() {
         // Mirror ended while we were away (Stop, bike gone for 20 min, a crash): never leave the phone stuck in landscape.
         if (ProjectionHolder.projection == null) MirrorOrientationLock.clear(this)
         try { AndroidAutoService.regainForegroundTypes(this) } catch (_: Exception) {}
-        try { BackgroundLocationAsk.maybeAsk(this) } catch (_: Exception) {}
+        try { if (!ClosedByPhone.maybeExplain(this)) BackgroundLocationAsk.maybeAsk(this) } catch (_: Exception) {}
         renderQuickDestinations()
         renderDashCard(redrawPreview = true)
         renderGroupCard()

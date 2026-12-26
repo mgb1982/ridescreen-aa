@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Az Android Auto szervere nem fut. Indítsd el az alábbi gombbal, és az alkalmazás magától csatlakozik</string>
     <string name="stop_wait_toast">A véletlen koppintások elkerülésére a „%1$s” 3 másodperc után működik</string>
+    <string name="closed_title">A telefon menet közben bezárta a RideScreent</string>
+    <string name="closed_body">Egyes telefonok akkumulátor- vagy memóriatakarékosságból bezárják az alkalmazásokat, még használat közben is.\n\nÍgy kerülheted el: nyisd meg az alkalmazás beállításait, koppints az Akkumulátor elemre, és válaszd a korlátozás nélküli lehetőséget.\n\nHa te zártad be, hagyd figyelmen kívül.</string>
+    <string name="closed_notif_title">A telefon bezárta a RideScreent</string>
+    <string name="closed_notif_text">Koppints a folytatáshoz a műszerfalon</string>
 </resources>

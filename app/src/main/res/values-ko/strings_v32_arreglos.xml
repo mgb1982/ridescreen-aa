@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Android Auto 서버가 꺼져 있습니다. 아래 버튼으로 시작하면 자동으로 연결됩니다</string>
     <string name="stop_wait_toast">실수로 누르는 것을 막기 위해 ‘%1$s’은(는) 3초 후에 작동합니다</string>
+    <string name="closed_title">주행 중에 휴대폰이 RideScreen을 종료했습니다</string>
+    <string name="closed_body">일부 휴대폰은 배터리나 메모리를 아끼려고 사용 중인 앱도 종료합니다.\n\n이를 막으려면 앱 설정을 열고 배터리를 누른 다음 제한 없음 옵션을 선택하세요.\n\n직접 종료했다면 무시하세요.</string>
+    <string name="closed_notif_title">휴대폰이 RideScreen을 종료했습니다</string>
+    <string name="closed_notif_text">눌러서 계기판에 계속 표시하기</string>
 </resources>

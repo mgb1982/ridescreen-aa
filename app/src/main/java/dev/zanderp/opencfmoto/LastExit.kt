@@ -17,6 +17,7 @@ object LastExit {
     private const val PREFS = "last_exit"
 
     fun check(ctx: Context) {
+        val live = ClosedByPhone.atStart(ctx)   // the mark belongs to the process that ended, whatever comes next
         if (Build.VERSION.SDK_INT < 30) return
         try {
             val am = ctx.getSystemService(ActivityManager::class.java) ?: return
@@ -27,10 +28,11 @@ object LastExit {
             val reason = reasonName(info.reason)
             val ago = (System.currentTimeMillis() - info.timestamp) / 1000
             val line = "[EXIT] previous process ended: $reason (${ago}s ago, status=${info.status}, " +
-                "importance=${info.importance}, pss=${info.pss / 1024} MB) ${info.description.orEmpty().take(200)}"
+                "importance=${info.importance}, dash ${if (live) "live" else "not live"}, pss=${info.pss / 1024} MB) ${info.description.orEmpty().take(200)}"
             LogBus.log(line)
+            if (closedByPhone(info.reason, live)) ClosedByPhone.note(ctx, info.timestamp)
             if (worthReporting(info.reason, info.importance)) {
-                AnonymousTelemetry.reportError(ctx, "Previous process ended: $reason (${importanceName(info.importance)}) · ${info.description.orEmpty().take(300)}")
+                AnonymousTelemetry.reportError(ctx, "Previous process ended: $reason (${importanceName(info.importance, live)}) · ${info.description.orEmpty().take(300)}")
             }
         } catch (e: Exception) {
             LogBus.log("[EXIT] could not read the last exit reason: ${e.message}")
@@ -49,9 +51,14 @@ object LastExit {
         else -> false
     }
 
-    private fun importanceName(i: Int): String = when {
+    /** The phone's own doing, with a ride on the dash: not the rider, a crash, an update or a freeze. */
+    internal fun closedByPhone(reason: Int, live: Boolean): Boolean =
+        live && (reason == REASON_SIGNALED || reason == REASON_LOW_MEMORY || reason == REASON_EXCESSIVE_RESOURCE_USAGE)
+
+    /** Waiting for the bike also runs a foreground service, all night sometimes: until 3.1 it counted as projecting. */
+    internal fun importanceName(i: Int, live: Boolean): String = when {
         i <= 100 -> "in front"
-        i <= 125 -> "projecting / foreground service"
+        i <= 125 -> if (live) "projecting / foreground service" else "foreground service, dash not live"
         i <= IN_USE_MAX -> "visible"
         else -> "background"
     }

@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">O servidor do Android Auto está parado. Inicia-o com o botão em baixo e a ligação faz-se sozinha</string>
     <string name="stop_wait_toast">Para evitar toques acidentais, «%1$s» funciona ao fim de 3 segundos</string>
+    <string name="closed_title">O teu telemóvel fechou o RideScreen a meio da viagem</string>
+    <string name="closed_body">Alguns telemóveis fecham apps para poupar bateria ou memória, mesmo quando estão a ser usadas.\n\nPara o evitar: abre as definições da app, toca em Bateria e escolhe a opção sem restrições.\n\nSe foste tu que a fechaste, ignora este aviso.</string>
+    <string name="closed_notif_title">O telemóvel fechou o RideScreen</string>
+    <string name="closed_notif_text">Toca para continuar no painel</string>
 </resources>

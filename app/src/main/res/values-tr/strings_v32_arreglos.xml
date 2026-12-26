@@ -2,4 +2,8 @@
 <resources>
     <string name="conn_detail_aa_server_off">Android Auto sunucusu kapalı. Aşağıdaki düğmeyle başlat, uygulama kendiliğinden bağlanır</string>
     <string name="stop_wait_toast">Yanlışlıkla dokunmayı önlemek için “%1$s” 3 saniye sonra çalışır</string>
+    <string name="closed_title">Telefonun sürüş sırasında RideScreen\'i kapattı</string>
+    <string name="closed_body">Bazı telefonlar, kullanılıyor olsalar bile pil veya bellekten tasarruf etmek için uygulamaları kapatır.\n\nBunu önlemek için: uygulamanın ayarlarını aç, Pil\'e dokun ve kısıtlamasız seçeneği seç.\n\nUygulamayı sen kapattıysan bunu dikkate alma.</string>
+    <string name="closed_notif_title">Telefon RideScreen\'i kapattı</string>
+    <string name="closed_notif_text">Motorun ekranında devam etmek için dokun</string>
 </resources>

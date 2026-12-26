@@ -116,6 +116,7 @@ class AndroidAutoService : Service() {
             // the Bluetooth trigger ("session already running"). A restart with no session: just go.
             LogBus.log("[AA] restarted by Android after the app closed — no session to resume, stopping (auto-connect / Bluetooth trigger take over)")
             try { tryStartAsForeground(allowMicrophone = false) } catch (_: Exception) {}
+            ClosedByPhone.offerToCarryOn(this)
             if (active === this) active = null
             stopSelf(startId)   // not if the app, just opened, is starting it as well: that one is the good one
             return START_NOT_STICKY
