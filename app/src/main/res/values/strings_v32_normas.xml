@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Group rides: the rules accepted before creating or joining, and hiding or reporting a rider (the same texts as the iPhone app). -->
+    <string name="grp_rules">Rules: treat the others with respect. Nicknames, photos and routes with insults, hate, threats, or sexual or violent content are not allowed, nor is pretending to be someone else or showing someone\'s private details without their permission. In the group\'s list you can hide or report any rider.\n\nBy continuing you accept these rules.</string>
+    <string name="grp_hidden_name">Rider</string>
+    <string name="grp_member_menu">Options for this rider</string>
+    <string name="grp_member_hide">Hide this rider</string>
+    <string name="grp_member_unhide">Show again</string>
+    <string name="grp_member_report">Report this rider</string>
+    <string name="grp_report_nomail_title">Cannot open mail</string>
+    <string name="grp_report_nomail_message">Copy the address and the text of the report and send them from your mail.</string>
+</resources>

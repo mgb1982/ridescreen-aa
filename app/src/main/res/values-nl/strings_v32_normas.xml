@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Regels: behandel de anderen met respect. Bijnamen, foto\'s en routes met beledigingen, haat, bedreigingen of seksuele of gewelddadige inhoud zijn niet toegestaan. Je mag je ook niet voordoen als iemand anders of privégegevens van iemand tonen zonder toestemming. In de lijst van de groep kun je elke rijder verbergen of melden.\n\nAls je doorgaat, accepteer je deze regels.</string>
+    <string name="grp_hidden_name">Rijder</string>
+    <string name="grp_member_menu">Opties voor deze rijder</string>
+    <string name="grp_member_hide">Verberg deze rijder</string>
+    <string name="grp_member_unhide">Weer tonen</string>
+    <string name="grp_member_report">Meld deze rijder</string>
+    <string name="grp_report_nomail_title">E-mail kan niet worden geopend</string>
+    <string name="grp_report_nomail_message">Kopieer het adres en de tekst van de melding en verstuur ze vanuit je mail.</string>
+</resources>

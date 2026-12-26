@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">규칙: 다른 사람을 존중해 주세요. 모욕, 혐오, 협박, 성적이거나 폭력적인 내용이 담긴 닉네임, 사진, 경로는 허용되지 않습니다. 다른 사람을 사칭하거나 허락 없이 다른 사람의 개인 정보를 보여 주는 것도 금지됩니다. 그룹 목록에서 어떤 라이더든 숨기거나 신고할 수 있습니다.\n\n계속하면 이 규칙에 동의하는 것입니다.</string>
+    <string name="grp_hidden_name">라이더</string>
+    <string name="grp_member_menu">이 라이더 옵션</string>
+    <string name="grp_member_hide">이 라이더 숨기기</string>
+    <string name="grp_member_unhide">다시 표시</string>
+    <string name="grp_member_report">이 라이더 신고</string>
+    <string name="grp_report_nomail_title">메일을 열 수 없습니다</string>
+    <string name="grp_report_nomail_message">신고의 주소와 내용을 복사해 메일에서 보내 주세요.</string>
+</resources>

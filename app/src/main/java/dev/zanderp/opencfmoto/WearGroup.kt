@@ -14,8 +14,10 @@ import org.json.JSONObject
 object WearGroup {
     fun put(o: JSONObject, nowMs: Long = System.currentTimeMillis()) {
         val d = GroupRide.dashData() ?: return
-        val names = GroupRide.members.associate { it.id to it.name }
-        o.put("grp", WearGroupRules.json(d, GroupRide.msgs, names, GroupRide.you, nowMs + GroupRide.skewMs))
+        val names = GroupRide.shown(GroupRide.members).associate { it.id to it.name }
+        // A hidden rider's message is still given (it may be a call for help), without any text of his own.
+        val msgs = GroupRide.msgs.map { if (GroupRide.isHidden(it.from)) it.copy(name = null) else it }
+        o.put("grp", WearGroupRules.json(d, msgs, names, GroupRide.you, nowMs + GroupRide.skewMs))
     }
 }
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Pravidla: chovej se k ostatním s respektem. Přezdívky, fotky ani trasy nesmí obsahovat urážky, nenávist, výhrůžky ani sexuální nebo násilný obsah. Nesmíš se ani vydávat za někoho jiného nebo ukazovat něčí soukromé údaje bez souhlasu. V seznamu skupiny můžeš kteréhokoli jezdce skrýt nebo nahlásit.\n\nPokračováním tato pravidla přijímáš.</string>
+    <string name="grp_hidden_name">Jezdec</string>
+    <string name="grp_member_menu">Možnosti pro tohoto jezdce</string>
+    <string name="grp_member_hide">Skrýt tohoto jezdce</string>
+    <string name="grp_member_unhide">Znovu zobrazit</string>
+    <string name="grp_member_report">Nahlásit tohoto jezdce</string>
+    <string name="grp_report_nomail_title">Nelze otevřít poštu</string>
+    <string name="grp_report_nomail_message">Zkopíruj adresu a text oznámení a pošli je ze své pošty.</string>
+</resources>

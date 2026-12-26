@@ -313,4 +313,32 @@ class GroupEventsTest {
         runOn(0, null, mapOf("a" to 4_900.0), info("a"))
         assertEquals(listOf(GroupEventKind.BEHIND), kinds(runOn(1_000, null, mapOf("a" to 100.0), info("a", dist = 2_400.0))))
     }
+
+    @Test fun hidingARiderSaysNothingAndShowingHimAgainNeither() {
+        run(0, true, me, info("a"), info("b"))
+        st = GroupEvents.forgetting("a", st)
+        assertTrue(run(10_000, true, me, info("b")).isEmpty())
+        assertTrue(run(100_000, true, me, info("b")).isEmpty())
+        st = GroupEvents.adopting(info("a").member, st, 110_000)
+        assertTrue(run(120_000, true, me, info("a"), info("b")).isEmpty())
+        // The others are still followed.
+        assertEquals(listOf(GroupEventKind.LEFT), kinds(run(200_000, true, me, info("a"))))
+    }
+
+    @Test fun hidingDropsWhatWasWaitingToBeSaidAboutHim() {
+        run(0, true, me)
+        assertEquals(1, run(1_000, true, me, info("b")).size)                 // opens the 60 s between notices
+        assertTrue(run(2_000, true, me, info("b"), info("a")).isEmpty())      // "a joined" waits
+        assertEquals(listOf("a"), st.pending.map { it.riderId })
+        st = GroupEvents.forgetting("a", st)
+        assertTrue(st.pending.isEmpty())
+        assertTrue(run(70_000, true, me, info("b")).isEmpty())
+    }
+
+    @Test fun nobodyIsAdoptedBeforeTheFirstListNorTwice() {
+        assertEquals(GroupEventState(), GroupEvents.adopting(info("a").member, GroupEventState(), 5))
+        run(0, true, me, info("a", state = GroupMemberState.STOPPED))
+        val before = st
+        assertEquals(before, GroupEvents.adopting(info("a").member, st, 9_000))
+    }
 }

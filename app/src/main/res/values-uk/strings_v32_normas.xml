@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Правила: ставтеся до інших з повагою. Заборонено нікнейми, фото й маршрути з образами, ненавистю, погрозами, сексуальним або жорстоким вмістом. Також не можна видавати себе за іншу людину чи показувати чиїсь особисті дані без дозволу. У списку групи можна сховати будь-якого учасника або поскаржитися на нього.\n\nПродовжуючи, ви приймаєте ці правила.</string>
+    <string name="grp_hidden_name">Учасник</string>
+    <string name="grp_member_menu">Параметри цього учасника</string>
+    <string name="grp_member_hide">Сховати цього учасника</string>
+    <string name="grp_member_unhide">Показати знову</string>
+    <string name="grp_member_report">Поскаржитися на цього учасника</string>
+    <string name="grp_report_nomail_title">Не вдається відкрити пошту</string>
+    <string name="grp_report_nomail_message">Скопіюйте адресу й текст скарги та надішліть їх зі своєї пошти.</string>
+</resources>

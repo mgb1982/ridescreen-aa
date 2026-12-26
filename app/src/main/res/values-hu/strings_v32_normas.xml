@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Szabályok: bánj tisztelettel a többiekkel. Nem megengedett az olyan becenév, fotó vagy útvonal, amely sértést, gyűlöletet, fenyegetést, szexuális vagy erőszakos tartalmat tartalmaz. Más személynek sem adhatod ki magad, és senki személyes adatait nem mutathatod meg az engedélye nélkül. A csoport listájában bármelyik motorost elrejtheted vagy jelentheted.\n\nA folytatással elfogadod ezeket a szabályokat.</string>
+    <string name="grp_hidden_name">Motoros</string>
+    <string name="grp_member_menu">A motoros beállításai</string>
+    <string name="grp_member_hide">A motoros elrejtése</string>
+    <string name="grp_member_unhide">Újra megjelenítés</string>
+    <string name="grp_member_report">A motoros jelentése</string>
+    <string name="grp_report_nomail_title">Nem nyitható meg a levelezés</string>
+    <string name="grp_report_nomail_message">Másold ki a jelentés címét és szövegét, és küldd el a leveleződdel.</string>
+</resources>

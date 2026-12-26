@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Regeln: Behandle die anderen mit Respekt. Spitznamen, Fotos und Routen mit Beleidigungen, Hass, Drohungen oder sexuellen oder gewalttätigen Inhalten sind nicht erlaubt. Ebenso wenig darfst du dich als jemand anderes ausgeben oder private Daten einer Person ohne ihre Erlaubnis zeigen. In der Gruppenliste kannst du jeden Fahrer ausblenden oder melden.\n\nWenn du fortfährst, akzeptierst du diese Regeln.</string>
+    <string name="grp_hidden_name">Fahrer</string>
+    <string name="grp_member_menu">Optionen für diesen Fahrer</string>
+    <string name="grp_member_hide">Diesen Fahrer ausblenden</string>
+    <string name="grp_member_unhide">Wieder anzeigen</string>
+    <string name="grp_member_report">Diesen Fahrer melden</string>
+    <string name="grp_report_nomail_title">E-Mail lässt sich nicht öffnen</string>
+    <string name="grp_report_nomail_message">Kopiere die Adresse und den Text der Meldung und sende sie aus deiner Mail-App.</string>
+</resources>
