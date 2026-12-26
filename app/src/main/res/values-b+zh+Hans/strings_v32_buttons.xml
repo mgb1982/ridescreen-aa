@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">不执行任何操作</string>
+    <string name="btn_act_next">旋钮：下一项</string>
+    <string name="btn_act_prev">旋钮：上一项</string>
+    <string name="btn_act_select">选择 (OK)</string>
+    <string name="btn_act_dpad">箭头 %1$s</string>
+    <string name="btn_act_nav_unset">导航到已保存地点 %1$d（尚未设置）</string>
+    <string name="btn_act_nav">导航：%1$s</string>
+    <string name="btn_g_back">上一个</string>
+    <string name="btn_g_fwd">下一个</string>
+    <string name="btn_g_select">选择</string>
+    <string name="btn_g_hold">%1$s（长按）</string>
+    <string name="btn_hint_volume">%1$s，或无触屏仪表上的音量键 %2$s</string>
+    <string name="btn_hint_tap">快速按一下 %1$s</string>
+    <string name="btn_hint_hold">长按 %1$s</string>
+    <string name="btn_hint_hold_track">长按 %1$s（仅限带曲目键的仪表）</string>
+    <string name="btn_hint_double">快速双击 %1$s</string>
+    <string name="btn_sources">车把按键：%1$s</string>
+    <string name="btn_untested">未测试</string>
+    <string name="btn_works">可用</string>
+    <string name="btn_absent">无</string>
+</resources>

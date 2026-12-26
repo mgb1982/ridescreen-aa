@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Нічого не робити</string>
+    <string name="btn_act_next">Колесо: наступний пункт</string>
+    <string name="btn_act_prev">Колесо: попередній пункт</string>
+    <string name="btn_act_select">Вибір (OK)</string>
+    <string name="btn_act_dpad">Стрілка %1$s</string>
+    <string name="btn_act_nav_unset">Навігація до збереженого місця %1$d (не задано)</string>
+    <string name="btn_act_nav">Навігація: %1$s</string>
+    <string name="btn_g_back">Попередня</string>
+    <string name="btn_g_fwd">Наступна</string>
+    <string name="btn_g_select">Вибір</string>
+    <string name="btn_g_hold">%1$s (утримання)</string>
+    <string name="btn_hint_volume">%1$s або клавіша гучності %2$s на панелях без сенсорного екрана</string>
+    <string name="btn_hint_tap">одне швидке натискання %1$s</string>
+    <string name="btn_hint_hold">натисніть і утримуйте %1$s</string>
+    <string name="btn_hint_hold_track">натисніть і утримуйте %1$s (лише на панелях із клавішами треків)</string>
+    <string name="btn_hint_double">два швидкі натискання %1$s</string>
+    <string name="btn_sources">Кнопки керма: %1$s</string>
+    <string name="btn_untested">не перевірені</string>
+    <string name="btn_works">працюють</string>
+    <string name="btn_absent">немає</string>
+</resources>

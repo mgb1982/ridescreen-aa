@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Hiçbir şey yapma</string>
+    <string name="btn_act_next">Döner düğme: sonraki öğe</string>
+    <string name="btn_act_prev">Döner düğme: önceki öğe</string>
+    <string name="btn_act_select">Seç (OK)</string>
+    <string name="btn_act_dpad">%1$s oku</string>
+    <string name="btn_act_nav_unset">Kaydedilen yere git: %1$d (henüz ayarlanmadı)</string>
+    <string name="btn_act_nav">Git: %1$s</string>
+    <string name="btn_g_back">Önceki</string>
+    <string name="btn_g_fwd">Sonraki</string>
+    <string name="btn_g_select">Seç</string>
+    <string name="btn_g_hold">%1$s (basılı tut)</string>
+    <string name="btn_hint_volume">%1$s ya da dokunmatik olmayan ekranlarda %2$s ses tuşu</string>
+    <string name="btn_hint_tap">%1$s tuşuna tek kısa basış</string>
+    <string name="btn_hint_hold">%1$s tuşunu basılı tut</string>
+    <string name="btn_hint_hold_track">%1$s tuşunu basılı tut (yalnızca parça tuşlu ekranlarda)</string>
+    <string name="btn_hint_double">%1$s tuşuna iki hızlı basış</string>
+    <string name="btn_sources">Gidon tuşları: %1$s</string>
+    <string name="btn_untested">test edilmemiş</string>
+    <string name="btn_works">çalışıyor</string>
+    <string name="btn_absent">yok</string>
+</resources>

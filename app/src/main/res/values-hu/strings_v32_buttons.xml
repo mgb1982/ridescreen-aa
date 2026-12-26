@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Nincs művelet</string>
+    <string name="btn_act_next">Tekerő: következő elem</string>
+    <string name="btn_act_prev">Tekerő: előző elem</string>
+    <string name="btn_act_select">Kiválasztás (OK)</string>
+    <string name="btn_act_dpad">%1$s nyíl</string>
+    <string name="btn_act_nav_unset">Navigálás mentett helyre: %1$d (még nincs beállítva)</string>
+    <string name="btn_act_nav">Navigálás: %1$s</string>
+    <string name="btn_g_back">Előző</string>
+    <string name="btn_g_fwd">Következő</string>
+    <string name="btn_g_select">Kiválasztás</string>
+    <string name="btn_g_hold">%1$s (nyomva tartva)</string>
+    <string name="btn_hint_volume">%1$s, vagy a hangerőgomb (%2$s) érintőképernyő nélküli műszerfalon</string>
+    <string name="btn_hint_tap">egyszeri gyors nyomás: %1$s</string>
+    <string name="btn_hint_hold">tartsd nyomva: %1$s</string>
+    <string name="btn_hint_hold_track">tartsd nyomva: %1$s (csak számléptető gombos műszerfalon)</string>
+    <string name="btn_hint_double">kétszeri gyors nyomás: %1$s</string>
+    <string name="btn_sources">Kormánygombok: %1$s</string>
+    <string name="btn_untested">teszteletlen</string>
+    <string name="btn_works">működik</string>
+    <string name="btn_absent">hiányzik</string>
+</resources>

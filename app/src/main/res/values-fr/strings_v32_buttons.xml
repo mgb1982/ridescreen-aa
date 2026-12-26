@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Ne rien faire</string>
+    <string name="btn_act_next">Molette : suivant</string>
+    <string name="btn_act_prev">Molette : précédent</string>
+    <string name="btn_act_select">Sélection (OK)</string>
+    <string name="btn_act_dpad">Flèche %1$s</string>
+    <string name="btn_act_nav_unset">Naviguer vers le lieu enregistré %1$d (non défini)</string>
+    <string name="btn_act_nav">Naviguer : %1$s</string>
+    <string name="btn_g_back">Précédent</string>
+    <string name="btn_g_fwd">Suivant</string>
+    <string name="btn_g_select">Sélection</string>
+    <string name="btn_g_hold">%1$s (maintenu)</string>
+    <string name="btn_hint_volume">%1$s, ou la touche de volume %2$s sur les tableaux de bord sans écran tactile</string>
+    <string name="btn_hint_tap">une pression brève sur %1$s</string>
+    <string name="btn_hint_hold">maintiens %1$s appuyé</string>
+    <string name="btn_hint_hold_track">maintiens %1$s appuyé (uniquement sur les tableaux de bord à touches de piste)</string>
+    <string name="btn_hint_double">deux pressions rapides sur %1$s</string>
+    <string name="btn_sources">Touches du guidon : %1$s</string>
+    <string name="btn_untested">non testé</string>
+    <string name="btn_works">fonctionne</string>
+    <string name="btn_absent">absent</string>
+</resources>

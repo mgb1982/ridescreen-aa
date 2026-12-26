@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Nichts tun</string>
+    <string name="btn_act_next">Drehrad: nächstes</string>
+    <string name="btn_act_prev">Drehrad: vorheriges</string>
+    <string name="btn_act_select">Auswählen (OK)</string>
+    <string name="btn_act_dpad">Pfeil %1$s</string>
+    <string name="btn_act_nav_unset">Zum gespeicherten Ort %1$d navigieren (nicht festgelegt)</string>
+    <string name="btn_act_nav">Navigieren: %1$s</string>
+    <string name="btn_g_back">Vorherige</string>
+    <string name="btn_g_fwd">Nächste</string>
+    <string name="btn_g_select">Auswählen</string>
+    <string name="btn_g_hold">%1$s (halten)</string>
+    <string name="btn_hint_volume">%1$s oder die Lautstärketaste %2$s bei Displays ohne Touch</string>
+    <string name="btn_hint_tap">%1$s einmal kurz drücken</string>
+    <string name="btn_hint_hold">%1$s gedrückt halten</string>
+    <string name="btn_hint_hold_track">%1$s gedrückt halten (nur bei Displays mit Titeltasten)</string>
+    <string name="btn_hint_double">%1$s zweimal schnell drücken</string>
+    <string name="btn_sources">Lenkertasten: %1$s</string>
+    <string name="btn_untested">ungetestet</string>
+    <string name="btn_works">funktioniert</string>
+    <string name="btn_absent">nicht vorhanden</string>
+</resources>

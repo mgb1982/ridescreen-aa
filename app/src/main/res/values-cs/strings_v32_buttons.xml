@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Nedělat nic</string>
+    <string name="btn_act_next">Kolečko: další položka</string>
+    <string name="btn_act_prev">Kolečko: předchozí položka</string>
+    <string name="btn_act_select">Výběr (OK)</string>
+    <string name="btn_act_dpad">Šipka %1$s</string>
+    <string name="btn_act_nav_unset">Navigovat na uložené místo %1$d (nenastaveno)</string>
+    <string name="btn_act_nav">Navigovat: %1$s</string>
+    <string name="btn_g_back">Předchozí</string>
+    <string name="btn_g_fwd">Další</string>
+    <string name="btn_g_select">Výběr</string>
+    <string name="btn_g_hold">%1$s (podržení)</string>
+    <string name="btn_hint_volume">%1$s nebo tlačítko hlasitosti %2$s na displejích bez dotykové obrazovky</string>
+    <string name="btn_hint_tap">jeden krátký stisk %1$s</string>
+    <string name="btn_hint_hold">podržte %1$s</string>
+    <string name="btn_hint_hold_track">podržte %1$s (jen na displejích s tlačítky skladeb)</string>
+    <string name="btn_hint_double">dva rychlé stisky %1$s</string>
+    <string name="btn_sources">Tlačítka na řídítkách: %1$s</string>
+    <string name="btn_untested">netestováno</string>
+    <string name="btn_works">funguje</string>
+    <string name="btn_absent">chybí</string>
+</resources>

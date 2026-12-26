@@ -88,8 +88,8 @@ class ButtonMappingActivity : AppCompatActivity() {
         for (gesture in ButtonGesture.entries) {
             val row = inflater.inflate(R.layout.row_button_mapping, container, false)
             row.tag = gesture
-            row.findViewById<TextView>(R.id.tv_gesture).text = gesture.label
-            row.findViewById<TextView>(R.id.tv_hint).text = gesture.hint
+            row.findViewById<TextView>(R.id.tv_gesture).text = gesture.title(this)
+            row.findViewById<TextView>(R.id.tv_hint).text = gesture.hint(this)
             row.setOnClickListener { pickAction(gesture) }
             container.addView(row)
         }
@@ -100,7 +100,7 @@ class ButtonMappingActivity : AppCompatActivity() {
         val labels = actions.map { it.displayLabel(this) }.toTypedArray()
         val current = actions.indexOf(ButtonMap.get(this, gesture))
         MaterialAlertDialogBuilder(this)
-            .setTitle(gesture.label)
+            .setTitle(gesture.title(this))
             .setSingleChoiceItems(labels, current) { dialog, which ->
                 val action = actions[which]
                 ButtonMap.set(this, gesture, action)
@@ -171,9 +171,8 @@ class ButtonMappingActivity : AppCompatActivity() {
             if (active != null) getString(R.string.buttons_cluster_active, getString(active.titleRes))
             else getString(R.string.buttons_no_preset_shipped_defaults_your_custom_map)
         findViewById<MaterialButton>(R.id.btn_cluster_clear).isEnabled = active != null
-        findViewById<TextView>(R.id.tv_bt_status).text = BluetoothHelper.status(this).shortLine()
-        findViewById<TextView>(R.id.tv_presence).text =
-            "Handlebar sources: ${ButtonPresencePrefs.summarize(this)}"
+        findViewById<TextView>(R.id.tv_bt_status).text = BluetoothHelper.status(this).describe(this)
+        findViewById<TextView>(R.id.tv_presence).text = getString(R.string.btn_sources, ButtonPresencePrefs.describe(this))
         highlightOnOff(R.id.remote_pad_on, R.id.remote_pad_off, RemotePad.enabled(this))
     }
 
@@ -204,7 +203,7 @@ class ButtonMappingActivity : AppCompatActivity() {
             "→ " + getString(R.string.buttons_only_music),
             "→ " + getString(R.string.buttons_forget_media),
         )
-        val items = (special + gestures.map { it.label }).toTypedArray()
+        val items = (special + gestures.map { it.title(this) }).toTypedArray()
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.buttons_teach_remote_pick)
             .setMessage(
@@ -242,7 +241,7 @@ class ButtonMappingActivity : AppCompatActivity() {
                     MediaKeyRouting.teachKey(this, device, ke.keyCode, gesture)
                     Toast.makeText(
                         this,
-                        "${KeyEvent.keyCodeToString(ke.keyCode)} (\"$device\") → ${gesture.label}",
+                        "${KeyEvent.keyCodeToString(ke.keyCode)} (\"$device\") → ${gesture.title(this)}",
                         Toast.LENGTH_LONG,
                     ).show()
                 }
@@ -258,7 +257,7 @@ class ButtonMappingActivity : AppCompatActivity() {
     private fun waitForRemoteKey(gesture: ButtonGesture) {
         val dlg = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.buttons_teach_remote_wait)
-            .setMessage(gesture.label + "\n" + getString(R.string.buttons_press_remote_key))
+            .setMessage(gesture.title(this) + "\n" + getString(R.string.buttons_press_remote_key))
             .setNegativeButton(android.R.string.cancel) { _, _ ->
                 RemotePad.teachListener = null
                 MediaButtonBridge.mediaTeachListener = null
@@ -280,7 +279,7 @@ class ButtonMappingActivity : AppCompatActivity() {
                     getString(
                         R.string.buttons_teach_remote_ok,
                         KeyEvent.keyCodeToString(ev.keyCode),
-                        gesture.label,
+                        gesture.title(this),
                     ),
                     Toast.LENGTH_SHORT,
                 ).show()
@@ -295,7 +294,7 @@ class ButtonMappingActivity : AppCompatActivity() {
                 dlg.dismiss()
                 Toast.makeText(
                     this,
-                    "${KeyEvent.keyCodeToString(ke.keyCode)} (\"$device\") → ${gesture.label}",
+                    "${KeyEvent.keyCodeToString(ke.keyCode)} (\"$device\") → ${gesture.title(this)}",
                     Toast.LENGTH_LONG,
                 ).show()
                 LogBus.log("→ media key teach: ${KeyEvent.keyCodeToString(ke.keyCode)} from \"$device\" → ${gesture.label}")

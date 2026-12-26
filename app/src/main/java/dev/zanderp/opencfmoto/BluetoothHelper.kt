@@ -36,14 +36,6 @@ object BluetoothHelper {
             )
             else -> context.getString(R.string.setup_bt_not_connected)
         }
-
-        /** Short line for the mapping screen header. */
-        fun shortLine(): String = when {
-            !supported -> "Bluetooth: not available"
-            !enabled -> "Bluetooth: off — tap to open settings"
-            connected -> "BT connected: ${deviceName ?: "audio device"}"
-            else -> "BT: on, no audio device connected — tap to pair"
-        }
     }
 
     fun status(context: Context): Status {

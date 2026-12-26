@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Nic nie rób</string>
+    <string name="btn_act_next">Pokrętło: następny element</string>
+    <string name="btn_act_prev">Pokrętło: poprzedni element</string>
+    <string name="btn_act_select">Wybierz (OK)</string>
+    <string name="btn_act_dpad">Strzałka %1$s</string>
+    <string name="btn_act_nav_unset">Nawiguj do zapisanego miejsca %1$d (nie ustawiono)</string>
+    <string name="btn_act_nav">Nawiguj: %1$s</string>
+    <string name="btn_g_back">Poprzedni</string>
+    <string name="btn_g_fwd">Następny</string>
+    <string name="btn_g_select">Wybierz</string>
+    <string name="btn_g_hold">%1$s (przytrzymaj)</string>
+    <string name="btn_hint_volume">%1$s lub klawisz głośności %2$s na wyświetlaczach bez ekranu dotykowego</string>
+    <string name="btn_hint_tap">jedno krótkie naciśnięcie %1$s</string>
+    <string name="btn_hint_hold">przytrzymaj %1$s</string>
+    <string name="btn_hint_hold_track">przytrzymaj %1$s (tylko na wyświetlaczach z klawiszami utworów)</string>
+    <string name="btn_hint_double">dwa szybkie naciśnięcia %1$s</string>
+    <string name="btn_sources">Przyciski na kierownicy: %1$s</string>
+    <string name="btn_untested">nieprzetestowane</string>
+    <string name="btn_works">działa</string>
+    <string name="btn_absent">brak</string>
+</resources>

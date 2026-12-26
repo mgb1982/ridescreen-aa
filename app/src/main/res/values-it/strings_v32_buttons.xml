@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Button mapping: what each gesture is called and what it can do. -->
+<resources>
+    <string name="btn_act_none">Non fare nulla</string>
+    <string name="btn_act_next">Rotella: successivo</string>
+    <string name="btn_act_prev">Rotella: precedente</string>
+    <string name="btn_act_select">Seleziona (OK)</string>
+    <string name="btn_act_dpad">Freccia %1$s</string>
+    <string name="btn_act_nav_unset">Naviga al luogo salvato %1$d (non impostato)</string>
+    <string name="btn_act_nav">Naviga: %1$s</string>
+    <string name="btn_g_back">Precedente</string>
+    <string name="btn_g_fwd">Successivo</string>
+    <string name="btn_g_select">Seleziona</string>
+    <string name="btn_g_hold">%1$s (tenuto premuto)</string>
+    <string name="btn_hint_volume">%1$s, oppure il tasto volume %2$s sui cruscotti senza touch</string>
+    <string name="btn_hint_tap">una pressione breve di %1$s</string>
+    <string name="btn_hint_hold">tieni premuto %1$s</string>
+    <string name="btn_hint_hold_track">tieni premuto %1$s (solo sui cruscotti con tasti traccia)</string>
+    <string name="btn_hint_double">due pressioni rapide di %1$s</string>
+    <string name="btn_sources">Tasti del manubrio: %1$s</string>
+    <string name="btn_untested">non provato</string>
+    <string name="btn_works">funziona</string>
+    <string name="btn_absent">assente</string>
+</resources>
