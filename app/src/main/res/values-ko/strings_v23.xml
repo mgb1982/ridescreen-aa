@@ -150,7 +150,7 @@
     <string name="tv_music_dropped">곡을 섞을 수 없어 음악 없이 영상을 만들었습니다. 로그를 보내 주세요.</string>
     <string name="bb_outcome_test">시뮬레이션 (테스트)</string>
     <string name="telemetry_notice_title">익명 보고</string>
-    <string name="telemetry_notice_body">버그를 고치고 어떤 오토바이에서 작동하는지 알기 위해 앱은 익명 보고서를 보냅니다. 임의의 ID, 앱 버전, 휴대전화 모델과 메모리, Android 버전과 언어, 계기판 모델과 해상도, 계기판 연결이 어느 단계까지 진행되었는지, 오류 내용이 포함됩니다. 서버는 접속 국가를 추가합니다. 계정, 경로, Wi‑Fi 비밀번호, 오토바이 이름이나 일련번호는 보내지 않습니다.\n\n지금이나 언제든 설정 → 개인정보 보호에서 끌 수 있습니다.</string>
+    <string name="telemetry_notice_body">버그를 고치고 어떤 오토바이에서 작동하는지 알기 위해 앱은 익명 보고서를 보냅니다. 임의의 ID, 앱 버전, 휴대전화 모델과 메모리, Android 버전과 언어, 계기판 모델과 해상도, 계기판 연결이 어느 단계까지 진행되었는지, 오류 내용이 포함됩니다. 서버는 접속 국가를 추가합니다. 또한 갤러리에서 디자인을 설치하면 해당 디자인의 설치 수가 하나 늘어납니다. 이때 ID 없이 디자인 이름만 전송됩니다. 계정, 경로, Wi‑Fi 비밀번호, 오토바이 이름이나 일련번호는 보내지 않습니다.\n\n지금이나 언제든 설정 → 개인정보 보호에서 끌 수 있습니다.</string>
     <string name="telemetry_notice_ok">확인</string>
     <string name="telemetry_notice_off">끄기</string>
     <string name="telemetry_notice_off_done">익명 보고를 껐습니다</string>

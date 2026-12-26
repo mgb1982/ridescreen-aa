@@ -35,6 +35,15 @@ class DashGalleryTest {
     }
 
     @Test
+    fun aDesignIsCountedByItsFile() {
+        assertEquals("tokio", DashGallery.countId("https://ridescreen.app/dashpacks/tokio.rsdash"))
+        assertEquals("tokio-en", DashGallery.countId("https://ridescreen.app/dashpacks/en/tokio-en.rsdash"))
+        assertNull(DashGallery.countId("https://ridescreen.app/dashpacks/Otro%20nombre.rsdash"))
+        assertNull(DashGallery.countId("https://ridescreen.app/dashpacks/${"a".repeat(41)}.rsdash"))
+        assertNull(DashGallery.countId("https://ridescreen.app/dashpacks/.rsdash"))
+    }
+
+    @Test
     fun aBadEntryIsDroppedNotTheList() {
         val c = read(
             pack("ok"), pack("Bad Id"), pack("sin-hash", hash = "x"), pack("grande", size = DashPack.MAX_ZIP_BYTES + 1), pack("vacio", size = 0),

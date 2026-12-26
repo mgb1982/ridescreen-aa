@@ -136,21 +136,26 @@ object TelemetryNotice {
     private const val KEY = "telemetry_notice_seen"
     /** 3.2: the notice that also names the dash. Shown once to those who had read the first one. */
     private const val KEY_DASH = "telemetry_notice_dash_seen"
+    /** The one that also says that installed gallery designs are counted. */
+    private const val KEY_DESIGNS = "telemetry_notice_designs_seen"
 
     fun seen(ctx: Context): Boolean = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)
 
     /** Nothing about the dash leaves the phone before this. */
     fun dashSeen(ctx: Context): Boolean = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_DASH, false)
 
+    /** No design is counted before this. */
+    fun designsSeen(ctx: Context): Boolean = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_DESIGNS, false)
+
     fun maybeShow(activity: Activity) {
         val p = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         // Whoever turned the reports off is not asked again; the notice comes if they turn them back on.
         val off = seen(activity) && !AppSettings.anonymousTelemetry(activity)
-        if (dashSeen(activity) || off || activity.isFinishing || activity.isDestroyed) return
+        if (designsSeen(activity) || off || activity.isFinishing || activity.isDestroyed) return
         MaterialAlertDialogBuilder(activity)
             .setOnDismissListener {
                 // Read and answered (after the button's own action): from now on the reports may go, if still on.
-                p.edit().putBoolean(KEY, true).putBoolean(KEY_DASH, true).apply()
+                p.edit().putBoolean(KEY, true).putBoolean(KEY_DASH, true).putBoolean(KEY_DESIGNS, true).apply()
                 AnonymousTelemetry.onAppStart(activity.applicationContext)
             }
             .setTitle(R.string.telemetry_notice_title)

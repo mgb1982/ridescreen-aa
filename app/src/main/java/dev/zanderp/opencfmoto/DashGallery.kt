@@ -190,6 +190,15 @@ object DashGallery {
         return try { URI(base).resolve(reference).toString() } catch (_: Exception) { null }?.takeIf { isConfined(it) }
     }
 
+    private val COUNTED = Regex("[a-z0-9-]{1,40}")
+
+    /**
+     * The name an installed design is counted by: its file's, so its Spanish and English labels are told apart, as in the
+     * web's own count. Null: not a name the server takes.
+     */
+    fun countId(fileUrl: String): String? =
+        fileUrl.substringAfterLast('/').removeSuffix("." + DashPack.FILE_EXT).takeIf { COUNTED.matches(it) }
+
     // ── what is on the phone ────────────────────────────────────────────────────────────────
 
     enum class State { ABSENT, INSTALLED, UPDATE }

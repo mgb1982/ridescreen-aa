@@ -153,7 +153,7 @@
     <string name="tv_music_dropped">歌曲无法混入，视频已在没有音乐的情况下制作。请把日志发给我。</string>
     <string name="bb_outcome_test">模拟（演练）</string>
     <string name="telemetry_notice_title">匿名报告</string>
-    <string name="telemetry_notice_body">为了修复问题并了解应用支持哪些摩托车，应用会发送匿名报告：随机 ID、应用版本、手机型号和内存、Android 版本和语言、仪表型号和分辨率、与仪表的连接进行到哪一步，以及错误内容。服务器会添加连接所在的国家或地区。不含账号、路线、Wi‑Fi 密码，也不含摩托车的名称或序列号。\n\n你可以现在关闭，也可以随时在 设置 → 隐私 中关闭。</string>
+    <string name="telemetry_notice_body">为了修复问题并了解应用支持哪些摩托车，应用会发送匿名报告：随机 ID、应用版本、手机型号和内存、Android 版本和语言、仪表型号和分辨率、与仪表的连接进行到哪一步，以及错误内容。服务器会添加连接所在的国家或地区。此外，当你从设计库安装某个设计时，该设计的计数会加一：只发送设计名称，不含 ID。不含账号、路线、Wi‑Fi 密码，也不含摩托车的名称或序列号。\n\n你可以现在关闭，也可以随时在 设置 → 隐私 中关闭。</string>
     <string name="telemetry_notice_ok">好的</string>
     <string name="telemetry_notice_off">关闭</string>
     <string name="telemetry_notice_off_done">匿名报告已关闭</string>
