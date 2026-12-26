@@ -27,7 +27,7 @@ object DashboardMode {
     }
 
     /** What the gauges show right now. Null fields draw as "—". */
-    class Data(
+    data class Data(
         val rpm: Double?,
         val speedKmh: Double?,
         val speedFromGps: Boolean,
@@ -60,7 +60,13 @@ object DashboardMode {
         val obdConfigured: Boolean = true,
         /** 3.2 · [volt] was read from the keyless box, not from the engine. */
         val voltFromBox: Boolean = false,
-    )
+    ) {
+        /** For a rider on miles: the speeds in mph and the trip in miles, under the same names. */
+        fun inMiles(): Data = copy(
+            speedKmh = speedKmh?.let { FmtCore.speedOf(it, true) }, avgKmh = avgKmh?.let { FmtCore.speedOf(it, true) },
+            maxKmh = maxKmh?.let { FmtCore.speedOf(it, true) }, tripKm = tripKm?.let { FmtCore.distanceValue(it * 1000.0, true) },
+        )
+    }
 
     // Red zone from 9,000 rpm (confirmed by Manel for the 125X). Every RPM gauge colours red from RPM_RED.
     // Coolant: amber from 105 °C (above the normal fan-controlled range), red from 115 °C.

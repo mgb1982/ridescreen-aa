@@ -490,9 +490,10 @@ class ControlsActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btn_dash_scale).setOnClickListener {
             val speeds = DashboardMode.SPEED_MAX_OPTIONS
             val rpms = DashboardMode.RPM_MAX_OPTIONS
+            val mi = Fmt.imperial(this)
             androidx.appcompat.app.AlertDialog.Builder(this)
                 .setTitle(R.string.controls_dash_scale_speed)
-                .setSingleChoiceItems(speeds.map { Fmt.speed(this, it) }.toTypedArray(), speeds.indexOf(DashboardMode.speedMax(this))) { d, i ->
+                .setSingleChoiceItems(speeds.map { "${FmtCore.speedScale(it, mi)} ${FmtCore.speedUnit(mi)}" }.toTypedArray(), speeds.indexOf(DashboardMode.speedMax(this))) { d, i ->
                     DashboardMode.setSpeedMax(this, speeds[i])
                     d.dismiss()
                     androidx.appcompat.app.AlertDialog.Builder(this)

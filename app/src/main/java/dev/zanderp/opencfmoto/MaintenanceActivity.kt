@@ -28,6 +28,7 @@ import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /** Maintenance logbook for the selected Garage bike (see [Maintenance]). Built in code: it's a list. */
 class MaintenanceActivity : AppCompatActivity() {
@@ -68,10 +69,10 @@ class MaintenanceActivity : AppCompatActivity() {
         card { c ->
             c.addView(label(getString(R.string.maint_odometer)))
             val odo = book.odometer
-            c.addView(text(odo?.let { Maintenance.fmtKm(it) } ?: getString(R.string.maint_odometer_unset), if (odo != null) 30f else 15f,
+            c.addView(text(odo?.let { Maintenance.fmtKm(this, it) } ?: unit(R.string.maint_odometer_unset), if (odo != null) 30f else 15f,
                 R.color.text_primary, bold = odo != null, font = if (odo != null) R.font.archivo_black else null))
             c.addView(text(getString(R.string.maint_odometer_hint), 12f, R.color.text_secondary))
-            c.addView(button(getString(R.string.maint_fix_km)) { askOdometer(book.odometer) })
+            c.addView(button(unit(R.string.maint_fix_km)) { askOdometer(book.odometer) })
         }
         ecuOdoCards()
 
@@ -131,7 +132,7 @@ class MaintenanceActivity : AppCompatActivity() {
                     "fuel" -> "⛽ " + String.format(Locale.getDefault(), "%.2f L", e.liters ?: 0.0) +
                         (e.euros?.let { String.format(Locale.getDefault(), " · %.2f €", it) } ?: "")
                     else -> "🔧 " + (book.tasks.firstOrNull { it.id == e.taskId }?.name ?: e.taskId.orEmpty()) +
-                        " · " + Maintenance.fmtKm(e.km)
+                        " · " + Maintenance.fmtKm(this, e.km)
                 }
                 body.addView(text("${df.format(Date(e.at))} — $what", 13f, R.color.text_secondary))
             }
@@ -140,14 +141,14 @@ class MaintenanceActivity : AppCompatActivity() {
 
     private fun intervalText(t: Maintenance.Task): String {
         val parts = ArrayList<String>()
-        t.firstKm?.let { parts += getString(R.string.maint_first_at, Maintenance.fmtKm(it.toDouble())) }
+        t.firstKm?.let { parts += getString(R.string.maint_first_at, Maintenance.fmtKm(this, it.toDouble())) }
         t.everyKm?.let {
             parts += getString(if (t.firstKm != null) R.string.maint_then_every_km else R.string.maint_every_km,
-                Maintenance.fmtKm(it.toDouble()))
+                Maintenance.fmtKm(this, it.toDouble()))
         }
         t.everyMonths?.let { parts += getString(R.string.maint_every_months, it) }
         val last = ArrayList<String>()
-        t.lastKm?.let { last += Maintenance.fmtKm(it) }
+        t.lastKm?.let { last += Maintenance.fmtKm(this, it) }
         t.lastAt?.let { last += DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)) }
         return parts.joinToString(" · ") + if (last.isNotEmpty()) "\n" + getString(R.string.maint_last, last.joinToString(" · ")) else ""
     }
@@ -158,10 +159,10 @@ class MaintenanceActivity : AppCompatActivity() {
         val appKm = Maintenance.load(this).odometer
         if (pending != null) card { c ->
             val warn = pending.fromKm != null
-            val ecu = Maintenance.fmtKm(pending.km.toDouble())
+            val ecu = Maintenance.fmtKm(this, pending.km.toDouble())
             c.addView(text(
-                if (warn) getString(R.string.obd_odo_warn_msg, Maintenance.fmtKm((appKm ?: pending.fromKm!!.toDouble())), ecu)
-                else if (appKm != null) getString(R.string.obd_odo_ask_cmp, ecu, Maintenance.fmtKm(appKm))
+                if (warn) getString(R.string.obd_odo_warn_msg, Maintenance.fmtKm(this, (appKm ?: pending.fromKm!!.toDouble())), ecu)
+                else if (appKm != null) getString(R.string.obd_odo_ask_cmp, ecu, Maintenance.fmtKm(this, appKm))
                 else getString(R.string.obd_odo_ask_msg, ecu),
                 14f, R.color.text_primary))
             c.addView(button(getString(if (warn) R.string.obd_odo_accept else R.string.obd_odo_yes), filled = true) {
@@ -175,12 +176,12 @@ class MaintenanceActivity : AppCompatActivity() {
         val seen = EcuOdoStore.seen(this)
         if (seen != null && pending == null) card { c ->
             val date = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(seen.second))
-            c.addView(text(getString(R.string.obd_odo_last, Maintenance.fmtKm(seen.first.toDouble()), date), 12f, R.color.text_secondary))
+            c.addView(text(getString(R.string.obd_odo_last, Maintenance.fmtKm(this, seen.first.toDouble()), date), 12f, R.color.text_secondary))
             c.addView(button(getString(R.string.obd_odo_take)) {
                 if (appKm != null && seen.first < appKm.toInt()) {
                     MaterialAlertDialogBuilder(this)
                         .setTitle(R.string.obd_odo_take)
-                        .setMessage(getString(R.string.obd_odo_take_confirm, Maintenance.fmtKm(seen.first.toDouble()), Maintenance.fmtKm(appKm)))
+                        .setMessage(getString(R.string.obd_odo_take_confirm, Maintenance.fmtKm(this, seen.first.toDouble()), Maintenance.fmtKm(this, appKm)))
                         .setPositiveButton(android.R.string.ok) { _, _ -> EcuOdoStore.accept(this, seen.first); render() }
                         .setNegativeButton(android.R.string.cancel, null)
                         .show()
@@ -191,27 +192,39 @@ class MaintenanceActivity : AppCompatActivity() {
 
     // ---------------------------------------------------------------- dialogs
 
+    /** The book keeps km; a rider on miles reads and types miles (what that dash shows). */
+    private fun unit(res: Int): String = FmtCore.relabel(getString(res), Fmt.imperial(this))
+
+    private fun shown(km: Double): String = String.format(Locale.ROOT, "%.0f", FmtCore.distanceValue(km * 1000.0, Fmt.imperial(this)))
+
+    /** What was typed, in km. A field left as it was keeps its exact value [was]. */
+    private fun typedKm(field: EditText, was: Double?): Double? {
+        val typed = field.text.toString()
+        if (was != null && typed == shown(was)) return was
+        return typed.replace(',', '.').toDoubleOrNull()?.let { if (Fmt.imperial(this)) it * FmtCore.METERS_PER_MILE / 1000.0 else it }
+    }
+
     private fun askOdometer(current: Double?) {
-        val input = number(current?.let { String.format(Locale.ROOT, "%.0f", it) }, getString(R.string.maint_odometer_input))
+        val input = number(current?.let { shown(it) }, unit(R.string.maint_odometer_input))
         MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.maint_fix_km)
-            .setMessage(R.string.maint_odometer_dialog)
+            .setTitle(unit(R.string.maint_fix_km))
+            .setMessage(unit(R.string.maint_odometer_dialog))
             .setView(padded(input))
             .setPositiveButton(android.R.string.ok) { _, _ ->
-                input.text.toString().replace(',', '.').toDoubleOrNull()?.let { Maintenance.setOdometer(this, it); render() }
+                typedKm(input, current)?.let { Maintenance.setOdometer(this, it); render() }
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
 
     private fun askDone(t: Maintenance.Task, odo: Double?) {
-        val input = number(odo?.let { String.format(Locale.ROOT, "%.0f", it) }, getString(R.string.maint_odometer_input))
+        val input = number(odo?.let { shown(it) }, unit(R.string.maint_odometer_input))
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.maint_done_title, t.name))
-            .setMessage(R.string.maint_done_dialog)
+            .setMessage(unit(R.string.maint_done_dialog))
             .setView(padded(input))
             .setPositiveButton(R.string.maint_done) { _, _ ->
-                Maintenance.markDone(this, t.id, input.text.toString().replace(',', '.').toDoubleOrNull())
+                Maintenance.markDone(this, t.id, typedKm(input, odo))
                 render()
             }
             .setNegativeButton(android.R.string.cancel, null)
@@ -254,10 +267,10 @@ class MaintenanceActivity : AppCompatActivity() {
     /** Edit (or, with [t] null, create) a task: name, intervals, and when it was last done. */
     private fun editTask(t: Maintenance.Task?, book: Maintenance.Book) {
         val name = EditText(this).apply { setText(t?.name.orEmpty()); hint = getString(R.string.maint_task_name) }
-        val first = number(t?.firstKm?.toString(), getString(R.string.maint_first_km))
-        val km = number(t?.everyKm?.toString(), getString(R.string.maint_interval_km))
+        val first = number(t?.firstKm?.let { shown(it.toDouble()) }, unit(R.string.maint_first_km))
+        val km = number(t?.everyKm?.let { shown(it.toDouble()) }, unit(R.string.maint_interval_km))
         val months = number(t?.everyMonths?.toString(), getString(R.string.maint_interval_months))
-        val lastKm = number(t?.lastKm?.let { String.format(Locale.ROOT, "%.0f", it) }, getString(R.string.maint_last_km))
+        val lastKm = number(t?.lastKm?.let { shown(it) }, unit(R.string.maint_last_km))
         var lastAt: Long? = t?.lastAt
         val lastDate = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle)
         fun showDate() {
@@ -282,10 +295,10 @@ class MaintenanceActivity : AppCompatActivity() {
             .setView(padded(box))
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 val n = name.text.toString().trim()
-                val k = km.text.toString().toIntOrNull()?.takeIf { it > 0 }
+                val k = typedKm(km, t?.everyKm?.toDouble())?.roundToInt()?.takeIf { it > 0 }
                 val mo = months.text.toString().toIntOrNull()?.takeIf { it > 0 }
-                val lk = lastKm.text.toString().replace(',', '.').toDoubleOrNull()
-                val fk = first.text.toString().toIntOrNull()?.takeIf { it > 0 }
+                val lk = typedKm(lastKm, t?.lastKm)
+                val fk = typedKm(first, t?.firstKm?.toDouble())?.roundToInt()?.takeIf { it > 0 }
                 if (n.isBlank() || (k == null && mo == null && fk == null)) {
                     Toast.makeText(this, R.string.maint_task_invalid, Toast.LENGTH_SHORT).show()
                     return@setPositiveButton

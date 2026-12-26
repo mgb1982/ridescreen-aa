@@ -51,7 +51,11 @@ internal object DashSkins {
         val c: Canvas, val d: DashboardMode.Data, val a: Map<String, DashboardRenderer.Metric>,
         val day: Boolean, val still: Boolean, val drawBg: Boolean,
         val speedMax: Int, val rpmMax: Int, val plan: DashFallback.Plan?, val accent: Int,
-    )
+        /** "km/h" or "mph"; [speedMax] and the speeds of [d] and [a] come in it. */
+        val unit: String = "km/h",
+    ) {
+        val unitCaps get() = unit.uppercase(Locale.US)
+    }
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
@@ -357,7 +361,7 @@ internal object DashSkins {
         val sub = if (day) 0xFF4D5055.toInt() else 0xFF9C9A96.toInt()
         val ledCol = if (f.accent != 0) f.accent else RED
         val sec = DashSkinMath.secondary(DashboardMode.Design.LED, f.d.noObd, "rpm" in f.a, f.plan)
-        val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax)
+        val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax, f.unit)
         val a0 = 192f; val a1 = 348f
         fun px(t: Float, dr: Float) = cx + (rx + dr) * cos(Math.toRadians((a0 + (a1 - a0) * t).toDouble())).toFloat()
         fun py(t: Float, dr: Float) = cy + (ry + dr * .7f) * sin(Math.toRadians((a0 + (a1 - a0) * t).toDouble())).toFloat()
@@ -413,7 +417,7 @@ internal object DashSkins {
         if (f.still) {
             fill.color = 0xFF55575B.toInt(); round(c, ux - 3f, uy - 3f, uw + 6f, uh + 6f, 4f, fill)
             fill.color = 0xFF071A0B.toInt(); round(c, ux, uy, uw, uh, 3f, fill)
-            txt(c, "KM/H", ux + uw / 2f, uy + uh / 2f, 20f, 0xFF46F06A.toInt(), Typeface.create(MONO, Typeface.BOLD_ITALIC), glow = 4f)
+            txt(c, f.unitCaps, ux + uw / 2f, uy + uh / 2f, 20f, 0xFF46F06A.toInt(), Typeface.create(MONO, Typeface.BOLD_ITALIC), glow = 4f)
         }
         sourceChips(f, ux, uy + uh + 14f)
     }
@@ -501,7 +505,7 @@ internal object DashSkins {
         val speed = f.a["speed"]
         if (speed != null) {
             val step = if (f.speedMax > 160) 40.0 else 20.0
-            dial(f, 215f, 178f, 120f, 12f, Dial(0.0, f.speedMax.toDouble(), step, step / 4, { it.toInt().toString() }, title = "KM/H"),
+            dial(f, 215f, 178f, 120f, 12f, Dial(0.0, f.speedMax.toDouble(), step, step / 4, { it.toInt().toString() }, title = f.unitCaps),
                 speed.value, speed.value?.let { String.format(Locale.US, "%.0f", it) } ?: "—")
         }
     }
@@ -725,7 +729,7 @@ internal object DashSkins {
     private fun vfdTach(f: Frame, x0: Float, n: Int, step: Float) {
         val c = f.c; val v = Vfd(f.day)
         val sec = DashSkinMath.secondary(DashboardMode.Design.VFD, f.d.noObd, "rpm" in f.a, f.plan)
-        val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax)
+        val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax, f.unit)
         if (f.still) {
             txt(c, arc.caption.uppercase(Locale.US), x0, 26f, 11f, v.label, MONO, Paint.Align.LEFT)
             for ((t, s) in arc.labels) txt(c, s, x0 + t * ((n - 1) * step) + 5f, 80f, 12f, if (t >= arc.redFrom) v.hot else v.label, MONO)
@@ -743,7 +747,7 @@ internal object DashSkins {
         val digits = DashSkinMath.speedDigits(f.a["speed"]?.value)
         if (f.a["speed"] != null) {
             for (i in 0..2) seg7(c, 274f + i * 86f, 112f, 70f, 150f, digits[i], v.on, v.dim, 12f, f.still)
-            if (f.still) txt(c, "KM/H", 400f, 288f, 18f, v.on, MONO)
+            if (f.still) txt(c, f.unitCaps, 400f, 288f, 18f, v.on, MONO)
         }
     }
 
@@ -822,7 +826,7 @@ internal object DashSkins {
         val acc = if (f.accent != 0) f.accent else if (day) 0xFFF08A00.toInt() else 0xFFFFA21A.toInt()
         val hot = if (day) 0xFFD4190D.toInt() else 0xFFFF5A44.toInt()
         val sec = DashSkinMath.secondary(DashboardMode.Design.MINIMAL, f.d.noObd, "rpm" in f.a, f.plan)
-        val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax)
+        val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax, f.unit)
         val a0 = 200f; val a1 = 340f
         fun px(t: Float, dr: Float) = cx + (rx + dr) * cos(Math.toRadians((a0 + (a1 - a0) * t).toDouble())).toFloat()
         fun py(t: Float, dr: Float) = cy + (ry + dr * .6f) * sin(Math.toRadians((a0 + (a1 - a0) * t).toDouble())).toFloat()
@@ -841,7 +845,7 @@ internal object DashSkins {
                 stroke.color = if (red) hot else muted; c.drawLine(px(t, -8f), py(t, -8f), px(t, -16f), py(t, -16f), stroke)
             }
             txt(c, arc.caption, cx, captionY, 12f, muted, SANS_LIGHT)
-            if (f.a["speed"] != null) txt(c, "km/h", cx, unitY, 20f, acc, SANS)
+            if (f.a["speed"] != null) txt(c, f.unit, cx, unitY, 20f, acc, SANS)
         } else {
             val frac = DashSkinMath.secondaryFraction(sec, f.d, f.a, arc)
             if (frac > 0f) {
@@ -940,7 +944,7 @@ internal object DashSkins {
         val sec = DashSkinMath.secondary(DashboardMode.Design.COCKPIT, f.d.noObd, "rpm" in f.a, f.plan)
         if (sec == DashSkinMath.Secondary.ALTITUDE) altitudeTape(f, g, dg)
         else {
-            val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax)
+            val arc = DashSkinMath.arcScale(sec, f.speedMax, f.rpmMax, f.unit)
             val y0 = 310f; val y1 = 56f
             fun yy(t: Float) = y0 - (y0 - y1) * t
             if (f.still) {
@@ -973,7 +977,7 @@ internal object DashSkins {
                 stroke.color = g; stroke.strokeWidth = 2f; round(c, 268f, 86f, 264f, 140f, 6f, stroke)
                 stroke.color = alpha(g, .35f); stroke.maskFilter = BlurMaskFilter(6f, BlurMaskFilter.Blur.NORMAL)
                 round(c, 268f, 86f, 264f, 140f, 6f, stroke); stroke.maskFilter = null
-                txt(c, "KM/H", 516f, 102f, 13f, soft, MONO, Paint.Align.RIGHT)
+                txt(c, f.unitCaps, 516f, 102f, 13f, soft, MONO, Paint.Align.RIGHT)
             } else {
                 txt(c, if (f.d.speedFromGps || f.d.noObd) "GPS" else "OBD", 284f, 102f, 13f, soft, MONO, Paint.Align.LEFT)
                 val v = speed.value?.let { String.format(Locale.US, "%.0f", it) } ?: "—"
@@ -1097,14 +1101,14 @@ internal object DashSkinMath {
     /** The scale of the RPM arc/bar/tape, or of the speed drawn in its place. */
     data class ArcScale(val max: Double, val redFrom: Float, val labels: List<Pair<Float, String>>, val caption: String)
 
-    fun arcScale(sec: Secondary, speedMax: Int, rpmMax: Int): ArcScale = if (sec == Secondary.RPM) {
+    fun arcScale(sec: Secondary, speedMax: Int, rpmMax: Int, unit: String = "km/h"): ArcScale = if (sec == Secondary.RPM) {
         val k = rpmMax / 1000
         val every = if (k <= 10) 1 else 2
         ArcScale(rpmMax.toDouble(), DashDesignMath.redFraction(DashboardMode.RPM_RED, rpmMax.toDouble()),
             (0..k step every).map { it.toFloat() / k to it.toString() }, "×1000 r/min")
     } else {
         val every = if (speedMax > 160) 40 else 20
-        ArcScale(speedMax.toDouble(), 1f, (0..speedMax step every).map { it.toFloat() / speedMax to it.toString() }, "km/h")
+        ArcScale(speedMax.toDouble(), 1f, (0..speedMax step every).map { it.toFloat() / speedMax to it.toString() }, unit)
     }
 
     fun secondaryFraction(sec: Secondary, d: DashboardMode.Data, a: Map<String, DashboardRenderer.Metric>, s: ArcScale): Float = when (sec) {

@@ -241,7 +241,7 @@ class FuelActivity : AppCompatActivity() {
             typeface = ResourcesCompat.getFont(context, R.font.archivo_black)
         })
         right.addView(TextView(this).apply {
-            text = if (s.distanceM < 1000) "${(s.distanceM / 10).toInt() * 10} m" else String.format(Locale.getDefault(), "%.1f km", s.distanceM / 1000f)
+            text = RideExtras.distanceText(context, (s.distanceM / 10).toInt() * 10)
             textSize = 13f
             gravity = Gravity.END
             setTextColor(ContextCompat.getColor(context, R.color.text_secondary))

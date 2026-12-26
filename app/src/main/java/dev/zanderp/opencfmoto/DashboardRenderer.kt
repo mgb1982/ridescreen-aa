@@ -106,6 +106,10 @@ internal object DashboardRenderer {
     /** Full scale of the speed and RPM gauges, per bike ([DashboardMode.speedMax], [DashboardMode.rpmMax]). */
     private var speedMax = 240
     private var rpmMax = 14_000
+    /** 3.2 · the rider's units; an imported design stays in km/h, which is painted in its picture. */
+    private var miles = false
+    private val speedUnit get() = FmtCore.speedUnit(miles)
+    private val speedUnitCaps get() = speedUnit.uppercase(Locale.US)
     /** RPM scale in thousands (10, 12 or 14): one tach segment per 1,000 rpm, a label every 2,000. */
     private val rpmK get() = rpmMax / 1000
 
@@ -154,7 +158,7 @@ internal object DashboardRenderer {
     )
 
     private fun metrics(d: DashboardMode.Data) = listOf(
-        Metric("speed", "Speed", d.speedKmh, "km/h", speedMax.toDouble()),
+        Metric("speed", "Speed", d.speedKmh, speedUnit, speedMax.toDouble()),
         Metric("rpm", "RPM", d.rpm, "rpm", rpmMax.toDouble()),
         Metric("throttle", "Throttle", d.relativeThrottle, "%", 100.0),
         Metric("coolant", "Coolant", d.coolant, "°C", 130.0),
@@ -193,17 +197,17 @@ internal object DashboardRenderer {
         val tz = d.clockMs?.let { TimeZone.getDefault().getOffset(it) } ?: 0
         fun one(v: Double?, fmt: String) = v?.let { String.format(loc, fmt, it) }
         val moving = d.tripMovingMs?.let { DashPhoneMath.movingText(it) }
-        val turn = d.nextTurnM?.let { DashPhoneMath.turnText(it, loc) }
+        val turn = d.nextTurnM?.let { DashPhoneMath.turnText(it, loc, miles) }
         return listOf(
             Metric("clock", t.getValue("clock"), d.clockMs?.toDouble(), "", 0.0,
                 display = d.clockMs?.let { DashPhoneMath.clockText(it, tz) }),
-            Metric("trip", t.getValue("trip"), d.tripKm, "km", 0.0, display = one(d.tripKm, "%.1f")),
+            Metric("trip", t.getValue("trip"), d.tripKm, if (miles) "mi" else "km", 0.0, display = one(d.tripKm, "%.1f")),
             Metric("moving", t.getValue("moving"), d.tripMovingMs?.toDouble(), moving?.second ?: "min", 0.0,
                 display = moving?.first),
-            Metric("avg", t.getValue("avg"), d.avgKmh, "km/h", speedMax.toDouble()),
-            Metric("max", t.getValue("max"), d.maxKmh, "km/h", speedMax.toDouble()),
+            Metric("avg", t.getValue("avg"), d.avgKmh, speedUnit, speedMax.toDouble()),
+            Metric("max", t.getValue("max"), d.maxKmh, speedUnit, speedMax.toDouble()),
             Metric("battery", t.getValue("battery"), d.phoneBatteryPct?.toDouble(), "%", 100.0),
-            Metric("turn", t.getValue("turn"), d.nextTurnM?.toDouble(), turn?.second ?: "m", 0.0,
+            Metric("turn", t.getValue("turn"), d.nextTurnM?.toDouble(), turn?.second ?: if (miles) "ft" else "m", 0.0,
                 display = turn?.first),
             Metric("alt", t.getValue("alt"), d.altitudeM, "m", 0.0),
             Metric("heading", t.getValue("heading"), d.headingDeg,
@@ -269,6 +273,8 @@ internal object DashboardRenderer {
         pack: DashPackStore.Installed? = null,
     ): Bitmap {
         loadFonts(ctx)
+        miles = pack == null && Fmt.imperial(ctx)
+        @Suppress("NAME_SHADOWING") val d = if (miles) d.inMiles() else d
         var target = if (standalone) null else bitmap
         val c: Canvas
         if (standalone) {
@@ -297,7 +303,7 @@ internal object DashboardRenderer {
         }
         val p = if (accent == 0) base else base.withAccent(accent, design)
         skinAccent = accent
-        speedMax = DashboardMode.speedMax(ctx)
+        speedMax = FmtCore.speedScale(DashboardMode.speedMax(ctx), miles)
         rpmMax = DashboardMode.rpmMax(ctx)
         // Focus: which reading is the hero. The live dash keeps the 3 degree hysteresis; a preview doesn't touch it.
         hero = if (design != DashboardMode.Design.FOCUS) FocusHero.Hero.SPEED else {
@@ -339,7 +345,7 @@ internal object DashboardRenderer {
         val spaceH = if (tall) TallLayout.height(w, h) else H
         fun face(cv: Canvas) = if (tall) drawTall(ctx, cv, d, p, design, all, cards, spaceH) else drawFace(ctx, cv, d, p, design, all, cards)
 
-        val key = "${design.id}|$light|${w}x$h|$speedMax|$rpmMax|${visible.sorted().joinToString(",")}|" +
+        val key = "${design.id}|$light|${w}x$h|$speedMax|$speedUnit|$rpmMax|${visible.sorted().joinToString(",")}|" +
             "${cards.joinToString(",") { it.id }}|$accent|$standalone|${plan?.key}|${bg.key()}|${pack?.stamp}"
         val slot = if (standalone) 1 else 0
         if (key != layerKeys[slot] || layers[slot] == null) {
@@ -469,7 +475,7 @@ internal object DashboardRenderer {
         if (design in DashSkins.DESIGNS) {
             // v2.7 · own background, own RPM display (no shift lights), own slots ([DashSkins]).
             DashSkins.draw(design, DashSkins.Frame(c, d, all, day = !night, still = pass == Pass.STATIC, drawBg = !imageBg,
-                speedMax = speedMax, rpmMax = rpmMax, plan = fb, accent = skinAccent))
+                speedMax = speedMax, rpmMax = rpmMax, plan = fb, accent = skinAccent, unit = speedUnit))
             live {
                 if (DashFallback.showWarning(d.obdConfigured, d.obdLive)) txt(c, ctx.getString(R.string.dash_no_obd), 44f, 22f, 13f, p.muted, fLabel)
             }
@@ -507,7 +513,7 @@ internal object DashboardRenderer {
         if (design == DashboardMode.Design.MAP) { drawFullMapTall(c, d, p, h); return }
         val skin = design in DashSkins.DESIGNS
         val frame = DashSkins.Frame(c, d, all, day = !night, still = pass == Pass.STATIC, drawBg = !imageBg,
-            speedMax = speedMax, rpmMax = rpmMax, plan = fb, accent = skinAccent)
+            speedMax = speedMax, rpmMax = rpmMax, plan = fb, accent = skinAccent, unit = speedUnit)
         if (skin) DashSkins.background(design, frame, TallLayout.W, h)
         else if (!imageBg) still { drawBackground(c, p, design, TallLayout.W, h) }
         if (!skin && design != DashboardMode.Design.PIT && !d.noObd) live {
@@ -586,7 +592,7 @@ internal object DashboardRenderer {
                 if ("speed" in a) listOf(DashPiece(32f, 104f, 292f, 200f) { drawPitSpeed(c, p, a["speed"]) }) else emptyList(),
             )
             DashboardMode.Design.CLASSIC -> listOf(
-                listOfNotNull(a["speed"]?.let { DashPiece(54f, 22f, 292f, 292f) { drawClassicDial(c, it, 200f, 165f, p, DashDesignMath.speedScale(speedMax), false, "KM/H") } }),
+                listOfNotNull(a["speed"]?.let { DashPiece(54f, 22f, 292f, 292f) { drawClassicDial(c, it, 200f, 165f, p, DashDesignMath.speedScale(speedMax), false, speedUnitCaps) } }),
                 listOfNotNull(
                     if (plan?.clockDial == true) DashPiece(-115f, -115f, 230f, 230f) { drawAnalogClock(c, d, 0f, 0f, 108f, p) }
                     else a["rpm"]?.let { DashPiece(-115f, -115f, 230f, 230f) { scaled(c, .8f) { drawClassicDial(c, it, 0f, 0f, p, DashDesignMath.rpmScale(rpmK), true, "×1000 RPM") } } },
@@ -614,12 +620,12 @@ internal object DashboardRenderer {
             stroke.shader = null; stroke.color = p.fg; stroke.strokeWidth = 11f
             mapPath.reset(); mapPath.moveTo(36f, top + 80f); mapPath.lineTo(36f, top + 46f); mapPath.lineTo(70f, top + 46f); c.drawPath(mapPath, stroke)
             mapPath.reset(); mapPath.moveTo(58f, top + 26f); mapPath.lineTo(80f, top + 46f); mapPath.lineTo(58f, top + 66f); c.drawPath(mapPath, stroke)
-            txt(c, "350 m", 106f, top + 72f, 50f, p.fg, fValue)
+            txt(c, FmtCore.short(350, miles, Locale.getDefault()), 106f, top + 72f, 50f, p.fg, fValue)
             fill.shader = null
             fill.color = 0xFFE53935.toInt(); c.drawCircle(348f, h - 54f, 38f, fill)
             fill.color = WHITE; c.drawCircle(348f, h - 54f, 29f, fill)
             centerText(c, "50", 348f, h - 42f, 32f, 0xFF111111.toInt(), fValue)
-            txt(c, "km/h", 150f, h - 28f, 20f, p.muted, fLabel)
+            txt(c, speedUnit, 150f, h - 28f, 20f, p.muted, fLabel)
         }
         live { txt(c, d.speedKmh?.let { Math.round(it).toString() } ?: "—", 20f, h - 28f, 84f, p.fg, fValue) }
     }
@@ -865,7 +871,7 @@ internal object DashboardRenderer {
             stroke.strokeWidth = 7f
             c.drawArc(band, 135f, 270f * fraction, false, stroke)
             stroke.shader = null
-            centerText(c, "km/h" + if (gps) " · GPS" else "", cx, cy - 30f, 16f, p.muted, fLabel)
+            centerText(c, speedUnit + if (gps) " · GPS" else "", cx, cy - 30f, 16f, p.muted, fLabel)
             textWithGlow(c, value(m), cx, cy + 44f, 84f, p.fg, fValue, if (night) p.accent else null, center = true)
             drawNeedle(c, cx, cy, 20f, r - 40f, 135f + 270f * fraction, p.accent, 5f)
         }
@@ -1064,7 +1070,7 @@ internal object DashboardRenderer {
         }
         live {
             textWithGlow(c, value(m), x + w * .40f, y + h * .64f, 76f * k, p.fg, fValue, if (night) p.accent else null, center = true)
-            centerText(c, "km/h" + if (gps) " · GPS" else "", x + w * .40f, y + h - 10f, 17f, p.muted, fLabel)
+            centerText(c, speedUnit + if (gps) " · GPS" else "", x + w * .40f, y + h - 10f, 17f, p.muted, fLabel)
         }
     }
 
@@ -1154,7 +1160,7 @@ internal object DashboardRenderer {
                 tick(i)
             }
             textWithGlow(c, value(m), cx, cy - 34f, 86f, p.fg, fValue, if (night) p.accent else null, center = true)
-            centerText(c, "km/h" + if (gps) " · GPS" else "", cx, cy - 8f, 19f, p.fg, fLabel)
+            centerText(c, speedUnit + if (gps) " · GPS" else "", cx, cy - 8f, 19f, p.fg, fLabel)
         }
     }
 
@@ -1299,7 +1305,7 @@ internal object DashboardRenderer {
             text.typeface = fValue; text.textSize = size0
             val vw = text.measureText("888")
             text.typeface = fLabel; text.textSize = size0 * .3f
-            val fit = DashLayout.fitScale(rows.speed.w, vw + 6f + text.measureText("km/h"))
+            val fit = DashLayout.fitScale(rows.speed.w, vw + 6f + text.measureText(speedUnit))
             val size = size0 * fit
             val base = rows.speed.bottom - rows.speed.h * .08f
             live {
@@ -1364,12 +1370,12 @@ internal object DashboardRenderer {
             stroke.shader = null; stroke.color = WHITE; stroke.strokeWidth = 11f
             mapPath.reset(); mapPath.moveTo(50f, 88f); mapPath.lineTo(50f, 52f); mapPath.lineTo(88f, 52f); c.drawPath(mapPath, stroke)
             mapPath.reset(); mapPath.moveTo(74f, 32f); mapPath.lineTo(96f, 52f); mapPath.lineTo(74f, 72f); c.drawPath(mapPath, stroke)
-            txt(c, "350 m", 118f, 74f, 40f, WHITE, fValue)
+            txt(c, FmtCore.short(350, miles, Locale.getDefault()), 118f, 74f, 40f, WHITE, fValue)
             fill.color = 0xE61B2430.toInt(); c.drawCircle(650f, 340f, 56f, fill)   // the speed, and the limit in the corner
             fill.color = 0xFFE53935.toInt(); c.drawCircle(748f, 356f, 40f, fill)
             fill.color = WHITE; c.drawCircle(748f, 356f, 31f, fill)
             centerText(c, "50", 748f, 368f, 34f, 0xFF111111.toInt(), fValue)
-            centerText(c, "km/h", 650f, 376f, 18f, 0xFFB0B8C0.toInt(), fLabel)
+            centerText(c, speedUnit, 650f, 376f, 18f, 0xFFB0B8C0.toInt(), fLabel)
         }
         live { centerText(c, d.speedKmh?.let { Math.round(it).toString() } ?: "—", 650f, 354f, 46f, WHITE, fValue) }
     }
@@ -1497,7 +1503,7 @@ internal object DashboardRenderer {
         }
         val speed = a["speed"]
         if (speed != null) {
-            still { centerText(c, "KM/H", cx, 262f, 24f, p.muted, fLabel) }
+            still { centerText(c, speedUnitCaps, cx, 262f, 24f, p.muted, fLabel) }
             live { textWithGlow(c, value(speed), cx, 222f, 170f, p.fg, fValue, if (night) p.accent else null, center = true) }
         }
     }
@@ -1547,14 +1553,14 @@ internal object DashboardRenderer {
 
     private fun drawPitSpeed(c: Canvas, p: Palette, speed: Metric?) {
         if (speed != null) {
-            still { txt(c, "KM/H", 52f, 296f, 24f, p.muted, fLabel) }
+            still { txt(c, speedUnitCaps, 52f, 296f, 24f, p.muted, fLabel) }
             live { textWithGlow(c, value(speed), 40f, 262f, 210f, p.fg, fValue, if (night) p.accent else null) }
         }
     }
 
     // CLASSIC: two round dials with needles, a small centre panel with coolant and voltage.
     private fun drawClassic(c: Canvas, d: DashboardMode.Data, p: Palette, a: Map<String, Metric>) {
-        a["speed"]?.let { drawClassicDial(c, it, 200f, 165f, p, DashDesignMath.speedScale(speedMax), false, "KM/H") }
+        a["speed"]?.let { drawClassicDial(c, it, 200f, 165f, p, DashDesignMath.speedScale(speedMax), false, speedUnitCaps) }
         if (fb?.clockDial == true) drawAnalogClock(c, d, 600f, 165f, 134f, p)
         else a["rpm"]?.let { drawClassicDial(c, it, 600f, 165f, p, DashDesignMath.rpmScale(rpmK), true, "×1000 RPM") }
         smallCards(c, p, listOf(a["coolant"], a["volt"]), 340f, 96f, 120f, 66f, 10f)
@@ -1621,7 +1627,7 @@ internal object DashboardRenderer {
                     DashboardMode.Level.NORMAL -> p.fg
                 })
                 FocusHero.Hero.VOLT -> HeroView("VOLTAGE", d.volt?.let { String.format(Locale.US, "%.1f", it) } ?: "—", "V", p.fg)
-                FocusHero.Hero.SPEED -> HeroView("SPEED", if ("speed" in a) value(a["speed"]) else "—", "km/h", p.fg)
+                FocusHero.Hero.SPEED -> HeroView("SPEED", if ("speed" in a) value(a["speed"]) else "—", speedUnit, p.fg)
             }
             centerText(c, label, 400f, 36f, 20f, p.muted, fSemi)
             for (i in 0..2) {
@@ -1645,7 +1651,7 @@ internal object DashboardRenderer {
                 }
             } else if ("rpm" in a) txt(c, whole(d.rpm) + " rpm", xl, y, 22f, dim, fSemi)
             if (hero == FocusHero.Hero.COOLANT) {
-                if ("speed" in a) rightText(c, whole(d.speedKmh) + " km/h", xr, y, 22f, dim, fSemi)
+                if ("speed" in a) rightText(c, whole(d.speedKmh) + " " + speedUnit, xr, y, 22f, dim, fSemi)
             } else if (fb != null) {
                 a["coolant"]?.let { m -> rightText(c, value(m) + (if (m.unit.isEmpty()) "" else " " + m.unit), xr, y, 22f, dim, fSemi) }
             } else if ("coolant" in a) {

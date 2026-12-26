@@ -280,7 +280,14 @@ class TripLook(
 
     private fun fill(color: Int) = p.apply { reset(); isAntiAlias = true; this.color = color; style = Paint.Style.FILL }
 
-    private fun km(v: Double) = String.format(Locale.getDefault(), "%.1f", v)
+    /** The rider's units, as the phone and the dash show them. */
+    private val mi = Fmt.imperial(ctx)
+    private val kmhUnit = FmtCore.speedUnit(mi)
+    private val kmhCaps = kmhUnit.uppercase(Locale.US)
+    private val kmUnit = if (mi) "mi" else "km"
+    private val kmCaps = kmUnit.uppercase(Locale.US)
+
+    private fun km(v: Double) = String.format(Locale.getDefault(), "%.1f", FmtCore.distanceValue(v * 1000.0, mi))
     private val hhmm = SimpleDateFormat("HH:mm", Locale.getDefault())
 
     // ── map
@@ -404,7 +411,7 @@ class TripLook(
         val u = min(w, h) / 100f
         val idx = indexAt(tMs)
         val pt = pts[idx]
-        val kmh = (pt.speedMs * 3.6f).roundToInt().coerceAtLeast(0)
+        val kmh = FmtCore.speedOf(pt.speedMs * 3.6, mi).roundToInt().coerceAtLeast(0)
         val clock = hhmm.format(Date(tMs))
         val kmDone = cumKm[idx]
         placed.clear()
@@ -417,9 +424,9 @@ class TripLook(
                     text(c, clock, 3 * u, 12 * u, 3.4f * u, Typeface.DEFAULT)
                 }
                 val kw = measure("$kmh", Typeface.DEFAULT_BOLD, 12 * u)
-                if (on(VideoField.SPEED)) part(c, OverlayPart.SPEED, w, h, RectF(2 * u, h - 16 * u, 5.5f * u + kw + measure("km/h", Typeface.DEFAULT, 4 * u), h - 4.5f * u)) {
+                if (on(VideoField.SPEED)) part(c, OverlayPart.SPEED, w, h, RectF(2 * u, h - 16 * u, 5.5f * u + kw + measure(kmhUnit, Typeface.DEFAULT, 4 * u), h - 4.5f * u)) {
                     text(c, "$kmh", 3 * u, h - 6 * u, 12 * u, Typeface.DEFAULT_BOLD)
-                    text(c, "km/h", 4.5f * u + kw, h - 6 * u, 4 * u, Typeface.DEFAULT)
+                    text(c, kmhUnit, 4.5f * u + kw, h - 6 * u, 4 * u, Typeface.DEFAULT)
                 }
                 val s = 30 * u
                 val box = RectF(w - s - 3 * u, 3 * u, w - 3 * u, 3 * u + s)
@@ -452,17 +459,17 @@ class TripLook(
                     stroke.strokeCap = Paint.Cap.ROUND
                     val arc = RectF(cx - r, cy - r, cx + r, cy + r)
                     stroke.color = Color.argb(70, 255, 255, 255); c.drawArc(arc, 135f, 270f, false, stroke)
-                    stroke.color = amber; c.drawArc(arc, 135f, 270f * (kmh / 120f).coerceIn(0f, 1f), false, stroke)
+                    stroke.color = amber; c.drawArc(arc, 135f, 270f * (kmh / (if (mi) 80f else 120f)).coerceIn(0f, 1f), false, stroke)
                     text(c, "$kmh", cx, cy + 3 * u, 11 * u, tfCondItalic, align = Paint.Align.CENTER)
-                    text(c, "KM/H", cx, cy + 8.5f * u, 3 * u, tfCond, amber, Paint.Align.CENTER)
+                    text(c, kmhCaps, cx, cy + 8.5f * u, 3 * u, tfCond, amber, Paint.Align.CENTER)
                 }
                 // Distance bar
                 val bx0 = 38 * u; val bx1 = w - 4 * u; val by = h - 7 * u
                 val bar = RectF(bx0 - 1.5f * u, by - 6 * u, bx1 + 1.5f * u, by + 3.5f * u)
                 part(c, OverlayPart.EXTRA, w, h, bar) {
                     c.drawRoundRect(bar, 2 * u, 2 * u, fill(Color.argb(130, 0, 0, 0)))
-                    text(c, "${km(kmDone)} KM", bx0, by - 1.8f * u, 3 * u, tfCond, shadow = false)
-                    text(c, "${km(totalKm)} KM", bx1, by - 1.8f * u, 3 * u, tfCond, Color.argb(190, 255, 255, 255), Paint.Align.RIGHT, false)
+                    text(c, "${km(kmDone)} $kmCaps", bx0, by - 1.8f * u, 3 * u, tfCond, shadow = false)
+                    text(c, "${km(totalKm)} $kmCaps", bx1, by - 1.8f * u, 3 * u, tfCond, Color.argb(190, 255, 255, 255), Paint.Align.RIGHT, false)
                     c.drawRoundRect(RectF(bx0, by + 0.4f * u, bx1, by + 1.5f * u), u, u, fill(Color.argb(70, 255, 255, 255)))
                     c.drawRoundRect(RectF(bx0, by + 0.4f * u, bx0 + (bx1 - bx0) * (kmDone / totalKm).toFloat().coerceIn(0f, 1f), by + 1.5f * u), u, u, fill(amber))
                 }
@@ -485,9 +492,9 @@ class TripLook(
                     text(c, line, 4 * u, 6.5f * u, ls, tfMedium)
                 }
                 val kw = measure("$kmh", tfLight, 16 * u)
-                if (on(VideoField.SPEED)) part(c, OverlayPart.SPEED, w, h, RectF(3 * u, h - 17 * u, 6.5f * u + kw + measure("km/h", tfLight, 3.8f * u), h - 2.5f * u)) {
+                if (on(VideoField.SPEED)) part(c, OverlayPart.SPEED, w, h, RectF(3 * u, h - 17 * u, 6.5f * u + kw + measure(kmhUnit, tfLight, 3.8f * u), h - 2.5f * u)) {
                     text(c, "$kmh", 4 * u, h - 4 * u, 16 * u, tfLight)
-                    text(c, "km/h", 5.5f * u + kw, h - 5 * u, 3.8f * u, tfLight)
+                    text(c, kmhUnit, 5.5f * u + kw, h - 5 * u, 3.8f * u, tfLight)
                 }
                 val s = 20 * u
                 val box = RectF(w - s - 3 * u, h - s - 3 * u, w - 3 * u, h - 3 * u)
@@ -505,14 +512,14 @@ class TripLook(
                 c.drawRect(0f, 0f, w.toFloat(), bar, fill(Color.BLACK))
                 c.drawRect(0f, h - bar, w.toFloat(), h.toFloat(), fill(Color.BLACK))
                 val date = DateFormat.getDateInstance(DateFormat.LONG).format(Date(tMs)).uppercase()
-                val rightW = max(measure("$date · $clock", tfLight, 2.3f * u), if (on(VideoField.SPEED)) measure("$kmh KM/H", tfMedium, 2.8f * u) else 0f)
+                val rightW = max(measure("$date · $clock", tfLight, 2.3f * u), if (on(VideoField.SPEED)) measure("$kmh $kmhCaps", tfMedium, 2.8f * u) else 0f)
                 val ts = fitSize(title, tfSerifItalic, w - 9 * u - rightW - 4 * u, 5.2f * u)
                 part(c, OverlayPart.TITLE, w, h, RectF(4 * u, h - bar + u, 5 * u + measure(title, tfSerifItalic, ts), h - u)) {
                     text(c, title, 4.5f * u, h - bar / 2 + 1.8f * u, ts, tfSerifItalic, Color.rgb(240, 232, 214), shadow = false)
                 }
                 part(c, OverlayPart.SPEED, w, h, RectF(w - 5 * u - rightW, h - bar + u, w - 4 * u, h - u)) {
                     text(c, "$date · $clock", w - 4.5f * u, h - bar / 2 - 1.2f * u, 2.3f * u, tfLight, Color.rgb(200, 190, 170), Paint.Align.RIGHT, false)
-                    if (on(VideoField.SPEED)) text(c, "$kmh KM/H", w - 4.5f * u, h - bar / 2 + 3.2f * u, 2.8f * u, tfMedium, Color.rgb(240, 232, 214), Paint.Align.RIGHT, false)
+                    if (on(VideoField.SPEED)) text(c, "$kmh $kmhCaps", w - 4.5f * u, h - bar / 2 + 3.2f * u, 2.8f * u, tfMedium, Color.rgb(240, 232, 214), Paint.Align.RIGHT, false)
                 }
                 val s = bar - 3 * u
                 val box = RectF(w - s - 4.5f * u, 1.5f * u, w - 4.5f * u, 1.5f * u + s)
@@ -537,7 +544,7 @@ class TripLook(
                 part(c, OverlayPart.TITLE, w, h, RectF(4 * u, 14 * u - rs - 0.5f * u, 5 * u + measure(rt, tfMono, rs), 15 * u)) {
                     text(c, rt, 4.5f * u, 14 * u, rs, tfMono)
                 }
-                val sp = String.format(Locale.US, "%03d KM/H", kmh)
+                val sp = String.format(Locale.US, "%03d %s", kmh, kmhCaps)
                 if (on(VideoField.SPEED)) part(c, OverlayPart.SPEED, w, h, RectF(4 * u, h - 13.5f * u, 5 * u + measure(sp, tfMono, 6 * u), h - 6 * u)) {
                     text(c, sp, 4.5f * u, h - 7 * u, 6 * u, tfMono)
                 }
@@ -600,7 +607,7 @@ class TripLook(
         val seen = obd.mapNotNull { it.rpm }.maxOrNull() ?: 0.0
         max(DashboardMode.rpmMax(ctx), ((seen / 1000.0).let { kotlin.math.ceil(it) } * 1000).toInt()) / 1000
     }
-    private val speedScale: Int = DashboardMode.speedMax(ctx)
+    private val speedScale: Int = FmtCore.speedScale(DashboardMode.speedMax(ctx), mi)
 
     /** One OBD value at [tMs], interpolated between the nearest samples that carry it (≤ 3 s away). */
     private fun obdValue(tMs: Long, pick: (ObdTripSample) -> Double?): Double? {
@@ -659,7 +666,7 @@ class TripLook(
             val vs = 5.5f * u
             val vw = measure(v, tfCondItalic, vs)
             text(c, v, w / 2f - 1.5f * u, 8 * u, vs, tfCondItalic, align = Paint.Align.CENTER)
-            text(c, "KM", w / 2f - 1.5f * u + vw / 2 + 0.8f * u, 8 * u, 2.2f * u, tfMedium, dim)
+            text(c, kmCaps, w / 2f - 1.5f * u + vw / 2 + 0.8f * u, 8 * u, 2.2f * u, tfMedium, dim)
             stroke.reset(); stroke.isAntiAlias = true; stroke.style = Paint.Style.STROKE; stroke.strokeCap = Paint.Cap.ROUND
             stroke.strokeWidth = 0.4f * u; stroke.color = Color.argb(90, 255, 255, 255)
             c.drawLine(dist.left + 2 * u, 10 * u, dist.right - 2 * u, 10 * u, stroke)
@@ -695,14 +702,14 @@ class TripLook(
         val cy = h - 4 * u - r
         val useRpm = hasRpm && on(VideoField.RPM)
         if (on(VideoField.SPEED) || useRpm) part(c, OverlayPart.SPEED, w, h, RectF(cx - r - 4 * u, cy - r - 4 * u, cx + r + 4 * u, cy + r + 3 * u)) {
-            val kmhNow = speedKmhAt(tMs).coerceAtLeast(0.0)
+            val kmhNow = FmtCore.speedOf(speedKmhAt(tMs), mi).coerceAtLeast(0.0)
             val rpm = if (useRpm) obdValue(tMs) { it.rpm } else null
             val scale = if (useRpm) rpmScaleK else speedScale
             val value = if (useRpm) (rpm ?: 0.0) / 1000.0 else kmhNow
             dial(c, cx, cy, r, u, value, scale.toDouble(), if (useRpm) 0.85f else 2f, labelEvery = if (useRpm) 1 else 20)
             if (on(VideoField.SPEED)) {
                 text(c, String.format(Locale.US, "%03d", kmhNow.roundToInt()), cx, cy + 2.6f * u, 8 * u, tfCondItalic, align = Paint.Align.CENTER)
-                text(c, "KM/H", cx, cy + 5.6f * u, 2 * u, tfMedium, dim, Paint.Align.CENTER)
+                text(c, kmhCaps, cx, cy + 5.6f * u, 2 * u, tfMedium, dim, Paint.Align.CENTER)
             }
             text(c, if (useRpm) (rpm?.let { "${(it / 10).roundToInt() * 10} RPM" } ?: "— RPM") else "GPS",
                 cx, cy + r * 0.92f, 2 * u, tfMedium, if (useRpm) amber else dim, Paint.Align.CENTER)
@@ -855,7 +862,7 @@ class TripLook(
             val v = km(kmDone); val vs = 6.2f * u
             val vw = measure(v, tfCondItalic, vs)
             text(c, v, w / 2f - 1.5f * u, 8.6f * u + dy, vs, tfCondItalic, align = Paint.Align.CENTER)
-            text(c, "KM", w / 2f - 1.5f * u + vw / 2 + 0.8f * u, 8.6f * u + dy, 2.2f * u, tfMedium, dim)
+            text(c, kmCaps, w / 2f - 1.5f * u + vw / 2 + 0.8f * u, 8.6f * u + dy, 2.2f * u, tfMedium, dim)
             stroke.reset(); stroke.isAntiAlias = true; stroke.style = Paint.Style.STROKE; stroke.strokeCap = Paint.Cap.ROUND
             stroke.strokeWidth = 0.4f * u; stroke.color = Color.argb(90, 255, 255, 255)
             c.drawLine(dist.left + 2 * u, 10.6f * u + dy, dist.right - 2 * u, 10.6f * u + dy, stroke)
@@ -907,7 +914,7 @@ class TripLook(
 
         // Speed with the RPM bar above it (bottom-left); a speed bar instead when the trip has no OBD RPM.
         val lift = if (portrait) 25f * u else 0f
-        val kmhNow = speedKmhAt(tMs).coerceAtLeast(0.0)
+        val kmhNow = FmtCore.speedOf(speedKmhAt(tMs), mi).coerceAtLeast(0.0)
         val sb = RectF(3 * u, h - 31 * u - lift, 44 * u, h - 3 * u - lift)
         val useRpm = hasRpm && on(VideoField.RPM)
         if (on(VideoField.SPEED) || useRpm) part(c, OverlayPart.SPEED, w, h, sb) {
@@ -928,7 +935,7 @@ class TripLook(
             if (on(VideoField.SPEED)) {
                 val ns = String.format(Locale.US, "%03d", kmhNow.roundToInt())
                 text(c, ns, x0, h - 5.5f * u - lift, 15f * u, tfCondItalic)
-                text(c, "KM/H", x0 + measure(ns, tfCondItalic, 15f * u) + 1.4f * u, h - 5.5f * u - lift, 2.6f * u, tfMedium, dim)
+                text(c, kmhCaps, x0 + measure(ns, tfCondItalic, 15f * u) + 1.4f * u, h - 5.5f * u - lift, 2.6f * u, tfMedium, dim)
             }
         }
 
@@ -987,7 +994,7 @@ class TripLook(
             val al = HudMath.bannerAlpha(b, tMs)
             if (al <= 0f) continue
             val (label, value) = when (b.kind) {
-                HudMath.Kind.TOP_SPEED -> "TOP SPEED" to "${b.value.roundToInt()} km/h"
+                HudMath.Kind.TOP_SPEED -> "TOP SPEED" to "${FmtCore.speedOf(b.value, mi).roundToInt()} $kmhUnit"
                 HudMath.Kind.MAX_LEAN -> "MAX LEAN" to "${b.value.roundToInt()}° " + (if (b.right) "R" else "L")
                 HudMath.Kind.MAX_G -> "MAX G" to String.format(Locale.US, "%.2f G", b.value)
             }
@@ -1098,11 +1105,11 @@ class TripLook(
         if (on(VideoField.SPEED)) {
             text(c, ctx.getString(R.string.tvl_speed), panel.left + 3 * u, panel.top + 4.5f * u, 2 * u, tfArchivo, sky, shadow = false)
             text(c, "$kmh", panel.left + 3 * u, panel.top + 13.5f * u, 10 * u, tfArchivoBlack, shadow = false)
-            text(c, "km/h", panel.left + 3 * u, panel.top + 17.5f * u, 2.4f * u, tfArchivo, Color.argb(210, 220, 230, 240), shadow = false)
+            text(c, kmhUnit, panel.left + 3 * u, panel.top + 17.5f * u, 2.4f * u, tfArchivo, Color.argb(210, 220, 230, 240), shadow = false)
         }
         text(c, ctx.getString(R.string.tvl_distance), panel.right - 3 * u, panel.top + 4.5f * u, 2 * u, tfArchivo, sky, Paint.Align.RIGHT, false)
         text(c, km(kmDone), panel.right - 3 * u, panel.top + 12 * u, 6.5f * u, tfArchivoBlack, align = Paint.Align.RIGHT, shadow = false)
-        text(c, ctx.getString(R.string.tvl_of_km, km(totalKm)), panel.right - 3 * u, panel.top + 16.5f * u, 2.2f * u, tfArchivo,
+        text(c, FmtCore.relabel(ctx.getString(R.string.tvl_of_km, km(totalKm)), mi), panel.right - 3 * u, panel.top + 16.5f * u, 2.2f * u, tfArchivo,
             Color.argb(210, 220, 230, 240), Paint.Align.RIGHT, false)
         // If OBD samples exist, reserve two compact readouts above the graph.
         val lines = if (obd == null) emptyList() else listOf(
@@ -1191,7 +1198,7 @@ class TripLook(
         val date = DateFormat.getDateInstance(DateFormat.FULL).format(Date(trip.start))
         text(c, date.replaceFirstChar { it.uppercase() }, w / 2f, h * 0.46f + 6 * u, 3.2f * u, tfLight, accent(), Paint.Align.CENTER)
         val mins = ((trip.end - trip.start) / 60_000L).toInt()
-        text(c, "${km(totalKm)} km  ·  $mins min", w / 2f, h * 0.46f + 11 * u, 3 * u, tfMedium, Color.argb(220, 255, 255, 255), Paint.Align.CENTER)
+        text(c, "${km(totalKm)} $kmUnit  ·  $mins min", w / 2f, h * 0.46f + 11 * u, 3 * u, tfMedium, Color.argb(220, 255, 255, 255), Paint.Align.CENTER)
         val s = 26 * u
         routeFit(c, RectF(w / 2f - s / 2, h * 0.62f, w / 2f + s / 2, h * 0.62f + s), accent(), null, 0.8f * u, pts.lastIndex, 0f)
     }
@@ -1212,10 +1219,10 @@ class TripLook(
         val mins = ((trip.end - trip.start) / 60_000L).toInt()
         val avg = if (trip.movingTimeMs > 0) (trip.distanceMeters / (trip.movingTimeMs / 1000.0) * 3.6).roundToInt() else 0
         val rows = ArrayList<Pair<String, String>>().apply {
-            add(ctx.getString(R.string.tvl_distance) to "${km(totalKm)} km")
+            add(ctx.getString(R.string.tvl_distance) to "${km(totalKm)} $kmUnit")
             add(ctx.getString(R.string.tvl_time) to "$mins min")
-            add(ctx.getString(R.string.tvl_avg) to "$avg km/h")
-            add(ctx.getString(R.string.tvl_max) to "${trip.maxKmh} km/h")
+            add(ctx.getString(R.string.tvl_avg) to "${FmtCore.speedValue(avg.toDouble(), mi)} $kmhUnit")
+            add(ctx.getString(R.string.tvl_max) to "${FmtCore.speedValue(trip.maxKmh.toDouble(), mi)} $kmhUnit")
             val ms = motionSummary
             val tfH = headline()
             if (ms != null && (ms.maxLeanLeftDeg != null || ms.maxLeanRightDeg != null)) {

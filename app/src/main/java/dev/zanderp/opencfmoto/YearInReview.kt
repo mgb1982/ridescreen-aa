@@ -174,7 +174,7 @@ object YearInReview {
             String.format(loc, "%.0f", s.hours) to ctx.getString(R.string.share_hours),
             s.longest?.let { String.format(loc, "%.0f", Fmt.distanceValue(ctx, it.distanceMeters)) to
                 ctx.getString(if (Fmt.imperial(ctx)) R.string.fmt_yir_longest_short_mi else R.string.yir_longest_short) },
-            (if (s.topKmh > 0) FmtCore.speedValue(s.topKmh.toDouble(), Fmt.imperial(ctx)).toString() to ctx.getString(R.string.share_max) else null),
+            (if (s.topKmh > 0) FmtCore.speedValue(s.topKmh.toDouble(), Fmt.imperial(ctx)).toString() to FmtCore.relabel(ctx.getString(R.string.share_max), Fmt.imperial(ctx)) else null),
             (if (s.streak >= 2) s.streak.toString() to ctx.getString(R.string.yir_streak) else null),
         ).take(6)
         rows.forEachIndexed { i, (v, l) ->

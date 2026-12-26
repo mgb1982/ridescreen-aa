@@ -379,11 +379,12 @@ object DashCards {
         val big = paint(WHITE, 64f * s, font(ctx, R.font.archivo_black))
         val bigGold = paint(GOLD, 64f * s, font(ctx, R.font.archivo_black))
         val small = paint(MUTED, 24f * s, font(ctx, R.font.archivo_regular))
+        val mi = Fmt.imperial(ctx)
         val items = listOf(
-            String.format(Locale.getDefault(), "%.1f", km) to R.string.dc_km_today,
+            String.format(Locale.getDefault(), "%.1f", FmtCore.distanceValue(km * 1000.0, mi)) to R.string.dc_km_today,
             "${ms / 60_000}" to R.string.dc_min,
-            "$avg" to R.string.dc_kmh_avg,
-            "$max" to R.string.dc_kmh_max,
+            "${FmtCore.speedValue(avg.toDouble(), mi)}" to R.string.dc_kmh_avg,
+            "${FmtCore.speedValue(max.toDouble(), mi)}" to R.string.dc_kmh_max,
         )
         var cx = x
         val y0 = 160f * s
@@ -394,7 +395,7 @@ object DashCards {
             val yi = if (tall) y0 + (i / 2) * 130f * s else y0
             if (tall) cx = if (i % 2 == 0) x else w / 2f
             c.drawText(it.first, cx, yi, p)
-            val label = ctx.getString(it.second)
+            val label = FmtCore.relabel(ctx.getString(it.second), mi)
             c.drawText(label, cx, yi + 32f * s, small)
             cx += maxOf(p.measureText(it.first), small.measureText(label)) + 40f * s
         }

@@ -256,11 +256,9 @@ class TripsListActivity : AppCompatActivity() {
             empty.visibility = View.GONE
             val km = dayTrips.sumOf { it.distanceKm }
             val n = dayTrips.size
-            daySummary.text = resources.getQuantityString(
-                R.plurals.trips_day_summary,
-                n,
-                n,
-                km,
+            val mi = Fmt.imperial(this)
+            daySummary.text = FmtCore.relabel(
+                resources.getQuantityString(R.plurals.trips_day_summary, n, n, FmtCore.distanceValue(km * 1000.0, mi)), mi,
             )
             for (trip in dayTrips) container.addView(buildCard(trip))
             TripNames.ensure(this, dayTrips) { runOnUiThread { if (alive()) renderDay() } }
@@ -280,10 +278,12 @@ class TripsListActivity : AppCompatActivity() {
         val trophies = getString(R.string.tr_card_line, got, total)
         return if (trips.size < 2) trophies else {
             val r = Records.compute(trips)
-            getString(
+            val mi = Fmt.imperial(this)
+            FmtCore.relabel(getString(
                 R.string.records_line,
-                Records.km(r.longestKm), r.topKmh, Records.km(r.bestDayKm), r.bestStreak,
-            ) + "\n" + trophies
+                Fmt.distance(this, r.longestKm * 1000.0, 1), FmtCore.speedValue(r.topKmh.toDouble(), mi),
+                Fmt.distance(this, r.bestDayKm * 1000.0, 1), r.bestStreak,
+            ), mi) + "\n" + trophies
         }
     }
 

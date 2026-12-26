@@ -153,8 +153,9 @@ internal object DashPhoneMath {
         else String.format(Locale.US, "%d:%02d", total / 3600, (total / 60) % 60) to "h"
     }
 
-    /** Distance to the next turn as (text, unit): metres rounded to 10 under 1 km, then km with one decimal. */
-    fun turnText(meters: Int, locale: Locale): Pair<String, String> {
+    /** Distance to the next turn as (text, unit): metres rounded to 10 under 1 km, then km with one decimal; or feet and miles. */
+    fun turnText(meters: Int, locale: Locale, imperial: Boolean = false): Pair<String, String> {
+        if (imperial) return FmtCore.short(meters, true, locale).let { it.substringBefore(' ') to it.substringAfter(' ') }
         val rounded = (Math.round(meters / 10.0) * 10).toInt()   // 995-999 m round up to 1000: show "1.0 km", not "1000 m"
         return if (rounded < 1000) rounded.toString() to "m" else String.format(locale, "%.1f", meters / 1000.0) to "km"
     }

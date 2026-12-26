@@ -58,11 +58,13 @@ object RideShare {
             Toast.makeText(activity, R.string.trips_no_gps_points, Toast.LENGTH_SHORT).show()
             return
         }
+        val mi = Fmt.imperial(activity)
+        fun label(res: Int) = FmtCore.relabel(activity.getString(res), mi)
         val stats = listOf(
-            activity.getString(R.string.share_km) to String.format(Locale.getDefault(), "%.1f", trip.distanceKm),
+            label(R.string.share_km) to String.format(Locale.getDefault(), "%.1f", FmtCore.distanceValue(trip.distanceKm * 1000.0, mi)),
             activity.getString(R.string.share_time) to trip.durationText().removePrefix("00:"),
-            activity.getString(R.string.share_avg) to trip.avgKmh.toString(),
-            activity.getString(R.string.share_max) to trip.maxKmh.toString(),
+            label(R.string.share_avg) to FmtCore.speedValue(trip.avgKmh.toDouble(), mi).toString(),
+            label(R.string.share_max) to FmtCore.speedValue(trip.maxKmh.toDouble(), mi).toString(),
         )
         val date = SimpleDateFormat("EEEE d MMMM yyyy", Locale.getDefault()).format(Date(trip.start))
             .replaceFirstChar { it.titlecase(Locale.getDefault()) }
@@ -81,11 +83,12 @@ object RideShare {
         val km = trips.sumOf { it.distanceKm }
         val hours = trips.sumOf { it.movingTimeMs } / 3_600_000.0
         val since = trips.minOf { it.start }
+        val mi = Fmt.imperial(activity)
         val stats = listOf(
-            activity.getString(R.string.share_km) to String.format(Locale.getDefault(), "%.0f", km),
+            FmtCore.relabel(activity.getString(R.string.share_km), mi) to String.format(Locale.getDefault(), "%.0f", FmtCore.distanceValue(km * 1000.0, mi)),
             activity.getString(R.string.share_rides) to trips.size.toString(),
             activity.getString(R.string.share_hours) to String.format(Locale.getDefault(), "%.0f", hours),
-            activity.getString(R.string.share_max) to (trips.maxOfOrNull { it.maxKmh } ?: 0).toString(),
+            FmtCore.relabel(activity.getString(R.string.share_max), mi) to FmtCore.speedValue((trips.maxOfOrNull { it.maxKmh } ?: 0).toDouble(), mi).toString(),
         )
         val title = activity.getString(
             R.string.share_all_title,

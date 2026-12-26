@@ -323,8 +323,8 @@ object Maintenance {
     fun statusText(ctx: Context, s: Status): String = when {
         s.level == Level.UNKNOWN -> ctx.getString(R.string.maint_status_unknown)
         s.kmLeft != null && (s.daysLeft == null || s.kmLeft / 30.0 < s.daysLeft) ->
-            if (s.kmLeft <= 0) ctx.getString(R.string.maint_status_over_km, fmtKm(-s.kmLeft))
-            else ctx.getString(R.string.maint_status_km_left, fmtKm(s.kmLeft))
+            if (s.kmLeft <= 0) ctx.getString(R.string.maint_status_over_km, fmtKm(ctx, -s.kmLeft))
+            else ctx.getString(R.string.maint_status_km_left, fmtKm(ctx, s.kmLeft))
         s.daysLeft != null ->
             if (s.daysLeft <= 0) ctx.getString(R.string.maint_status_over_days, -s.daysLeft)
             else ctx.getString(R.string.maint_status_days_left, s.daysLeft)
@@ -350,7 +350,11 @@ object Maintenance {
         return Triple(liters / km * 100.0, euros?.let { it / km }, fills.size)
     }
 
-    fun fmtKm(v: Double): String = String.format(Locale.getDefault(), "%,.0f %s", v, Units.km())
+    /** [km] in the rider's unit: "12,345 km" or "7,671 mi". */
+    fun fmtKm(ctx: Context, km: Double): String {
+        val loc = Locale.getDefault(); val mi = Fmt.imperial(ctx)
+        return String.format(loc, "%,.0f %s", FmtCore.distanceValue(km * 1000.0, mi), FmtCore.distanceUnit(mi, loc.language))
+    }
 
     /** On connecting to the bike: one heads-up per item that is due or close (not repeated daily). */
     fun checkDue(ctx: Context) {

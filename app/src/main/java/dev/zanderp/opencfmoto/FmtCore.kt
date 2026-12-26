@@ -3,6 +3,7 @@
 package dev.zanderp.opencfmoto
 
 import java.util.Locale
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /**
@@ -37,6 +38,16 @@ internal object FmtCore {
     fun speedValue(kmh: Double, imperial: Boolean): Int =
         if (imperial) (kmh * MPH_PER_KMH).roundToInt() else kmh.toInt()
 
+    /** The same, not rounded: for needles and bars. */
+    fun speedOf(kmh: Double, imperial: Boolean): Double = if (imperial) kmh * MPH_PER_KMH else kmh
+
+    /** Where a gauge set to [kmhMax] ends: 120, 140, 160, 200 and 240 km/h are 80, 90, 100, 140 and 160 mph. */
+    fun speedScale(kmhMax: Int, imperial: Boolean): Int {
+        if (!imperial) return kmhMax
+        val tens = ceil(kmhMax * MPH_PER_KMH / 10).toInt() * 10
+        return if (tens <= 120 || tens % 20 == 0) tens else tens + 10
+    }
+
     fun speedUnit(imperial: Boolean): String = if (imperial) "mph" else "km/h"
 
     fun speed(kmh: Double, imperial: Boolean): String =
@@ -52,7 +63,20 @@ internal object FmtCore {
     /** A translated label with its unit inside ("km today", "max km/h", "maks. km/sa", "км/ч") for a rider on miles. */
     fun relabel(text: String, imperial: Boolean): String =
         if (!imperial) text
-        else text.replace(Regex("км/ч|км/год|km/h|km/sa|km/u"), "mph").replace(Regex("(?<!\\p{L})(km|км|χλμ)(?!\\p{L})"), "mi")
+        else WORDS.fold(text.replace(SPEED, "mph").replace(DISTANCE) {
+            when (it.value) { "Km", "Км" -> "Mi"; "KM" -> "MI"; else -> "mi" }
+        }) { s, (km, miles) -> s.replace(km, miles) }
+
+    private val SPEED = Regex("км/ч|км/год|km/h|km/sa|km/u")
+    /** Followed by a letter of another script it is still the unit ("km를"). */
+    private val DISTANCE = Regex("(?<!\\p{L})(km|Km|KM|км|Км|χλμ)(?![a-zA-ZÀ-ɏͰ-ϿЀ-ӿ])")
+    /** The languages that write the unit out; the longer ones first. */
+    private val WORDS = listOf(
+        "Kilometerstand" to "Meilenstand", "Kilometer" to "Meilen",
+        "quantos quilómetros" to "quantas milhas", "os quilómetros indicados" to "as milhas indicadas", "quilómetros" to "milhas",
+        "χιλιομέτρων" to "μιλίων", "χιλιόμετρα" to "μίλια", "Χιλιόμετρα" to "Μίλια",
+        "Километри" to "Мили", "километров" to "миль",
+    )
 
     fun rpm(n: Int, locale: Locale): String = grouped(n, locale) + " rpm"
 }

@@ -9,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import java.util.Calendar
-import java.util.Locale
 
 /**
  * Personal records over all saved trips: longest ride, top speed, most km in a day, longest streak of
@@ -75,14 +74,15 @@ object Records {
                 val before = compute(all.filter { it.id != trip.id })
                 val after = compute(all)
                 val broken = ArrayList<String>()
+                val mi = Fmt.imperial(app)
                 if (all.size > 1 && trip.distanceKm > before.longestKm && trip.distanceKm >= 1.0) {
-                    broken += app.getString(R.string.record_longest, km(trip.distanceKm))
+                    broken += app.getString(R.string.record_longest, Fmt.distance(app, trip.distanceKm * 1000.0, 1))
                 }
                 if (all.size > 1 && TopSpeed.kmh(trip) > before.topKmh) {
-                    broken += app.getString(R.string.record_top_speed, TopSpeed.kmh(trip))
+                    broken += FmtCore.relabel(app.getString(R.string.record_top_speed, FmtCore.speedValue(TopSpeed.kmh(trip).toDouble(), mi)), mi)
                 }
                 if (all.size > 1 && after.bestDayKm > before.bestDayKm + 0.05 && dayKey(after.bestDay) == dayKey(trip.start)) {
-                    broken += app.getString(R.string.record_best_day, km(after.bestDayKm))
+                    broken += FmtCore.relabel(app.getString(R.string.record_best_day, Fmt.distance(app, after.bestDayKm * 1000.0, 1)), mi)
                 }
                 if (after.bestStreak > before.bestStreak && after.bestStreak >= 3) {
                     broken += app.getString(R.string.record_streak, after.bestStreak)
@@ -103,8 +103,6 @@ object Records {
     /** The record this trip set, for its share card (null if none). */
     fun badge(ctx: Context, trip: Trip): String? =
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("badge_${trip.id}", null)
-
-    fun km(v: Double): String = String.format(Locale.getDefault(), "%.1f %s", v, Units.km())
 
     private fun notify(ctx: Context, lines: List<String>) {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
