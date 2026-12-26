@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_subtitle_day">Gasolina 95 · num raio de %1$d km · preços do Ministério de %2$s · toca para navegar</string>
+</resources>

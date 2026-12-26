@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_subtitle_day">Benzyna 95 · w promieniu %1$d km · ceny Ministerstwa z dnia %2$s · dotknij, aby nawigować</string>
+</resources>

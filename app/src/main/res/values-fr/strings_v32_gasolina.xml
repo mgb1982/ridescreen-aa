@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_subtitle_day">Essence 95 · dans un rayon de %1$d km · prix du ministère du %2$s · toucher pour lancer la navigation</string>
+</resources>

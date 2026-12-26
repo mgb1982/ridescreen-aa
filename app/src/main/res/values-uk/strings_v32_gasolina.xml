@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_subtitle_day">Бензин 95 · у радіусі %1$d км · ціни Міністерства станом на %2$s · торкніться, щоб їхати</string>
+</resources>

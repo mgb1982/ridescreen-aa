@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_subtitle_day">휘발유 95 · %1$d km 이내 · 스페인 정부 공시 가격 (%2$s) · 눌러서 길 안내</string>
+</resources>
