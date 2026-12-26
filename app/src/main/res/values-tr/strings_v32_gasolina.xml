@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_subtitle_day">Benzin 95 · %1$d km içinde · %2$s tarihli Bakanlık fiyatları · navigasyon için dokun</string>
+</resources>

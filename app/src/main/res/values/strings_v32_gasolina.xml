@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_subtitle_day">Gasoline 95 · within %1$d km · Ministry prices from %2$s · tap to navigate</string>
+</resources>

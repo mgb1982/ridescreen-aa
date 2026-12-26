@@ -14,6 +14,7 @@ import android.location.LocationManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.text.format.DateUtils
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -198,10 +199,18 @@ class FuelActivity : AppCompatActivity() {
         list.removeAllViews()
         if (r.outsideSpain) { sub.setText(R.string.fuel_only_spain); return }
         if (r.stations.isEmpty()) { sub.text = getString(R.string.fuel_none, r.radiusKm); return }
-        sub.text = getString(R.string.fuel_subtitle, r.radiusKm, r.sourceTime.substringAfter(' ').substringBeforeLast(':').ifBlank { r.sourceTime })
+        val old = FuelStations.olderThanToday(r.sourceTime, System.currentTimeMillis())
+        sub.text = if (old != null) getString(R.string.fuel_subtitle_day, r.radiusKm, dayAndTime(old))
+            else getString(R.string.fuel_subtitle, r.radiusKm, r.sourceTime.substringAfter(' ').substringBeforeLast(':').ifBlank { r.sourceTime })
         val cheapest = r.stations.minOf { it.price }
         val shown = (if (byDistance) r.stations.sortedBy { it.distanceM } else r.stations).take(15)
         shown.forEach { list.addView(card(it, it.price == cheapest)) }
+    }
+
+    /** "9 Dec, 13:12", in the rider's language and the Ministry's time, as the hour alone is. */
+    private fun dayAndTime(ms: Long): String {
+        val flags = DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_SHOW_TIME
+        return DateUtils.formatDateRange(this, java.util.Formatter(StringBuilder(), Locale.getDefault()), ms, ms, flags, FuelStations.SPAIN).toString()
     }
 
     private fun card(s: FuelStations.Station, cheapest: Boolean): View {

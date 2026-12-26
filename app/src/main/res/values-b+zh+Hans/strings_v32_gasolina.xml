@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_subtitle_day">95 号汽油 · %1$d km 内 · 西班牙政府 %2$s 公布的油价 · 点按导航</string>
+</resources>

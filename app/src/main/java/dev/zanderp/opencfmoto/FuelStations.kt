@@ -18,6 +18,20 @@ import kotlin.math.floor
 object FuelStations {
     const val BASE = "https://ridescreen.app/fuel/"
     private const val CACHE_MS = 30 * 60_000L
+    /** The Ministry's clock, whatever the phone's. */
+    const val SPAIN = "Europe/Madrid"
+    private val SOURCE_TIME = java.time.format.DateTimeFormatter.ofPattern("d/M/uuuu H:mm:ss", java.util.Locale.ROOT)
+
+    /**
+     * When the prices are from (epoch ms), if that is not today in Spain: then the hour alone would pass them off as
+     * today's, as it did for 17 days in December 2026. Null: they are today's, or it can't be told.
+     */
+    fun olderThanToday(sourceTime: String, nowMs: Long): Long? {
+        val zone = java.time.ZoneId.of(SPAIN)
+        val at = try { java.time.LocalDateTime.parse(sourceTime.trim(), SOURCE_TIME).atZone(zone) } catch (_: java.time.DateTimeException) { return null }
+        val today = java.time.Instant.ofEpochMilli(nowMs).atZone(zone).toLocalDate()
+        return if (at.toLocalDate().isBefore(today)) at.toInstant().toEpochMilli() else null
+    }
 
     data class Station(
         val lat: Double, val lon: Double, val price: Double,

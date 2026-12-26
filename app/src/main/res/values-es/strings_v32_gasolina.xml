@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_subtitle_day">Gasolina 95 · a menos de %1$d km · precios del Ministerio del %2$s · toca para ir</string>
+</resources>
