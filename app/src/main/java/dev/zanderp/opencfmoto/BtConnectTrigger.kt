@@ -67,6 +67,12 @@ class BtConnectTrigger : BroadcastReceiver() {
             } else LogBus.log("[BT-TRIG] session already running — nothing to do")
             return
         }
+        // The map and the mirror have no Android Auto service: without this, the dash's Bluetooth joining a moment later
+        // said "bike found, tap to connect" over a ride under way.
+        if (ConnectionState.phase.inUse) {
+            LogBus.log("[BT-TRIG] already ${ConnectionState.phase.logLabel} — nothing to do")
+            return
+        }
         val saved = BikeMemory.lastQr(context)
         if (saved == null) {
             LogBus.log("→ BT trigger $mac ignored — no saved bike")

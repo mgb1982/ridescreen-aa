@@ -24,6 +24,10 @@ enum class Phase(@StringRes val labelRes: Int, val logLabel: String, val busy: B
     WAITING_FOR_BIKE(R.string.conn_waiting_for_bike, "Bike out of range — waiting…", true),
     STOPPED(R.string.conn_stopped, "Stopped", false),
     ERROR(R.string.conn_error, "Error — see logs", false),
+    ;
+
+    /** Connecting or connected, by any road: nothing may start another connection now. */
+    val inUse: Boolean get() = busy || this == STREAMING || this == MIRRORING
 }
 
 object ConnectionState {

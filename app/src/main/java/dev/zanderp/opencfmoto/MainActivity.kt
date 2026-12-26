@@ -229,7 +229,6 @@ class MainActivity : AppCompatActivity() {
                 return
             }
             pendingAaQr = null
-            BikeWatchService.stop(this)
             // Map / Mirror / stale PXC must die first — half-switches leave framesSent=0.
             tearDownForModeSwitch(clearMap = true, clearMirror = true)
             applyProfile(qr)
@@ -2358,6 +2357,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun joinWifi(qr: QrData, gateOnAaSteady: Boolean) {
         if (!WifiGate.ensureEnabledOrPrompt(this)) return
+        // Whatever goes on the dash, the wait for the bike is over, and so is its "tap to connect" notice: only
+        // Android Auto ended it, and with the map the notice came up 40 s into the ride (3.0).
+        BikeWatchService.stop(this)
+        BtConnectTrigger.clearNotification(this)
         ConnectionState.set(Phase.JOINING_WIFI)
         val transport = AppSettings.transport(this)
         ClockLab.phoneHotspotDash = qr.supportsPhoneHotspot && qr.pwd.isEmpty()
