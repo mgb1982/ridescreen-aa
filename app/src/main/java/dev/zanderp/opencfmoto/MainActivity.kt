@@ -1323,10 +1323,10 @@ class MainActivity : AppCompatActivity() {
         lookout = null
     }
 
-    /** Log an auto-connect skip reason at most once per process, so onResume retries don't spam. */
+    /** Log an auto-connect skip reason only when it changes, so onResume retries don't spam. */
     private fun logAutoConnectSkipOnce(reason: String) {
-        if (autoConnectSkipLogged) return
-        autoConnectSkipLogged = true
+        if (autoConnectSkipLogged == reason) return
+        autoConnectSkipLogged = reason
         log("→ Auto-connect idle: $reason.")
     }
 
@@ -3279,7 +3279,7 @@ class MainActivity : AppCompatActivity() {
         private const val REQ_MIC_FOR_AA = 7342
         /** Latched once an auto-connect attempt actually starts, so it fires only once per process. */
         @Volatile private var autoConnectStarted = false
-        /** So the "idle/not-in-range" reason is logged once, not on every onResume retry. */
-        @Volatile private var autoConnectSkipLogged = false
+        /** The last "idle" reason written to the log, so that it is not written again on every onResume retry. */
+        @Volatile private var autoConnectSkipLogged: String? = null
     }
 }
