@@ -32,33 +32,46 @@ object P2pWarmUp {
     private const val EVERY_MS = 8_000L
     private const val MAX_MS = 180_000L
 
+    /** Who looks: a connect under way, the app on screen ([BikeLookout]) and the wait in the background ([BikeWatchService]). */
+    const val CONNECT = "connect"
+    const val APP = "app"
+    const val WAIT = "wait"
+
     private val h = Handler(Looper.getMainLooper())
     private var mgr: WifiP2pManager? = null
     private var chan: WifiP2pManager.Channel? = null
     private var rx: BroadcastReceiver? = null
     private var appCtx: Context? = null
     @Volatile private var running = false
-    private var until = 0L
+    /** One of those looking, until when, and what to tell it. */
+    private class Search(val until: Long, @Volatile var onDash: (() -> Unit)?)
+    /** The app on screen, the wait in the background and a connect under way can be at it together: one ending doesn't end the rest. */
+    private val searches = java.util.concurrent.ConcurrentHashMap<String, Search>()
     private var ssid = ""
     private var qr: QrData? = null
     private var peerLogged = false
     private var lastCache: String? = null
     private var log: (String) -> Unit = {}
-    private var onDash: (() -> Unit)? = null
     @Volatile private var seenAt = 0L
+
+    /** Whether the phone has really searched in the last [ms]: with the Wi‑Fi off or the radio busy it refuses to. */
+    fun lookedWithin(ms: Long): Boolean = lookedAt > 0L && SystemClock.elapsedRealtime() - lookedAt < ms
+    @Volatile private var lookedAt = 0L
 
     /** Whether the dash has answered over Wi‑Fi Direct in the last [ms]. */
     fun sawDashWithin(ms: Long): Boolean = seenAt > 0L && SystemClock.elapsedRealtime() - seenAt < ms
 
     /**
-     * Idempotent: a second call while running only extends the window, and its [onDash] takes the first one's place:
-     * called once, on the main thread, when the dash answers.
+     * A second call while running joins the search under way. Each [who] has its own time and its own [onDash]: called
+     * once, on the main thread, when the dash answers.
      */
     @SuppressLint("MissingPermission")
-    fun start(context: Context, qr: QrData, log: (String) -> Unit, forMs: Long = MAX_MS, onDash: (() -> Unit)? = null) {
+    fun start(
+        context: Context, qr: QrData, log: (String) -> Unit, forMs: Long = MAX_MS, who: String = CONNECT, onDash: (() -> Unit)? = null,
+    ) {
         val ctx = context.applicationContext
-        until = SystemClock.elapsedRealtime() + forMs
-        this.onDash = onDash
+        if (!running) searches.clear()
+        searches[who] = Search(SystemClock.elapsedRealtime() + forMs, onDash)
         peerLogged = false
         if (running) return
         if (!BikeWifiP2p.hasPermission(ctx)) {
@@ -86,10 +99,15 @@ object P2pWarmUp {
         h.post(tick)
     }
 
-    fun stop(why: String) {
+    /** Ends the search, or only [who]'s part in it. */
+    fun stop(why: String, who: String? = null) {
+        if (who != null) {
+            searches.remove(who)
+            if (searches.isNotEmpty()) return
+        }
         if (!running) return
         running = false
-        onDash = null
+        searches.clear()
         h.removeCallbacks(tick)
         try { chan?.let { mgr?.stopPeerDiscovery(it, null) } } catch (_: Exception) {}
         try { rx?.let { appCtx?.unregisterReceiver(it) } } catch (_: Exception) {}
@@ -103,12 +121,14 @@ object P2pWarmUp {
         override fun run() {
             if (!running) return
             if (BikeWifi.currentNetwork != null) { stop("bike Wi‑Fi joined"); return }
-            if (SystemClock.elapsedRealtime() > until) { stop("time limit"); return }
+            val now = SystemClock.elapsedRealtime()
+            searches.values.removeAll { now > it.until }
+            if (searches.isEmpty()) { stop("time limit"); return }
             val m = mgr; val c = chan
             if (m != null && c != null) {
                 try {
                     m.discoverPeers(c, object : WifiP2pManager.ActionListener {
-                        override fun onSuccess() {}
+                        override fun onSuccess() { lookedAt = SystemClock.elapsedRealtime() }
                         override fun onFailure(reason: Int) { log("$TAG discoverPeers failed ($reason)") }
                     })
                 } catch (_: Exception) {}
@@ -121,10 +141,17 @@ object P2pWarmUp {
     private fun logPeer(d: WifiP2pDevice) {
         if (!running || !BikeWifiP2p.isDash(qr ?: return, d.deviceAddress, d.deviceName)) return
         seenAt = SystemClock.elapsedRealtime()
-        if (peerLogged) return
-        peerLogged = true
-        log("$TAG dash seen over Wi‑Fi Direct: '${d.deviceName}' ${d.deviceAddress} isGO=${d.isGroupOwner} wps=${wpsMethods(d)}")
-        onDash?.invoke()
+        if (!peerLogged) {
+            peerLogged = true
+            log("$TAG dash seen over Wi‑Fi Direct: '${d.deviceName}' ${d.deviceAddress} isGO=${d.isGroupOwner} wps=${wpsMethods(d)}")
+        }
+        // In this order: what the first one starts may end the others' search.
+        for (who in listOf(CONNECT, APP, WAIT)) {
+            val s = searches[who] ?: continue
+            val tell = s.onDash ?: continue
+            s.onDash = null
+            tell()
+        }
     }
 
     private fun logCache() {

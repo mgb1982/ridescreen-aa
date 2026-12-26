@@ -196,7 +196,7 @@ class BikeWatchService : Service() {
         if (probeCb != null) return
         if (overDirect()) {
             directProbe = true
-            P2pWarmUp.start(this, BikeMemory.lastQr(this) ?: return, LogBus::log, SHORT_MAX_MS) {
+            P2pWarmUp.start(this, BikeMemory.lastQr(this) ?: return, LogBus::log, SHORT_MAX_MS, P2pWarmUp.WAIT) {
                 if (!running || !LockHold.allowsAuto(applicationContext, LockHold.Trigger.WIFI_SEEN)) return@start
                 LogBus.log("[WATCH] '$ssid' answers over Wi‑Fi Direct — starting Connect")
                 running = false
@@ -244,7 +244,7 @@ class BikeWatchService : Service() {
     }
 
     private fun stopProbe() {
-        if (directProbe) P2pWarmUp.stop("the wait for the bike is over")
+        if (directProbe) P2pWarmUp.stop("the wait for the bike is over", P2pWarmUp.WAIT)
         directProbe = false
         val cb = probeCb ?: return
         probeCb = null
@@ -254,7 +254,7 @@ class BikeWatchService : Service() {
 
     private fun stopNow(why: String) {
         running = false
-        if (directProbe) P2pWarmUp.stop("the wait for the bike is over")
+        if (directProbe) P2pWarmUp.stop("the wait for the bike is over", P2pWarmUp.WAIT)
         directProbe = false
         // Stopped because Connect is starting: it takes our link over a moment later ([BikeWifi.offer]), so our
         // request is let go only if, some seconds on, nobody has.

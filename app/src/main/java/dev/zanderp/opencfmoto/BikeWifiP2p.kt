@@ -256,8 +256,10 @@ object BikeWifiP2p {
             main.post { BikeWifi.onGiveUp?.invoke(ctx) ?: ConnectionState.set(Phase.STOPPED, "") }
             return
         }
-        main.postDelayed({
-            if (seq != againSeq) return@postDelayed
+        val next = Runnable {
+            nextCall = null
+            if (seq != againSeq) return@Runnable
+            val since = lostAt
             log("$TAG calling the dash again (try $n) … [down ${(android.os.SystemClock.elapsedRealtime() - lost) / 1000}s]")
             // Don't stomp the WAITING_FOR_BIKE the service sets once Android Auto is parked.
             if (ConnectionState.phase != Phase.WAITING_FOR_BIKE) {
@@ -273,9 +275,24 @@ object BikeWifiP2p {
                 },
                 onFailed = { joinAgain(ctx, qr, log) },
             )
-            lostAt = lost   // connect() began by clearing everything
+            lostAt = since   // connect() began by clearing everything
             againCount = n
-        }, RejoinSchedule.pauseAfterAttempt(now - lost, n))
+        }
+        nextCall = next
+        main.postDelayed(next, RejoinSchedule.pauseAfterAttempt(now - lost, n))
+    }
+
+    /** The next call, while it waits for its turn. */
+    @Volatile private var nextCall: Runnable? = null
+
+    /** As [BikeWifi.dashIsBack]. */
+    fun dashIsBack() {
+        val next = nextCall ?: return
+        if (lostAt == 0L) return   // stopped, or linked, meanwhile
+        lostAt = android.os.SystemClock.elapsedRealtime()
+        val main = android.os.Handler(Looper.getMainLooper())
+        main.removeCallbacks(next)
+        main.post(next)
     }
 
     /**
@@ -555,8 +572,14 @@ object BikeWifiP2p {
                             } else if (!info.groupFormed && connected) {
                                 connected = false
                                 addresses = null
-                                log("$TAG group lost")
-                                joinAgain(ctx, qr, log)
+                                if (active) {
+                                    log("$TAG group lost")
+                                    joinAgain(ctx, qr, log)
+                                } else {
+                                    // Stopped with "keep the bike's Wi-Fi": the dash has gone, and so has the reason to keep anything.
+                                    log("$TAG group lost after the stop — the dash is not called back")
+                                    stop(log)
+                                }
                             }
                         }
                     }

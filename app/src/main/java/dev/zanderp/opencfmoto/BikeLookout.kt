@@ -62,8 +62,10 @@ class BikeLookout(
         for (at in SCAN_AT_MS) h.postDelayed({ scan() }, at)
         overDirect = BikeWifiP2p.isWayTo(ctx, qr)
         if (overDirect) {
-            P2pWarmUp.start(ctx, qr, LogBus::log, DIRECT_MS) { onLook(Near.SEEN) }
-            h.postDelayed({ if (!P2pWarmUp.sawDashWithin(DIRECT_MS)) onLook(Near.NOT_SEEN) }, DIRECT_MS)
+            P2pWarmUp.start(ctx, qr, LogBus::log, DIRECT_MS, P2pWarmUp.APP) { onLook(Near.SEEN) }
+            h.postDelayed({
+                if (!P2pWarmUp.sawDashWithin(DIRECT_MS) && P2pWarmUp.lookedWithin(DIRECT_MS)) onLook(Near.NOT_SEEN)
+            }, DIRECT_MS)
         }
     }
 
@@ -76,7 +78,7 @@ class BikeLookout(
         h.removeCallbacksAndMessages(null)
         rx?.let { try { ctx.unregisterReceiver(it) } catch (_: Exception) {} }
         rx = null
-        if (overDirect) P2pWarmUp.stop("no longer looking")
+        if (overDirect) P2pWarmUp.stop("no longer looking", P2pWarmUp.APP)
         overDirect = false
     }
 

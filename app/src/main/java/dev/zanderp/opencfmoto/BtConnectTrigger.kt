@@ -64,13 +64,17 @@ class BtConnectTrigger : BroadcastReceiver() {
             if (AndroidAutoService.isParked) {
                 LogBus.log("→ BT trigger: $mac connected — bike back, resuming the parked session")
                 AndroidAutoService.requestResume()
-            } else LogBus.log("[BT-TRIG] session already running — nothing to do")
+            } else {
+                LogBus.log("[BT-TRIG] session already running")
+                callAgainNow()
+            }
             return
         }
         // The map and the mirror have no Android Auto service: without this, the dash's Bluetooth joining a moment later
         // said "bike found, tap to connect" over a ride under way.
         if (ConnectionState.phase.inUse) {
-            LogBus.log("[BT-TRIG] already ${ConnectionState.phase.logLabel} — nothing to do")
+            LogBus.log("[BT-TRIG] already ${ConnectionState.phase.logLabel}")
+            callAgainNow()
             return
         }
         val saved = BikeMemory.lastQr(context)
@@ -96,6 +100,12 @@ class BtConnectTrigger : BroadcastReceiver() {
                 }
             }
         }
+    }
+
+    /** The dash is being switched on: a ride waiting for it calls it now, not on its next turn, up to a minute later. */
+    private fun callAgainNow() {
+        BikeWifi.dashIsBack()
+        BikeWifiP2p.dashIsBack()
     }
 
     internal fun notifyTapToConnect(ctx: Context, launch: Intent) {

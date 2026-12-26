@@ -2948,7 +2948,8 @@ class MainActivity : AppCompatActivity() {
         // parsec82 TRK 702 X (2026-07-30): tapping Mirror again while frames were still flowing
         // tore down a live PXC session (freeze → second tap recovery). Ignore duplicate taps
         // when mirroring and we sent a frame recently; allow retry when stalled/frozen.
-        val mirroring = ProjectionHolder.projection != null && ConnectionState.phase == Phase.RECONNECTING
+        val mirroring = ProjectionHolder.projection != null &&
+            (ConnectionState.phase == Phase.STREAMING || ConnectionState.phase == Phase.RECONNECTING)
         val ms = BikeLink.prober?.msSinceLastFrame() ?: Long.MAX_VALUE
         if (mirroring && ms < 15_000L) {
             log("→ Mirror: already mirroring (last frame ${ms}ms ago) — ignore duplicate tap")

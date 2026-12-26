@@ -456,7 +456,10 @@ class AaReceiver(
         var attempt = 0
         while (running && attempt < attempts) {
             attempt++
-            if (transport != null || sessionStarting) return
+            if (transport != null || sessionStarting) {
+                dev.zanderp.opencfmoto.HeadUnitServer.doneWaiting()   // Android Auto came in by another way
+                return
+            }
             // The last receiver's handshake is still being finished: one caller at a time.
             while (running && android.os.SystemClock.elapsedRealtime() < lingerUntil) Thread.sleep(200)
             if (!running) return
@@ -477,6 +480,7 @@ class AaReceiver(
             if (sock != null) {
                 if (!claimSession()) {
                     try { sock.close() } catch (_: Exception) {}
+                    dev.zanderp.opencfmoto.HeadUnitServer.doneWaiting()
                     return
                 }
                 dev.zanderp.opencfmoto.HeadUnitServer.report(true)

@@ -115,6 +115,7 @@ object BikeWifi {
         val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         // Tear down any previous session's callback first.
         handler.removeCallbacksAndMessages(null)
+        nextCall = null
         callback?.let { try { cm.unregisterNetworkCallback(it) } catch (_: Exception) {} }
         callback = null
 
@@ -437,6 +438,24 @@ object BikeWifi {
         }
     }
 
+    /** The next call, while it waits for its turn. */
+    @Volatile private var nextCall: Runnable? = null
+
+    /**
+     * The dash is being switched on (its Bluetooth has connected): a call waiting for its turn goes out now, and the next
+     * ones at the pace of the first minutes, because its Wi-Fi takes some ten seconds to be there. Main thread.
+     */
+    fun dashIsBack() {
+        val next = nextCall ?: return
+        if (!active || currentNetwork != null) return
+        logCb?.invoke("[WIFI] the dash's Bluetooth is back — asking for its Wi-Fi now")
+        if (downSince > 0L) downSince = android.os.SystemClock.elapsedRealtime()
+        rejoinAttempts = minOf(rejoinAttempts, 1)
+        refusedInARow = 0
+        handler.removeCallbacks(next)
+        handler.post(next)
+    }
+
     private fun scheduleRejoin() {
         if (!active) return
         val down = downSince
@@ -452,8 +471,9 @@ object BikeWifi {
         val sinceLossMs = if (down > 0L) android.os.SystemClock.elapsedRealtime() - down else 0L
         val delay = if (!firstDelivered) RejoinSchedule.pauseBeforeFirstJoinRetry(refusedInARow)
         else RejoinSchedule.pauseAfterAttempt(sinceLossMs, rejoinAttempts)
-        handler.postDelayed({
-            if (!active) return@postDelayed
+        val next = Runnable {
+            nextCall = null
+            if (!active) return@Runnable
             val lostForS = if (down > 0L) (android.os.SystemClock.elapsedRealtime() - down) / 1000 else 0L
             logCb?.invoke("re-requesting bike Wi-Fi (attempt $rejoinAttempts) … [down ${lostForS}s]")
             // Don't stomp the WAITING_FOR_BIKE state the service sets once AA is parked. Never joined: see [stillLooking].
@@ -465,7 +485,9 @@ object BikeWifi {
                 )
             }
             registerCallback()
-        }, delay)
+        }
+        nextCall = next
+        handler.postDelayed(next, delay)
     }
 
     /**
