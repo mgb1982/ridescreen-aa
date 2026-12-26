@@ -62,6 +62,10 @@ internal class ObdZeroSpeed(stuckBefore: Boolean = false) {
         /** Points of a recorded route on the move: fewer may be a jump of the GPS. */
         private const val MOVING_POINTS = 5
 
+        /** What a fix's speed proves, in km/h: nothing when its own error is over half of it, as with a poor GPS on a bike standing still. */
+        fun provenKmh(speedMs: Float, errorMs: Float?): Double =
+            if (errorMs != null && speedMs < 2 * errorMs) 0.0 else speedMs * 3.6
+
         /** A recorded trip whose OBD speed was 0 from end to end while the route moved: its speed is the route's. */
         fun wholeTrip(obd: List<ObdTripSample>, route: List<TrackPoint>): Boolean {
             val said = obd.mapNotNull { it.speedKmh }

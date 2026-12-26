@@ -106,4 +106,13 @@ class ObdZeroSpeedTest {
         assertFalse(ObdZeroSpeed.wholeTrip(emptyList(), moving))
         assertFalse(ObdZeroSpeed.wholeTrip(obd(0.0, 0.0), route(0, 1, 0, 14, 2, 0)))
     }
+
+    @Test
+    fun aSpeedInDoubtProvesNothing() {
+        assertEquals(36.0, ObdZeroSpeed.provenKmh(10f, null), 0.01)
+        assertEquals(36.0, ObdZeroSpeed.provenKmh(10f, 1f), 0.01)
+        assertEquals(36.0, ObdZeroSpeed.provenKmh(10f, 5f), 0.01)
+        assertEquals(0.0, ObdZeroSpeed.provenKmh(4f, 2.5f), 0.0)
+        assertEquals(0.0, ObdZeroSpeed.provenKmh(0f, 0.3f), 0.0)
+    }
 }
