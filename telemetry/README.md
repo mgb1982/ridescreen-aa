@@ -18,6 +18,9 @@ A weekly summary arrives on Mondays.
 downloads/sends/big views, clicks on the App Store link `appstore` and on the Android releases link `android`, both by page), only from `Origin: https://ridescreen.app`, always answers 204; `/web [días]` reports them in Telegram.
 Stores `(day, kind, key, n)` only (no IP, no User-Agent, no id); 400-day retention (weekly cron).
 
+`GET /apk/<tag>.apk` (`src/apk.js`): the installer of the edition for China, taken from this repository's releases and passed on as it
+comes, because GitHub often does not answer from there. Only tags `test-china…`; downloads can be resumed; nothing is stored.
+
 ## Dash model in the ping (compatibility list)
 
 `POST /v1/ping` (any `type`) accepts five more **optional** fields, the same for Android and iPhone. Old app versions simply
