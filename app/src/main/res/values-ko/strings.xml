@@ -208,7 +208,7 @@
     <string name="setup_grant_permissions">Grant permissions</string>
     <string name="setup_app_settings">App settings</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Head-unit mode in Android Auto</string>
-    <string name="setup_in_android_auto_settings_tap_version_10_times_to">In Android Auto settings, tap &quot;Version&quot; ~10 times to unlock Developer settings, then turn ON &quot;Add new cars to Android Auto&quot; / &quot;Unknown sources&quot;. (Can\'t be checked automatically.)</string>
+    <string name="setup_in_android_auto_settings_tap_version_10_times_to">In Android Auto settings, tap “Version” ~10 times to unlock Developer settings, then turn ON “Add new cars to Android Auto” / “Unknown sources”. (Can\'t be checked automatically.)</string>
     <string name="setup_android_auto_settings">Android Auto settings</string>
     <string name="setup_screen_display">Screen &amp; display</string>
     <string name="setup_video_quality">Video quality</string>

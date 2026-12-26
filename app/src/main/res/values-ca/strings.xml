@@ -62,10 +62,10 @@
     <string name="buttons_gestures">Gestos</string>
     <string name="buttons_reset_to_defaults">Restablir els valors per defecte</string>
     <string name="buttons_saved_places">Llocs desats</string>
-    <string name="buttons_map_a_gesture_to_navigate_to_saved_place_and_a_p">Assigna un gest a &quot;Navega al lloc desat&quot; i prem pas a pas allà, amb mans lliures.</string>
+    <string name="buttons_map_a_gesture_to_navigate_to_saved_place_and_a_p">Assigna un gest a «Navega al lloc desat» i prem pas a pas allà, amb mans lliures.</string>
     <string name="buttons_allow_navigate_from_handlebars">Permet navegar des del manillar</string>
-    <string name="buttons_starting_navigation_from_a_handlebar_button_whil">Iniciar la navegació des d\'un botó del manillar mentre l\'aplicació és a la butxaca necessita el permís &quot;Mostra sobre altres aplicacions&quot;. Sense ell, fes servir el quadre &quot;Navega a...&quot; de l\'aplicació.</string>
-    <string name="buttons_enable_display_over_other_apps">Activa &quot;Mostra sobre altres aplicacions&quot;</string>
+    <string name="buttons_starting_navigation_from_a_handlebar_button_whil">Iniciar la navegació des d\'un botó del manillar mentre l\'aplicació és a la butxaca necessita el permís «Mostra sobre altres aplicacions». Sense ell, fes servir el quadre «Navega a...» de l\'aplicació.</string>
+    <string name="buttons_enable_display_over_other_apps">Activa «Mostra sobre altres aplicacions»</string>
     <string name="controls_controls">Controls</string>
     <string name="controls_drive_android_auto_without_touching_the_dash_typ">Controla Android Auto sense tocar el quadre: escriu un destí, fes servir el teclat en pantalla o assigna els botons del manillar de la moto.</string>
     <string name="controls_navigate_to">Navega a…</string>
@@ -297,7 +297,7 @@
     <string name="setup_grant_permissions">Concedeix permisos</string>
     <string name="setup_app_settings">Configuració de l\'aplicació</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Mode unitat principal a Android Auto</string>
-    <string name="setup_in_android_auto_settings_tap_version_10_times_to">A la configuració d\'Android Auto, toca &quot;Version&quot; unes 10 vegades per desbloquejar la configuració de desenvolupador, després activa &quot;Afegeix cotxes nous a Android Auto&quot; / &quot;Fonts desconegudes&quot;. (No es pot comprovar automàticament).</string>
+    <string name="setup_in_android_auto_settings_tap_version_10_times_to">A la configuració d\'Android Auto, toca «Version» unes 10 vegades per desbloquejar la configuració de desenvolupador, després activa «Afegeix cotxes nous a Android Auto» / «Fonts desconegudes». (No es pot comprovar automàticament).</string>
     <string name="setup_aa_17_4_start_head_unit_server">A Android Auto 17.4 o versions posteriors, obre també el menú de configuració del desenvolupador ⋮ i toca «Start head unit server» abans de connectar-te. És possible que ho hagis de tornar a fer després de reiniciar el dispositiu o d\'actualitzar Android Auto. No desinstal·lis les actualitzacions d\'Android Auto.</string>
     <string name="setup_android_auto_settings">Configuració d\'Android Auto</string>
     <string name="setup_screen_display">Pantalla i visualització</string>
@@ -336,7 +336,7 @@
     <string name="setup_force_touchscreen">Força la pantalla tàctil</string>
     <string name="setup_forcetouch_on_desc">Activat — Interfície tàctil d\'Android Auto (toca el quadre)</string>
     <string name="setup_off_use_the_bike_profile_1000_mt_x_stays_focus_k">Desactivat: utilitza el perfil de moto (1000 MT‑X roman enfocament/perilla)</string>
-    <string name="setup_turn_on_for_a_touch_panel_on_a_focus_knob_profil">Activa-ho per a un panell tàctil en un perfil d\'enfocament/perilla (p. ex., 1000 MT‑X): Android Auto anuncia una pantalla tàctil perquè puguis tocar el quadre. Desactiva &quot;Desactiva pantalla tàctil&quot;. Desbloqueja el bloqueig tàctil de la moto si cal. S\'aplica a la següent connexió: atura primer la projecció si ja projectes.</string>
+    <string name="setup_turn_on_for_a_touch_panel_on_a_focus_knob_profil">Activa-ho per a un panell tàctil en un perfil d\'enfocament/perilla (p. ex., 1000 MT‑X): Android Auto anuncia una pantalla tàctil perquè puguis tocar el quadre. Desactiva «Desactiva pantalla tàctil». Desbloqueja el bloqueig tàctil de la moto si cal. S\'aplica a la següent connexió: atura primer la projecció si ja projectes.</string>
     <string name="setup_battery_power">Bateria i energia</string>
     <string name="setup_balanced_24_fps_recommended">Equilibrat: 24 fps (recomanat)</string>
     <string name="setup_smooth">Suau</string>
@@ -405,12 +405,12 @@
     <string name="setup_log_trips_automatically">Registrar viatges automàticament</string>
     <string name="setup_record_each_ride_s_route_and_stats_from_gps_whil">Registra la ruta i les estadístiques de cada viatge des del GPS mentre projectes. Mira-les a Viatge ▸ Viatges desats.</string>
     <string name="setup_seamless_auto_resume">Represa automàtica sense talls</string>
-    <string name="setup_let_the_app_re_project_on_its_own_when_the_bike_">Deixa que l\'aplicació es torni a projectar sola quan la moto torni, fins i tot amb la pantalla apagada o el telèfon a la butxaca. Necessita el permís &quot;Mostra sobre altres aplicacions&quot;; en cas contrari, rebràs una notificació de tocar per reprendre.</string>
+    <string name="setup_let_the_app_re_project_on_its_own_when_the_bike_">Deixa que l\'aplicació es torni a projectar sola quan la moto torni, fins i tot amb la pantalla apagada o el telèfon a la butxaca. Necessita el permís «Mostra sobre altres aplicacions»; en cas contrari, rebràs una notificació de tocar per reprendre.</string>
     <string name="setup_enable_seamless_resume">Activar la represa sense talls</string>
     <string name="setup_seamless_resume_enabled">\u2713 Represa sense talls activada</string>
-    <string name="setup_overlay_for_seamless_resume">Activa "Mostra sobre altres aplicacions" per a una represa sense talls</string>
+    <string name="setup_overlay_for_seamless_resume">Activa «Mostra sobre altres aplicacions» per a una represa sense talls</string>
     <string name="setup_overlay_permission_failed">No s\'ha pogut obrir la pantalla de permisos superposada</string>
-    <string name="setup_some_permissions_still_off">Alguns permisos encara estan desactivats; utilitza la "Configuració de l\'aplicació" per activar-los.</string>
+    <string name="setup_some_permissions_still_off">Alguns permisos encara estan desactivats; utilitza la «Configuració de l\'aplicació» per activar-los.</string>
     <string name="setup_play_store_failed">No s\'ha pogut obrir la Play Store</string>
     <string name="setup_android_auto_settings_failed">No s\'ha pogut obrir la configuració d\'Android Auto</string>
     <string name="pref_profile_auto">Detecció des de la moto (recomanat)</string>

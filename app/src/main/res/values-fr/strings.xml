@@ -372,8 +372,8 @@
     <string name="main_share_report_failed">Impossible de partager le rapport : %1$s</string>
     <string name="main_vpn_hint">Ouvrir Paramètres ▸ Réseau ▸ VPN</string>
     <string name="main_type_place">Saisir un lieu à rechercher sur la carte</string>
-    <string name="main_searching_dash">Recherche de \\&quot;%1$s\\&quot; sur le tableau de bord</string>
-    <string name="main_sent_aa">Envoyé \\&quot;%1$s\\&quot; vers Android Auto</string>
+    <string name="main_searching_dash">Recherche de « %1$s » sur le tableau de bord</string>
+    <string name="main_sent_aa">« %1$s » envoyé vers Android Auto</string>
     <string name="main_checking_update">Vérification de la mise à jour…</string>
     <string name="main_up_to_date">Tu as la dernière version (ou tu es hors ligne)</string>
     <string name="main_crash_title">Récupéré après un crash</string>

@@ -208,7 +208,7 @@
     <string name="setup_grant_permissions">İzinleri ver</string>
     <string name="setup_app_settings">Uygulama ayarları</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Android Auto\'da Ana Ünite Modu</string>
-    <string name="setup_in_android_auto_settings_tap_version_10_times_to">Android Auto ayarlarında Geliştirici seçeneklerini açmak için &quot;Sürüm&quot;e ~10 kez dokun, ardından &quot;Android Auto\'ya yeni arabalar ekle&quot; / &quot;Bilinmeyen kaynaklar&quot;ı AÇ. (Otomatik kontrol edilemez.)</string>
+    <string name="setup_in_android_auto_settings_tap_version_10_times_to">Android Auto ayarlarında Geliştirici seçeneklerini açmak için “Sürüm”e ~10 kez dokun, ardından “Android Auto\'ya yeni arabalar ekle” / “Bilinmeyen kaynaklar”ı AÇ. (Otomatik kontrol edilemez.)</string>
     <string name="setup_android_auto_settings">Android Auto ayarları</string>
     <string name="setup_screen_display">Ekran &amp; görüntü</string>
     <string name="setup_video_quality">Video kalitesi</string>

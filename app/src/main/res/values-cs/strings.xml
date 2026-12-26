@@ -234,7 +234,7 @@
     <string name="setup_turn_on_if_handlebar_buttons_do_nothing_android_">Zapněte, pokud tlačítka na řídítkách nereagují. Android Auto se tím přepne do režimu ovládání tlačítky/ovladačem (hlásí absenci dotykového displeje), takže fungují šipky ▲/▼ a Enter. Změna se projeví při dalším připojení – pokud již zrcadlíte, nejprve připojení ukončete.</string>
     <string name="setup_force_touchscreen">Vynutit dotykovou obrazovku</string>
     <string name="setup_off_use_the_bike_profile_1000_mt_x_stays_focus_k">Vypnuto – použijte profil motorky (1000 MT-X zůstává ovladač/tlačítka)</string>
-    <string name="setup_turn_on_for_a_touch_panel_on_a_focus_knob_profil">Zapnout pro dotykový panel na profilu ostření/knoflíku (např. 1000 MT-X): Android Auto propaguje dotykovou obrazovku, takže můžete klepnout na pomlčku. Vypne Zakázat dotykovou obrazovku. V případě potřeby odemkněte vlastní dotykový zámek motocyklu. Aplikováno při dalším připojení.</string>
+    <string name="setup_turn_on_for_a_touch_panel_on_a_focus_knob_profil">Zapnout pro dotykový panel na profilu ostření/knoflíku (např. 1000 MT-X): Android Auto propaguje dotykovou obrazovku, takže můžete klepnout na displej motorky. Vypne Zakázat dotykovou obrazovku. V případě potřeby odemkněte vlastní dotykový zámek motocyklu. Aplikováno při dalším připojení.</string>
     <string name="setup_battery_power">Baterie a napájení</string>
     <string name="setup_balanced_24_fps_recommended">Vyvážený — 24 snímků za sekundu (doporučeno)</string>
     <string name="setup_smooth">Hladký</string>
@@ -355,7 +355,7 @@
     <string name="conn_detail_auto_connect_failed">Automatické připojení se nezdařilo – viz Protokoly</string>
     <string name="main_hide_logs">Skrýt protokoly</string>
     <string name="main_connect_to">Připojte se k %1$s</string>
-    <string name="main_no_bike_paired">Ještě není spárován žádný motocykl – klepnutím na Připojit naskenujte QR kód na pomlčce</string>
+    <string name="main_no_bike_paired">Ještě není spárován žádný motocykl – klepnutím na Připojit naskenujte QR kód na displeji motorky</string>
     <string name="main_paired">Spárováno: %1$s – klepnutím na Připojit se znovu připojte</string>
     <string name="main_invalid_qr">Neplatný QR kód</string>
     <string name="qr_hint_keyless">Toto je QR kód pro spárování klíče (PKE), ne pro screen mirroring — přepni desku na obrazovku zrcadlení (obrazovka 3 u 125X) a naskenuj ten QR kód</string>
@@ -372,8 +372,8 @@
     <string name="main_share_report_failed">Hlášení se nepodařilo sdílet: %1$s</string>
     <string name="main_vpn_hint">Otevřete Nastavení ▸ Síť ▸ VPN</string>
     <string name="main_type_place">Zadejte na mapě místo, které chcete hledat</string>
-    <string name="main_searching_dash">Hledání \\&quot;%1$s\\&quot; na pomlčce</string>
-    <string name="main_sent_aa">Odesláno \\&quot;%1$s\\&quot; do Android Auto</string>
+    <string name="main_searching_dash">Hledání „%1$s“ na displeji motorky</string>
+    <string name="main_sent_aa">Odesláno „%1$s“ do Android Auto</string>
     <string name="main_checking_update">Kontrola aktualizace…</string>
     <string name="main_up_to_date">Aplikace je aktuální (nebo offline)</string>
     <string name="main_crash_title">Obnoveno po pádu</string>

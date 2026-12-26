@@ -297,7 +297,7 @@
     <string name="setup_grant_permissions">Concedi i permessi</string>
     <string name="setup_app_settings">Impostazioni dell\'app</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Modalità unità principale in Android Auto</string>
-    <string name="setup_in_android_auto_settings_tap_version_10_times_to">Nelle impostazioni di Android Auto, tocca &quot;Versione&quot; ~10 volte per sbloccare le Impostazioni sviluppatore, poi ATTIVA &quot;Aggiungi nuove auto ad Android Auto&quot; / &quot;Origini sconosciute&quot;. (Non si può verificare automaticamente.)</string>
+    <string name="setup_in_android_auto_settings_tap_version_10_times_to">Nelle impostazioni di Android Auto, tocca «Versione» ~10 volte per sbloccare le Impostazioni sviluppatore, poi ATTIVA «Aggiungi nuove auto ad Android Auto» / «Origini sconosciute». (Non si può verificare automaticamente.)</string>
     <string name="setup_aa_17_4_start_head_unit_server">Con Android Auto 17.4+, apri anche il menu ⋮ delle Impostazioni sviluppatore e tocca Avvia server unità principale prima di Collega. Potrebbe servire di nuovo dopo un riavvio o un aggiornamento di Android Auto. Non disinstallare gli aggiornamenti di Android Auto.</string>
     <string name="setup_android_auto_settings">Impostazioni di Android Auto</string>
     <string name="setup_screen_display">Schermo e visualizzazione</string>

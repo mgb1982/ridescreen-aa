@@ -297,7 +297,7 @@
     <string name="setup_grant_permissions">Beri kebenaran</string>
     <string name="setup_app_settings">Tetapan apl</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Mod unit kepala dalam Android Auto</string>
-    <string name="setup_in_android_auto_settings_tap_version_10_times_to">Dalam tetapan Android Auto, ketik &quot;Versi&quot; ~10 kali untuk membuka tetapan Pembangun, kemudian HIDUPKAN &quot;Tambah kereta baharu ke Android Auto&quot; / &quot;Sumber tidak diketahui&quot;. (Tidak dapat disemak secara automatik.)</string>
+    <string name="setup_in_android_auto_settings_tap_version_10_times_to">Dalam tetapan Android Auto, ketik “Versi” ~10 kali untuk membuka tetapan Pembangun, kemudian HIDUPKAN “Tambah kereta baharu ke Android Auto” / “Sumber tidak diketahui”. (Tidak dapat disemak secara automatik.)</string>
     <string name="setup_aa_17_4_start_head_unit_server">Pada Android Auto 17.4+, buka juga menu ⋮ tetapan Pembangun dan ketik Mulakan pelayan unit kepala sebelum anda Sambung. Mungkin anda perlu berbuat demikian lagi selepas mula semula atau kemas kini Android Auto. Jangan nyahpasang kemas kini Android Auto.</string>
     <string name="setup_android_auto_settings">Tetapan Android Auto</string>
     <string name="setup_screen_display">Skrin &amp; papan pemuka</string>
