@@ -329,6 +329,7 @@ class SetupActivity : AppCompatActivity() {
         wireResets()
         wireWatch()
         applySection()
+        if (!hasSeen(this)) EditionNotice.maybeShow(this)   // the first thing a new install opens
     }
 
     /**

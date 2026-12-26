@@ -2,4 +2,8 @@
 <resources>
     <string name="report_send_to">Wyślij zgłoszenie na %1$s</string>
     <string name="setup_map_edition">Ta wersja pokazuje na motocyklu mapę RideScreen. Nie wymaga ona Android Auto ani usług Google.</string>
+    <string name="edition_has_aa_title">To jest wersja dla Chin</string>
+    <string name="edition_has_aa_body">Nie zawiera Android Auto, a ten telefon je ma. Lepsza będzie dla ciebie zwykła wersja RideScreen: zainstaluje się na tej i zachowa twoje ustawienia.</string>
+    <string name="edition_has_aa_get">Pobierz zwykłą wersję</string>
+    <string name="edition_has_aa_keep">Zostań przy tej</string>
 </resources>

@@ -2,4 +2,8 @@
 <resources>
     <string name="report_send_to">Envia l’informe a %1$s</string>
     <string name="setup_map_edition">Aquesta versió mostra a la moto el mapa de RideScreen. No necessita Android Auto ni els serveis de Google.</string>
+    <string name="edition_has_aa_title">Aquesta és la versió per a la Xina</string>
+    <string name="edition_has_aa_body">No porta Android Auto, i aquest mòbil sí que en té. Et convé la versió normal de RideScreen: s’instal·la a sobre i conserva els teus ajustos.</string>
+    <string name="edition_has_aa_get">Descarrega la normal</string>
+    <string name="edition_has_aa_keep">Continua amb aquesta</string>
 </resources>

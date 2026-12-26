@@ -2,4 +2,8 @@
 <resources>
     <string name="report_send_to">Envia o relatório para %1$s</string>
     <string name="setup_map_edition">Esta versão mostra na mota o mapa RideScreen. Não precisa do Android Auto nem dos serviços Google.</string>
+    <string name="edition_has_aa_title">Esta é a versão para a China</string>
+    <string name="edition_has_aa_body">Não inclui o Android Auto, e este telemóvel tem-no. A versão normal do RideScreen é melhor para ti: instala-se por cima e mantém as tuas definições.</string>
+    <string name="edition_has_aa_get">Transferir a normal</string>
+    <string name="edition_has_aa_keep">Continuar com esta</string>
 </resources>

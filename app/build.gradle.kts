@@ -18,7 +18,8 @@ android {
     // Tag of the pre-release this build is published as ("" for other builds), set by CI (-PbuildTag).
     val buildTag = ((project.findProperty("buildTag") as String?) ?: "").filter { it.isLetterOrDigit() || it in "._-" }
     // The edition for phones without Google's services (China first), see Edition.kt: any pre-release named china*,
-    // or -PnoGoogle=true. Same package and same key as the normal app, so each installs over the other.
+    // or -PnoGoogle=true. Same package and same key as the normal app, so each installs over the other: its versionCode must
+    // not go above the published normal app's, or whoever took this one by mistake could not go back (EditionNotice).
     val noGoogle = buildTag.startsWith("test-china") || (project.findProperty("noGoogle") as String?) == "true"
 
     defaultConfig {

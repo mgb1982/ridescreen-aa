@@ -1040,7 +1040,10 @@ class MainActivity : AppCompatActivity() {
             if (!SetupActivity.hasSeen(this)) SetupActivity.start(this)
             else {
                 maybeAutoConnect()
-                if (!maybeAskNearbyUpfront() && !maybeAskXiaomiAutostart() && !WhatsNew.maybeShow(this)) TelemetryNotice.maybeShow(this)
+                editionNoticeShown = EditionNotice.maybeShow(this)
+                if (!editionNoticeShown && !maybeAskNearbyUpfront() && !maybeAskXiaomiAutostart() && !WhatsNew.maybeShow(this)) {
+                    TelemetryNotice.maybeShow(this)
+                }
             }
             maybeResumeFromParked(intent)
             maybeStartFromBtTrigger(intent)
@@ -1082,6 +1085,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /** It goes alone: nothing else is asked until the next launch. */
+    private var editionNoticeShown = false
+
     override fun onResume() {
         super.onResume()
         Support.onResume(this)
@@ -1097,7 +1103,7 @@ class MainActivity : AppCompatActivity() {
         // Mirror ended while we were away (Stop, bike gone for 20 min, a crash): never leave the phone stuck in landscape.
         if (ProjectionHolder.projection == null) MirrorOrientationLock.clear(this)
         try { AndroidAutoService.regainForegroundTypes(this) } catch (_: Exception) {}
-        try { BackgroundLocationAsk.maybeAsk(this) } catch (_: Exception) {}
+        if (!editionNoticeShown) try { BackgroundLocationAsk.maybeAsk(this) } catch (_: Exception) {}
         renderQuickDestinations()
         renderDashCard(redrawPreview = true)
         renderGroupCard()

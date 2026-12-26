@@ -2,4 +2,8 @@
 <resources>
     <string name="report_send_to">Envoie le rapport à %1$s</string>
     <string name="setup_map_edition">Cette version affiche la carte RideScreen sur la moto. Elle n’a besoin ni d’Android Auto ni des services Google.</string>
+    <string name="edition_has_aa_title">Ceci est la version pour la Chine</string>
+    <string name="edition_has_aa_body">Elle n’inclut pas Android Auto, alors que ce téléphone l’a. La version normale de RideScreen te convient mieux : elle s’installe par-dessus et garde tes réglages.</string>
+    <string name="edition_has_aa_get">Télécharger la normale</string>
+    <string name="edition_has_aa_keep">Garder celle-ci</string>
 </resources>

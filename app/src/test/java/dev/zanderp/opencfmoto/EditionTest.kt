@@ -45,6 +45,13 @@ class EditionTest {
         assertTrue(SettingsBlock.entries.all { Edition.has(it, noGoogle = false) })
     }
 
+    @Test fun whoCouldUseTheNormalAppIsToldUntilTheyKeepThisOne() {
+        assertTrue(EditionNotice.due(noGoogle = true, canRunAndroidAuto = true, keepsIt = false))
+        assertFalse(EditionNotice.due(noGoogle = true, canRunAndroidAuto = true, keepsIt = true))
+        assertFalse("the phones it is made for", EditionNotice.due(noGoogle = true, canRunAndroidAuto = false, keepsIt = false))
+        assertFalse("never in the normal app", EditionNotice.due(noGoogle = false, canRunAndroidAuto = true, keepsIt = false))
+    }
+
     @Test fun aDestinationGoesToOurMapOnlyWhenNoOtherAppCanTakeIt() {
         assertTrue(OwnMapNav.needed(onlyTheMap = true, navAppInstalled = false))
         assertFalse(OwnMapNav.needed(onlyTheMap = true, navAppInstalled = true))

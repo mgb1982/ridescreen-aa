@@ -25,6 +25,9 @@ object SetupHelper {
     /** Switched off counts as missing: phones sold in China often carry Google's services turned off. */
     fun isPlayServicesPresent(ctx: Context): Boolean = packageInstalled(ctx, PLAY_SERVICES_PACKAGE, on = true)
 
+    /** Android Auto and what it needs, both there and switched on: this phone could use the normal app. */
+    fun canRunAndroidAuto(ctx: Context): Boolean = packageInstalled(ctx, GEARHEAD_PACKAGE, on = true) && isPlayServicesPresent(ctx)
+
     fun hasPlayStore(ctx: Context): Boolean = packageInstalled(ctx, PLAY_STORE_PACKAGE, on = true)
 
     /**

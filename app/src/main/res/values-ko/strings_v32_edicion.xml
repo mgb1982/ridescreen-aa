@@ -2,4 +2,8 @@
 <resources>
     <string name="report_send_to">%1$s 주소로 보고서를 보내세요</string>
     <string name="setup_map_edition">이 버전은 오토바이에 RideScreen 지도를 표시합니다. Android Auto도 Google 서비스도 필요하지 않습니다.</string>
+    <string name="edition_has_aa_title">중국용 버전입니다</string>
+    <string name="edition_has_aa_body">이 버전에는 Android Auto가 없지만 이 휴대폰에는 있습니다. 일반 RideScreen 버전이 더 적합합니다. 이 버전 위에 설치되며 설정은 그대로 유지됩니다.</string>
+    <string name="edition_has_aa_get">일반 버전 다운로드</string>
+    <string name="edition_has_aa_keep">이 버전 계속 사용</string>
 </resources>

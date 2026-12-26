@@ -2,4 +2,8 @@
 <resources>
     <string name="report_send_to">Raporu %1$s adresine gönder</string>
     <string name="setup_map_edition">Bu sürüm motosiklette RideScreen haritasını gösterir. Ne Android Auto’ya ne de Google hizmetlerine ihtiyaç duyar.</string>
+    <string name="edition_has_aa_title">Bu, Çin için olan sürüm</string>
+    <string name="edition_has_aa_body">Bu sürümde Android Auto yok, ama bu telefonda var. Sana RideScreen’in normal sürümü daha uygun: bunun üzerine yüklenir ve ayarların korunur.</string>
+    <string name="edition_has_aa_get">Normal sürümü indir</string>
+    <string name="edition_has_aa_keep">Bununla devam et</string>
 </resources>
