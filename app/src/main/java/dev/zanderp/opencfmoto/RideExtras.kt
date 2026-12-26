@@ -54,6 +54,18 @@ object RideExtras {
 
     internal fun lastLocation(ctx: Context, maxAgeMs: Long): Location? {
         val now = System.currentTimeMillis()
+        // Newest first (where the phone is *now*), then the most accurate among fixes ~equally recent.
+        return lastFixes(ctx).filter { now - it.time <= maxAgeMs }
+            .sortedWith(compareByDescending<Location> { it.time / 15_000 }.thenBy { if (it.hasAccuracy()) it.accuracy else 999f })
+            .firstOrNull()
+    }
+
+    /** The newest fix that carries a speed, whoever asked for it. */
+    internal fun lastSpeedFix(ctx: Context): Location? =
+        lastFixes(ctx).filter { it.hasSpeed() }.maxByOrNull { it.elapsedRealtimeNanos }
+
+    /** The last fix of each source; nothing is asked of the GPS for it. */
+    private fun lastFixes(ctx: Context): List<Location> {
         val candidates = ArrayList<Location>()
         TripRecorder.lastSeen?.let { candidates += it }
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) ==
@@ -66,10 +78,7 @@ object RideExtras {
                 }
             }
         }
-        // Newest first (where the phone is *now*), then the most accurate among fixes ~equally recent.
-        return candidates.filter { now - it.time <= maxAgeMs }
-            .sortedWith(compareByDescending<Location> { it.time / 15_000 }.thenBy { if (it.hasAccuracy()) it.accuracy else 999f })
-            .firstOrNull()
+        return candidates
     }
 }
 
