@@ -1,6 +1,6 @@
 # OpenCfMoto — Privacy & Permissions
 
-_Last updated: 2026-12-25 (website: clicks on the download buttons)_
+_Last updated: 2026-12-26 (how far the connection got; designs installed from the gallery)_
 
 > **RideScreen AA** is a fork of OpenCfMoto maintained by Manel (GitHub: mgb1982). Everything
 > below applies to it; the only difference is **who receives the anonymous reports** — since
@@ -114,8 +114,11 @@ When **Anonymous usage & crash reports** is on (Setup → Privacy):
 | App version / Android API level / UI locale | Bike SSID, Wi‑Fi password, QR secrets |
 | Phone model (e.g. “samsung SM-S918B”) and installed RAM, rounded | Serial numbers, IMEI, advertising ID |
 | Occasional “still installed” heartbeat | GPS trip routes or destinations |
-| The bike's dash **model number** from its pairing code (a number shared by many bikes), the dash's **screen size** (Android only) and whether the picture **reached the dash** (worked / did not / not tried) | The bike's Wi‑Fi name, MAC address, serial numbers, name or any other identifier of the bike |
+| The bike's dash **model number** from its pairing code (a number shared by many bikes), the dash's **screen size** (Android only) and whether the picture **reached the dash** (worked / did not / not tried) and, if not, how far the connection got: no pairing code saved, code saved, attempt, Android Auto ready, bike Wi‑Fi or dash answered *(only after the notice that says so)* | The bike's Wi‑Fi name, MAC address, serial numbers, name or any other identifier of the bike |
 | Redacted crash stack / short error text | Dash video, camera frames, contacts |
+
+When a design is installed from the gallery inside the app, the app also reports which design it was *(only after the
+notice that says so)*. It is sent without the random UUID, and only a daily total per design and platform is kept.
 
 If the phone has no internet (or is only on the bike SoftAP), events stay in a
 small local queue and upload later over cellular/home Wi‑Fi. Turning the toggle
