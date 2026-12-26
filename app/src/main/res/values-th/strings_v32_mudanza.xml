@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">ย้ายทุกอย่างจาก RideScreen อีกตัวมาที่นี่</string>
+    <string name="move_body">โทรศัพท์เครื่องนี้มี \"%1$s\" ซึ่งเป็นเวอร์ชันนอก Google Play อยู่ด้วย คุณย้ายมอเตอร์ไซค์พร้อมรหัสผ่าน ทริป เส้นทาง ดีไซน์ ผู้ติดต่อ และการตั้งค่ามาไว้ที่นี่ได้ โดยไม่ต้องตั้งค่าอะไรใหม่\n\nไม่มีข้อมูลใดออกจากโทรศัพท์ และจะไม่ลบอะไรในอีกแอป</string>
+    <string name="move_replaces">ข้อมูลที่คุณมีอยู่แล้วในเวอร์ชันนี้จะถูกแทนที่ด้วยข้อมูลจากอีกแอป</string>
+    <string name="move_start">ย้ายทั้งหมดมา</string>
+    <string name="move_not_now">ไว้ทีหลัง</string>
+    <string name="move_working">กำลังย้ายข้อมูลของคุณ อย่าปิดแอป เมื่อเสร็จแล้วแอปจะเปิดขึ้นใหม่เอง</string>
+    <string name="move_failed">ย้ายข้อมูลมาได้ไม่ครบ ที่นี่ยังไม่มีอะไรเปลี่ยนแปลง คุณลองใหม่ได้</string>
+    <string name="move_no_room">พื้นที่ว่างในโทรศัพท์ไม่พอ เพิ่มพื้นที่ว่างอีก %1$s แล้วลองใหม่</string>
+    <string name="move_done_title">ทุกอย่างมาอยู่ที่นี่แล้ว</string>
+    <string name="move_done_permissions">Android ไม่ให้ส่งต่อสิทธิ์จากแอปหนึ่งไปอีกแอป ให้สิทธิ์ที่นี่อีกครั้งเพื่อให้ทุกอย่างทำงานเหมือนเดิม</string>
+    <string name="move_permissions">ให้สิทธิ์</string>
+    <string name="move_background">ตำแหน่งขณะปิดแอป</string>
+    <string name="move_overlay">แสดงทับแอปอื่น</string>
+    <string name="move_done_uninstall">ถอนการติดตั้ง \"%1$s\" ซึ่งเป็นเวอร์ชันนอก Google Play เพราะถ้ามีทั้งสองแอปพร้อมกัน การเชื่อมต่อกับมอเตอร์ไซค์อาจมีปัญหา</string>
+    <string name="move_uninstall">ถอนแอปอีกตัว</string>
+    <string name="move_done_sms">โปรดทราบ: ในเวอร์ชัน Google Play การตรวจจับอุบัติเหตุจะส่งเสียงเตือน แต่จะไม่ส่ง SMS หรือโทรหาผู้ติดต่อของคุณ เพราะ Google ไม่อนุญาต</string>
+    <string name="move_done_rest">ถ้าใช้นาฬิกา ให้ติดตั้งเวอร์ชันจาก Google Play บนนาฬิกาด้วย ส่วนวิดเจ็ตบนหน้าจอหลักต้องเพิ่มใหม่</string>
+    <string name="move_finish">เสร็จสิ้น</string>
+    <string name="move_out_title">ย้ายทุกอย่างไป RideScreen จาก Google Play ไหม</string>
+    <string name="move_out_body">มอเตอร์ไซค์พร้อมรหัสผ่าน ทริป เส้นทาง ดีไซน์ ผู้ติดต่อ และการตั้งค่าของคุณจะถูกคัดลอกไป ที่นี่จะไม่ถูกลบอะไร และไม่มีข้อมูลใดออกจากโทรศัพท์</string>
+    <string name="move_out_yes">ย้ายทั้งหมด</string>
+    <string name="move_out_busy">RideScreen เชื่อมต่อกับมอเตอร์ไซค์อยู่ ยกเลิกการเชื่อมต่อแล้วลองใหม่</string>
+    <string name="move_out_refused">ไม่ได้ย้ายอะไรเลย เพราะแอปนั้นไม่ได้ติดตั้งจาก Google Play</string>
+</resources>

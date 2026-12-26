@@ -6,4 +6,26 @@
     <!-- v3.1: after the SMS the detector rings the first contact (speaker on). Optional: without it, no call. -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <queries>
+        <!-- The Google Play copy, to check who asks for the rider's data (see MoveOutActivity). -->
+        <package android:name="app.ridescreen" />
+    </queries>
+    <application>
+        <!-- Hands everything to the Google Play copy, with the rider's yes. The provider is reached only through its link. -->
+        <activity
+            android:name=".MoveOutActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@style/Theme.OpenCfMoto.Dialog">
+            <intent-filter>
+                <action android:name="dev.zanderp.opencfmoto.MOVE_TO_PLAY" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <provider
+            android:name=".MoveOutProvider"
+            android:authorities="${applicationId}.move"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
 </manifest>

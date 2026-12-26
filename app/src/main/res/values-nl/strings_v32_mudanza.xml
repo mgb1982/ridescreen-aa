@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Alles uit de andere RideScreen overhalen</string>
+    <string name="move_body">Op deze telefoon staat ook \"%1$s\", de versie van buiten Google Play. Je motoren en hun wachtwoorden, ritten, routes, ontwerpen, contacten en instellingen kunnen hierheen worden gehaald, zonder iets opnieuw in te stellen.\n\nEr gaat niets van de telefoon af en in de andere wordt niets verwijderd.</string>
+    <string name="move_replaces">Wat je al in deze versie hebt, wordt vervangen door wat in de andere staat.</string>
+    <string name="move_start">Alles overhalen</string>
+    <string name="move_not_now">Niet nu</string>
+    <string name="move_working">Je gegevens worden overgehaald. Sluit de app niet: als het klaar is, gaat hij vanzelf weer open.</string>
+    <string name="move_failed">Niet alles kon worden overgehaald. Hier is niets veranderd; je kunt het opnieuw proberen.</string>
+    <string name="move_no_room">Er is niet genoeg ruimte op de telefoon. Maak %1$s vrij en probeer het opnieuw.</string>
+    <string name="move_done_title">Alles staat nu hier</string>
+    <string name="move_done_permissions">Android laat toestemmingen niet van de ene app naar de andere overgaan. Geef ze hier opnieuw, zodat alles werkt zoals voorheen:</string>
+    <string name="move_permissions">Toestemming geven</string>
+    <string name="move_background">Locatie als de app gesloten is</string>
+    <string name="move_overlay">Weergeven boven andere apps</string>
+    <string name="move_done_uninstall">Verwijder \"%1$s\", de versie van buiten Google Play: met allebei tegelijk kan de verbinding met de motor mislukken.</string>
+    <string name="move_uninstall">Andere verwijderen</string>
+    <string name="move_done_sms">Let op: in de versie van Google Play laat de botsingdetectie het alarm afgaan, maar stuurt ze geen sms en belt ze je contacten niet. Google staat dat niet toe.</string>
+    <string name="move_done_rest">Gebruik je het horloge? Installeer daarop de versie van Google Play. De widgets op het startscherm moet je opnieuw plaatsen.</string>
+    <string name="move_finish">Klaar</string>
+    <string name="move_out_title">Alles overzetten naar de RideScreen van Google Play?</string>
+    <string name="move_out_body">Je motoren en hun wachtwoorden, ritten, routes, ontwerpen, contacten en instellingen worden gekopieerd. Hier wordt niets verwijderd en er gaat niets van de telefoon af.</string>
+    <string name="move_out_yes">Alles overzetten</string>
+    <string name="move_out_busy">RideScreen is verbonden met de motor. Verbreek de verbinding en probeer het opnieuw.</string>
+    <string name="move_out_refused">Er is niets overgezet: die app is niet via Google Play geïnstalleerd.</string>
+</resources>

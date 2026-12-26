@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Porta tutto dall’altra RideScreen</string>
+    <string name="move_body">Su questo telefono c’è anche \"%1$s\", la versione fuori da Google Play. Puoi portare qui le tue moto e le loro password, i viaggi, i percorsi, i design, i contatti e le impostazioni, senza dover configurare di nuovo nulla.\n\nNulla esce dal telefono e nell’altra non viene cancellato niente.</string>
+    <string name="move_replaces">Quello che hai già in questa versione viene sostituito da quello che c’è nell’altra.</string>
+    <string name="move_start">Porta tutto</string>
+    <string name="move_not_now">Non ora</string>
+    <string name="move_working">Sto portando i tuoi dati. Non chiudere l’app: alla fine si riapre da sola.</string>
+    <string name="move_failed">Non è stato possibile portare tutto. Qui non è cambiato nulla; puoi riprovare.</string>
+    <string name="move_no_room">Non c’è abbastanza spazio sul telefono. Libera %1$s e riprova.</string>
+    <string name="move_done_title">È tutto qui</string>
+    <string name="move_done_permissions">Android non permette di passare le autorizzazioni da un’app all’altra. Concedile di nuovo qui perché tutto funzioni come prima:</string>
+    <string name="move_permissions">Concedi autorizzazioni</string>
+    <string name="move_background">Posizione con l’app chiusa</string>
+    <string name="move_overlay">Mostra sopra altre app</string>
+    <string name="move_done_uninstall">Disinstalla \"%1$s\", la versione fuori da Google Play: con entrambe insieme, la connessione con la moto può non funzionare.</string>
+    <string name="move_uninstall">Disinstalla l’altra</string>
+    <string name="move_done_sms">Attenzione: nella versione di Google Play, il rilevamento delle cadute fa suonare l’allarme, ma non invia SMS né chiama i tuoi contatti. Google non lo consente.</string>
+    <string name="move_done_rest">Se usi l’orologio, installaci la versione di Google Play. I widget della schermata Home vanno aggiunti di nuovo.</string>
+    <string name="move_finish">Fine</string>
+    <string name="move_out_title">Passare tutto alla RideScreen di Google Play?</string>
+    <string name="move_out_body">Vengono copiati le tue moto e le loro password, i viaggi, i percorsi, i design, i contatti e le impostazioni. Qui non viene cancellato niente e nulla esce dal telefono.</string>
+    <string name="move_out_yes">Passa tutto</string>
+    <string name="move_out_busy">RideScreen è collegata alla moto. Scollegala e riprova.</string>
+    <string name="move_out_refused">Non è stato passato nulla: quell’app non è stata installata da Google Play.</string>
+</resources>

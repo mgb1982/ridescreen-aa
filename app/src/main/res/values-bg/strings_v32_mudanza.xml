@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Пренеси всичко от другия RideScreen</string>
+    <string name="move_body">На този телефон има и „%1$s“ — версията извън Google Play. Можеш да пренесеш тук моторите си и паролите им, пътуванията, маршрутите, дизайните, контактите и настройките, без да настройваш нищо наново.\n\nНищо не напуска телефона и в другата версия нищо не се изтрива.</string>
+    <string name="move_replaces">Това, което вече имаш в тази версия, се заменя с данните от другата.</string>
+    <string name="move_start">Пренеси всичко</string>
+    <string name="move_not_now">Не сега</string>
+    <string name="move_working">Пренасяме данните ти. Не затваряй приложението: когато приключи, ще се отвори само отново.</string>
+    <string name="move_failed">Не успяхме да пренесем всичко. Тук нищо не се е променило; можеш да опиташ пак.</string>
+    <string name="move_no_room">Няма достатъчно място в телефона. Освободи %1$s и опитай пак.</string>
+    <string name="move_done_title">Всичко вече е тук</string>
+    <string name="move_done_permissions">Android не позволява разрешенията да се прехвърлят от едно приложение в друго. Дай ги тук отново, за да работи всичко както преди:</string>
+    <string name="move_permissions">Дай разрешения</string>
+    <string name="move_background">Местоположение при затворено приложение</string>
+    <string name="move_overlay">Показване върху други приложения</string>
+    <string name="move_done_uninstall">Деинсталирай „%1$s“ — версията извън Google Play: когато са инсталирани и двете, връзката с мотора може да не се осъществи.</string>
+    <string name="move_uninstall">Деинсталирай другата</string>
+    <string name="move_done_sms">Внимание: във версията от Google Play откриването на катастрофа пуска алармата, но не изпраща SMS и не се обажда на контактите ти. Google не го позволява.</string>
+    <string name="move_done_rest">Ако ползваш часовник, инсталирай на него версията от Google Play. Уиджетите на началния екран трябва да се добавят отново.</string>
+    <string name="move_finish">Готово</string>
+    <string name="move_out_title">Да прехвърлим ли всичко в RideScreen от Google Play?</string>
+    <string name="move_out_body">Копират се моторите ти и паролите им, пътуванията, маршрутите, дизайните, контактите и настройките. Тук нищо не се изтрива и нищо не напуска телефона.</string>
+    <string name="move_out_yes">Прехвърли всичко</string>
+    <string name="move_out_busy">RideScreen е свързан с мотора. Прекъсни връзката и опитай пак.</string>
+    <string name="move_out_refused">Нищо не е прехвърлено: онова приложение не е инсталирано от Google Play.</string>
+</resources>

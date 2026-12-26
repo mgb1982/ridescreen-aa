@@ -1029,7 +1029,9 @@ class MainActivity : AppCompatActivity() {
 
         // First launch: walk the user through the one-time prerequisites.
         try {
-            if (!SetupActivity.hasSeen(this)) {
+            if (MoveInActivity.resume(this)) {
+                // Google Play build, everything just brought from the other copy: its permissions first, the bike later.
+            } else if (!SetupActivity.hasSeen(this)) {
                 if (!OtherCopy.maybeShow(this) { SetupActivity.start(this) }) SetupActivity.start(this)
             } else {
                 maybeAutoConnect()

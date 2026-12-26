@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">从另一个 RideScreen 迁入全部内容</string>
+    <string name="move_body">这部手机上还装有“%1$s”，也就是 Google Play 之外的版本。你的摩托车及其密码、行程、路线、设计、联系人和设置都可以迁到这里，无需重新配置任何东西。\n\n任何数据都不会离开手机，另一个应用里的内容也不会被删除。</string>
+    <string name="move_replaces">此版本中已有的内容将被另一个应用的内容替换。</string>
+    <string name="move_start">全部迁入</string>
+    <string name="move_not_now">暂不</string>
+    <string name="move_working">正在迁入你的数据。请勿关闭应用，完成后它会自动重新打开。</string>
+    <string name="move_failed">未能迁入全部内容。这里没有任何改动，你可以重试。</string>
+    <string name="move_no_room">手机存储空间不足。请腾出 %1$s 空间后重试。</string>
+    <string name="move_done_title">全部内容都已在这里</string>
+    <string name="move_done_permissions">Android 不允许将权限从一个应用转给另一个应用。请在这里重新授予，让一切像以前一样正常运行：</string>
+    <string name="move_permissions">授予权限</string>
+    <string name="move_background">应用关闭时获取位置</string>
+    <string name="move_overlay">显示在其他应用上层</string>
+    <string name="move_done_uninstall">请卸载“%1$s”，也就是 Google Play 之外的版本：两个同时装着，与摩托车的连接可能会失败。</string>
+    <string name="move_uninstall">卸载另一个</string>
+    <string name="move_done_sms">请注意：在 Google Play 版本中，摔车检测会响起警报，但不会发送 SMS，也不会给你的联系人打电话。这是 Google 不允许的。</string>
+    <string name="move_done_rest">如果你用手表，请在手表上安装 Google Play 版本。主屏幕小组件需要重新添加。</string>
+    <string name="move_finish">完成</string>
+    <string name="move_out_title">把全部内容迁到 Google Play 版 RideScreen？</string>
+    <string name="move_out_body">将复制你的摩托车及其密码、行程、路线、设计、联系人和设置。这里的内容不会被删除，任何数据也不会离开手机。</string>
+    <string name="move_out_yes">全部迁过去</string>
+    <string name="move_out_busy">RideScreen 正连接着摩托车。请断开连接后重试。</string>
+    <string name="move_out_refused">没有迁移任何内容：那个应用不是从 Google Play 安装的。</string>
+</resources>

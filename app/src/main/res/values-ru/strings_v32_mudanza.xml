@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Перенести всё из другого RideScreen</string>
+    <string name="move_body">На этом телефоне есть и «%1$s» — версия не из Google Play. Сюда можно перенести твои мотоциклы и пароли от них, поездки, маршруты, дизайны, контакты и настройки, и ничего не придётся настраивать заново.\n\nНичего не уходит с телефона, и в другой версии ничего не удаляется.</string>
+    <string name="move_replaces">Всё, что уже есть в этой версии, заменится тем, что есть в другой.</string>
+    <string name="move_start">Перенести всё</string>
+    <string name="move_not_now">Не сейчас</string>
+    <string name="move_working">Переносим твои данные. Не закрывай приложение: когда всё закончится, оно само откроется снова.</string>
+    <string name="move_failed">Не удалось перенести всё. Здесь ничего не изменилось, можно попробовать ещё раз.</string>
+    <string name="move_no_room">На телефоне не хватает места. Освободи %1$s и попробуй ещё раз.</string>
+    <string name="move_done_title">Всё уже здесь</string>
+    <string name="move_done_permissions">Android не позволяет передавать разрешения из одного приложения в другое. Выдай их здесь заново, чтобы всё работало как раньше:</string>
+    <string name="move_permissions">Выдать разрешения</string>
+    <string name="move_background">Геолокация при закрытом приложении</string>
+    <string name="move_overlay">Показ поверх других приложений</string>
+    <string name="move_done_uninstall">Удали «%1$s» — версию не из Google Play: когда установлены обе, подключение к мотоциклу может не работать.</string>
+    <string name="move_uninstall">Удалить другую</string>
+    <string name="move_done_sms">Внимание: в версии из Google Play при обнаружении аварии звучит сигнал тревоги, но SMS не отправляются и звонки твоим контактам не делаются. Google этого не разрешает.</string>
+    <string name="move_done_rest">Если пользуешься часами, установи на них версию из Google Play. Виджеты на главный экран нужно добавить заново.</string>
+    <string name="move_finish">Готово</string>
+    <string name="move_out_title">Перенести всё в RideScreen из Google Play?</string>
+    <string name="move_out_body">Копируются твои мотоциклы и пароли от них, поездки, маршруты, дизайны, контакты и настройки. Здесь ничего не удаляется, и ничего не уходит с телефона.</string>
+    <string name="move_out_yes">Перенести всё</string>
+    <string name="move_out_busy">RideScreen подключён к мотоциклу. Отключись от него и попробуй ещё раз.</string>
+    <string name="move_out_refused">Ничего не перенесено: то приложение установлено не из Google Play.</string>
+</resources>

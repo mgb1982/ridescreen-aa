@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Diğer RideScreen\'den her şeyi getir</string>
+    <string name="move_body">Bu telefonda ayrıca “%1$s” var; Google Play dışındaki sürüm. Motorların ve şifreleri, sürüşlerin, rotaların, tasarımların, kişilerin ve ayarların, hiçbir şeyi yeniden ayarlamadan buraya getirilebilir.\n\nTelefondan hiçbir şey çıkmaz ve diğerinde hiçbir şey silinmez.</string>
+    <string name="move_replaces">Bu sürümde halihazırda olanların yerini diğerindekiler alır.</string>
+    <string name="move_start">Her şeyi getir</string>
+    <string name="move_not_now">Şimdi değil</string>
+    <string name="move_working">Verilerin getiriliyor. Uygulamayı kapatma: işlem bitince kendiliğinden yeniden açılır.</string>
+    <string name="move_failed">Her şey getirilemedi. Burada hiçbir şey değişmedi; yeniden deneyebilirsin.</string>
+    <string name="move_no_room">Telefonda yeterli alan yok. %1$s yer aç ve yeniden dene.</string>
+    <string name="move_done_title">Her şey artık burada</string>
+    <string name="move_done_permissions">Android, izinlerin bir uygulamadan diğerine geçmesine izin vermiyor. Her şeyin eskisi gibi çalışması için izinleri burada yeniden ver:</string>
+    <string name="move_permissions">İzinleri ver</string>
+    <string name="move_background">Uygulama kapalıyken konum</string>
+    <string name="move_overlay">Diğer uygulamaların üzerinde göster</string>
+    <string name="move_done_uninstall">“%1$s” uygulamasını, yani Google Play dışındaki sürümü kaldır: ikisi birlikte yüklüyken motorla bağlantı kopabilir.</string>
+    <string name="move_uninstall">Diğerini kaldır</string>
+    <string name="move_done_sms">Dikkat: Google Play sürümünde kaza algılama alarmı çalar ama SMS göndermez ve kişilerini aramaz. Google buna izin vermiyor.</string>
+    <string name="move_done_rest">Saat kullanıyorsan, saate Google Play sürümünü kur. Ana ekrandaki widget\'ları yeniden eklemen gerekir.</string>
+    <string name="move_finish">Bitti</string>
+    <string name="move_out_title">Her şey Google Play\'deki RideScreen\'e aktarılsın mı?</string>
+    <string name="move_out_body">Motorların ve şifreleri, sürüşlerin, rotaların, tasarımların, kişilerin ve ayarların kopyalanır. Burada hiçbir şey silinmez ve telefondan hiçbir şey çıkmaz.</string>
+    <string name="move_out_yes">Her şeyi aktar</string>
+    <string name="move_out_busy">RideScreen motora bağlı. Bağlantıyı kes ve yeniden dene.</string>
+    <string name="move_out_refused">Hiçbir şey aktarılmadı: o uygulama Google Play\'den yüklenmemiş.</string>
+</resources>

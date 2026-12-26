@@ -76,6 +76,23 @@ class SetupActivity : AppCompatActivity() {
         }
     }
 
+    /** Google Play build with the other copy still installed: bring everything from it, without files in between. */
+    private fun addMoveButton() {
+        if (!MoveInActivity.possible(this)) return
+        val restore = findViewById<MaterialButton>(R.id.full_backup_restore)
+        val group = restore.parent as? android.widget.LinearLayout ?: return
+        val row = if (group.orientation == android.widget.LinearLayout.HORIZONTAL) group else restore
+        val into = row.parent as? android.widget.LinearLayout ?: return
+        into.addView(
+            MaterialButton(this).apply {
+                setText(R.string.move_title); isAllCaps = false
+                setOnClickListener { startActivity(Intent(this@SetupActivity, MoveInActivity::class.java)) }
+            },
+            into.indexOfChild(row) + 1,
+            android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT),
+        )
+    }
+
     private fun askRestore(uri: Uri, manifest: org.json.JSONObject) {
         val made = java.text.DateFormat.getDateTimeInstance().format(java.util.Date(manifest.optLong("exportedAt")))
         AlertDialog.Builder(this)
@@ -322,6 +339,7 @@ class SetupActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.full_backup_restore).setOnClickListener {
             fullBackupRestoreLauncher.launch(arrayOf("application/zip", "application/octet-stream", "*/*"))
         }
+        addMoveButton()
         resumeBtn.setOnClickListener { requestOverlayPermission() }
 
         findViewById<MaterialButton>(R.id.setup_done_btn).setOnClickListener { finish() }
