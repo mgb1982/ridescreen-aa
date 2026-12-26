@@ -159,9 +159,7 @@ object AnonymousTelemetry {
     /** The one extra ping after the first attempt to connect ([DashReport.extraDue]). */
     private fun maybeEnqueueAttempt(ctx: Context) {
         if (!DashReport.extraDue(ctx)) return
-        // A ping still waiting for a network already carries whatever is known when it leaves.
-        val q = readQueue(ctx)
-        if ((0 until q.length()).none { q.optJSONObject(it)?.optString("type") == "ping" }) enqueue(ctx, "ping", null)
+        enqueue(ctx, "ping", null)
         DashReport.extraQueued(ctx)
     }
 
@@ -193,7 +191,9 @@ object AnonymousTelemetry {
 
     @Synchronized
     private fun enqueue(ctx: Context, type: String, payload: String?) {
-        val arr = readQueue(ctx)
+        // One ping at most, the newest: it tells whatever is known when it leaves. One more on every start without internet
+        // filled the queue, and the failures were the ones pushed out of it (26 Dec 2026: batches of exactly 24).
+        val arr = if (type == "ping") TelemetryQueueRules.withoutPings(readQueue(ctx)) else readQueue(ctx)
         while (arr.length() >= MAX_QUEUE) arr.remove(0)
         val o = JSONObject()
         o.put("type", type)
@@ -217,7 +217,11 @@ object AnonymousTelemetry {
 
     private fun writeQueue(ctx: Context, arr: JSONArray) {
         try {
-            queueFile(ctx).writeText(arr.toString())
+            // Whole or not at all: it is rewritten after each answer, and a half-written one would lose the rest.
+            val f = queueFile(ctx)
+            val tmp = File(f.path + ".tmp")
+            tmp.writeText(arr.toString())
+            if (!tmp.renameTo(f)) { f.writeText(arr.toString()); tmp.delete() }
         } catch (_: Exception) {
         }
     }
@@ -233,33 +237,27 @@ object AnonymousTelemetry {
             if (arr.length() == 0) return
             // Prefer a validated uplink (cellular while on bike SoftAP). If none, still try the
             // default route (home Wi‑Fi); failures stay queued for the next launch / flush.
-            val kept = JSONArray()
             for (i in 0 until arr.length()) {
-                val item = arr.optJSONObject(i) ?: continue
+                if (!allowed(ctx)) return   // turned off halfway: nothing else leaves, and [onDisabled] empties the queue
+                val item = arr.optJSONObject(i)
                 // Too old: not worth sending any more.
-                if (TelemetryQueueRules.isExpired(item.optLong("ts", 0L), System.currentTimeMillis())) continue
-                val dash = DashReport.outcome(ctx)
-                val reached = DashReport.reached(ctx)
-                val fields = DashReport.fields(ctx, dash)
-                val step = DashReport.step(ctx, reached, fields?.dash)
-                val outcome = postOne(ctx, url, uuid, item, fields, step)
-                if (outcome == TelemetryQueueRules.Outcome.DROP) {
-                    // The server rejected this very item (413/400…): it can never succeed, and kept it would block the rest.
-                    continue
-                }
-                if (outcome == TelemetryQueueRules.Outcome.KEEP) {
-                    kept.put(item)
-                    for (j in i + 1 until arr.length()) {
-                        arr.optJSONObject(j)?.let { kept.put(it) }
+                if (item != null && !TelemetryQueueRules.isExpired(item.optLong("ts", 0L), System.currentTimeMillis())) {
+                    val dash = DashReport.outcome(ctx)
+                    val reached = DashReport.reached(ctx)
+                    val fields = DashReport.fields(ctx, dash)
+                    val step = DashReport.step(ctx, reached, fields?.dash)
+                    val outcome = postOne(ctx, url, uuid, item, fields, step)
+                    if (outcome == TelemetryQueueRules.Outcome.KEEP) break   // this one and the rest wait for a better moment
+                    // DROP: the server rejected this very item (413/400…). It can never succeed, and kept it would block the rest.
+                    if (outcome == TelemetryQueueRules.Outcome.SENT && item.optString("type") == "ping") {
+                        DashReport.delivered(ctx, dash, reached, step)
+                        prefs(ctx).edit().putLong(KEY_LAST_PING_MS, System.currentTimeMillis())
+                            .putString(KEY_PING_ENDPOINT, url).apply()
                     }
-                    break
-                } else if (item.optString("type") == "ping") {
-                    DashReport.delivered(ctx, dash, reached, step)
-                    prefs(ctx).edit().putLong(KEY_LAST_PING_MS, System.currentTimeMillis())
-                        .putString(KEY_PING_ENDPOINT, url).apply()
                 }
+                // Out of the queue as soon as it is answered: Android may end the app halfway, and all of it would go again.
+                writeQueue(ctx, TelemetryQueueRules.from(arr, i + 1))
             }
-            writeQueue(ctx, kept)
         } finally {
             flushRunning.set(false)
         }
