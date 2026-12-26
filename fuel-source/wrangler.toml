@@ -1,0 +1,11 @@
+name = "ridescreen-fuel"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+# Deployed by .github/workflows/fuel-source.yml. Its address goes in the FUEL_SOURCE_URL repository variable.
+workers_dev = true
+preview_urls = false
+
+# In Madrid: the Ministry answers only inside the European Union, and by default a Worker runs next to whoever calls it
+# (GitHub's runners, in the United States).
+[placement]
+region = "gcp:europe-southwest1"

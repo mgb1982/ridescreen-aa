@@ -1,0 +1,66 @@
+name: Deploy fuel source Worker
+# Deploys fuel-source/ (the Cloudflare Worker "ridescreen-fuel"), which asks the Ministry for the fuel prices from Madrid on
+# behalf of scripts/fuel_tiles.py. Uses the same two repo secrets as telemetry.yml: CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID. The address it prints is the FUEL_SOURCE_URL repo variable that pages.yml reads.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, fix/fuel-source]
+    paths: ['fuel-source/**', '.github/workflows/fuel-source.yml']
+
+concurrency: fuel-source-deploy
+
+# id-token: the last step asks the Worker for the prices the way pages.yml does.
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fuel-source
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install wrangler
+        run: npm install --no-audit --no-fund
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -o pipefail
+          npx wrangler deploy 2>&1 | tee deploy.log
+          url="$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)"
+          [ -n "$url" ] || { echo "::error::No workers.dev address in the deploy output"; exit 1; }
+          echo "WORKER=$url" >> "$GITHUB_ENV"
+          echo "::notice title=FUEL_SOURCE_URL::$url"
+      - name: Ask it for the prices, as pages.yml does
+        run: |
+          # The address of a new Worker takes a while to exist, and the previous version may still answer for a few seconds.
+          for i in 1 2 3 4 5 6; do
+            sleep 10
+            # A new token each time: they last a few minutes.
+            token="$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=ridescreen-fuel" | jq -r .value)"
+            echo "::add-mask::$token"
+            code="$(curl -sS -m 150 -o prices.json -D headers.txt -w '%{http_code}' -H "Authorization: Bearer $token" "$WORKER/" || true)"
+            echo "attempt $i: HTTP $code, $(grep -i '^cf-placement' headers.txt | tr -d '\r' || true)"
+            [ "$code" = 200 ] && break
+            [ "$code" = 502 ] && { cat prices.json; break; }
+          done
+          echo "without a token: HTTP $(curl -sS -m 30 -o /dev/null -w '%{http_code}' "$WORKER/")"
+          [ "$code" = 200 ] || { echo "::error::The Worker did not bring the list (HTTP $code)"; exit 1; }
+          python3 -c '
+          import json
+          d = json.load(open("prices.json", encoding="utf-8-sig"))
+          n = len(d["ListaEESSPrecio"])
+          print("::notice::prices of " + d["Fecha"] + ", " + str(n) + " stations")
+          assert n > 5000'

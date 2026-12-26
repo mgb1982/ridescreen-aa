@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+deploy.log
+headers.txt
+prices.json
