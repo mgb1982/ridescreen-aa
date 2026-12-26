@@ -270,7 +270,17 @@ object DashcamImport {
                 dialog.dismiss()
                 pool.shutdownNow()
                 log("rider chose ${chosen.size} clips (${need / 1048576} MB, camera $camera) · free ${free / 1048576} MB")
-                DashcamImportService.start(activity, chosen)
+                if (ImportLink.network != null) { ImportLink.keep(); DashcamImportService.start(activity, chosen); return@setOnClickListener }
+                // Given back while they were choosing ([ImportLink]): ask for it again and go on.
+                val wait = MaterialAlertDialogBuilder(activity)
+                    .setTitle(R.string.dashcam_title).setMessage(R.string.dashcam_joining)
+                    .setNegativeButton(android.R.string.cancel) { _, _ -> ImportLink.release(activity, "cancelled") }
+                    .setCancelable(false).show()
+                ImportLink.open(activity, onReady = {
+                    activity.runOnUiThread { if (wait.isShowing) { wait.dismiss(); ImportLink.keep(); DashcamImportService.start(activity, chosen) } }
+                }, onFail = {
+                    activity.runOnUiThread { if (wait.isShowing) wait.dismiss(); toast(activity, R.string.dashcam_join_failed) }
+                })
             }
         }
         dialog.setOnDismissListener { pool.shutdownNow() }
@@ -373,7 +383,12 @@ object ImportLink {
         val cb = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(n: Network) {
                 network = n
-                if (!delivered) { delivered = true; DashcamImport.log("joined the bike's Wi-Fi for the import"); onReady(n) }
+                if (!delivered) {
+                    delivered = true
+                    DashcamImport.log("joined the bike's Wi-Fi for the import")
+                    watch(app)
+                    onReady(n)
+                }
             }
             override fun onLost(n: Network) {
                 if (network == n) network = null
@@ -397,7 +412,32 @@ object ImportLink {
         }
     }
 
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    @Volatile private var heldSince = 0L
+
+    /**
+     * While the rider chooses, the bike's Wi-Fi is only lent: with it held the app neither connects by itself nor reads
+     * the key box. It goes back when they leave for another app or take too long; tapping Import asks for it again.
+     * Once the import runs, it is the import that lets go of it.
+     */
+    private fun watch(app: Context) {
+        heldSince = android.os.SystemClock.elapsedRealtime()
+        main.removeCallbacksAndMessages(null)
+        main.postDelayed(object : Runnable {
+            override fun run() {
+                if (callback == null || DashcamImport.active) return
+                val held = android.os.SystemClock.elapsedRealtime() - heldSince
+                if (ClipMath.letGo(held, AppVisibility.backgroundForMs())) { release(app, "choosing for ${held / 1000} s"); return }
+                main.postDelayed(this, 5_000L)
+            }
+        }, 5_000L)
+    }
+
+    /** Import tapped: from here on it is the import's ([DashcamImportService] lets go of it at the end). */
+    fun keep() = main.removeCallbacksAndMessages(null)
+
     fun release(ctx: Context, why: String) {
+        main.removeCallbacksAndMessages(null)
         val cb = callback ?: return
         callback = null
         network = null
@@ -416,6 +456,9 @@ internal object ClipMath {
         val m = Regex("""(\d{4})-(\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{2})""").find(name) ?: return null
         return try { SimpleDateFormat("yyyyMMddHHmmss", Locale.US).parse(m.groupValues.drop(1).joinToString(""))?.time } catch (_: Exception) { null }
     }
+
+    /** The bike's Wi-Fi while clips are being chosen: 3 minutes, or 10 s in another app ([awayMs] is -1 in ours). */
+    fun letGo(heldMs: Long, awayMs: Long): Boolean = heldMs >= 3 * 60_000L || awayMs >= 10_000L
 
     /** Keep 200 MB spare so the phone isn't left completely full. */
     const val SPARE_BYTES = 200L * 1024 * 1024

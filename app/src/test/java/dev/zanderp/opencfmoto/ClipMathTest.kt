@@ -8,6 +8,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ClipMathTest {
+    @Test fun theBikesWifiIsOnlyLentWhileChoosing() {
+        assertFalse("choosing", ClipMath.letGo(60_000, -1))
+        assertFalse("a look at another app", ClipMath.letGo(60_000, 9_000))
+        assertTrue("gone to another app", ClipMath.letGo(20_000, 10_000))
+        assertTrue("too long", ClipMath.letGo(180_000, -1))
+    }
+
     @Test fun rangeHeaderOnlyWhenResuming() {
         assertNull(ClipMath.rangeHeader(0))
         assertEquals("bytes=1048576-", ClipMath.rangeHeader(1_048_576))
