@@ -1048,6 +1048,7 @@ class MainActivity : AppCompatActivity() {
         statsHandler.removeCallbacks(husTicker)
         statsHandler.removeCallbacks(pkeTicker)
         resumedNow = false
+        stopLooking()
         PkeLive.inFront = false
         PkeLive.onUpdate = null
         PkeBattery.onEngineChanged = null
@@ -1140,8 +1141,11 @@ class MainActivity : AppCompatActivity() {
         val explicit = intent?.getBooleanExtra(AndroidAutoService.EXTRA_RESUME, false) == true
         if (!explicit && !AndroidAutoService.isParked && ConnectionState.phase != Phase.WAITING_FOR_BIKE) return
         val saved = BikeMemory.lastQr(this) ?: return
-        // On a plain open (not an explicit tap), only resume when the bike doesn't look clearly absent.
-        if (!explicit && BikeWifi.isSsidInRange(this, saved.ssid) == false) return
+        // On a plain open (not an explicit tap), only with the bike in sight: resuming starts the session all over again.
+        if (!explicit) when (BikeLookout.near(this, saved)) {
+            BikeLookout.Near.SEEN, BikeLookout.Near.CANNOT_LOOK -> stopLooking()
+            BikeLookout.Near.NOT_SEEN, BikeLookout.Near.UNKNOWN -> { lookFor(saved); return }
+        }
         intent?.removeExtra(AndroidAutoService.EXTRA_RESUME)
         log("→ Resuming projection to '${BikeMemory.lastBikeName(this)}' from the foreground")
         autoConnectStarted = true
@@ -1214,10 +1218,10 @@ class MainActivity : AppCompatActivity() {
 
     /**
      * Auto-connect on launch: if the rider left the feature on, a bike is paired, Android Auto is
-     * installed, nothing is already running, and the bike's Wi-Fi looks in range, kick off the same
+     * installed, nothing is already running, and the bike's Wi-Fi is in sight, kick off the same
      * one-tap Connect flow automatically. Fires at most once per process ([autoConnectStarted]) — but
-     * only that success latches it, so a "not in range yet" launch is retried from [onResume] once the
-     * bike's Wi-Fi appears. Never interrupts an active session or the setup wizard.
+     * only that success latches it: until then, with the app on screen, every new Wi-Fi scan asks again
+     * ([lookFor]). Never interrupts an active session or the setup wizard.
      */
     private fun maybeAutoConnect() {
         if (autoConnectStarted) return
@@ -1242,17 +1246,19 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        val inRange = BikeWifi.isSsidInRange(this, saved.ssid)
-        if (inRange == false) {
-            logAutoConnectSkipOnce("'${BikeMemory.lastBikeName(this)}' not in range — will retry when its Wi-Fi appears")
+        val near = BikeLookout.near(this, saved)
+        if (near == BikeLookout.Near.NOT_SEEN || near == BikeLookout.Near.UNKNOWN) {
+            logAutoConnectSkipOnce("'${BikeMemory.lastBikeName(this)}' not in sight — it will connect when its Wi-Fi appears, with the app open")
+            lookFor(saved)
             return
         }
+        stopLooking()
 
         // Committed to connecting — latch so an activity recreation (Google AA foregrounding) or a
         // later onResume doesn't fire a second attempt. Use the main looper (not the view) so a
         // dependency dialog can't cancel the delayed start with the view.
         autoConnectStarted = true
-        val why = if (inRange == true) "Wi-Fi in range" else "range unknown — trying anyway"
+        val why = if (near == BikeLookout.Near.SEEN) "Wi-Fi in range" else "the phone doesn't say what is near (location off or not allowed) — trying anyway"
         log("→ Auto-connect: '${BikeMemory.lastBikeName(this)}' ($why). Disable in Setup ▸ Startup.")
         ProjectionHolder.projection = null   // bike uses the AA pipeline, not mirror
         ensureLocationPermission()
@@ -1277,6 +1283,23 @@ class MainActivity : AppCompatActivity() {
                 ConnectionState.set(Phase.ERROR, getString(R.string.conn_detail_auto_connect_failed))
             }
         }, 1200)
+    }
+
+    /** Looks for the bike while the app is on screen, see [BikeLookout]. */
+    private var lookout: BikeLookout? = null
+
+    private fun lookFor(qr: QrData) {
+        if (lookout != null || !resumedNow) return
+        lookout = BikeLookout(this, qr) { near ->
+            if (near != BikeLookout.Near.SEEN) return@BikeLookout
+            maybeAutoConnect()
+            maybeResumeFromParked(null)
+        }.also { it.start() }
+    }
+
+    private fun stopLooking() {
+        lookout?.stop()
+        lookout = null
     }
 
     /** Log an auto-connect skip reason at most once per process, so onResume retries don't spam. */
