@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_bt_no_bluetooth">这部手机没有 Bluetooth。</string>
-    <string name="setup_bt_off">Bluetooth 已关闭：请先打开，再配对你的摩托车。</string>
+    <string name="setup_bt_no_bluetooth">这部手机没有蓝牙。</string>
+    <string name="setup_bt_off">蓝牙已关闭：请先打开，再配对你的摩托车。</string>
     <string name="setup_bt_connected">已连接到 %1$s，车把按键和通话应该可以使用了。</string>
     <string name="setup_bt_audio_device">一个音频设备</string>
-    <string name="setup_bt_not_connected">Bluetooth 已打开，但还没有连接摩托车。配对后即可使用车把按键。</string>
+    <string name="setup_bt_not_connected">蓝牙已打开，但还没有连接摩托车。配对后即可使用车把按键。</string>
     <string name="setup_startup_recovery">启动与恢复</string>
     <string name="setup_auto_connect_on_launch">启动时自动连接</string>
     <string name="setup_when_a_paired_bike_s_wi_fi_is_in_range_start_pro">已配对摩托车的 Wi-Fi 在范围内时，自动开始投屏。</string>
     <string name="setup_auto_recovery_watchdog">自动恢复守护</string>
     <string name="setup_if_the_dash_drops_or_projection_stalls_reconnect">仪表断开或投屏卡住时自动重新连接，无需停止再开始。</string>
-    <string name="setup_bluetooth_clock">通过 Bluetooth 设置仪表时钟（实验性）</string>
-    <string name="setup_bluetooth_clock_desc">部分仪表通过 Bluetooth 而不是 Wi-Fi 获取时间，没有时间就会停在 00:00。请先在 Android 的 Bluetooth 设置中配对摩托车。默认关闭。仪表请求时间时我们会回复；对于一直不请求的 Zontes 仪表（ZT…），我们还会主动发送一次时间（实验性）。</string>
+    <string name="setup_bluetooth_clock">通过蓝牙设置仪表时钟（实验性）</string>
+    <string name="setup_bluetooth_clock_desc">部分仪表通过蓝牙而不是 Wi-Fi 获取时间，没有时间就会停在 00:00。请先在 Android 的蓝牙设置中配对摩托车。默认关闭。仪表请求时间时我们会回复；对于一直不请求的 Zontes 仪表（ZT…），我们还会主动发送一次时间（实验性）。</string>
     <string name="setup_clock_lab">时钟实验室（实验性）</string>
-    <string name="setup_clock_lab_desc">一个测试包涵盖所有时钟实验：Wi‑Fi 查询/同步、Bluetooth 监听（ZT / EC-BTP）、保持连接摩托车的 Wi‑Fi。默认值与最新版 2.0.13 一致（空 0x10451、回显 0x10600、BLE 关闭）。选择一个组合，连接一次，然后在 Discord #clock-issue 中分享日志。日常骑行时不要让任何组合保持开启。</string>
-    <string name="setup_clock_lab_bt">Bluetooth 监听</string>
+    <string name="setup_clock_lab_desc">一个测试包涵盖所有时钟实验：Wi‑Fi 查询/同步、蓝牙监听（ZT / EC-BTP）、保持连接摩托车的 Wi‑Fi。默认值与最新版 2.0.13 一致（空 0x10451、回显 0x10600、BLE 关闭）。选择一个组合，连接一次，然后在 Discord #clock-issue 中分享日志。日常骑行时不要让任何组合保持开启。</string>
+    <string name="setup_clock_lab_bt">蓝牙监听</string>
     <string name="setup_clock_lab_presets">预设（只填写参数）</string>
     <string name="setup_clock_lab_preset_latest">最新</string>
     <string name="setup_clock_lab_preset_2012">2.0.12</string>
@@ -31,7 +31,7 @@
     <string name="setup_clock_lab_timesync_phone">手机本地时间</string>
     <string name="setup_keep_wifi">断开后保持连接摩托车的 Wi-Fi</string>
     <string name="setup_keep_wifi_desc">部分仪表在 SoftAP / Wi-Fi Direct 断开时会丢失时钟。开启后手机会一直保持连接，直到你离开应用或关闭 Wi-Fi。默认关闭。</string>
-    <string name="qr_from_photo">从照片导入 QR 码</string>
+    <string name="qr_from_photo">从照片导入二维码</string>
     <string name="setup_log_trips_automatically">自动记录行程</string>
     <string name="setup_record_each_ride_s_route_and_stats_from_gps_whil">投屏时用 GPS 记录每次骑行的路线和统计数据。可在“行程 ▸ 已保存行程”中查看。</string>
     <string name="setup_seamless_auto_resume">无缝自动恢复</string>
@@ -61,7 +61,7 @@
     <string name="pref_hold_long">800 ms — 刻意长按</string>
     <string name="setup_wi_fi_logs">Wi‑Fi 与日志</string>
     <string name="setup_wi_fi_transport">Wi‑Fi 传输方式</string>
-    <string name="setup_auto_ap_when_the_qr_advertises_it_else_wi_fi_dir">自动 — QR 码声明时用 AP，否则用 Wi‑Fi Direct</string>
+    <string name="setup_auto_ap_when_the_qr_advertises_it_else_wi_fi_dir">自动 — 二维码声明时用 AP，否则用 Wi‑Fi Direct</string>
     <string name="setup_ap">AP</string>
     <string name="setup_p2p">P2P</string>
     <string name="setup_include_secrets_in_shared_logs">分享的日志中包含敏感信息</string>
@@ -168,31 +168,31 @@
     <string name="conn_error">出错 — 请查看日志</string>
     <string name="conn_detail_connect_failed">连接失败 — 请查看日志 / 分享日志</string>
     <string name="conn_detail_auto_connect_failed">自动连接失败 — 请查看日志</string>
-    <string name="conn_detail_need_bluetooth">请授予“附近的设备”/ Bluetooth 权限，然后再次点按“连接”</string>
+    <string name="conn_detail_need_bluetooth">请授予“附近的设备”/ 蓝牙权限，然后再次点按“连接”</string>
     <string name="conn_detail_aa_not_started">Android Auto 未接入。从 Android Auto 17.4+ 起，Google 禁止了自动启动：打开 Android Auto，点按 Version 10 次，然后点 ⋮ → Start head unit server，再重新连接。SoftAP/镜像仍可证明与摩托车的 Wi‑Fi 连接正常。</string>
     <string name="conn_detail_aa_dropped">Android Auto 接入后又断开了。摩托车的 Wi-Fi 正常 — 请再次点按“连接”，并保留 Android Auto 的连接提示横幅。SoftAP/镜像仍可证明与摩托车的连接正常。</string>
     <string name="main_aa_need_nearby_title">需要“附近的设备”权限</string>
-    <string name="main_aa_need_nearby_message">Android Auto 连接需要“附近的设备”（Bluetooth）权限，手机才能启动无线投屏。请授予该权限、打开 Bluetooth，然后再次点按“连接”。\n\n镜像和地图不需要此权限。</string>
-    <string name="main_aa_need_bt_on_message">请打开 Bluetooth，然后再次点按“连接”。在较新版本的 Android Auto 上，Android Auto 连接需要用 Bluetooth 启动无线投屏。\n\n镜像和地图不需要 Bluetooth。</string>
+    <string name="main_aa_need_nearby_message">Android Auto 连接需要“附近的设备”（蓝牙）权限，手机才能启动无线投屏。请授予该权限、打开蓝牙，然后再次点按“连接”。\n\n镜像和地图不需要此权限。</string>
+    <string name="main_aa_need_bt_on_message">请打开蓝牙，然后再次点按“连接”。在较新版本的 Android Auto 上，Android Auto 连接需要用蓝牙启动无线投屏。\n\n镜像和地图不需要蓝牙。</string>
     <string name="main_aa_need_nearby_settings">打开设置</string>
     <string name="conn_detail_wifi_picker">在手机的 Wi‑Fi / 设备选择框中点同意（不要让它一直开着），然后再次连接</string>
-    <string name="conn_detail_easyconn_offline">摩托车的 Wi‑Fi 已开启，但 EasyConn 离线 — 请让仪表一直显示配对 QR 码</string>
+    <string name="conn_detail_easyconn_offline">摩托车的 Wi‑Fi 已开启，但 EasyConn 离线 — 请让仪表一直显示配对二维码</string>
     <string name="conn_detail_waiting_dash">正在等待仪表打开连接 — 最长可能需要一分钟。请不要再次点按“连接”。</string>
 
     <!-- MainActivity dynamic / dialogs -->
     <string name="main_hide_logs">隐藏日志</string>
     <string name="main_connect_to">连接 %1$s</string>
-    <string name="main_no_bike_paired">还没有配对摩托车 — 点按“连接”扫描仪表上的 QR 码</string>
+    <string name="main_no_bike_paired">还没有配对摩托车 — 点按“连接”扫描仪表上的二维码</string>
     <string name="main_paired">已保存 %1$s · 点按“连接”</string>
-    <string name="main_invalid_qr">无效的 QR 码</string>
-    <string name="qr_hint_keyless">这是无钥匙（PKE）配对 QR 码，不是投屏用的 — 请把仪表切到投屏页面（125X 上是第 3 屏），再扫描那里的 QR 码</string>
-    <string name="qr_hint_morini_no_wifi">Moto Morini 的 QR 码没有 Wifi= 字段 — 请在仪表上打开手机互联 / MotoFun 的 QR 码</string>
-    <string name="qr_hint_bike_info">这个 QR 码是摩托车信息（颜色/VIN），不是 Wi-Fi 配对 — 请打开 MotoPlay / EasyConnect / MotoFun 的 QR 码</string>
-    <string name="qr_hint_carbit_download">这是 Carbit 应用下载 QR 码，不是配对用的 — 请打开 MotoPlay / EasyConnect，让 Wi-Fi QR 码（SSID + 密码）留在屏幕上</string>
+    <string name="main_invalid_qr">无效的二维码</string>
+    <string name="qr_hint_keyless">这是无钥匙（PKE）配对二维码，不是投屏用的 — 请把仪表切到投屏页面（125X 上是第 3 屏），再扫描那里的二维码</string>
+    <string name="qr_hint_morini_no_wifi">Moto Morini 的二维码没有 Wifi= 字段 — 请在仪表上打开手机互联 / MotoFun 的二维码</string>
+    <string name="qr_hint_bike_info">这个二维码是摩托车信息（颜色/VIN），不是 Wi-Fi 配对 — 请打开 MotoPlay / EasyConnect / MotoFun 的二维码</string>
+    <string name="qr_hint_carbit_download">这是 Carbit 应用下载二维码，不是配对用的 — 请打开 MotoPlay / EasyConnect，让 Wi-Fi 二维码（SSID + 密码）留在屏幕上</string>
     <string name="qr_hint_hotspot">这个仪表会连接你的手机热点 — 请用仪表上显示的 SSID/密码开启 Android 热点，然后点按“连接”</string>
-    <string name="qr_hint_carbit_id">Carbit ID QR 码 — 请用仪表上的 SSID/密码开启 Android 热点，然后点按“连接”</string>
-    <string name="qr_hint_kove">Kove/Thinkerride — 需要 SoftAP 配对 QR 码（仪表上显示的 SSID+密码，或 g.thinkerride.com?SSID&amp;PWD&amp;ap=1）。如果 QR 码只是“download KOVE APP”，请在车库 → 输入 SSID/密码</string>
-    <string name="qr_hint_url_no_wifi">网址 QR 码中没有 ssid/pwd — 需要仪表的配对 QR 码（Carbit / EasyConnect / MotoFun / Thinkerride SoftAP）；如果仪表要求，也可以开启手机热点</string>
+    <string name="qr_hint_carbit_id">Carbit ID 二维码 — 请用仪表上的 SSID/密码开启 Android 热点，然后点按“连接”</string>
+    <string name="qr_hint_kove">Kove/Thinkerride — 需要 SoftAP 配对二维码（仪表上显示的 SSID+密码，或 g.thinkerride.com?SSID&amp;PWD&amp;ap=1）。如果二维码只是“download KOVE APP”，请在车库 → 输入 SSID/密码</string>
+    <string name="qr_hint_url_no_wifi">网址二维码中没有 ssid/pwd — 需要仪表的配对二维码（Carbit / EasyConnect / MotoFun / Thinkerride SoftAP）；如果仪表要求，也可以开启手机热点</string>
     <string name="main_phone_hotspot_hint">用仪表上显示的 SSID 和密码开启 Android 热点，然后等待 — 摩托车会连接你的手机</string>
     <string name="main_phone_hotspot_status">正在等待摩托车连接手机热点…</string>
     <string name="main_phone_hotspot_no_iface">未找到手机热点 — 请用仪表的 SSID/密码开启 Android 热点，然后再次连接</string>
@@ -230,7 +230,7 @@
     <string name="notif_tap_resume">点按恢复投屏到仪表</string>
     <string name="notif_tap_for_trip">点按记录此行程 — Android 阻止了后台 GPS</string>
     <string name="bgloc_title">手机放在口袋里也能记录行程</string>
-    <string name="bgloc_body">当应用通过 Bluetooth 自动启动时，只有位置权限设为“始终允许”，Android 才会给它完整的 GPS。请在下一个页面选择“始终允许”。位置信息只在记录骑行时使用。</string>
+    <string name="bgloc_body">当应用通过蓝牙自动启动时，只有位置权限设为“始终允许”，Android 才会给它完整的 GPS。请在下一个页面选择“始终允许”。位置信息只在记录骑行时使用。</string>
     <string name="bgloc_allow">继续</string>
     <string name="bgloc_later">以后再说</string>
     <string name="notif_map_title">RideScreen AA 地图</string>
@@ -311,7 +311,7 @@
     <string name="controls_volume_drives_aa">▲/▼ 也控制 Android Auto</string>
     <string name="controls_volume_drives_aa_desc">关闭时：音量键仍调节手机音量（也会调节你的对讲机），手机音量也不会被锁定。此时 Android Auto 只接收其他车把按键。</string>
     <string name="controls_dash_wifi_buttons">通过 Wi‑Fi 传输车把按键（试验中）</string>
-    <string name="controls_dash_wifi_buttons_desc">适用于通过投屏 Wi‑Fi 而不是 Bluetooth 发送车把按键的仪表（我们认为 Zontes 368 系列就是这样）。音乐和音量始终可用；方向键、OK、返回和语音助手只在按键控制 Android Auto 时可用。默认关闭：只有当你的按键没有反应时才开启，并把日志发给我们。</string>
+    <string name="controls_dash_wifi_buttons_desc">适用于通过投屏 Wi‑Fi 而不是蓝牙发送车把按键的仪表（我们认为 Zontes 368 系列就是这样）。音乐和音量始终可用；方向键、OK、返回和语音助手只在按键控制 Android Auto 时可用。默认关闭：只有当你的按键没有反应时才开启，并把日志发给我们。</string>
     <string name="garage_added">已添加 %s</string>
     <string name="garage_image_unreadable">无法读取该图片</string>
     <string name="garage_selected">已选择 %s</string>
@@ -326,7 +326,7 @@
     <string name="garage_bike_name_hint">摩托车名称</string>
     <string name="garage_rename_title">重命名摩托车</string>
     <string name="garage_remove_title">移除 %s？</string>
-    <string name="garage_remove_message">这会清除它的配对、照片和设置。之后你可以重新扫描仪表 QR 码，或再次输入 Wi‑Fi。</string>
+    <string name="garage_remove_message">这会清除它的配对、照片和设置。之后你可以重新扫描仪表二维码，或再次输入 Wi‑Fi。</string>
     <!-- WifiGate -->
     <string name="wifigate_notif_title">打开 Wi‑Fi</string>
     <string name="wifigate_notif_text">RideScreen AA 无法连接摩托车 — 点按打开 Wi‑Fi 设置。</string>
@@ -367,7 +367,7 @@
     <string name="dep_toast_no_play">无法打开 Play Store</string>
     <string name="dep_toast_no_app_settings">无法打开应用设置</string>
     <string name="dep_toast_no_overlay_settings">无法打开悬浮窗设置</string>
-    <string name="dep_perm_camera">相机（扫描 QR 码）</string>
+    <string name="dep_perm_camera">相机（扫描二维码）</string>
     <string name="dep_perm_location">位置（连接摩托车的 Wi‑Fi）</string>
     <string name="dep_perm_notifications">通知</string>
     <string name="dep_perm_microphone">麦克风</string>
@@ -387,6 +387,6 @@
     <string name="home_dash_options">仪表选项</string>
     <string name="settings_help">帮助</string>
     <string name="settings_help_sub">指南、日志、报告问题、关于</string>
-    <string name="garage_add_bike_scan">添加摩托车（扫描 QR 码）</string>
+    <string name="garage_add_bike_scan">添加摩托车（扫描二维码）</string>
     <string name="status_resume_when_bike_back">摩托车回来后将恢复</string>
 </resources>

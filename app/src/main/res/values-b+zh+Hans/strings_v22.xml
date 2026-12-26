@@ -94,7 +94,7 @@
     <string name="park_cam_hint">拍一张停车位置的照片（楼层、车位号…）</string>
     <string name="park_photo_failed">无法拍照。请重试。</string>
     <string name="tv_sync">偏移：%1$s s</string>
-    <string name="qr_camera_failed">这台手机无法启动相机。请改用“从照片导入 QR 码”，选择仪表 QR 码的截图或照片。</string>
+    <string name="qr_camera_failed">这台手机无法启动相机。请改用“从照片导入二维码”，选择仪表二维码的截图或照片。</string>
     <string name="crash_simulate_delayed">%1$d s 后（以便锁定手机）</string>
     <string name="crash_simulate_delayed_toast">现在锁定手机：模拟警报将在 %1$d s 后响起</string>
     <!-- v2.2 home (proposal A) -->
@@ -129,7 +129,7 @@
     <string name="bt_trigger_wifi_off_text">点按开启 Wi‑Fi：RideScreen AA 会自动连接。</string>
     <string name="help_update_watch">⌚ 更新手表应用</string>
     <string name="wear_update_title">更新手表应用</string>
-    <string name="wear_update_body">手机会通过 Bluetooth 发送新的手表应用，你在手表上确认安装。手表必须已连接，并装有 RideScreen AA 2.2 或更高版本（更早的版本仍需手动安装一次）。</string>
+    <string name="wear_update_body">手机会通过蓝牙发送新的手表应用，你在手表上确认安装。手表必须已连接，并装有 RideScreen AA 2.2 或更高版本（更早的版本仍需手动安装一次）。</string>
     <string name="wear_update_latest">最新版本</string>
     <string name="wear_update_pick">选择 APK…</string>
     <string name="wear_update_downloading">正在下载手表应用…</string>

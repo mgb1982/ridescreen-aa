@@ -4,7 +4,7 @@
     <string name="trips_logging_enable">开启</string>
     <string name="trips_logging_enabled">行程记录已开启：下次骑行会被保存</string>
     <string name="conn_detail_need_nearby">请允许“附近的设备”：Android Auto 需要它才能在仪表上启动</string>
-    <string name="conn_detail_need_bt_on">请打开 Bluetooth：Android Auto 需要它才能在仪表上启动</string>
+    <string name="conn_detail_need_bt_on">请打开蓝牙：Android Auto 需要它才能在仪表上启动</string>
     <string name="conn_detail_wifi_off">手机 Wi‑Fi 已关闭：打开后才能连接</string>
     <string name="conn_detail_bike_wifi_not_found">找不到摩托车的 Wi‑Fi：请打开摩托车，把仪表切到投屏界面（125X 上是第 3 屏），然后再点“连接”</string>
     <string name="wifi_picker_hint">如果 Android 询问是否连接 %1$s，请点“连接”：这是你摩托车的 Wi‑Fi</string>

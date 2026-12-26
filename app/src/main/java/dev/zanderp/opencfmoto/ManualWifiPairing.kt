@@ -27,9 +27,9 @@ object ManualWifiPairing {
             setPadding(pad, dp(8), pad, 0)
         }
 
-        fun field(hint: String, password: Boolean = false): EditText {
+        fun field(hintRes: Int, password: Boolean = false): EditText {
             val til = TextInputLayout(activity).apply {
-                this.hint = hint
+                hint = activity.getString(hintRes)
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -48,19 +48,16 @@ object ManualWifiPairing {
             return et
         }
 
-        val ssid = field("Wi‑Fi name (SSID)")
-        val pwd = field("Password", password = true)
-        val name = field("Bike name (optional)")
+        val ssid = field(R.string.manual_wifi_ssid_hint)
+        val pwd = field(R.string.manual_wifi_password_hint, password = true)
+        val name = field(R.string.manual_wifi_name_hint)
 
         val dialog = MaterialAlertDialogBuilder(activity)
-            .setTitle("Enter bike Wi‑Fi")
-            .setMessage(
-                "For dashes that show SSID + password instead of a QR (e.g. Benelli TRK). " +
-                    "Use the exact network name from the bike screen.",
-            )
+            .setTitle(R.string.manual_wifi_title)
+            .setMessage(R.string.manual_wifi_message)
             .setView(col)
-            .setPositiveButton("Add bike", null)
-            .setNegativeButton("Cancel", null)
+            .setPositiveButton(R.string.manual_wifi_add, null)
+            .setNegativeButton(R.string.dash_cancel, null)
             .create()
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
@@ -70,7 +67,7 @@ object ManualWifiPairing {
                     displayName = name.text?.toString(),
                 )
                 if (built == null) {
-                    Toast.makeText(activity, "SSID and password are required", Toast.LENGTH_SHORT)
+                    Toast.makeText(activity, R.string.manual_wifi_required, Toast.LENGTH_SHORT)
                         .show()
                     return@setOnClickListener
                 }

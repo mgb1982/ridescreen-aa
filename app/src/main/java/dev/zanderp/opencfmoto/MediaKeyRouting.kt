@@ -69,7 +69,7 @@ object MediaKeyRouting {
     fun summary(ctx: Context): String {
         val maps = loadMap(ctx).size
         val music = prefs(ctx).getStringSet(KEY_MUSIC, emptySet())!!.size
-        return "$maps remapped media key(s), $music music-only device(s)"
+        return ctx.getString(R.string.buttons_media_summary, maps, music)
     }
 
     private fun prefs(ctx: Context) =

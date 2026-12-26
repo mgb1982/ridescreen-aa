@@ -9,7 +9,7 @@
     <string name="hub_year">年度回顾</string>
     <string name="hub_sub_year">你的里程、最佳骑行和常去区域</string>
     <string name="hub_sub_trips_list">你的所有行程</string>
-    <string name="hub_sub_garage">你的摩托车和 QR 码</string>
+    <string name="hub_sub_garage">你的摩托车和二维码</string>
     <string name="hub_key_sub">无钥匙（PKE）</string>
     <string name="hub_sub_obd">实时读数和读取器测试</string>
     <string name="hub_sub_crash">和黑匣子</string>

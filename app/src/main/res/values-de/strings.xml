@@ -65,7 +65,7 @@
     <string name="controls_prev">⟲ Vorher</string>
     <string name="controls_next">Weiter ⟳</string>
     <string name="controls_back">Zurück</string>
-    <string name="controls_home">Heim</string>
+    <string name="controls_home">Home</string>
     <string name="controls_voice">Stimme</string>
     <string name="controls_handlebar_buttons">Lenkerknöpfe</string>
     <string name="controls_your_dash_is_a_touchscreen_just_tap_the_screen_t">Dein Display ist ein Touchscreen – tipp einfach auf den Bildschirm, um zu navigieren. Die Lenkertasten-Steuerung ist für Displays ohne Touch gedacht (z. B. 450SR); auf diesem Motorrad kann sie das Menü nicht bewegen und pausiert nur die Musik.</string>

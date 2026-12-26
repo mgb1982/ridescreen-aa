@@ -64,8 +64,8 @@
     <string name="controls_low">Laag</string>
     <string name="controls_prev">⟲ Vorige</string>
     <string name="controls_next">Volgende ⟳</string>
-    <string name="controls_back">Rug</string>
-    <string name="controls_home">Thuis</string>
+    <string name="controls_back">Terug</string>
+    <string name="controls_home">Home</string>
     <string name="controls_voice">Stem</string>
     <string name="controls_handlebar_buttons">Stuurknoppen</string>
     <string name="controls_your_dash_is_a_touchscreen_just_tap_the_screen_t">Uw dashboard is een touchscreen; tik gewoon op het scherm om te navigeren. Stuurknopbediening is bedoeld voor non-touch dashboards (bijv. 450SR); op deze motor kan hij het menu niet verplaatsen en pauzeert hij alleen je muziek.</string>

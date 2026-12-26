@@ -82,7 +82,7 @@ object MapOfflineManager {
         onDone: (ok: Boolean, message: String) -> Unit,
     ) {
         if (styles.isEmpty()) {
-            onDone(false, "No map style to download")
+            onDone(false, ctx.getString(R.string.gpx_offline_no_style))
             return
         }
         val mgr = manager(ctx)

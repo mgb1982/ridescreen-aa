@@ -124,7 +124,7 @@ object BikeLink {
             p.start(bikeNetwork, gatewayOverride = p2pGatewayIp, bindIpOverride = p2pBindIp)
         } catch (e: Exception) {
             LogBus.log("prober start failed: $e")
-            ConnectionState.set(Phase.ERROR, "prober start failed")
+            say(Phase.ERROR, R.string.conn_detail_connect_failed, "prober start failed")
         }
     }
 
@@ -164,14 +164,14 @@ object BikeLink {
             // error, keep waiting. Only a later drop without video is worth telling the rider.
             val sinceStart = android.os.SystemClock.elapsedRealtime() - connectStartedAt
             if (connectStartedAt > 0 && sinceStart < 45_000L) {
-                ConnectionState.set(Phase.STARTING_AA, "waiting for Android Auto video")
+                say(Phase.STARTING_AA, R.string.conn_detail_waiting_aa_video, "waiting for Android Auto video")
             } else {
-                ConnectionState.set(Phase.ERROR, "Android Auto isn't sending video — tap Connect")
+                say(Phase.ERROR, R.string.conn_detail_aa_no_video, "Android Auto isn't sending video — tap Connect")
             }
             return
         }
         LogBus.log("→ restarting bike link on re-acquired Wi-Fi")
-        ConnectionState.set(Phase.PXC_CONNECTING, "reconnecting")
+        say(Phase.PXC_CONNECTING, R.string.conn_detail_reconnecting, "reconnecting")
         try { p.stop() } catch (_: Exception) {}
         bikeNetwork = network
         networkReady = true
@@ -181,7 +181,11 @@ object BikeLink {
             p.start(network)
         } catch (e: Exception) {
             LogBus.log("prober restart failed: $e")
-            ConnectionState.set(Phase.ERROR, "prober restart failed")
+            say(Phase.ERROR, R.string.conn_detail_connect_failed, "prober restart failed")
         }
     }
+
+    /** The status line in the rider's language; the log keeps [english]. */
+    private fun say(phase: Phase, text: Int, english: String) =
+        ConnectionState.set(phase, appContext?.getString(text) ?: english, english)
 }

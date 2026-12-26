@@ -170,11 +170,13 @@ class QrScanActivity : AppCompatActivity() {
                 }
                 .addOnFailureListener {
                     handled.set(false)
-                    Toast.makeText(this, it.message ?: "QR photo failed", Toast.LENGTH_LONG).show()
+                    LogBus.log("[QR] photo not read: ${it.message}")
+                    Toast.makeText(this, R.string.qr_photo_failed, Toast.LENGTH_LONG).show()
                 }
         } catch (e: Exception) {
             handled.set(false)
-            Toast.makeText(this, e.message ?: "QR photo failed", Toast.LENGTH_LONG).show()
+            LogBus.log("[QR] photo not read: ${e.message}")
+            Toast.makeText(this, R.string.qr_photo_failed, Toast.LENGTH_LONG).show()
         }
     }
 

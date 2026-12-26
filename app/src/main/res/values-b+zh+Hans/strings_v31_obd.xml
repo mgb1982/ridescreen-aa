@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 3.1: the OBD adapter lost its Bluetooth pairing -->
-    <string name="obd_adapter_repair">Android 已不再与 OBD 适配器配对，无法连接到它。请打开点火开关；如果仍然失败，请在手机的 Bluetooth 设置中重新配对。</string>
+    <string name="obd_adapter_repair">Android 已不再与 OBD 适配器配对，无法连接到它。请打开点火开关；如果仍然失败，请在手机的蓝牙设置中重新配对。</string>
 </resources>

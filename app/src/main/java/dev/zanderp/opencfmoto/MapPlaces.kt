@@ -56,7 +56,7 @@ object MapPlaces {
         val pin = place.copy(category = "parking", name = place.name.ifBlank { "Parked" })
         save(ctx, KEY_PARKED, listOf(pin))
         addMarker(ctx, pin)
-        pushHistory(ctx, pin.copy(subtitle = "Parked here"))
+        pushHistory(ctx, pin.copy(subtitle = ctx.getString(R.string.place_parked_here)))
     }
 
     fun clearParked(ctx: Context) {
@@ -79,7 +79,7 @@ object MapPlaces {
     }
 
     fun setHome(ctx: Context, place: MapPlace) {
-        val home = place.copy(category = "home", name = place.name.ifBlank { "Home" }, subtitle = "Home")
+        val home = place.copy(category = "home", name = place.name.ifBlank { "Home" }, subtitle = ctx.getString(R.string.dest_home))
         save(ctx, KEY_HOME, listOf(home))
         addFavorite(ctx, home)
         addMarker(ctx, home)

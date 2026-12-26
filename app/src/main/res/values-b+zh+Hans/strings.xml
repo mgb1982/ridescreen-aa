@@ -4,17 +4,17 @@
     <string name="about_copyright">© 2026 Alexandru</string>
     <string name="about_copyright_body">由 Alexandru（zanderp）维护。本软件为自由软件，采用 GNU AGPL v3 或更高版本授权——完整的版权与署名说明见代码仓库中的 LICENSE 和 NOTICE。</string>
     <string name="about_license_body">你可以依据 AGPL 使用、研究、分享和修改本应用。如果你再分发修改后的版本（包括作为网络服务提供），必须以相同许可证提供完整的对应源代码。</string>
-    <string name="about_credits">基于 open-cfmoto 社区的成果：\n\n• dcoletto / coletz — 最初的 QR 与 EasyConn 工作\n• BojanJ — Android Auto 接收端集成\n• richardbizik — 1000 MT‑X 支持\n• ionutradu252 / open-cflink — 车把按键、边距、重连与细节打磨\n• eugen0309 — Wi‑Fi Direct / CL‑C450 连接方式\n• Martin Escudero (martinescudero) — Android Auto 17.4+ 车机服务器方式\n• Glifaus — Wi‑Fi Direct 保活\n• sashop2001 — AA DPI、Bluetooth 触发、保加利亚语\n• Authoritt — 车辆数据实测笔记\n• headunit-revived — Android Auto 投屏组件（AGPL）\n\n还要感谢所有测试车辆、分享日志和提交问题的人。</string>
+    <string name="about_credits">基于 open-cfmoto 社区的成果：\n\n• dcoletto / coletz — 最初的 QR 与 EasyConn 工作\n• BojanJ — Android Auto 接收端集成\n• richardbizik — 1000 MT‑X 支持\n• ionutradu252 / open-cflink — 车把按键、边距、重连与细节打磨\n• eugen0309 — Wi‑Fi Direct / CL‑C450 连接方式\n• Martin Escudero (martinescudero) — Android Auto 17.4+ 车机服务器方式\n• Glifaus — Wi‑Fi Direct 保活\n• sashop2001 — AA DPI、蓝牙触发、保加利亚语\n• Authoritt — 车辆数据实测笔记\n• headunit-revived — Android Auto 投屏组件（AGPL）\n\n还要感谢所有测试车辆、分享日志和提交问题的人。</string>
     <string name="about_disclaimer">RideScreen AA 是独立的社区项目，与 CFMOTO、Carbit、Google、Android Auto 以及其他授权使用 EasyConnect 类仪表的品牌（包括 Voge、Zontes、Moto Morini、Benelli、Rieju、QJ Motor、Morbidelli、Longjia 和 Kove）均无关联，也未获得其认可或赞助。CFMOTO、MotoPlay、EasyConn、Carbit、Android、Android Auto 及相关标识均为其各自所有者的商标。使用风险自负——请在出发前设置好路线。</string>
-    <string name="supported_bikes_intro">适用于 CFMoto MotoPlay / EasyConnect 及其他显示配对 QR 码的 Carbit 框架仪表。无需 T‑BOX。美国及其他地区均可——只要看到 QR 码，就试试“连接”。</string>
+    <string name="supported_bikes_intro">适用于 CFMoto MotoPlay / EasyConnect 及其他显示配对二维码的 Carbit 框架仪表。无需 T‑BOX。美国及其他地区均可——只要看到二维码，就试试“连接”。</string>
     <string name="supported_bikes_confirmed_title">已由 OpenCfMoto 社区确认</string>
     <string name="supported_bikes_confirmed">CFMoto：800MT (MT‑X / Explore / Explore GT / Ibex 800) · 1000 MT‑X · 800NK (US CRCP) · 800NK Advanced · 675NK · 675SR‑R · 700MT Adventure · 450MT · 450SR (+ SR‑S / TC) · 450CL‑C / CL‑C450 · 450NK · 150SC 踏板车 · CFORCE 850 / 1000 · GOES Terrox 1000 / Gladiator G3 1000\n其他：Voge DS800 Rally / DS900X · Moto Morini X-Cape 649 / 700 / Seiemmezzo · Benelli TRK 702 / 702X · Rieju 307 · Morbidelli T1002VX / T352X · QJ Motor SRK800RR / SRK450RR / SRK250RD / SRT 600 / SRV600</string>
     <string name="supported_bikes_other_title">其他品牌（Carbit / EasyConnect）</string>
-    <string name="supported_bikes_other">同样使用 Carbit QR 码方式——如果仪表显示配对 QR 码，就试试“连接”。请在 Discord 反馈结果。\nVoge（已确认 DS800 Rally / DS900X）· Moto Morini（已确认 X-Cape 649 / 700 / Seiemmezzo；1200 SoftAP 试验中；MotoFun）· Zontes（已确认 125X / 125V / 368 G·K·E；125M、350D 测试中）· Benelli（如 TRK 702 / 702X）· Rieju（已确认 307）· QJ Motor（已确认 SRK800RR / SRK250RD / SRK450RR / SRT/SRV 600；600SX / 550SX 测试中；Fort 4.0）· Morbidelli / MBP（已确认 T1002VX / T352X）· Longjia（如 V-Bob 650；MotoFUN / Carbit Ride——未确认）· Kove（Thinkerride SoftAP 试验中——暂无仪表视频）· GPX DZ2（泰国用户反馈可用；尚无日志）</string>
+    <string name="supported_bikes_other">同样使用 Carbit 二维码方式——如果仪表显示配对二维码，就试试“连接”。请在 Discord 反馈结果。\nVoge（已确认 DS800 Rally / DS900X）· Moto Morini（已确认 X-Cape 649 / 700 / Seiemmezzo；1200 SoftAP 试验中；MotoFun）· Zontes（已确认 125X / 125V / 368 G·K·E；125M、350D 测试中）· Benelli（如 TRK 702 / 702X）· Rieju（已确认 307）· QJ Motor（已确认 SRK800RR / SRK250RD / SRK450RR / SRT/SRV 600；600SX / 550SX 测试中；Fort 4.0）· Morbidelli / MBP（已确认 T1002VX / T352X）· Longjia（如 V-Bob 650；MotoFUN / Carbit Ride——未确认）· Kove（Thinkerride SoftAP 试验中——暂无仪表视频）· GPX DZ2（泰国用户反馈可用；尚无日志）</string>
     <string name="supported_bikes_full_title">完整列表——已知的 CFMoto EasyConnect / MotoPlay 仪表</string>
-    <string name="supported_bikes_full">街车：125NK · 450NK · 675NK · 800NK · 800NK Advanced · 800NK Sport · 800NK (US CRCP)\n跑车：300SR · 450SR · 450SR‑S · 450SR TC · 500SR VOOM · 675SR · 675SR‑R\n旅行 / 探险：450MT · 700MT · 700MT Adventure · 800MT‑X · 800MT Explore · 800MT Explore GT · 1000 MT‑X\n巡航：450CL‑C · CL‑C450\n踏板车：150SC\n全地形车 / 多用途车（TFT）：CFORCE 800 · CFORCE 850 Touring · CFORCE 1000 · CFORCE 1000 Touring · GOES Terrox 1000 / Gladiator G3 1000\n其他：U10 Pro（仪表提供 QR 码时）</string>
-    <string name="supported_bikes_unlikely_title">通常没有投屏 QR 码</string>
-    <string name="supported_bikes_unlikely">800MT Sport · 800MT Touring · 450SR World Champion Edition · 700CL‑X（Adventure / Heritage / Sport）· PAPIO——除非你的车确实显示 QR 码。</string>
+    <string name="supported_bikes_full">街车：125NK · 450NK · 675NK · 800NK · 800NK Advanced · 800NK Sport · 800NK (US CRCP)\n跑车：300SR · 450SR · 450SR‑S · 450SR TC · 500SR VOOM · 675SR · 675SR‑R\n旅行 / 探险：450MT · 700MT · 700MT Adventure · 800MT‑X · 800MT Explore · 800MT Explore GT · 1000 MT‑X\n巡航：450CL‑C · CL‑C450\n踏板车：150SC\n全地形车 / 多用途车（TFT）：CFORCE 800 · CFORCE 850 Touring · CFORCE 1000 · CFORCE 1000 Touring · GOES Terrox 1000 / Gladiator G3 1000\n其他：U10 Pro（仪表提供二维码时）</string>
+    <string name="supported_bikes_unlikely_title">通常没有投屏二维码</string>
+    <string name="supported_bikes_unlikely">800MT Sport · 800MT Touring · 450SR World Champion Edition · 700CL‑X（Adventure / Heritage / Sport）· PAPIO——除非你的车确实显示二维码。</string>
     <string name="supported_bikes_footer">OpenCfMoto 原始列表：github.com/zanderp/open-cfmoto → docs/SUPPORTED-BIKES.md。RideScreen AA 反馈与新车型：github.com/mgb1982/ridescreen-aa/issues</string>
     <string name="about_about">关于</string>
     <string name="about_wireless_android_auto_for_carbit_easyconnect_das">适用于 Carbit / EasyConnect 仪表（CFMoto MotoPlay 及同类）的无线 Android Auto。</string>
@@ -32,10 +32,10 @@
     <string name="about_disclaimer_2">免责声明</string>
     <string name="about_done">完成</string>
     <string name="buttons_button_mapping">按键映射</string>
-    <string name="buttons_choose_what_each_handlebar_gesture_does_in_andro">选择每个车把手势在 Android Auto 中的作用。更改在下次按下时生效——无需重新连接。需要手机通过 Bluetooth 与摩托车配对。</string>
-    <string name="buttons_bt_status_placeholder">Bluetooth：…</string>
+    <string name="buttons_choose_what_each_handlebar_gesture_does_in_andro">选择每个车把手势在 Android Auto 中的作用。更改在下次按下时生效——无需重新连接。需要手机通过蓝牙与摩托车配对。</string>
+    <string name="buttons_bt_status_placeholder">蓝牙：…</string>
     <string name="buttons_teach_handlebar">学习我的车把按键…</string>
-    <string name="buttons_remote_pad">Bluetooth 遥控器</string>
+    <string name="buttons_remote_pad">蓝牙遥控器</string>
     <string name="buttons_remote_pad_desc">配对手柄、指环遥控器或小键盘。开启车把按键捕获后，AVRCP 遥控器已可直接操作 Android Auto。HID 方向键 / 功能键需要此页面或主应用在前台。每次按下相当于一个车把手势。</string>
     <string name="buttons_teach_remote">学习遥控器按键…</string>
     <string name="buttons_teach_remote_pick">下一次按遥控器时要执行哪个车把手势？</string>
@@ -44,7 +44,7 @@
     <string name="setup_aa_dpi">Android Auto 文字大小（DPI）</string>
     <string name="setup_aa_dpi_desc">自动：使用车型配置。DPI 越高，地图 / AA 界面元素越大（仪表字体太小时有用）。</string>
     <string name="setup_aa_dpi_auto">自动</string>
-    <string name="setup_bt_trigger">Bluetooth 设备接入时自动连接</string>
+    <string name="setup_bt_trigger">蓝牙设备接入时自动连接</string>
     <string name="setup_bt_trigger_desc">可选。先配对触发设备（头盔遥控器、手表）。下次它连接时，RideScreen AA 会用已保存的摩托车开始连接。</string>
     <string name="setup_bt_trigger_pick">选择已配对的设备</string>
     <string name="setup_bt_trigger_none">关闭</string>
@@ -96,7 +96,7 @@
     <string name="controls_handlebar_buttons">车把按键</string>
     <string name="controls_your_dash_is_a_touchscreen_just_tap_the_screen_t">你的仪表是触摸屏——直接点按屏幕即可操作。车把按键控制适用于非触摸仪表（如 450SR）；在这辆车上它无法移动菜单，只会暂停音乐。</string>
     <string name="controls_handlebar_buttons_drive_android_auto">车把按键操作 Android Auto</string>
-    <string name="controls_requires_the_phone_paired_to_the_bike_over_bluet">需要手机通过 Bluetooth 与摩托车配对。\n\n开启后，车把按键操作 Android Auto 界面（而不是切歌）。音乐可以继续播放——用车把按键或屏幕方向键在界面中操作来播放 / 停止 / 切歌。只有当你希望实体按键重新控制媒体时才关闭。</string>
+    <string name="controls_requires_the_phone_paired_to_the_bike_over_bluet">需要手机通过蓝牙与摩托车配对。\n\n开启后，车把按键操作 Android Auto 界面（而不是切歌）。音乐可以继续播放——用车把按键或屏幕方向键在界面中操作来播放 / 停止 / 切歌。只有当你希望实体按键重新控制媒体时才关闭。</string>
     <string name="controls_customize_buttons">自定义按键</string>
     <string name="res_match_panel_aspect">匹配屏幕比例</string>
     <string name="res_makes_android_auto_render_at_your_dash_s_real_as">让 Android Auto 按仪表的真实宽高比渲染（AAP 边距 + 裁剪），使地图铺满屏幕且不裁切、不拉伸。自动：使用摩托车报告的尺寸（或车型配置）。特殊屏幕（接近正方形、竖长屏）受益明显；普通横屏仪表边距为零，保持不变。</string>
@@ -113,7 +113,7 @@
     <string name="res_aa_coded_margins">AA 编码 %1$d×%2$d → 边距 %3$d×%4$d，内容 %5$d×%6$d（比例 %7$s）。画面铺满屏幕；应用边距时“屏幕适配”不再起作用。</string>
     <string name="garage_garage">车库</string>
     <string name="garage_each_bike_keeps_its_own_name_photo_screen_fit_re">每辆摩托车都单独保存名称、照片、屏幕适配、分辨率、电源模式和按键映射。点按一辆车可设为当前车辆或进行编辑。</string>
-    <string name="garage_no_bikes_yet_scan_your_dash_qr_or_enter_wi_fi_na">还没有摩托车。\n扫描仪表上的 QR 码，或输入 Wi‑Fi 名称和密码（TRK）。</string>
+    <string name="garage_no_bikes_yet_scan_your_dash_qr_or_enter_wi_fi_na">还没有摩托车。\n扫描仪表上的二维码，或输入 Wi‑Fi 名称和密码（TRK）。</string>
     <string name="garage_scan_new_bike">扫描新车</string>
     <string name="garage_enter_wi_fi_manually">手动输入 Wi‑Fi</string>
     <string name="gpx_map">地图</string>
@@ -269,7 +269,7 @@
     <string name="main_diagnostics">诊断</string>
     <string name="main_share">分享</string>
     <string name="main_clear">清除</string>
-    <string name="qr_point_the_camera_at_the_bike_s_motoplay_qr_if_it">将摄像头对准摩托车的 MotoPlay QR 码\n\n如果扫不出来——试试 iOS / CarPlay 的 QR 码，或手动输入 Wi‑Fi（TRK）。</string>
+    <string name="qr_point_the_camera_at_the_bike_s_motoplay_qr_if_it">将摄像头对准摩托车的 MotoPlay 二维码\n\n如果扫不出来——试试 iOS / CarPlay 的二维码，或手动输入 Wi‑Fi（TRK）。</string>
     <string name="qr_1x">1x</string>
     <string name="qr_2x">2x</string>
     <string name="qr_3x">3x</string>
@@ -293,7 +293,7 @@
     <string name="setup_install_android_auto">安装 Android Auto</string>
     <string name="setup_2_permissions">2. 权限</string>
     <string name="setup_all_granted">已全部授权</string>
-    <string name="setup_camera_scan_the_dash_qr_location_join_the_bike_w">相机（扫描仪表 QR 码）、位置（连接摩托车的 Wi-Fi）、通知（骑行时保持运行）。</string>
+    <string name="setup_camera_scan_the_dash_qr_location_join_the_bike_w">相机（扫描仪表二维码）、位置（连接摩托车的 Wi-Fi）、通知（骑行时保持运行）。</string>
     <string name="setup_grant_permissions">授予权限</string>
     <string name="setup_app_settings">应用设置</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Android Auto 中的车机模式</string>
@@ -365,9 +365,9 @@
     <string name="setup_500_ms">500 ms</string>
     <string name="setup_600_ms">600 ms</string>
     <string name="setup_800_ms">800 ms</string>
-    <string name="setup_bluetooth">Bluetooth</string>
+    <string name="setup_bluetooth">蓝牙</string>
     <string name="setup_handlebar_media_call_buttons">车把媒体/通话按键</string>
-    <string name="setup_the_dash_sends_the_handlebar_volume_track_call_b">仪表通过 Bluetooth 发送车把的音量/曲目/通话按键——而不是通过镜像连接。将手机与摩托车配对（作为手机/音频设备），这些按键就能控制 Android Auto 的媒体和通话。</string>
-    <string name="setup_checking_bluetooth">正在检查 Bluetooth…</string>
-    <string name="setup_open_bluetooth_settings">打开 Bluetooth 设置</string>
+    <string name="setup_the_dash_sends_the_handlebar_volume_track_call_b">仪表通过蓝牙发送车把的音量/曲目/通话按键——而不是通过镜像连接。将手机与摩托车配对（作为手机/音频设备），这些按键就能控制 Android Auto 的媒体和通话。</string>
+    <string name="setup_checking_bluetooth">正在检查蓝牙…</string>
+    <string name="setup_open_bluetooth_settings">打开蓝牙设置</string>
 </resources>

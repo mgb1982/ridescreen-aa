@@ -10,7 +10,7 @@
     <string name="grp_create">创建车队</string>
     <string name="grp_join_header">加入车队</string>
     <string name="grp_join">用代码加入</string>
-    <string name="grp_scan">扫描 QR 码</string>
+    <string name="grp_scan">扫描二维码</string>
     <string name="grp_busy_creating">正在创建车队…</string>
     <string name="grp_busy_joining">正在加入车队…</string>
     <string name="grp_unavailable">车队功能需要 RideScreen 服务器，此版本暂不可用。</string>
@@ -59,8 +59,8 @@
     <string name="grp_paused_note">车队进行期间，即使关闭屏幕也会继续发送你的位置，此时 RideScreen 会显示一条常驻通知。如果你彻底关闭应用或重启手机，请重新打开应用以恢复。</string>
     <string name="grp_notif_title">组队骑行中</string>
     <string name="grp_loc_denied">RideScreen 没有位置权限：其他人将看不到你的位置。请在 Android 设置中开启。</string>
-    <string name="grp_qr_invalid">这个 QR 码不是 RideScreen 车队的。</string>
-    <string name="grp_scan_hint">对准车队的 QR 码</string>
+    <string name="grp_qr_invalid">这个二维码不是 RideScreen 车队的。</string>
+    <string name="grp_scan_hint">对准车队的二维码</string>
     <string name="grp_evt_lost">%1$s：无信号</string>
     <string name="grp_evt_behind">%1$s 掉队了</string>
     <string name="grp_evt_behind_at">%1$s 掉队了，距离 %2$s</string>

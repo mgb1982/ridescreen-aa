@@ -86,7 +86,7 @@ class GpxActivity : AppCompatActivity() {
     private fun importGpx(uri: Uri) {
         val name = queryDisplayName(uri) ?: "track.gpx"
         progressBar.isVisible = true
-        progressLabel.text = "Loading GPX…"
+        progressLabel.setText(R.string.gpx_loading)
         // Import (copy + regex parse + nav) is slow for big tracks: run it off the main thread so a
         // large GPX cannot ANR the UI (Play report 6ce5b37e). UI state is posted back to the main thread.
         kotlin.concurrent.thread(name = "gpx-import", isDaemon = true) {
@@ -102,7 +102,7 @@ class GpxActivity : AppCompatActivity() {
                 dest.delete()
                 runOnUiThread {
                     progressBar.isVisible = false
-                    Toast.makeText(this, "Could not read file", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.gpx_read_failed, Toast.LENGTH_SHORT).show()
                 }
                 return@thread
             }
@@ -110,7 +110,8 @@ class GpxActivity : AppCompatActivity() {
                 dest.delete()
                 runOnUiThread {
                     progressBar.isVisible = false
-                    Toast.makeText(this, "Invalid GPX: ${it.message}", Toast.LENGTH_LONG).show()
+                    LogBus.log("[GPX] not a valid file: ${it.message}")
+                    Toast.makeText(this, R.string.gpx_invalid, Toast.LENGTH_LONG).show()
                 }
                 return@thread
             }
@@ -118,7 +119,7 @@ class GpxActivity : AppCompatActivity() {
                 dest.delete()
                 runOnUiThread {
                     progressBar.isVisible = false
-                    Toast.makeText(this, "GPX has no track points or waypoints", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, R.string.gpx_empty, Toast.LENGTH_LONG).show()
                 }
                 return@thread
             }
@@ -126,7 +127,7 @@ class GpxActivity : AppCompatActivity() {
                 dest.delete()
                 runOnUiThread {
                     progressBar.isVisible = false
-                    Toast.makeText(this, "GPX has no track points or waypoints", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, R.string.gpx_empty, Toast.LENGTH_LONG).show()
                 }
                 return@thread
             }
@@ -171,7 +172,7 @@ class GpxActivity : AppCompatActivity() {
                 corridorBtn.isEnabled = track.points.isNotEmpty()
                 offlineTrackBtn.isEnabled = track.points.isNotEmpty() && !offlineBusy
                 corridorPois = emptyList()
-                progressLabel.text = "GPX ready — Open on map, or Project to bike when connected."
+                progressLabel.setText(R.string.gpx_ready)
                 progressBar.isVisible = false
                 MapPlaces.pushHistory(
                     this,
@@ -179,7 +180,7 @@ class GpxActivity : AppCompatActivity() {
                 )
                 refreshLists()
                 LogBus.log("→ GPX loaded: $displayName (${track.points.size} points)")
-                Toast.makeText(this, "GPX loaded — tap Open GPX on map", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.gpx_loaded_toast, getString(R.string.gpx_open_gpx_on_map)), Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -192,7 +193,7 @@ class GpxActivity : AppCompatActivity() {
             contentResolver.openInputStream(uri)?.bufferedReader()?.readText()
         }.getOrNull()
         if (text.isNullOrBlank()) {
-            Toast.makeText(this, "Could not read file", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.gpx_read_failed, Toast.LENGTH_SHORT).show()
             return@registerForActivityResult
         }
         val result = MapDataBackup.importJson(this, text)
@@ -270,13 +271,13 @@ class GpxActivity : AppCompatActivity() {
             MapPlaces.clearParked(this)
             refreshSettingsUi()
             refreshLists()
-            Toast.makeText(this, "Parked spot cleared", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.parked_cleared, Toast.LENGTH_SHORT).show()
         }
         findViewById<MaterialButton>(R.id.gpx_set_home_hub).setOnClickListener {
             ensureLocationPermission()
             val near = lastKnown()
             if (near == null) {
-                Toast.makeText(this, "Need a GPS fix to set Home", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.gpx_need_gps_home, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             MapPlaces.setHome(
@@ -285,7 +286,7 @@ class GpxActivity : AppCompatActivity() {
             )
             refreshSettingsUi()
             refreshLists()
-            Toast.makeText(this, "Home saved", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.gpx_home_saved, Toast.LENGTH_SHORT).show()
         }
         findViewById<MaterialButton>(R.id.gpx_go_home_hub).setOnClickListener {
             val home = MapPlaces.home(this) ?: return@setOnClickListener
@@ -317,11 +318,7 @@ class GpxActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.gpx_ors_save).setOnClickListener {
             val key = orsKeyEdit.text?.toString()?.trim().orEmpty()
             MapPrefs.setOrsApiKey(this, key)
-            val msg = if (key.isEmpty()) {
-                "ORS key cleared — Avoid still works via free Valhalla routing"
-            } else {
-                "ORS key saved — stricter avoid highways/tolls enabled"
-            }
+            val msg = if (key.isEmpty()) R.string.gpx_ors_key_cleared else R.string.gpx_ors_key_saved
             Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
             currentFocus?.let {
                 (getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
@@ -638,7 +635,7 @@ class GpxActivity : AppCompatActivity() {
         val replacing = MapPlaces.parked(this) != null
         MapPlaces.setParked(
             this,
-            MapPlace("Parked", near.first, near.second, "parking", "Marked from Map hub"),
+            MapPlace("Parked", near.first, near.second, "parking", getString(R.string.place_parked_here)),
         )
         refreshSettingsUi()
         refreshLists()
@@ -1264,7 +1261,7 @@ class GpxActivity : AppCompatActivity() {
         if (e.shared) {
             // A route kept from a group is followed as it came: its own line and stops, from where the rider is.
             val route = GpxLibrary.shared(this, e)
-            if (route == null) Toast.makeText(this, "Invalid route", Toast.LENGTH_LONG).show()
+            if (route == null) Toast.makeText(this, R.string.gpx_invalid, Toast.LENGTH_LONG).show()
             else GroupRideActivity.follow(this, route, null)
             return
         }
@@ -1276,7 +1273,7 @@ class GpxActivity : AppCompatActivity() {
             runOnUiThread {
                 progressBar.isVisible = false
                 if (track == null || nav == null) {
-                    Toast.makeText(this, "Invalid GPX", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, R.string.gpx_invalid, Toast.LENGTH_LONG).show()
                 } else {
                     showRoute(file, track, nav, e, e.name)
                 }
