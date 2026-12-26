@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">Server Android Auto neběží. Spusť ho tlačítkem níže a aplikace se připojí sama</string>
+    <string name="stop_wait_toast">Aby se předešlo nechtěnému klepnutí, „%1$s“ funguje až po 3 sekundách</string>
 </resources>

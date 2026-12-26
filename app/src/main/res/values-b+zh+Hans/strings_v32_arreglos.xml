@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">Android Auto 的车机服务器未启动。点按下方按钮启动它，应用会自动连接</string>
+    <string name="stop_wait_toast">为防止误触，“%1$s”在 3 秒后才可用</string>
 </resources>

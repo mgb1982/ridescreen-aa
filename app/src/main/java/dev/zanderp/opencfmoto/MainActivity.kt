@@ -911,6 +911,7 @@ class MainActivity : AppCompatActivity() {
                 val since = android.os.SystemClock.elapsedRealtime() - connectStartedAt
                 if (phase.busy && since in 0 until CANCEL_LOCK_MS) {
                     log("→ Cancel tap ${since} ms after starting — ignored (lock ${CANCEL_LOCK_MS} ms)")
+                    Toast.makeText(this, getString(R.string.stop_wait_toast, getString(R.string.main_stop)), Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
                 DashCards.farewell(this) { stopEverything() }

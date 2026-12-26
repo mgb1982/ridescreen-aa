@@ -342,7 +342,7 @@ object BikeWifi {
                             ctx == null -> "Approve the phone's Wi‑Fi / device picker, then Connect again"
                             inRange == false -> {
                                 logCb?.invoke("[WIFI] bike Wi‑Fi $ssid not in a fresh scan — bike off / dash not on the phone screen?")
-                                ctx.getString(R.string.conn_detail_bike_wifi_not_found)
+                                DashScreenHint.text(ctx, R.string.conn_detail_bike_wifi_not_found)
                             }
                             else -> ctx.getString(R.string.conn_detail_wifi_picker)
                         }

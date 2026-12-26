@@ -197,7 +197,7 @@ class EasyConnProber(
             // operator's gateway called as if it were the dash, and our ports open there. Its return starts the link
             // ([BikeLink.onWifiReacquired]).
             log("the bike's network is not there — not calling the dash over another one")
-            if (!BikeWifi.isActive) ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_bike_wifi_not_found))
+            if (!BikeWifi.isActive) ConnectionState.set(Phase.ERROR, DashScreenHint.text(context, R.string.conn_detail_bike_wifi_not_found))
             return
         }
         RivalClient.portsHeld = false
@@ -218,7 +218,7 @@ class EasyConnProber(
         val myIp = bindIpOverride ?: network?.let { pickBikeInterfaceIp(it) }
         if (myIp == null) {
             log("could not resolve our IPv4 on the bike network; aborting")
-            ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_bike_wifi_not_found))
+            ConnectionState.set(Phase.ERROR, DashScreenHint.text(context, R.string.conn_detail_bike_wifi_not_found))
             return
         }
         val bikeIp = gatewayOverride ?: network?.let { resolveGateway(it) }
@@ -812,7 +812,7 @@ class EasyConnProber(
             mediaSeen = false
             log("[reconnect] dash hung up without asking for the picture ($controlOnlySessions×) — Android Auto is live; the dash is probably not on screen 3")
             if (controlOnlySessions >= MAX_CONTROL_ONLY_SESSIONS) {
-                ConnectionState.set(Phase.ERROR, context.getString(R.string.conn_detail_dash_no_media))
+                ConnectionState.set(Phase.ERROR, DashScreenHint.text(context, R.string.conn_detail_dash_no_media))
                 return
             }
             ConnectionState.set(Phase.RECONNECTING, context.getString(R.string.conn_detail_dash_no_media_retry), passing = true)

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">El servidor d’Android Auto està aturat. Engega’l amb el botó de sota i es connectarà sol</string>
+    <string name="stop_wait_toast">Per evitar tocs sense voler, «%1$s» funciona al cap de 3 segons</string>
 </resources>

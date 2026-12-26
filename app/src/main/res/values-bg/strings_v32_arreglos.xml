@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">Сървърът на Android Auto е спрян. Стартирай го с бутона по-долу и приложението ще се свърже само</string>
+    <string name="stop_wait_toast">За да няма случайни докосвания, „%1$s“ работи след 3 секунди</string>
 </resources>

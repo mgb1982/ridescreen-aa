@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">Serverul Android Auto este oprit. Pornește-l cu butonul de mai jos și se va conecta singur</string>
+    <string name="stop_wait_toast">Pentru a evita atingerile accidentale, „%1$s” funcționează după 3 secunde</string>
 </resources>

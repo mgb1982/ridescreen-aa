@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">Pelayan Android Auto tidak berjalan. Mulakannya dengan butang di bawah dan aplikasi akan bersambung sendiri</string>
+    <string name="stop_wait_toast">Untuk mengelakkan sentuhan tidak sengaja, “%1$s” berfungsi selepas 3 saat</string>
 </resources>

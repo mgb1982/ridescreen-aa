@@ -41,7 +41,7 @@ object HelpMenu {
         if (activity.isFinishing || activity.isDestroyed) return
         MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.help_interfaces_title)
-            .setMessage(R.string.help_interfaces_body)
+            .setMessage(DashScreenHint.text(activity, R.string.help_interfaces_body))
             .setPositiveButton(R.string.whats_new_ok, null)
             .show()
     }

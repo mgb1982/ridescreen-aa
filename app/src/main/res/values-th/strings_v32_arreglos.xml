@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">เซิร์ฟเวอร์ของ Android Auto ปิดอยู่ แตะปุ่มด้านล่างเพื่อเริ่ม แล้วแอปจะเชื่อมต่อเอง</string>
+    <string name="stop_wait_toast">เพื่อกันการแตะโดยไม่ตั้งใจ “%1$s” จะใช้ได้หลังจาก 3 วินาที</string>
 </resources>

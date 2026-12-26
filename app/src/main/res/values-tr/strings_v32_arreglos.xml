@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">Android Auto sunucusu kapalı. Aşağıdaki düğmeyle başlat, uygulama kendiliğinden bağlanır</string>
+    <string name="stop_wait_toast">Yanlışlıkla dokunmayı önlemek için “%1$s” 3 saniye sonra çalışır</string>
 </resources>

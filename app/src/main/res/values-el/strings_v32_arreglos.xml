@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">Ο διακομιστής του Android Auto είναι σταματημένος. Ξεκίνησέ τον με το κουμπί παρακάτω και η σύνδεση θα γίνει μόνη της</string>
+    <string name="stop_wait_toast">Για να αποφεύγονται τα κατά λάθος αγγίγματα, το «%1$s» λειτουργεί μετά από 3 δευτερόλεπτα</string>
 </resources>

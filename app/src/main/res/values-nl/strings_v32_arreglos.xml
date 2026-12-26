@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">De server van Android Auto staat uit. Start hem met de knop hieronder, dan maakt de app vanzelf verbinding</string>
+    <string name="stop_wait_toast">Om per ongeluk tikken te voorkomen, werkt ‘%1$s’ pas na 3 seconden</string>
 </resources>

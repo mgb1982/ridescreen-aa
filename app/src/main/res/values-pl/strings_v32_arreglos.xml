@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">Serwer Android Auto jest wyłączony. Uruchom go przyciskiem poniżej, a aplikacja połączy się sama</string>
+    <string name="stop_wait_toast">Aby uniknąć przypadkowych dotknięć, „%1$s” działa po 3 sekundach</string>
 </resources>

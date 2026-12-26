@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="conn_detail_aa_server_off">O servidor do Android Auto está parado. Inicia-o com o botão em baixo e a ligação faz-se sozinha</string>
+    <string name="stop_wait_toast">Para evitar toques acidentais, «%1$s» funciona ao fim de 3 segundos</string>
 </resources>
