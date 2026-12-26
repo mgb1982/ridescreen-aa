@@ -116,6 +116,17 @@ class QrDataTest {
     }
 
     @Test
+    fun theDashIsKnownByItsAddressOrByItsName() {
+        val qr = QrData.parse("http://g.thinkerride.com?CQKY_5e1c6cb10&81316044&ap=1")!!
+            .copy(ssid = "ZT_AABBCC", mac = "02:11:22:33:44:55")
+        assertTrue(BikeWifiP2p.isDash(qr, "02:11:22:33:44:55", null))
+        assertTrue(BikeWifiP2p.isDash(qr, "021122334456", "another name"))   // some announce the next address
+        assertTrue(BikeWifiP2p.isDash(qr, "02:aa:bb:cc:dd:ee", "zt_aabbcc"))
+        assertFalse(BikeWifiP2p.isDash(qr, "02:11:22:33:44:59", "TV"))
+        assertFalse(BikeWifiP2p.isDash(qr.copy(mac = null), "02:11:22:33:44:55", ""))
+    }
+
+    @Test
     fun parsesThinkerridePositionalSoftApQr() {
         val raw = "http://g.thinkerride.com?CQKY_5e1c6cb10&81316044&ap=1"
         val qr = QrData.parse(raw)

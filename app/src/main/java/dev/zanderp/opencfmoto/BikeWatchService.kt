@@ -130,7 +130,7 @@ class BikeWatchService : Service() {
                 BtConnectTrigger.notifyWifiOff(applicationContext)
             }
             if (wifiOn && wifiOffNotified) { wifiOffNotified = false; BtConnectTrigger.clearWifiOffNotification(applicationContext) }
-            if (seen == false) LockHold.onWifiGone(applicationContext)
+            if (seen == false && !overDirect()) LockHold.onWifiGone(applicationContext)
             if (seen == true && !LockHold.allowsAuto(applicationContext, LockHold.Trigger.WIFI_SEEN)) {
                 h.postDelayed(this, if (mode == Mode.LONG) LONG_EVERY_MS else SHORT_EVERY_MS)
                 return
@@ -183,8 +183,23 @@ class BikeWatchService : Service() {
     // rider who has connected has), otherwise Android would show its picker.
     private var probeCb: android.net.ConnectivityManager.NetworkCallback? = null
 
+    private var directProbe = false
+
+    /** Its network is on no scan's list: only its answer over Wi‑Fi Direct says that it is there. */
+    private fun overDirect(): Boolean = BikeMemory.lastQr(this)?.let { BikeWifiP2p.isWayTo(this, it) } == true
+
     private fun startProbe() {
         if (probeCb != null) return
+        if (overDirect()) {
+            directProbe = true
+            P2pWarmUp.start(this, BikeMemory.lastQr(this) ?: return, LogBus::log, SHORT_MAX_MS) {
+                if (!running || !LockHold.allowsAuto(applicationContext, LockHold.Trigger.WIFI_SEEN)) return@start
+                LogBus.log("[WATCH] '$ssid' answers over Wi‑Fi Direct — starting Connect")
+                running = false
+                BtConnectTrigger.launchConnect(this, "bike seen over Wi‑Fi Direct") { stopNow("bike found") }
+            }
+            return
+        }
         if (BikeMemory.winningTransport(this, ssid) == "P2P") return
         val psk = BikeMemory.lastQr(this)?.pwd
         if (psk.isNullOrBlank()) return
@@ -225,6 +240,8 @@ class BikeWatchService : Service() {
     }
 
     private fun stopProbe() {
+        if (directProbe) P2pWarmUp.stop("the wait for the bike is over")
+        directProbe = false
         val cb = probeCb ?: return
         probeCb = null
         if (!BikeWifi.withdraw(cb)) return   // Connect has taken it over: it is the bike's link now
@@ -233,6 +250,8 @@ class BikeWatchService : Service() {
 
     private fun stopNow(why: String) {
         running = false
+        if (directProbe) P2pWarmUp.stop("the wait for the bike is over")
+        directProbe = false
         // Stopped because Connect is starting: it takes our link over a moment later ([BikeWifi.offer]), so our
         // request is let go only if, some seconds on, nobody has.
         val mine = probeCb

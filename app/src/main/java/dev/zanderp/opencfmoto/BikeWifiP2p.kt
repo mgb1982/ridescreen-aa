@@ -523,23 +523,14 @@ object BikeWifiP2p {
                                 return@requestPeers
                             }
                             peersSeenAt = android.os.SystemClock.elapsedRealtime()
-                            val wantMac = normalizeMac(qr.mac)
                             var matched: WifiP2pDevice? = null
                             for (d: WifiP2pDevice in peers.deviceList) {
                                 log(
                                     "$TAG peer: name='${d.deviceName}' addr=${d.deviceAddress} " +
                                         "status=${deviceStatus(d.status)} isGO=${d.isGroupOwner} wps=${P2pWarmUp.wpsMethods(d)}",
                                 )
-                                val peerMac = normalizeMac(d.deviceAddress)
-                                if (wantMac != null && peerMac != null && macMatches(wantMac, peerMac)) {
-                                    matched = d
-                                } else if (
-                                    matched == null &&
-                                    qr.ssid.isNotBlank() &&
-                                    peerNameMatches(qr.ssid, d.deviceName)
-                                ) {
-                                    matched = d
-                                }
+                                if (hasAddressOf(qr, d.deviceAddress)) matched = d
+                                else if (matched == null && peerNameMatches(qr.ssid, d.deviceName)) matched = d
                             }
                             val peer = matched ?: return@requestPeers
                             if (connectIssued) return@requestPeers
@@ -594,6 +585,18 @@ object BikeWifiP2p {
         if (wt.size < 2 || pt.size < 2) return false
         return wt.first() == pt.first() && wt.last() == pt.last() && wt.last().length >= 4
     }
+
+    private fun hasAddressOf(qr: QrData, address: String?): Boolean {
+        val want = normalizeMac(qr.mac) ?: return false
+        return macMatches(want, normalizeMac(address) ?: return false)
+    }
+
+    /** Is the Wi‑Fi Direct device with this [address] and [name] the dash of [qr]? */
+    internal fun isDash(qr: QrData, address: String?, name: String?): Boolean =
+        hasAddressOf(qr, address) || peerNameMatches(qr.ssid, name)
+
+    /** Dashes this phone reaches over Wi‑Fi Direct: their network is not among the ones a scan lists. */
+    fun isWayTo(ctx: Context, qr: QrData): Boolean = BikeMemory.winningTransport(ctx, qr.ssid) == "P2P" && hasPermission(ctx)
 
     private fun normalizeMac(raw: String?): String? {
         if (raw.isNullOrBlank()) return null

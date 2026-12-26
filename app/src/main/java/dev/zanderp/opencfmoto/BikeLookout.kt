@@ -38,6 +38,7 @@ class BikeLookout(
     private val ctx = context.applicationContext
     private val h = Handler(Looper.getMainLooper())
     private var rx: BroadcastReceiver? = null
+    private var overDirect = false
 
     fun start() {
         if (rx != null) return
@@ -59,6 +60,11 @@ class BikeLookout(
             LogBus.log("[LOOK] can't listen to the phone's Wi-Fi scans: $e")
         }
         for (at in SCAN_AT_MS) h.postDelayed({ scan() }, at)
+        overDirect = BikeWifiP2p.isWayTo(ctx, qr)
+        if (overDirect) {
+            P2pWarmUp.start(ctx, qr, LogBus::log, DIRECT_MS) { onLook(Near.SEEN) }
+            h.postDelayed({ if (!P2pWarmUp.sawDashWithin(DIRECT_MS)) onLook(Near.NOT_SEEN) }, DIRECT_MS)
+        }
     }
 
     @Suppress("DEPRECATION")
@@ -70,6 +76,8 @@ class BikeLookout(
         h.removeCallbacksAndMessages(null)
         rx?.let { try { ctx.unregisterReceiver(it) } catch (_: Exception) {} }
         rx = null
+        if (overDirect) P2pWarmUp.stop("no longer looking")
+        overDirect = false
     }
 
     companion object {
@@ -77,6 +85,8 @@ class BikeLookout(
         const val FRESH_MS = 30_000L
         /** Android gives an app on screen four scans every two minutes. */
         private val SCAN_AT_MS = longArrayOf(0L, 12_000L, 40_000L, 90_000L)
+        /** Searching over Wi‑Fi Direct takes the radio away from everything else: once, and not for long. */
+        private const val DIRECT_MS = 60_000L
 
         /** [all] and [bike]: ms since every network the phone lists, and the bike's among them, were last seen. */
         internal fun judge(all: List<Long>, bike: List<Long>): Near = when {
@@ -88,6 +98,8 @@ class BikeLookout(
         @Suppress("DEPRECATION")
         fun near(ctx: Context, qr: QrData): Near {
             if (BikeWifi.currentNetwork != null || BikeWifiP2p.isConnected) return Near.SEEN
+            // Not on any scan's list: only its own answer counts.
+            if (BikeWifiP2p.isWayTo(ctx, qr)) return if (P2pWarmUp.sawDashWithin(FRESH_MS)) Near.SEEN else Near.UNKNOWN
             val wm = ctx.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager ?: return Near.CANNOT_LOOK
             val location = ctx.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
             if (ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED ||

@@ -2385,6 +2385,7 @@ class MainActivity : AppCompatActivity() {
         // Android Auto ended it, and with the map the notice came up 40 s into the ride (3.0).
         BikeWatchService.stop(this)
         BtConnectTrigger.clearNotification(this)
+        stopLooking()
         ConnectionState.set(Phase.JOINING_WIFI)
         val transport = AppSettings.transport(this)
         ClockLab.phoneHotspotDash = qr.supportsPhoneHotspot && qr.pwd.isEmpty()
@@ -2453,7 +2454,16 @@ class MainActivity : AppCompatActivity() {
         val p2pGroupAsAp = qr.supportsP2p && !qr.supportsAp && qr.pwd.isNotEmpty() &&
             !qr.ssid.startsWith("DIRECT-", ignoreCase = true)
         BikeWifiP2p.stop(LogBus::log)   // another bike's group, or the wait for it
-        if (p2pGroupAsAp) P2pWarmUp.start(applicationContext, qr, LogBus::log)
+        if (p2pGroupAsAp) P2pWarmUp.start(applicationContext, qr, LogBus::log) {
+            // It is there. A dash that can be joined as a normal network shows it in the scans within seconds of this
+            // (T350X); one that does not is only reached over Wi‑Fi Direct, and waiting on cost 30 to 40 s.
+            val joinedBefore = BikeMemory.winningTransport(this, qr.ssid) == "AP"
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                if (!joinedBefore && BikeWifi.isActive && BikeWifi.currentNetwork == null && !BikeWifiP2p.isConnected &&
+                    P2pWarmUp.matchingScanResults(applicationContext, qr.ssid, null).isEmpty()
+                ) p2pFallback("the dash answers over Wi‑Fi Direct and its network is on no scan")
+            }, DIRECT_GRACE_MS)
+        }
         // Zontes T350X on a Samsung A56 / Android 16 (Inky, 21 Oct 2026): the dash was in the scan cache at
         // -40 dBm yet the "hidden SSID" request never matched it (picker: "no device found"), 90 s at a
         // time. When the scan cache has it, ask for that exact access point as a normal visible network.
@@ -3221,6 +3231,7 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_BT_TRIGGER = "bt_trigger"
         const val EXTRA_WIDGET_CONNECT = "widget_connect"
         private const val CANCEL_LOCK_MS = 3_000L
+        private const val DIRECT_GRACE_MS = 6_000L
         @Volatile private var connectStartedAt = 0L
         /** From "Fit to dash": restart Android Auto so a new panel shape takes effect. */
         const val EXTRA_RECONNECT = "fit_reconnect"

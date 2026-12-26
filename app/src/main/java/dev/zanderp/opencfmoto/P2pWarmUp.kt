@@ -24,6 +24,8 @@ import android.os.SystemClock
  *
  * So while the normal join is pending, keep Wi‑Fi Direct discovery running (no connect), and log
  * what is seen: the dash as a peer (with its WPS methods) and whether its network is in the cache.
+ *
+ * It is also how a bike whose dash is only reached over Wi‑Fi Direct is looked for before connecting by itself.
  */
 object P2pWarmUp {
     private const val TAG = "[WARMUP]"
@@ -38,16 +40,26 @@ object P2pWarmUp {
     @Volatile private var running = false
     private var until = 0L
     private var ssid = ""
-    private var mac: String? = null
+    private var qr: QrData? = null
     private var peerLogged = false
     private var lastCache: String? = null
     private var log: (String) -> Unit = {}
+    private var onDash: (() -> Unit)? = null
+    @Volatile private var seenAt = 0L
 
-    /** Idempotent: a second call while running only extends the window. */
+    /** Whether the dash has answered over Wi‑Fi Direct in the last [ms]. */
+    fun sawDashWithin(ms: Long): Boolean = seenAt > 0L && SystemClock.elapsedRealtime() - seenAt < ms
+
+    /**
+     * Idempotent: a second call while running only extends the window, and its [onDash] takes the first one's place:
+     * called once, on the main thread, when the dash answers.
+     */
     @SuppressLint("MissingPermission")
-    fun start(context: Context, qr: QrData, log: (String) -> Unit) {
+    fun start(context: Context, qr: QrData, log: (String) -> Unit, forMs: Long = MAX_MS, onDash: (() -> Unit)? = null) {
         val ctx = context.applicationContext
-        until = SystemClock.elapsedRealtime() + MAX_MS
+        until = SystemClock.elapsedRealtime() + forMs
+        this.onDash = onDash
+        peerLogged = false
         if (running) return
         if (!BikeWifiP2p.hasPermission(ctx)) {
             log("$TAG skipped — no Wi‑Fi Direct permission")
@@ -56,8 +68,8 @@ object P2pWarmUp {
         val m = ctx.getSystemService(Context.WIFI_P2P_SERVICE) as? WifiP2pManager ?: return
         val c = try { m.initialize(ctx, Looper.getMainLooper(), null) } catch (e: Exception) { log("$TAG init failed: $e"); return } ?: return
         appCtx = ctx; mgr = m; chan = c; this.log = log
-        ssid = qr.ssid; mac = qr.mac?.lowercase()
-        peerLogged = false; lastCache = null
+        ssid = qr.ssid; this.qr = qr
+        lastCache = null; seenAt = 0L
         running = true
         val r = object : BroadcastReceiver() {
             override fun onReceive(cx: Context, intent: Intent) {
@@ -70,13 +82,14 @@ object P2pWarmUp {
             val f = IntentFilter(WifiP2pManager.WIFI_P2P_PEERS_CHANGED_ACTION)
             registerPeers(ctx, r, f)
         } catch (_: Exception) {}
-        log("$TAG Wi‑Fi Direct discovery alongside the Wi‑Fi join of '$ssid' (helps the phone see the dash's network)")
+        log("$TAG looking for '$ssid' over Wi‑Fi Direct (it also helps the phone see the dash's network)")
         h.post(tick)
     }
 
     fun stop(why: String) {
         if (!running) return
         running = false
+        onDash = null
         h.removeCallbacks(tick)
         try { chan?.let { mgr?.stopPeerDiscovery(it, null) } } catch (_: Exception) {}
         try { rx?.let { appCtx?.unregisterReceiver(it) } } catch (_: Exception) {}
@@ -106,16 +119,17 @@ object P2pWarmUp {
     }
 
     private fun logPeer(d: WifiP2pDevice) {
+        if (!running || !BikeWifiP2p.isDash(qr ?: return, d.deviceAddress, d.deviceName)) return
+        seenAt = SystemClock.elapsedRealtime()
         if (peerLogged) return
-        val addr = d.deviceAddress?.lowercase()
-        if (addr != mac && !d.deviceName.equals(ssid, ignoreCase = true)) return
         peerLogged = true
         log("$TAG dash seen over Wi‑Fi Direct: '${d.deviceName}' ${d.deviceAddress} isGO=${d.isGroupOwner} wps=${wpsMethods(d)}")
+        onDash?.invoke()
     }
 
     private fun logCache() {
         val ctx = appCtx ?: return
-        val hit = matchingScanResults(ctx, ssid, mac).firstOrNull()
+        val hit = matchingScanResults(ctx, ssid, qr?.mac).firstOrNull()
         val now = hit?.let { "in the scan cache: ${it.frequency} MHz, ${it.level} dBm, ${it.capabilities}" } ?: "not in the scan cache"
         if (now != lastCache) { lastCache = now; log("$TAG '$ssid' $now") }
     }
