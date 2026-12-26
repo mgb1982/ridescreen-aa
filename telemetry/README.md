@@ -80,7 +80,9 @@ Version 2). The signature is checked against Apple Root CA - G3; a failed check 
 
 Live-location links (`src/live.js`): `POST /v1/live` → temporary link, positions every ~10 s,
 viewer page at `/l/<id>` polls `/v1/live/<id>/pos?since=<ts>` (only new points; paused while the
-tab is hidden). Ended links are deleted 24 h later by the hourly cron.
+tab is hidden). Ended links are deleted 24 h later by the hourly cron. The page speaks the viewer's language (`TEXTS`; English
+for any other) and draws MapLibre with OpenFreeMap, which open from China too; without a map it still says who rides and how fast.
+Test: `py -3 -I -X utf8 telemetry/test/run_live_page.py`.
 
 Group rides (`src/grp/`, Durable Objects, `POST /v2/grp...`): protocol and free-plan arithmetic in
 [`docs/GROUP-RIDES.md`](../docs/GROUP-RIDES.md). Tests without Node: `py -3 -I -X utf8 telemetry/test/run_playwright.py`

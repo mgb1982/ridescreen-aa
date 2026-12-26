@@ -17,7 +17,7 @@ const MIN_UPDATE_MS = 4_000;
 
 export async function handleLive(request, env, url) {
   const p = url.pathname;
-  if (request.method === "GET" && p.startsWith("/l/")) return page(p.slice(3));
+  if (request.method === "GET" && p.startsWith("/l/")) return page(p.slice(3), pageLanguage(request.headers.get("accept-language")));
   if (request.method === "POST" && p === "/v1/live") return start(request, env, url);
   const m = p.match(/^\/v1\/live\/([A-Za-z0-9]{12})(\/end|\/pos)?$/);
   if (!m) return null;
@@ -146,58 +146,131 @@ async function pos(env, id, since = 0) {
   );
 }
 
-function page(id) {
+// The page in the viewer's language (not the rider's): the languages of the apps, English for any other.
+const TEXTS = {
+  en: { title: "On the road", loading: "Loading…", gone: "This link no longer exists", rider: "The rider", riding: "{name} is on the road", ended: "{name} has finished the ride", stopped: "No longer sharing the location", waiting: "Waiting for the first position…", updated: "updated {ago}", offline: "No connection, retrying…", nomap: "The map could not be loaded" },
+  es: { title: "En ruta", loading: "Cargando…", gone: "Este enlace ya no existe", rider: "Motorista", riding: "{name} está en ruta", ended: "{name} ha terminado el viaje", stopped: "Ya no comparte su posición", waiting: "Esperando la primera posición…", updated: "actualizado {ago}", offline: "Sin conexión, reintentando…", nomap: "No se ha podido cargar el mapa" },
+  ca: { title: "En ruta", loading: "S’està carregant…", gone: "Aquest enllaç ja no existeix", rider: "Motorista", riding: "{name} està en ruta", ended: "{name} ha acabat el viatge", stopped: "Ja no comparteix la posició", waiting: "S’espera la primera posició…", updated: "actualitzat {ago}", offline: "Sense connexió, es torna a provar…", nomap: "No s’ha pogut carregar el mapa" },
+  pt: { title: "Em viagem", loading: "A carregar…", gone: "Esta ligação já não existe", rider: "Motociclista", riding: "{name} está em viagem", ended: "{name} terminou a viagem", stopped: "Já não partilha a posição", waiting: "À espera da primeira posição…", updated: "atualizado {ago}", offline: "Sem ligação, a tentar de novo…", nomap: "Não foi possível carregar o mapa" },
+  fr: { title: "En route", loading: "Chargement…", gone: "Ce lien n’existe plus", rider: "Motard", riding: "{name} est en route", ended: "{name} a terminé le trajet", stopped: "La position n’est plus partagée", waiting: "En attente de la première position…", updated: "actualisé {ago}", offline: "Pas de connexion, nouvel essai…", nomap: "Impossible de charger la carte" },
+  it: { title: "In viaggio", loading: "Caricamento…", gone: "Questo link non esiste più", rider: "Motociclista", riding: "{name} è in viaggio", ended: "{name} ha terminato il viaggio", stopped: "Non condivide più la posizione", waiting: "In attesa della prima posizione…", updated: "aggiornato {ago}", offline: "Nessuna connessione, nuovo tentativo…", nomap: "Impossibile caricare la mappa" },
+  ro: { title: "Pe drum", loading: "Se încarcă…", gone: "Acest link nu mai există", rider: "Motociclist", riding: "{name} este pe drum", ended: "{name} a încheiat călătoria", stopped: "Poziția nu mai este distribuită", waiting: "Se așteaptă prima poziție…", updated: "actualizat {ago}", offline: "Fără conexiune, se reîncearcă…", nomap: "Harta nu a putut fi încărcată" },
+  de: { title: "Unterwegs", loading: "Wird geladen…", gone: "Diesen Link gibt es nicht mehr", rider: "Motorrad", riding: "{name} ist unterwegs", ended: "{name}: Fahrt beendet", stopped: "Der Standort wird nicht mehr geteilt", waiting: "Warten auf die erste Position…", updated: "aktualisiert {ago}", offline: "Keine Verbindung, neuer Versuch…", nomap: "Die Karte konnte nicht geladen werden" },
+  nl: { title: "Onderweg", loading: "Laden…", gone: "Deze link bestaat niet meer", rider: "Motorrijder", riding: "{name} is onderweg", ended: "{name} heeft de rit beëindigd", stopped: "De locatie wordt niet meer gedeeld", waiting: "Wachten op de eerste positie…", updated: "bijgewerkt {ago}", offline: "Geen verbinding, opnieuw proberen…", nomap: "De kaart kon niet worden geladen" },
+  pl: { title: "W trasie", loading: "Ładowanie…", gone: "Ten link już nie istnieje", rider: "Motocyklista", riding: "{name} jest w trasie", ended: "{name}: trasa zakończona", stopped: "Pozycja nie jest już udostępniana", waiting: "Oczekiwanie na pierwszą pozycję…", updated: "zaktualizowano {ago}", offline: "Brak połączenia, ponawianie…", nomap: "Nie udało się wczytać mapy" },
+  cs: { title: "Na cestě", loading: "Načítání…", gone: "Tento odkaz už neexistuje", rider: "Motorkář", riding: "{name} je na cestě", ended: "{name}: jízda skončila", stopped: "Poloha se už nesdílí", waiting: "Čeká se na první polohu…", updated: "aktualizováno {ago}", offline: "Bez připojení, zkouší se znovu…", nomap: "Mapu se nepodařilo načíst" },
+  hu: { title: "Úton", loading: "Betöltés…", gone: "Ez a link már nem létezik", rider: "A motoros", riding: "{name} úton van", ended: "{name} befejezte az utat", stopped: "Már nem osztja meg a helyzetét", waiting: "Várakozás az első helyzetre…", updated: "frissítve {ago}", offline: "Nincs kapcsolat, újrapróbálkozás…", nomap: "A térképet nem sikerült betölteni" },
+  el: { title: "Στον δρόμο", loading: "Φόρτωση…", gone: "Αυτός ο σύνδεσμος δεν υπάρχει πια", rider: "Μοτοσικλετιστής", riding: "{name}: στον δρόμο", ended: "{name}: η διαδρομή τελείωσε", stopped: "Η θέση δεν κοινοποιείται πια", waiting: "Αναμονή για την πρώτη θέση…", updated: "ενημερώθηκε {ago}", offline: "Χωρίς σύνδεση, νέα προσπάθεια…", nomap: "Δεν ήταν δυνατή η φόρτωση του χάρτη" },
+  tr: { title: "Yolda", loading: "Yükleniyor…", gone: "Bu bağlantı artık yok", rider: "Sürücü", riding: "{name} yolda", ended: "{name} yolculuğu bitirdi", stopped: "Artık konumunu paylaşmıyor", waiting: "İlk konum bekleniyor…", updated: "{ago} güncellendi", offline: "Bağlantı yok, yeniden deneniyor…", nomap: "Harita yüklenemedi" },
+  bg: { title: "На път", loading: "Зареждане…", gone: "Тази връзка вече не съществува", rider: "Мотоциклетист", riding: "{name} е на път", ended: "{name}: пътуването приключи", stopped: "Местоположението вече не се споделя", waiting: "Изчаква се първата позиция…", updated: "обновено {ago}", offline: "Няма връзка, нов опит…", nomap: "Картата не можа да се зареди" },
+  ru: { title: "В пути", loading: "Загрузка…", gone: "Этой ссылки больше нет", rider: "Мотоциклист", riding: "{name} в пути", ended: "{name}: поездка завершена", stopped: "Местоположение больше не передаётся", waiting: "Ожидание первой позиции…", updated: "обновлено {ago}", offline: "Нет связи, повторная попытка…", nomap: "Не удалось загрузить карту" },
+  uk: { title: "У дорозі", loading: "Завантаження…", gone: "Цього посилання вже немає", rider: "Мотоцикліст", riding: "{name} у дорозі", ended: "{name}: поїздку завершено", stopped: "Місцезнаходження більше не передається", waiting: "Очікування першої позиції…", updated: "оновлено {ago}", offline: "Немає зв’язку, повторна спроба…", nomap: "Не вдалося завантажити карту" },
+  ko: { title: "주행 중", loading: "불러오는 중…", gone: "더 이상 존재하지 않는 링크입니다", rider: "라이더", riding: "{name} 님이 주행 중입니다", ended: "{name} 님이 주행을 마쳤습니다", stopped: "더 이상 위치를 공유하지 않습니다", waiting: "첫 위치를 기다리는 중…", updated: "{ago} 업데이트됨", offline: "연결 끊김, 다시 시도하는 중…", nomap: "지도를 불러오지 못했습니다" },
+  th: { title: "กำลังเดินทาง", loading: "กำลังโหลด…", gone: "ลิงก์นี้ไม่มีอยู่แล้ว", rider: "ผู้ขับขี่", riding: "{name} กำลังเดินทาง", ended: "{name} จบทริปแล้ว", stopped: "หยุดแชร์ตำแหน่งแล้ว", waiting: "กำลังรอตำแหน่งแรก…", updated: "อัปเดตเมื่อ {ago}", offline: "ไม่มีการเชื่อมต่อ กำลังลองใหม่…", nomap: "โหลดแผนที่ไม่ได้" },
+  zh: { title: "骑行中", loading: "加载中…", gone: "此链接已失效", rider: "骑手", riding: "{name} 正在骑行", ended: "{name} 已结束行程", stopped: "已停止共享位置", waiting: "正在等待首个位置…", updated: "{ago}更新", offline: "连接中断，正在重试…", nomap: "地图加载失败" },
+  ms: { title: "Dalam perjalanan", loading: "Memuatkan…", gone: "Pautan ini tidak lagi wujud", rider: "Penunggang", riding: "{name} dalam perjalanan", ended: "{name} telah menamatkan perjalanan", stopped: "Tidak lagi berkongsi lokasi", waiting: "Menunggu lokasi pertama…", updated: "dikemas kini {ago}", offline: "Tiada sambungan, mencuba lagi…", nomap: "Peta tidak dapat dimuatkan" },
+};
+
+/** The first language of the browser's list the page has. Chinese is the Simplified one, as in the apps. */
+export function pageLanguage(accept) {
+  for (const part of String(accept || "").slice(0, 500).split(",")) {
+    const tag = part.split(";")[0].trim().toLowerCase();
+    const lang = tag.split("-")[0];
+    if (lang === "zh" && /-(hant|tw|hk|mo)\b/.test(tag) && !tag.includes("hans")) continue;
+    if (Object.hasOwn(TEXTS, lang)) return lang;
+  }
+  return "en";
+}
+
+// The map is MapLibre with OpenFreeMap, like the apps' own map: the picture tiles of openstreetmap.org don't open from
+// China. Without a map (the library didn't load, or no WebGL) the card still says who is riding and how fast.
+const MAPLIBRE = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl";
+const MAPLIBRE_JS_HASH = "sha256-vpYzxNhw4m+zfxz+XFp3GBZnEUAD6hYgeseFDY2ordE=";
+const MAPLIBRE_CSS_HASH = "sha256-V2sIX92Uh6ZaGSFTKMHghsB85b9toJtmazgG09AI2uk=";
+
+function page(id, lang) {
   if (!/^[A-Za-z0-9]{12}$/.test(id)) return new Response("not found", { status: 404 });
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8">
+  const t = TEXTS[lang];
+  const html = `<!doctype html><html lang="${lang === "zh" ? "zh-Hans" : lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>En ruta · RideScreen AA</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>${t.title} · RideScreen AA</title>
+<link rel="stylesheet" href="${MAPLIBRE}.css" integrity="${MAPLIBRE_CSS_HASH}" crossorigin="anonymous">
 <style>
 :root{--bg:#18211B;--card:#243028;--gold:#D1A955;--text:#F1F4EC;--muted:#AEBAAA}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 #map{position:absolute;inset:0}
 .card{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:1000;background:var(--card);border:1px solid #D1A95555;border-radius:18px;padding:14px 16px;box-shadow:0 6px 24px #0008}
 .brand{font-weight:900;letter-spacing:.02em}.brand b{color:var(--gold)}
-.who{font-size:20px;font-weight:800;margin:4px 0 2px}.row{color:var(--muted);font-size:14px}
+.who{font-size:20px;font-weight:800;margin:4px 0 2px;overflow-wrap:anywhere}.row{color:var(--muted);font-size:14px}
 .spd{color:var(--gold);font-weight:800}
-.dot{width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 6px #D1A95544}
+.dot{width:24px;height:24px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 6px #D1A95544,0 1px 4px #000a}
+.maplibregl-ctrl-attrib{color:#222}
 </style></head><body>
 <div id="map"></div>
 <div class="card"><div class="brand">RideScreen <b>AA</b></div>
-<div class="who" id="who">Cargando…</div><div class="row" id="row"></div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div class="who" id="who">${t.loading}</div><div class="row" id="row"></div><div class="row" id="nomap" hidden>${t.nomap}</div></div>
+<script src="${MAPLIBRE}.js" integrity="${MAPLIBRE_JS_HASH}" crossorigin="anonymous"></script>
 <script>
-const id=${JSON.stringify(id)};
-const map=L.map('map',{zoomControl:false}).setView([41.39,2.16],13);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-const icon=L.divIcon({className:'',html:'<div class="dot"></div>',iconSize:[18,18],iconAnchor:[9,9]});
-let marker=null,line=null,first=true,timer=null,since=0,pts=[],done=false;
-function ago(ts){const s=Math.max(0,Math.round((Date.now()-ts)/1000));if(s<60)return 'hace '+s+' s';const m=Math.round(s/60);return m<60?'hace '+m+' min':'hace '+Math.round(m/60)+' h'}
+const id=${JSON.stringify(id)},T=${JSON.stringify(t)},lang=${JSON.stringify(lang)};
+const who=document.getElementById('who'),row=document.getElementById('row'),nomap=document.getElementById('nomap');
+let map=null,marker=null,drawn=false,timer=null,since=0,pts=[],done=false;
+let rel=null;try{rel=new Intl.RelativeTimeFormat(lang,{style:'short'})}catch(e){}
+function ago(ts){
+  const s=Math.max(0,Math.round((Date.now()-ts)/1000)),m=Math.round(s/60);
+  const [n,unit]=s<60?[s,'second']:m<60?[m,'minute']:[Math.round(m/60),'hour'];
+  return rel?rel.format(-n,unit):n+' '+unit[0];
+}
+function trail(){return {type:'Feature',properties:{},geometry:{type:'LineString',coordinates:pts.length>1?pts:[]}}}
+function openMap(ll){
+  if(map||!nomap.hidden)return;
+  try{
+    map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:ll,zoom:14,attributionControl:false});
+    map.addControl(new maplibregl.AttributionControl({compact:true}),'top-right');
+    const dot=document.createElement('div');dot.className='dot';
+    marker=new maplibregl.Marker({element:dot}).setLngLat(ll).addTo(map);
+    map.on('load',()=>{
+      map.addSource('trail',{type:'geojson',data:trail()});
+      const line={type:'line',source:'trail',layout:{'line-cap':'round','line-join':'round'}};
+      map.addLayer({id:'edge',...line,paint:{'line-color':'#18211B','line-width':8,'line-opacity':.7}});
+      map.addLayer({id:'trail',...line,paint:{'line-color':'#D1A955','line-width':5}});
+      drawn=true;nomap.hidden=true;draw();
+    });
+    map.on('error',()=>{if(!drawn&&!done)nomap.hidden=false});   // the style didn't arrive
+  }catch(e){map=null;marker=null;nomap.hidden=false}
+}
+function draw(){if(drawn)map.getSource('trail').setData(trail())}
+function follow(ll){
+  const p=map.project(ll),b=map.getContainer(),w=b.clientWidth,h=b.clientHeight;
+  if(p.x<w*.15||p.x>w*.85||p.y<h*.15||p.y>h*.7)map.easeTo({center:ll});
+}
 async function tick(){
   try{
     const r=await fetch('/v1/live/'+id+'/pos?since='+since,{cache:'no-store'});
-    if(r.status===404){who.textContent='Este enlace ya no existe';row.textContent='';over();return}
+    if(r.status===404){who.textContent=T.gone;row.textContent='';over();return}
     const d=await r.json();
-    who.textContent=(d.name||'Motorista')+(d.ended?' ha terminado el viaje':' está en ruta');
-    if(d.ended){row.textContent='Ya no comparte su posición';over();return}
-    if(d.lat==null){row.textContent='Esperando la primera posición…';return}
-    const ll=[d.lat,d.lon];
-    if(!marker)marker=L.marker(ll,{icon}).addTo(map);else marker.setLatLng(ll);
-    if(d.trail&&d.trail.length){pts=pts.concat(d.trail).slice(-600);since=d.last||since}
-    if(pts.length>1){if(!line)line=L.polyline(pts,{color:'#D1A955',weight:5,opacity:.9}).addTo(map);else line.setLatLngs(pts)}
-    if(first){map.setView(ll,15);first=false}else if(!map.getBounds().pad(-0.2).contains(ll))map.panTo(ll);
-    row.innerHTML='<span class="spd">'+d.spd+' km/h</span> · actualizado '+ago(d.ts);
-  }catch(e){row.textContent='Sin conexión, reintentando…'}
+    who.textContent=(d.ended?T.ended:T.riding).replace('{name}',()=>d.name||T.rider);
+    if(d.ended){row.textContent=T.stopped;over();return}
+    if(d.lat==null){row.textContent=T.waiting;return}
+    const ll=[d.lon,d.lat];
+    if(d.trail&&d.trail.length){pts=pts.concat(d.trail.map(p=>[p[1],p[0]])).slice(-600);since=d.last||since}
+    const spd=document.createElement('span');spd.className='spd';spd.textContent=d.spd+' km/h';
+    row.replaceChildren(spd,' · '+T.updated.replace('{ago}',()=>ago(d.ts)));
+    openMap(ll);
+    if(map){marker.setLngLat(ll);draw();follow(ll)}
+  }catch(e){row.textContent=T.offline}
 }
-function over(){done=true;stopPolling();if(marker){marker.remove();marker=null}if(line){line.remove();line=null}pts=[]}
+function over(){done=true;stopPolling();nomap.hidden=true;if(marker){marker.remove();marker=null}pts=[];if(map)draw()}
 function startPolling(){if(!timer&&!done){tick();timer=setInterval(tick,10000)}}
 function stopPolling(){if(timer){clearInterval(timer);timer=null}}
 document.addEventListener('visibilitychange',()=>{document.hidden?stopPolling():startPolling()});
 startPolling();
 </script></body></html>`;
   return new Response(html, {
-    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" },
+    headers: {
+      "content-type": "text/html; charset=utf-8", "content-language": lang === "zh" ? "zh-Hans" : lang, "cache-control": "no-store",
+      "x-robots-tag": "noindex",
+    },
   });
 }
 
