@@ -1,11 +1,18 @@
 package dev.zanderp.opencfmoto
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
 class ClockLabTest {
+    @Test fun onlyTheDashesThatTakeTheTimeGetTheButton() {
+        assertTrue(ClockLab.canSetClock("21340")); assertTrue(ClockLab.canSetClock("37504"))
+        for (other in listOf("21334", "21313", "21321", "48405", "39605", "37501", "", null)) assertFalse("$other", ClockLab.canSetClock(other))
+    }
+
     @Before
     fun resetDefaults() {
         ClockLab.applyFrom(ClockQueryMode.EMPTY, ClockTimeSyncMode.ECHO, false, keepWifi = false)

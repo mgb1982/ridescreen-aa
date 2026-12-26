@@ -92,6 +92,13 @@ object ClockLab {
     @Volatile var lastDashBootEpochMs: Long = 0L
     @Volatile var connsThisBoot: Int = 0
 
+    /**
+     * Dashes that take the phone's time when they connect again: the 125X (21340) and the portrait Voge (37504). On any
+     * other, setting the clock by hand only cuts the picture. [model] is the one in the bike's QR, the same as its channel.
+     */
+    fun canSetClock(model: String?): Boolean =
+        model?.trim().let { it == PxcHandshake.ZONTES_CHANNEL || it == PxcHandshake.VOGE_PORTRAIT_CHANNEL }
+
     /** The line support looks for when the rider fixes the dash clock by hand ([source]: e.g. "button"). */
     fun clockWrongLine(source: String, nowMs: Long = System.currentTimeMillis()): String {
         // Dash uptime *now* (the button is pressed long after the CLIENT_INFO that gave the boot time).

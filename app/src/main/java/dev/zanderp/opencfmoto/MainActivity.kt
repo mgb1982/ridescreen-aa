@@ -1478,8 +1478,12 @@ class MainActivity : AppCompatActivity() {
         findViewById<View?>(R.id.stat_max_box)?.visibility = if (streaming) View.GONE else View.VISIBLE
         if (streaming) findViewById<TextView?>(R.id.stat_speed)?.text = live?.speedKmh?.let { FmtCore.speedValue(it.toDouble(), imperial).toString() } ?: "--"
         renderQuickRow()
-        findViewById<TextView?>(R.id.stat_clock)?.text =
-            java.text.SimpleDateFormat("HH:mm", loc).format(java.util.Date())
+        findViewById<TextView?>(R.id.stat_clock)?.let {
+            it.text = java.text.SimpleDateFormat("HH:mm", loc).format(java.util.Date())
+            // A button only with the dashes it helps ([ClockLab.canSetClock]); on the rest it is just the time.
+            val fixable = ClockLab.canSetClock(BikeMemory.lastQr(this)?.modelId)
+            (it.parent as? View)?.apply { isClickable = fixable; isFocusable = fixable }
+        }
         renderParked()
         renderLive()
         findViewById<TextView?>(R.id.stat_clock_label)?.setText(
@@ -1515,8 +1519,8 @@ class MainActivity : AppCompatActivity() {
     /** v2.3 · Tap the dash clock while projecting: set it again (one extra resync). */
     private fun wireDashClockTap() {
         val box = findViewById<View?>(R.id.stat_clock)?.parent as? View ?: return
-        box.isClickable = true
         box.setOnClickListener {
+            if (!ClockLab.canSetClock(BikeMemory.lastQr(this)?.modelId)) return@setOnClickListener
             if (ConnectionState.phase != Phase.STREAMING) {
                 Toast.makeText(this, R.string.clock_fix_not_connected, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
