@@ -3,6 +3,17 @@ answer. Built from OpenStreetMap with `scripts/camera_catalog.py` of the iOS rep
 Data (c) OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright
 Never add FR, DE or CH: camera warnings are restricted there.
 
+## Once a month
+
+From the iOS repository (one query per country to the public OpenStreetMap server; nothing else is downloaded):
+
+    py -3 -I -X utf8 scripts/camera_catalog.py --refresh SITE/data/cameras OUT_DIR ES PT AD
+
+It keeps the line (`paths`) of every average-speed section that has not moved, says what is new, gone or changed, and
+writes nothing when too many cameras are missing: look into it first (the history of the missing nodes says who removed
+them and why), then add `--accept-loss`. New sections come without a line, which the apps accept; the same command the
+same day with `--pbf CC=FILE` works them out. Then copy `ES.json`, `PT.json` and `AD.json` here.
+
 ## `paths`: the line of each average-speed section
 
 Every `type=enforcement` relation with `enforcement=average_speed` may carry an extra key:
