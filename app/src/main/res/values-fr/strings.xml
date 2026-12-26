@@ -719,6 +719,9 @@
     <string name="dep_btn_overlay">Activer la superposition</string>
     <string name="dep_btn_open_setup">Ouvrir les réglages</string>
     <string name="dep_btn_later">Plus tard</string>
+    <string name="dep_map_hint">Si tu ne peux pas l\'installer, utilise la carte RideScreen : elle n\'a besoin ni d\'Android Auto ni des services Google.</string>
+    <string name="dep_btn_use_map">Utiliser la carte RideScreen</string>
+    <string name="setup_only_map">Ce téléphone n\'a pas Google Play : la moto affichera donc la carte RideScreen. Elle n\'a besoin ni d\'Android Auto ni des services Google.</string>
     <string name="dep_toast_open_setup">Ouvre les réglages pour terminer les prérequis</string>
     <string name="dep_toast_no_play">Impossible d’ouvrir le Play Store</string>
     <string name="dep_toast_no_app_settings">Impossible d’ouvrir les paramètres de l’application</string>

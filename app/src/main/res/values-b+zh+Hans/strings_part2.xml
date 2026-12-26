@@ -359,6 +359,9 @@
     <string name="dep_btn_overlay">开启悬浮窗</string>
     <string name="dep_btn_open_setup">打开设置</string>
     <string name="dep_btn_later">稍后</string>
+    <string name="dep_map_hint">如果无法安装，请使用 RideScreen 地图：既不需要 Android Auto，也不需要 Google 服务。</string>
+    <string name="dep_btn_use_map">使用 RideScreen 地图</string>
+    <string name="setup_only_map">此手机没有 Google Play，因此摩托车仪表会显示 RideScreen 地图：既不需要 Android Auto，也不需要 Google 服务。</string>
     <string name="dep_toast_open_setup">打开设置以完成准备工作</string>
     <string name="dep_toast_no_play">无法打开 Play Store</string>
     <string name="dep_toast_no_app_settings">无法打开应用设置</string>

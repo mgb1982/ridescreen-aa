@@ -719,6 +719,9 @@
     <string name="dep_btn_overlay">Povolit překryv</string>
     <string name="dep_btn_open_setup">Otevřít nastavení</string>
     <string name="dep_btn_later">Později</string>
+    <string name="dep_map_hint">Pokud to nemůžete nainstalovat, použijte mapu RideScreen: nepotřebuje Android Auto ani služby Google.</string>
+    <string name="dep_btn_use_map">Použít mapu RideScreen</string>
+    <string name="setup_only_map">Tento telefon nemá Google Play, takže motorka ukáže mapu RideScreen. Nepotřebuje Android Auto ani služby Google.</string>
     <string name="dep_toast_open_setup">Pro dokončení předpokladů otevřete nastavení</string>
     <string name="dep_toast_no_play">Play Store se nepodařilo otevřít</string>
     <string name="dep_toast_no_app_settings">Nastavení aplikace se nepodařilo otevřít</string>

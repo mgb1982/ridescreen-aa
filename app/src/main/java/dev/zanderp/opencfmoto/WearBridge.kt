@@ -346,7 +346,14 @@ object WearBridge {
     /** One-off message to every connected watch (no lease needed: the watch's listener wakes up). */
     fun sendToWatches(ctx: Context, path: String, text: String) = broadcast(ctx.applicationContext, path, text)
 
+    /**
+     * Whether a watch can be talked to at all. On a phone with no Play services it cannot, and asking anyway makes Google's
+     * library post its own "won't run without Google Play services" notification, which is not true of this app.
+     */
+    internal fun available(ctx: Context): Boolean = SetupHelper.isPlayServicesPresent(ctx)
+
     private fun broadcast(ctx: Context, path: String, text: String) {
+        if (!available(ctx)) return
         try {
             Wearable.getNodeClient(ctx).connectedNodes.addOnSuccessListener { nodes ->
                 val client = Wearable.getMessageClient(ctx)

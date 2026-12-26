@@ -21,8 +21,11 @@ enum class ConnectMode(val stored: String) {
         /** Anything unknown (or never chosen) is Android Auto: an update must not change what Connect does. */
         fun fromStored(value: String?): ConnectMode = entries.firstOrNull { it.stored == value } ?: ANDROID_AUTO
 
-        fun load(context: Context): ConnectMode =
-            fromStored(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null))
+        /** Never chosen on a phone that cannot have Android Auto: the map, or its first Connect would ask for what it can't install. */
+        fun load(context: Context): ConnectMode {
+            val stored = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+            return if (stored == null && SetupHelper.onlyTheMap(context)) MAP else fromStored(stored)
+        }
 
         fun save(context: Context, mode: ConnectMode) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, mode.stored).apply()

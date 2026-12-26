@@ -182,10 +182,13 @@ object Parking {
 
     fun distanceText(ctx: Context, meters: Int): String = FmtCore.short(meters, Fmt.imperial(ctx), Locale.getDefault())
 
-    /** Google Maps (or any maps app) walking directions to the bike. */
+    /** Google Maps (or any maps app) walking directions to the bike; in mainland China, where Google does not open, the spot in Amap. */
     fun walkIntent(spot: Spot): Intent = Intent(
         Intent.ACTION_VIEW,
-        Uri.parse("https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lon}&travelmode=walking"),
+        Uri.parse(
+            if (ChinaRegion.inMainland(spot.lat, spot.lon)) CrashPlace.link(spot.lat, spot.lon, china = true)
+            else "https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lon}&travelmode=walking",
+        ),
     ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     fun json(spot: Spot?): String =

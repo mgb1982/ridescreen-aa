@@ -725,6 +725,9 @@
     <string name="dep_btn_overlay">오버레이 사용</string>
     <string name="dep_btn_open_setup">Setup 열기</string>
     <string name="dep_btn_later">나중에</string>
+    <string name="dep_map_hint">설치할 수 없다면 RideScreen 지도를 사용하세요. Android Auto도 Google 서비스도 필요하지 않습니다.</string>
+    <string name="dep_btn_use_map">RideScreen 지도 사용</string>
+    <string name="setup_only_map">이 휴대폰에는 Google Play가 없어 오토바이에 RideScreen 지도가 표시됩니다. Android Auto도 Google 서비스도 필요하지 않습니다.</string>
     <string name="dep_toast_open_setup">Setup을 열어 사전 요구 사항을 완료하세요</string>
     <string name="dep_toast_no_play">Play Store를 열 수 없습니다</string>
     <string name="dep_toast_no_app_settings">앱 설정을 열 수 없습니다</string>

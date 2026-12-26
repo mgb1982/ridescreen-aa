@@ -721,6 +721,9 @@
     <string name="dep_btn_overlay">Ativar sobreposição</string>
     <string name="dep_btn_open_setup">Abrir configuração</string>
     <string name="dep_btn_later">Mais tarde</string>
+    <string name="dep_map_hint">Se não conseguires instalá-lo, usa o mapa RideScreen: não precisa do Android Auto nem dos serviços Google.</string>
+    <string name="dep_btn_use_map">Usar o mapa RideScreen</string>
+    <string name="setup_only_map">Este telemóvel não tem Google Play, por isso a mota vai mostrar o mapa RideScreen. Não precisa do Android Auto nem dos serviços Google.</string>
     <string name="dep_toast_open_setup">Abre a configuração para concluir os pré-requisitos</string>
     <string name="dep_toast_no_play">Não foi possível abrir a Play Store</string>
     <string name="dep_toast_no_app_settings">Não foi possível abrir as definições da aplicação</string>

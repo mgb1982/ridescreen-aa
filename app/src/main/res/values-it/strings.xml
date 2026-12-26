@@ -716,6 +716,9 @@
     <string name="dep_btn_overlay">Attiva overlay</string>
     <string name="dep_btn_open_setup">Apri configurazione</string>
     <string name="dep_btn_later">Più tardi</string>
+    <string name="dep_map_hint">Se non puoi installarlo, usa la mappa RideScreen: non richiede né Android Auto né i servizi Google.</string>
+    <string name="dep_btn_use_map">Usa la mappa RideScreen</string>
+    <string name="setup_only_map">Questo telefono non ha Google Play, quindi la moto mostrerà la mappa RideScreen. Non richiede né Android Auto né i servizi Google.</string>
     <string name="dep_toast_open_setup">Apri la configurazione per completare i prerequisiti</string>
     <string name="dep_toast_no_play">Impossibile aprire il Play Store</string>
     <string name="dep_toast_no_app_settings">Impossibile aprire le impostazioni dell\'app</string>

@@ -113,7 +113,8 @@ class BlackBoxActivity : AppCompatActivity() {
             appendLine("${getString(R.string.bb_peak_g)}: ${"%.1f g".format(s.peakG)}")
             appendLine("${getString(R.string.bb_tilt_impact)}: ${s.tiltAtImpact?.let { "${it.toInt()}°" } ?: dash}")
             appendLine("${getString(R.string.bb_heading)}: ${s.bearing?.let { compass(it) } ?: dash}")
-            if (s.lat != null && s.lon != null) appendLine("${getString(R.string.bb_place)}: https://maps.google.com/?q=%.6f,%.6f".format(Locale.US, s.lat, s.lon))
+            if (s.lat != null && s.lon != null) appendLine("${getString(R.string.bb_place)}: " +
+                CrashPlace.link(s.lat, s.lon, china = ChinaRegion.inMainland(s.lat, s.lon)))
             appendLine()
             appendLine(getString(R.string.bb_disclaimer))
         }

@@ -5,6 +5,7 @@ package dev.zanderp.opencfmoto
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.IOException
 import kotlin.concurrent.thread
 import kotlin.math.abs
 import kotlin.math.asin
@@ -69,6 +70,8 @@ object NominatimSearch {
     const val DEFAULT_SOURCE = ""
     private val tickets = SearchTickets()
     private const val PHOTON_TIMEOUT_MS = 5_000
+    /** Nominatim can't be reached from mainland China (25 Dec 2026): each search that needed it waited in vain, then said it failed. */
+    private val nominatimPause = ServerPause(10 * 60_000L)
 
     fun search(
         query: String, nearLat: Double? = null, nearLon: Double? = null, liveOnly: Boolean = false,
@@ -84,16 +87,14 @@ object NominatimSearch {
         val number = PlaceSearchLogic.houseNumber(q)
         val result = if (nearLat != null && nearLon != null) {
             val t0 = System.currentTimeMillis()
-            var photon = runCatching { searchPhotonBiased(q, nearLat, nearLon) }.getOrElse { err ->
-                LogBus.log("[search] Photon failed: $err")
-                emptyList()
-            }
+            val asked = runCatching { searchPhotonBiased(q, nearLat, nearLon) }.onFailure { LogBus.log("[search] Photon failed: $it") }
+            var photon = asked.getOrDefault(emptyList())
             if (!wanted()) return emptyList()
             // A street with its number: Photon often answers with the street alone. Nominatim knows the door
             // when it is mapped, so its answer goes first.
             var doors = 0
             if (!liveOnly && number != null && photon.none { PlaceSearchLogic.sameNumber(it.houseNumber, number) }) {
-                val exact = runCatching { searchNominatim(q, nearLat, nearLon) }.getOrDefault(emptyList())
+                val exact = runCatching { askNominatim(q, nearLat, nearLon, asked.isSuccess) }.getOrDefault(emptyList())
                     .filter { PlaceSearchLogic.sameNumber(it.houseNumber, number) }
                 doors = exact.size
                 photon = exact + photon
@@ -101,15 +102,43 @@ object NominatimSearch {
             LogBus.log("[search] ${q.length} letters${if (number != null) ", house number ($doors doors from Nominatim)" else ""}: " +
                 "${photon.size} results in ${System.currentTimeMillis() - t0} ms")
             if (photon.isNotEmpty() || liveOnly) rankScored(photon, q, nearLat, nearLon)
-            else rankScored(searchNominatim(q, nearLat, nearLon), q, nearLat, nearLon)
+            else rankScored(askNominatim(q, nearLat, nearLon, asked.isSuccess), q, nearLat, nearLon)
         } else if (liveOnly) {
             emptyList()
         } else {
-            rankScored(searchNominatim(q, nearLat, nearLon), q, nearLat, nearLon)
+            rankScored(searchAnywhere(q), q, nearLat, nearLon)
         }
         // A live (Photon-only) answer is not kept: the full search may add the exact door from Nominatim.
         if (result.isNotEmpty() && !liveOnly) cachePut(cacheKey, result)
         return result
+    }
+
+    /** Nominatim, unless it is known not to answer here. [photonAnswered]: there is internet, so not reaching it is its own fault. */
+    private fun askNominatim(q: String, nearLat: Double, nearLon: Double, photonAnswered: Boolean): List<ScoredPlace> {
+        if (nominatimPause.on(System.currentTimeMillis())) return emptyList()
+        return try {
+            searchNominatim(q, nearLat, nearLon)
+        } catch (e: IOException) {
+            if (e is AppHttp.HttpError || !photonAnswered) throw e
+            pauseNominatim(e)
+            emptyList()
+        }
+    }
+
+    /** With no position yet. Photon needs none either: it answers where Nominatim can't be reached. */
+    private fun searchAnywhere(q: String): List<ScoredPlace> {
+        var failed: IOException? = null
+        if (!nominatimPause.on(System.currentTimeMillis())) {
+            try { return searchNominatim(q, null, null) } catch (e: IOException) { if (e is AppHttp.HttpError) throw e; failed = e }
+        }
+        val found = fetchPhoton(q, null, null, limit = 12, settlementsOnly = false)   // with no internet this fails too
+        failed?.let { pauseNominatim(it) }
+        return found
+    }
+
+    private fun pauseNominatim(e: IOException) {
+        nominatimPause.start(System.currentTimeMillis())
+        LogBus.log("[search] Nominatim can't be reached (${e.javaClass.simpleName}) and Photon can: not asked for 10 min")
     }
 
     // --- Tiny LRU cache so retyping / re-searching the same thing doesn't re-hit the network. ---
@@ -146,16 +175,15 @@ object NominatimSearch {
 
     private fun fetchPhoton(
         query: String,
-        nearLat: Double,
-        nearLon: Double,
+        nearLat: Double?,
+        nearLon: Double?,
         limit: Int,
         settlementsOnly: Boolean,
     ): List<ScoredPlace> {
         val enc = AppHttp.encode(query)
         val bias = if (settlementsOnly) 0.12 else 0.2
-        var url =
-            "https://photon.komoot.io/api/?q=$enc&lat=$nearLat&lon=$nearLon&limit=$limit" +
-                "&location_bias_scale=$bias&lang=default"
+        var url = "https://photon.komoot.io/api/?q=$enc&limit=$limit&lang=default"
+        if (nearLat != null && nearLon != null) url += "&lat=$nearLat&lon=$nearLon&location_bias_scale=$bias"
         if (settlementsOnly) {
             url += "&osm_tag=place:city&osm_tag=place:town&osm_tag=place:municipality"
         }
@@ -209,7 +237,7 @@ object NominatimSearch {
         // Nominatim usage policy: at most 1 request/second from a single source.
         AppHttp.throttle("nominatim.openstreetmap.org", 1_100)
         run {
-            val arr = JSONArray(AppHttp.getText(url))
+            val arr = JSONArray(AppHttp.getText(url, connectTimeoutMs = PHOTON_TIMEOUT_MS))
             return buildList {
                 for (i in 0 until arr.length()) {
                     val o = arr.getJSONObject(i)
@@ -358,4 +386,11 @@ internal class SearchTickets {
     companion object {
         fun key(source: String, liveOnly: Boolean): String = source + if (liveOnly) "#live" else "#full"
     }
+}
+
+/** A server that can't be reached while another one can is left alone for [ms]: waiting for it every time only makes the rider wait. */
+internal class ServerPause(private val ms: Long) {
+    @Volatile private var until = 0L
+    fun on(now: Long): Boolean = now < until
+    fun start(now: Long) { until = now + ms }
 }

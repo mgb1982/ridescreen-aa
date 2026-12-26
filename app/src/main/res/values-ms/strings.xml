@@ -715,6 +715,9 @@
     <string name="dep_btn_overlay">Dayakan tindanan</string>
     <string name="dep_btn_open_setup">Buka Persediaan</string>
     <string name="dep_btn_later">Nanti</string>
+    <string name="dep_map_hint">Jika anda tidak dapat memasangnya, gunakan peta RideScreen: ia tidak memerlukan Android Auto mahupun perkhidmatan Google.</string>
+    <string name="dep_btn_use_map">Gunakan peta RideScreen</string>
+    <string name="setup_only_map">Telefon ini tiada Google Play, jadi motosikal akan memaparkan peta RideScreen. Ia tidak memerlukan Android Auto mahupun perkhidmatan Google.</string>
     <string name="dep_toast_open_setup">Buka Persediaan untuk melengkapkan prasyarat</string>
     <string name="dep_toast_no_play">Tidak dapat membuka Play Store</string>
     <string name="dep_toast_no_app_settings">Tidak dapat membuka tetapan apl</string>

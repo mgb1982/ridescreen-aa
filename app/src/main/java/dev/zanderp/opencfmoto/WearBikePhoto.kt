@@ -24,6 +24,7 @@ object WearBikePhoto {
     /** [force]: the watch reported it has no photo — resend even if we think it was sent (≤ 1 per 5 min). */
     fun push(ctx: Context, force: Boolean = false) {
         val app = ctx.applicationContext
+        if (!WearBridge.available(app)) return
         if (force) {
             val now = System.currentTimeMillis()
             if (now - lastForcedAt < 5 * 60_000L) return
