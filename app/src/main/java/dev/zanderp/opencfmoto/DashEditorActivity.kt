@@ -8,8 +8,11 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.SystemClock
 import android.util.Base64
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -36,6 +39,8 @@ import java.io.File
  */
 class DashEditorActivity : AppCompatActivity() {
     private lateinit var web: WebView
+    private var lastCrashMs = 0L
+    private var pageDead = false
     @Volatile private var dirty = false
     private var fileCallback: ValueCallback<Array<Uri>>? = null
 
@@ -44,10 +49,22 @@ class DashEditorActivity : AppCompatActivity() {
         fileCallback = null
     }
 
-    @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        onBackPressedDispatcher.addCallback(this) {
+            if (!dirty) finish() else AlertDialog.Builder(this@DashEditorActivity)
+                .setMessage(R.string.dash_editor_leave)
+                .setPositiveButton(R.string.dash_editor_leave_yes) { _, _ -> discardAndFinish() }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+        // The page keeps its own draft. Opened again after the system closed it, it goes back to the changes by itself.
+        openPage(resume = savedInstanceState?.getBoolean(STATE_DIRTY) == true)
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun openPage(resume: Boolean) {
         web = WebView(this).apply {
             setBackgroundColor(RideColors.of(context, R.color.bg))
             settings.javaScriptEnabled = true
@@ -59,6 +76,11 @@ class DashEditorActivity : AppCompatActivity() {
                     serve(request.url)
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
                     request.url.host != HOST   // stays inside the editor
+                /** Without this, Android closes the whole app (and the dash with it) when the page's process dies. */
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                    pageGone(view, detail.didCrash())
+                    return true
+                }
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onShowFileChooser(
@@ -84,31 +106,39 @@ class DashEditorActivity : AppCompatActivity() {
             v.setPadding(b.left, b.top, b.right, b.bottom)
             insets
         }
-        onBackPressedDispatcher.addCallback(this) {
-            if (!dirty) finish() else AlertDialog.Builder(this@DashEditorActivity)
-                .setMessage(R.string.dash_editor_leave)
-                .setPositiveButton(R.string.dash_editor_leave_yes) { _, _ -> finish() }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
-        }
-        if (savedInstanceState == null) {
-            val lang = resources.configuration.locales[0].language
-            val pack = intent.getStringExtra(EXTRA_PACK)?.let { "&pack=" + Uri.encode(it) } ?: ""
-            web.loadUrl("https://$HOST/editor/index.html?lang=$lang$pack")
-        } else {
-            web.restoreState(savedInstanceState)
-        }
+        val lang = resources.configuration.locales[0].language
+        web.loadUrl(pageUrl(lang, intent.getStringExtra(EXTRA_PACK)?.let(Uri::encode), resume))
+    }
+
+    /** The page's process died (usually short of memory): open it again. If it dies again at once, close only the editor; the draft stays for the next time. */
+    private fun pageGone(view: WebView, crashed: Boolean) {
+        val now = SystemClock.elapsedRealtime()
+        val again = lastCrashMs != 0L && now - lastCrashMs < 15_000L
+        lastCrashMs = now
+        LogBus.log("[editor] page closed by the system (crash=$crashed, unsaved=$dirty)" + if (again) ", again: closing the editor" else ", opening it again")
+        fileCallback = null
+        (view.parent as? ViewGroup)?.removeView(view)
+        view.destroy()
+        if (view !== web || isFinishing || isDestroyed) return
+        if (again) { pageDead = true; finish() } else openPage(resume = dirty)
+    }
+
+    /** The rider leaves without saving: the page forgets its draft, and then the screen closes (also if the page does not answer). */
+    private fun discardAndFinish() {
+        dirty = false
+        web.evaluateJavascript("window.editorDiscard ? editorDiscard().then(() => RideScreenApp.close()) : RideScreenApp.close()", null)
+        web.postDelayed({ if (!isFinishing) finish() }, 800)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        web.saveState(outState)
+        outState.putBoolean(STATE_DIRTY, dirty)
     }
 
     override fun onDestroy() {
         fileCallback?.onReceiveValue(null)
         fileCallback = null
-        web.destroy()
+        if (!pageDead) web.destroy()
         super.onDestroy()
     }
 
@@ -169,6 +199,12 @@ class DashEditorActivity : AppCompatActivity() {
             return if (f.isFile) Base64.encodeToString(f.readBytes(), Base64.NO_WRAP) else ""
         }
 
+        /** A step of picking a picture, for the report: its type and size, never its name or its contents. */
+        @JavascriptInterface
+        fun notePicture(step: String?, detail: String?) {
+            LogBus.log("[editor] picture ${oneLine(step, 20)} ${oneLine(detail, 120)}".trimEnd())
+        }
+
         @JavascriptInterface
         fun setDirty(d: Boolean) { dirty = d }
 
@@ -177,7 +213,15 @@ class DashEditorActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** Text from the page as one short line of the report. */
+        internal fun oneLine(s: String?, max: Int): String = s.orEmpty().take(max).map { if (it.isISOControl()) ' ' else it }.joinToString("")
+
+        /** [pack] already encoded. `resume=1` only when there were unsaved changes: the page recovers them without asking. */
+        internal fun pageUrl(lang: String, pack: String?, resume: Boolean): String =
+            "https://$HOST/editor/index.html?lang=$lang" + (pack?.let { "&pack=$it" } ?: "") + (if (resume) "&resume=1" else "")
+
         const val EXTRA_PACK = "pack"
+        private const val STATE_DIRTY = "dirty"
         /** A name that never reaches the network: every request to it is answered by [serve]. */
         private const val HOST = "appassets.androidplatform.net"
         private val FONTS = mapOf(

@@ -94,7 +94,7 @@ let lastSaved = '';
 function setDirty(d) {
   S.dirty = d;
   try { APP && APP.setDirty(d); } catch (e) { /* older app */ }
-  if (d) Draft.later();   // cleared only when saved or discarded, never by opening or starting a design
+  if (d) Draft.later(); else Draft.cancel();   // cleared only when saved or discarded, never by opening or starting a design
 }
 /** The design in progress, kept in the browser (IndexedDB) a moment after every change; cleared once saved. */
 const Draft = {
@@ -110,8 +110,12 @@ const Draft = {
       } catch (e) { ko(e); }
     });
   },
-  async tx(mode, fn) { const db = await this.open(); return new Promise((ok, ko) => { const t = db.transaction('draft', mode); const req = fn(t.objectStore('draft')); t.oncomplete = () => ok(req && req.result); t.onerror = () => ko(t.error); }); },
-  later() { clearTimeout(this.timer); this.timer = setTimeout(() => this.save(), 1500); },
+  async tx(mode, fn) { const db = await this.open(); return new Promise((ok, ko) => { const t = db.transaction('draft', mode); const req = fn(t.objectStore('draft')); if (mode === 'readwrite' && t.commit) t.commit(); t.oncomplete = () => ok(req && req.result); t.onerror = () => ko(t.error); }); },
+  later() { clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 1500); },
+  /** Nothing left to keep: a save still waiting would store a design without changes. */
+  cancel() { clearTimeout(this.timer); this.timer = 0; },
+  /** Save now what is waiting: the page may be closed by the system at any moment once hidden. */
+  flush() { if (!this.timer) return; this.cancel(); this.save(); },
   async save() {
     try {
       const L = [...(S.night || []), ...(S.day || [])];
@@ -121,7 +125,7 @@ const Draft = {
     } catch (e) { /* private mode or no storage: the editor still works */ }
   },
   async load() { try { return await this.tx('readonly', (st) => st.get('current')); } catch (e) { return null; } },
-  async clear() { clearTimeout(this.timer); try { await this.tx('readwrite', (st) => st.delete('current')); } catch (e) { /* nothing kept */ } },
+  async clear() { this.cancel(); try { await this.tx('readwrite', (st) => st.delete('current')); } catch (e) { /* nothing kept */ } },
 };
 async function restoreDraft(d) {
   S.images.clear();
@@ -335,12 +339,33 @@ function uniqueName(base, ext) {
 }
 const canvasBytes = (c, type, q) => new Promise((ok) => c.toBlob(async (b) => ok(new Uint8Array(await b.arrayBuffer())), type, q));
 
+/** A line in the app's report about picking a picture: the step, and its type and size. Never its name or its contents. */
+function notePicture(step, detail = '') {
+  try { if (APP && APP.notePicture) Promise.resolve(APP.notePicture(step, String(detail).slice(0, 120))).catch(() => {}); } catch (e) { /* older app */ }
+}
+/** Longest file handed to the app, which gets it as text; a bigger one is opened here. */
+const MAX_TO_APP = 32 * 1024 * 1024;
+/**
+ * The picked file, opened. The app makes it small first when it can: a camera picture of 48 megapixels takes 190 MB
+ * opened at full size, enough for the phone to close this page. [side]: the longest side needed.
+ */
+async function openPicture(file, side) {
+  if (APP && APP.shrinkPicture && file.size <= MAX_TO_APP) {
+    try {
+      const res = JSON.parse(await APP.shrinkPicture(b64(new Uint8Array(await file.arrayBuffer())), side));
+      if (res.ok) return await createImageBitmap(new Blob([unb64(res.data)], { type: res.type }));
+      notePicture('not_shrunk', res.error);
+    } catch (e) { notePicture('not_shrunk', e && e.name); }
+  }
+  return createImageBitmap(file);
+}
+
 /**
  * A picture the rider picked. Background: kept whole (longest side up to 2048 px, JPEG) and placed to cover the
  * screen, so it can be framed later with a pinch; [rect] is where it starts. Sticker: ≤1024 px PNG.
  */
 async function pictureFromFile(file, background) {
-  const src = await createImageBitmap(file);
+  const src = await openPicture(file, background ? DP.MAX_SIDE : 1024);
   const c = document.createElement('canvas');
   const k = Math.min(1, (background ? DP.MAX_SIDE : 1024) / Math.max(src.width, src.height));
   c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
@@ -353,15 +378,37 @@ async function pictureFromFile(file, background) {
 }
 
 let pendingImage = null;
-$('#file-image').addEventListener('change', async (e) => {
-  const f = e.target.files[0]; e.target.value = '';
-  if (!f || !pendingImage) return;
+$('#file-image').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; usePicked(f); });
+/** [f]: what was picked, a File or a Blob; it goes where it was asked for. */
+async function usePicked(f) {
+  if (!pendingImage) { notePicture('not_expected'); if (f) pictureFailed(); return; }
   const job = pendingImage; pendingImage = null;
+  if (!f || !f.size) { notePicture('empty', f ? f.type : 'no file'); pictureFailed(); return; }
+  notePicture('got', `${f.type || 'no type'}, ${Math.ceil(f.size / 1024)} KB`);
   busy(true);
-  try { await job(f); } catch (err) { toast(T('err_image')); console.error(err); }
+  try { await job(f); notePicture('placed'); } catch (err) { notePicture('failed', err && err.name); pictureFailed(); console.error(err); }
   busy(false);
-});
-function pickImage(job) { pendingImage = job; $('#file-image').click(); }
+}
+// Closed without a picture: the rider left, or the phone could not hand it over (it does not say which).
+$('#file-image').addEventListener('cancel', () => { pendingImage = null; notePicture('none'); });
+/** The app shows its own list when it can (a list of the page's closes if the phone takes the page off the screen for a moment). */
+async function pickImage(job) {
+  pendingImage = job; notePicture('asked');
+  if (!APP || !APP.pickPicture) { $('#file-image').click(); return; }
+  let res, picked;
+  busy(true);
+  try {
+    res = JSON.parse(await APP.pickPicture(DP.MAX_SIDE)) || { error: 'no answer' };
+    if (res.ok) picked = new Blob([unb64(res.data)], { type: res.type });
+  } catch (e) { res = { error: e && e.name }; }
+  busy(false);
+  if (picked) { await usePicked(picked); return; }
+  pendingImage = null;
+  if (res.none) { notePicture('none'); return; }
+  notePicture('failed', res.error); pictureFailed();
+}
+/** Stays until it is read: a passing note at the bottom was easy to miss. */
+function pictureFailed() { dialog(el('p', { text: T('err_image') }), [['OK', null, 'primary']]); }
 
 /** A dark gradient so a new design isn't empty. */
 async function defaultBackground() {
@@ -1029,19 +1076,31 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') { S.sel = -1; refresh(); }
 });
 window.addEventListener('beforeunload', (e) => { if (S.dirty && !APP) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) Draft.flush(); });
+window.addEventListener('pagehide', () => Draft.flush());
 /** Called by the app when the rider presses Back: true = may close now. */
 window.editorCanLeave = () => !S.dirty;
-if (APP) { $('#btn-back').hidden = false; $('#btn-back').addEventListener('click', () => confirmThen(T('confirm_leave'), () => { setDirty(false); APP.close(); })); }
+/** Called by the app when the rider leaves without saving: the draft goes too. The promise ends when it is gone. */
+window.editorDiscard = () => Draft.clear();
+if (APP) { $('#btn-back').hidden = false; $('#btn-back').addEventListener('click', () => confirmThen(T('confirm_leave'), async () => {
+  setDirty(false);
+  await Promise.race([Draft.clear(), new Promise((ok) => setTimeout(ok, 700))]);   // storage that does not answer must not keep the page open
+  APP.close();
+})); }
 
 (async () => {
   translate();
   busy(true);
   try { await Promise.all(Object.values(DP.FONTS).map((f) => document.fonts.load(`20px "${f}"`))); } catch (e) { /* drawn with a fallback */ }
   busy(false);
-  const want = new URLSearchParams(location.search).get('pack');
-  if (APP && want) { try { const b = APP.readPack(want); if (b) { await openBytes(unb64(b), true); return; } } catch (e) { /* start blank */ } }
+  const query = new URLSearchParams(location.search), want = query.get('pack');
+  // Read before opening anything: the first change made afterwards replaces it.
   const d = await Draft.load();
-  await newPack();
+  // resume=1: the system closed the page while there were changes and the app has opened it again. Back to them without
+  // asking; the first setDirty the app gets says whether they were recovered (true) or not (false).
+  if (d && d.json && query.get('resume') === '1') { try { await restoreDraft(d); return; } catch (e) { /* start as usual */ } }
+  if (APP && want) { try { const b = APP.readPack(want); if (b) await openBytes(unb64(b), true); } catch (e) { /* start blank */ } }
+  if (S.savedId == null) await newPack();   // nothing asked for, or it could not be opened
   if (d && d.json) {
     const name = (() => { try { return JSON.parse(d.json).meta.name; } catch (e) { return ''; } })();
     dialog(el('p', { text: T('draft_found').replace('%s', name) }), [[T('draft_discard'), () => Draft.clear()], [T('draft_restore'), () => restoreDraft(d), 'primary']]);
