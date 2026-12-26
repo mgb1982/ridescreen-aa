@@ -1143,7 +1143,10 @@ class MainActivity : AppCompatActivity() {
         val saved = BikeMemory.lastQr(this) ?: return
         // On a plain open (not an explicit tap), only with the bike in sight: resuming starts the session all over again.
         if (!explicit) when (BikeLookout.near(this, saved)) {
-            BikeLookout.Near.SEEN, BikeLookout.Near.CANNOT_LOOK -> stopLooking()
+            BikeLookout.Near.SEEN, BikeLookout.Near.CANNOT_LOOK -> {
+                if (!LockHold.allowsAuto(this, LockHold.Trigger.APP_OPENED)) { lookFor(saved); return }
+                stopLooking()
+            }
             BikeLookout.Near.NOT_SEEN, BikeLookout.Near.UNKNOWN -> { lookFor(saved); return }
         }
         intent?.removeExtra(AndroidAutoService.EXTRA_RESUME)
@@ -1252,6 +1255,11 @@ class MainActivity : AppCompatActivity() {
             lookFor(saved)
             return
         }
+        // Locked from the app a moment ago with the dash still on, or importing from the bike's camera: not a new ride.
+        if (!LockHold.allowsAuto(this, LockHold.Trigger.APP_OPENED)) {
+            lookFor(saved)
+            return
+        }
         stopLooking()
 
         // Committed to connecting — latch so an activity recreation (Google AA foregrounding) or a
@@ -1291,6 +1299,7 @@ class MainActivity : AppCompatActivity() {
     private fun lookFor(qr: QrData) {
         if (lookout != null || !resumedNow) return
         lookout = BikeLookout(this, qr) { near ->
+            if (near == BikeLookout.Near.NOT_SEEN) LockHold.onWifiGone(this)
             if (near != BikeLookout.Near.SEEN) return@BikeLookout
             maybeAutoConnect()
             maybeResumeFromParked(null)

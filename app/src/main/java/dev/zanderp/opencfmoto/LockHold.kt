@@ -14,6 +14,7 @@ import android.os.SystemClock
  *  - an unlock from the app, or
  *  - the bike's Wi-Fi was seen gone (the dash switched off), or
  *  - the dash's Bluetooth connects again at least [BT_GRACE_MS] after the lock, or
+ *  - the app is opened next to a dash that is on at least [APP_GRACE_MS] after the lock, or
  *  - [MAX_HOLD_MS] passed (safety net).
  * A Connect tapped by the rider is never held. Kept in prefs so a restarted process still honours it.
  */
@@ -22,9 +23,11 @@ object LockHold {
     private const val KEY_AT = "at_elapsed"
     private const val KEY_GONE = "gone"
     const val BT_GRACE_MS = 90_000L
+    /** By then a locked bike has long switched its dash off: one that is on belongs to a new ride. */
+    const val APP_GRACE_MS = 10 * 60_000L
     const val MAX_HOLD_MS = 2 * 3600_000L
 
-    enum class Trigger { WIFI_SEEN, BT_CONNECTED }
+    enum class Trigger { WIFI_SEEN, BT_CONNECTED, APP_OPENED }
 
     /** Pure decision (unit tested). [heldAt] 0 = no hold. */
     internal fun allows(heldAt: Long, now: Long, sawGone: Boolean, trigger: Trigger): Boolean = when {
@@ -33,6 +36,7 @@ object LockHold {
         now - heldAt >= MAX_HOLD_MS -> true
         sawGone -> true
         trigger == Trigger.BT_CONNECTED && now - heldAt >= BT_GRACE_MS -> true
+        trigger == Trigger.APP_OPENED && now - heldAt >= APP_GRACE_MS -> true
         else -> false
     }
 
@@ -49,7 +53,7 @@ object LockHold {
         LogBus.log("[LOCK-HOLD] released ($why)")
     }
 
-    /** The low-power wait saw a fresh scan without the bike's Wi-Fi: the dash is off. */
+    /** A fresh scan without the bike's Wi-Fi: the dash is off. */
     fun onWifiGone(ctx: Context) {
         val p = prefs(ctx)
         if (p.getLong(KEY_AT, 0L) <= 0L || p.getBoolean(KEY_GONE, false)) return
