@@ -169,6 +169,28 @@ object BikeWifi {
             }
         }
         registerCallback()
+        repeatFirstRequestLater(app)
+    }
+
+    /** See [RejoinSchedule.FIRST_JOIN_REPEAT_MS]. */
+    private fun repeatFirstRequestLater(app: Context) {
+        val knownBike = BikeMemory.winningTransport(app, ssid) == "AP"
+        val wasInFront = ourScreenInFront()
+        val asked = requestedAt
+        handler.postDelayed({
+            if (!active || firstDelivered || requestedAt != asked) return@postDelayed
+            if (!RejoinSchedule.repeatFirstJoin(knownBike, wasInFront, ourScreenInFront())) return@postDelayed
+            logCb?.invoke("[WIFI] $ssid not in after ${RejoinSchedule.FIRST_JOIN_REPEAT_MS / 1000} s — asking again")
+            registerCallback()
+        }, RejoinSchedule.FIRST_JOIN_REPEAT_MS)
+    }
+
+    private fun ourScreenInFront(): Boolean = try {
+        val state = android.app.ActivityManager.RunningAppProcessInfo()
+        android.app.ActivityManager.getMyMemoryState(state)
+        state.importance == android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
+    } catch (_: Exception) {
+        false
     }
 
     /**

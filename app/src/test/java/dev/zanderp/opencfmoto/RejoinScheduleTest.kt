@@ -43,4 +43,11 @@ class RejoinScheduleTest {
         }
         assertTrue("requests=$n", n in 15..30)
     }
+
+    @Test fun firstRequestIsRepeatedOnlyForAKnownBikeAndNeverOverThePhonesPicker() {
+        assertEquals(true, RejoinSchedule.repeatFirstJoin(knownBike = true, wasInFront = true, inFrontNow = true))
+        assertEquals("started by Bluetooth, no picker", true, RejoinSchedule.repeatFirstJoin(true, wasInFront = false, inFrontNow = false))
+        assertEquals("something covers our screen", false, RejoinSchedule.repeatFirstJoin(true, wasInFront = true, inFrontNow = false))
+        for (a in listOf(true, false)) for (b in listOf(true, false)) assertEquals("new bike", false, RejoinSchedule.repeatFirstJoin(false, a, b))
+    }
 }

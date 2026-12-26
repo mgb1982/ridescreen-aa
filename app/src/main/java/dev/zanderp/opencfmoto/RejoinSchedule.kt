@@ -27,6 +27,21 @@ object RejoinSchedule {
         return if (elapsedSinceLossMs < FAST_WINDOW_MS) fast else maxOf(fast, SLOW_PERIOD_MS - REQUEST_MS)
     }
 
+    /**
+     * The first request of a connect is repeated once at this point. Asked with the ignition just switched on, the phone
+     * looks before the bike's Wi-Fi exists and then takes its time to look again: 19 of 58 joins needed 22 to 46 s, and
+     * none came in between 14 and 22 s, so nothing under way is cut here (25 Dec 2026).
+     */
+    const val FIRST_JOIN_REPEAT_MS = 14_000L
+
+    /**
+     * Whether to repeat it. Only for a bike this phone has joined before ([knownBike]): for a new one Android is asking the
+     * rider, and a second request would close that window. If our screen was in front and no longer is, that window may
+     * be what covers it, so no either.
+     */
+    fun repeatFirstJoin(knownBike: Boolean, wasInFront: Boolean, inFrontNow: Boolean): Boolean =
+        knownBike && (!wasInFront || inFrontNow)
+
     /** A request the phone answered in less than this was refused, not timed out. */
     const val REFUSED_UNDER_MS = 5_000L
     const val FIRST_JOIN_RETRY_MS = 4_000L
