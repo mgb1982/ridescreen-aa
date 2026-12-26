@@ -201,7 +201,7 @@
     <string name="setup_2_permissions">2. Autorisations</string>
     <string name="setup_camera_scan_the_dash_qr_location_join_the_bike_w">Caméra (pour scanner le QR du tableau de bord), localisation (pour rejoindre le Wi-Fi de la moto), notifications (pour que l’application continue de fonctionner pendant que tu roules).</string>
     <string name="setup_grant_permissions">Accorder des autorisations</string>
-    <string name="setup_app_settings">Paramètres de l\'application</string>
+    <string name="setup_app_settings">Réglages de l\'app</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Mode unité principale dans Android Auto</string>
     <string name="setup_in_android_auto_settings_tap_version_10_times_to">Dans les paramètres d’Android Auto, appuie environ 10 fois sur « Version » pour déverrouiller les paramètres développeur, puis active « Ajouter de nouvelles voitures à Android Auto » / « Sources inconnues ». (Vérification automatique impossible.)</string>
     <string name="setup_android_auto_settings">Paramètres Android Auto</string>

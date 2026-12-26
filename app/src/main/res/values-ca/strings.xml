@@ -295,7 +295,7 @@
     <string name="setup_all_granted">Tot concedit</string>
     <string name="setup_camera_scan_the_dash_qr_location_join_the_bike_w">Càmera (escaneja el QR del quadre), Ubicació (uneix-te a la xarxa Wi-Fi de la moto), Notificacions (segueix funcionant mentre condueixes).</string>
     <string name="setup_grant_permissions">Concedeix permisos</string>
-    <string name="setup_app_settings">Configuració de l\'aplicació</string>
+    <string name="setup_app_settings">Configuració de l\'app</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Mode unitat principal a Android Auto</string>
     <string name="setup_in_android_auto_settings_tap_version_10_times_to">A la configuració d\'Android Auto, toca «Version» unes 10 vegades per desbloquejar la configuració de desenvolupador, després activa «Afegeix cotxes nous a Android Auto» / «Fonts desconegudes». (No es pot comprovar automàticament).</string>
     <string name="setup_aa_17_4_start_head_unit_server">A Android Auto 17.4 o versions posteriors, obre també el menú de configuració del desenvolupador ⋮ i toca «Start head unit server» abans de connectar-te. És possible que ho hagis de tornar a fer després de reiniciar el dispositiu o d\'actualitzar Android Auto. No desinstal·lis les actualitzacions d\'Android Auto.</string>

@@ -201,7 +201,7 @@
     <string name="setup_2_permissions">2. Permissões</string>
     <string name="setup_camera_scan_the_dash_qr_location_join_the_bike_w">Câmara (lê o QR do painel), Localização (liga-te ao Wi-Fi da mota), Notificações (permitem que a aplicação continue em execução durante a condução).</string>
     <string name="setup_grant_permissions">Conceder permissões</string>
-    <string name="setup_app_settings">Definições da aplicação</string>
+    <string name="setup_app_settings">Definições da app</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Modo unidade principal no Android Auto</string>
     <string name="setup_in_android_auto_settings_tap_version_10_times_to">Nas definições do Android Auto, toca cerca de 10 vezes em «Versão» para ativar o modo de programador. Depois, ativa «Adicionar novos carros ao Android Auto» / «Fontes desconhecidas». (Não é possível verificar isto automaticamente.)</string>
     <string name="setup_android_auto_settings">Definições do Android Auto</string>

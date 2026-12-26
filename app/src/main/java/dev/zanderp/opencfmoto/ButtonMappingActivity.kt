@@ -228,7 +228,7 @@ class ButtonMappingActivity : AppCompatActivity() {
     private fun waitForMediaKey(gesture: ButtonGesture?) {
         val dlg = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.buttons_teach_remote_wait)
-            .setMessage(gesture?.label ?: getString(R.string.buttons_press_music_button))
+            .setMessage(gesture?.title(this) ?: getString(R.string.buttons_press_music_button))
             .setNegativeButton(android.R.string.cancel) { _, _ -> MediaButtonBridge.mediaTeachListener = null }
             .setOnDismissListener { MediaButtonBridge.mediaTeachListener = null }
             .create()

@@ -279,7 +279,7 @@
     <string name="setup_all_granted">Todos concedidos</string>
     <string name="setup_camera_scan_the_dash_qr_location_join_the_bike_w">Cámara (escanea el QR del cuadro), Ubicación (únete a la red Wi-Fi de la moto), Notificaciones (sigue corriendo mientras conduces).</string>
     <string name="setup_grant_permissions">Conceder permisos</string>
-    <string name="setup_app_settings">Configuración de la aplicación</string>
+    <string name="setup_app_settings">Ajustes de la app</string>
     <string name="setup_3_head_unit_mode_in_android_auto">3. Modo unidad principal en Android Auto</string>
     <string name="setup_in_android_auto_settings_tap_version_10_times_to">En los ajustes de Android Auto, toca «Version» unas 10 veces para desbloquear los ajustes de desarrollador y luego activa «Añadir coches nuevos a Android Auto» / «Fuentes desconocidas». (No se puede comprobar automáticamente).</string>
     <string name="setup_android_auto_settings">Ajustes de Android Auto</string>

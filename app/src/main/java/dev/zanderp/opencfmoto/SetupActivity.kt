@@ -641,7 +641,12 @@ class SetupActivity : AppCompatActivity() {
     private fun setTransport(t: WifiTransport) {
         AppSettings.setTransport(this, t)
         refreshOptions()
-        toast(getString(R.string.setup_toast_transport, t.label))
+        val name = when (t) {
+            WifiTransport.AUTO -> R.string.controls_auto
+            WifiTransport.AP -> R.string.setup_ap
+            WifiTransport.P2P -> R.string.setup_p2p
+        }
+        toast(getString(R.string.setup_toast_transport, getString(name)))
     }
 
     private fun setSecrets(on: Boolean) {
@@ -800,7 +805,6 @@ class SetupActivity : AppCompatActivity() {
             R.id.profile_nk_adv to ProfileOverride.NK_ADV,
             R.id.profile_clc450 to ProfileOverride.CLC450)
         val transport = AppSettings.transport(this)
-        findViewById<android.widget.TextView>(R.id.transport_desc).text = transport.label
         highlight(transport,
             R.id.transport_auto to WifiTransport.AUTO,
             R.id.transport_ap to WifiTransport.AP,
