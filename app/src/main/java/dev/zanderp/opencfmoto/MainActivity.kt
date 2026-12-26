@@ -2363,7 +2363,6 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    /** Re-run the one-tap Connect for the saved bike (used after closing the rival app). */
     /** A Connect put off a moment (the official app is being closed, the panel changes shape). Any other Connect or a Stop takes its place. */
     private var laterConnect: Runnable? = null
 
@@ -2377,6 +2376,7 @@ class MainActivity : AppCompatActivity() {
         laterConnect = null
     }
 
+    /** Re-run the one-tap Connect for the saved bike (used after closing the rival app). */
     private fun reconnectSavedBike() {
         val saved = BikeMemory.lastQr(this) ?: return
         ProjectionHolder.projection = null
