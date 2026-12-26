@@ -15,6 +15,12 @@ android {
     val slimApk = (project.findProperty("slimApk") as String?)?.equals("false", ignoreCase = true) != true
     val abiFilter = (project.findProperty("abi") as String?)?.trim().orEmpty()
 
+    // Tag of the pre-release this build is published as ("" for other builds), set by CI (-PbuildTag).
+    val buildTag = ((project.findProperty("buildTag") as String?) ?: "").filter { it.isLetterOrDigit() || it in "._-" }
+    // The edition for phones without Google's services (China first), see Edition.kt: any pre-release named china*,
+    // or -PnoGoogle=true. Same package and same key as the normal app, so each installs over the other.
+    val noGoogle = buildTag.startsWith("test-china") || (project.findProperty("noGoogle") as String?) == "true"
+
     defaultConfig {
         applicationId = "dev.zanderp.opencfmoto"
         minSdk = 29
@@ -24,11 +30,6 @@ android {
         // the About screen and the log's [BUILD] line tell which fork build is installed.
         // RideScreen AA: CI passes -PappVersion (from the release tag, e.g. "1", "1.1") and
         // -PversionSuffix ("" for a release, "-dev" otherwise). Shown as "v<versionName>".
-        // Tag of the pre-release this build is published as ("" for other builds), set by CI (-PbuildTag).
-        val buildTag = ((project.findProperty("buildTag") as String?) ?: "").filter { it.isLetterOrDigit() || it in "._-" }
-        // The edition for phones without Google's services (China first), see Edition.kt: any pre-release named china*,
-        // or -PnoGoogle=true. Same package and same key as the normal app, so each installs over the other.
-        val noGoogle = buildTag.startsWith("test-china") || (project.findProperty("noGoogle") as String?) == "true"
         versionName = if (noGoogle) {
             "3.1-china" + (Regex("-(\\d+)$").find(buildTag)?.let { "." + it.groupValues[1] } ?: "")
         } else {
@@ -97,6 +98,9 @@ android {
             buildConfigField("boolean", "EXTERNAL_DONATIONS", "false")
         }
     }
+
+    // The same texts, told about the map instead of Android Auto. Only in the languages it has; the rest keep the app's.
+    if (noGoogle) sourceSets.getByName("github").res.srcDir("src/noGoogle/res")
 
     signingConfigs {
         create("debugRelease") {

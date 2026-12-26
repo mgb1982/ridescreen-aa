@@ -242,9 +242,11 @@ class HudViewActivity : AppCompatActivity() {
         findViewById<View>(R.id.hud_offline_map).setOnClickListener { onModePicked(R.id.hud_mode_map) }
         padHandle.setOnClickListener { padOpen = !padOpen; applyPad() }
         modeGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (!isChecked || syncingMode) return@addOnButtonCheckedListener
+            if (!isChecked || syncingMode || checkedId == R.id.hud_mode_map) return@addOnButtonCheckedListener
             onModePicked(checkedId)
         }
+        // By its own click: with the map button already lit, picking it changes nothing and the group says nothing.
+        findViewById<View>(R.id.hud_mode_map).setOnClickListener { onModePicked(R.id.hud_mode_map) }
 
         findViewById<View>(R.id.hud_knob_back).setOnClickListener { scroll(-1) }
         findViewById<View>(R.id.hud_knob_fwd).setOnClickListener { scroll(+1) }
@@ -311,13 +313,15 @@ class HudViewActivity : AppCompatActivity() {
     /** Lights the selector button for the current state; Android Auto / Dashboard are off without a bike. */
     private fun syncModeSelector() {
         val connected = AaVideoBridge.pipeline != null
-        val enabled = CuadroLogic.modeButtonsEnabled(connected)
-        findViewById<View>(R.id.hud_mode_aa).isEnabled = enabled
-        findViewById<View>(R.id.hud_mode_dash).isEnabled = enabled
+        val mapOnDash = !connected && DashOnMap.live
+        findViewById<View>(R.id.hud_mode_aa).isEnabled = CuadroLogic.modeButtonsEnabled(connected)
+        findViewById<View>(R.id.hud_mode_dash).isEnabled = CuadroLogic.dashboardEnabled(connected, mapOnDash)
         findViewById<View>(R.id.hud_mode_map).isEnabled = true
         findViewById<View>(R.id.hud_mode_mirror).isEnabled = true
-        val id = when (CuadroLogic.selectedMode(DashboardMode.wanted)) {
+        val map = mapOnDash || (!connected && gpxPreview) || Edition.noGoogle
+        val id = when (CuadroLogic.selectedMode(DashboardMode.wanted, map)) {
             CuadroLogic.Mode.DASHBOARD -> R.id.hud_mode_dash
+            CuadroLogic.Mode.MAP -> R.id.hud_mode_map
             CuadroLogic.Mode.ANDROID_AUTO -> R.id.hud_mode_aa
         }
         syncingMode = true
@@ -337,7 +341,9 @@ class HudViewActivity : AppCompatActivity() {
                 finish()
                 return
             }
-            R.id.hud_mode_map -> {
+            R.id.hud_mode_map -> if (AaVideoBridge.pipeline == null && DashOnMap.live && DashboardMode.wanted) {
+                DashboardMode.set(this, false)   // the dashboard is over the map: leave the map alone on the dash
+            } else {
                 // Same as MainActivity.onMapPressed.
                 if (ConnectionState.phase != Phase.STREAMING && ConnectionState.phase != Phase.MIRRORING) {
                     GpxSession.abandonStaleNavigation("map hub")
@@ -382,6 +388,7 @@ class HudViewActivity : AppCompatActivity() {
                 stopDashMirror()
                 startGpxPreview(reload = needReload)
             }
+            syncModeSelector()
         } else {
             stopDashMirror()
             stopGpxPreview()
@@ -393,7 +400,7 @@ class HudViewActivity : AppCompatActivity() {
             gpxHost.visibility = View.GONE
             findViewById<View>(R.id.hud_topbar).visibility =
                 if (fullscreen) View.GONE else View.VISIBLE
-            controlsPanel.visibility = if (fullscreen) View.GONE else View.VISIBLE
+            controlsPanel.visibility = if (fullscreen || Edition.noGoogle) View.GONE else View.VISIBLE   // its keys are Android Auto's
             titleView.setText(R.string.cuadro_title)
             syncModeSelector()
         }
@@ -536,7 +543,7 @@ class HudViewActivity : AppCompatActivity() {
         fullscreen = on
         findViewById<View>(R.id.hud_topbar).visibility = if (on) View.GONE else View.VISIBLE
         if (!gpxPreview) {
-            controlsPanel.visibility = if (on) View.GONE else View.VISIBLE
+            controlsPanel.visibility = if (on || Edition.noGoogle) View.GONE else View.VISIBLE
         }
         if (on) {
             insetsController.hide(SafeInsets.BARS)

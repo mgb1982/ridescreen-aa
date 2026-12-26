@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the edition without Google (see Edition.kt). Each one replaces the app's text of the same name, which talks
+     about Android Auto; here it is about the map. Languages without a file of their own keep the app's text. -->
+<resources>
+    <string name="buttons_choose_what_each_handlebar_gesture_does_in_andro">Choose what each handlebar gesture does on the dash map. Changes apply on the next press — no reconnect needed. Requires the phone paired to the bike over Bluetooth.</string>
+    <string name="buttons_remote_pad_desc">Pair a gamepad, ring remote, or keypad. AVRCP remotes already control the map when handlebar capture is on. HID D-pad / face buttons need this screen or the main app in front. Each press stands in for a handlebar gesture.</string>
+    <string name="clock_fix_body">If the dash shows 00:00 or a wrong time, the app drops the link for a few seconds and reconnects so the dash takes the phone\'s time again. The map keeps running.</string>
+    <string name="controls_dash_desc">Shows RPM, speed, coolant, throttle and battery from your OBD adapter on the dash, next to the map or instead of it. With no OBD data the speed comes from the phone\'s GPS.</string>
+    <string name="controls_dash_hide">Back to the map</string>
+    <string name="controls_dash_wifi_buttons_desc">For dashes that send their handlebar buttons over the projection Wi‑Fi instead of Bluetooth (we think the Zontes 368 range does). Music and volume always; arrows, OK and back only when the buttons control the map. Off by default: turn it on only if your buttons do nothing, and send us your logs.</string>
+    <string name="controls_drive_android_auto_without_touching_the_dash_typ">Use the map without touching the dash: type a destination, use the on-screen pad, or map the bike\'s handlebar buttons.</string>
+    <string name="controls_handlebar_buttons_drive_android_auto">Handlebar buttons control the map</string>
+    <string name="controls_phone_media_volume_nav_voice_music_use_this_when">Phone media volume (nav voice &amp; music). Use this when the bike\'s volume buttons control the map.</string>
+    <string name="controls_requires_the_phone_paired_to_the_bike_over_bluet">Requires the phone paired to the bike over Bluetooth.\n\nWhile on, the bars control the dash map instead of skipping tracks. Music can keep playing. Turn it OFF if you want the bars to control media again.</string>
+    <string name="controls_the_rotary_knob_steps_through_lists_the_arrows_j">These keys work the dash map like the handlebar buttons do: the knob steps through its buttons and OK presses the one that is lit. Only with the bike connected. Use Fullscreen while riding — the phone stays awake.</string>
+    <string name="controls_volume_drives_aa">▲/▼ also control the map</string>
+    <string name="controls_volume_drives_aa_desc">Off: the volume buttons keep changing the phone volume (and your intercom too), and the phone volume is never locked. The map then only gets the other handlebar buttons.</string>
+    <string name="dash_design_window">Map + data</string>
+    <string name="dash_need_stream">Connect the bike first: the map isn\'t on the dash yet</string>
+    <string name="dashcam_stop_first_msg">Clips can\'t be downloaded while the bike shows the map: its Wi-Fi can\'t carry both. Stop the projection and continue?</string>
+    <string name="ext_control_desc">For a handlebar remote that only controls the map (the intercom keeps the music): in Key Mapper, turn on Expert mode with Shizuku so it works with the screen off, and map each button to the action Intent → Broadcast receiver with one of these names. RideScreen only obeys them while the map is on the dash. Tasker and MacroDroid work too.</string>
+    <string name="gpx_download_an_area_to_ride_without_a_connection_li">Download an area to ride without a connection. Do it on home Wi‑Fi; bike Wi‑Fi has no internet.</string>
+    <string name="gpx_free_ride_gpx_search_poi_on_the_dash_search_stay">Free ride, GPX, search &amp; POI on the dash.</string>
+    <string name="help_interfaces_body">Connect on the dash\'s screen mirroring interface as usual (on the 125X, screen 3). Once the map is on the dash you can switch to another interface to see the bike\'s original dash: the app stays connected and keeps logging the ride, and the map keeps running in the background.\n\nGo back to the screen mirroring interface and the map is there again.\n\nThe dash only turns on its Wi‑Fi on that interface, so the first connection always has to be made there.</string>
+    <string name="notif_media_text">Bike buttons control the map</string>
+    <string name="notif_media_title">Map control</string>
+    <string name="rs_about_tagline">The RideScreen map on your bike\'s dash (Carbit/EasyConnect dashes), with no Android Auto and no Google services. Based on OpenCfMoto.</string>
+    <string name="settings_sec_advanced_sub">Inherited from OpenCfMoto: bike profile, screen fit, Wi-Fi, clock lab</string>
+    <string name="settings_sec_display_sub">Picture quality, day/night theme, power mode</string>
+    <string name="settings_sec_route_sub">Trip log, parking, rain warning</string>
+    <string name="setup_the_dash_sends_the_handlebar_volume_track_call_b">The dash sends the handlebar volume/track/call buttons over Bluetooth — not the mirroring link. Pair your phone to the bike (as a phone/audio device) and they control the map, media and calls.</string>
+    <string name="share_footer">Map on the dash · RideScreen AA</string>
+    <string name="sound_setting_desc">A short rising chime when the dash starts showing the map and a falling one if the link is lost (it plays through your helmet if it\'s connected).</string>
+    <string name="speed_volume_desc">Raises the phone\'s media volume (nav voice and music) as you ride faster, to beat wind noise. Your own volume is the base: change it any time and the boost follows. Paused while the handlebar buttons control the map.</string>
+    <string name="trips_no_trips_yet">No trips yet.\nRides log automatically while the map is on the bike — or record one from the Trip screen.</string>
+</resources>

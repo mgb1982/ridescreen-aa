@@ -136,7 +136,7 @@ object QuickDestinations {
             }
         }
         // Which app opens the route; tap to change it.
-        chip("🧭 " + NavApps.label(activity), { NavApps.choose(activity) { again() } })
+        if (!OwnMapNav.needed(activity)) chip("🧭 " + NavApps.label(activity), { NavApps.choose(activity) { again() } })
         if (!hasCalendar(activity)) {
             chip("📅 " + activity.getString(R.string.dest_calendar), askCalendar)
         } else {

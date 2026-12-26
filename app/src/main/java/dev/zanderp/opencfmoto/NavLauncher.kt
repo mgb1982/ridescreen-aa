@@ -40,6 +40,7 @@ object NavLauncher {
             log("[NAV] no destination saved for that button — set one in Button mapping")
             return false
         }
+        if (OwnMapNav.needed(context)) return OwnMapNav.goText(context, dest, log)
         if (!canLaunchFromBackground(context)) {
             log("[NAV] warning: \"Display over other apps\" is off — Android may block this launch")
         }
@@ -81,6 +82,7 @@ object NavLauncher {
         log: (String) -> Unit,
     ): Boolean {
         val coord = String.format(java.util.Locale.US, "%.6f,%.6f", lat, lon)
+        if (OwnMapNav.needed(context)) return OwnMapNav.goPlace(context, MapPlace(label?.takeIf { it.isNotBlank() } ?: coord, lat, lon), log)
         val pin = if (!label.isNullOrBlank()) {
             Uri.encode("$coord (${label.trim()})")
         } else {

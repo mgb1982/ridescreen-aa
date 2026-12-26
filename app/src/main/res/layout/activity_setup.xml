@@ -202,6 +202,7 @@
                     android:text="@string/fit_open" />
 
                 <TextView
+                    android:id="@+id/fit_to_dash_hint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
@@ -412,6 +413,7 @@
                     android:text="@string/setup_screen_margins" />
 
                 <TextView
+                    android:id="@+id/screen_margins_hint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
@@ -1997,6 +1999,7 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/extras_turn_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
@@ -2007,6 +2010,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/extras_turn_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="6dp"
@@ -2015,6 +2019,7 @@
                     android:textSize="13sp" />
 
                 <LinearLayout
+                    android:id="@+id/extras_turn_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:baselineAligned="false"

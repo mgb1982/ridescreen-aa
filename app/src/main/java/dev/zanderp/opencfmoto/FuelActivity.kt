@@ -258,7 +258,7 @@ class FuelActivity : AppCompatActivity() {
                 Toast.makeText(this, R.string.open_failed, Toast.LENGTH_SHORT).show()
             }
         }
-        if (NavApps.installed(this, NavApps.GOOGLE_PKG) && NavApps.installed(this, NavApps.WAZE_PKG)) {
+        if (!OwnMapNav.needed(this) && NavApps.installed(this, NavApps.GOOGLE_PKG) && NavApps.installed(this, NavApps.WAZE_PKG)) {
             NavApps.choose(this) { go() }
         } else go()
     }

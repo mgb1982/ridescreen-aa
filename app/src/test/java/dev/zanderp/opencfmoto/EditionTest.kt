@@ -15,7 +15,10 @@ class EditionTest {
             items(HubEntries.trips(true)) - HubItem.PASSENGER - HubItem.HEART_RATE,
             items(Edition.hubRows(HubEntries.trips(true), noGoogle = true)),
         )
-        assertEquals(items(HubEntries.bike()) - HubItem.CONNECT_MODE, items(Edition.hubRows(HubEntries.bike(), noGoogle = true)))
+        assertEquals(
+            items(HubEntries.bike()) - HubItem.CONNECT_MODE - HubItem.FUEL,   // the prices are only Spain's
+            items(Edition.hubRows(HubEntries.bike(), noGoogle = true)),
+        )
         assertEquals(items(HubEntries.routes(true)) - HubItem.PASSENGER, items(Edition.hubRows(HubEntries.routes(true), noGoogle = true)))
     }
 
@@ -34,5 +37,17 @@ class EditionTest {
         val s = Edition.settings(noGoogle = true)
         assertFalse(SettingsSection.WATCH in s)
         assertEquals(SettingsSection.entries.size - 1, s.size)
+    }
+
+    @Test fun settingsLoseTheCardsThatOnlyChangeAndroidAuto() {
+        val out = SettingsBlock.entries.filter { !Edition.has(it, noGoogle = true) }
+        assertEquals(listOf(SettingsBlock.WATCH, SettingsBlock.ADV_RESOLUTION, SettingsBlock.ADV_TOUCH), out)
+        assertTrue(SettingsBlock.entries.all { Edition.has(it, noGoogle = false) })
+    }
+
+    @Test fun aDestinationGoesToOurMapOnlyWhenNoOtherAppCanTakeIt() {
+        assertTrue(OwnMapNav.needed(onlyTheMap = true, navAppInstalled = false))
+        assertFalse(OwnMapNav.needed(onlyTheMap = true, navAppInstalled = true))
+        assertFalse(OwnMapNav.needed(onlyTheMap = false, navAppInstalled = false))
     }
 }

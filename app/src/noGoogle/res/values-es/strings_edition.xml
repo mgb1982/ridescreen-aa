@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the edition without Google (see Edition.kt). Each one replaces the app's text of the same name, which talks
+     about Android Auto; here it is about the map. Languages without a file of their own keep the app's text. -->
+<resources>
+    <string name="buttons_choose_what_each_handlebar_gesture_does_in_andro">Elige qué hace cada gesto del manillar en el mapa del cuadro. Los cambios se aplican en la siguiente pulsación; no hace falta volver a conectar. Requiere que el teléfono esté emparejado con la moto por Bluetooth.</string>
+    <string name="buttons_remote_pad_desc">Empareja un mando de juegos, un anillo o un teclado. Los mandos AVRCP ya manejan el mapa cuando la captura del manillar está activada. La cruceta y los botones HID necesitan esta pantalla o la app principal en primer plano. Cada pulsación sustituye a un gesto del manillar.</string>
+    <string name="clock_fix_body">Si el cuadro marca 00:00 o una hora que no es, la app corta el enlace unos segundos y vuelve a conectar para que el cuadro coja la hora del móvil. El mapa sigue funcionando.</string>
+    <string name="controls_dash_desc">Muestra en el cuadro las RPM, la velocidad, el refrigerante, el acelerador y la batería de tu adaptador OBD, junto al mapa o en su lugar. Sin datos del OBD, la velocidad sale del GPS del móvil.</string>
+    <string name="controls_dash_hide">Volver al mapa</string>
+    <string name="controls_dash_wifi_buttons_desc">Para cuadros que mandan los botones del manillar por la Wi‑Fi de proyección en vez de por Bluetooth (creemos que la gama Zontes 368). Música y volumen siempre; flechas, OK y atrás solo si los botones manejan el mapa. Desactivado por defecto: actívalo solo si tus botones no hacen nada, y mándanos los registros.</string>
+    <string name="controls_drive_android_auto_without_touching_the_dash_typ">Maneja el mapa sin tocar el cuadro: escribe un destino, usa la cruceta en pantalla o asigna los botones del manillar de la moto.</string>
+    <string name="controls_handlebar_buttons_drive_android_auto">Los botones del manillar manejan el mapa</string>
+    <string name="controls_phone_media_volume_nav_voice_music_use_this_when">Volumen multimedia del teléfono (voz de navegación y música). Úsalo cuando los botones de volumen de la moto manejen el mapa.</string>
+    <string name="controls_requires_the_phone_paired_to_the_bike_over_bluet">Requiere que el teléfono esté emparejado con la moto por Bluetooth.\n\nMientras esté activado, el manillar maneja el mapa del cuadro en lugar de cambiar de canción. La música puede seguir sonando. Desactívalo si quieres que los botones vuelvan a controlar la reproducción.</string>
+    <string name="controls_the_rotary_knob_steps_through_lists_the_arrows_j">Estas teclas manejan el mapa del cuadro como los botones del manillar: el mando giratorio recorre sus botones y OK pulsa el que está marcado. Solo con la moto conectada. Usa la pantalla completa mientras conduces: el teléfono se mantiene activo.</string>
+    <string name="controls_volume_drives_aa">▲/▼ también manejan el mapa</string>
+    <string name="controls_volume_drives_aa_desc">Desactivado: los botones de volumen siguen cambiando el volumen del móvil (y también el intercomunicador), y el volumen nunca queda fijo. El mapa solo recibe los demás botones del manillar.</string>
+    <string name="dash_design_window">Mapa + datos</string>
+    <string name="dash_need_stream">Conecta primero la moto: el mapa aún no está en el cuadro</string>
+    <string name="dashcam_stop_first_msg">No se pueden bajar los clips mientras el cuadro muestra el mapa: su Wi‑Fi no puede con las dos cosas. ¿Paro la proyección y sigo?</string>
+    <string name="ext_control_desc">Para un mando de manillar que solo maneje el mapa (y el intercomunicador siga con la música): en Key Mapper activa el modo experto con Shizuku para que funcione con la pantalla apagada, y asigna a cada botón la acción Intent → Broadcast receiver con uno de estos nombres. RideScreen solo los obedece mientras el mapa está en el cuadro. También sirven Tasker y MacroDroid.</string>
+    <string name="gpx_download_an_area_to_ride_without_a_connection_li">Descarga un área para viajar sin conexión. Hazlo con la red Wi‑Fi de casa; el Wi‑Fi de la moto no tiene internet.</string>
+    <string name="gpx_free_ride_gpx_search_poi_on_the_dash_search_stay">Ruta libre, GPX, búsqueda y PDI en el cuadro.</string>
+    <string name="help_interfaces_body">Conecta en la interfaz de screen mirroring del cuadro como siempre (en la 125X, la 3). Cuando ya salga el mapa en el cuadro, puedes pasar a otra interfaz para ver el cuadro original: la app sigue conectada, registra el viaje y el mapa sigue funcionando por detrás.\n\nAl volver a la interfaz de screen mirroring, el mapa aparece de nuevo.\n\nEl cuadro solo enciende su Wi‑Fi en esa interfaz, así que la primera conexión siempre tiene que hacerse ahí.</string>
+    <string name="notif_media_text">Los botones de la moto manejan el mapa</string>
+    <string name="notif_media_title">Control del mapa</string>
+    <string name="rs_about_tagline">El mapa de RideScreen en el cuadro de tu moto (cuadros Carbit/EasyConnect), sin Android Auto ni servicios de Google. Basada en OpenCfMoto.</string>
+    <string name="settings_sec_advanced_sub">Heredado de OpenCfMoto: perfil de moto, ajuste de pantalla, Wi-Fi, laboratorio del reloj</string>
+    <string name="settings_sec_display_sub">Calidad de imagen, tema día/noche, modo de energía</string>
+    <string name="settings_sec_route_sub">Registro de viajes, aparcamiento, aviso de lluvia</string>
+    <string name="setup_the_dash_sends_the_handlebar_volume_track_call_b">El cuadro envía los botones de volumen, pista y llamada del manillar por Bluetooth, no por el enlace de duplicación. Empareja tu teléfono con la moto (como teléfono y dispositivo de audio) y esos botones controlarán el mapa, la reproducción y las llamadas.</string>
+    <string name="share_footer">Mapa en el cuadro · RideScreen AA</string>
+    <string name="sound_setting_desc">Un sonido corto que sube cuando el cuadro empieza a mostrar el mapa, y otro que baja si se pierde la conexión (suena en el casco si lo tienes conectado).</string>
+    <string name="speed_volume_desc">Sube el volumen multimedia del móvil (voz de navegación y música) cuanto más rápido vas, para compensar el ruido del viento. Tu volumen es la base: cámbialo cuando quieras y el refuerzo se adapta. Se pausa mientras los botones del manillar manejan el mapa.</string>
+    <string name="trips_no_trips_yet">Aún no hay viajes.\nLos viajes se registran solos mientras el mapa está en la moto, o puedes grabar uno desde la pantalla Viaje.</string>
+</resources>

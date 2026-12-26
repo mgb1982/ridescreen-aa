@@ -312,6 +312,7 @@
                     android:textSize="15sp" />
 
                 <TextView
+                    android:id="@+id/dash_saver_hint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/controls_dash_saver_hint"
@@ -328,6 +329,7 @@
                     android:textSize="15sp" />
 
                 <TextView
+                    android:id="@+id/dash_nav_arrow_hint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/controls_dash_nav_arrow_hint"

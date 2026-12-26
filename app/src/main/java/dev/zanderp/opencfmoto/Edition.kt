@@ -14,13 +14,21 @@ object Edition {
     /** Where a rider of this edition can write: they are in none of our chat groups. */
     const val CONTACT = "hola@ridescreen.app"
 
-    private val needsGoogle = setOf(HubItem.PASSENGER, HubItem.HEART_RATE, HubItem.CONNECT_MODE)
+    /** What needs Google, and the fuel prices, which are only Spain's. */
+    private val leftOut = setOf(HubItem.PASSENGER, HubItem.HEART_RATE, HubItem.CONNECT_MODE, HubItem.FUEL)
+
+    /** Cards that only change how Android Auto is drawn or touched; the map takes nothing from them. */
+    private val onlyAndroidAuto = setOf(SettingsBlock.ADV_RESOLUTION, SettingsBlock.ADV_TOUCH)
 
     /** The rows of a hub without the ones this edition cannot honour. */
     fun hubRows(rows: List<HubSlot>, noGoogle: Boolean = this.noGoogle): List<HubSlot> =
-        if (noGoogle) rows.filter { it.item !in needsGoogle } else rows
+        if (noGoogle) rows.filter { it.item !in leftOut } else rows
 
     /** The sections of Settings, without the watch's here. */
     fun settings(noGoogle: Boolean = this.noGoogle): List<SettingsSection> =
         SettingsSection.entries.filter { !(noGoogle && it == SettingsSection.WATCH) }
+
+    /** Whether this edition has a card of Settings. */
+    fun has(block: SettingsBlock, noGoogle: Boolean = this.noGoogle): Boolean =
+        !noGoogle || (block !in onlyAndroidAuto && block.section != SettingsSection.WATCH)
 }

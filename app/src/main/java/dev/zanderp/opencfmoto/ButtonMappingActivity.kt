@@ -163,7 +163,7 @@ class ButtonMappingActivity : AppCompatActivity() {
 
         // The overlay grant only matters once a button can actually launch Maps.
         findViewById<MaterialCardView>(R.id.card_overlay).visibility =
-            if (navMapped && !NavLauncher.canLaunchFromBackground(this)) View.VISIBLE else View.GONE
+            if (navMapped && !OwnMapNav.needed(this) && !NavLauncher.canLaunchFromBackground(this)) View.VISIBLE else View.GONE
 
         findViewById<MaterialButton>(R.id.btn_reset).isEnabled = !ButtonMap.isAllDefault(this)
         val active = ButtonClusterPreset.active(this)

@@ -375,8 +375,12 @@ class SetupActivity : AppCompatActivity() {
         )
         for ((block, id) in cards) {
             findViewById<android.view.View>(id).visibility =
-                if (SettingsSections.visible(block, section)) android.view.View.VISIBLE else android.view.View.GONE
+                if (SettingsSections.visible(block, section) && Edition.has(block)) android.view.View.VISIBLE else android.view.View.GONE
         }
+        if (Edition.noGoogle) for (id in intArrayOf(   // where Android Auto is drawn, and its turns on the watch
+            R.id.btn_fit_to_dash, R.id.fit_to_dash_hint, R.id.btn_screen_margins, R.id.screen_margins_hint,
+            R.id.extras_turn_title, R.id.extras_turn_desc, R.id.extras_turn_row,
+        )) findViewById<android.view.View>(id).visibility = android.view.View.GONE
         // The reset buttons only make sense inside Advanced (or the legacy full screen).
         if (section == null) return
         findViewById<TextView>(R.id.setup_title).setText(section.titleRes)

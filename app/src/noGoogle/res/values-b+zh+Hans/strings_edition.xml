@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the edition without Google (see Edition.kt). Each one replaces the app's text of the same name, which talks
+     about Android Auto; here it is about the map. Languages without a file of their own keep the app's text. -->
+<resources>
+    <string name="buttons_choose_what_each_handlebar_gesture_does_in_andro">选择每个车把手势在仪表地图上的作用。更改在下次按下时生效——无需重新连接。需要手机通过蓝牙与摩托车配对。</string>
+    <string name="buttons_remote_pad_desc">配对手柄、指环遥控器或小键盘。开启车把按键捕获后，AVRCP 遥控器已可直接操作地图。HID 方向键 / 功能键需要此页面或主应用在前台。每次按下相当于一个车把手势。</string>
+    <string name="clock_fix_body">如果仪表显示 00:00 或时间不对，应用会断开连接几秒钟再重新连接，让仪表重新获取手机的时间。地图会继续运行。</string>
+    <string name="controls_dash_desc">在仪表上显示来自 OBD 适配器的转速、车速、冷却液、油门和电瓶数据，与地图一起显示或取代地图。没有 OBD 数据时，车速取自手机 GPS。</string>
+    <string name="controls_dash_hide">返回地图</string>
+    <string name="controls_dash_wifi_buttons_desc">适用于通过投屏 Wi‑Fi 而不是蓝牙发送车把按键的仪表（我们认为 Zontes 368 系列就是这样）。音乐和音量始终可用；方向键、OK 和返回只在按键控制地图时可用。默认关闭：只有当你的按键没有反应时才开启，并把日志发给我们。</string>
+    <string name="controls_drive_android_auto_without_touching_the_dash_typ">无需触碰仪表即可操作地图：输入目的地、使用屏幕方向键，或映射摩托车的车把按键。</string>
+    <string name="controls_handlebar_buttons_drive_android_auto">车把按键控制地图</string>
+    <string name="controls_phone_media_volume_nav_voice_music_use_this_when">手机媒体音量（导航语音和音乐）。当摩托车的音量键用于控制地图时使用。</string>
+    <string name="controls_requires_the_phone_paired_to_the_bike_over_bluet">需要手机通过蓝牙与摩托车配对。\n\n开启后，车把按键控制仪表上的地图，而不是切歌。音乐可以继续播放。如果希望车把按键重新控制媒体，请关闭。</string>
+    <string name="controls_the_rotary_knob_steps_through_lists_the_arrows_j">这些按键和车把按键一样操作仪表地图：旋钮在地图按钮之间移动，OK 按下当前选中的按钮。仅在连接摩托车后可用。骑行时请使用全屏——手机会保持常亮。</string>
+    <string name="controls_volume_drives_aa">▲/▼ 也控制地图</string>
+    <string name="controls_volume_drives_aa_desc">关闭时：音量键仍调节手机音量（也会调节你的对讲机），手机音量也不会被锁定。此时地图只接收其他车把按键。</string>
+    <string name="dash_design_window">地图 + 数据</string>
+    <string name="dash_need_stream">请先连接摩托车：地图还没有显示在仪表上</string>
+    <string name="dashcam_stop_first_msg">仪表显示地图时无法下载片段：摩托车的 Wi‑Fi 无法同时承担两件事。停止投屏并继续？</string>
+    <string name="ext_control_desc">如果想让车把遥控器只控制地图（头盔对讲机继续控制音乐）：在 Key Mapper 中开启带 Shizuku 的专家模式，这样熄屏时也能用；然后给每个按键分配动作 Intent → Broadcast receiver，并填入下面的某个名称。RideScreen 只在仪表显示地图时执行这些动作。Tasker 和 MacroDroid 也可以。</string>
+    <string name="gpx_download_an_area_to_ride_without_a_connection_li">下载一个区域，无网络也能骑行。请在家里的 Wi‑Fi 下操作；摩托车的 Wi‑Fi 没有互联网。</string>
+    <string name="gpx_free_ride_gpx_search_poi_on_the_dash_search_stay">在仪表上自由骑行、GPX、搜索和兴趣点。</string>
+    <string name="help_interfaces_body">像平常一样在仪表的投屏界面上连接（125X 上是第 3 个界面）。仪表显示地图后，你可以切换到其他界面查看摩托车的原厂仪表：应用保持连接并继续记录行程，地图也在后台继续运行。\n\n切回投屏界面，地图会重新出现。\n\n仪表只在投屏界面打开 Wi‑Fi，所以第一次连接必须在那里进行。</string>
+    <string name="notif_media_text">摩托车按键控制地图</string>
+    <string name="notif_media_title">地图控制</string>
+    <string name="rs_about_tagline">在你摩托车的仪表上显示 RideScreen 地图（Carbit/EasyConnect 仪表），不需要 Android Auto，也不需要 Google 服务。基于 OpenCfMoto。</string>
+    <string name="settings_sec_advanced_sub">沿用自 OpenCfMoto：摩托车配置、画面适配、Wi-Fi、时钟实验室</string>
+    <string name="settings_sec_display_sub">画面质量、日夜主题、功耗模式</string>
+    <string name="settings_sec_route_sub">行程记录、停车位置、降雨提醒</string>
+    <string name="setup_the_dash_sends_the_handlebar_volume_track_call_b">仪表通过蓝牙发送车把的音量/曲目/通话按键——而不是通过镜像连接。将手机与摩托车配对（作为手机/音频设备），这些按键就能控制地图、媒体和通话。</string>
+    <string name="share_footer">仪表上的地图 · RideScreen AA</string>
+    <string name="sound_setting_desc">仪表开始显示地图时播放一段上扬的短提示音，连接断开时播放一段下降的提示音（如果头盔耳机已连接，会在头盔里播放）。</string>
+    <string name="speed_volume_desc">骑得越快，手机媒体音量（导航语音和音乐）就调得越高，以盖过风噪。以你自己设定的音量为基准：随时调整，增益会跟着变。车把按键控制地图时暂停。</string>
+    <string name="trips_no_trips_yet">还没有行程。\n地图显示在摩托车仪表上时会自动记录骑行，也可以在行程页面手动记录。</string>
+</resources>

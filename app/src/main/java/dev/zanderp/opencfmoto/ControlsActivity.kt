@@ -75,6 +75,8 @@ class ControlsActivity : AppCompatActivity() {
             val dest = nav.text?.toString()?.trim().orEmpty()
             if (dest.isEmpty()) {
                 Toast.makeText(this, R.string.main_type_place, Toast.LENGTH_SHORT).show()
+            } else if (OwnMapNav.needed(this)) {
+                DestinationFlow.go(this, dest)   // the places found are chosen here, on the phone
             } else {
                 NavLauncher.navigate(this, dest, LogBus::log)
             }
@@ -215,6 +217,9 @@ class ControlsActivity : AppCompatActivity() {
         for ((block, id) in cards) {
             findViewById<View>(id).visibility = if (SettingsSections.visible(block, section)) View.VISIBLE else View.GONE
         }
+        if (Edition.noGoogle) for (id in intArrayOf(   // they ask Android Auto for less video, and for its turns
+            R.id.switch_dash_saver, R.id.dash_saver_hint, R.id.switch_dash_nav_arrow, R.id.dash_nav_arrow_hint,
+        )) findViewById<View>(id).visibility = View.GONE
         if (section == null) return // "Mando": search + D-pad only
         findViewById<TextView>(R.id.controls_title).setText(section.titleRes)
         findViewById<View>(R.id.controls_subtitle).visibility = View.GONE
@@ -694,7 +699,8 @@ class ControlsActivity : AppCompatActivity() {
     /** The crop row only makes sense for the Android Auto window design. */
     private fun updateWindowCropRow() {
         val row = findViewById<MaterialButton>(R.id.btn_dash_window_crop)
-        row.visibility = if (DashboardMode.aaWindow(this) && !DashboardMode.fullMap(this)) View.VISIBLE else View.GONE
+        // It cuts Android Auto's own bottom bar; the map has none.
+        row.visibility = if (!Edition.noGoogle && DashboardMode.aaWindow(this) && !DashboardMode.fullMap(this)) View.VISIBLE else View.GONE
         row.text = getString(R.string.dash_window_crop_row, getString(R.string.dash_window_crop_title),
             DashboardMode.windowCrop(this))
     }

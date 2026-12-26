@@ -27,8 +27,7 @@ object DestinationFlow {
         }
         // Coordinates (e.g. Home kept from a search result) are a place already: no search.
         coords(text)?.let { (lat, lon) ->
-            val name = (0 until SavedPlaces.COUNT).firstOrNull { SavedPlaces.query(activity, it).trim() == text }
-                ?.let { SavedPlaces.name(activity, it) }?.takeIf { it.isNotBlank() } ?: text
+            val name = savedName(activity, text) ?: text
             onAccepted()
             goPlace(activity, MapPlace(name, lat, lon))
             return
@@ -75,6 +74,11 @@ object DestinationFlow {
         }
         GpxActivity.startPlace(activity, place)
     }
+
+    /** The name of the saved place kept as [text], if there is one. */
+    fun savedName(ctx: Context, text: String): String? =
+        (0 until SavedPlaces.COUNT).firstOrNull { SavedPlaces.query(ctx, it).trim() == text }
+            ?.let { SavedPlaces.name(ctx, it) }?.takeIf { it.isNotBlank() }
 
     private val COORDS = Regex("""^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$""")
 

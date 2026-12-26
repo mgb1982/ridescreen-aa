@@ -1452,14 +1452,15 @@ class GpxActivity : AppCompatActivity() {
         const val EXTRA_PLACE_LON = "place_lon"
         const val EXTRA_PLACE_SUB = "place_sub"
 
+        fun placeIntent(ctx: Context, place: MapPlace): Intent =
+            Intent(ctx, GpxActivity::class.java)
+                .putExtra(EXTRA_PLACE_NAME, place.name)
+                .putExtra(EXTRA_PLACE_LAT, place.lat)
+                .putExtra(EXTRA_PLACE_LON, place.lon)
+                .putExtra(EXTRA_PLACE_SUB, place.subtitle)
+
         fun startPlace(ctx: Context, place: MapPlace) {
-            ctx.startActivity(
-                Intent(ctx, GpxActivity::class.java)
-                    .putExtra(EXTRA_PLACE_NAME, place.name)
-                    .putExtra(EXTRA_PLACE_LAT, place.lat)
-                    .putExtra(EXTRA_PLACE_LON, place.lon)
-                    .putExtra(EXTRA_PLACE_SUB, place.subtitle),
-            )
+            ctx.startActivity(placeIntent(ctx, place))
         }
 
         /** The Routes tab opens the hub straight into one action. */
@@ -1486,10 +1487,11 @@ class GpxActivity : AppCompatActivity() {
             ctx.startActivity(Intent(ctx, GpxActivity::class.java))
         }
 
+        fun searchIntent(ctx: Context, query: String): Intent =
+            Intent(ctx, GpxActivity::class.java).putExtra(EXTRA_SEARCH, query)
+
         fun startSearch(ctx: Context, query: String) {
-            ctx.startActivity(
-                Intent(ctx, GpxActivity::class.java).putExtra(EXTRA_SEARCH, query),
-            )
+            ctx.startActivity(searchIntent(ctx, query))
         }
     }
 }

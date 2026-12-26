@@ -7,13 +7,20 @@ object CuadroLogic {
     /** Movement allowed between finger down and up for a gesture to still count as a tap. */
     const val TAP_SLOP_DP = 12f
 
-    enum class Mode { ANDROID_AUTO, DASHBOARD }
+    enum class Mode { ANDROID_AUTO, DASHBOARD, MAP }
 
-    /** Which selector button is lit: the dashboard when the rider wants it, else Android Auto. */
-    fun selectedMode(dashboardWanted: Boolean): Mode = if (dashboardWanted) Mode.DASHBOARD else Mode.ANDROID_AUTO
+    /** Which selector button is lit: the dashboard when the rider wants it, else what is under it ([map]: our own map). */
+    fun selectedMode(dashboardWanted: Boolean, map: Boolean = false): Mode = when {
+        dashboardWanted -> Mode.DASHBOARD
+        map -> Mode.MAP
+        else -> Mode.ANDROID_AUTO
+    }
 
-    /** Android Auto / Dashboard need a live pipeline; "Map" is always available. */
+    /** Android Auto needs its live pipeline; "Map" is always available. */
     fun modeButtonsEnabled(connected: Boolean): Boolean = connected
+
+    /** The dashboard goes over Android Auto or over our own map, whichever is on the dash. */
+    fun dashboardEnabled(connected: Boolean, mapOnDash: Boolean): Boolean = connected || mapOnDash
 
     /** Without a bike and without a phone map session, the screen shows the dash preview with sample data. */
     fun showOfflinePreview(connected: Boolean, mapPreviewActive: Boolean): Boolean = !connected && !mapPreviewActive

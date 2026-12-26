@@ -13,6 +13,17 @@ class CuadroLogicTest {
         assertEquals(CuadroLogic.Mode.ANDROID_AUTO, CuadroLogic.selectedMode(false))
     }
 
+    @Test fun withOurMapTheMapIsLitUntilTheDashboardGoesOverIt() {
+        assertEquals(CuadroLogic.Mode.MAP, CuadroLogic.selectedMode(false, map = true))
+        assertEquals(CuadroLogic.Mode.DASHBOARD, CuadroLogic.selectedMode(true, map = true))
+    }
+
+    @Test fun theDashboardGoesOverAndroidAutoOrOverTheMap() {
+        assertTrue(CuadroLogic.dashboardEnabled(connected = true, mapOnDash = false))
+        assertTrue(CuadroLogic.dashboardEnabled(connected = false, mapOnDash = true))
+        assertFalse(CuadroLogic.dashboardEnabled(connected = false, mapOnDash = false))
+    }
+
     @Test fun modeButtonsNeedConnection() {
         assertTrue(CuadroLogic.modeButtonsEnabled(true))
         assertFalse(CuadroLogic.modeButtonsEnabled(false))
