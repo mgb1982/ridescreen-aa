@@ -11,6 +11,7 @@ internal class AapMessageHandlerType(
     @Throws(AapMessageHandler.HandleException::class)
     override fun handle(message: AapMessage) {
         val msgType = message.type
+        transport.onMessageReceived()
 
         // 1. Video stream first (highest priority for smooth display).
         if (message.channel == Channel.ID_VID) {

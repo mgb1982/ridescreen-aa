@@ -34,4 +34,24 @@ class AaSilenceTest {
         // At least three chances for an answer before the 15 s timeout.
         assertTrue(15_000 / AaSilence.PING_EVERY_MS >= 3)
     }
+
+    // 703F, 25 Dec 2026: a still map, no saver, and a relaunch exactly 15 s after Android Auto's last message.
+
+    @Test fun aStillMapIsAskedBeforeTheReadTimeout() {
+        var last = 0L
+        var pings = 0
+        // The keep-alive runs once a second; Android Auto's last message was at 100 s and it never answers.
+        for (now in 101_000L until 115_000L step 1_000L) {
+            val quiet = AaSilence.quiet(steady = true, nowMs = now, lastMessageMs = 100_000)
+            if (AaSilence.pingDue(lossHeld = false, nowMs = now, lastPingMs = last, quiet = quiet)) { last = now; pings++ }
+        }
+        assertEquals(3, pings)
+    }
+
+    @Test fun noPingsWhileAndroidAutoIsTalkingOrBeforeItsPicture() {
+        assertFalse(AaSilence.quiet(steady = true, nowMs = 104_999, lastMessageMs = 100_000))
+        assertTrue(AaSilence.quiet(steady = true, nowMs = 105_000, lastMessageMs = 100_000))
+        assertFalse(AaSilence.quiet(steady = false, nowMs = 114_000, lastMessageMs = 100_000))
+        assertFalse(AaSilence.quiet(steady = true, nowMs = 114_000, lastMessageMs = 0))
+    }
 }
