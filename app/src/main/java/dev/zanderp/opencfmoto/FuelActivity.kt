@@ -241,7 +241,7 @@ class FuelActivity : AppCompatActivity() {
             typeface = ResourcesCompat.getFont(context, R.font.archivo_black)
         })
         right.addView(TextView(this).apply {
-            text = RideExtras.distanceText(context, (s.distanceM / 10).toInt() * 10)
+            text = Parking.distanceText(context, (s.distanceM / 10).toInt() * 10)
             textSize = 13f
             gravity = Gravity.END
             setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
