@@ -9,13 +9,18 @@ The whole list is ~10 MB, too much for a phone, so we cut it into 0.25° tiles (
   (Android reads the first seven; iOS 1.3 also reads price98).
 The app downloads only the tiles around the rider.
 """
-import json, math, os, sys, time, urllib.request
+import json, math, os, sys, time, urllib.error, urllib.request
 
-# The same Ministry service is published on two hosts. sedeaplicaciones answered 503 from 2 to 5 Dec 2026 while
-# energia.serviciosmin kept serving fresh data, so both are tried on every attempt.
-URLS = [
-    "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
-    "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+# The same Ministry service is published on two hosts. sedeaplicaciones has answered 503 since 2 Dec 2026, and since 9 Dec
+# energia.serviciosmin answers only inside the European Union, while GitHub's runners are in the United States: the site
+# kept the prices of that day until the 26th. So a Worker of ours in Madrid (fuel-source/) asks for us as well; its address
+# is the FUEL_SOURCE_URL repository variable. Every attempt goes through the three, in this order.
+SERVICE = "/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"
+WORKER = os.environ.get("FUEL_SOURCE_URL", "").strip()
+SOURCES = [  # name in the log, address, seconds to wait for an answer
+    ("sedeaplicaciones.minetur.gob.es", "https://sedeaplicaciones.minetur.gob.es" + SERVICE, 60),
+    ("our Worker in Madrid", WORKER, 150),
+    ("energia.serviciosmin.gob.es", "https://energia.serviciosmin.gob.es" + SERVICE, 20),
 ]
 out = os.path.join(sys.argv[1] if len(sys.argv) > 1 else "site", "fuel")
 
@@ -27,22 +32,43 @@ def num(s):
         return None
 
 
+def github_token():
+    """The identity token GitHub gives to this run: it tells our Worker who is asking. None outside GitHub Actions."""
+    url, key = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"), os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+    if not url or not key:
+        return None
+    req = urllib.request.Request(url + "&audience=ridescreen-fuel", headers={"Authorization": "bearer " + key})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)["value"]
+
+
+def ask(url, timeout):
+    headers = {"Accept": "application/json", "User-Agent": "RideScreenAA-fuel/1.0 (+https://github.com/mgb1982/ridescreen-aa)"}
+    if url == WORKER:
+        headers["Authorization"] = f"Bearer {github_token()}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as r:
+        data = json.loads(r.read().decode("utf-8-sig"))
+    if data.get("ResultadoConsulta", "OK") != "OK" or not data.get("ListaEESSPrecio"):
+        raise ValueError(f"ResultadoConsulta={data.get('ResultadoConsulta')!r}")
+    return data
+
+
 def fetch():
     last = None
     for attempt in range(3):
-        for url in URLS:
-            host = url.split("/")[2]
+        for name, url, timeout in SOURCES:
+            if not url:
+                continue
             try:
-                req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "RideScreenAA-fuel/1.0 (+https://github.com/mgb1982/ridescreen-aa)"})
-                with urllib.request.urlopen(req, timeout=120) as r:
-                    data = json.loads(r.read().decode("utf-8-sig"))
-                if data.get("ResultadoConsulta", "OK") != "OK" or not data.get("ListaEESSPrecio"):
-                    raise ValueError(f"ResultadoConsulta={data.get('ResultadoConsulta')!r}")
-                print(f"prices from {host}", file=sys.stderr)
+                data = ask(url, timeout)
+                print(f"prices from {name}", file=sys.stderr)
                 return data
             except Exception as e:
                 last = e
-                print(f"fetch failed at {host} ({e})", file=sys.stderr)
+                detail = ""
+                if url == WORKER and isinstance(e, urllib.error.HTTPError):  # it says what each host answered
+                    detail = ": " + " / ".join(e.read(300).decode("utf-8", "replace").split("\n")).strip(" /")
+                print(f"fetch failed at {name} ({e}{detail})", file=sys.stderr)
         time.sleep(20 * (attempt + 1))
     raise SystemExit(f"could not download prices: {last}")
 

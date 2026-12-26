@@ -28,6 +28,9 @@ jobs:
           # No workflow pushes to the repository: the token is not left in .git/config for later steps to read.
           persist-credentials: false
       - name: Fuel prices → tiles
+        env:
+          # Our Worker in Madrid (fuel-source/). Without it the prices stop: the Ministry answers only inside the EU.
+          FUEL_SOURCE_URL: ${{ vars.FUEL_SOURCE_URL }}
         run: |
           cp -r site /tmp/site
           if python3 scripts/fuel_tiles.py /tmp/site; then
