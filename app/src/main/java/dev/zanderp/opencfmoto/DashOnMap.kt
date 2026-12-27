@@ -67,9 +67,12 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
             val h = height
             if (w > 0 && h > 0) {
                 val app = context.applicationContext
-                placePane(app, w, h)   // day and night may put the rectangle elsewhere
                 // The whole dash is the map: there is no face to draw behind it.
                 val whole = DashboardMode.fullMap(app)
+                // With a face, the map goes where that face has its hole, and only when it is the one on show ([request]):
+                // moved before, it was seen over the picture of the design just left (27 Dec 2026).
+                if (whole) spot = spotNow(app, w, h)
+                spot?.let { placePane(it) }
                 val seen = if (whole) View.GONE else View.VISIBLE
                 if (faceView.visibility != seen) faceView.visibility = seen
                 showGroup(if (whole) GroupRide.dashText(context) else null, w, h)
@@ -105,10 +108,12 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
                 var idx = -1
                 var sig: String? = null
                 var ms = 0L
+                var at: Spot? = null
                 try {
                     val s = DashboardMode.liveSignature(app)
                     if (force || known == null || s != known) {
                         val t0 = SystemClock.uptimeMillis()
+                        at = spotNow(app, w, h)   // day and night may put the rectangle elsewhere
                         val src = DashboardMode.liveRender(app, w, h)
                         idx = (0..2).first { it != shown && it != prev }
                         var b = bufs[idx]
@@ -121,6 +126,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
                 } catch (_: Exception) { idx = -1 } catch (_: OutOfMemoryError) { idx = -1 }
                 val i = idx
                 val s = sig
+                val here = at
                 main.post {
                     if (g != gen) return@post   // stopped or changed meanwhile: this frame is old
                     busy = false
@@ -132,6 +138,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
                         lastSig = s
                         lastAt = SystemClock.uptimeMillis()
                         faceView.invalidate()
+                        if (here != null) { spot = here; placePane(here) }
                     }
                 }
             }
@@ -247,6 +254,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
         shownIdx = -1
         prevIdx = -1
         lastSig = null
+        spot = null
         super.onDetachedFromWindow()
     }
 
@@ -258,6 +266,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
             faceView.visibility = View.GONE
             face = null
             lastSig = null
+            spot = null
             showGroup(null, width, height)
             fill()
             return
@@ -299,14 +308,26 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
         }
     }
 
+    /** Where a design has the map: its rectangle, or null when it has none. */
+    private class Spot(val box: AaWindowLayout.Box?, val place: DashOnMap.Place?)
+    /** The one of the face on show; null until the first face is ready (the map stays as it was). Main thread. */
+    private var spot: Spot? = null
+
+    /** The one of the design in use now. Any thread. */
+    private fun spotNow(app: Context, w: Int, h: Int): Spot {
+        if (!DashboardMode.aaWindow(app)) return Spot(null, null)
+        val box = AaWindowLayout.active(w, h)
+        return Spot(box, DashOnMap.Place(windowed = !DashboardMode.fullMap(app), cover = AaWindowLayout.cover(box, w, h)))
+    }
+
     /** The map in the design's rectangle, or out of sight when the design has none. */
-    private fun placePane(app: Context, w: Int, h: Int) {
-        if (!DashboardMode.aaWindow(app)) {
+    private fun placePane(at: Spot) {
+        val box = at.box
+        if (box == null) {
             if (pane.visibility != View.INVISIBLE) pane.visibility = View.INVISIBLE
             return
         }
-        val box = AaWindowLayout.active(w, h)
-        dress(DashOnMap.Place(windowed = !DashboardMode.fullMap(app), cover = AaWindowLayout.cover(box, w, h)))
+        dress(at.place)
         if (pane.visibility != View.VISIBLE) pane.visibility = View.VISIBLE
         val lp = pane.layoutParams as LayoutParams
         if (lp.width != box.w || lp.height != box.h || lp.leftMargin != box.x || lp.topMargin != box.y) {

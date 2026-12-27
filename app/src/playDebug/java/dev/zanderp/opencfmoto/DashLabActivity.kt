@@ -161,6 +161,49 @@ class DashLabActivity : Activity() {
         Thread.sleep(3000)
     }
 
+    /** What the dash shows now, small (to compare pictures). */
+    private fun small(): Pair<Bitmap, IntArray>? {
+        val w = (VideoPipeline::class.java.getDeclaredField("presentation").apply { isAccessible = true }.get(vp) as? Presentation)?.window ?: return null
+        val bmp = Bitmap.createBitmap(dashW, dashH, Bitmap.Config.ARGB_8888)
+        val done = java.util.concurrent.CountDownLatch(1); var res = -1
+        PixelCopy.request(w, bmp, { res = it; done.countDown() }, Handler(shotThread.looper))
+        if (!done.await(2, java.util.concurrent.TimeUnit.SECONDS) || res != 0) return null
+        val t = Bitmap.createScaledBitmap(bmp, 80, 40, true); val px = IntArray(80 * 40); t.getPixels(px, 0, 80, 0, 0, 80, 40)
+        return bmp to px
+    }
+    private fun apart(a: IntArray, b: IntArray): Double {
+        var n = 0L
+        for (i in a.indices) for (k in intArrayOf(0, 8, 16)) n += kotlin.math.abs((a[i] shr k and 255) - (b[i] shr k and 255))
+        return n / (a.size * 3.0)
+    }
+
+    /** swap:a/b/12 changes 12 times between two designs with the bike still, and counts the pictures that are like neither of them. */
+    private fun swap(a: String, b: String, times: Int) {
+        up(); dash(true)
+        fun set(p: String) = ui { DashboardMode.setPack(applicationContext, p) }
+        fun settled(p: String): IntArray { set(p); ride(6.0, course, 0f); shot("ref-$p"); return small()!!.second }
+        settled(b); val ra = settled(a); val rb = settled(b)
+        val limit = apart(ra, rb) / 4
+        var seen = 0; var bad = 0; var longest = 0L; var kept = 0; var slowest = 0L
+        for (i in 1..times) {
+            val to = if (i % 2 == 1) a else b; val want = if (i % 2 == 1) ra else rb; val from = if (i % 2 == 1) rb else ra
+            set(to); val t0 = SystemClock.elapsedRealtime(); var badFrom = 0L; var there = 0L
+            while (SystemClock.elapsedRealtime() - t0 < 2_500) {
+                val (pic, px) = small() ?: continue
+                val now = SystemClock.elapsedRealtime(); seen++
+                if (apart(px, want) < limit) { if (there == 0L) there = now - t0; badFrom = 0L }
+                else if (apart(px, from) >= limit) {
+                    bad++; if (badFrom == 0L) badFrom = now
+                    longest = maxOf(longest, now - badFrom)
+                    if (kept < 4) File(out, "mezcla-${++kept}.png").outputStream().use { pic.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                }
+                Thread.sleep(15)
+            }
+            slowest = maxOf(slowest, if (there == 0L) 9_999L else there)
+        }
+        say("swap $a/$b: $seen fotos, $bad mezcladas (la racha más larga $longest ms), distancia entre diseños ${(limit * 4).toInt()}, el cambio más lento $slowest ms")
+    }
+
     private fun run(s: String) {
         say("== $s")
         when {
@@ -190,6 +233,7 @@ class DashLabActivity : Activity() {
                 Thread({ p?.onBikeDataStart(); while (pulling) p?.pollFrame(700) }, "lab-dash").start()
                 ride(18.0, 225f, 9f); shot("$s-1"); ride(6.0); shot("$s-2")
             }
+            s.startsWith("swap:") -> s.removePrefix("swap:").split("/").let { swap(it[0], it[1], it[2].toInt()) }
             s.startsWith("shot:") -> shot(s.removePrefix("shot:"))
             s.startsWith("watch:") -> { up(); val (n, secs) = s.removePrefix("watch:").split("/"); for (i in 1..secs.toInt() / 6) { ride(6.0, 90f, 11f); shot("$n$i") } }
             s == "groupstop" -> { up(); ride(12.0, course, 0f); shot("grupo-parado") }
