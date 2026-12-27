@@ -466,7 +466,6 @@ class VideoPipeline(
                 val rh = MirrorPicture.even(h)
                 if (!capture.say(rw to rh)) return
                 log("[MIRROR] app-capture $reason ${w}x$h → VD ${rw}x$rh → canvas ${width}x$height")
-                applyMirrorOutput(rw, rh, reason)
             }
 
             val cb = object : android.media.projection.MediaProjection.Callback() {
@@ -508,6 +507,9 @@ class VideoPipeline(
             val display = virtualDisplay
             capture.ready { w, h ->
                 ProjectionHolder.captureSize = w to h
+                // First the surface, then the display: Android lays the phone's picture out for the size the surface has
+                // at that moment, and does not look again.
+                applyMirrorOutput(w, h, "resize")
                 try {
                     display?.resize(w, h, density)
                 } catch (e: Exception) {

@@ -9,6 +9,9 @@ package dev.zanderp.opencfmoto
  * has it in its hands. Said then, the size used to be lost for the rest of the session: the display stayed lying down with
  * an upright phone in it, and the dash showed a corner of the picture, tiny (27 Dec 2026, three takes out of four). Here it
  * is kept until there is a display to give it to.
+ *
+ * The surface that receives the picture must take the size before the display does, every time: Android lays the phone out
+ * for the size the surface has when the display changes. The other way round gave the same corner, one take out of four.
  */
 internal class CaptureSize(start: Pair<Int, Int>) {
     private var said = start

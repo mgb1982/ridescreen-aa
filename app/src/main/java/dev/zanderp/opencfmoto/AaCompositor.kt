@@ -370,14 +370,21 @@ class AaCompositor(private val log: (String) -> Unit) {
         latch.await()
     }
 
-    /** Mirror / single-app capture: captured content resized — update the SurfaceTexture + fit math. */
+    /**
+     * Mirror / single-app capture: captured content resized — update the SurfaceTexture + fit math. The input surface has
+     * its new size when this returns: call it before resizing the virtual display (see [CaptureSize]).
+     */
     fun updateCaptureSize(w: Int, h: Int) {
         val cw = w.coerceAtLeast(2)
         val ch = h.coerceAtLeast(2)
+        try {
+            if (::surfaceTexture.isInitialized) surfaceTexture.setDefaultBufferSize(cw, ch)
+        } catch (e: Exception) {
+            log("[COMPOSITOR] capture size ${cw}x$ch refused: $e")
+        }
         handler.post {
             try {
                 bufW = cw; bufH = ch
-                if (::surfaceTexture.isInitialized) surfaceTexture.setDefaultBufferSize(cw, ch)
                 if (canvasW > 0 && canvasH > 0) {
                     srcW = cw; srcH = ch
                     computeViewport()
