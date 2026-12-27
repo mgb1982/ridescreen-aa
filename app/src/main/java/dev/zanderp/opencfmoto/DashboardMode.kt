@@ -60,11 +60,14 @@ object DashboardMode {
         val obdConfigured: Boolean = true,
         /** 3.2 · [volt] was read from the keyless box, not from the engine. */
         val voltFromBox: Boolean = false,
+        /** Tyres, km and fuel said by the bike's own modules; null on a bike that doesn't ([BikeBox]). */
+        val bike: BikeBox.Values? = null,
     ) {
         /** For a rider on miles: the speeds in mph and the trip in miles, under the same names. */
         fun inMiles(): Data = copy(
             speedKmh = speedKmh?.let { FmtCore.speedOf(it, true) }, avgKmh = avgKmh?.let { FmtCore.speedOf(it, true) },
             maxKmh = maxKmh?.let { FmtCore.speedOf(it, true) }, tripKm = tripKm?.let { FmtCore.distanceValue(it * 1000.0, true) },
+            bike = bike?.inMiles(),
         )
     }
 
@@ -247,7 +250,7 @@ object DashboardMode {
             rpm = sample?.rpm ?: 1832.0, speedKmh = sample?.speedKmh ?: 0.0, speedFromGps = false, coolant = sample?.coolant ?: 94.0,
             throttle = 10.0, volt = sample?.volt ?: 14.1, load = 44.0, intake = 42.0,
             baro = 100.0, absoluteLoad = 32.0, relativeThrottle = 10.0, obdLive = true,
-            lean = SAMPLE_LEAN,
+            lean = SAMPLE_LEAN, bike = SAMPLE_BIKE,
         )
         // While riding in a group the picture shows the riders there are, not an empty list.
         data.group = runCatching { GroupRide.dashData() }.getOrNull()
@@ -296,6 +299,8 @@ object DashboardMode {
         phoneBatteryPct = 76, nextTurnM = 350, altitudeM = 312.0, headingDeg = 48.0, outsideC = 18.0,
         lean = SAMPLE_LEAN, noObd = true, obdConfigured = false,
     )
+
+    private val SAMPLE_BIKE = BikeBox.Values(2.1, 24.0, 2.3, 26.0, 2909.0, 12.4, 80.0, 330.0)
 
     /** Previews: a left-hander at 24 degrees, 0.4 G, peaks 41 left / 36 right. */
     private val SAMPLE_LEAN = LeanTracker.Reading(true, -24.0, 41.0, 36.0, 0.4)
@@ -595,6 +600,7 @@ object DashboardMode {
             altitudeM = fix?.altitudeM, headingDeg = fix?.headingDeg, outsideC = DashPhone.outsideC(ctx),
             lean = if ("lean" in visibleFields(ctx)) LeanLive.reading(RideMotion.isCalibrated(ctx)) else null,
             noObd = noObd, obdConfigured = configured, voltFromBox = snap?.volt == null && volt != null,
+            bike = BikeBox.now(),
         )
     }
 
@@ -625,7 +631,7 @@ object DashboardMode {
             d.noObd, r(d.tripKm, 0.1), r(d.avgKmh, 1.0), r(d.maxKmh, 1.0), r(d.phoneBatteryPct?.toDouble(), 1.0),
             r(d.nextTurnM?.toDouble(), 10.0), r(d.altitudeM, 1.0), r(d.headingDeg, 1.0),
             r(d.outsideC, 1.0), d.tripMovingMs?.div(1000L)?.div(if (d.noObd || "moving" in fields) 1L else 60L), if (d.noObd) d.clockMs?.div(1000L) else null,
-            d.obdConfigured,
+            d.obdConfigured, d.bike?.signature(),
             if ("lean" in fields) LeanDashMath.signature(d.lean) else null,
         ).joinToString("|")
     }

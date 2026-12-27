@@ -169,7 +169,7 @@ object ObdProbe {
     }
 
     /** ELM327 request/response: one command, read until the ">" prompt. */
-    internal class Elm(private val inp: InputStream, private val outp: OutputStream) {
+    internal class Elm(private val inp: InputStream, private val outp: OutputStream) : BikeEar.Port {
         /** Off for the continuous reader, which would otherwise log 10+ lines a second. */
         @Volatile var verbose = true
 
@@ -190,6 +190,52 @@ object ObdProbe {
             val reply = sb.toString().replace('\r', '\n').lines().map { it.trim() }.filter { it.isNotEmpty() && it != c }.joinToString("\n")
             if (verbose) LogBus.log("[OBD] → $c  ← ${reply.replace('\n', ' ').ifEmpty { "(nothing)" }}")
             return reply
+        }
+
+        override fun at(c: String): String {
+            require(BikeEar.ALLOWED.matches(c) && c != "ATMA") { "not a command for listening: $c" }
+            return cmd(c, 1_000)
+        }
+
+        /** The adapter's monitor: it only passes on what the bike's own modules say. Any character ends it. */
+        override fun monitor(ms: Long, busy: () -> Boolean, onLine: (String) -> Boolean): Boolean {
+            val until = SystemClock.elapsedRealtime() + ms
+            val sb = StringBuilder()
+            fun start() { while (inp.available() > 0) inp.read(); sb.setLength(0); outp.write("ATMA\r".toByteArray(Charsets.US_ASCII)); outp.flush() }
+            start()
+            var spoke = SystemClock.elapsedRealtime()
+            while (SystemClock.elapsedRealtime() < until && !busy()) {
+                if (inp.available() <= 0) {
+                    // Some adapters go quiet without a word, and pass nothing on until asked again.
+                    if (SystemClock.elapsedRealtime() - spoke > 2_500) { end(); start(); spoke = SystemClock.elapsedRealtime() }
+                    Thread.sleep(5)
+                    continue
+                }
+                val ch = inp.read()
+                if (ch < 0) break
+                when (ch) {
+                    '>'.code -> { Thread.sleep(20); start() }   // it gave up by itself (its buffer was full)
+                    '\r'.code, '\n'.code -> {
+                        val l = sb.toString().trim(); sb.setLength(0)
+                        if (l == "?" || "UNABLE" in l) { end(); return false }
+                        if (l.isEmpty() || l == "ATMA" || "STOPPED" in l || "FULL" in l) continue
+                        spoke = SystemClock.elapsedRealtime()
+                        if (onLine(l)) break
+                    }
+                    else -> sb.append(ch.toChar())
+                }
+            }
+            end()
+            return true
+        }
+
+        /** A space, not a return: if the monitor had just ended by itself, a return would start it again. */
+        private fun end() {
+            outp.write(' '.code); outp.flush()
+            val until = SystemClock.elapsedRealtime() + 1_000
+            while (SystemClock.elapsedRealtime() < until) {
+                if (inp.available() > 0) { val ch = inp.read(); if (ch < 0 || ch == '>'.code) return } else Thread.sleep(5)
+            }
         }
     }
 }

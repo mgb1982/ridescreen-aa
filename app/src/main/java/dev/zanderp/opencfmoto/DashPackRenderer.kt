@@ -194,6 +194,14 @@ internal object DashPackRenderer {
         "group_last_km" -> d.group?.lastKm
         "group_first_km" -> d.group?.firstKm
         "group_stop_km" -> d.group?.stopKm
+        "tyre_front_bar" -> d.bike?.frontBar
+        "tyre_rear_bar" -> d.bike?.rearBar
+        "tyre_front_c" -> d.bike?.frontC
+        "tyre_rear_c" -> d.bike?.rearC
+        "odo_km" -> d.bike?.odoKm
+        "bike_trip_km" -> d.bike?.tripKm
+        "fuel_pct" -> d.bike?.fuelPct
+        "range_km" -> d.bike?.rangeKm
         else -> null
     }
 

@@ -411,7 +411,8 @@ object ObdLive {
             // and the speed come from the adapter. Only a read-only AT query; no secrets in either line.
             log("live reader: the ECU lists ${supported.count { it % 0x20 != 0 }} PIDs: " +
                 supported.filter { it % 0x20 != 0 }.sorted().joinToString(" ") { "%02X".format(it) })
-            elm.cmd("ATDP").trim().takeIf { it.isNotEmpty() }?.let { log("live reader: protocol $it") }
+            val protocol = elm.cmd("ATDP").trim()
+            if (protocol.isNotEmpty()) log("live reader: protocol $protocol")
             val pids = WANT.filter { it in supported }
             if (0x0C !in pids) { log("live reader: the ECU doesn't offer RPM"); return false }
             val mode = pickMode(elm, pids)
@@ -419,6 +420,12 @@ object ObdLive {
             log("live reader: reading ${pids.joinToString(", ") { ObdDecode.pid(it)!!.name }} · ${mode.label}")
             val countSuffix = if (mode == Mode.SINGLE_COUNT) "1" else ""
             if (!readOnceInfo(ctx, elm, supported, stats, countSuffix)) { if (pkeBusy()) yieldedToPke = true; return true }
+            // Tyres, km and fuel, from what the bike's own modules say to each other (11-bit bus at 500 kbit/s only).
+            val ear = if (earStrikes < EAR_STRIKES && "11/500" in protocol) BikeEar(
+                elm, SystemClock::elapsedRealtime, { stopping() || pkeBusy() }, { log("live reader: $it") }, BikeBox.latest,
+            ) { BikeBox.latest = it } else null
+            var heardSince = false   // it listened after the last good round: if none follows, that was why
+            var roundMs = 0L
             val misses = ObdExtras.Misses()
             val rate = ObdExtras.Rate(SystemClock.elapsedRealtime())
             var extraStep = 0
@@ -426,16 +433,21 @@ object ObdLive {
             var failed = 0
             while (!stopping()) {
                 if (pkeBusy()) { yieldedToPke = true; return true }
+                if (ear != null && ear.msToWindow(roundMs) == 0L) { ear.listen(); heardSince = true; if (stopping()) break; if (pkeBusy()) { yieldedToPke = true; return true } }
                 val t0 = SystemClock.elapsedRealtime()
                 val got = readRound(elm, mode, pids, round)
                 val now = SystemClock.elapsedRealtime()
                 judgeSpeed(ctx, zero, got[0x0D], now)
                 if (got.isEmpty()) {
-                    if (++failed >= 5) { log("live reader: 5 empty rounds in a row — reconnecting"); return true }
+                    if (++failed >= 5) {
+                        if (heardSince && ++earStrikes == EAR_STRIKES) log("live reader: the engine stops answering after listening to the bike · not listening any more")
+                        log("live reader: 5 empty rounds in a row — reconnecting"); return true
+                    }
                     // Nothing answered: the last snapshot keeps its other values, but its speed must not stay "fresh".
                     latest?.let { s -> if (s.speed != null && now - s.speedAtMs > SPEED_FRESH_MS) latest = s.withoutSpeed() }
                 } else {
                     failed = 0
+                    if (heardSince) { heardSince = false; earStrikes = 0 }
                     got.forEach { (pid, v) -> stats.record(pid, v) }
                     val prev = latest
                     got[0x45]?.let { raw ->
@@ -479,7 +491,8 @@ object ObdLive {
                 // The wait is cut short the moment the dashboard comes up, or the keyless box needs the radio.
                 val full = dashboardVisible()
                 if (full != lastFull) { lastFull = full; log("live reader: ${if (full) "full rate (dashboard on the dash)" else "one round every ${ObdPace.SLOW_ROUND_MS} ms (no dashboard)"}") }
-                val gap = ObdPace.gapMs(full, SystemClock.elapsedRealtime() - t0)
+                roundMs = SystemClock.elapsedRealtime() - t0
+                val gap = minOf(ObdPace.gapMs(full, roundMs), ear?.msToWindow(roundMs) ?: Long.MAX_VALUE)
                 if (gap > 0 && !paceWait(gap)) { if (pkeBusy()) { yieldedToPke = true; return true } }
             }
             return true
@@ -517,6 +530,10 @@ object ObdLive {
         }
         if (misses.record(pid, v != null)) log("live reader: PID %02X doesn't answer · not asked again on this connection".format(pid))
     }
+
+    /** Times in a row that the engine stopped answering just after listening to the bike ([BikeEar]). */
+    private var earStrikes = 0
+    private const val EAR_STRIKES = 2
 
     @Volatile private var lastFull: Boolean? = null
 

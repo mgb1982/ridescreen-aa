@@ -48,9 +48,9 @@ class HubEntriesTest {
         assertFalse(HubEntries.trips(false).single { it.item == HubItem.GROUP }.enabled)
     }
 
-    @Test fun bikeHubHasTwelveEntriesAndKeyRowsStayTogether() {
+    @Test fun bikeHubHasThirteenEntriesAndKeyRowsStayTogether() {
         val items = HubEntries.bike().map { it.item }
-        assertEquals(12, items.size)
+        assertEquals(13, items.size)
         assertEquals(HubItem.CONNECT_MODE, items.last())
         assertEquals(items.size, items.toSet().size)
         assertEquals(items.indexOf(HubItem.PKE_BATTERY) + 1, items.indexOf(HubItem.PKE_LOCK))
