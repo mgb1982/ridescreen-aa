@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Κανόνες: να φέρεσαι στους άλλους με σεβασμό. Δεν επιτρέπονται ψευδώνυμα, φωτογραφίες ή διαδρομές με προσβολές, μίσος, απειλές ή σεξουαλικό ή βίαιο περιεχόμενο, ούτε να παριστάνεις κάποιον άλλον ή να δείχνεις προσωπικά στοιχεία κάποιου χωρίς την άδειά του. Στη λίστα της ομάδας μπορείς να αποκρύψεις ή να αναφέρεις οποιονδήποτε αναβάτη.\n\nΣυνεχίζοντας, αποδέχεσαι αυτούς τους κανόνες.</string>
+    <string name="grp_hidden_name">Αναβάτης</string>
+    <string name="grp_member_menu">Επιλογές για αυτόν τον αναβάτη</string>
+    <string name="grp_member_hide">Απόκρυψη αυτού του αναβάτη</string>
+    <string name="grp_member_unhide">Εμφάνιση ξανά</string>
+    <string name="grp_member_report">Αναφορά αυτού του αναβάτη</string>
+    <string name="grp_report_nomail_title">Δεν ανοίγει το ταχυδρομείο</string>
+    <string name="grp_report_nomail_message">Αντίγραψε τη διεύθυνση και το κείμενο της αναφοράς και στείλ\' τα από το ταχυδρομείο σου.</string>
+</resources>

@@ -680,6 +680,36 @@ class GroupRideLogicTest {
         assertNull(GroupRideLogic.sessionFromJson("""{"code":"bad","riderId":"x","token":"y","expiresAt":1}"""))
     }
 
+    @Test fun theHiddenRidersAreKeptWithTheGroup() {
+        val s = GroupSession("K7QM3WXD", "HT4N2R", "tok", 1_796_000_000_000L, "Manel", hidden = setOf("P9CE5A", "B2"))
+        assertEquals(s, GroupRideLogic.sessionFromJson(GroupRideLogic.sessionToJson(s)))
+        // A group saved before this existed, and one with nobody hidden, say nothing about it.
+        assertFalse(GroupRideLogic.sessionToJson(s.copy(hidden = emptySet())).contains("hidden"))
+    }
+
+    @Test fun aHiddenRiderHasNoNicknameNorPhotoButStays() {
+        fun m(id: String, name: String) = GroupMember(id, name, 41.0, 2.0, 50, 90, 1L, GroupMemberState.MOVING, avatarRev = "r1")
+        val all = listOf(m("me", "Manel"), m("a", "Rude"), m("b", "Bea"))
+        val seen = GroupRideLogic.maskHidden(all, setOf("a", "me"), "me", "Rider")
+        assertEquals(listOf("Manel", "Rider", "Bea"), seen.map { it.name })
+        assertEquals(listOf("r1", null, "r1"), seen.map { it.avatarRev })
+        assertEquals(all[1].copy(name = "Rider", avatarRev = null), seen[1])
+        assertEquals(3, GroupRideLogic.activeCount(seen))
+        assertEquals(all, GroupRideLogic.maskHidden(all, emptySet(), "me", "Rider"))
+    }
+
+    @Test fun aReportCarriesTheNicknameTheIdAndTheTimeOnly() {
+        val at = 1_798_324_745_678L
+        val body = GroupRideLogic.reportBody("Rude & Co", "P9CE5A", at)
+        assertEquals("Nickname: Rude & Co\nMember id: P9CE5A\nTime (UTC): 2026-12-26T22:39:05Z\n", body)
+        assertEquals("hola@ridescreen.app\n\n$body", GroupRideLogic.reportText("Rude & Co", "P9CE5A", at))
+        val uri = GroupRideLogic.reportUri("Rude & Co", "P9CE5A", at)
+        assertTrue(uri.startsWith("mailto:hola@ridescreen.app?subject=RideScreen%20group%3A%20report%20of%20a%20rider&body="))
+        assertTrue(uri.contains("Rude%20%26%20Co%0A"))
+        assertEquals(1, uri.count { it == '&' })
+        assertFalse(uri.contains('+'))
+    }
+
     @Test fun theStoredGroupNeverTravelsInAUrl() {
         val s = GroupSession("K7QM3WXD", "HT4N2R", "SECRET-TOKEN", 1L, "Manel")
         for (call in GroupCall.values()) assertFalse(GroupRideLogic.url("https://w.example", call, s.code).orEmpty().contains(s.token))

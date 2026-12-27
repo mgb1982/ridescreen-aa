@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Правила: отнасяй се с уважение към останалите. Не се допускат прякори, снимки и маршрути с обиди, омраза, заплахи или сексуално или насилствено съдържание, нито да се представяш за друг човек или да показваш нечии лични данни без разрешение. В списъка на групата можеш да скриеш или докладваш всеки моторист.\n\nАко продължиш, приемаш тези правила.</string>
+    <string name="grp_hidden_name">Моторист</string>
+    <string name="grp_member_menu">Опции за този моторист</string>
+    <string name="grp_member_hide">Скрий този моторист</string>
+    <string name="grp_member_unhide">Покажи отново</string>
+    <string name="grp_member_report">Докладвай този моторист</string>
+    <string name="grp_report_nomail_title">Пощата не може да се отвори</string>
+    <string name="grp_report_nomail_message">Копирай адреса и текста на сигнала и ги изпрати от пощата си.</string>
+</resources>

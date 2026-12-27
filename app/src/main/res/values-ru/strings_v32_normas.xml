@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Правила: относись к другим с уважением. Запрещены ники, фото и маршруты с оскорблениями, ненавистью, угрозами, сексуальным или жестоким содержанием. Также нельзя выдавать себя за другого человека или показывать чьи-то личные данные без разрешения. В списке группы можно скрыть любого байкера или пожаловаться на него.\n\nПродолжая, ты принимаешь эти правила.</string>
+    <string name="grp_hidden_name">Байкер</string>
+    <string name="grp_member_menu">Параметры для этого байкера</string>
+    <string name="grp_member_hide">Скрыть этого байкера</string>
+    <string name="grp_member_unhide">Показать снова</string>
+    <string name="grp_member_report">Пожаловаться на этого байкера</string>
+    <string name="grp_report_nomail_title">Не удаётся открыть почту</string>
+    <string name="grp_report_nomail_message">Скопируй адрес и текст жалобы и отправь их из своей почты.</string>
+</resources>

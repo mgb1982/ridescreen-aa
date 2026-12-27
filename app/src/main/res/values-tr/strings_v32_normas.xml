@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Kurallar: diğerlerine saygılı davran. Hakaret, nefret, tehdit ya da cinsel veya şiddet içeren takma adlara, fotoğraflara ve rotalara izin verilmez. Başka biri gibi davranmak veya birinin özel bilgilerini izni olmadan göstermek de yasaktır. Grup listesinde istediğin sürücüyü gizleyebilir veya bildirebilirsin.\n\nDevam ederek bu kuralları kabul edersin.</string>
+    <string name="grp_hidden_name">Sürücü</string>
+    <string name="grp_member_menu">Bu sürücü için seçenekler</string>
+    <string name="grp_member_hide">Bu sürücüyü gizle</string>
+    <string name="grp_member_unhide">Yeniden göster</string>
+    <string name="grp_member_report">Bu sürücüyü bildir</string>
+    <string name="grp_report_nomail_title">Posta açılamıyor</string>
+    <string name="grp_report_nomail_message">Bildirimin adresini ve metnini kopyala ve e-postandan gönder.</string>
+</resources>

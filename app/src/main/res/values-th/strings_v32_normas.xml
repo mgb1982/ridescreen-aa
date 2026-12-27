@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">กฎ: โปรดปฏิบัติต่อผู้อื่นด้วยความเคารพ ห้ามใช้ชื่อเล่น รูปภาพ หรือเส้นทางที่มีคำดูหมิ่น ความเกลียดชัง การข่มขู่ หรือเนื้อหาทางเพศหรือความรุนแรง และห้ามแอบอ้างเป็นผู้อื่นหรือเปิดเผยข้อมูลส่วนตัวของใครโดยไม่ได้รับอนุญาต ในรายชื่อกลุ่ม คุณสามารถซ่อนหรือรายงานผู้ขับขี่คนใดก็ได้\n\nเมื่อดำเนินการต่อ ถือว่าคุณยอมรับกฎเหล่านี้</string>
+    <string name="grp_hidden_name">ผู้ขับขี่</string>
+    <string name="grp_member_menu">ตัวเลือกสำหรับผู้ขับขี่คนนี้</string>
+    <string name="grp_member_hide">ซ่อนผู้ขับขี่คนนี้</string>
+    <string name="grp_member_unhide">แสดงอีกครั้ง</string>
+    <string name="grp_member_report">รายงานผู้ขับขี่คนนี้</string>
+    <string name="grp_report_nomail_title">เปิดอีเมลไม่ได้</string>
+    <string name="grp_report_nomail_message">คัดลอกที่อยู่และข้อความของรายงาน แล้วส่งจากอีเมลของคุณ</string>
+</resources>

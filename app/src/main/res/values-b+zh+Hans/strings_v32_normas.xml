@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">规则：请尊重他人。昵称、照片和路线不得包含侮辱、仇恨、威胁、色情或暴力内容，也不得冒充他人，或未经许可展示他人的隐私信息。在车队列表中，你可以隐藏或举报任何骑手。\n\n继续即表示你接受这些规则。</string>
+    <string name="grp_hidden_name">骑手</string>
+    <string name="grp_member_menu">这位骑手的选项</string>
+    <string name="grp_member_hide">隐藏这位骑手</string>
+    <string name="grp_member_unhide">重新显示</string>
+    <string name="grp_member_report">举报这位骑手</string>
+    <string name="grp_report_nomail_title">无法打开邮件</string>
+    <string name="grp_report_nomail_message">请复制地址和举报内容，然后用你的邮箱发送。</string>
+</resources>

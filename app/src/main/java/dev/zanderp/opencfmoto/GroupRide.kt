@@ -108,7 +108,7 @@ object GroupRide {
     /** True when this server lets a rider change nickname and photo during the ride. */
     val profileSupported: Boolean get() = GroupProfileLogic.CAP_ME in caps
     /** A member's photo, when the server has given one. */
-    fun avatarOf(id: String): android.graphics.Bitmap? = avatars[id]
+    fun avatarOf(id: String): android.graphics.Bitmap? = if (isHidden(id)) null else avatars[id]
 
     /** The rider changed nickname or photo: kept on this phone, and sent with the next answer if the server can. */
     fun profileChanged(ctx: Context, newName: String? = null) {
@@ -157,7 +157,7 @@ object GroupRide {
             for (gone in avatarRevs.keys.filter { id -> members.none { it.id == id && it.avatarRev == avatarRevs[id] } }) {
                 avatarRevs.remove(gone); avatars.remove(gone)
             }
-            val m = GroupProfileLogic.nextToFetch(members, you, avatarRevs, avatarFailed) ?: return
+            val m = GroupProfileLogic.nextToFetch(members.filter { !isHidden(it.id) }, you, avatarRevs, avatarFailed) ?: return
             val rev = m.avatarRev ?: return
             val url = GroupRideLogic.url(base(), GroupCall.AV, s.code) ?: return
             profileInFlight = true
@@ -642,7 +642,8 @@ object GroupRide {
                         session = updated
                         appCtx?.let { persist(it, updated) }
                     }
-                    val (next, notices) = GroupEvents.step(events, infos(), moving, SystemClock.elapsedRealtime(), routeView())
+                    val heard = infos().filter { !isHidden(it.id) }   // no notices about a hidden rider
+                    val (next, notices) = GroupEvents.step(events, heard, moving, SystemClock.elapsedRealtime(), routeView())
                     events = next
                     showEvents(notices)
                 }
@@ -744,11 +745,45 @@ object GroupRide {
     /** The members as the phone lists them (you first, then nearest first). */
     fun infos(): List<GroupMemberInfo> {
         val place = myPosition()
-        val known = if (isSilent()) GroupRideLogic.silent(members, you.orEmpty()) else members
+        val known = shown(if (isSilent()) GroupRideLogic.silent(members, you.orEmpty()) else members)
         return GroupRideLogic.infos(
             known.filter { it.state != GroupMemberState.LEFT }, you.orEmpty(), place?.first, place?.second, place?.third,
             System.currentTimeMillis(), skewMs, coloursNow(),
         )
+    }
+
+    // ---------------------------------------------------------------- hide and report a rider
+
+    fun isHidden(id: String): Boolean = session?.hidden?.contains(id) == true
+
+    /** [list] as this rider wants to see it: the hidden ones with a neutral name and no photo. */
+    fun shown(list: List<GroupMember>): List<GroupMember> {
+        val hidden = session?.hidden.orEmpty()
+        val ctx = appCtx
+        return if (hidden.isEmpty() || ctx == null) list
+        else GroupRideLogic.maskHidden(list, hidden, you.orEmpty(), ctx.getString(R.string.grp_hidden_name))
+    }
+
+    /**
+     * Hides a rider, or shows him again, for as long as the group lasts: no nickname nor photo on this phone, no notices
+     * about him, and he is not on the dash. He is still counted, and he is not told. Nothing is sent. Main thread.
+     */
+    fun setHidden(id: String, hide: Boolean) {
+        val s = session ?: return
+        if (id == s.riderId || (id in s.hidden) == hide) return
+        events = if (hide) GroupEvents.forgetting(id, events)
+        else members.firstOrNull { it.id == id }?.let { GroupEvents.adopting(it, events, SystemClock.elapsedRealtime()) } ?: events
+        val kept = s.copy(hidden = if (hide) s.hidden + id else s.hidden - id)
+        session = kept
+        appCtx?.let { persist(it, kept) }
+        changed()
+    }
+
+    /** The mail that reports a rider and the same text to copy: his nickname as the group sees it, his member id and the time. */
+    fun reportOf(id: String): Pair<String, String>? {
+        val m = members.firstOrNull { it.id == id } ?: return null
+        val now = System.currentTimeMillis()
+        return GroupRideLogic.reportUri(m.name, id, now) to GroupRideLogic.reportText(m.name, id, now)
     }
 
     /** The last course ridden in this group ride; null until the first one. */
@@ -785,7 +820,7 @@ object GroupRide {
     }
 
     private fun buildDashData(): GroupDashData? {
-        val list = infos()
+        val list = infos().filter { !isHidden(it.id) }
         var mine: Double? = null
         var along: Map<String, Double> = emptyMap()
         var stopAhead: Double? = null
@@ -800,14 +835,14 @@ object GroupRide {
             dashRouteState = next
             val me = you
             mine = me?.takeIf { it in next.counting }?.let { next.along[it] }
-            along = next.along.filterKeys { it in next.counting && it != me }
+            along = next.along.filterKeys { it in next.counting && it != me && !isHidden(it) }
             val at = mine
             stopAhead = if (stop != null && at != null) (stop.alongM - at).takeIf { it > 0 } else null
         }
         return GroupDashLogic.build(GroupRideLogic.activeCount(members), list, mine, along, stopAhead)
     }
 
-    fun dashMarks(): GroupDashMarks = if (session == null) GroupDashMarks(emptyList(), 0) else GroupRideLogic.dashMarks(infos())
+    fun dashMarks(): GroupDashMarks = if (session == null) GroupDashMarks(emptyList(), 0) else GroupRideLogic.dashMarks(infos().filter { !isHidden(it.id) })
 
     fun isCreator(): Boolean {
         val s = session ?: return false
@@ -874,7 +909,7 @@ object GroupRide {
         val me = you
         return GroupRouteView(
             me?.takeIf { it in next.counting }?.let { next.along[it] },
-            next.along.filterKeys { it in next.counting && it != me },
+            next.along.filterKeys { it in next.counting && it != me && !isHidden(it) },
         )
     }
 

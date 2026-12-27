@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Reguli: tratează-i pe ceilalți cu respect. Nu sunt permise porecle, fotografii sau trasee cu insulte, ură, amenințări ori conținut sexual sau violent, nici să te dai drept altcineva sau să arăți datele private ale cuiva fără permisiunea sa. În lista grupului poți ascunde sau raporta orice motociclist.\n\nContinuând, accepți aceste reguli.</string>
+    <string name="grp_hidden_name">Motociclist</string>
+    <string name="grp_member_menu">Opțiuni pentru acest motociclist</string>
+    <string name="grp_member_hide">Ascunde acest motociclist</string>
+    <string name="grp_member_unhide">Arată din nou</string>
+    <string name="grp_member_report">Raportează acest motociclist</string>
+    <string name="grp_report_nomail_title">Nu se poate deschide e-mailul</string>
+    <string name="grp_report_nomail_message">Copiază adresa și textul raportării și trimite-le din e-mailul tău.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Règles : respecte les autres. Les pseudos, photos et itinéraires contenant des insultes, de la haine, des menaces ou des contenus sexuels ou violents sont interdits, tout comme se faire passer pour quelqu\'un d\'autre ou montrer les données privées d\'une personne sans son accord. Dans la liste du groupe, tu peux masquer ou signaler n\'importe quel motard.\n\nEn continuant, tu acceptes ces règles.</string>
+    <string name="grp_hidden_name">Motard</string>
+    <string name="grp_member_menu">Options pour ce motard</string>
+    <string name="grp_member_hide">Masquer ce motard</string>
+    <string name="grp_member_unhide">Afficher à nouveau</string>
+    <string name="grp_member_report">Signaler ce motard</string>
+    <string name="grp_report_nomail_title">Impossible d\'ouvrir le courrier</string>
+    <string name="grp_report_nomail_message">Copie l\'adresse et le texte du signalement et envoie-les depuis ta messagerie.</string>
+</resources>

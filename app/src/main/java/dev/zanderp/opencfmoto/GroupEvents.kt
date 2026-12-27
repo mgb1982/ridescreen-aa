@@ -273,6 +273,23 @@ object GroupEvents {
         }
     }
 
+    /**
+     * The detector without rider [id], who has just been hidden: he is not in the next list, and that is not "left the
+     * group". The others keep their state.
+     */
+    fun forgetting(id: String, state: GroupEventState): GroupEventState = state.copy(
+        tracks = state.tracks - id,
+        pending = state.pending.filter { it.riderId != id },
+        lastFiredMs = state.lastFiredMs.filterKeys { !it.endsWith(":$id") },
+        lastId = state.lastId.takeIf { it != id },
+        lastLatched = state.lastLatched && state.lastId != id,
+    )
+
+    /** The detector with rider [m] back in, shown again: from what he is now, so it is not "joined the group". */
+    fun adopting(m: GroupMember, state: GroupEventState, nowMs: Long): GroupEventState =
+        if (!state.started || m.id in state.tracks) state
+        else state.copy(tracks = state.tracks + (m.id to GroupRiderTrack(m.name, m.state, nowMs, m.hasPosition, false, false)))
+
     /** The group is over: always announce, immediately, and forget everything. */
     fun ended(state: GroupEventState, nowMs: Long): Pair<GroupEventState, List<GroupEvent>> =
         GroupEventState() to listOf(GroupEvent(GroupEventKind.ENDED, null, null, null))

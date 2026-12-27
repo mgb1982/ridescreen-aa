@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Regole: tratta gli altri con rispetto. Non sono ammessi soprannomi, foto o percorsi con insulti, odio, minacce o contenuti sessuali o violenti, né fingersi un\'altra persona o mostrare dati privati di qualcuno senza il suo permesso. Nell\'elenco del gruppo puoi nascondere o segnalare qualsiasi motociclista.\n\nContinuando accetti queste regole.</string>
+    <string name="grp_hidden_name">Motociclista</string>
+    <string name="grp_member_menu">Opzioni per questo motociclista</string>
+    <string name="grp_member_hide">Nascondi questo motociclista</string>
+    <string name="grp_member_unhide">Mostra di nuovo</string>
+    <string name="grp_member_report">Segnala questo motociclista</string>
+    <string name="grp_report_nomail_title">Impossibile aprire la posta</string>
+    <string name="grp_report_nomail_message">Copia l\'indirizzo e il testo della segnalazione e invialo dalla tua posta.</string>
+</resources>

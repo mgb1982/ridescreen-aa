@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Normas: trata a los demás con respeto. No se permiten apodos, fotos ni rutas con insultos, odio, amenazas o contenido sexual o violento, ni hacerse pasar por otra persona o mostrar datos privados de alguien sin su permiso. En la lista del grupo puedes ocultar o denunciar a cualquier motorista.\n\nAl continuar aceptas estas normas.</string>
+    <string name="grp_hidden_name">Motorista</string>
+    <string name="grp_member_menu">Opciones de este motorista</string>
+    <string name="grp_member_hide">Ocultar a este motorista</string>
+    <string name="grp_member_unhide">Volver a mostrar</string>
+    <string name="grp_member_report">Denunciar a este motorista</string>
+    <string name="grp_report_nomail_title">No se puede abrir el correo</string>
+    <string name="grp_report_nomail_message">Copia la dirección y el texto de la denuncia y envíalos desde tu correo.</string>
+</resources>

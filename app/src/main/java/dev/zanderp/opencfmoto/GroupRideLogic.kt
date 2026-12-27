@@ -83,6 +83,8 @@ data class GroupSession(
     val createdHere: Boolean = false,
     /** The rider accepted the consent text for this group: nothing is sent before. */
     val consented: Boolean = true,
+    /** Riders this rider chose to hide in this group ([GroupRideLogic.maskHidden]). Goes with the group. */
+    val hidden: Set<String> = emptySet(),
 )
 
 data class GroupCreated(
@@ -907,6 +909,7 @@ object GroupRideLogic {
         .put("code", s.code).put("riderId", s.riderId).put("token", s.token).put("expiresAt", s.expiresAtMs)
         .put("display", s.display).put("creator", s.creator ?: JSONObject.NULL).put("createdHere", s.createdHere)
         .put("consented", s.consented)
+        .apply { if (s.hidden.isNotEmpty()) put("hidden", org.json.JSONArray(s.hidden.sorted())) }
         .toString()
 
     fun sessionFromJson(text: String?): GroupSession? {
@@ -917,12 +920,42 @@ object GroupRideLogic {
             expiresAtMs = long(o, "expiresAt") ?: return null, display = cleanDisplay(o.opt("display") as? String),
             creator = string(o, "creator"), createdHere = o.opt("createdHere") == true,
             consented = o.opt("consented") != false,
+            hidden = o.optJSONArray("hidden")?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? String }.toSet() } ?: emptySet(),
         )
     }
 
     /** Whether this rider may end the group: `creator` of the last answer equals the rider's id (else: created here). */
     fun isCreator(creator: String?, riderId: String, createdHere: Boolean): Boolean =
         if (creator != null) creator == riderId else createdHere
+
+    // ---------------------------------------------------------------- hide and report a rider
+
+    /** Where the reports of a rider go: the project's published contact, the same as in the privacy policy. */
+    const val REPORT_ADDRESS = "hola@ridescreen.app"
+    private const val REPORT_SUBJECT = "RideScreen group: report of a rider"
+
+    /**
+     * What the screens show of the riders this rider chose to hide: a neutral [name] and no photo. The rest stays, so they
+     * are still counted and still on the phone's map. Never applies to me.
+     */
+    fun maskHidden(members: List<GroupMember>, hidden: Set<String>, you: String, name: String): List<GroupMember> =
+        if (hidden.isEmpty()) members
+        else members.map { if (it.id != you && it.id in hidden) it.copy(name = name, avatarRev = null) else it }
+
+    /** The mail of a report: nickname, member id and the time, nothing else (never the group's code or a position). */
+    fun reportBody(nickname: String, memberId: String, atMs: Long): String {
+        val time = java.time.Instant.ofEpochMilli(atMs).truncatedTo(java.time.temporal.ChronoUnit.SECONDS)
+        return "Nickname: $nickname\nMember id: $memberId\nTime (UTC): $time\n"
+    }
+
+    /** The same report as plain text, to copy when no app can open the mail: the address, then the text. */
+    fun reportText(nickname: String, memberId: String, atMs: Long): String =
+        REPORT_ADDRESS + "\n\n" + reportBody(nickname, memberId, atMs)
+
+    fun reportUri(nickname: String, memberId: String, atMs: Long): String {
+        fun enc(t: String) = java.net.URLEncoder.encode(t, "UTF-8").replace("+", "%20")
+        return "mailto:$REPORT_ADDRESS?subject=${enc(REPORT_SUBJECT)}&body=${enc(reportBody(nickname, memberId, atMs))}"
+    }
 
     // ---------------------------------------------------------------- share text
 

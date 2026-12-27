@@ -262,12 +262,12 @@ class GroupRideActivity : AppCompatActivity() {
 
     // ---------------------------------------------------------------- create / join
 
-    /** The consent text is shown every time before creating or joining; nothing is sent before it is accepted. */
+    /** The consent text and the rules are shown every time before creating or joining; nothing is sent before they are accepted. */
     private fun askConsent(join: Boolean, code: String?) {
         if (busy) return
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.grp_consent_title)
-            .setMessage(getString(R.string.grp_consent_body) + "\n\n" + getString(R.string.grp_consent_profile))
+            .setMessage(getString(R.string.grp_consent_body) + "\n\n" + getString(R.string.grp_consent_profile) + "\n\n" + getString(R.string.grp_rules))
             .setPositiveButton(if (join) R.string.grp_consent_join else R.string.grp_consent_create) { _, _ ->
                 val name = GroupRideLogic.cleanDisplay(nameInput.text.toString())
                 GroupRide.saveName(this, nameInput.text.toString().trim())
@@ -725,7 +725,55 @@ class GroupRideActivity : AppCompatActivity() {
                 },
             )
         }
+        if (!i.isYou) {
+            line.addView(
+                TextView(this).apply {
+                    text = "⋮"
+                    setTextColor(getColor(R.color.text_secondary))
+                    textSize = 24f
+                    gravity = Gravity.CENTER
+                    contentDescription = getString(R.string.grp_member_menu)
+                    val touch = android.util.TypedValue()
+                    if (theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, touch, true)) setBackgroundResource(touch.resourceId)
+                    setOnClickListener { riderOptions(i.id) }
+                },
+                LinearLayout.LayoutParams(dp(48), dp(48)),
+            )
+        }
         return line
+    }
+
+    // ---------------------------------------------------------------- hide and report a rider
+
+    private fun riderOptions(id: String) {
+        val name = GroupRide.shown(GroupRide.members).firstOrNull { it.id == id }?.name ?: return
+        val hidden = GroupRide.isHidden(id)
+        val options = arrayOf(
+            getString(if (hidden) R.string.grp_member_unhide else R.string.grp_member_hide), getString(R.string.grp_member_report),
+        )
+        MaterialAlertDialogBuilder(this)
+            .setTitle(name)
+            .setItems(options) { _, which -> if (which == 0) GroupRide.setHidden(id, !hidden) else report(id) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    /** Opens the mail of the report, which the rider sends himself; with no mail app, offers its address and text to copy. */
+    private fun report(id: String) {
+        val (uri, text) = GroupRide.reportOf(id) ?: return
+        try {
+            startActivity(Intent(Intent.ACTION_SENDTO, android.net.Uri.parse(uri)))
+        } catch (_: Exception) {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.grp_report_nomail_title)
+                .setMessage(R.string.grp_report_nomail_message)
+                .setPositiveButton(android.R.string.copy) { _, _ ->
+                    (getSystemService(CLIPBOARD_SERVICE) as? android.content.ClipboardManager)
+                        ?.setPrimaryClip(android.content.ClipData.newPlainText(getString(R.string.grp_member_report), text))
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
     }
 
     private fun subtitle(i: GroupMemberInfo): String {
