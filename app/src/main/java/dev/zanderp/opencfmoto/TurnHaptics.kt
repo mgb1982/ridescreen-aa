@@ -38,6 +38,8 @@ object TurnHaptics {
     private var kind = Kind.NONE
     private var exit = 0
     private var road = ""
+    /** A U-turn by the right, or a roundabout that goes round clockwise; null when Android Auto does not say. */
+    private var clockwise: Boolean? = null
     private var firedPre = false
     private var firedNow = false
     private var firstDistance = -1
@@ -64,7 +66,9 @@ object TurnHaptics {
     @Synchronized
     fun current(): JSONObject? {
         if (kind == Kind.NONE) return null
-        return JSONObject().put("k", kind.id).put("n", exit).put("d", lastDistance).put("r", road)
+        val o = JSONObject().put("k", kind.id).put("n", exit).put("d", lastDistance).put("r", road)
+        if (kind == Kind.UTURN || kind == Kind.ROUNDABOUT) (clockwise ?: appCtx?.let { DrivingSide.isLeft(it) })?.let { o.put("cw", it) }
+        return o
     }
 
     /** Consistent (kind, exit, road) for NavFeed; distance is [lastDistance]. */
@@ -78,11 +82,12 @@ object TurnHaptics {
     }
 
     @Synchronized
-    fun onManeuver(k: Kind, exitNumber: Int, roadName: String) {
+    fun onManeuver(k: Kind, exitNumber: Int, roadName: String, wayRound: Boolean? = null) {
         lastUpdateMs = SystemClock.elapsedRealtime()
         if (k == kind && exitNumber == exit && roadName == road) return
         LogBus.log("[NAV] next: ${k.name}${if (exitNumber > 0) " exit $exitNumber" else ""} (road: ${PrivateNames.letters(roadName)})")
         kind = k
+        clockwise = wayRound
         exit = exitNumber
         road = roadName
         firedPre = false
@@ -131,6 +136,7 @@ object TurnHaptics {
 
     private fun reset() {
         kind = Kind.NONE
+        clockwise = null
         exit = 0
         road = ""
         firedPre = false

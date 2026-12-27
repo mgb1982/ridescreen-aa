@@ -217,8 +217,9 @@ object PhoneLink {
             "right" -> "↱"
             "sleft" -> "↖"
             "sright" -> "↗"
-            "uturn" -> "↶"
-            "round" -> "⟳ ${t.optInt("n", 0).takeIf { it > 0 }?.let { "${it}ª" } ?: ""}"
+            // "cw": which way round, from phones of 3.2 on; without it, as before.
+            "uturn" -> if (t.optBoolean("cw", false)) "↷" else "↶"
+            "round" -> "${if (t.optBoolean("cw", true)) "⟳" else "⟲"} ${t.optInt("n", 0).takeIf { it > 0 }?.let { "${it}ª" } ?: ""}"
             "dest" -> "🏁"
             else -> return null
         }

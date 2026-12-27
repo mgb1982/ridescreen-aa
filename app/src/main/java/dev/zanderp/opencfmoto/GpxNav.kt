@@ -111,6 +111,10 @@ class GpxNav(
         val roadName: String? = null,
         /** Compact lane arrows to be in, when OSRM reports turn lanes. */
         val laneLabel: String? = null,
+        /** [TurnDir.ROUNDABOUT]: where its exit is and which way round, for the icon. */
+        internal val round: TurnShape.Round? = null,
+        /** [TurnDir.UTURN]: by the right (true) or by the left (false); null when neither the service nor the line tells. */
+        val uturnToRight: Boolean? = null,
     )
 
     data class Progress(
@@ -347,6 +351,26 @@ class GpxNav(
         return null
     }
 
+    private val rounds = HashMap<Int, TurnShape.Round>()
+
+    /** The roundabout of step [s]: the ring goes from its own point to that of the next step. Worked out once. */
+    private fun roundAt(s: Int): TurnShape.Round = rounds.getOrPut(s) {
+        val all = steps.orEmpty()
+        if (all[s].maneuverType.equals("roundabout turn", ignoreCase = true)) TurnShape.small(all[s].modifier)
+        else TurnShape.round(
+            track.points, cumDistM, stepIndex[s],
+            leave = if (s + 1 <= all.lastIndex && all[s + 1].maneuverType != "arrive") stepIndex[s + 1] else null,
+            before = if (s > 0) stepIndex[s - 1] else 0,
+            after = if (s + 2 <= all.lastIndex) stepIndex[s + 2] else track.points.lastIndex,
+        )
+    }
+
+    /** Which way the route's roundabouts go round, from those that show it: for the ones too small to tell. */
+    private val wayRound: Boolean? by lazy {
+        val seen = steps.orEmpty().indices.filter { steps?.get(it)?.maneuverType?.lowercase() in RINGS }.mapNotNull { roundAt(it).clockwise }
+        if (seen.isEmpty()) null else seen.count { it } * 2 > seen.size
+    }
+
     /** Next OSRM maneuver ahead of [fromIndex], with real street name + lanes. */
     private fun stepCue(fromIndex: Int, units: MapUnits): TurnCue? {
         val steps = steps ?: return null
@@ -387,6 +411,8 @@ class GpxNav(
                 roadName = road,
                 laneLabel = laneLabel,
                 instr = instr,
+                round = if (dir == TurnDir.ROUNDABOUT) roundAt(s).let { it.copy(clockwise = it.clockwise ?: wayRound) } else null,
+                uturnToRight = if (dir == TurnDir.UTURN) step.uturnToRight ?: TurnShape.uturnToRight(track.points, cumDistM, idx) ?: wayRound else null,
             )
         }
         return null
@@ -412,6 +438,9 @@ class GpxNav(
     }
 
     companion object {
+        /** Steps that enter a roundabout and draw it on the line. */
+        private val RINGS = setOf("roundabout", "rotary")
+
         fun haversineM(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
             val r = 6371000.0
             val p1 = Math.toRadians(lat1)
@@ -536,15 +565,18 @@ class GpxNav(
             TurnDir.ARRIVE -> "◉"
         }
 
-        /** Drawable for the maneuver banner icon. */
-        fun iconResFor(dir: TurnDir): Int = when (dir) {
+        /**
+         * Drawable for the maneuver banner icon. [clockwise]: the U-turn goes round by the right. A roundabout with a known exit is
+         * drawn by [RoundaboutIcon] instead.
+         */
+        fun iconResFor(dir: TurnDir, clockwise: Boolean): Int = when (dir) {
             TurnDir.LEFT -> R.drawable.ic_man_left
             TurnDir.RIGHT -> R.drawable.ic_man_right
             TurnDir.SHARP_LEFT -> R.drawable.ic_man_sharp_left
             TurnDir.SHARP_RIGHT -> R.drawable.ic_man_sharp_right
             TurnDir.SLIGHT_LEFT -> R.drawable.ic_man_slight_left
             TurnDir.SLIGHT_RIGHT -> R.drawable.ic_man_slight_right
-            TurnDir.UTURN -> R.drawable.ic_man_uturn
+            TurnDir.UTURN -> if (clockwise) R.drawable.ic_man_uturn else R.drawable.ic_man_uturn_left
             TurnDir.ROUNDABOUT -> R.drawable.ic_man_roundabout
             TurnDir.MERGE_LEFT, TurnDir.MERGE_RIGHT -> R.drawable.ic_man_merge
             TurnDir.FORK_LEFT, TurnDir.FORK_RIGHT -> R.drawable.ic_man_fork

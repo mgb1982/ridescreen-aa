@@ -26,6 +26,8 @@ object OsrmRouter {
         val distanceM: Double,
         val exit: Int?,
         val lanes: List<Lane>?,
+        /** A U-turn by the right (true) or by the left (false), when the service says it. */
+        val uturnToRight: Boolean? = null,
     )
 
     data class Route(

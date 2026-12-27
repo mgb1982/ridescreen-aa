@@ -151,7 +151,8 @@ object ValhallaRouter {
                     motorwayKm += lenKm
                 }
                 if (m.optBoolean("toll", false)) tollKm += lenKm
-                val (type, modifier) = mapManeuver(m.optInt("type", 0))
+                val code = m.optInt("type", 0)
+                val (type, modifier) = mapManeuver(code)
                 allSteps.add(
                     OsrmRouter.RouteStep(
                         maneuverType = type,
@@ -162,6 +163,7 @@ object ValhallaRouter {
                         distanceM = lenKm * 1000.0,
                         exit = null,
                         lanes = null,
+                        uturnToRight = when (code) { 12 -> true; 13 -> false; else -> null },
                     ),
                 )
             }

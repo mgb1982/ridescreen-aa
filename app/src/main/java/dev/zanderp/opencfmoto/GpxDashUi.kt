@@ -176,6 +176,18 @@ class GpxDashUi(
         val nextView = root.findViewById<TextView>(R.id.gpx_next)
         val cueView = root.findViewById<TextView>(R.id.gpx_cue)
         val cueIcon = root.findViewById<ImageView>(R.id.gpx_cue_icon)
+        /** The banner's icon. What the route does not tell (which way round) goes by the country's side of the road. */
+        fun showManeuver(dir: GpxNav.TurnDir, turn: GpxNav.TurnCue? = null) {
+            val left = DrivingSide.isLeft(context)
+            if (dir == GpxNav.TurnDir.ROUNDABOUT) {
+                val clockwise = turn?.round?.clockwise ?: left
+                val exit = turn?.round?.exit(clockwise)
+                val now = cueIcon.drawable as? RoundaboutIcon
+                if (now == null || now.exit != exit || now.clockwise != clockwise) cueIcon.setImageDrawable(RoundaboutIcon(exit, clockwise))
+            } else {
+                cueIcon.setImageResource(GpxNav.iconResFor(dir, turn?.uturnToRight ?: left))
+            }
+        }
         val cueDist = root.findViewById<TextView>(R.id.gpx_cue_dist)
         val maneuverRow = root.findViewById<View>(R.id.gpx_maneuver_row)
         val laneView = root.findViewById<TextView>(R.id.gpx_lane)
@@ -2374,7 +2386,7 @@ class GpxDashUi(
                             loc.latitude, loc.longitude, prog.snapLat, prog.snapLon,
                         )
                         val dir = GpxNav.dirToFace(bestBearing(), toSnap)
-                        cueIcon.setImageResource(GpxNav.iconResFor(dir))
+                        showManeuver(dir)
                         cueDist.text = GpxNav.formatDistance(prog.offTrackM, units)
                         cueView.text = GpxNav.joinRouteWord(dir)
                         laneView.visibility = View.GONE
@@ -2384,7 +2396,7 @@ class GpxDashUi(
                         if (voiceOn && liveMode != GpxSession.Mode.NAV_TO) voiceLocal.onJoinRoute(dir, prog.offTrackM, units)
                     }
                     turn != null -> {
-                        cueIcon.setImageResource(GpxNav.iconResFor(turn.dir))
+                        showManeuver(turn.dir, turn)
                         cueDist.text = GpxNav.formatDistance(turn.distanceFromRiderM, units)
                         cueView.text = turn.roadName ?: maneuverWord(turn.dir)
                         if (turn.laneLabel != null) {
@@ -2431,7 +2443,7 @@ class GpxDashUi(
                 )
                 val dir = GpxNav.dirToFace(bestBearing(), toDest)
                 maneuverRow.visibility = View.VISIBLE
-                cueIcon.setImageResource(GpxNav.iconResFor(dir))
+                showManeuver(dir)
                 cueDist.text = GpxNav.formatDistance(dM, units)
                 cueView.text = when (dir) {
                     GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> context.getString(R.string.map_dash_go_ahead)

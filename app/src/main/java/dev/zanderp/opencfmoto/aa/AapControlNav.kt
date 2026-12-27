@@ -30,7 +30,12 @@ internal class AapControlNav : AapControl {
                 }
                 NavigationStatus.MsgType.NEXTTURNDETAILS_VALUE -> {
                     val d = message.parse(NavigationStatus.NextTurnDetail.newBuilder()).build()
-                    TurnHaptics.onManeuver(fromOld(d), if (d.hasTurnNumber()) d.turnNumber else 0, d.road)
+                    val uturnSide = if (d.nextTurn != NavigationStatus.NextTurnDetail.NextEvent.U_TURN) null else when (d.side) {
+                        NavigationStatus.NextTurnDetail.Side.RIGHT -> true
+                        NavigationStatus.NextTurnDetail.Side.LEFT -> false
+                        else -> null
+                    }
+                    TurnHaptics.onManeuver(fromOld(d), if (d.hasTurnNumber()) d.turnNumber else 0, d.road, uturnSide)
                 }
                 NavigationStatus.MsgType.NEXTTURNDISTANCEANDTIME_VALUE -> {
                     val e = message.parse(NavigationStatus.NextTurnDistanceEvent.newBuilder()).build()
@@ -50,6 +55,7 @@ internal class AapControlNav : AapControl {
                             fromNew(m.type),
                             if (m.hasRoundaboutExitNumber()) m.roundaboutExitNumber else 0,
                             if (step.hasRoad()) step.road.name else "",
+                            wayRound(m.type.name),
                         )
                     }
                 }
@@ -93,6 +99,13 @@ internal class AapControlNav : AapControl {
             NavigationStatus.NextTurnDetail.NextEvent.DESTINATION -> TurnHaptics.Kind.DESTINATION
             else -> TurnHaptics.Kind.NONE // straight, depart, name change, roundabout exit, ferries
         }
+    }
+
+    /** "U_TURN_RIGHT", "ROUNDABOUT_ENTER_AND_EXIT_CCW_WITH_ANGLE"...: round clockwise, the other way, or not said. */
+    internal fun wayRound(name: String): Boolean? = when {
+        "_CCW" in name || name == "U_TURN_LEFT" -> false
+        "_CW" in name || name == "U_TURN_RIGHT" -> true
+        else -> null
     }
 
     private fun fromNew(t: NavigationStatus.NavigationManeuver.NavigationType): TurnHaptics.Kind {
