@@ -118,6 +118,15 @@ h3 { font: 800 12px archivo_extrabold, system-ui, sans-serif; letter-spacing: .0
   .bottom .primary { max-width: 376px; }
 }
 
+/* The keyboard is up (fitKeyboard in editor.js): room for the field being written in. */
+.typing .bottom { display: none; }
+.typing .panel input, .typing .panel textarea { scroll-margin-bottom: 14px; }
+@media (max-height: 430px) { .typing .stage, .typing .tabs { position: static; } }
+@media (max-height: 260px) {
+  .typing .top:not(:focus-within), .typing .stage { display: none; }
+  .typing .panel { width: 100%; max-height: 100vh; top: 0; }
+}
+
 .layers .lock { font-size: 13px; }
 .nudge { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 6px; }
 .nudge button { min-width: 44px; font-size: 16px; }

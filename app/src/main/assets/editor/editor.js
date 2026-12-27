@@ -1091,6 +1091,20 @@ document.addEventListener('keydown', (e) => {
   else if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); L.splice(S.sel + 1, 0, moved(L[S.sel], 12, 12)); S.sel++; commit(); }
   else if (e.key === 'Escape') { S.sel = -1; refresh(); }
 });
+// With the keyboard up (the Android app makes the page shorter) little room is left: the save button goes away and the field
+// being written in is brought into view, clear of the preview pinned above it. See .typing in editor.css.
+const tallest = {};
+function fitKeyboard() {
+  const w = innerWidth, h = innerHeight, f = document.activeElement;
+  tallest[w] = Math.max(tallest[w] || 0, h);
+  const writing = !!f && f.matches('textarea, input:not([type=checkbox]):not([type=range]):not([type=color]):not([type=file])');
+  const up = writing && (h < tallest[w] - 120 || h < 260);
+  document.body.classList.toggle('typing', up);
+  if (up && f.closest('.panel')) f.scrollIntoView({ block: 'end' });
+}
+for (const n of ['resize', 'focusin', 'focusout']) window.addEventListener(n, () => setTimeout(fitKeyboard, 0));
+fitKeyboard();
+
 window.addEventListener('beforeunload', (e) => { if (S.dirty && !APP) { e.preventDefault(); e.returnValue = ''; } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) Draft.flush(); });
 window.addEventListener('pagehide', () => Draft.flush());
