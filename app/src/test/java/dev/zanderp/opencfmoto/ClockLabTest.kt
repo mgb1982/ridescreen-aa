@@ -84,11 +84,11 @@ class ClockLabTest {
         assertEquals(true, PxcHandshake.isVoge(" 37504 "))
         assertEquals(false, PxcHandshake.isVoge("37501"))
         assertEquals(false, PxcHandshake.isVoge(null))
-        // The QJ keeps its empty answer unless its rider turns the option on.
+        // The QJ has it with the option on and by default.
         assertEquals(true, PxcHandshake.officialClockLab(" 37501 ", lab))
         assertEquals(lab, PxcHandshake.queryModeFor("37501", lab, phoneHotspotDash = false))
-        assertEquals(false, PxcHandshake.officialClockLab("37501", ClockQueryMode.EMPTY))
-        assertEquals(ClockQueryMode.EMPTY, PxcHandshake.queryModeFor("37501", ClockQueryMode.EMPTY, false))
+        assertEquals(true, PxcHandshake.officialClockLab(" 37501 ", ClockQueryMode.EMPTY))
+        assertEquals(lab, PxcHandshake.queryModeFor("37501", ClockQueryMode.EMPTY, false))
         // On other dashes the option is the default answer.
         for (ch in listOf("37502", "21333", "", null)) {
             assertEquals(false, PxcHandshake.officialClockLab(ch, lab))
@@ -97,6 +97,24 @@ class ClockLabTest {
         assertEquals(ClockQueryMode.ZONTES, PxcHandshake.queryModeFor("21340", lab, false))
         assertEquals(ClockQueryMode.ZONTES, PxcHandshake.queryModeFor("21340", ClockQueryMode.EMPTY, false))
         assertEquals(ClockQueryMode.NO_ACK, PxcHandshake.queryModeFor("21340", ClockQueryMode.NO_ACK, false))
+    }
+
+    @Test
+    fun theQjRiderCanTakeItsDefaultAway() {
+        val plain = ClockQueryMode.PLAIN
+        assertEquals(plain, ClockQueryMode.byId("plain"))
+        assertEquals(false, PxcHandshake.officialClockLab("37501", plain))
+        assertEquals(ClockQueryMode.EMPTY, PxcHandshake.queryModeFor("37501", plain, false))
+        // The other lab answers go alone, as before.
+        for (m in listOf(ClockQueryMode.STANDARD, ClockQueryMode.CARBIT, ClockQueryMode.ZONTES, ClockQueryMode.NO_ACK)) {
+            assertEquals(false, PxcHandshake.officialClockLab("37501", m))
+            assertEquals(m, PxcHandshake.queryModeFor("37501", m, false))
+        }
+        // On any other dash it changes nothing.
+        for (ch in listOf("21340", "21334", "37504", "37502", "21333", "", null)) {
+            assertEquals(false, PxcHandshake.officialClockLab(ch, plain))
+            assertEquals(PxcHandshake.queryModeFor(ch, ClockQueryMode.EMPTY, false), PxcHandshake.queryModeFor(ch, plain, false))
+        }
     }
 
     @Test

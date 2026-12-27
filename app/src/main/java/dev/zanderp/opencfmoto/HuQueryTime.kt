@@ -54,7 +54,8 @@ internal object HuQueryTime {
      * jumped hours, so 2.0.13 empty-acked again. This body follows what MOTO-HUB ships instead —
      * `time` (epoch ms), `currentTime` (epoch + local offset), `currentTimeZone`, and `dateTime` ONLY
      * when the dash advertised `supportSyncCorrectTime`. It is still **not safe everywhere**: a Voge
-     * (channel 37501) report resets to 0:00 with it, so keep it a tester-only option.
+     * (channel 37501) report resets to 0:00 with it, so on its own it stays a tester-only option. With the rest of the
+     * official app's session ([ClockQueryMode.OFFICIAL]) it is what the 37504 and the 37501 get.
      */
     fun standard(
         channel: String?,

@@ -16,12 +16,15 @@ enum class ClockQueryMode(val id: String) {
     /** v2.5 · time + currentTime + currentTimeZone (+ dateTime only if the dash asks): opt-in, Clock lab. */
     STANDARD("standard"),
     /**
-     * v3.1 test · Opt-in, only acts on channels 37504 and 37501 ([PxcHandshake.officialClockLab]): the [STANDARD]
-     * answer plus the two session messages the official app sends to every dash (APPSTATUS on CAR_DATA and
-     * CHECK_SN_RESULT on CAR_DATA), and no heartbeat of ours. The 37504 has all that anyway. On any other dash it is
-     * the same as [EMPTY]. Not tried on a 37501 yet.
+     * Only acts on channels 37504 and 37501 ([PxcHandshake.officialClockLab]): the [STANDARD] answer plus the two
+     * session messages the official app sends to every dash (APPSTATUS on CAR_DATA and CHECK_SN_RESULT on CAR_DATA),
+     * and no heartbeat of ours. The 37504 has all that anyway. On any other dash it is the same as [EMPTY].
+     * 3.2 · The 37501 gets it by default too: on a QJ (27 Dec 2026) 7 connections of 7 had the picture and the hour, and
+     * the rider found the hour right after the ignition had been off. There is a Voge with this same dash: not tried on it.
      */
     OFFICIAL("official"),
+    /** The [EMPTY] of before 3.2, for a rider who takes the 37501's default away. The same as [EMPTY] on any other dash. */
+    PLAIN("plain"),
     ;
 
     companion object {

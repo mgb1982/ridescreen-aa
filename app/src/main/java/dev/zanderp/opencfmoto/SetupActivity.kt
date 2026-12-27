@@ -260,7 +260,8 @@ class SetupActivity : AppCompatActivity() {
             setClockLabPreset(ClockLabPreset.BT_LISTEN)
         }
         findViewById<MaterialButton>(R.id.clocklab_query_empty).setOnClickListener {
-            setClockLabQuery(ClockQueryMode.EMPTY)
+            // On a 37501 the default is the official app's session, so the empty answer has to be a choice of its own.
+            setClockLabQuery(if (lastBikeIsQj()) ClockQueryMode.PLAIN else ClockQueryMode.EMPTY)
         }
         findViewById<MaterialButton>(R.id.clocklab_query_carbit).setOnClickListener {
             setClockLabQuery(ClockQueryMode.CARBIT)
@@ -598,6 +599,9 @@ class SetupActivity : AppCompatActivity() {
         Toast.makeText(this, "Clock lab: ${preset.name}", Toast.LENGTH_SHORT).show()
     }
 
+    /** The last bike connected has the dash 37501, whose default is [ClockQueryMode.OFFICIAL]. */
+    private fun lastBikeIsQj(): Boolean = PxcHandshake.isQj(BikeMemory.lastQr(this)?.modelId)
+
     private fun setClockLabQuery(mode: ClockQueryMode) {
         AppSettings.setClockLabQuery(this, mode)
         refreshOptions()
@@ -781,7 +785,11 @@ class SetupActivity : AppCompatActivity() {
         highlight(AppSettings.bluetoothClockSync(this),
             R.id.btclock_on to true,
             R.id.btclock_off to false)
-        highlight(AppSettings.clockLabQuery(this),
+        highlight(AppSettings.clockLabQuery(this).let {
+            if (it == ClockQueryMode.PLAIN) ClockQueryMode.EMPTY
+            else if (it == ClockQueryMode.EMPTY && lastBikeIsQj()) ClockQueryMode.OFFICIAL
+            else it
+        },
             R.id.clocklab_query_empty to ClockQueryMode.EMPTY,
             R.id.clocklab_query_carbit to ClockQueryMode.CARBIT,
             R.id.clocklab_query_zontes to ClockQueryMode.ZONTES,

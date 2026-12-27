@@ -311,9 +311,10 @@ class PxcHandshake(
                 if (officialClockLab(channel, ClockLab.query)) "on for channel $channel (time JSON + APPSTATUS + CHECK_SN_RESULT on CAR_DATA)"
                 else "not for channel ${channel.ifEmpty { "-" }} (only $QJ_CHANNEL and $VOGE_PORTRAIT_CHANNEL), answering as usual")
         }
+        if (mode == ClockQueryMode.OFFICIAL && ClockLab.query == ClockQueryMode.EMPTY) log("[CLOCK-LAB] channel $channel: default empty 0x10451 → like the official app (time JSON + APPSTATUS + CHECK_SN_RESULT on CAR_DATA)")
         if (autoZontes) log("[CLOCK-LAB] channel $channel${if (channel == ZONTES_125M_CHANNEL) " (125M, phone hotspot)" else ""}: default empty 0x10451 → OEM Zontes JSON")
         val reply = when (mode) {
-            ClockQueryMode.EMPTY -> "empty"
+            ClockQueryMode.EMPTY, ClockQueryMode.PLAIN -> "empty"
             ClockQueryMode.STANDARD, ClockQueryMode.OFFICIAL -> "json"
             ClockQueryMode.CARBIT, ClockQueryMode.ZONTES -> "json"
             ClockQueryMode.NO_ACK -> "no-ack"
@@ -321,7 +322,7 @@ class PxcHandshake(
         log("[CLOCK-LAB] HU_QUERY_TIME len=${frame.payload.size} → 0x10451 $reply")
         when (mode) {
             ClockQueryMode.NO_ACK -> { /* tester: leave 0x10450 unanswered */ }
-            ClockQueryMode.EMPTY -> {
+            ClockQueryMode.EMPTY, ClockQueryMode.PLAIN -> {
                 PxcFrame(PxcFrame.CMD_HU_QUERY_TIME_ACK, ByteArray(0)).write(out)
                 log("[$tag] HU_QUERY_TIME (0x10450) len=${frame.payload.size} " +
                     "channel=${channel.ifEmpty { "-" }} → 0x10451 empty")
@@ -606,8 +607,10 @@ class PxcHandshake(
         /**
          * QJ 125 dash. Its clock sometimes shows 00:00 once the app is closed (two riders, Dec 2026). It asks the time in some
          * connections only, 2 of the 9 we have logs of, and 12 and 109 ms before that our CHECK_SN_RESULT had left on CAR_CTRL,
-         * which on the Voge is enough to lose the hour; no heartbeat had. So the Clock lab lets it try the Voge's session.
-         * Not tried on the bike. Unlike the Voge it sends no heartbeat of its own: if it hangs up, that is why.
+         * which on the Voge is enough to lose the hour; no heartbeat had. So it gets the Voge's session: a Clock lab option in
+         * 3.1 test builds, the default since 7 good connections of 7 on a QJ (27 Dec 2026). [ClockQueryMode.PLAIN] takes it away.
+         * Unlike the Voge it sends no heartbeat of its own: if it hangs up, that is why. A Voge with this dash exists (its log
+         * of 29 Nov 2026: the time JSON alone, with our CHECK_SN_RESULT on CAR_CTRL, left it at 0:00); not tried on it.
          */
         const val QJ_CHANNEL = "37501"
 
@@ -618,18 +621,22 @@ class PxcHandshake(
         fun holdsFirstBeat(channel: String?, timeAsked: Boolean, sinceCtrlMs: Long): Boolean =
             channel?.trim() == ZONTES_CHANNEL && !timeAsked && sinceCtrlMs in 0 until FIRST_BEAT_CAP_MS
 
-        /** Pure: the Clock lab's [ClockQueryMode.OFFICIAL] is on and this is a dash it is for. */
-        fun officialClockLab(channel: String?, query: ClockQueryMode): Boolean =
-            query == ClockQueryMode.OFFICIAL && (isVoge(channel) || channel?.trim() == QJ_CHANNEL)
+        /** Pure: this dash gets the session of [ClockQueryMode.OFFICIAL]: chosen in the Clock lab, or the 37501's default. */
+        fun officialClockLab(channel: String?, query: ClockQueryMode): Boolean = when (query) {
+            ClockQueryMode.OFFICIAL -> isVoge(channel) || isQj(channel)
+            ClockQueryMode.EMPTY -> isQj(channel)
+            else -> false
+        }
+        fun isQj(channel: String?): Boolean = channel?.trim() == QJ_CHANNEL
 
         /**
-         * Pure: how to answer QUERY_TIME. The default (EMPTY), and OFFICIAL on a dash it is not for, send
+         * Pure: how to answer QUERY_TIME. The default (EMPTY), PLAIN, and OFFICIAL on a dash it is not for, send
          * the Zontes JSON to the clock-fix dashes, the standard one to the portrait Voge and an empty ack to the
-         * rest; other lab choices are kept.
+         * rest, except that the default is OFFICIAL on the 37501; other lab choices are kept.
          */
         fun queryModeFor(channel: String?, query: ClockQueryMode, phoneHotspotDash: Boolean): ClockQueryMode = when {
             officialClockLab(channel, query) -> ClockQueryMode.OFFICIAL
-            query != ClockQueryMode.EMPTY && query != ClockQueryMode.OFFICIAL -> query
+            query != ClockQueryMode.EMPTY && query != ClockQueryMode.OFFICIAL && query != ClockQueryMode.PLAIN -> query
             clockFixDash(channel, phoneHotspotDash) -> ClockQueryMode.ZONTES
             isVoge(channel) -> ClockQueryMode.STANDARD
             else -> ClockQueryMode.EMPTY
