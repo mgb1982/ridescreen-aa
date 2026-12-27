@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Bawa semuanya daripada RideScreen yang satu lagi</string>
+    <string name="move_body">Telefon ini juga mempunyai “%1$s”, versi dari luar Google Play. Motosikal anda serta kata laluannya, perjalanan, laluan, reka bentuk, kenalan dan tetapan boleh dibawa ke sini, tanpa perlu menyediakan apa-apa semula.\n\nTiada apa-apa keluar daripada telefon dan tiada apa-apa dipadam dalam yang satu lagi.</string>
+    <string name="move_replaces">Apa yang sudah ada dalam versi ini akan digantikan dengan apa yang ada dalam yang satu lagi.</string>
+    <string name="move_start">Bawa semuanya</string>
+    <string name="move_not_now">Bukan sekarang</string>
+    <string name="move_working">Sedang membawa data anda. Jangan tutup apl: apabila selesai, ia akan dibuka semula dengan sendirinya.</string>
+    <string name="move_failed">Tidak semuanya dapat dibawa. Tiada apa-apa berubah di sini; anda boleh cuba lagi.</string>
+    <string name="move_no_room">Ruang pada telefon tidak mencukupi. Kosongkan %1$s dan cuba lagi.</string>
+    <string name="move_done_title">Semuanya sudah ada di sini</string>
+    <string name="move_done_permissions">Android tidak membenarkan kebenaran dipindahkan dari satu apl ke apl lain. Berikannya semula di sini supaya semuanya berfungsi seperti dahulu:</string>
+    <string name="move_permissions">Beri kebenaran</string>
+    <string name="move_background">Lokasi semasa apl ditutup</string>
+    <string name="move_overlay">Paparkan di atas apl lain</string>
+    <string name="move_done_uninstall">Nyahpasang “%1$s”, versi dari luar Google Play: jika kedua-duanya dipasang, sambungan ke motosikal mungkin gagal.</string>
+    <string name="move_uninstall">Nyahpasang yang lain</string>
+    <string name="move_done_sms">Perhatian: dalam versi Google Play, pengesanan kemalangan membunyikan penggera, tetapi tidak menghantar SMS atau menelefon kenalan anda. Google tidak membenarkannya.</string>
+    <string name="move_done_rest">Jika anda menggunakan jam tangan, pasang versi Google Play padanya. Widget skrin utama perlu ditambah semula.</string>
+    <string name="move_finish">Selesai</string>
+    <string name="move_out_title">Pindahkan semuanya ke RideScreen daripada Google Play?</string>
+    <string name="move_out_body">Motosikal anda serta kata laluannya, perjalanan, laluan, reka bentuk, kenalan dan tetapan akan disalin. Tiada apa-apa dipadam di sini dan tiada apa-apa keluar daripada telefon.</string>
+    <string name="move_out_yes">Pindah semua</string>
+    <string name="move_out_busy">RideScreen sedang bersambung dengan motosikal. Putuskan sambungan dan cuba lagi.</string>
+    <string name="move_out_refused">Tiada apa-apa dipindahkan: apl itu tidak dipasang daripada Google Play.</string>
+</resources>

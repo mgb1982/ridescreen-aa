@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grp_rules">Peraturan: hormati orang lain. Nama samaran, foto dan laluan yang mengandungi penghinaan, kebencian, ancaman atau kandungan seksual atau ganas tidak dibenarkan, begitu juga menyamar sebagai orang lain atau menunjukkan maklumat peribadi seseorang tanpa kebenarannya. Dalam senarai kumpulan, anda boleh menyembunyikan atau melaporkan mana-mana penunggang.\n\nDengan meneruskan, anda menerima peraturan ini.</string>
+    <string name="grp_hidden_name">Penunggang</string>
+    <string name="grp_member_menu">Pilihan untuk penunggang ini</string>
+    <string name="grp_member_hide">Sembunyikan penunggang ini</string>
+    <string name="grp_member_unhide">Tunjuk semula</string>
+    <string name="grp_member_report">Laporkan penunggang ini</string>
+    <string name="grp_report_nomail_title">Tidak dapat membuka mel</string>
+    <string name="grp_report_nomail_message">Salin alamat dan teks laporan, kemudian hantar daripada mel anda.</string>
+</resources>

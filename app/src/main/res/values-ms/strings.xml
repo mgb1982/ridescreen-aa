@@ -593,7 +593,7 @@
     <string name="notif_tap_resume">Ketik untuk sambung semula unjuran ke papan pemuka</string>
     <string name="notif_tap_for_trip">Ketik untuk rakam perjalanan ini — Android menyekat GPS di latar belakang</string>
     <string name="bgloc_title">Rakam perjalanan dengan telefon dalam poket</string>
-    <string name="bgloc_body">Apabila apl bermula sendiri melalui Bluetooth, Android hanya memberikan GPS penuh jika lokasi dibenarkan “sepanjang masa”. Pilih “Benarkan sepanjang masa” pada skrin seterusnya. Lokasi hanya digunakan semasa perjalanan sedang dirakam.</string>
+    <string name="bgloc_body">RideScreen AA mengumpul data lokasi untuk merakam perjalanan anda, menyimpan tempat anda meletakkan motosikal dan, jika anda menghidupkannya, mengesan kemalangan serta berkongsi kedudukan anda secara langsung, walaupun apl ditutup atau tidak digunakan.\n\nApabila apl bermula sendiri melalui Bluetooth, Android hanya memberikan GPS penuh jika anda memilih \"%1$s\" pada skrin seterusnya.</string>
     <string name="bgloc_allow">Teruskan</string>
     <string name="bgloc_later">Bukan sekarang</string>
     <string name="notif_map_title">Peta RideScreen AA</string>

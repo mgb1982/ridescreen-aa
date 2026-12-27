@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="other_copy_title">Anda ada satu lagi salinan yang dipasang</string>
+    <string name="other_copy_body">Telefon ini juga ada \"%1$s\", versi dari luar Google Play. Jika kedua-duanya dipasang, sambungan dengan motosikal boleh gagal.\n\nUntuk membawa motosikal, perjalanan dan tetapan anda:\n1. Buka apl yang satu lagi dan pergi ke Tetapan ▸ %2$s ▸ %3$s.\n2. Di sini, ketik “%4$s” dan pilih fail itu.\n3. Nyahpasang yang satu lagi.\n\nJika anda menggunakan jam, pasang versi Google Play padanya.</string>
+    <string name="other_copy_ok">Faham</string>
+    <string name="rs_about_privacy">Dasar privasi</string>
+    <string name="tv_how_pick">Menggabungkan mengikut turutan klip yang anda rakam semasa perjalanan ini (cermin mata, kamera aksi, telefon…), dengan laluan, kedudukan, kelajuan dan masa anda di atasnya. Anda yang memilih video: apl hanya melihat video yang anda pilih.</string>
+    <string name="tv_pick_clips">Pilih video</string>
+    <string name="tv_none_picked">Tiada video yang anda pilih dirakam semasa perjalanan ini.</string>
+    <string name="tv_picked_left_out">Video yang tidak dirakam semasa perjalanan ini telah diketepikan.</string>
+    <string name="bgloc_option">Benarkan sepanjang masa</string>
+</resources>
