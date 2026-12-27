@@ -19,13 +19,13 @@
     <string name="bike_data_waiting">Escuchando a la moto. Los primeros valores tardan hasta un minuto.</string>
     <string name="bike_data_note">Visto solo en una Zontes 125X. La app se limita a escuchar: no envía nada a la moto.</string>
     <string name="bike_data_raw">Tal como llega: %1$s</string>
-    <string name="bike_data_trip2">Segundo parcial (por confirmar)</string>
+    <string name="bike_data_service">Kilómetros para la revisión (casi seguro)</string>
     <string name="bike_data_engine_min">Desde que arrancó el motor</string>
     <string name="bike_data_engine_hours">Horas de motor (por confirmar)</string>
     <string name="bike_data_live">Consumo ahora (calculado)</string>
     <string name="bike_data_ride">Consumo de esta salida (calculado)</string>
     <string name="bike_data_avg">Consumo medio (por confirmar)</string>
-    <string name="bike_data_avg2">Otro consumo medio (por confirmar)</string>
+    <string name="bike_data_wheels">Ruedas, número sin escala (por confirmar)</string>
     <string name="bike_data_coolant">Refrigerante</string>
     <string name="bike_data_engine_c">Temperatura del motor (por confirmar)</string>
     <string name="bike_data_air">Aire (por confirmar)</string>

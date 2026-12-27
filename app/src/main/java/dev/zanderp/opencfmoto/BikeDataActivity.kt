@@ -70,16 +70,16 @@ class BikeDataActivity : AppCompatActivity() {
         put(R.string.bike_data_trip, v?.tripKm?.let { getString(R.string.bike_data_km1, it) })
         fun degrees(v: Double?) = v?.let { getString(R.string.bike_data_degrees, Math.round(it).toInt()) }
         fun use(v: Double?) = v?.let { getString(R.string.bike_data_l100, it) }
-        put(R.string.bike_data_trip2, v?.trip2Km?.let { getString(R.string.bike_data_km1, it) })
+        put(R.string.bike_data_service, v?.serviceKm?.let { getString(R.string.bike_data_km, it) })
         put(R.string.bike_data_engine_min, v?.engineMin?.let { getString(R.string.bike_data_min, it) })
         put(R.string.bike_data_engine_hours, v?.engineHours?.let { getString(R.string.bike_data_hours, it) })
         put(R.string.bike_data_live, use(v?.liveL100))
         put(R.string.bike_data_ride, use(v?.rideL100))
         put(R.string.bike_data_avg, use(v?.avgL100))
-        put(R.string.bike_data_avg2, use(v?.avg2L100))
+        put(R.string.bike_data_wheels, v?.wheelA?.let { a -> "${a.toInt()} · ${v.wheelB?.toInt()}" })
         put(R.string.bike_data_coolant, v?.coolantC?.let { getString(R.string.bike_data_degrees1, it) })
         put(R.string.bike_data_engine_c, degrees(v?.engineC))
-        put(R.string.bike_data_air, degrees(v?.airC))
+        put(R.string.bike_data_air, degrees(v?.moduleC))
         put(R.string.bike_data_volt, v?.volt?.let { getString(R.string.bike_data_volts, it) })
         put(R.string.bike_data_map, v?.mapKpa?.let { getString(R.string.bike_data_kpa, it) })
         val at = box.atMs(BikeBox.TYRES)
@@ -100,7 +100,7 @@ class BikeDataActivity : AppCompatActivity() {
     private companion object {
         val LABELS = listOf(
             R.string.bike_data_front, R.string.bike_data_rear, R.string.bike_data_odo, R.string.bike_data_trip, R.string.bike_data_engine_min, R.string.bike_data_coolant,
-            R.string.bike_data_fuel, R.string.bike_data_range, R.string.bike_data_trip2, R.string.bike_data_engine_hours, R.string.bike_data_avg, R.string.bike_data_avg2,
+            R.string.bike_data_fuel, R.string.bike_data_range, R.string.bike_data_service, R.string.bike_data_engine_hours, R.string.bike_data_avg, R.string.bike_data_wheels,
             R.string.bike_data_engine_c, R.string.bike_data_air, R.string.bike_data_volt, R.string.bike_data_map, R.string.bike_data_live, R.string.bike_data_ride,
         )
     }

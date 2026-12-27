@@ -19,7 +19,8 @@ internal class BikeEar(
     start: BikeBox = BikeBox(),
     /** False: only the module with the tyres, never [glance]. */
     private val glances: Boolean = true,
-    private val onGlance: (BikeBox) -> Unit = {},
+    /** With what has just been heard, and when it began. */
+    private val onGlance: (BikeBox, Long) -> Unit = { _, _ -> },
     private val onBox: (BikeBox) -> Unit,
 ) {
     /** The adapter: one command, or its monitor for up to [ms], each line to [onLine] until it says true (heard enough). */
@@ -44,7 +45,7 @@ internal class BikeEar(
     private var listenedAt = Long.MIN_VALUE / 2
     private var strangers = 0
     private var deaf = 0
-    val isGlancing: Boolean get() = glances && deaf < 4
+    val isGlancing: Boolean get() = glances && deaf < 6
     private var turn = 0
 
     /** How long until [listen] has to be called; 0: now. [roundMs]: what a round of the engine's values takes. */
@@ -102,14 +103,26 @@ internal class BikeEar(
     }
 
     /**
-     * Inside [open], with the adapter set to hear: one frame of each thing the engine and the brakes say all the time: one of the
-     * two groups each round. [CLOSE] comes next. An adapter that gives none is not insisted on.
+     * Inside [open], with the adapter set to hear: one frame of each thing the engine and the brakes say all the time. The wheels
+     * every round and one of the other groups. [CLOSE] comes next. An adapter that gives none is not insisted on.
+     *
+     * In narrow groups: with everything from 100 to 13F at once (some 450 a second) Manel's adapter choked without a word, and
+     * gave something 2 times out of 25 (27 Dec 2026).
      */
     private fun glance() {
-        if (!glances || deaf >= 4) return
-        val (mask, filter, wanted) = GLANCES[turn++ % GLANCES.size]
-        port.at("ATCM$mask"); port.at("ATCF$filter")
+        if (!glances || deaf >= 6) return
+        val since = now()
         val heard = HashSet<Int>()
+        glance(WHEELS, heard)
+        if (!busy()) glance(GLANCES[turn++ % GLANCES.size], heard)
+        if (heard.isEmpty()) { if (++deaf == 6) log("bike data: nothing from the engine's own frames"); return }
+        deaf = 0
+        onBox(box); onGlance(box, since)
+    }
+
+    private fun glance(group: Triple<String, String, Set<Int>>, heard: MutableSet<Int>) {
+        val (mask, filter, wanted) = group
+        port.at("ATCM$mask"); port.at("ATCF$filter")
         port.monitor(GLANCE_MS, busy) { line ->
             val id = if (line.length == 19) line.take(3).toIntOrNull(16) else null
             if (id != null && id in wanted) {
@@ -119,9 +132,6 @@ internal class BikeEar(
             }
             heard.containsAll(wanted)
         }
-        if (heard.isEmpty()) { if (++deaf == 4) log("bike data: nothing from the engine's own frames"); return }
-        deaf = 0
-        onBox(box); onGlance(box)
     }
 
     private fun first(): Int = if (whole) WHOLE.first() else TURNS[step % TURNS.size]
@@ -169,7 +179,7 @@ internal class BikeEar(
     }
 
     companion object {
-        val ALLOWED = Regex("^(ATH[01]|ATCAF[01]|ATCSM1|ATCM7F[F8]|ATCF461|ATCF7E8|ATMA|ATCM7C0|ATCM7CF|ATCF100|ATCF202)$")
+        val ALLOWED = Regex("^(ATH[01]|ATCAF[01]|ATCSM1|ATCM7F[FE8]|ATCF461|ATCF7E8|ATMA|ATCF(128|212|222|101|110|118))$")
         /** Identifiers shown, bytes as they are, without a word on the bus, and only 0x461. */
         val OPEN = listOf("ATH1", "ATCAF0", "ATCSM1", "ATCM7FF", "ATCF461")
         /** The engine answers from 0x7E8 to 0x7EF. */
@@ -185,8 +195,10 @@ internal class BikeEar(
 
         /** Mask, filter and what is wanted of all that passes: 100 to 13F, and 202, 212, 222 and 232. */
         private val GLANCES = listOf(
-            Triple("7C0", "100", setOf(0x101, 0x110, 0x111, 0x118, 0x12A, 0x12C)), Triple("7CF", "202", setOf(0x212, 0x222)),
+            Triple("7FF", "212", setOf(0x212)), Triple("7FF", "101", setOf(0x101)), Triple("7FF", "118", setOf(0x118)),
+            Triple("7FF", "212", setOf(0x212)), Triple("7FE", "110", setOf(0x110, 0x111)), Triple("7FF", "222", setOf(0x222)),
         )
+        private val WHEELS = Triple("7F8", "128", setOf(0x12A, 0x12C))
         const val GLANCE_MS = 300L
 
         const val SEARCH_MS = 2_600L

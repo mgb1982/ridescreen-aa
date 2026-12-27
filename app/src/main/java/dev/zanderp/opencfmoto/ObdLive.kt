@@ -420,11 +420,13 @@ object ObdLive {
             log("live reader: reading ${pids.joinToString(", ") { ObdDecode.pid(it)!!.name }} · ${mode.label}")
             val countSuffix = if (mode == Mode.SINGLE_COUNT) "1" else ""
             if (!readOnceInfo(ctx, elm, supported, stats, countSuffix)) { if (pkeBusy()) yieldedToPke = true; return true }
+            // What the engine and the wheels said, until the next speed is read: a line of the log puts it between the two.
+            var seen: Glance? = null
             // Tyres, km and fuel, from what the bike's own modules say to each other (11-bit bus at 500 kbit/s only).
             val ear = if (earStrikes < EAR_STRIKES && "11/500" in protocol) BikeEar(
                 elm, SystemClock::elapsedRealtime, { stopping() || pkeBusy() }, { log("live reader: $it") }, BikeBox.latest,
                 glances = glanceStrikes < EAR_STRIKES,
-                onGlance = { log("bus ${"%.0f".format(java.util.Locale.US, latest?.speed ?: -1.0)} km/h ${"%.0f".format(java.util.Locale.US, latest?.rpm ?: -1.0)} rpm · ${it.busText()}") },
+                onGlance = { box, since -> seen = Glance(latest?.speed, latest?.speedAtMs ?: 0L, latest?.rpm, box.busAtMs(0x12C) ?: since, box.busText(since)) },
             ) { BikeBox.latest = it } else null
             var air: Double? = null  // absolute load, for the fuel worked out: asked for more often than for the dashboard
             var heardSince = false   // it listened after the last good round: if none follows, that was why
@@ -475,6 +477,7 @@ object ObdLive {
                         speedAtMs = speedAt,
                     )
                     latest = snapshot
+                    seen?.let { g -> if (got[0x0D] != null) { log(g.line(got[0x0D], now, got[0x0C])); seen = null } }
                     if (ear != null) { got[0x43]?.let { air = it }; FuelUse.latest.add(now, air, got[0x0C], speed) }
                     TripLogger.current?.recordObdSample(snapshot.asTripSample())
                     val rpm = got[0x0C]
@@ -540,6 +543,13 @@ object ObdLive {
     }
 
     /** Times in a row that the engine stopped answering just after listening to the bike ([BikeEar]). */
+    /** One look at the bike's own bus, with the engine's answers just before and just after, to find out what is in it. */
+    internal class Glance(private val kmh: Double?, private val kmhAt: Long, private val rpm: Double?, private val at: Long, private val frames: String) {
+        fun line(kmhAfter: Double?, after: Long, rpmAfter: Double?): String {
+            fun n(v: Double?) = v?.let { Math.round(it).toString() } ?: "-"
+            return "bus · ${n(kmh)} km/h ${at - kmhAt} ms before, ${n(kmhAfter)} km/h ${after - at} ms after · ${n(rpm)}, ${n(rpmAfter)} rpm · $frames"
+        }
+    }
     private var earStrikes = 0
     /** The same, while it heard the engine's own frames too: those go first. */
     private var glanceStrikes = 0

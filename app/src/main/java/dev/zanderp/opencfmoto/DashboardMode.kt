@@ -301,7 +301,8 @@ object DashboardMode {
     )
 
     private val SAMPLE_BIKE = BikeBox.Values(
-        2.1, 24.0, 2.3, 26.0, 2909.0, 12.4, 80.0, 330.0, 317.7, 24.0, 125.6, 2.8, 3.1, 22.0, 87.0, 88.1, 14.6, 62.0, 3.4, 2.9,
+        2.1, 24.0, 2.3, 26.0, 2909.0, 12.4, 80.0, 330.0, serviceKm = 3177.0, engineMin = 24.0, engineHours = 125.6, avgL100 = 2.8, moduleC = 29.0, engineC = 87.0,
+        coolantC = 88.1, volt = 14.6, mapKpa = 62.0, wheelA = 0.0, wheelB = 0.0, liveL100 = 3.4, rideL100 = 2.9,
     )
 
     /** Previews: a left-hander at 24 degrees, 0.4 G, peaks 41 left / 36 right. */

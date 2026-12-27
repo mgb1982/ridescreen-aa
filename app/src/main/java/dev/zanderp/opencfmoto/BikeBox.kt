@@ -10,13 +10,15 @@ import android.os.SystemClock
  * with air let out of the front tyre. The app only listens ([BikeEar]): it never asks. Not known on any other bike.
  *
  * Sure, checked against something else: 6 = front (2 kPa a unit), front degrees C, rear, rear degrees C. 2 = total km. 1 =
- * trip in tenths of a km. 3 = minutes since the engine started. Low byte first.
- * Guesses from one or two samples, shown only because this is a test: 5 = average use in tenths of l/100 km, fuel in %,
- * another average, range in km (28, 100, 63, 421 with the tank just filled). 1, last three bytes = a second trip. 3, last
- * byte = air. 4 = minutes the engine has run in its life. 6, last byte = engine temperature.
+ * trip in tenths of a km. 3 = minutes since the engine started. 6, last byte = engine temperature. Low byte first.
+ * 5 = average use in tenths of l/100 km, fuel in %, one not known, range in km: the bike divides 11.8 litres by the average
+ * (28, 25, 26 and 24 gave 421, 472, 453 and 491 with the tank full). 1, last bytes = km to the next service: they and the
+ * total always add up to the same. 4 = minutes the engine has run in its life: it goes with 3.
+ * A guess: 3, last byte = the temperature of the module itself (29 with 11 outside).
  *
  * And what the engine and the brakes say to everyone all the time ([with] keeps the last of each, [BUS]): 101 = rpm / 4 and
- * coolant in tenths of a kelvin, sure; 212 = volts in tenths and 118 = intake pressure, guesses; the rest, not known yet.
+ * coolant in tenths of a kelvin, 212 = volts in tenths, sure; 118 = intake pressure, a guess; 12C = one number for each wheel,
+ * its speed (153 and 149 at some 8 km/h), in a unit still to be found.
  */
 data class BikeBox(
     private val raw: Map<Int, Pair<Long, List<Int>>> = emptyMap(),
@@ -42,6 +44,7 @@ data class BikeBox(
         fun long(d: List<Int>, i: Int) = word(d, i) or (word(d, i + 2) shl 16)
         fun frame(id: Int) = bus[id]?.takeIf { nowMs - it.first in 0..FRESH_MS }?.second
         fun high(d: List<Int>, i: Int) = (d[i] shl 8) or d[i + 1]
+        val wheels = bus[0x12C]?.takeIf { nowMs - it.first in 0..WHEELS_MS }?.second
         val fuel = of(5, 5)
         val trip = of(1, 5)
         val since = of(3, 5)
@@ -51,15 +54,15 @@ data class BikeBox(
             tripKm = of(1, 2)?.let { word(it, 0) }?.takeIf { it != 0xFFFF }?.let { it / 10.0 },
             fuelPct = fuel?.get(1)?.takeIf { it <= 100 }?.toDouble(),
             rangeKm = fuel?.let { word(it, 3) }?.takeIf { it <= 2_000 }?.toDouble(),
-            trip2Km = trip?.let { word(it, 2) or (it[4] shl 16) }?.takeIf { it != 0xFFFFFF }?.let { it / 10.0 },
+            serviceKm = trip?.let { word(it, 2) }?.takeIf { it != 0xFFFF }?.toDouble(),
             engineMin = since?.let { long(it, 0) }?.takeIf { it in 0..100_000 }?.toDouble(),
             engineHours = of(4, 4)?.let { long(it, 0) }?.takeIf { it in 0..6_000_000 }?.let { it / 60.0 },
             avgL100 = fuel?.get(0)?.takeIf { it in 1..254 }?.let { it / 10.0 },
-            avg2L100 = fuel?.get(2)?.takeIf { it in 1..254 }?.let { it / 10.0 },
-            airC = since?.get(4)?.takeIf { it != 0xFF }?.toByte()?.toDouble(),
+            moduleC = since?.get(4)?.takeIf { it != 0xFF }?.toByte()?.toDouble(),
             engineC = of(TYRES, 5)?.get(4)?.takeIf { it in 1..254 }?.toDouble(),
             coolantC = frame(0x101)?.let { high(it, 4) / 10.0 - 273.15 }?.takeIf { it in -50.0..200.0 },
             volt = frame(0x212)?.get(2)?.takeIf { it in 1..254 }?.let { it / 10.0 },
+            wheelA = wheels?.let { high(it, 0).toDouble() }, wheelB = wheels?.let { high(it, 2).toDouble() },
             mapKpa = frame(0x118)?.let { high(it, 1) / 5.0 }?.takeIf { it in 1.0..400.0 },
         )
     }
@@ -70,25 +73,28 @@ data class BikeBox(
     fun atMs(n: Int): Long? = raw[n]?.first
     val isEmpty: Boolean get() = raw.isEmpty()
     fun hasBus(id: Int): Boolean = id in bus
+    fun busAtMs(id: Int): Long? = bus[id]?.first
     /** The frames not worked out yet, bytes as they are: "110=000000000000B066 12A=...". Without the counter and the check, nor the half of 0x222 that never changes: it could tell a bike from another. */
-    fun busText(): String = bus.toSortedMap().entries.joinToString(" ") { (id, v) -> "%03X=".format(id) + v.second.take(if (id in COUNTED) 6 else 8).drop(if (id == 0x222) 4 else 0).joinToString("") { "%02X".format(it) } }
+    fun busText(sinceMs: Long = Long.MIN_VALUE): String = bus.filterValues { it.first >= sinceMs }.toSortedMap().entries.joinToString(" ") { (id, v) -> "%03X=".format(id) + v.second.take(if (id in COUNTED) 6 else 8).drop(if (id == 0x222) 4 else 0).joinToString("") { "%02X".format(it) } }
 
     data class Values(
         val frontBar: Double?, val frontC: Double?, val rearBar: Double?, val rearC: Double?,
         val odoKm: Double?, val tripKm: Double?, val fuelPct: Double?, val rangeKm: Double?,
-        val trip2Km: Double? = null, val engineMin: Double? = null, val engineHours: Double? = null,
-        val avgL100: Double? = null, val avg2L100: Double? = null, val airC: Double? = null, val engineC: Double? = null,
+        val serviceKm: Double? = null, val engineMin: Double? = null, val engineHours: Double? = null,
+        val avgL100: Double? = null, val moduleC: Double? = null, val engineC: Double? = null,
         val coolantC: Double? = null, val volt: Double? = null, val mapKpa: Double? = null,
+        /** As they come, unit not known. */
+        val wheelA: Double? = null, val wheelB: Double? = null,
         /** Not said by the bike: worked out by the app ([FuelUse]). */
         val liveL100: Double? = null, val rideL100: Double? = null,
     ) {
         fun inMiles(): Values = copy(
-            odoKm = odoKm?.let(::miles), tripKm = tripKm?.let(::miles), rangeKm = rangeKm?.let(::miles), trip2Km = trip2Km?.let(::miles),
+            odoKm = odoKm?.let(::miles), tripKm = tripKm?.let(::miles), rangeKm = rangeKm?.let(::miles), serviceKm = serviceKm?.let(::miles),
         )
         private fun miles(km: Double) = FmtCore.distanceValue(km * 1000.0, true)
         /** Rounded as it is drawn: the dash is painted again only when this changes. */
         fun signature(): String = listOf(frontBar to 100, rearBar to 100, frontC to 1, rearC to 1, odoKm to 1, tripKm to 10, fuelPct to 1, rangeKm to 1,
-            trip2Km to 10, engineMin to 1, engineHours to 10, avgL100 to 10, avg2L100 to 10, airC to 1, engineC to 1, coolantC to 10, volt to 10, mapKpa to 1,
+            serviceKm to 1, engineMin to 1, engineHours to 10, avgL100 to 10, moduleC to 1, wheelA to 1, wheelB to 1, engineC to 1, coolantC to 10, volt to 10, mapKpa to 1,
             liveL100 to 10, rideL100 to 10)
             .joinToString(",") { (v, k) -> v?.let { Math.round(it * k).toString() } ?: "-" }
     }
@@ -99,6 +105,7 @@ data class BikeBox(
         val NUMBERS = 1..6
         /** Some twenty rounds: a tyre changes slowly, and the sensors of a parked bike go to sleep. */
         const val FRESH_MS = 200_000L
+        private const val WHEELS_MS = 15_000L
         /** What is said to everyone ten or more times a second, and worth a look. Never 0x115: it is always the same and may tell a bike from another. */
         val BUS = setOf(0x101, 0x110, 0x111, 0x118, 0x12A, 0x12C, 0x212, 0x222)
         /** Their last two bytes only count and check. */

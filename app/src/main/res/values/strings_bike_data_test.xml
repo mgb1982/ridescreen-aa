@@ -20,13 +20,13 @@
     <string name="bike_data_waiting">Listening to the bike. The first values take up to a minute.</string>
     <string name="bike_data_note">Seen on one Zontes 125X only. The app just listens: it sends nothing to the bike.</string>
     <string name="bike_data_raw">As it comes: %1$s</string>
-    <string name="bike_data_trip2">Second trip (to confirm)</string>
+    <string name="bike_data_service">Km to the next service (almost sure)</string>
     <string name="bike_data_engine_min">Since the engine started</string>
     <string name="bike_data_engine_hours">Engine hours (to confirm)</string>
     <string name="bike_data_live">Fuel use now (worked out)</string>
     <string name="bike_data_ride">Fuel use, this ride (worked out)</string>
     <string name="bike_data_avg">Average use (to confirm)</string>
-    <string name="bike_data_avg2">Other average (to confirm)</string>
+    <string name="bike_data_wheels">Wheels, number without a unit (to confirm)</string>
     <string name="bike_data_coolant">Coolant</string>
     <string name="bike_data_engine_c">Engine temperature (to confirm)</string>
     <string name="bike_data_air">Air (to confirm)</string>
