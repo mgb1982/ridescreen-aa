@@ -32,6 +32,7 @@ object WearUpdater {
 
     /** "Update the watch app" chooser: this build's own watch app (test builds), the latest release, or an APK on the phone. */
     fun showDialog(activity: Activity, pickFile: () -> Unit) {
+        if (!BuildConfig.SELF_UPDATE) return
         val tag = BuildConfig.BUILD_TAG
         if (tag.isNotEmpty()) {
             // A test build: its watch app is the one published next to this phone APK, not the latest stable one.
@@ -67,6 +68,7 @@ object WearUpdater {
 
     /** [tag] null: the latest stable release; otherwise the pre-release with that tag (this build's own). */
     fun sendLatest(activity: Activity, tag: String? = null) {
+        if (!BuildConfig.SELF_UPDATE) return
         val ctx = activity.applicationContext
         if (!busy.compareAndSet(false, true)) { fail(ctx, R.string.wear_update_busy); return }
         toast(ctx, ctx.getString(R.string.wear_update_downloading))
@@ -83,6 +85,7 @@ object WearUpdater {
     }
 
     fun sendFromUri(activity: Activity, uri: Uri) {
+        if (!BuildConfig.SELF_UPDATE) return
         val ctx = activity.applicationContext
         if (!busy.compareAndSet(false, true)) { fail(ctx, R.string.wear_update_busy); return }
         Thread {

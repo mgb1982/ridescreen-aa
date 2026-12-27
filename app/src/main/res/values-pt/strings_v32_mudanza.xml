@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Trazer tudo da outra RideScreen</string>
+    <string name="move_body">Neste telemóvel também está \"%1$s\", a versão de fora da Google Play. Podes trazer para aqui as tuas motas e as palavras-passe delas, as viagens, as rotas, os designs, os contactos e as definições, sem teres de configurar nada de novo.\n\nNada sai do telemóvel e na outra não se apaga nada.</string>
+    <string name="move_replaces">O que já tiveres nesta versão é substituído pelo que está na outra.</string>
+    <string name="move_start">Trazer tudo</string>
+    <string name="move_not_now">Agora não</string>
+    <string name="move_working">A trazer os teus dados. Não feches a app: quando terminar, volta a abrir-se sozinha.</string>
+    <string name="move_failed">Não foi possível trazer tudo. Aqui não mudou nada; podes tentar novamente.</string>
+    <string name="move_no_room">Não há espaço suficiente no telemóvel. Liberta %1$s e tenta novamente.</string>
+    <string name="move_done_title">Já está tudo aqui</string>
+    <string name="move_done_permissions">O Android não deixa passar as permissões de uma app para outra. Volta a dá-las aqui para que tudo funcione como antes:</string>
+    <string name="move_permissions">Dar permissões</string>
+    <string name="move_background">Localização com a app fechada</string>
+    <string name="move_overlay">Sobrepor a outras apps</string>
+    <string name="move_done_uninstall">Desinstala \"%1$s\", a versão de fora da Google Play: com as duas ao mesmo tempo, a ligação à mota pode falhar.</string>
+    <string name="move_uninstall">Desinstalar a outra</string>
+    <string name="move_done_sms">Atenção: na versão da Google Play, a deteção de quedas faz soar o alarme, mas não envia SMS nem liga aos teus contactos. A Google não o permite.</string>
+    <string name="move_done_rest">Se usas o relógio, instala nele a versão da Google Play. Os widgets do ecrã principal têm de ser colocados outra vez.</string>
+    <string name="move_finish">Concluído</string>
+    <string name="move_out_title">Passar tudo para a RideScreen da Google Play?</string>
+    <string name="move_out_body">São copiadas as tuas motas e as palavras-passe delas, as viagens, as rotas, os designs, os contactos e as definições. Aqui não se apaga nada e nada sai do telemóvel.</string>
+    <string name="move_out_yes">Passar tudo</string>
+    <string name="move_out_busy">A RideScreen está ligada à mota. Desliga a ligação e tenta novamente.</string>
+    <string name="move_out_refused">Não se passou nada: essa app não foi instalada a partir da Google Play.</string>
+</resources>

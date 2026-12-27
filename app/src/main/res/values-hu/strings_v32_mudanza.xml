@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Hozz át mindent a másik RideScreenből</string>
+    <string name="move_body">Ezen a telefonon ott van a(z) „%1$s” is, a Google Play-en kívüli verzió. Áthozhatod ide a motorjaidat és a jelszavaikat, a túrákat, az útvonalakat, a dizájnokat, a kapcsolattartókat és a beállításokat, és semmit sem kell újra beállítanod.\n\nSemmi sem hagyja el a telefont, és a másikban semmi sem törlődik.</string>
+    <string name="move_replaces">Ami ebben a verzióban már megvan, azt a másik verzió adatai váltják fel.</string>
+    <string name="move_start">Mindent áthozok</string>
+    <string name="move_not_now">Most nem</string>
+    <string name="move_working">Áthozzuk az adataidat. Ne zárd be az appot: ha végzett, magától újra megnyílik.</string>
+    <string name="move_failed">Nem sikerült mindent áthozni. Itt semmi sem változott, újra megpróbálhatod.</string>
+    <string name="move_no_room">Nincs elég hely a telefonon. Szabadíts fel %1$s helyet, és próbáld újra.</string>
+    <string name="move_done_title">Már minden itt van</string>
+    <string name="move_done_permissions">Az Android nem engedi átvinni az engedélyeket egyik appból a másikba. Add meg őket itt újra, hogy minden úgy működjön, mint eddig:</string>
+    <string name="move_permissions">Engedélyek megadása</string>
+    <string name="move_background">Helyhozzáférés bezárt app mellett</string>
+    <string name="move_overlay">Megjelenítés más alkalmazások felett</string>
+    <string name="move_done_uninstall">Távolítsd el a(z) „%1$s” appot, a Google Play-en kívüli verziót: ha mindkettő fent van, a motorral való kapcsolat meghiúsulhat.</string>
+    <string name="move_uninstall">Másik eltávolítása</string>
+    <string name="move_done_sms">Figyelem: a Google Play-es verzióban a balesetészlelés megszólaltatja a riasztást, de nem küld SMS-t, és nem hívja a kapcsolattartóidat. A Google ezt nem engedi.</string>
+    <string name="move_done_rest">Ha használod az órát, telepítsd rá a Google Play-es verziót. A kezdőképernyő widgetjeit újra ki kell tenned.</string>
+    <string name="move_finish">Kész</string>
+    <string name="move_out_title">Átviszel mindent a Google Play-es RideScreenbe?</string>
+    <string name="move_out_body">Átmásoljuk a motorjaidat és a jelszavaikat, a túrákat, az útvonalakat, a dizájnokat, a kapcsolattartókat és a beállításokat. Itt semmi sem törlődik, és semmi sem hagyja el a telefont.</string>
+    <string name="move_out_yes">Mindent átviszek</string>
+    <string name="move_out_busy">A RideScreen csatlakozik a motorhoz. Válaszd le, és próbáld újra.</string>
+    <string name="move_out_refused">Semmit sem vittünk át: azt az appot nem a Google Playről telepítették.</string>
+</resources>

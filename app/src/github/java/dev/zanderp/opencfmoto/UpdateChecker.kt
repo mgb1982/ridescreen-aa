@@ -38,6 +38,7 @@ object UpdateChecker {
 
     /** Blocking; call off the main thread. Null = nothing newer / offline / rate-limited. */
     fun check(context: Context, manual: Boolean): Release? {
+        if (!BuildConfig.SELF_UPDATE) return null // Google Play updates its own build
         if (!manual && !dueForCheck(context)) return null
         val release = fetch() ?: return null
         markChecked(context)

@@ -408,7 +408,7 @@ class MainActivity : AppCompatActivity() {
 
     /** ⌚ Watch updater: an APK file the rider already has on the phone. */
     private val wearApkLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) WearUpdater.sendFromUri(this, uri)
+        if (BuildConfig.SELF_UPDATE && uri != null) WearUpdater.sendFromUri(this, uri)
     }
 
     private val takePhotoLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
@@ -1019,7 +1019,10 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btn_about_page).setOnClickListener { AboutActivity.start(this) }
         findViewById<View>(R.id.btn_check_update).setOnClickListener { checkUpdateManual() }
         findViewById<View>(R.id.btn_problem_report).setOnClickListener { reportProblem() }
-        findViewById<View>(R.id.btn_donate).setOnClickListener { Support.open(this) }
+        findViewById<View>(R.id.btn_donate).apply {
+            setOnClickListener { Support.open(this@MainActivity) }
+            if (!Support.available) visibility = View.GONE
+        }
         findViewById<View>(R.id.btn_fuel)?.setOnClickListener { FuelActivity.start(this) }
         findViewById<View>(R.id.btn_help)?.setOnClickListener {
             HelpMenu.show(this, shareLogs = { shareLog() }, reportProblem = { reportProblem() }, extras = helpExtras())
@@ -1041,10 +1044,13 @@ class MainActivity : AppCompatActivity() {
 
         // First launch: walk the user through the one-time prerequisites.
         try {
-            if (!SetupActivity.hasSeen(this)) SetupActivity.start(this)
-            else {
+            if (MoveInActivity.resume(this)) {
+                // Google Play build, everything just brought from the other copy: its permissions first, the bike later.
+            } else if (!SetupActivity.hasSeen(this)) {
+                if (!OtherCopy.maybeShow(this) { SetupActivity.start(this) }) SetupActivity.start(this)
+            } else {
                 maybeAutoConnect()
-                if (!maybeAskNearbyUpfront() && !maybeAskXiaomiAutostart() && !WhatsNew.maybeShow(this)) TelemetryNotice.maybeShow(this)
+                if (!OtherCopy.maybeShow(this) {} && !maybeAskNearbyUpfront() && !maybeAskXiaomiAutostart() && !WhatsNew.maybeShow(this)) TelemetryNotice.maybeShow(this)
             }
             maybeResumeFromParked(intent)
             maybeStartFromBtTrigger(intent)
@@ -1089,7 +1095,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        Support.onResume(this)
         // The parking widget has no periodic refresh: redraw it (distance from here) whenever the app opens.
         try { ParkingWidget.updateAll(this) } catch (_: Exception) {}
         // "Mirror" is picked on the Cuadro screen, which closes and hands the tap over to this Activity.
@@ -1641,7 +1646,7 @@ class MainActivity : AppCompatActivity() {
         })
         // 2.6 menus: passenger mode, keyless box, OBD, camera clips and heart rate moved to the Trips / Bike
         // tabs; the DVR probe to Settings ▸ Advanced. Help only holds help.
-        add(getString(R.string.help_support) to { Support.open(this@MainActivity); Unit })
+        if (Support.available) add(getString(R.string.help_support) to { Support.open(this@MainActivity); Unit })
     }
 
     /**

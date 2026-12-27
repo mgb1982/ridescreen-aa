@@ -10,7 +10,7 @@
         android:shortcutLongLabel="@string/pke_voice_lock_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="io.github.mgb1982.ridescreen"
+            android:targetPackage="app.ridescreen"
             android:targetClass="dev.zanderp.opencfmoto.PkeVoiceActivity">
             <extra android:name="pke_action" android:value="LOCK" />
         </intent>
@@ -23,7 +23,7 @@
         android:shortcutLongLabel="@string/pke_voice_unlock_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="io.github.mgb1982.ridescreen"
+            android:targetPackage="app.ridescreen"
             android:targetClass="dev.zanderp.opencfmoto.PkeVoiceActivity">
             <extra android:name="pke_action" android:value="UNLOCK" />
         </intent>
@@ -36,7 +36,7 @@
         android:shortcutLongLabel="@string/pke_voice_seat_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="io.github.mgb1982.ridescreen"
+            android:targetPackage="app.ridescreen"
             android:targetClass="dev.zanderp.opencfmoto.PkeVoiceActivity">
             <extra android:name="pke_action" android:value="CUSHION" />
         </intent>
@@ -49,7 +49,7 @@
         android:shortcutLongLabel="@string/pke_voice_tank_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="io.github.mgb1982.ridescreen"
+            android:targetPackage="app.ridescreen"
             android:targetClass="dev.zanderp.opencfmoto.PkeVoiceActivity">
             <extra android:name="pke_action" android:value="OILBOX" />
         </intent>

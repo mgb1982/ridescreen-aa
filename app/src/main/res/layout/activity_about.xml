@@ -261,6 +261,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="@string/rs_about_source" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_about_privacy"
+                    style="@style/Widget.OpenCfMoto.Segment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/rs_about_privacy" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

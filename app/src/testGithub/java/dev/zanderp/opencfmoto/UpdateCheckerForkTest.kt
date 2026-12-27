@@ -58,4 +58,11 @@ class UpdateCheckerForkTest {
         assertEquals(false, UpdateChecker.isNewerFork("v2.5.1", "2.5.1", manual = false))
         assertEquals(false, UpdateChecker.isNewerFork("v2.5", "2.5.1", manual = false))
     }
+
+    @Test
+    fun versionCompare() {
+        assertEquals(true, UpdateChecker.isNewer("v1.0.16", "1.0.15"))
+        assertEquals(false, UpdateChecker.isNewer("1.0.15", "1.0.16"))
+        assertEquals(true, UpdateChecker.isNewer("0.1.2.1", "0.1.2"))
+    }
 }

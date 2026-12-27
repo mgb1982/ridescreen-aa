@@ -1,32 +1,43 @@
 # Google Play listing · English
 
-**Title (21/30):** RideScreen: Moto Dash
+## Title
+RideScreen: motorcycle dash
 
-**Short description (76/80):** Wireless Android Auto for compatible Carbit/EasyConnect motorcycle displays.
+## Short description
+Android Auto, a built-in map and your rides on your motorcycle dash, over Wi‑Fi.
 
-**Full description (under 4,000 characters):**
+## Full description
+RideScreen brings your phone to your motorcycle's dash over Wi‑Fi. You choose what it shows: Android Auto, RideScreen's own map or a mirror of your phone's screen.
 
-Bring Android Auto to your motorcycle's dashboard from your Android phone, over Wi‑Fi. RideScreen is an independent fork of OpenCfMoto for Carbit/EasyConnect dashboards (the ones that show a QR code to pair a phone through MotoPlay/EasyConnect). It is ridden daily on a Zontes 125X and riders have confirmed it on the Zontes 125V, 125M, 368 (G/K/E), 703RR, T350X, 703F and 703T. Compatibility depends on the motorcycle and its dashboard.
+It works with Carbit/EasyConnect dashes, the ones that show a QR code to pair the phone. Riders have confirmed it on the Zontes 125X, 125V, 125M, 368 (G/K/E), 703RR, T350X, 703F and 703T. On other bikes it depends on the dash.
 
-**On the dash**
+ON THE DASH
+• Android Auto with your map and music apps, and the voice assistant.
+• Its own map with voice guidance: search for a destination or follow a GPX route with its stops.
+• Offline maps for areas with no coverage.
+• Road speed limit and warnings for fixed and average-speed cameras, only in countries where they are allowed.
+• Dash designs you can change and customise.
+• Connects by itself when you start the bike, with the phone in your pocket.
 
-- Google Maps, Waze, Spotify and the Assistant on your bike's screen.
-- Auto‑connect when you start the bike, with the phone in your pocket.
-- Live screen fit and voice assistant.
+ON THE ROAD
+• Ride log on the map, with records, trophies and your year in review.
+• Group rides (in testing): everyone sees on the map where the others are.
+• Ride video: your clips with the route, speed and time on top.
+• Live position for whoever you choose, only while you share it.
+• Where you parked, with a photo and walking directions.
+• Petrol stations with prices in Spain, maintenance log and real fuel consumption.
+• Crash detector (experimental, off by default): sounds an alarm on the phone and the watch. It does not call or send messages. It is not a certified safety device.
 
-**Around the ride**
+ON THE WATCH (WEAR OS)
+• Next turn, compass to your parked bike, remote for the dash and crash alarm.
 
-- Parking spot with photo and walking directions.
-- Cheapest petrol nearby (Spain), maintenance log and real fuel consumption.
-- Ride log coloured by speed, heat map, records, trophies and your year in review.
-- Ride video with map and speed overlay, and live location sharing.
-- Crash detection (experimental, opt‑in): alarm on phone and watch, then an SMS with your location to up to three contacts. It is not a certified safety device.
-- Wear OS app: next turn, compass to your parked bike, D‑pad for Android Auto and the crash alarm.
+KEYLESS BOX
+On the Zontes 125X you can see the battery voltage, lock or unlock the bike and open the seat or fuel cap from the app. It needs your bike's code. Always check the bike after each command. It has not been tested on every bike.
 
-**Keyless box (PKE)**
+PRIVACY
+No accounts and no ads. Your rides stay on the phone. Anonymous crash reports can be turned off in Settings.
 
-On the Zontes 125X, RideScreen can read the keyless box's battery voltage and lock state over Bluetooth and, if you set it up, lock or unlock the bike and release the seat or fuel cap from the app or a home‑screen widget. Setup needs your bike's PKE code and the McuID from its information QR; the McuID stays on the phone and is excluded from backups. Unlock on Connect is optional, off by default, and only acts when you tap Connect, never on automatic connection. Seat and fuel cap ask for confirmation. Check the bike after each command. Other bikes and keyless boxes have not been tested.
+RideScreen is free software (AGPL‑3.0) and started as a fork of OpenCfMoto. It is not an official app of Zontes, CFMOTO or Google, and is not affiliated with any of them. Android Auto and Wear OS are trademarks of Google LLC.
 
-RideScreen is free, open‑source software under AGPL‑3.0‑or‑later, with no ads. It is **not an official Zontes or CFMoto app** and is not affiliated with or endorsed by either company. Android Auto is a trademark of Google LLC.
-
-Anonymous usage and crash reports can be turned off in Settings → Privacy.
+## What's new
+First version on Google Play. If you already had RideScreen from the website, save a full backup in Settings, restore it in this one and uninstall the other.

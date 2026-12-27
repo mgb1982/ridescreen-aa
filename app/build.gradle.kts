@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -14,6 +16,13 @@ android {
     // -Pabi=armeabi-v7a ships the 32-bit ARM APK for phones whose Android is still 32-bit.
     val slimApk = (project.findProperty("slimApk") as String?)?.equals("false", ignoreCase = true) != true
     val abiFilter = (project.findProperty("abi") as String?)?.trim().orEmpty()
+
+    val playBuild = ((project.findProperty("playBuild") as String?)?.toInt() ?: 1).also { require(it in 1..499) { "playBuild 1..499" } }
+    // The Play upload key lives outside the repository, on the maintainer's PC (docs/PLAY-STORE.md). Without the
+    // file the bundle is signed with the debug key, good enough to build and test but refused by Play.
+    val playKey = file((project.findProperty("playKeyFile") as String?) ?: "${System.getProperty("user.home")}/RideScreen-firma/play-upload.properties").takeIf { it.isFile }?.let { f ->
+        Properties().apply { f.inputStream().use { load(it) } }
+    }
 
     defaultConfig {
         applicationId = "dev.zanderp.opencfmoto"
@@ -65,8 +74,8 @@ android {
     // Two distribution channels (see docs/PLAY-STORE.md):
     //  github — what the groups install from GitHub Releases: original applicationId, in-app
     //           update check, Ko-fi link. One ABI (APK size).
-    //  play   — Google Play: own applicationId, no self-update (Play policy), donations through
-    //           Google Play Billing (Play forbids external payment links), all ABIs (the AAB is split by Play).
+    //  play   — Google Play: own applicationId, no self-update (Play policy), no payments of any kind,
+    //           the system video picker instead of the gallery permission, all ABIs (the AAB is split by Play).
     flavorDimensions += "store"
     productFlavors {
         create("github") {
@@ -74,7 +83,11 @@ android {
             isDefault = true
             buildConfigField("String", "STORE", "\"github\"")
             buildConfigField("boolean", "SELF_UPDATE", "true")
+            buildConfigField("boolean", "TIPS", "true")
             buildConfigField("boolean", "EXTERNAL_DONATIONS", "true")
+            buildConfigField("String", "KOFI_URL", "\"https://ko-fi.com/mgb1982\"")
+            buildConfigField("String", "KOFI_UPSTREAM_URL", "\"https://ko-fi.com/alexandrupopa\"")
+            buildConfigField("boolean", "VIDEO_PICKER", "false")
             if (slimApk || abiFilter.isNotEmpty()) {
                 ndk {
                     abiFilters += listOf(abiFilter.ifEmpty { "arm64-v8a" })
@@ -83,10 +96,21 @@ android {
         }
         create("play") {
             dimension = "store"
-            applicationId = "io.github.mgb1982.ridescreen"
+            applicationId = "app.ridescreen"
+            // Every upload to Play needs a new number, and the watch bundle (same listing) one of its own:
+            // phone 102001, 102002… (-PplayBuild=N), watch the same + 500 (see wear/build.gradle.kts).
+            versionCode = defaultConfig.versionCode!! * 1000 + playBuild
             buildConfigField("String", "STORE", "\"play\"")
             buildConfigField("boolean", "SELF_UPDATE", "false")
+            // The tip button (Ko-fi, unlocks nothing) stays off until Google says yes in writing: in 2026 it refused
+            // the updates of an open-source app over a donation link. -PplayTips=true turns it on.
+            val playTips = (project.findProperty("playTips") as String?) == "true"
+            buildConfigField("boolean", "TIPS", "$playTips")
+            // Our classes are kept whole by R8, so a link left in the code would still be in the bundle.
+            buildConfigField("String", "KOFI_URL", if (playTips) "\"https://ko-fi.com/mgb1982\"" else "\"\"")
+            buildConfigField("String", "KOFI_UPSTREAM_URL", "\"\"")
             buildConfigField("boolean", "EXTERNAL_DONATIONS", "false")
+            buildConfigField("boolean", "VIDEO_PICKER", "true")
         }
     }
 
@@ -96,6 +120,12 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+        if (playKey != null) create("playUpload") {
+            storeFile = file(playKey.getProperty("storeFile"))
+            storePassword = playKey.getProperty("storePassword")
+            keyAlias = playKey.getProperty("keyAlias")
+            keyPassword = playKey.getProperty("storePassword")
         }
     }
 
@@ -120,6 +150,13 @@ android {
     lint {
         disable += "PackagedPrivateKey"
         checkReleaseBuilds = true
+    }
+}
+
+// The build type's signing config wins over the flavor's, so the Play upload key is set on the variant.
+androidComponents {
+    onVariants(selector().withFlavor("store" to "play").withBuildType("release")) { v ->
+        android.signingConfigs.findByName("playUpload")?.let { v.signingConfig?.setConfig(it) }
     }
 }
 
@@ -148,8 +185,6 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     // v2.3 passenger mode: phone-to-phone over Bluetooth (PaxLink).
     implementation("com.google.android.gms:play-services-nearby:19.3.0")
-    // Donations in the Play build (Google Play Billing; Play requires Billing Library 8+).
-    "playImplementation"("com.android.billingclient:billing:8.0.0")
     testImplementation(libs.junit)
     testImplementation("org.json:json:20240303") // real org.json for JVM unit tests (Android's is a stub)
     androidTestImplementation(libs.androidx.espresso.core)

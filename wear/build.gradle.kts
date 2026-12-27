@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -9,6 +11,12 @@ plugins {
 val phoneVersionCode: Int = Regex("\\bversionCode\\s*=\\s*(\\d+)")
     .find(rootProject.file("app/build.gradle.kts").readText())?.groupValues?.get(1)?.toInt()
     ?: error("versionCode not found in app/build.gradle.kts")
+
+val playBuild = ((project.findProperty("playBuild") as String?)?.toInt() ?: 1).also { require(it in 1..499) { "playBuild 1..499" } }
+// Same upload key as the phone app (see app/build.gradle.kts).
+val playKey = file((project.findProperty("playKeyFile") as String?) ?: "${System.getProperty("user.home")}/RideScreen-firma/play-upload.properties").takeIf { it.isFile }?.let { f ->
+    Properties().apply { f.inputStream().use { load(it) } }
+}
 
 android {
     namespace = "dev.zanderp.opencfmoto.wear"
@@ -37,7 +45,9 @@ android {
         }
         create("play") {
             dimension = "store"
-            applicationId = "io.github.mgb1982.ridescreen"
+            applicationId = "app.ridescreen"
+            // Same listing as the phone bundle, so Play wants a different number: the phone's + 500.
+            versionCode = phoneVersionCode * 1000 + 500 + playBuild
         }
     }
 
@@ -47,6 +57,12 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+        if (playKey != null) create("playUpload") {
+            storeFile = file(playKey.getProperty("storeFile"))
+            storePassword = playKey.getProperty("storePassword")
+            keyAlias = playKey.getProperty("keyAlias")
+            keyPassword = playKey.getProperty("storePassword")
         }
     }
 
@@ -61,6 +77,12 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+androidComponents {
+    onVariants(selector().withFlavor("store" to "play").withBuildType("release")) { v ->
+        android.signingConfigs.findByName("playUpload")?.let { v.signingConfig?.setConfig(it) }
     }
 }
 

@@ -23,7 +23,7 @@ import kotlin.math.sin
  * The bike's dash without a bike, in the test copy only. It starts the same [VideoPipeline] the bike would get
  * (800×416, encoder included), takes its frames like a dash does, feeds made-up GPS fixes along a square and saves
  * pictures of what is on the dash. Run from a PC:
- * `am start -n io.github.mgb1982.ridescreen/dev.zanderp.opencfmoto.DashLabActivity --es run "map,dash,group"`.
+ * `am start -n app.ridescreen/dev.zanderp.opencfmoto.DashLabActivity --es run "map,dash,group"`.
  */
 class DashLabActivity : Activity() {
     private val main = Handler(Looper.getMainLooper())

@@ -36,11 +36,4 @@ class LogRedactorTest {
         val s = "13:09:29.501  [OBD] → 0100  ← 4100BE3EB813 at 12:30:45"
         assertTrue(LogRedactor.redact(s) == s)
     }
-
-    @Test
-    fun updateCheckerVersionCompare() {
-        assertTrue(UpdateChecker.isNewer("v1.0.16", "1.0.15"))
-        assertFalse(UpdateChecker.isNewer("1.0.15", "1.0.16"))
-        assertTrue(UpdateChecker.isNewer("0.1.2.1", "0.1.2"))
-    }
 }

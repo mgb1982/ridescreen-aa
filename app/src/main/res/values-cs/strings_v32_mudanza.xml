@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Přenést vše z druhé RideScreen</string>
+    <string name="move_body">V tomto telefonu je také \"%1$s\", verze mimo Google Play. Dají se sem přenést tvoje motorky a jejich hesla, jízdy, trasy, vzhledy panelu, kontakty a nastavení, aniž bys musel cokoli nastavovat znovu.\n\nZ telefonu nic neodchází a v té druhé se nic nesmaže.</string>
+    <string name="move_replaces">Co už v této verzi máš, se nahradí tím, co je v té druhé.</string>
+    <string name="move_start">Přenést vše</string>
+    <string name="move_not_now">Teď ne</string>
+    <string name="move_working">Přenáším tvoje data. Nezavírej aplikaci: po dokončení se sama znovu otevře.</string>
+    <string name="move_failed">Nepodařilo se přenést všechno. Tady se nic nezměnilo; můžeš to zkusit znovu.</string>
+    <string name="move_no_room">V telefonu není dost místa. Uvolni %1$s a zkus to znovu.</string>
+    <string name="move_done_title">Všechno už je tady</string>
+    <string name="move_done_permissions">Android nedovolí přenést oprávnění z jedné aplikace do druhé. Uděl je tady znovu, aby všechno fungovalo jako dřív:</string>
+    <string name="move_permissions">Udělit oprávnění</string>
+    <string name="move_background">Poloha při zavřené aplikaci</string>
+    <string name="move_overlay">Zobrazení přes ostatní aplikace</string>
+    <string name="move_done_uninstall">Odinstaluj \"%1$s\", verzi mimo Google Play: když jsou obě najednou, připojení k motorce může selhat.</string>
+    <string name="move_uninstall">Odinstalovat druhou</string>
+    <string name="move_done_sms">Pozor: ve verzi z Google Play spustí detekce nehody poplach, ale neposílá SMS ani nevolá tvým kontaktům. Google to nedovoluje.</string>
+    <string name="move_done_rest">Pokud používáš hodinky, nainstaluj do nich verzi z Google Play. Widgety na ploše je potřeba přidat znovu.</string>
+    <string name="move_finish">Hotovo</string>
+    <string name="move_out_title">Přesunout vše do RideScreen z Google Play?</string>
+    <string name="move_out_body">Zkopírují se tvoje motorky a jejich hesla, jízdy, trasy, vzhledy panelu, kontakty a nastavení. Tady se nic nesmaže a z telefonu nic neodchází.</string>
+    <string name="move_out_yes">Přesunout vše</string>
+    <string name="move_out_busy">RideScreen je připojená k motorce. Odpoj ji a zkus to znovu.</string>
+    <string name="move_out_refused">Nic se nepřesunulo: ta aplikace nebyla nainstalována z Google Play.</string>
+</resources>

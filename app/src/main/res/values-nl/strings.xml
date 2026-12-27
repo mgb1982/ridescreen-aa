@@ -388,7 +388,8 @@
     <string name="notif_tap_resume">Tik om de projectie naar het dashboard te hervatten</string>
     <string name="notif_tap_for_trip">Tik om de rit op te nemen — Android blokkeerde gps op de achtergrond</string>
     <string name="bgloc_title">Ritten opnemen met de telefoon in je zak</string>
-    <string name="bgloc_body">Start de app zelf via Bluetooth, dan geeft Android alleen volledige gps als locatie \"altijd\" is toegestaan. Kies \"Altijd toestaan\" op het volgende scherm. Locatie wordt alleen gebruikt tijdens het opnemen van een rit.</string>
+    <string name="bgloc_body">RideScreen AA verzamelt locatiegegevens om je ritten op te nemen, te bewaren waar je parkeert en, als je ze aanzet, ongelukken te detecteren en je live positie te delen, ook als de app gesloten is of niet in gebruik is.\n\nAls de app zelf start via Bluetooth, geeft Android alleen volledige gps als je op het volgende scherm \"%1$s\" kiest.</string>
+    <string name="bgloc_option">Altijd toestaan</string>
     <string name="bgloc_allow">Doorgaan</string>
     <string name="bgloc_later">Niet nu</string>
     <string name="notif_map_title">RideScreen AA-kaart</string>

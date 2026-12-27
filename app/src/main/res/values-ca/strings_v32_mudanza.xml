@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Porta-ho tot de l’altra RideScreen</string>
+    <string name="move_body">En aquest mòbil també hi ha \"%1$s\", la versió de fora de Google Play. Pots portar aquí les motos i les seves contrasenyes, els viatges, les rutes, els dissenys, els contactes i els ajustaments, sense haver de tornar a configurar res.\n\nNo surt res del mòbil i a l’altra no s’esborra res.</string>
+    <string name="move_replaces">El que ja tinguis en aquesta versió se substitueix pel que hi ha a l’altra.</string>
+    <string name="move_start">Porta-ho tot</string>
+    <string name="move_not_now">Ara no</string>
+    <string name="move_working">Portant les teves dades. No tanquis l’app: en acabar, es torna a obrir sola.</string>
+    <string name="move_failed">No s’ha pogut portar tot. Aquí no ha canviat res; pots tornar-ho a provar.</string>
+    <string name="move_no_room">No hi ha prou espai al mòbil. Allibera %1$s i torna-ho a provar.</string>
+    <string name="move_done_title">Ja ho tens tot aquí</string>
+    <string name="move_done_permissions">Android no deixa passar els permisos d’una app a una altra. Torna’ls a donar aquí perquè tot funcioni com abans:</string>
+    <string name="move_permissions">Dona els permisos</string>
+    <string name="move_background">Ubicació amb l’app tancada</string>
+    <string name="move_overlay">Mostra sobre altres aplicacions</string>
+    <string name="move_done_uninstall">Desinstal·la \"%1$s\", la versió de fora de Google Play: amb les dues alhora, la connexió amb la moto pot fallar.</string>
+    <string name="move_uninstall">Desinstal·la l’altra</string>
+    <string name="move_done_sms">Atenció: a la versió de Google Play, la detecció de caigudes fa sonar l’alarma, però no envia SMS ni truca als teus contactes. Google no ho permet.</string>
+    <string name="move_done_rest">Si fas servir el rellotge, instal·la-hi la versió de Google Play. Els widgets de la pantalla d’inici s’han de tornar a posar.</string>
+    <string name="move_finish">Fet</string>
+    <string name="move_out_title">Vols passar-ho tot a la RideScreen de Google Play?</string>
+    <string name="move_out_body">Es copien les teves motos i les seves contrasenyes, els viatges, les rutes, els dissenys, els contactes i els ajustaments. Aquí no s’esborra res i no surt res del mòbil.</string>
+    <string name="move_out_yes">Passa-ho tot</string>
+    <string name="move_out_busy">RideScreen està connectada a la moto. Desconnecta-la i torna-ho a provar.</string>
+    <string name="move_out_refused">No s’ha passat res: aquesta app no s’ha instal·lat des de Google Play.</string>
+</resources>

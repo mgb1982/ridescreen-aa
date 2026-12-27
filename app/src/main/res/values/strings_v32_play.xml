@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="other_copy_title">You have another copy installed</string>
+    <string name="other_copy_body">This phone also has \"%1$s\", the version from outside Google Play. With both installed, connecting to the bike can fail.\n\nTo bring your bikes, trips and settings:\n1. Open the other one and go to Settings ▸ %2$s ▸ %3$s.\n2. Here, tap “%4$s” and choose that file.\n3. Uninstall the other one.\n\nIf you use the watch app, install the Google Play version on it.</string>
+    <string name="other_copy_ok">Got it</string>
+    <string name="tv_how_pick">Joins, in order, the clips you filmed during this trip (glasses, action cam, phone…), with your route, position, speed and time on top. You choose the videos: the app only sees the ones you pick.</string>
+    <string name="tv_pick_clips">Choose videos</string>
+    <string name="tv_none_picked">None of the videos you chose were recorded during this trip.</string>
+    <string name="tv_picked_left_out">Videos not recorded during this trip were left out.</string>
+</resources>

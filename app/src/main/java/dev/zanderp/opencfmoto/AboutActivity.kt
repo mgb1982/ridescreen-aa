@@ -38,17 +38,22 @@ class AboutActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btn_thanks_discord).setOnClickListener { openUrl(URL_DISCORD) }
         findViewById<MaterialButton>(R.id.btn_thanks_kofi).apply {
             // Payment links to other people aren't allowed in the Play build; the thanks stay.
-            if (BuildConfig.EXTERNAL_DONATIONS) setOnClickListener { openUrl(URL_KOFI) }
+            if (BuildConfig.EXTERNAL_DONATIONS) setOnClickListener { openUrl(BuildConfig.KOFI_UPSTREAM_URL) }
             else visibility = android.view.View.GONE
         }
         findViewById<MaterialButton>(R.id.btn_about_github).setOnClickListener {
             openUrl(URL_GITHUB)
         }
+        // Google Play asks for the policy inside the app too.
+        findViewById<MaterialButton>(R.id.btn_about_privacy).setOnClickListener { openUrl(URL_PRIVACY) }
         findViewById<MaterialButton>(R.id.btn_about_discord).setOnClickListener {
             openUrl(URL_ISSUES)
         }
-        // RideScreen AA donations (Ko-fi on GitHub builds, Google Play Billing on the Play build).
-        findViewById<MaterialButton>(R.id.btn_about_kofi).setOnClickListener { Support.open(this) }
+        // RideScreen AA tips (Ko-fi; not in the Play build).
+        findViewById<MaterialButton>(R.id.btn_about_kofi).apply {
+            setOnClickListener { Support.open(this@AboutActivity) }
+            if (!Support.available) visibility = android.view.View.GONE
+        }
         findViewById<MaterialButton>(R.id.btn_about_license).setOnClickListener {
             openUrl(URL_NOTICE)
         }
@@ -68,9 +73,9 @@ class AboutActivity : AppCompatActivity() {
         // RideScreen AA (this fork) and the original OpenCfMoto it's based on.
         private const val URL_GITHUB = "https://github.com/mgb1982/ridescreen-aa"
         private const val URL_ISSUES = "https://github.com/mgb1982/ridescreen-aa/issues"
+        private const val URL_PRIVACY = "https://ridescreen.app/privacidad/android/"
         private const val URL_UPSTREAM = "https://github.com/zanderp/open-cfmoto"
         private const val URL_DISCORD = "https://discord.gg/KNTjJhmFZ6"
-        const val URL_KOFI = "https://ko-fi.com/alexandrupopa"
         private const val URL_NOTICE =
             "https://github.com/mgb1982/ridescreen-aa/blob/main/NOTICE"
 

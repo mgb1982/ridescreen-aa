@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Alles aus der anderen RideScreen holen</string>
+    <string name="move_body">Auf diesem Handy ist auch \"%1$s\" installiert, die Version von außerhalb von Google Play. Deine Motorräder und ihre Passwörter, Fahrten, Routen, Designs, Kontakte und Einstellungen können hierher übernommen werden, ohne dass du etwas neu einrichten musst.\n\nNichts verlässt das Handy und in der anderen wird nichts gelöscht.</string>
+    <string name="move_replaces">Was du in dieser Version schon hast, wird durch die Daten aus der anderen ersetzt.</string>
+    <string name="move_start">Alles holen</string>
+    <string name="move_not_now">Nicht jetzt</string>
+    <string name="move_working">Deine Daten werden geholt. Schließ die App nicht: Wenn es fertig ist, öffnet sie sich von selbst wieder.</string>
+    <string name="move_failed">Es konnte nicht alles übernommen werden. Hier hat sich nichts geändert; du kannst es noch einmal versuchen.</string>
+    <string name="move_no_room">Auf dem Handy ist nicht genug Speicherplatz. Gib %1$s frei und versuche es erneut.</string>
+    <string name="move_done_title">Alles ist jetzt hier</string>
+    <string name="move_done_permissions">Android überträgt Berechtigungen nicht von einer App auf eine andere. Erteile sie hier noch einmal, damit alles wie vorher funktioniert:</string>
+    <string name="move_permissions">Berechtigungen erteilen</string>
+    <string name="move_background">Standort bei geschlossener App</string>
+    <string name="move_overlay">Über anderen Apps einblenden</string>
+    <string name="move_done_uninstall">Deinstalliere \"%1$s\", die Version von außerhalb von Google Play: Sind beide gleichzeitig installiert, kann die Verbindung zum Motorrad ausfallen.</string>
+    <string name="move_uninstall">Andere deinstallieren</string>
+    <string name="move_done_sms">Achtung: In der Google-Play-Version löst die Unfallerkennung den Alarm aus, sendet aber keine SMS und ruft deine Kontakte nicht an. Google erlaubt das nicht.</string>
+    <string name="move_done_rest">Wenn du die Uhr nutzt, installiere darauf die Google-Play-Version. Die Widgets auf dem Startbildschirm musst du neu hinzufügen.</string>
+    <string name="move_finish">Fertig</string>
+    <string name="move_out_title">Alles in die RideScreen von Google Play übertragen?</string>
+    <string name="move_out_body">Deine Motorräder und ihre Passwörter, Fahrten, Routen, Designs, Kontakte und Einstellungen werden kopiert. Hier wird nichts gelöscht und nichts verlässt das Handy.</string>
+    <string name="move_out_yes">Alles übertragen</string>
+    <string name="move_out_busy">RideScreen ist mit dem Motorrad verbunden. Trenne die Verbindung und versuche es erneut.</string>
+    <string name="move_out_refused">Es wurde nichts übertragen: Diese App wurde nicht über Google Play installiert.</string>
+</resources>

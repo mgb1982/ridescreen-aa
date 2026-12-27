@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="other_copy_title">Hai un’altra copia installata</string>
+    <string name="other_copy_body">Su questo telefono c’è anche \"%1$s\", la versione fuori da Google Play. Con entrambe insieme, la connessione con la moto può non funzionare.\n\nPer portare qui moto, viaggi e impostazioni:\n1. Apri l’altra e vai in Impostazioni ▸ %2$s ▸ %3$s.\n2. Qui, tocca «%4$s» e scegli quel file.\n3. Disinstalla l’altra.\n\nSe usi l’orologio, installa lì la versione di Google Play.</string>
+    <string name="other_copy_ok">Ho capito</string>
+    <string name="tv_how_pick">Unisce in ordine le clip che hai registrato durante questo viaggio (occhiali, action cam, telefono…), con percorso, posizione, velocità e ora sopra. I video li scegli tu: l’app vede solo quelli che selezioni.</string>
+    <string name="tv_pick_clips">Scegli video</string>
+    <string name="tv_none_picked">Nessuno dei video scelti è dell’orario di questo viaggio.</string>
+    <string name="tv_picked_left_out">I video che non sono dell’orario di questo viaggio sono stati esclusi.</string>
+</resources>

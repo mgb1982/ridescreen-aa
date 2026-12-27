@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Φέρε τα πάντα από το άλλο RideScreen</string>
+    <string name="move_body">Σε αυτό το κινητό υπάρχει και το «%1$s», η έκδοση εκτός Google Play. Μπορείς να φέρεις εδώ τις μοτοσικλέτες σου και τους κωδικούς πρόσβασής τους, τις διαδρομές, τα δρομολόγια, τα σχέδια, τις επαφές και τις ρυθμίσεις, χωρίς να ρυθμίσεις τίποτα από την αρχή.\n\nΤίποτα δεν φεύγει από το κινητό και στο άλλο δεν διαγράφεται τίποτα.</string>
+    <string name="move_replaces">Ό,τι έχεις ήδη σε αυτή την έκδοση αντικαθίσταται με ό,τι έχει η άλλη.</string>
+    <string name="move_start">Φέρε τα όλα</string>
+    <string name="move_not_now">Όχι τώρα</string>
+    <string name="move_working">Μεταφέρουμε τα δεδομένα σου. Μην κλείσεις την εφαρμογή: μόλις τελειώσει θα ανοίξει ξανά μόνη της.</string>
+    <string name="move_failed">Δεν ήταν δυνατό να μεταφερθούν όλα. Εδώ δεν άλλαξε τίποτα· μπορείς να δοκιμάσεις ξανά.</string>
+    <string name="move_no_room">Δεν υπάρχει αρκετός χώρος στο κινητό. Ελευθέρωσε %1$s και δοκίμασε ξανά.</string>
+    <string name="move_done_title">Όλα είναι πια εδώ</string>
+    <string name="move_done_permissions">Το Android δεν επιτρέπει να περνούν οι άδειες από μια εφαρμογή σε άλλη. Δώσε τες ξανά εδώ για να λειτουργούν όλα όπως πριν:</string>
+    <string name="move_permissions">Δώσε τις άδειες</string>
+    <string name="move_background">Τοποθεσία με κλειστή την εφαρμογή</string>
+    <string name="move_overlay">Εμφάνιση πάνω από άλλες εφαρμογές</string>
+    <string name="move_done_uninstall">Απεγκατάστησε το «%1$s», την έκδοση εκτός Google Play: με τα δύο μαζί, η σύνδεση με τη μοτοσικλέτα μπορεί να αποτύχει.</string>
+    <string name="move_uninstall">Απεγκατάσταση του άλλου</string>
+    <string name="move_done_sms">Προσοχή: στην έκδοση του Google Play, η ανίχνευση ατυχήματος ηχεί τον συναγερμό, αλλά δεν στέλνει SMS ούτε καλεί τις επαφές σου. Η Google δεν το επιτρέπει.</string>
+    <string name="move_done_rest">Αν χρησιμοποιείς ρολόι, εγκατάστησε σε αυτό την έκδοση του Google Play. Τα widget της αρχικής οθόνης πρέπει να τα προσθέσεις ξανά.</string>
+    <string name="move_finish">Τέλος</string>
+    <string name="move_out_title">Να περάσουν όλα στο RideScreen του Google Play;</string>
+    <string name="move_out_body">Αντιγράφονται οι μοτοσικλέτες σου και οι κωδικοί πρόσβασής τους, οι διαδρομές, τα δρομολόγια, τα σχέδια, οι επαφές και οι ρυθμίσεις. Εδώ δεν διαγράφεται τίποτα και τίποτα δεν φεύγει από το κινητό.</string>
+    <string name="move_out_yes">Πέρασέ τα όλα</string>
+    <string name="move_out_busy">Το RideScreen είναι συνδεδεμένο με τη μοτοσικλέτα. Αποσύνδεσέ το και δοκίμασε ξανά.</string>
+    <string name="move_out_refused">Δεν μεταφέρθηκε τίποτα: εκείνη η εφαρμογή δεν έχει εγκατασταθεί από το Google Play.</string>
+</resources>

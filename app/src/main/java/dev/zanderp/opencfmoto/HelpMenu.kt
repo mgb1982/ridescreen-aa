@@ -122,7 +122,7 @@ object WhatsNew {
             .setView(scroll)
             .setPositiveButton(R.string.whats_new_ok, null)
             // v2.5: a quiet second button; the sheet only shows once per release.
-            .setNeutralButton(R.string.help_support) { _, _ -> Support.open(activity) }
+            .apply { if (Support.available) setNeutralButton(R.string.help_support) { _, _ -> Support.open(activity) } }
             .show()
     }
 }

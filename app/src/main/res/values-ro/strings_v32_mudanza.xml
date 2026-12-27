@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_title">Adu totul din cealaltă RideScreen</string>
+    <string name="move_body">Pe acest telefon este instalată și „%1$s”, versiunea din afara Google Play. Poți aduce aici motocicletele tale și parolele lor, cursele, rutele, design-urile, contactele și setările, fără să configurezi nimic din nou.\n\nNimic nu iese din telefon și în cealaltă nu se șterge nimic.</string>
+    <string name="move_replaces">Ce ai deja în această versiune se înlocuiește cu ce e în cealaltă.</string>
+    <string name="move_start">Adu totul</string>
+    <string name="move_not_now">Nu acum</string>
+    <string name="move_working">Îți aducem datele. Nu închide aplicația: când termină, se deschide singură din nou.</string>
+    <string name="move_failed">Nu s-a putut aduce totul. Aici nu s-a schimbat nimic; poți încerca din nou.</string>
+    <string name="move_no_room">Nu e destul spațiu în telefon. Eliberează %1$s și încearcă din nou.</string>
+    <string name="move_done_title">Totul e deja aici</string>
+    <string name="move_done_permissions">Android nu lasă permisiunile să treacă de la o aplicație la alta. Acordă-le din nou aici, ca totul să meargă ca înainte:</string>
+    <string name="move_permissions">Acordă permisiunile</string>
+    <string name="move_background">Locație cu aplicația închisă</string>
+    <string name="move_overlay">Afișare peste alte aplicații</string>
+    <string name="move_done_uninstall">Dezinstalează „%1$s”, versiunea din afara Google Play: cu amândouă deodată, conexiunea cu motocicleta poate da greș.</string>
+    <string name="move_uninstall">Dezinstalează-o</string>
+    <string name="move_done_sms">Atenție: în versiunea din Google Play, detectarea accidentului pornește alarma, dar nu trimite SMS și nu îți sună contactele. Google nu permite asta.</string>
+    <string name="move_done_rest">Dacă folosești ceasul, instalează pe el versiunea din Google Play. Widgeturile de pe ecranul de start trebuie puse din nou.</string>
+    <string name="move_finish">Gata</string>
+    <string name="move_out_title">Muți totul în RideScreen din Google Play?</string>
+    <string name="move_out_body">Se copiază motocicletele tale și parolele lor, cursele, rutele, design-urile, contactele și setările. Aici nu se șterge nimic și nimic nu iese din telefon.</string>
+    <string name="move_out_yes">Mută totul</string>
+    <string name="move_out_busy">RideScreen e conectată la motocicletă. Deconecteaz-o și încearcă din nou.</string>
+    <string name="move_out_refused">Nu s-a mutat nimic: aplicația aceea nu a fost instalată din Google Play.</string>
+</resources>

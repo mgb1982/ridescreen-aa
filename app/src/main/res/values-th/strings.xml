@@ -599,7 +599,8 @@
     <string name="notif_tap_resume">แตะเพื่อกลับมาฉายภาพไปยังหน้าปัด</string>
     <string name="notif_tap_for_trip">แตะเพื่อบันทึกการเดินทาง — Android บล็อก GPS ขณะทำงานเบื้องหลัง</string>
     <string name="bgloc_title">บันทึกการเดินทางขณะมือถืออยู่ในกระเป๋า</string>
-    <string name="bgloc_body">เมื่อแอปเริ่มเองผ่านบลูทูธ Android จะให้ GPS เต็มที่ก็ต่อเมื่ออนุญาตตำแหน่ง \"ตลอดเวลา\" เลือก \"อนุญาตตลอดเวลา\" ในหน้าถัดไป ตำแหน่งใช้เฉพาะตอนบันทึกการเดินทาง</string>
+    <string name="bgloc_body">RideScreen AA เก็บข้อมูลตำแหน่งเพื่อบันทึกทริป จำที่จอดรถ และถ้าคุณเปิดใช้ ก็ใช้ตรวจจับอุบัติเหตุและแชร์ตำแหน่งสดของคุณ โดยเก็บข้อมูลตำแหน่งแม้ปิดแอปอยู่หรือไม่ได้ใช้งาน\n\nเมื่อแอปเริ่มเองผ่านบลูทูธ Android จะให้ GPS เต็มที่ก็ต่อเมื่อคุณเลือก \"%1$s\" ในหน้าถัดไป</string>
+    <string name="bgloc_option">อนุญาตตลอดเวลา</string>
     <string name="bgloc_allow">ต่อไป</string>
     <string name="bgloc_later">ไม่ใช่ตอนนี้</string>
     <string name="notif_map_title">แผนที่ RideScreen AA</string>

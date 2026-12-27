@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="other_copy_title">Tens outra cópia instalada</string>
+    <string name="other_copy_body">Neste telemóvel também está \"%1$s\", a versão de fora da Google Play. Com as duas ao mesmo tempo, a ligação à mota pode falhar.\n\nPara trazeres as motas, as viagens e as definições:\n1. Abre a outra e vai a Definições ▸ %2$s ▸ %3$s.\n2. Aqui, toca em «%4$s» e escolhe esse ficheiro.\n3. Desinstala a outra.\n\nSe usas o relógio, instala nele a versão da Google Play.</string>
+    <string name="other_copy_ok">Entendido</string>
+    <string name="tv_how_pick">Junta por ordem os clipes que gravaste durante esta viagem (óculos, câmara de ação, telemóvel…), com o teu percurso, posição, velocidade e hora por cima. Tu escolhes os vídeos: a app só vê os que selecionares.</string>
+    <string name="tv_pick_clips">Escolher vídeos</string>
+    <string name="tv_none_picked">Nenhum dos vídeos escolhidos é da hora desta viagem.</string>
+    <string name="tv_picked_left_out">Os vídeos que não são da hora desta viagem ficaram de fora.</string>
+</resources>

@@ -15,4 +15,5 @@
     <string name="rs_thanks_discord">OpenCfMoto у Discord</string>
     <string name="rs_bikes_tested_title">Перевірено з RideScreen AA</string>
     <string name="rs_bikes_tested">Zontes 125X (ZT125T-X) · 125V · 150X · 150V: усе працює, зокрема годинник на панелі, який завжди показує точний час, застосунок Wear OS і додаткові функції поїздок. Та сама панель, інший обтічник.\nZontes 368 G / 368 K / 368 E: робота підтверджена; зображення підлаштовується під великий екран уже з першого під’єднання.\nУ тестуванні: Zontes 125M (під’єднується через точку доступу телефона) і Zontes 350D (QR Wi‑Fi Direct). Маєте таку? Ваш журнал нам допоможе.\nGPX DZ2 (повідомлено)</string>
+    <string name="rs_about_privacy">Політика конфіденційності</string>
 </resources>

@@ -594,7 +594,8 @@
     <string name="notif_tap_resume">Торкніться, щоб відновити проєкцію на панель</string>
     <string name="notif_tap_for_trip">Торкніться, щоб записати поїздку — Android заблокував GPS у фоновому режимі</string>
     <string name="bgloc_title">Запис поїздок із телефоном у кишені</string>
-    <string name="bgloc_body">Коли застосунок сам запускається через Bluetooth, Android надає йому повний доступ до GPS, лише якщо геолокацію дозволено «весь час». Виберіть «Дозволити весь час» на наступному екрані. Геолокація використовується лише під час запису поїздки.</string>
+    <string name="bgloc_body">RideScreen AA збирає дані про місцезнаходження, щоб записувати ваші поїздки, зберігати місце паркування і, якщо ви їх увімкнете, виявляти аварії та ділитися позицією наживо, навіть коли застосунок закрито або ним не користуються.\n\nКоли застосунок сам запускається через Bluetooth, Android надає йому повний GPS, лише якщо на наступному екрані ви виберете \"%1$s\".</string>
+    <string name="bgloc_option">Дозволити весь час</string>
     <string name="bgloc_allow">Далі</string>
     <string name="bgloc_later">Не зараз</string>
     <string name="notif_map_title">Карта RideScreen AA</string>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Moving from the copy installed outside Google Play to the one from Google Play (MoveInActivity, MoveOutActivity). -->
+    <string name="move_title">Bring everything from the other RideScreen</string>
+    <string name="move_body">This phone also has \"%1$s\", the version from outside Google Play. Your bikes and their passwords, trips, routes, designs, contacts and settings can be brought here, with nothing to set up again.\n\nNothing leaves the phone and nothing is deleted in the other one.</string>
+    <string name="move_replaces">Whatever you already have in this version is replaced with what the other one has.</string>
+    <string name="move_start">Bring everything</string>
+    <string name="move_not_now">Not now</string>
+    <string name="move_working">Bringing your data. Do not close the app: it opens again by itself when it finishes.</string>
+    <string name="move_failed">Not everything could be brought. Nothing has changed here; you can try again.</string>
+    <string name="move_no_room">There is not enough space on the phone. Free up %1$s and try again.</string>
+    <string name="move_done_title">Everything is here</string>
+    <string name="move_done_permissions">Android does not let permissions pass from one app to another. Give them here again so that everything works as before:</string>
+    <string name="move_permissions">Give the permissions</string>
+    <string name="move_background">Location with the app closed</string>
+    <string name="move_overlay">Display over other apps</string>
+    <string name="move_done_uninstall">Uninstall \"%1$s\", the version from outside Google Play: with both installed, connecting to the bike can fail.</string>
+    <string name="move_uninstall">Uninstall the other one</string>
+    <string name="move_done_sms">Please note: in the Google Play version, crash detection sounds the alarm but does not send SMS or call your contacts. Google does not allow it.</string>
+    <string name="move_done_rest">If you use the watch app, install the Google Play version on it. Home screen widgets have to be added again.</string>
+    <string name="move_finish">Done</string>
+    <string name="move_out_title">Move everything to the RideScreen from Google Play?</string>
+    <string name="move_out_body">Your bikes and their passwords, trips, routes, designs, contacts and settings are copied. Nothing is deleted here and nothing leaves the phone.</string>
+    <string name="move_out_yes">Move everything</string>
+    <string name="move_out_busy">RideScreen is connected to the bike. Disconnect it and try again.</string>
+    <string name="move_out_refused">Nothing was moved: that app was not installed from Google Play.</string>
+</resources>
