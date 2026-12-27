@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.Base64
+import android.view.View
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
@@ -19,6 +20,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.LinearLayout
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -66,7 +68,7 @@ class DashEditorActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     private fun openPage(resume: Boolean) {
         web = WebView(this).apply {
-            setBackgroundColor(RideColors.of(context, R.color.bg))
+            setBackgroundColor(PAGE)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.allowFileAccess = false
@@ -100,11 +102,21 @@ class DashEditorActivity : AppCompatActivity() {
             }
             addJavascriptInterface(Bridge(), "RideScreenApp")
         }
-        setContentView(web)
-        ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
-            val b = insets.getInsets(SafeInsets.BARS or WindowInsetsCompat.Type.ime())
-            v.setPadding(b.left, b.top, b.right, b.bottom)
-            insets
+        // A WebView draws its page over its own padding: the room for the bars and the keyboard goes around it. The strip under
+        // the clock has the colour of the page's own top bar.
+        val underClock = View(this).apply { setBackgroundColor(PAGE_TOP) }
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(PAGE)
+            addView(underClock, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0))
+            addView(web, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        }
+        setContentView(box)
+        ViewCompat.setOnApplyWindowInsetsListener(box) { v, insets ->
+            val b = insets.getInsets(SafeInsets.BARS_IME or WindowInsetsCompat.Type.displayCutout())
+            underClock.layoutParams = underClock.layoutParams.apply { height = b.top }
+            v.setPadding(b.left, 0, b.right, b.bottom)
+            WindowInsetsCompat.CONSUMED
         }
         val lang = resources.configuration.locales[0].language
         web.loadUrl(pageUrl(lang, intent.getStringExtra(EXTRA_PACK)?.let(Uri::encode), resume))
@@ -213,6 +225,10 @@ class DashEditorActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** The page's own colours (`--bg` and `--surface` in editor.css), the same with every body paint. */
+        private const val PAGE = 0xFF121814.toInt()
+        private const val PAGE_TOP = 0xFF1C2520.toInt()
+
         /** Text from the page as one short line of the report. */
         internal fun oneLine(s: String?, max: Int): String = s.orEmpty().take(max).map { if (it.isISOControl()) ' ' else it }.joinToString("")
 

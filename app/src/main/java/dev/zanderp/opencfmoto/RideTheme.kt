@@ -7,6 +7,7 @@ import android.app.Application
 import android.content.Context
 import android.os.Bundle
 import android.util.TypedValue
+import androidx.activity.ComponentActivity
 import androidx.core.view.WindowCompat
 import kotlin.math.max
 import kotlin.math.min
@@ -153,7 +154,13 @@ object RideThemeStore {
                 applied[activity] = revision
             }
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-            override fun onActivityPostCreated(activity: Activity, savedInstanceState: Bundle?) = lightIcons(activity)
+            override fun onActivityPostCreated(activity: Activity, savedInstanceState: Bundle?) {
+                lightIcons(activity)
+                // A screen that stays through a turn of the phone gets the phone's own icon colours back from enableEdgeToEdge().
+                (activity as? ComponentActivity)?.addOnConfigurationChangedListener {
+                    activity.window.decorView.post { lightIcons(activity) }
+                }
+            }
             override fun onActivityStarted(activity: Activity) {}
             override fun onActivityResumed(activity: Activity) = recreateIfOld(activity)
             override fun onActivityPaused(activity: Activity) {}
