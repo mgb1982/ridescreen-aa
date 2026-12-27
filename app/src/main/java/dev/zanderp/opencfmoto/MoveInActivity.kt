@@ -33,6 +33,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 class MoveInActivity : AppCompatActivity() {
     private lateinit var box: LinearLayout
+    private var removing = false
 
     private val ask = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         val uri = r.data?.data
@@ -54,7 +55,15 @@ class MoveInActivity : AppCompatActivity() {
         }
     }
 
-    override fun onResume() { super.onResume(); show() }
+    override fun onResume() { super.onResume(); show(); watchRemoval() }
+
+    /** Android answers before the other copy is really gone: look again for a while after its uninstall screen. */
+    private fun watchRemoval(left: Int = 20) {
+        if (!removing || isDestroyed) return
+        if (OtherCopy.installed(this) == null) { removing = false; if (note(this) != null) show() }
+        else if (left > 0) box.postDelayed({ watchRemoval(left - 1) }, 500)
+        else removing = false
+    }
 
     private fun show() = when {
         busy.get() -> showWorking()
@@ -163,6 +172,7 @@ class MoveInActivity : AppCompatActivity() {
         if (other != null) {
             text(getString(R.string.move_done_uninstall, other))
             button(getString(R.string.move_uninstall), filled = missing.isEmpty()) {
+                removing = true
                 open(Intent(Intent.ACTION_DELETE, Uri.fromParts("package", MoveRules.OUTSIDE, null)))
             }
         }
