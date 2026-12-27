@@ -370,6 +370,9 @@ SEED = {
     "ultima-llamada": {
         "es": "Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El panel de salidas de un aeropuerto, con sus letras de láminas: el destino cambia según suben las revoluciones, y el último vuelo sale cancelado. De día y de noche.",
         "platforms": ["android", "ios"]},
+    "surtidor": {
+        "es": "Un surtidor antiguo de carretera: la velocidad y los kilómetros del viaje van en sus rodillos, y las revoluciones encienden las bombillas. En la zona roja se ilumina FULL THROTTLE y el cactus se pone las gafas de sol. De día y de noche, con el neón encendido.",
+        "platforms": ["android", "ios"]},
 }
 NEWEST = 12                   # designs in the "just arrived" row
 

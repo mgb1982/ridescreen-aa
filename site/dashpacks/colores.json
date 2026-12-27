@@ -82,5 +82,6 @@
  "laboratorio": ["#E6F1F7", "#12303F", "#0B2A22", "#8CF06A"],
  "astrolabio": ["#EFE6D2", "#1E2A5A", "#10246E", "#F2D27A"],
  "vidriera": ["#D9CCB2", "#2A2116", "#1A1822", "#F2B01E"],
- "ultima-llamada": ["#FFD21F", "#17181C", "#1B1E22", "#FFD21F"]
+ "ultima-llamada": ["#FFD21F", "#17181C", "#1B1E22", "#FFD21F"],
+ "surtidor": ["#FFF0CC", "#A3141C", "#1E1240", "#8FEAFF"]
 }

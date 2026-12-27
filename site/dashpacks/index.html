@@ -58,8 +58,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <h1><span>Cambia la cara</span> <span>de tu cuadro.</span></h1>
     <div class="mesa">
       <div>
-        <p class="lede">108 diseños para importar en las dos apps. Toca cualquiera para verlo en grande, de noche y de día.</p>
-        <div class="cta"><a class="btn" href="#grid">Ver los 108</a><a class="btn borde" href="../editor/">Crear el mío</a></div>
+        <p class="lede">109 diseños para importar en las dos apps. Toca cualquiera para verlo en grande, de noche y de día.</p>
+        <div class="cta"><a class="btn" href="#grid">Ver los 109</a><a class="btn borde" href="../editor/">Crear el mío</a></div>
       </div>
       <div class="cuadro"><div class="bisel" id="bisel"><img src="costa-sunset-mapa-noche-2x.jpg" width="1600" height="832" fetchpriority="high" alt="Costa Sunset · Mapa en el cuadro, mitad de día y mitad de noche"><input type="range" id="corte" min="0" max="100" value="50" aria-label="Repartir entre día y noche"></div></div>
     </div>
@@ -80,7 +80,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     <label class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="busca" placeholder="Buscar diseños" aria-label="Buscar diseños" autocomplete="off" enterkeyhint="search"></label>
     <span class="count" id="count" aria-live="polite"></span>
     <div class="modo" id="modo" role="group" aria-label="Ver todos de día o de noche"><button type="button" data-m="dia" aria-pressed="false">Día</button><button type="button" data-m="noche" aria-pressed="true">Noche</button></div>
-    <nav class="temas" id="temas" aria-label="Temas"><a class="chip" href="#grid" data-g="" aria-current="true">Todos</a><button type="button" class="chip" id="mapa" aria-pressed="false">Con mapa</button><a class="chip" href="#gauges" data-g="gauges">Cuadros y relojes <small>17</small></a><a class="chip" href="#cities" data-g="cities">Ciudades <small>14</small></a><a class="chip" href="#cockpits" data-g="cockpits">Cabinas y espacio <small>11</small></a><a class="chip" href="#neon-games" data-g="neon-games">Neón y videojuegos <small>13</small></a><a class="chip" href="#nature" data-g="nature">Naturaleza y animales <small>8</small></a><a class="chip" href="#art" data-g="art">Arte y carteles <small>15</small></a><a class="chip" href="#objects" data-g="objects">Objetos <small>22</small></a><a class="chip" href="#festive" data-g="festive">Fiesta y fantasía <small>8</small></a></nav>
+    <nav class="temas" id="temas" aria-label="Temas"><a class="chip" href="#grid" data-g="" aria-current="true">Todos</a><button type="button" class="chip" id="mapa" aria-pressed="false">Con mapa</button><a class="chip" href="#gauges" data-g="gauges">Cuadros y relojes <small>17</small></a><a class="chip" href="#cities" data-g="cities">Ciudades <small>14</small></a><a class="chip" href="#cockpits" data-g="cockpits">Cabinas y espacio <small>11</small></a><a class="chip" href="#neon-games" data-g="neon-games">Neón y videojuegos <small>13</small></a><a class="chip" href="#nature" data-g="nature">Naturaleza y animales <small>8</small></a><a class="chip" href="#art" data-g="art">Arte y carteles <small>15</small></a><a class="chip" href="#objects" data-g="objects">Objetos <small>23</small></a><a class="chip" href="#festive" data-g="festive">Fiesta y fantasía <small>8</small></a></nav>
   </div>
 
   <main id="grid">
@@ -110,6 +110,13 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </div></section>
 <section class="estante" id="new" aria-labelledby="t-new"><header><h2 id="t-new">Recién llegados</h2><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
 <div class="riel">
+<article class="pack eco" style="--df:#FFF0CC;--di:#A3141C;--nf:#1E1240;--ni:#8FEAFF">
+<div class="cmp">
+<img class="n" src="surtidor-noche.jpg" alt="Surtidor, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="surtidor-dia.jpg" alt="Surtidor, de día" width="800" height="416">
+</div>
+<div class="nom"><h3><a href="#surtidor">Surtidor</a></h3><small></small></div>
+</article>
 <article class="pack eco" style="--df:#FFD21F;--di:#17181C;--nf:#1B1E22;--ni:#FFD21F">
 <div class="cmp">
 <img class="n" src="ultima-llamada-noche.jpg" alt="Última llamada, de noche" width="800" height="416" loading="lazy">
@@ -186,13 +193,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <img class="d" data-src="kuala-lumpur-dia.jpg" alt="Kuala Lumpur, de día" width="800" height="416">
 </div>
 <div class="nom"><h3><a href="#kuala-lumpur">Kuala Lumpur</a></h3><small></small></div>
-</article>
-<article class="pack eco" style="--df:#A8DAE6;--di:#12303A;--nf:#4A1636;--ni:#FFC46A">
-<div class="cmp">
-<img class="n" src="bangkok-noche.jpg" alt="Bangkok, de noche" width="800" height="416" loading="lazy">
-<img class="d" data-src="bangkok-dia.jpg" alt="Bangkok, de día" width="800" height="416">
-</div>
-<div class="nom"><h3><a href="#bangkok">Bangkok</a></h3><small></small></div>
 </article>
 </div></section>
 <section class="estante" id="top" aria-labelledby="t-top"><header><h2 id="t-top">Los más descargados</h2><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
@@ -1375,7 +1375,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="actions"><button class="btn primary send" data-file="vidriera.rsdash" data-name="Vidriera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="vidriera.rsdash" download>Descargar <span class="size">4,2 MB</span></a></div>
 </div></article>
 </div></section>
-<section class="estante" id="objects" data-g="objects" aria-labelledby="t-objects"><header><h2 id="t-objects">Objetos</h2><a class="ver" href="#objects">Ver los 22</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
+<section class="estante" id="objects" data-g="objects" aria-labelledby="t-objects"><header><h2 id="t-objects">Objetos</h2><a class="ver" href="#objects">Ver los 23</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>
 <div class="riel">
 <article class="pack" data-id="pasaporte" data-map="0" data-k="pasaporte RideScreen Pasaporte Passaport Passport" style="--df:#EADFC8;--di:#2A2318;--nf:#140F2E;--ni:#7DF0C8">
 <div class="cmp">
@@ -1665,6 +1665,20 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <h2>Última llamada</h2>
 <p>Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El panel de salidas de un aeropuerto, con sus letras de láminas: el destino cambia según suben las revoluciones, y el último vuelo sale cancelado. De día y de noche.</p>
 <div class="actions"><button class="btn primary send" data-file="ultima-llamada.rsdash" data-name="Última llamada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="ultima-llamada.rsdash" download>Descargar <span class="size">2,3 MB</span></a></div>
+</div></article>
+<article class="pack" data-id="surtidor" data-map="0" data-k="surtidor RideScreen Gas Pump Sortidor Surtidor" style="--df:#FFF0CC;--di:#A3141C;--nf:#1E1240;--ni:#8FEAFF">
+<div class="cmp">
+<img class="n" src="surtidor-noche.jpg" alt="Surtidor, de noche" width="800" height="416" loading="lazy">
+<img class="d" data-src="surtidor-dia.jpg" alt="Surtidor, de día" width="800" height="416">
+<span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span><input type="range" min="0" max="100" value="0" aria-label="Surtidor: deslizar para ver el modo día">
+<i class="estreno" data-a="2026-12-27">Nuevo</i>
+</div>
+<div class="nom"><h3><a href="#surtidor">Surtidor</a></h3><small></small></div>
+<div class="body">
+<div class="badges"><span class="badge">Android · iPhone</span></div>
+<h2>Surtidor</h2>
+<p>Un surtidor antiguo de carretera: la velocidad y los kilómetros del viaje van en sus rodillos, y las revoluciones encienden las bombillas. En la zona roja se ilumina FULL THROTTLE y el cactus se pone las gafas de sol. De día y de noche, con el neón encendido.</p>
+<div class="actions"><button class="btn primary send" data-file="surtidor.rsdash" data-name="Surtidor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"/></svg>Enviar a RideScreen</button><a class="btn ghost" href="surtidor.rsdash" download>Descargar <span class="size">0,9 MB</span></a></div>
 </div></article>
 </div></section>
 <section class="estante" id="festive" data-g="festive" aria-labelledby="t-festive"><header><h2 id="t-festive">Fiesta y fantasía</h2><a class="ver" href="#festive">Ver los 8</a><span class="flechas" aria-hidden="true"><button type="button" tabindex="-1" data-v="-1">‹</button><button type="button" tabindex="-1" data-v="1">›</button></span></header>

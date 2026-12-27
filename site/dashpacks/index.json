@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-27",
   "groups": [
     {
       "id": "gauges",
@@ -3351,6 +3351,31 @@
       ],
       "group": "objects",
       "added": "2026-12-24"
+    },
+    {
+      "id": "surtidor",
+      "version": 1,
+      "name": {
+        "es": "Surtidor",
+        "en": "Gas Pump",
+        "ca": "Sortidor"
+      },
+      "description": {
+        "es": "Un surtidor antiguo de carretera: la velocidad y los kilómetros del viaje van en sus rodillos, y las revoluciones encienden las bombillas. En la zona roja se ilumina FULL THROTTLE y el cactus se pone las gafas de sol. De día y de noche, con el neón encendido.",
+        "en": "An old roadside gas pump: the speed and the trip distance are on its rollers, and the revs light the bulbs. At the redline, FULL THROTTLE lights up and the cactus puts its sunglasses on. By day, and by night with the neon on."
+      },
+      "author": "RideScreen",
+      "file": "surtidor.rsdash",
+      "size": 870626,
+      "sha256": "ce3ce4ef5916688ff983758412d6ef2be821fee410755f1958791833bf9e4d66",
+      "preview": "surtidor-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "objects",
+      "added": "2026-12-27"
     },
     {
       "id": "corona",
