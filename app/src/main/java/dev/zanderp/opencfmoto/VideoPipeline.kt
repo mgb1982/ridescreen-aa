@@ -457,23 +457,15 @@ class VideoPipeline(
             applyMirrorOutput(initW, initH, "initial")
             scaler.setFrameCap(VideoPrefs.power(context).fps)
 
-            var lastCapW = initW
-            var lastCapH = initH
+            val capture = CaptureSize(initW to initH)
 
             fun onCaptureSize(w: Int, h: Int, reason: String) {
                 // Even dims for SurfaceTexture / encoder math. Must use VirtualDisplay.resize —
                 // MediaProjection allows only ONE createVirtualDisplay per consent token.
                 val rw = MirrorPicture.even(w)
                 val rh = MirrorPicture.even(h)
-                if (rw == lastCapW && rh == lastCapH) return
-                lastCapW = rw; lastCapH = rh
-                ProjectionHolder.captureSize = rw to rh
+                if (!capture.say(rw to rh)) return
                 log("[MIRROR] app-capture $reason ${w}x$h → VD ${rw}x$rh → canvas ${width}x$height")
-                try {
-                    virtualDisplay?.resize(rw, rh, density)
-                } catch (e: Exception) {
-                    log("[MIRROR] VirtualDisplay.resize failed: $e")
-                }
                 applyMirrorOutput(rw, rh, reason)
             }
 
@@ -512,6 +504,15 @@ class VideoPipeline(
             mirrorSurface = captureSurf
             virtualDisplay = ProjectionHolder.attach(captureSurf, initW, initH, density) {
                 projection.createVirtualDisplay("OpenCfMotoMirror", initW, initH, density, flags, captureSurf, null, main)
+            }
+            val display = virtualDisplay
+            capture.ready { w, h ->
+                ProjectionHolder.captureSize = w to h
+                try {
+                    display?.resize(w, h, density)
+                } catch (e: Exception) {
+                    log("[MIRROR] VirtualDisplay.resize failed: $e")
+                }
             }
             ProjectionService.setKeepScreenOn(context, true)
             // Turned or folded, before Android 14 only: from 14 on, Android says itself which size it captures. Asking the
