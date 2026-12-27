@@ -3246,8 +3246,17 @@ class MainActivity : AppCompatActivity() {
             // Stop AA / mirror / old sockets, keep Wi‑Fi + GpxSession, then fresh PXC.
             tearDownForModeSwitch(clearMap = false, clearMirror = true)
             applyProfile(saved)
+            if (!WifiGate.ensureEnabledOrPrompt(this)) return
             ConnectionState.set(Phase.JOINING_WIFI, BikeMemory.lastBikeName(this) ?: saved.ssid)
-            joinWifi(saved, gateOnAaSteady = false)
+            AndroidAutoService.startForMap(this) {
+                try {
+                    joinWifi(saved, gateOnAaSteady = false)
+                } catch (e: Exception) {
+                    log("Connect failed (app stays open): $e")
+                    CrashGuard.persistSession(this)
+                    ConnectionState.fail(Cause.NOT_STARTED, getString(R.string.conn_detail_connect_failed))
+                }
+            }
             return
         }
         log("→ Map: phone Dash preview, ${GpxSession.logName}")

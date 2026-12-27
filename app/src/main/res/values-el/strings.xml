@@ -592,7 +592,6 @@
     <string name="main_bike_search_hint">Αναζήτηση στο ταμπλό μοτοσικλέτας — πληκτρολόγησε εδώ</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_channel">Δέκτης Android Auto</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Επανασύνδεση με το ταμπλό της μοτοσικλέτας…</string>
     <string name="notif_aa_receiving">Λήψη Android Auto για το ταμπλό της μοτοσικλέτας — πάτησε για άνοιγμα</string>

@@ -585,7 +585,6 @@
     <string name="main_mirror_ready_title">Cermin sedia</string>
     <string name="main_rival_title">Apl lain menghalang sambungan</string>
     <string name="main_bike_search_hint">Carian papan pemuka motosikal — taip di sini</string>
-    <string name="notif_aa_channel">Penerima Android Auto</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Menyambung semula ke papan pemuka motosikal…</string>
     <string name="notif_aa_receiving">Menerima Android Auto untuk papan pemuka motor — ketik untuk buka</string>

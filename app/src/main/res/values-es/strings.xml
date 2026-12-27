@@ -547,7 +547,6 @@
     <string name="main_mirror_ready_title">Espejo listo</string>
     <string name="main_rival_title">Otra app bloquea la conexión</string>
     <string name="main_bike_search_hint">Búsqueda en el cuadro de la moto: escribe aquí</string>
-    <string name="notif_aa_channel">Receptor de Android Auto</string>
     <string name="notif_aa_title">RideScreen AA - Android Auto</string>
     <string name="notif_aa_reconnecting">Reconectándose al cuadro de la moto...</string>
     <string name="notif_aa_receiving">Recibiendo Android Auto para el cuadro de la moto: toca para abrir</string>

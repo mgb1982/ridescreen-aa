@@ -221,7 +221,6 @@
     <string name="main_bike_search_hint">摩托车仪表搜索 — 在此输入</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_channel">Android Auto 接收器</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">正在重新连接摩托车仪表…</string>
     <string name="notif_aa_receiving">正在为摩托车仪表接收 Android Auto — 点按打开</string>

@@ -406,7 +406,6 @@
     <string name="main_bike_search_hint">Motor ekranında ara — buraya yazın</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_channel">Android Auto alıcısı</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Motor ekranına yeniden bağlanılıyor…</string>
     <string name="notif_aa_receiving">Motor ekranı için Android Auto alınıyor — açmak için dokun</string>

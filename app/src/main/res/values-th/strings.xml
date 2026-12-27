@@ -591,7 +591,6 @@
     <string name="main_bike_search_hint">ค้นหาบนหน้าปัดรถ พิมพ์ที่นี่</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_channel">ตัวรับ Android Auto</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">กำลังเชื่อมต่อกับหน้าปัดรถอีกครั้ง…</string>
     <string name="notif_aa_receiving">กำลังรับ Android Auto สำหรับหน้าปัดรถ แตะเพื่อเปิด</string>

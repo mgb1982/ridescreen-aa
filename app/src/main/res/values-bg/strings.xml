@@ -556,7 +556,6 @@
     <string name="main_bike_search_hint">Търсене на таблото на мотора — въведете тук</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_channel">Приемник на Android Auto</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Повторно свързване към таблото на мотора…</string>
     <string name="notif_aa_receiving">Получаване на Android Auto за таблото на мотора — докоснете, за да отворите</string>

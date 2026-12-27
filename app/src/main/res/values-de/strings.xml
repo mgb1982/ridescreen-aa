@@ -380,7 +380,6 @@
     <string name="main_mirror_ready_title">Spiegel bereit</string>
     <string name="main_rival_title">Eine andere App blockiert die Verbindung</string>
     <string name="main_bike_search_hint">Motorrad-Dash-Suche – hier eingeben</string>
-    <string name="notif_aa_channel">Android Auto-Empfänger</string>
     <string name="notif_aa_title">RideScreen AA – Android Auto</string>
     <string name="notif_aa_reconnecting">Verbindung zum Motorrad-Display wird wiederhergestellt…</string>
     <string name="notif_aa_receiving">Empfang von Android Auto für das Motorrad-Display – zum Öffnen tippen</string>

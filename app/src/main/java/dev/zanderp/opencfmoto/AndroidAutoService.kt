@@ -91,17 +91,17 @@ class AndroidAutoService : Service() {
                 // from the owned GPX VideoPipeline (blank / stuck "connected" dash).
                 if (!tryStartAsForeground(allowMicrophone = false)) {
                     if (counted) gate.arrived()
+                    serviceUp()   // without it, as until 3.2: it is enough with the app on screen
                     return START_NOT_STICKY
                 }
                 if (counted && gate.arrived()) return stopOnArrival()
-                ensureMediaButtons()
                 startWatchdog()
                 isRunning = true
                 pwrSessionStart()
                 ObdLive.start(this)
-                applyGpxScreenWake(true)
-                reacquireLocks()
                 AppHttp.ensureCellularUplink()
+                // Up before the bike's Wi-Fi is asked for: the screen and the handlebar buttons wait for the picture.
+                if (intent.getBooleanExtra(EXTRA_BEFORE_PICTURE, false)) serviceUp() else mapShown()
                 return START_STICKY
             }
         }
@@ -172,7 +172,8 @@ class AndroidAutoService : Service() {
             override fun run() {
                 if (!isRunning) return
                 try { tickReconnectSupervisor() } catch (e: Exception) { logTickFailure("ReconnectSupervisor", e) }
-                ObdLive.linkLost = wifiDownSince != 0L && !aaParked
+                // The map's service is up before the first link: what was never there is not lost, and the bike is looked for as long as before.
+                ObdLive.linkLost = wifiDownSince != 0L && !aaParked && (sawStream || !GpxSession.active)
                 try { tickWatchdog() } catch (e: Exception) { logTickFailure("Watchdog", e) }
                 try { adaptive.onTick(pipeline) } catch (e: Exception) { logTickFailure("Adaptive", e) }
                 try { tickTripLogging() } catch (e: Exception) { logTickFailure("TripLogging", e) }
@@ -402,6 +403,7 @@ class AndroidAutoService : Service() {
         mapParked = false
         LogBus.log("[GPX] map resumes ($why)")
         if (GpxSession.active) applyGpxScreenWake(true)
+        renewNotice()
     }
 
     private fun parkAa() {
@@ -494,18 +496,22 @@ class AndroidAutoService : Service() {
             LogBus.log("[AA] CPU wake lock expired (4 h ceiling) — taking it again")
             reacquireLocks()
         }
-        if (GpxSession.active && !mapParked && AppSettings.mapNeedsScreen(this) && LockRenewal.due(true, screenWakeLock?.isHeld == true, now, lastScreenRenewAt)) {
+        if (mapHoldsScreen && LockRenewal.due(true, screenWakeLock?.isHeld == true, now, lastScreenRenewAt)) {
             lastScreenRenewAt = now
             LogBus.log("[GPX] screen wake lock expired (4 h ceiling) — taking it again")
             applyGpxScreenWake(true)
         }
     }
 
+    /** On a phone that stops drawing the map with its screen off: from the first picture on, not while the bike is still looked for. */
+    private val mapHoldsScreen: Boolean
+        get() = GpxSession.active && !mapParked && (sawStream || VideoPipeline.liveMap != null) && AppSettings.mapNeedsScreen(this)
+
     /** A1 · cover the (still lit) phone screen with a minimum-brightness black overlay while pocketed in map mode. */
     private fun tickPocketDim() {
         val canDraw = android.provider.Settings.canDrawOverlays(this)
         val enabled = AppSettings.pocketDim(this)
-        val gpx = GpxSession.active && !mapParked && AppSettings.mapNeedsScreen(this)
+        val gpx = mapHoldsScreen
         val bg = AppVisibility.backgroundForMs()
         if (PocketCover.covering) {
             if (PocketDim.shouldUncover(enabled, gpx, canDraw, AppVisibility.inForeground, true)) {
@@ -616,7 +622,7 @@ class AndroidAutoService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, getString(R.string.notif_aa_channel), NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel(CHANNEL_ID, getString(R.string.settings_sec_connection), NotificationManager.IMPORTANCE_LOW)
             )
         }
     }
@@ -644,6 +650,33 @@ class AndroidAutoService : Service() {
             .build()
     }
 
+    /** The own map, with no Android Auto behind it: another notice, and no microphone. */
+    private val forMap: Boolean get() = GpxSession.active && receiver == null
+
+    /** Title and text of the notice for what this service is doing. */
+    private fun notice(): Pair<String, String> {
+        val title = getString(if (forMap) R.string.notif_map_title else R.string.notif_aa_title)
+        val text = when (ServiceNotice.of(forMap, mapParked, VideoPipeline.liveMap != null, wantsGps() && !hasLocationType)) {
+            ServiceNotice.MAP_PAUSED -> return getString(R.string.conn_waiting_for_bike) to getString(R.string.notif_map_paused)
+            ServiceNotice.TAP_FOR_TRIP -> R.string.notif_tap_for_trip
+            ServiceNotice.MAP -> R.string.notif_map_text
+            ServiceNotice.MAP_CONNECTING -> R.string.conn_joining_wifi
+            ServiceNotice.ANDROID_AUTO -> R.string.notif_aa_receiving
+        }
+        return title to getString(text)
+    }
+
+    private fun renewNotice() = notice().let { (title, text) -> updateNotification(title, text) }
+
+    private fun wantsGps() = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    /** The map's picture is on the dash (or about to be). Main thread. */
+    private fun mapShown() {
+        ensureMediaButtons()
+        applyGpxScreenWake(true)
+        renewNotice()
+    }
+
     private fun updateNotification(title: String, text: String, resume: Boolean = false) {
         try {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -666,21 +699,19 @@ class AndroidAutoService : Service() {
      * bare [startForeground] on API 29+ (that inherits all manifest types, including microphone,
      * and crashes sticky restarts when mic isn't eligible).
      *
-     * @param allowMicrophone include mic type when RECORD_AUDIO is granted (skip on sticky/bg restart)
+     * @param allowMicrophone include mic type when RECORD_AUDIO is granted (skip on sticky/bg restart). Only Android
+     *   Auto's assistant listens: with the own map it is never asked for.
      * @return false if every typed attempt failed — caller should [stopSelf] + START_NOT_STICKY
      */
     @Volatile private var hasLocationType = false
     @Volatile private var hasMicType = false
 
     fun updateForegroundType(allowMicrophone: Boolean = true): Boolean {
-        val notification = buildNotification(
-            getString(R.string.notif_aa_title),
-            getString(R.string.notif_aa_receiving),
-            resume = false,
-        )
-        val hasLocation = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
-            PackageManager.PERMISSION_GRANTED
-        val hasMicrophone = allowMicrophone &&
+        // Until Android answers, as if it had said yes to the location ([notice]).
+        val hasLocation = wantsGps()
+        if (hasLocation) hasLocationType = true
+        val notification = notice().let { (title, text) -> buildNotification(title, text, resume = false) }
+        val hasMicrophone = allowMicrophone && !forMap &&
             checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
@@ -721,7 +752,7 @@ class AndroidAutoService : Service() {
                     // refuses the location type, GPS gets throttled and the trip is lost. Ask for one tap:
                     // opening the app lets [regainForegroundTypes] claim location again.
                     LogBus.log("[trip] no location FGS type (app in background) — asking the rider to tap the notification")
-                    updateNotification(getString(R.string.notif_aa_title), getString(R.string.notif_tap_for_trip))
+                    renewNotice()
                 }
                 return true
             } catch (e: Exception) {
@@ -857,10 +888,9 @@ class AndroidAutoService : Service() {
         // Drop shared AA frames immediately so 114 doesn't poll a dead codec (stall → reconnect).
         try { prober.detachVideoSource() } catch (_: Exception) {}
         parkAaVideoOnly()
-        updateNotification(
-            getString(R.string.notif_map_title),
-            getString(R.string.notif_map_text),
-        )
+        // The microphone was for Android Auto. With the app out of sight it is let go the next time it is opened: asking
+        // for the types again from there could cost the GPS.
+        if (AppVisibility.inForeground) updateForegroundType(allowMicrophone = false) else renewNotice()
         // Attach now — delayed attach left a multi-second black/unresponsive gap and often lost
         // the media plane until a full Stop/Start.
         val ok = prober.attachOwnedGpxVideo()
@@ -944,6 +974,7 @@ class AndroidAutoService : Service() {
         try { DashClockBle.stop() } catch (_: Exception) {}
         try { BikeWifi.releaseSession(applicationContext, LogBus::log) } catch (_: Exception) {}
         ConnectionState.set(Phase.STOPPED, "")
+        waiting = null
         // Bank the trip unless the map UI is still bound (phone preview); onDestroy syncs again.
         try { TripAutoLog.sync(this) } catch (_: Exception) {}
         try { SpeedVolume.sync(this) } catch (_: Exception) {}
@@ -1083,9 +1114,9 @@ class AndroidAutoService : Service() {
             val now = android.os.SystemClock.elapsedRealtime()
             if (!ReclaimDebounce.shouldRun(lastRegainAt, now)) return
             lastRegainAt = now
-            val wantLoc = ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-            val wantMic = ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-            if ((wantLoc && !svc.hasLocationType) || (wantMic && !svc.hasMicType)) {
+            val wantLoc = svc.wantsGps()
+            val wantMic = !svc.forMap && ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+            if ((wantLoc && !svc.hasLocationType) || wantMic != svc.hasMicType) {
                 LogBus.log("[AA] app opened — re-claiming foreground types (location=${svc.hasLocationType}, mic=${svc.hasMicType})")
                 svc.updateForegroundType(allowMicrophone = true)
             }
@@ -1102,7 +1133,7 @@ class AndroidAutoService : Service() {
         fun setGpxScreenWake(ctx: Context, on: Boolean) {
             val svc = active
             if (svc != null) {
-                svc.applyGpxScreenWake(on)
+                if (on) svc.watchdogHandler.post { if (isRunning && GpxSession.active) svc.mapShown() } else svc.applyGpxScreenWake(false)
                 return
             }
             if (!on) return
@@ -1135,8 +1166,44 @@ class AndroidAutoService : Service() {
 
         const val ACTION_STOP = "dev.zanderp.opencfmoto.ACTION_STOP_AA"
         const val ACTION_GPX_WAKE = "dev.zanderp.opencfmoto.ACTION_GPX_WAKE"
+        private const val EXTRA_BEFORE_PICTURE = "before_picture"
 
         private val gate = StartGate()
+
+        /** What waits for the service to be up ([startForMap]). */
+        private class Waiting(val go: () -> Unit)
+        @Volatile private var waiting: Waiting? = null
+        private const val UP_MAX_MS = 3_000L
+
+        /**
+         * The own map: the service first, and [then] the bike's Wi-Fi. Android only takes that request from an app on screen
+         * or with a service in the foreground. The map's service came up with its picture, so a start by the dash's Bluetooth
+         * with the phone locked was refused until the rider unlocked it (27 Dec 2026). A Stop meanwhile forgets [then].
+         * Main thread.
+         */
+        fun startForMap(ctx: Context, then: () -> Unit) {
+            val mine = Waiting(then)
+            waiting = mine
+            try {
+                ask(ctx, Intent(ctx, AndroidAutoService::class.java).setAction(ACTION_GPX_WAKE).putExtra(EXTRA_BEFORE_PICTURE, true))
+            } catch (e: Exception) {
+                LogBus.log("[GPX] the service could not start yet: $e")
+                serviceUp()
+                return
+            }
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (waiting === mine) {
+                    LogBus.log("[GPX] the service is not up after ${UP_MAX_MS / 1000} s — going on without it")
+                    serviceUp()
+                }
+            }, UP_MAX_MS)
+        }
+
+        private fun serviceUp() {
+            val w = waiting ?: return
+            waiting = null
+            w.go()
+        }
 
         fun start(ctx: Context) = ask(ctx, Intent(ctx, AndroidAutoService::class.java))
 
@@ -1152,6 +1219,7 @@ class AndroidAutoService : Service() {
 
         /** Stops it, or lets it stop by itself if a start is still on its way (see [StartGate]). */
         fun stop(ctx: Context) {
+            waiting = null
             if (!gate.mayStop(android.os.SystemClock.elapsedRealtime())) {
                 LogBus.log("[AA] stop asked while the service is starting — it will leave as soon as it is up")
                 return

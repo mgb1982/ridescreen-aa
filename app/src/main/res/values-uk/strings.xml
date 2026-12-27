@@ -586,7 +586,6 @@
     <string name="main_mirror_ready_title">Дзеркало готове</string>
     <string name="main_rival_title">Інший застосунок блокує під’єднання</string>
     <string name="main_bike_search_hint">Пошук на панелі мотоцикла — введіть запит тут</string>
-    <string name="notif_aa_channel">Приймач Android Auto</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Повторне під’єднання до панелі мотоцикла…</string>
     <string name="notif_aa_receiving">Приймання Android Auto для панелі мотоцикла — торкніться, щоб відкрити</string>

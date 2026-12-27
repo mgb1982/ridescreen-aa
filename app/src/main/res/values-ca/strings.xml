@@ -592,7 +592,6 @@
     <string name="main_bike_search_hint">Cerca al quadre de la moto: escriu aquí</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_channel">Receptor Android Auto</string>
     <string name="notif_aa_title">RideScreen AA - Android Auto</string>
     <string name="notif_aa_reconnecting">Reconnectant-se al quadre de la moto...</string>
     <string name="notif_aa_receiving">Rebent Android Auto per al quadre de la moto: toca per obrir</string>

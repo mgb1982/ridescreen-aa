@@ -380,7 +380,6 @@
     <string name="main_mirror_ready_title">Miroir prêt</string>
     <string name="main_rival_title">Une autre application bloque la connexion</string>
     <string name="main_bike_search_hint">Recherche de tableau de bord de moto : toucher ici pour saisir</string>
-    <string name="notif_aa_channel">Récepteur Android Auto</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Reconnexion au tableau de bord de la moto…</string>
     <string name="notif_aa_receiving">Réception d’Android Auto pour le tableau de bord de la moto : appuyer pour ouvrir</string>

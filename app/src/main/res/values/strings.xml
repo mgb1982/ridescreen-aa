@@ -592,7 +592,6 @@
     <string name="main_bike_search_hint">Bike dash search — type here</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_channel">Android Auto receiver</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Reconnecting to the bike dash…</string>
     <string name="notif_aa_receiving">Receiving Android Auto for the bike dash — tap to open</string>

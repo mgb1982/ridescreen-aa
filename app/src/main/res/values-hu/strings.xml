@@ -520,7 +520,6 @@
     <string name="main_bike_search_hint">Motor műszerfal keresés — írj ide</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_channel">Android Auto vevő</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Újracsatlakozás a motor műszerfalához…</string>
     <string name="notif_aa_receiving">Android Auto fogadása a motor műszerfalához — koppints a megnyitáshoz</string>

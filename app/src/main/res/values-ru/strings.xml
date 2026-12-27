@@ -594,7 +594,6 @@
     <string name="main_bike_search_hint">Поиск на дисплее мотоцикла — введи запрос здесь</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_channel">Приёмник Android Auto</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Переподключение к дисплею мотоцикла…</string>
     <string name="notif_aa_receiving">Приём Android Auto для дисплея мотоцикла — нажми, чтобы открыть</string>

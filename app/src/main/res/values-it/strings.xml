@@ -586,7 +586,6 @@
     <string name="main_mirror_ready_title">Specchio pronto</string>
     <string name="main_rival_title">Un\'altra app blocca la connessione</string>
     <string name="main_bike_search_hint">Ricerca sul cruscotto — scrivi qui</string>
-    <string name="notif_aa_channel">Ricevitore Android Auto</string>
     <string name="notif_aa_title">RideScreen AA — Android Auto</string>
     <string name="notif_aa_reconnecting">Riconnessione al cruscotto della moto…</string>
     <string name="notif_aa_receiving">Ricezione di Android Auto per il cruscotto della moto — tocca per aprire</string>

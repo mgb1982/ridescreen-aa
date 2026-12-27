@@ -380,7 +380,6 @@
     <string name="main_mirror_ready_title">Espelhamento pronto</string>
     <string name="main_rival_title">Outra aplicação está a bloquear a ligação</string>
     <string name="main_bike_search_hint">Pesquisar painéis de motas — escreve aqui</string>
-    <string name="notif_aa_channel">Recetor Android Auto</string>
     <string name="notif_aa_title">RideScreen AA – Android Auto</string>
     <string name="notif_aa_reconnecting">A restabelecer a ligação ao painel da mota…</string>
     <string name="notif_aa_receiving">A receber o Android Auto para o painel da mota — toca para abrir</string>
