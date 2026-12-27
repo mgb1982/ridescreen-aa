@@ -195,14 +195,30 @@ let gesture = null;
 function toPack(e) { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * DP.W, y: ((e.clientY - r.top) / r.height) * DP.H }; }
 function isBackdrop(l) { return l.type === 'image' && l.x <= 0 && l.y <= 0 && l.x + l.w >= DP.W && l.y + l.h >= DP.H; }
 const backdropIndex = () => { const L = editable(); return L ? L.findIndex((l) => isBackdrop(l) && !l._lock) : -1; };
+/** Whether [l] draws something with the readings of now: one that is missing (the engine without OBD) may draw nothing. */
+function seen(l, data) {
+  if (!l.bind || data[l.bind] != null) return true;
+  switch (l.type) {
+    case 'text': return (l.missing ?? '—').trim() !== '';
+    case 'arc': case 'bar': return !!l.track;
+    case 'lamps': return (l.items || []).some((it) => it.off);
+    case 'needle': return false;
+  }
+  return true;
+}
+/** The element under [p]: the top one of those that are seen, and one that is not seen only when there is no other. */
 function hit(p) {
   const L = editable(); if (!L) return -1;
+  const data = dataNow(); let unseen = -1;
   for (let i = L.length - 1; i >= 0; i--) {
     if (isBackdrop(L[i]) || L[i]._lock) continue;
     const b = layerBox(L[i], measure);
-    if (b && p.x >= b.x - 6 && p.x <= b.x + b.w + 6 && p.y >= b.y - 6 && p.y <= b.y + b.h + 6) return i;
+    if (b && p.x >= b.x - 6 && p.x <= b.x + b.w + 6 && p.y >= b.y - 6 && p.y <= b.y + b.h + 6) {
+      if (seen(L[i], data)) return i;
+      if (unseen < 0) unseen = i;
+    }
   }
-  return -1;
+  return unseen;
 }
 /** The background always covers the whole screen: at least 800×416, no gap at any edge. */
 function coverClamp(l) {

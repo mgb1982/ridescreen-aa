@@ -109,11 +109,13 @@ h3 { font: 800 12px archivo_extrabold, system-ui, sans-serif; letter-spacing: .0
 .pick { display: flex; flex-direction: column; gap: 6px; }
 .pick button { text-align: left; }
 
-/* Wide screens (tablet, landscape, desktop): preview left, panel right. */
-@media (min-width: 900px) {
+/* Wide screens (tablet, landscape, desktop): preview left, panel right. From 700 px only when the page is clearly wider than
+   tall (a phone on its side, an iPhone Duo open): a tablet held upright keeps one column, also with the keyboard up. */
+@media (min-width: 900px), (min-width: 700px) and (min-aspect-ratio: 5/4) {
   .layout { flex-direction: row; align-items: flex-start; }
   .stage { flex: 1; position: sticky; top: 56px; padding-right: 0; }
   .panel { width: 400px; flex: none; max-height: calc(100vh - 56px); overflow: auto; position: sticky; top: 56px; }
+  .bottom .primary { max-width: 376px; }
 }
 
 .layers .lock { font-size: 13px; }
