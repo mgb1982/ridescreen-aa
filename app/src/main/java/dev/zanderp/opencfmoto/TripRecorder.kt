@@ -60,6 +60,10 @@ class TripRecorder(private val appContext: Context) : LocationListener {
     private var hasFix = false
     private var lastAccuracy = 0
     private var curSpeedKmh = 0
+    /** The speed that counts (points, top speed, readout): one bad GPS reading is not a speed. */
+    private var speedRule = TripSpeedRule()
+    /** The last few fixes, to compare the receiver's speed with the movement. */
+    private val recentFixes = ArrayDeque<Location>()
 
     private fun hasPermission(): Boolean =
         appContext.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
@@ -189,10 +193,13 @@ class TripRecorder(private val appContext: Context) : LocationListener {
         }
         lastSeen = location
 
-        var speedMs = if (location.hasSpeed()) location.speed
+        val speedMs = if (location.hasSpeed()) location.speed
             else if (dtMs in 1..5000) d / (dtMs / 1000f) else 0f
         RideMotion.onSpeed(speedMs * 3.6, System.currentTimeMillis())
 
+        var kept = ruled(location, prev, d, dtMs)
+
+        // Whether we move, the distance and the time go by the raw speed, as always; [kept] is the one shown and stored.
         // With the bike's link down the rider may be walking away from it: only riding speed counts then.
         val floor = if (linkDown) LINK_DOWN_MOVING_MS else MIN_MOVING_MS
         val moving = speedMs >= floor
@@ -215,20 +222,35 @@ class TripRecorder(private val appContext: Context) : LocationListener {
             // Parked long enough — bank this leg and start a fresh one, staying in recording mode.
             finalizeLeg(save = true)
             resetLeg()
-            speedMs = 0f
+            kept = 0f
         }
 
-        if (speedMs > maxSpeedMs) maxSpeedMs = speedMs
-        curSpeedKmh = (speedMs * 3.6f).coerceAtLeast(0f).toInt()
+        if (kept > maxSpeedMs) maxSpeedMs = kept
+        curSpeedKmh = (kept * 3.6f).coerceAtLeast(0f).toInt()
         hasFix = true
         lastAccuracy = if (location.hasAccuracy()) location.accuracy.toInt() else 0
 
-        points.add(TrackPoint(location.latitude, location.longitude, System.currentTimeMillis(), speedMs))
+        points.add(TrackPoint(location.latitude, location.longitude, System.currentTimeMillis(), kept))
         lastFix = location
         lastFixAt = now
+        recentFixes.addLast(location)
+        while (recentFixes.size > RECENT_FIXES) recentFixes.removeFirst()
         maybeCheckpoint(now)
         emit()
     }
+
+    /** [TripSpeedRule] on this fix. Times are the fixes' own: several may arrive together after the phone has slept. */
+    private fun ruled(location: Location, prev: Location?, metres: Float, arrivalMs: Long): Float {
+        val seconds = if (prev == null) 0.0 else between(prev, location).takeIf { it > 0 } ?: (arrivalMs / 1000.0)
+        val implied = if (seconds > 0) metres / seconds else 0.0
+        val older = recentFixes.lastOrNull { between(it, location) in LONGER_FROM_S..LONGER_TO_S }   // about 2 s back
+        val longer = older?.let { it.distanceTo(location) / between(it, location) }
+        val sure = !location.hasSpeedAccuracy() || location.speedAccuracyMetersPerSecond <= TripSpeedRule.MAX_SPEED_ACCURACY
+        val reported = location.speed.toDouble().takeIf { location.hasSpeed() && sure && it.isFinite() && it in 0.0..TripSpeedRule.MAX_PLAUSIBLE }
+        return speedRule.next(reported, implied, seconds, longer).toFloat()
+    }
+
+    private fun between(a: Location, b: Location): Double = (b.elapsedRealtimeNanos - a.elapsedRealtimeNanos) / 1e9
 
     private var lastCheckpointAt = 0L
 
@@ -262,6 +284,8 @@ class TripRecorder(private val appContext: Context) : LocationListener {
         lastFix = null
         lastFixAt = 0L
         lastMovingAt = 0L
+        speedRule = TripSpeedRule()
+        recentFixes.clear()
     }
 
     private fun finalizeLeg(save: Boolean) {
@@ -375,6 +399,9 @@ class TripRecorder(private val appContext: Context) : LocationListener {
         private const val MAX_ACCURACY_M = 35f           // worse fixes don't count toward a ride
         private const val MAX_GAP_BRIDGE_MS = 10 * 60_000L // GPS gap still counted as riding (long tunnels)
         private const val MAX_PLAUSIBLE_MS = 75f         // ~270 km/h between two fixes = a jump, not riding
+        private const val RECENT_FIXES = 4
+        private const val LONGER_FROM_S = 1.5
+        private const val LONGER_TO_S = 4.5
 
         /** A fix good enough to build a track from: real (not mocked) and reasonably accurate. */
         private fun plausible(l: Location): Boolean {

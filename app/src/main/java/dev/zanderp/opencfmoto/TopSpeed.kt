@@ -11,7 +11,8 @@ import java.util.concurrent.ConcurrentHashMap
  * downhill, a fast road abroad). A single GPS fix can spike, so instead of a low fixed cap a speed
  * counts when it is SUSTAINED: [WINDOW] consecutive fixes at least that fast, with no jump in speed
  * between two fixes above [MAX_ACCEL_MS2] (a bike does not gain 15 m/s in a second) and fixes close
- * in time. A jump UP is a glitch that can last a few fixes, so the [SETTLE_MS] after one do not count either. The absolute ceiling is [CEILING_KMH]. TripRecorder already drops position jumps over
+ * in time. A jump UP is a glitch that can last a few fixes, so the [SETTLE_MS] after one do not count either; after a GPS cut a
+ * rise gets no more than [LONGEST_RISE_S] to be possible, or a wild speed right after a tunnel would pass. The absolute ceiling is [CEILING_KMH]. TripRecorder already drops position jumps over
  * 75 m/s; this is the matching check for the speed value itself.
  *
  * Rides at or under [TRUSTED_KMH] keep the stored value untouched, so existing records do not move.
@@ -23,6 +24,7 @@ object TopSpeed {
     internal const val MAX_ACCEL_MS2 = 12.0
     internal const val MAX_FIX_GAP_MS = 10_000L
     internal const val SETTLE_MS = 10_000L
+    internal const val LONGEST_RISE_S = 2.0
 
     /**
      * Summaries carry no GPS points; for the rare ride over [TRUSTED_KMH] this fetches them by id.
@@ -54,8 +56,7 @@ object TopSpeed {
         var settledAt = Long.MIN_VALUE
         for (i in 0..points.size - WINDOW) {
             if (i > 0) {
-                val dt = points[i].time - points[i - 1].time
-                if (dt in 1..MAX_FIX_GAP_MS && (points[i].speedMs - points[i - 1].speedMs) / (dt / 1000.0) > MAX_ACCEL_MS2) settledAt = points[i].time + SETTLE_MS
+                if (jumpsUp(points[i - 1], points[i])) settledAt = points[i].time + SETTLE_MS
             }
             if (points[i].time < settledAt) continue
             var ok = true
@@ -68,11 +69,16 @@ object TopSpeed {
                     val prev = points[j - 1]
                     val dt = p.time - prev.time
                     if (dt <= 0L || dt > MAX_FIX_GAP_MS) { ok = false; break }
-                    if (kotlin.math.abs(p.speedMs - prev.speedMs) / (dt / 1000.0) > MAX_ACCEL_MS2) { ok = false; break }
+                    if (kotlin.math.abs(p.speedMs - prev.speedMs) / (dt / 1000.0) > MAX_ACCEL_MS2 || jumpsUp(prev, p)) { ok = false; break }
                 }
             }
             if (ok && low > best) best = low
         }
         return minOf((best * 3.6f).toInt(), CEILING_KMH)
+    }
+
+    private fun jumpsUp(a: TrackPoint, b: TrackPoint): Boolean {
+        val dt = b.time - a.time
+        return dt > 0 && b.speedMs - a.speedMs > MAX_ACCEL_MS2 * minOf(dt / 1000.0, LONGEST_RISE_S)
     }
 }

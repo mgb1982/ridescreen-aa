@@ -43,6 +43,19 @@ class ViajesFixTest {
         assertTrue(TopSpeed.sustainedKmh(t) <= 80)
     }
 
+    /** 60 km/h, a GPS cut, and 214, 212 and 210 before the receiver settles: until 27 Dec 2026 it counted as 210. */
+    @Test fun aWildSpeedAfterAGpsCutIsNotATopSpeed() {
+        for (cut in listOf(5_000L, 11_000L, 20_000L)) {
+            var t = 1_000_000L
+            val out = ArrayList<TrackPoint>()
+            fun add(kmh: Double, step: Long = 1_000L) { t += step; out += TrackPoint(41.0, 2.0, t, (kmh / 3.6).toFloat()) }
+            repeat(30) { add(60.0) }
+            add(214.0, cut); add(212.0); add(210.0)
+            repeat(30) { add(60.0) }
+            assertTrue("cut of $cut ms", TopSpeed.sustainedKmh(out) in 59..60)
+        }
+    }
+
     @Test fun absoluteCeilingAndMissingPoints() {
         assertEquals(0, TopSpeed.kmh(trip("nopts", 400.0)))
         val ramp = (1..40).map { minOf(it * 10.0, 350.0) }
