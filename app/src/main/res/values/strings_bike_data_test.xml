@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A test (BikeDataActivity), in English and Spanish only: translate it before it goes in a version. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="bike_data_title">Tyres, km and fuel (test)</string>
+    <string name="bike_data_title">Bike data (test)</string>
     <string name="bike_data_sub">What the bike itself says, through the OBD adapter</string>
     <string name="bike_data_front">Front tyre</string>
     <string name="bike_data_rear">Rear tyre</string>
@@ -20,4 +20,22 @@
     <string name="bike_data_waiting">Listening to the bike. The first values take up to a minute.</string>
     <string name="bike_data_note">Seen on one Zontes 125X only. The app just listens: it sends nothing to the bike.</string>
     <string name="bike_data_raw">As it comes: %1$s</string>
+    <string name="bike_data_trip2">Second trip (to confirm)</string>
+    <string name="bike_data_engine_min">Since the engine started</string>
+    <string name="bike_data_engine_hours">Engine hours (to confirm)</string>
+    <string name="bike_data_live">Fuel use now (worked out)</string>
+    <string name="bike_data_ride">Fuel use, this ride (worked out)</string>
+    <string name="bike_data_avg">Average use (to confirm)</string>
+    <string name="bike_data_avg2">Other average (to confirm)</string>
+    <string name="bike_data_coolant">Coolant</string>
+    <string name="bike_data_engine_c">Engine temperature (to confirm)</string>
+    <string name="bike_data_air">Air (to confirm)</string>
+    <string name="bike_data_volt">Voltage (to confirm)</string>
+    <string name="bike_data_map">Intake pressure (to confirm)</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
 </resources>

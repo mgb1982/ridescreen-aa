@@ -17,6 +17,9 @@ internal class BikeEar(
     private val busy: () -> Boolean,
     private val log: (String) -> Unit,
     start: BikeBox = BikeBox(),
+    /** False: only the module with the tyres, never [glance]. */
+    private val glances: Boolean = true,
+    private val onGlance: (BikeBox) -> Unit = {},
     private val onBox: (BikeBox) -> Unit,
 ) {
     /** The adapter: one command, or its monitor for up to [ms], each line to [onLine] until it says true (heard enough). */
@@ -40,6 +43,9 @@ internal class BikeEar(
     private var misses = 0
     private var listenedAt = Long.MIN_VALUE / 2
     private var strangers = 0
+    private var deaf = 0
+    val isGlancing: Boolean get() = glances && deaf < 4
+    private var turn = 0
 
     /** How long until [listen] has to be called; 0: now. [roundMs]: what a round of the engine's values takes. */
     fun msToWindow(roundMs: Long): Long = when {
@@ -81,7 +87,10 @@ internal class BikeEar(
         val last = if (whole) WHOLE.last() else n
         val until = at + after(n, last) + LATE_MS * (misses + 1)
         val got = HashSet<Int>()
-        val ok = open { port.monitor(until - now(), busy) { line -> hear(line)?.let { got += it }; last in got || strangers > 5 } }
+        val ok = open {
+            port.monitor(until - now(), busy) { line -> hear(line)?.let { got += it }; last in got || strangers > 5 }
+                .also { if (it && got.isNotEmpty() && strangers <= 5 && !busy()) glance() }
+        }
         if (!ok) { alive = false; log("the adapter stopped listening to the bike"); return }
         if (got.isEmpty()) {
             if (busy()) return
@@ -90,6 +99,29 @@ internal class BikeEar(
         }
         misses = 0
         if (whole) { whole = false; log("bike data · ${box.rawText()}") } else step++
+    }
+
+    /**
+     * Inside [open], with the adapter set to hear: one frame of each thing the engine and the brakes say all the time: one of the
+     * two groups each round. [CLOSE] comes next. An adapter that gives none is not insisted on.
+     */
+    private fun glance() {
+        if (!glances || deaf >= 4) return
+        val (mask, filter, wanted) = GLANCES[turn++ % GLANCES.size]
+        port.at("ATCM$mask"); port.at("ATCF$filter")
+        val heard = HashSet<Int>()
+        port.monitor(GLANCE_MS, busy) { line ->
+            val id = if (line.length == 19) line.take(3).toIntOrNull(16) else null
+            if (id != null && id in wanted) {
+                val was = box
+                box = box.with(now(), id, line.drop(3))
+                if (box !== was) heard += id
+            }
+            heard.containsAll(wanted)
+        }
+        if (heard.isEmpty()) { if (++deaf == 4) log("bike data: nothing from the engine's own frames"); return }
+        deaf = 0
+        onBox(box); onGlance(box)
     }
 
     private fun first(): Int = if (whole) WHOLE.first() else TURNS[step % TURNS.size]
@@ -137,7 +169,7 @@ internal class BikeEar(
     }
 
     companion object {
-        val ALLOWED = Regex("^(ATH[01]|ATCAF[01]|ATCSM1|ATCM7F[F8]|ATCF461|ATCF7E8|ATMA)$")
+        val ALLOWED = Regex("^(ATH[01]|ATCAF[01]|ATCSM1|ATCM7F[F8]|ATCF461|ATCF7E8|ATMA|ATCM7C0|ATCM7CF|ATCF100|ATCF202)$")
         /** Identifiers shown, bytes as they are, without a word on the bus, and only 0x461. */
         val OPEN = listOf("ATH1", "ATCAF0", "ATCSM1", "ATCM7FF", "ATCF461")
         /** The engine answers from 0x7E8 to 0x7EF. */
@@ -146,10 +178,16 @@ internal class BikeEar(
         const val PERIOD_MS = 10_000L
         /** When each value comes after 6: 5, 6, 1, 2, 3 and 4 follow one another, and then four silent seconds. */
         private val OFFSET = mapOf(5 to -1_000L, 6 to 0L, 1 to 1_000L, 2 to 2_000L, 3 to 3_000L, 4 to 4_000L)
-        /** The first time, these four in one go. 3 and 4 say nothing to anyone yet. */
+        /** The first time, these four in one go: with 3 and 4 too, the engine's readings would get old. */
         private val WHOLE = listOf(5, 6, 1, 2)
         /** Then the tyres every other round, and the rest in between. */
-        private val TURNS = listOf(6, 5, 6, 1, 6, 2)
+        private val TURNS = listOf(6, 3, 6, 4, 6, 5, 6, 1, 6, 2)
+
+        /** Mask, filter and what is wanted of all that passes: 100 to 13F, and 202, 212, 222 and 232. */
+        private val GLANCES = listOf(
+            Triple("7C0", "100", setOf(0x101, 0x110, 0x111, 0x118, 0x12A, 0x12C)), Triple("7CF", "202", setOf(0x212, 0x222)),
+        )
+        const val GLANCE_MS = 300L
 
         const val SEARCH_MS = 2_600L
         private const val OVERLAP_MS = 100L

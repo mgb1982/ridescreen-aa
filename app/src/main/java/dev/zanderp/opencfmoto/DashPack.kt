@@ -49,7 +49,8 @@ object DashPack {
     /** Readings of a group ride, new in format 2: missing without an active group. */
     val GROUP_BINDS = setOf("group_count", "group_last_km", "group_first_km", "group_stop_km")
     /** What the bike's own modules say ([BikeBox]), new in format 3: missing on a bike that doesn't. A test: names not agreed yet. */
-    val BIKE_BINDS = setOf("tyre_front_bar", "tyre_rear_bar", "tyre_front_c", "tyre_rear_c", "odo_km", "bike_trip_km", "fuel_pct", "range_km")
+    val BIKE_BINDS = setOf("tyre_front_bar", "tyre_rear_bar", "tyre_front_c", "tyre_rear_c", "odo_km", "bike_trip_km", "fuel_pct", "range_km",
+        "trip2_km", "engine_min", "engine_hours", "live_l100", "ride_l100", "avg_l100", "avg2_l100", "bike_coolant_c", "bike_engine_c", "bike_air_c", "bike_volt", "bike_map_kpa")
     /** The newest format this app reads. Format 2 adds [GROUP_BINDS] and the "group_list" layer; format 3, [BIKE_BINDS]. */
     const val FORMAT_MAX = 3
     /** Added in 3.1 (same ids as the iPhone app and the web editor); older apps answer "unknown font". Built by [DashFonts]. */

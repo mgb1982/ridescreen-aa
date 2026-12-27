@@ -202,6 +202,18 @@ internal object DashPackRenderer {
         "bike_trip_km" -> d.bike?.tripKm
         "fuel_pct" -> d.bike?.fuelPct
         "range_km" -> d.bike?.rangeKm
+        "trip2_km" -> d.bike?.trip2Km
+        "engine_min" -> d.bike?.engineMin
+        "engine_hours" -> d.bike?.engineHours
+        "live_l100" -> d.bike?.liveL100
+        "ride_l100" -> d.bike?.rideL100
+        "avg_l100" -> d.bike?.avgL100
+        "avg2_l100" -> d.bike?.avg2L100
+        "bike_coolant_c" -> d.bike?.coolantC
+        "bike_engine_c" -> d.bike?.engineC
+        "bike_air_c" -> d.bike?.airC
+        "bike_volt" -> d.bike?.volt
+        "bike_map_kpa" -> d.bike?.mapKpa
         else -> null
     }
 

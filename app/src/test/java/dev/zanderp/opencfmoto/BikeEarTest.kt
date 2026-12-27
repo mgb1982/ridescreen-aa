@@ -15,14 +15,44 @@ class BikeEarTest {
         5 to "0762051C643FA501", 6 to "076206510C691057", 1 to "0762010900690C00", 2 to "0662025D0B0000", 3 to "0762030800000018", 4 to "066204721D0000",
     )
 
+    /** What the engine and the brakes said, stopped and at idle; the last one, once a second. */
+    private val bus = mapOf(
+        0x101 to "1B8B00000E1C0B91", 0x110 to "000000000000B066", 0x111 to "7D001B8BB501B091", 0x118 to "02016A0000000000",
+        0x12A to "0000000900004018", 0x12C to "0000000000004019", 0x212 to "1000930000009665", 0x222 to "1122334400081247",
+    )
+    private val values = BikeBox.Values(1.62, 12.0, 2.10, 16.0, 2909.0, 0.9, 100.0, 421.0, 317.7, 8.0, 7538 / 60.0, 2.8, 6.3, 24.0, 87.0)
+
     private fun box() = said.entries.fold(BikeBox()) { b, (_, d) -> b.with(1_000, 0x461, d) }
 
     @Test fun readAsTheDashShowedThem() {
         val v = box().values(2_000)
-        assertEquals(BikeBox.Values(1.62, 12.0, 2.10, 16.0, 2909.0, 0.9, 100.0, 421.0), v)
-        assertEquals("162,210,12,16,2909,9,100,421", v.signature())
+        assertEquals(values, v)
+        assertEquals("162,210,12,16,2909,9,100,421,3177,8,1256,28,63,24,87,-,-,-,-,-", v.signature())
         assertEquals(1807.6, v.inMiles().odoKm!!, 0.1)
         assertEquals("the tyres stay in bar", 1.62, v.inMiles().frontBar!!, 0.0)
+    }
+
+    @Test fun whatTheEngineSaysToEveryone() {
+        val b = bus.entries.fold(box()) { b, (id, d) -> b.with(1_000, id, d) }
+        val v = b.values(2_000)
+        assertEquals(88.05, v.coolantC!!, 0.01); assertEquals(14.7, v.volt!!, 0.0); assertEquals(72.4, v.mapKpa!!, 0.01)
+        assertEquals("the rest stays as it was", values, v.copy(coolantC = null, volt = null, mapKpa = null))
+        assertTrue(b.busText(), "12A=000000090000 " in b.busText() && b.busText().endsWith("222=00081247"))
+        assertNull(b.values(1_001 + BikeBox.FRESH_MS).coolantC)
+        assertTrue("0x115 is never kept", b.with(0, 0x115, "1122334455667788") === b)
+        assertTrue("nor cut lines", b.with(0, 0x12A, "008D") === b)
+    }
+
+    @Test fun fuelWorkedOutFromTheAirItDraws() {
+        assertEquals("77.6 % at 6868 rpm", 2.16, FuelUse.litresPerHour(77.6, 6868.0), 0.02)
+        val f = FuelUse(); var t = 1_000L
+        repeat(1_000) { f.add(t, 77.6, 6868.0, 62.0); t += 200 }
+        assertEquals(3.49, f.live(t)!!, 0.03); assertEquals(3.49, f.ride()!!, 0.03)
+        repeat(100) { f.add(t, 25.0, 1500.0, 0.0); t += 200 }
+        assertNull("stopped", f.live(t)); assertTrue(f.ride()!! > 3.49)
+        assertNull("nothing read any more", f.live(t + 10_000))
+        val g = FuelUse(); g.add(1_000, 50.0, 3000.0, 60.0); g.add(601_000, 50.0, 3000.0, 60.0)
+        assertNull("a gap is not a ride", g.ride())
     }
 
     @Test fun oldValuesAreNotShown() {
@@ -48,7 +78,7 @@ class BikeEarTest {
     /** The bike and the adapter: each command takes [atMs], and the clock only moves while something is being done. */
     private inner class Bike(
         val period: Long = 9_977, val phase: Long = 4_321, val module: Boolean = true, val answers: Boolean = true,
-        val filters: Boolean = true, val monitors: Boolean = true, val atMs: Long = 25,
+        val filters: Boolean = true, val monitors: Boolean = true, val atMs: Long = 25, val engine: Boolean = true, val glances: Boolean = true,
     ) : BikeEar.Port {
         var t = 100_000L
         var shift = 0L
@@ -57,13 +87,23 @@ class BikeEarTest {
         val logs = ArrayList<String>()
         val monitored = ArrayList<Long>()
         var last = BikeBox()
-        override fun at(c: String): String { assertTrue(c, BikeEar.ALLOWED.matches(c)); told += c; t += atMs; return "OK" }
+        private var mask = 0x7F8; private var filter = 0x7E8
+        private fun passes(id: Int) = id and mask == filter and mask
+        override fun at(c: String): String {
+            assertTrue(c, BikeEar.ALLOWED.matches(c)); told += c
+            if (c.startsWith("ATCM")) mask = c.drop(4).toInt(16)
+            if (c.startsWith("ATCF")) filter = c.drop(4).toInt(16)
+            t += atMs; return "OK" }
         override fun monitor(ms: Long, busy: () -> Boolean, onLine: (String) -> Boolean): Boolean {
             if (!monitors) return false
+            assertTrue("listening without the identifiers", told.lastIndexOf("ATH1") > told.lastIndexOf("ATH0") && told.lastIndexOf("ATCAF0") > told.lastIndexOf("ATCAF1"))
             val from = t
             val until = t + ms
             while (t < until && !busy()) {
                 t++
+                val frame = bus.entries.firstOrNull { (id, _) -> passes(id) && t % (if (id > 0x200) 100 else 10) == (id % 10).toLong() }
+                if (engine && frame != null && onLine("%03X".format(frame.key) + frame.value)) break
+                if (!passes(0x461)) continue
                 if (!filters && t % 20 == 0L && onLine("1011B8B00000E1C0B91")) break
                 if (!module) continue
                 val at = Math.floorMod(t - phase - shift, period)
@@ -76,9 +116,9 @@ class BikeEarTest {
             monitored += t - from
             return true
         }
-        val ear = BikeEar(this, { t }, { false }, { logs += it }) { last = it }
+        val ear = BikeEar(this, { t }, { false }, { logs += it }, glances = glances) { last = it }
         /** The live reader's loop: a round of the engine's values takes [round]. */
-        fun ride(ms: Long, round: Long = 180) { val end = t + ms; while (t < end) { if (ear.msToWindow(round) == 0L) ear.listen(); t += round } }
+        fun ride(ms: Long, round: Long = 180) { val end = t + ms; while (t < end) { if (ear.msToWindow(round) == 0L) { ear.listen(); assertEquals("the adapter is left as the engine needs it", BikeEar.CLOSE, told.takeLast(4)) }; t += round } }
         val now get() = last.values(t)
     }
 
@@ -86,8 +126,30 @@ class BikeEarTest {
         for (phase in 0L..9_900L step 300) {
             val b = Bike(phase = phase)
             b.ride(45_000)
-            assertEquals("phase $phase: ${b.logs}", BikeBox.Values(1.62, 12.0, 2.10, 16.0, 2909.0, 0.9, 100.0, 421.0), b.now)
+            val v = b.now
+            assertEquals("phase $phase: ${b.logs}", BikeBox.Values(1.62, 12.0, 2.10, 16.0, 2909.0, 0.9, 100.0, 421.0),
+                BikeBox.Values(v.frontBar, v.frontC, v.rearBar, v.rearC, v.odoKm, v.tripKm, v.fuelPct, v.rangeKm))
+            b.ride(60_000)
+            assertEquals("phase $phase: ${b.logs}", values, b.now.copy(coolantC = null, volt = null, mapKpa = null))
+            assertEquals(88.05, b.now.coolantC!!, 0.01); assertEquals(14.7, b.now.volt!!, 0.0)
         }
+    }
+
+    @Test fun nothingIsEverMissingOnceHeard() {
+        val b = Bike(); b.ride(120_000)
+        repeat(600) { b.ride(1_000); assertEquals("${b.t}", values, b.now.copy(coolantC = null, volt = null, mapKpa = null)); assertNotNull(b.now.mapKpa) }
+    }
+
+    @Test fun onlyTheTyresWhenToldSo() {
+        val b = Bike(glances = false); b.ride(300_000)
+        assertFalse(b.ear.isGlancing); assertEquals(values, b.now)
+        assertTrue(b.told.none { it == "ATCM7C0" || it == "ATCM7CF" })
+    }
+
+    @Test fun withoutTheEnginesFramesTheTyresGoOn() {
+        val b = Bike(engine = false); b.ride(300_000)
+        assertTrue(b.ear.alive); assertEquals(values, b.now)
+        assertEquals("tried a few times", 4, b.told.count { it == "ATCM7C0" || it == "ATCM7CF" })
     }
 
     @Test fun theNeedlesHardlyStopAndTheTyresComeEveryTwentySeconds() {
@@ -95,10 +157,10 @@ class BikeEarTest {
         b.ride(60_000); b.monitored.clear()
         val told = b.told.size
         b.ride(600_000)
-        assertTrue("goes: ${b.monitored.size}", b.monitored.size in 50..61)
+        assertTrue("goes: ${b.monitored.size}", b.monitored.size in 100..122)
         assertTrue("longest: ${b.monitored.max()}", b.monitored.max() < 800)
-        assertTrue("listening ${b.monitored.sum()} ms of 600 000", b.monitored.sum() < 36_000)
-        assertEquals("the same few commands each time", b.monitored.size * 9, b.told.size - told)
+        assertTrue("listening ${b.monitored.sum()} ms of 600 000", b.monitored.sum() < 45_000)
+        assertEquals("the same few commands each time", b.monitored.size / 2 * 11, b.told.size - told)
         b.pressure = 0x69
         b.ride(22_000)
         assertEquals(2.10, b.now.frontBar!!, 0.0)
@@ -140,6 +202,8 @@ class BikeEarTest {
         val d = DashboardMode.sampleNoObd().copy(bike = box().values(2_000))
         assertEquals(listOf(1.62, 2.1, 12.0, 16.0, 2909.0, 0.9, 100.0, 421.0),
             listOf("tyre_front_bar", "tyre_rear_bar", "tyre_front_c", "tyre_rear_c", "odo_km", "bike_trip_km", "fuel_pct", "range_km").map { DashPackRenderer.value(d, it) })
+        val all = d.copy(bike = DashboardMode.sampleNoObd().bike ?: values.copy(coolantC = 88.0, volt = 14.7, mapKpa = 70.0, liveL100 = 3.4, rideL100 = 2.9))
+        assertTrue(DashPack.BIKE_BINDS.all { DashPackRenderer.value(all, it) != null })
         assertTrue(DashPack.BIKE_BINDS.all { DashPackRenderer.value(d.copy(bike = null), it) == null })
     }
 }

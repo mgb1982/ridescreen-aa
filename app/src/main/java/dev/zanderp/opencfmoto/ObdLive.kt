@@ -423,7 +423,10 @@ object ObdLive {
             // Tyres, km and fuel, from what the bike's own modules say to each other (11-bit bus at 500 kbit/s only).
             val ear = if (earStrikes < EAR_STRIKES && "11/500" in protocol) BikeEar(
                 elm, SystemClock::elapsedRealtime, { stopping() || pkeBusy() }, { log("live reader: $it") }, BikeBox.latest,
+                glances = glanceStrikes < EAR_STRIKES,
+                onGlance = { log("bus ${"%.0f".format(java.util.Locale.US, latest?.speed ?: -1.0)} km/h ${"%.0f".format(java.util.Locale.US, latest?.rpm ?: -1.0)} rpm · ${it.busText()}") },
             ) { BikeBox.latest = it } else null
+            var air: Double? = null  // absolute load, for the fuel worked out: asked for more often than for the dashboard
             var heardSince = false   // it listened after the last good round: if none follows, that was why
             var roundMs = 0L
             val misses = ObdExtras.Misses()
@@ -440,14 +443,16 @@ object ObdLive {
                 judgeSpeed(ctx, zero, got[0x0D], now)
                 if (got.isEmpty()) {
                     if (++failed >= 5) {
-                        if (heardSince && ++earStrikes == EAR_STRIKES) log("live reader: the engine stops answering after listening to the bike · not listening any more")
+                        // The engine's own frames come thick and fast: they are given up first, and the tyres go on.
+                        if (heardSince && ear?.isGlancing == true) { if (++glanceStrikes == EAR_STRIKES) log("live reader: the engine stops answering after its own frames were heard · from now on, only the tyres") }
+                        else if (heardSince && ++earStrikes == EAR_STRIKES) log("live reader: the engine stops answering after listening to the bike · not listening any more")
                         log("live reader: 5 empty rounds in a row — reconnecting"); return true
                     }
                     // Nothing answered: the last snapshot keeps its other values, but its speed must not stay "fresh".
                     latest?.let { s -> if (s.speed != null && now - s.speedAtMs > SPEED_FRESH_MS) latest = s.withoutSpeed() }
                 } else {
                     failed = 0
-                    if (heardSince) { heardSince = false; earStrikes = 0 }
+                    if (heardSince) { heardSince = false; earStrikes = 0; if (ear?.isGlancing == true) glanceStrikes = 0 }
                     got.forEach { (pid, v) -> stats.record(pid, v) }
                     val prev = latest
                     got[0x45]?.let { raw ->
@@ -470,6 +475,7 @@ object ObdLive {
                         speedAtMs = speedAt,
                     )
                     latest = snapshot
+                    if (ear != null) { got[0x43]?.let { air = it }; FuelUse.latest.add(now, air, got[0x0C], speed) }
                     TripLogger.current?.recordObdSample(snapshot.asTripSample())
                     val rpm = got[0x0C]
                     if (rpm != null) {
@@ -479,7 +485,8 @@ object ObdLive {
                     }
                 }
                 // One extra PID per round (rotating), outside the nine dashboard PIDs: never in the snapshot.
-                if (got.isNotEmpty()) ObdExtras.rotatingPid(supported, misses.dead, extraStep++)?.let { readExtra(elm, it, stats, misses, countSuffix) }
+                if (got.isNotEmpty() && ear?.alive == true && round % 2 == 1 && 0x43 in pids) ObdDecode.value(elm.cmd("0143$countSuffix", 2_000), 0x43)?.let { air = it }
+                else if (got.isNotEmpty()) ObdExtras.rotatingPid(supported, misses.dead, extraStep++)?.let { readExtra(elm, it, stats, misses, countSuffix) }
                 rate.onRound(got.containsKey(0x0C))
                 if (rate.due(SystemClock.elapsedRealtime())) {
                     ObdExtras.extrasLine(stats)?.let { log("extras: $it") }
@@ -498,6 +505,7 @@ object ObdLive {
             return true
         } finally {
             runCatching { ObdExtras.rangesLine(stats)?.let { log("ranges: $it") } }
+            if (!BikeBox.latest.isEmpty) log(FuelUse.latest.line())
             runCatching { socket.close() }
         }
     }
@@ -533,6 +541,8 @@ object ObdLive {
 
     /** Times in a row that the engine stopped answering just after listening to the bike ([BikeEar]). */
     private var earStrikes = 0
+    /** The same, while it heard the engine's own frames too: those go first. */
+    private var glanceStrikes = 0
     private const val EAR_STRIKES = 2
 
     @Volatile private var lastFull: Boolean? = null
