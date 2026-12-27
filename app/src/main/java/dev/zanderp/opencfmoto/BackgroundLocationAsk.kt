@@ -65,7 +65,7 @@ object BackgroundLocationAsk {
 
     private fun explain(a: Activity, remember: Boolean) {
         val p = a.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val d = android.app.AlertDialog.Builder(a)
+        val d = com.google.android.material.dialog.MaterialAlertDialogBuilder(a)
             .setTitle(R.string.bgloc_title)
             .setMessage(a.getString(R.string.bgloc_body, optionLabel(a)))
             .setPositiveButton(R.string.bgloc_allow) { _, _ ->

@@ -7,6 +7,7 @@ import android.app.Application
 import android.content.Context
 import android.os.Bundle
 import android.util.TypedValue
+import androidx.core.view.WindowCompat
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -152,6 +153,7 @@ object RideThemeStore {
                 applied[activity] = revision
             }
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
+            override fun onActivityPostCreated(activity: Activity, savedInstanceState: Bundle?) = lightIcons(activity)
             override fun onActivityStarted(activity: Activity) {}
             override fun onActivityResumed(activity: Activity) = recreateIfOld(activity)
             override fun onActivityPaused(activity: Activity) {}
@@ -159,6 +161,22 @@ object RideThemeStore {
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
             override fun onActivityDestroyed(activity: Activity) { applied.remove(activity) }
         })
+    }
+
+    /**
+     * The clock and icons of the system bars, light: every background of ours is dark, whatever the phone's own mode.
+     * enableEdgeToEdge() follows the phone, so in light mode they came out black on dark green. A screen that lets the
+     * one behind show through keeps that one's.
+     */
+    internal fun lightIcons(activity: Activity) {
+        if (!activity.javaClass.name.startsWith("dev.zanderp.opencfmoto.")) return
+        val a = activity.theme.obtainStyledAttributes(intArrayOf(android.R.attr.windowIsTranslucent))
+        val translucent = try { a.getBoolean(0, false) } finally { a.recycle() }
+        if (translucent) return
+        WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
     }
 
     /** Puts the colours of [theme] on [ctx]'s theme (a screen, or a preview wrapped in its own context). */
