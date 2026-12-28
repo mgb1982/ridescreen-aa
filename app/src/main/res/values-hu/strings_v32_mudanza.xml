@@ -15,7 +15,6 @@
     <string name="move_overlay">Megjelenítés más alkalmazások felett</string>
     <string name="move_done_uninstall">Távolítsd el a(z) „%1$s” appot, a Google Play-en kívüli verziót: ha mindkettő fent van, a motorral való kapcsolat meghiúsulhat.</string>
     <string name="move_uninstall">Másik eltávolítása</string>
-    <string name="move_done_sms">Figyelem: a Google Play-es verzióban a balesetészlelés megszólaltatja a riasztást, de nem küld SMS-t, és nem hívja a kapcsolattartóidat. A Google ezt nem engedi.</string>
     <string name="move_done_rest">Ha használod az órát, telepítsd rá a Google Play-es verziót. A kezdőképernyő widgetjeit újra ki kell tenned.</string>
     <string name="move_finish">Kész</string>
     <string name="move_out_title">Átviszel mindent a Google Play-es RideScreenbe?</string>

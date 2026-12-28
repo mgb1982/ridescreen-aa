@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- GitHub build only: the crash detector texts, then calls, your emergency contacts. Google Play forbids
-     SEND_SMS for apps that aren't the default SMS handler, so the Play build alarms only. -->
+<!-- GitHub build only: the crash detector texts, then calls, your emergency contacts. On Google Play SEND_SMS needs an
+     exception for emergency alerts that has to be asked for, so until then the Play build calls and doesn't text. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.SEND_SMS" />
     <!-- v3.1: after the SMS the detector rings the first contact (speaker on). Optional: without it, no call. -->

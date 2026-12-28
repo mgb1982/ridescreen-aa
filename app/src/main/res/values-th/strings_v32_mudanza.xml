@@ -15,7 +15,6 @@
     <string name="move_overlay">แสดงทับแอปอื่น</string>
     <string name="move_done_uninstall">ถอนการติดตั้ง \"%1$s\" ซึ่งเป็นเวอร์ชันนอก Google Play เพราะถ้ามีทั้งสองแอปพร้อมกัน การเชื่อมต่อกับมอเตอร์ไซค์อาจมีปัญหา</string>
     <string name="move_uninstall">ถอนแอปอีกตัว</string>
-    <string name="move_done_sms">โปรดทราบ: ในเวอร์ชัน Google Play การตรวจจับอุบัติเหตุจะส่งเสียงเตือน แต่จะไม่ส่ง SMS หรือโทรหาผู้ติดต่อของคุณ เพราะ Google ไม่อนุญาต</string>
     <string name="move_done_rest">ถ้าใช้นาฬิกา ให้ติดตั้งเวอร์ชันจาก Google Play บนนาฬิกาด้วย ส่วนวิดเจ็ตบนหน้าจอหลักต้องเพิ่มใหม่</string>
     <string name="move_finish">เสร็จสิ้น</string>
     <string name="move_out_title">ย้ายทุกอย่างไป RideScreen จาก Google Play ไหม</string>

@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Teszt SMS küldése</string>
     <string name="crash_test_sms_confirm">Egy teszt-jelölésű valódi SMS megy ide: %1$s</string>
     <string name="crash_disclaimer">Ez nem minősített biztonsági eszköz: lehet, hogy nem észlel balesetet, vagy téves riasztást ad. Szólj a kapcsolattartóidnak, hogy ne ijedjenek meg az üzenettől. Az SMS-ek díja a tarifád szerint fizetendő.</string>
-    <string name="crash_disclaimer_play">Ebben a verzióban (Google Play) az alkalmazás nem tud SMS-t küldeni: csak a riasztást szólaltatja meg. Ez nem minősített biztonsági eszköz.</string>
     <string name="crash_warn_contacts">Adj hozzá legalább egy kapcsolattartót</string>
     <string name="crash_warn_sms">Engedélyezd az SMS-eket (koppints ide)</string>
     <string name="crash_warn_notif">Engedélyezd az értesítéseket (koppints ide)</string>

@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Een test-sms versturen</string>
     <string name="crash_test_sms_confirm">Er wordt een echte sms als test verstuurd naar: %1$s</string>
     <string name="crash_disclaimer">Dit is geen gecertificeerd veiligheidsapparaat: het kan een botsing missen of een vals alarm geven. Vertel uw contactpersonen erover, zodat een bericht ze niet laat schrikken. Sms\'jes kosten wat uw abonnement rekent.</string>
-    <string name="crash_disclaimer_play">In deze versie (Google Play) kan de app geen sms versturen: hij laat alleen het alarm klinken. Dit is geen gecertificeerd veiligheidsapparaat.</string>
     <string name="crash_warn_contacts">Voeg minstens één contactpersoon toe</string>
     <string name="crash_warn_sms">Sms toestaan (tik hier)</string>
     <string name="crash_warn_notif">Meldingen toestaan (tik hier)</string>

@@ -50,7 +50,7 @@ import java.lang.ref.WeakReference
 
 /**
  * 🆘 Crash alarm on the watch: strong vibration + a full-screen "I'm OK" that cancels it on the phone.
- * Driven by the phone's /ocm/crash messages ("start:<s>", "stop", "sending", "sent", "failed").
+ * Driven by the phone's /ocm/crash messages ("start:<s>", "stop", "sending", "sent", "failed"; from a phone app without SMS, "calling", "nocall").
  * "I'm OK" is asked for again until the phone answers: the message can get lost, and saying "cancelled" while the
  * phone goes on counting would send the SMS all the same.
  */
@@ -61,7 +61,7 @@ object CrashAlert {
 
     @Volatile var endsAt = 0L
         private set
-    @Volatile var state = "idle"   // idle | counting | cancelling | unconfirmed | sending | sent | failed
+    @Volatile var state = "idle"   // idle | counting | cancelling | unconfirmed | sending | sent | failed | calling | nocall
         private set
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private var askedAt = 0L
@@ -83,9 +83,9 @@ object CrashAlert {
                 val mine = endsAt
                 main.postDelayed({ if (state == "counting" && endsAt == mine) end(app, "unconfirmed") }, s * 1000L + SILENT_AFTER_MS)
             }
-            // "failed" comes with a "stop" for older watch apps: here its text stays until the rider closes it.
-            text == "stop" -> if (state != "failed") end(ctx, "idle")
-            text == "sending" || text == "sent" || text == "failed" -> end(ctx, text)
+            // These come with a "stop" for older watch apps: here their text stays until the rider closes it.
+            text == "stop" -> if (state != "failed" && state != "calling" && state != "nocall") end(ctx, "idle")
+            text == "sending" || text == "sent" || text == "failed" || text == "calling" || text == "nocall" -> end(ctx, text)
         }
     }
 
@@ -201,6 +201,8 @@ class CrashActivity : ComponentActivity() {
                         "sending" -> R.string.crash_sending
                         "sent" -> R.string.crash_sent
                         "failed" -> R.string.crash_failed
+                        "calling" -> R.string.crash_calling
+                        "nocall" -> R.string.crash_no_call
                         else -> null
                     }
                     if (text != null) {

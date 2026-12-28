@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">While you ride, the phone watches for a hard hit followed by the bike and the phone lying still. Then a 60 s alarm sounds on the phone, the dash and the watch. If nobody taps “I’m OK”, the app calls the first contact on the list with the speaker on. It never calls emergency services by itself.</string>
+    <string name="crash_call_disclaimer">This version (Google Play) sends no SMS: it only calls the first contact. It is not a certified safety device: it may miss a crash or raise a false alarm. Tell your contact, so that the call doesn’t scare them.</string>
+    <string name="crash_call_info">If you don’t answer, the app will call %1$s with the speaker on.</string>
+    <string name="crash_call_none">Only the alarm sounds: there is no contact, or no permission to call.</string>
+    <string name="crash_call_text">Calling %1$s in %2$d s</string>
+    <string name="crash_call_dash">Crash? Calling your contact in %1$d s</string>
+    <string name="crash_call_now">Call now</string>
+    <string name="crash_calling">The app has called %1$s. If there is no answer, ask for help.</string>
+    <string name="crash_call_failed">Nobody could be called. Ask for help if you need it.</string>
+    <string name="crash_call_sim">Simulation: %1$s would have been called. Nobody was called.</string>
+    <string name="move_done_call">Note: in the Google Play version, crash detection sends no SMS. It sounds the alarm and calls your first contact.</string>
+    <string name="crash_call_name">Your name</string>
+    <string name="crash_sms_why_title">Permission to warn by SMS</string>
+    <string name="crash_sms_why">If you crash and don’t answer, the app texts your location to the contacts you choose here, and again 5 minutes later. It uses this permission for nothing else, and it doesn’t read your messages.</string>
+    <string name="crash_call_simulate">The alarm will sound and the countdown will start, on the dash and the watch too. Nobody will be called.</string>
+</resources>

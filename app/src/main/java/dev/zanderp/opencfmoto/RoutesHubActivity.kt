@@ -75,7 +75,7 @@ class RoutesHubActivity : AppCompatActivity() {
                 android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER), null, null, null)?.use { c ->
                 if (c.moveToFirst() && !c.getString(1).isNullOrBlank()) {
                     onContactPicked?.invoke(ArrivalNotice.Contact(c.getString(0).orEmpty(), c.getString(1)))
-                    if (CrashDetector.smsSupported && !CrashDetector.canSms(this)) {
+                    if (ArrivalNotice.textsByItself && !CrashDetector.canSms(this)) {
                         try { smsPerm.launch(android.Manifest.permission.SEND_SMS) } catch (_: Exception) {}
                     }
                 }

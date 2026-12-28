@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Trimite un SMS de test</string>
     <string name="crash_test_sms_confirm">Va fi trimis un SMS real marcat ca test către: %1$s</string>
     <string name="crash_disclaimer">Nu este un dispozitiv de siguranță certificat: poate rata un accident sau poate da o alarmă falsă. Spune-le contactelor despre asta, ca un mesaj să nu-i sperie. SMS-urile costă conform planului tău.</string>
-    <string name="crash_disclaimer_play">În această versiune (Google Play) aplicația nu poate trimite SMS: doar sună alarma. Nu este un dispozitiv de siguranță certificat.</string>
     <string name="crash_warn_contacts">Adaugă cel puțin un contact</string>
     <string name="crash_warn_sms">Permite SMS-urile (atinge aici)</string>
     <string name="crash_warn_notif">Permite notificările (atinge aici)</string>

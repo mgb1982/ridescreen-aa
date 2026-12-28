@@ -15,7 +15,6 @@
     <string name="move_overlay">显示在其他应用上层</string>
     <string name="move_done_uninstall">请卸载“%1$s”，也就是 Google Play 之外的版本：两个同时装着，与摩托车的连接可能会失败。</string>
     <string name="move_uninstall">卸载另一个</string>
-    <string name="move_done_sms">请注意：在 Google Play 版本中，摔车检测会响起警报，但不会发送 SMS，也不会给你的联系人打电话。这是 Google 不允许的。</string>
     <string name="move_done_rest">如果你用手表，请在手表上安装 Google Play 版本。主屏幕小组件需要重新添加。</string>
     <string name="move_finish">完成</string>
     <string name="move_out_title">把全部内容迁到 Google Play 版 RideScreen？</string>

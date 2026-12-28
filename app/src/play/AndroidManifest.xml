@@ -5,6 +5,9 @@
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <!-- After a crash nobody cancels, the first contact is called (speaker on). Optional: without it, only the alarm. -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <!-- To offer uninstalling the other copy once everything has been brought from it. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <queries>

@@ -15,7 +15,6 @@
     <string name="move_overlay">Diğer uygulamaların üzerinde göster</string>
     <string name="move_done_uninstall">“%1$s” uygulamasını, yani Google Play dışındaki sürümü kaldır: ikisi birlikte yüklüyken motorla bağlantı kopabilir.</string>
     <string name="move_uninstall">Diğerini kaldır</string>
-    <string name="move_done_sms">Dikkat: Google Play sürümünde kaza algılama alarmı çalar ama SMS göndermez ve kişilerini aramaz. Google buna izin vermiyor.</string>
     <string name="move_done_rest">Saat kullanıyorsan, saate Google Play sürümünü kur. Ana ekrandaki widget\'ları yeniden eklemen gerekir.</string>
     <string name="move_finish">Bitti</string>
     <string name="move_out_title">Her şey Google Play\'deki RideScreen\'e aktarılsın mı?</string>

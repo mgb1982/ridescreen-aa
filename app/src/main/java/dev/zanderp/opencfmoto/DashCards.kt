@@ -110,15 +110,29 @@ object DashCards {
 
     // ── crash countdown (v3.1): big red alert on the dash while the 60 s run; ignores the cards switch (safety)
 
-    /** Repainted every second by [CrashDetector]; each card lives 1.5 s so it vanishes by itself if updates stop. */
+    /**
+     * Repainted every second by [CrashDetector]; each card lives 1.5 s so it vanishes by itself if updates stop.
+     * Up to 3.1 it only came out over Android Auto: with the RideScreen map the dash said nothing (28 Dec 2026).
+     */
     fun crashCountdown(ctx: Context, secondsLeft: Int, test: Boolean) {
-        val vp = AaVideoBridge.pipeline ?: return
         val app = ctx.applicationContext
+        DashOnMap.host?.alert(1_500L) { w, h -> crashBitmap(app, w, h, secondsLeft, test) }
+        val vp = AaVideoBridge.pipeline ?: return
         vp.showCard(1_500L) { w, h -> crashBitmap(app, w, h, secondsLeft, test) }
     }
 
     /** Alarm cancelled or sent: take the alert off the dash at once. */
-    fun crashClear() { AaVideoBridge.pipeline?.clearCard() }
+    fun crashClear() {
+        DashOnMap.host?.alert(0L, null)
+        AaVideoBridge.pipeline?.clearCard()
+    }
+
+    /** What happens at zero, and only if it does: without SMS and nobody to call, just the question. */
+    private fun crashTitle(ctx: Context, secs: Int): String = when {
+        CrashDetector.smsSupported -> ctx.getString(R.string.crash_dash_title, secs)
+        CrashDetector.callee(ctx) != null -> ctx.getString(R.string.crash_call_dash, secs)
+        else -> ctx.getString(R.string.crash_alert_title)
+    }
 
     private fun crashBitmap(ctx: Context, w: Int, h: Int, secs: Int, test: Boolean): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -134,7 +148,7 @@ object DashCards {
             val x = 36f * s
             val maxW = w - 2 * x
             val title = paint(Color.WHITE, 58f * s, bold)
-            val lines = wrap(title, ctx.getString(R.string.crash_dash_title, secs), maxW)
+            val lines = wrap(title, crashTitle(ctx, secs), maxW)
             val how = paint(0xFFFFE08A.toInt(), 30f * s, semi)
             val howLines = wrap(how, ctx.getString(R.string.crash_dash_cancel), maxW)
             val top = maxOf(52f * s + title.textSize, if (TallLayout.isTall(w, h)) h * 0.24f else 0f)

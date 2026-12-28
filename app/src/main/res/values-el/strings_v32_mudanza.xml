@@ -15,7 +15,6 @@
     <string name="move_overlay">Εμφάνιση πάνω από άλλες εφαρμογές</string>
     <string name="move_done_uninstall">Απεγκατάστησε το «%1$s», την έκδοση εκτός Google Play: με τα δύο μαζί, η σύνδεση με τη μοτοσικλέτα μπορεί να αποτύχει.</string>
     <string name="move_uninstall">Απεγκατάσταση του άλλου</string>
-    <string name="move_done_sms">Προσοχή: στην έκδοση του Google Play, η ανίχνευση ατυχήματος ηχεί τον συναγερμό, αλλά δεν στέλνει SMS ούτε καλεί τις επαφές σου. Η Google δεν το επιτρέπει.</string>
     <string name="move_done_rest">Αν χρησιμοποιείς ρολόι, εγκατάστησε σε αυτό την έκδοση του Google Play. Τα widget της αρχικής οθόνης πρέπει να τα προσθέσεις ξανά.</string>
     <string name="move_finish">Τέλος</string>
     <string name="move_out_title">Να περάσουν όλα στο RideScreen του Google Play;</string>

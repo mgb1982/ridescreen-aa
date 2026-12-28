@@ -15,7 +15,6 @@
     <string name="move_overlay">Mostra sobre altres aplicacions</string>
     <string name="move_done_uninstall">Desinstal·la \"%1$s\", la versió de fora de Google Play: amb les dues alhora, la connexió amb la moto pot fallar.</string>
     <string name="move_uninstall">Desinstal·la l’altra</string>
-    <string name="move_done_sms">Atenció: a la versió de Google Play, la detecció de caigudes fa sonar l’alarma, però no envia SMS ni truca als teus contactes. Google no ho permet.</string>
     <string name="move_done_rest">Si fas servir el rellotge, instal·la-hi la versió de Google Play. Els widgets de la pantalla d’inici s’han de tornar a posar.</string>
     <string name="move_finish">Fet</string>
     <string name="move_out_title">Vols passar-ho tot a la RideScreen de Google Play?</string>

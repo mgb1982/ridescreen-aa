@@ -15,7 +15,6 @@
     <string name="move_overlay">Weergeven boven andere apps</string>
     <string name="move_done_uninstall">Verwijder \"%1$s\", de versie van buiten Google Play: met allebei tegelijk kan de verbinding met de motor mislukken.</string>
     <string name="move_uninstall">Andere verwijderen</string>
-    <string name="move_done_sms">Let op: in de versie van Google Play laat de botsingdetectie het alarm afgaan, maar stuurt ze geen sms en belt ze je contacten niet. Google staat dat niet toe.</string>
     <string name="move_done_rest">Gebruik je het horloge? Installeer daarop de versie van Google Play. De widgets op het startscherm moet je opnieuw plaatsen.</string>
     <string name="move_finish">Klaar</string>
     <string name="move_out_title">Alles overzetten naar de RideScreen van Google Play?</string>

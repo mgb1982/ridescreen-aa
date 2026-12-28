@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Odeslat zkušební SMS</string>
     <string name="crash_test_sms_confirm">Skutečná SMS označená jako test bude odeslána na: %1$s</string>
     <string name="crash_disclaimer">Nejde o certifikované bezpečnostní zařízení: může nehodu minout nebo vyvolat falešný poplach. Řekněte svým kontaktům, ať se je zpráva nelekne. SMS se účtují podle vašeho tarifu.</string>
-    <string name="crash_disclaimer_play">V této verzi (Google Play) aplikace nemůže odesílat SMS: pouze spustí poplach. Nejde o certifikované bezpečnostní zařízení.</string>
     <string name="crash_warn_contacts">Přidejte alespoň jeden kontakt</string>
     <string name="crash_warn_sms">Povolte SMS (klepněte zde)</string>
     <string name="crash_warn_notif">Povolte oznámení (klepněte zde)</string>

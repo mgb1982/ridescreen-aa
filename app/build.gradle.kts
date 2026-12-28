@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+val playSms = (project.findProperty("playSms") as String?) == "true"
+
 android {
     namespace = "dev.zanderp.opencfmoto"
     compileSdk {
@@ -88,6 +90,7 @@ android {
             buildConfigField("String", "KOFI_URL", "\"https://ko-fi.com/mgb1982\"")
             buildConfigField("String", "KOFI_UPSTREAM_URL", "\"https://ko-fi.com/alexandrupopa\"")
             buildConfigField("boolean", "VIDEO_PICKER", "false")
+            buildConfigField("boolean", "CRASH_SMS", "true")
             if (slimApk || abiFilter.isNotEmpty()) {
                 ndk {
                     abiFilters += listOf(abiFilter.ifEmpty { "arm64-v8a" })
@@ -111,6 +114,9 @@ android {
             buildConfigField("String", "KOFI_UPSTREAM_URL", "\"\"")
             buildConfigField("boolean", "EXTERNAL_DONATIONS", "false")
             buildConfigField("boolean", "VIDEO_PICKER", "true")
+            // The SMS after a crash needs Google's exception for emergency alerts (declaration form with a video). Until
+            // it is granted the app calls the first contact and says so. -PplaySms=true builds the one that asks for it.
+            buildConfigField("boolean", "CRASH_SMS", "$playSms")
         }
     }
 
@@ -157,6 +163,9 @@ android {
 androidComponents {
     onVariants(selector().withFlavor("store" to "play").withBuildType("release")) { v ->
         android.signingConfigs.findByName("playUpload")?.let { v.signingConfig?.setConfig(it) }
+    }
+    if (playSms) onVariants(selector().withFlavor("store" to "play")) { v ->
+        v.sources.manifests.addStaticManifestFile("src/playSms/AndroidManifest.xml")
     }
 }
 

@@ -31,7 +31,6 @@
     <string name="crash_test_sms">Envia un SMS de prova</string>
     <string name="crash_test_sms_confirm">S\'enviarà un SMS real, marcat com a prova, a: %1$s</string>
     <string name="crash_disclaimer">No és un dispositiu de seguretat certificat: pot no detectar una caiguda o donar una falsa alarma. Avisa els teus contactes perquè un missatge no els espanti. Els SMS costen el que cobri la teva tarifa.</string>
-    <string name="crash_disclaimer_play">En aquesta versió (Google Play) l\'app no pot enviar SMS: només fa sonar l\'alarma. No és un dispositiu de seguretat certificat.</string>
     <string name="crash_warn_contacts">Afegeix almenys un contacte</string>
     <string name="crash_warn_sms">Permet els SMS (toca aquí)</string>
     <string name="crash_warn_notif">Permet les notificacions (toca aquí)</string>

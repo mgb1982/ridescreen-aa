@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Изпращане на тестов SMS</string>
     <string name="crash_test_sms_confirm">Реален SMS, маркиран като тест, ще бъде изпратен до: %1$s</string>
     <string name="crash_disclaimer">Това не е сертифицирано предпазно устройство: може да пропусне катастрофа или да даде фалшива аларма. Уведомете контактите си за това, за да не ги уплаши съобщение. SMS-ите се таксуват според вашия план.</string>
-    <string name="crash_disclaimer_play">В тази версия (Google Play) приложението не може да изпраща SMS: само пуска алармата. Това не е сертифицирано предпазно устройство.</string>
     <string name="crash_warn_contacts">Добавете поне един контакт</string>
     <string name="crash_warn_sms">Разрешете SMS (докоснете тук)</string>
     <string name="crash_warn_notif">Разрешете известията (докоснете тук)</string>

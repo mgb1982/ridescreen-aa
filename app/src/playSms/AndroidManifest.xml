@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only with -PplaySms=true: the Google Play build that asks for the emergency SMS exception. On Play the permission may
+     be used for nothing else (see ArrivalNotice.textsByItself). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.SEND_SMS" />
+</manifest>

@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Send a test SMS</string>
     <string name="crash_test_sms_confirm">A real SMS marked as a test will be sent to: %1$s</string>
     <string name="crash_disclaimer">This is not a certified safety device: it can miss a crash or raise a false alarm. Tell your contacts about it so a message doesn\'t scare them. SMS cost what your plan charges.</string>
-    <string name="crash_disclaimer_play">In this version (Google Play) the app can\'t send SMS: it only sounds the alarm. This is not a certified safety device.</string>
     <string name="crash_warn_contacts">Add at least one contact</string>
     <string name="crash_warn_sms">Allow SMS (tap here)</string>
     <string name="crash_warn_notif">Allow notifications (tap here)</string>

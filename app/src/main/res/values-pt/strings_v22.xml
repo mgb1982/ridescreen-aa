@@ -31,7 +31,6 @@
     <string name="crash_test_sms">Enviar SMS de teste</string>
     <string name="crash_test_sms_confirm">Será enviado um SMS real identificado como teste para: %1$s</string>
     <string name="crash_disclaimer">Este não é um dispositivo de segurança certificado: pode não detetar um acidente ou gerar um falso alarme. Avisa os teus contactos para não se assustarem com a mensagem. Os SMS têm o custo previsto no teu tarifário.</string>
-    <string name="crash_disclaimer_play">Nesta versão (Google Play), a aplicação não pode enviar SMS: apenas faz soar o alarme. Este não é um dispositivo de segurança certificado.</string>
     <string name="crash_warn_contacts">Adiciona pelo menos um contacto</string>
     <string name="crash_warn_sms">Permitir SMS (toca aqui)</string>
     <string name="crash_warn_notif">Permitir notificações (toca aqui)</string>

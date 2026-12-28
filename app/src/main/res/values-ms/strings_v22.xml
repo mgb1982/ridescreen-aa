@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Hantar SMS ujian</string>
     <string name="crash_test_sms_confirm">SMS sebenar yang ditandakan sebagai ujian akan dihantar kepada: %1$s</string>
     <string name="crash_disclaimer">Ini bukan peranti keselamatan yang diperakui: ia boleh terlepas kemalangan atau menimbulkan penggera palsu. Beritahu kenalan anda tentangnya supaya mesej tidak menakutkan mereka. SMS dikenakan caj mengikut pelan anda.</string>
-    <string name="crash_disclaimer_play">Dalam versi ini (Google Play) apl tidak boleh menghantar SMS: ia hanya membunyikan penggera. Ini bukan peranti keselamatan yang diperakui.</string>
     <string name="crash_warn_contacts">Tambah sekurang-kurangnya satu kenalan</string>
     <string name="crash_warn_sms">Benarkan SMS (ketik di sini)</string>
     <string name="crash_warn_notif">Benarkan pemberitahuan (ketik di sini)</string>

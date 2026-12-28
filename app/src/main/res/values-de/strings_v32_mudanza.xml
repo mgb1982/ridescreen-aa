@@ -15,7 +15,6 @@
     <string name="move_overlay">Über anderen Apps einblenden</string>
     <string name="move_done_uninstall">Deinstalliere \"%1$s\", die Version von außerhalb von Google Play: Sind beide gleichzeitig installiert, kann die Verbindung zum Motorrad ausfallen.</string>
     <string name="move_uninstall">Andere deinstallieren</string>
-    <string name="move_done_sms">Achtung: In der Google-Play-Version löst die Unfallerkennung den Alarm aus, sendet aber keine SMS und ruft deine Kontakte nicht an. Google erlaubt das nicht.</string>
     <string name="move_done_rest">Wenn du die Uhr nutzt, installiere darauf die Google-Play-Version. Die Widgets auf dem Startbildschirm musst du neu hinzufügen.</string>
     <string name="move_finish">Fertig</string>
     <string name="move_out_title">Alles in die RideScreen von Google Play übertragen?</string>

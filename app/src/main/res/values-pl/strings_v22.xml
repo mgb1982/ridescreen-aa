@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Wyślij testowy SMS</string>
     <string name="crash_test_sms_confirm">Prawdziwy SMS oznaczony jako test zostanie wysłany do: %1$s</string>
     <string name="crash_disclaimer">To nie jest certyfikowane urządzenie bezpieczeństwa: może nie wykryć upadku albo zgłosić fałszywy alarm. Poinformuj kontakty, żeby wiadomość ich nie przestraszyła. SMS-y kosztują według twojego planu.</string>
-    <string name="crash_disclaimer_play">W tej wersji (Google Play) aplikacja nie może wysyłać SMS-ów: tylko włącza alarm. To nie jest certyfikowane urządzenie bezpieczeństwa.</string>
     <string name="crash_warn_contacts">Dodaj co najmniej jeden kontakt</string>
     <string name="crash_warn_sms">Zezwól na SMS (dotknij tutaj)</string>
     <string name="crash_warn_notif">Zezwól na powiadomienia (dotknij tutaj)</string>

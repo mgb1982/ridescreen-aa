@@ -15,7 +15,6 @@
     <string name="move_overlay">Показване върху други приложения</string>
     <string name="move_done_uninstall">Деинсталирай „%1$s“ — версията извън Google Play: когато са инсталирани и двете, връзката с мотора може да не се осъществи.</string>
     <string name="move_uninstall">Деинсталирай другата</string>
-    <string name="move_done_sms">Внимание: във версията от Google Play откриването на катастрофа пуска алармата, но не изпраща SMS и не се обажда на контактите ти. Google не го позволява.</string>
     <string name="move_done_rest">Ако ползваш часовник, инсталирай на него версията от Google Play. Уиджетите на началния екран трябва да се добавят отново.</string>
     <string name="move_finish">Готово</string>
     <string name="move_out_title">Да прехвърлим ли всичко в RideScreen от Google Play?</string>

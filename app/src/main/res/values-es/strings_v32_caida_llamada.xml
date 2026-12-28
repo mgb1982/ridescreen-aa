@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Mientras vas en moto, el móvil vigila si hay un golpe fuerte y después la moto y el móvil se quedan quietos. Entonces suena una alarma de 60 s en el móvil, en el cuadro y en el reloj. Si nadie pulsa «Estoy bien», la app llama al primer contacto de la lista con el altavoz puesto. Nunca llama a emergencias por su cuenta.</string>
+    <string name="crash_call_disclaimer">Esta versión (Google Play) no envía SMS: solo llama al primer contacto. No es un dispositivo de seguridad certificado: puede no detectar una caída o dar una falsa alarma. Avisa a tu contacto para que la llamada no le asuste.</string>
+    <string name="crash_call_info">Si no respondes, la app llamará a %1$s con el altavoz puesto.</string>
+    <string name="crash_call_none">Solo suena la alarma: falta un contacto o el permiso para llamar.</string>
+    <string name="crash_call_text">Llamaremos a %1$s en %2$d s</string>
+    <string name="crash_call_dash">¿Caída? Llamada a tu contacto en %1$d s</string>
+    <string name="crash_call_now">Llamar ya</string>
+    <string name="crash_calling">La app ha llamado a %1$s. Si no contesta, pide ayuda.</string>
+    <string name="crash_call_failed">No se ha podido llamar a nadie. Pide ayuda si la necesitas.</string>
+    <string name="crash_call_sim">Simulación: se habría llamado a %1$s. No se ha llamado a nadie.</string>
+    <string name="move_done_call">Atención: en la versión de Google Play, la detección de caídas no envía SMS. Hace sonar la alarma y llama a tu primer contacto.</string>
+    <string name="crash_call_name">Tu nombre</string>
+    <string name="crash_sms_why_title">Permiso para avisar por SMS</string>
+    <string name="crash_sms_why">Si te caes y no respondes, la app envía un SMS con tu ubicación a los contactos que elijas aquí, y otro a los 5 minutos. Solo usa este permiso para eso, y no lee tus mensajes.</string>
+    <string name="crash_call_simulate">Sonará la alarma y empezará la cuenta atrás, también en el cuadro y en el reloj. No se llamará a nadie.</string>
+</resources>

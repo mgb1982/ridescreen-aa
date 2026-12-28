@@ -42,9 +42,9 @@ import kotlin.math.sqrt
  * (≥ [IMPACT_G]) followed, within [CONFIRM_WINDOW_MS], by the phone lying still for [STILL_MS] (also with the
  * engine still shaking it, see [StillWindow]) with the GPS speed near zero and tilted ≥ [MIN_TILT_DEG] from how it sat while riding (bike or rider down). Then a [COUNTDOWN_S] alarm (phone + watch) the rider can cancel; if nobody does,
  * an SMS with a map link goes to up to 3 contacts, and a second one with a fresh position after
- * [FOLLOW_UP_MS]. On the GitHub build it then also rings the first contact (speaker on) when CALL_PHONE is
- * granted, once. Never calls emergency services by itself (a false positive there is serious).
- * SMS needs the GitHub build (Play forbids SEND_SMS for non-messaging apps); the Play build only alarms (no SMS, no call).
+ * [FOLLOW_UP_MS]. It then also rings the first contact (speaker on) when CALL_PHONE is granted, once. Never calls emergency services by itself (a false positive there is serious).
+ * On Google Play the SMS needs an exception that has to be asked for: until then ([callOnly]) that build only calls, and
+ * every text (alarm, dash, watch, settings) says so. Up to 3.1-2 they promised an SMS that never went out.
  */
 object CrashDetector : SensorEventListener {
     private const val PREFS = "crash_detector"
@@ -141,14 +141,20 @@ object CrashDetector : SensorEventListener {
         prefs(ctx).edit().putString("contacts", a.toString()).apply()
     }
 
-    val smsSupported: Boolean get() = BuildConfig.STORE == "github"
+    val smsSupported: Boolean get() = BuildConfig.CRASH_SMS
+
+    /** No SMS in this build: the call to the first contact is the only notice anybody gets. */
+    val callOnly: Boolean get() = !smsSupported
 
     fun canSms(ctx: Context) = smsSupported &&
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
 
-    /** GitHub build only: CALL_PHONE is declared in its manifest, so without it (Play) nobody calls. */
-    fun canCall(ctx: Context) = smsSupported &&
+    fun canCall(ctx: Context) = ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY) &&
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
+
+    /** Who would be called after the count, as the rider knows them; null when nobody can be. */
+    fun callee(ctx: Context): String? =
+        if (!canCall(ctx)) null else contacts(ctx).firstOrNull()?.let { it.name.ifBlank { it.number } }
 
     // ── Arming (called from RideExtras.onSession)
 
@@ -376,18 +382,22 @@ object CrashDetector : SensorEventListener {
         app = ctx.applicationContext
         main.post {
             if (alarmActive) cancelAlarm(ctx, "watch")
-            else WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, if (flow.phase == CrashFlow.Phase.SENT) watchState else "stop")
+            else sayToWatch(if (flow.phase == CrashFlow.Phase.SENT) watchState else "stop")
         }
     }
 
-    /** What the watch was last told after the count: "sending", "sent" or "failed". */
+    /** What the watch was last told after the count: "sending", "sent" or "failed"; without SMS, "calling" or "nocall". */
     private var watchState = "sending"
 
     private fun tellWatch(s: String) {
         watchState = s
+        sayToWatch(s)
+    }
+
+    private fun sayToWatch(s: String) {
         WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, s)
-        // An older watch app doesn't know "failed" and would go on buzzing; the new one keeps its text.
-        if (s == "failed") WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, "stop")
+        // An older watch app doesn't know these and would go on buzzing; the new one keeps its text.
+        if (s == "failed" || s == "calling" || s == "nocall") WearBridge.sendToWatches(app, WearBridge.PATH_CRASH, "stop")
     }
 
     /**
@@ -419,8 +429,24 @@ object CrashDetector : SensorEventListener {
         val test = alarmTest
         dismissNotification(app)
         if (test) {
-            CrashAlertActivity.showTest(sendAlerts(app, followUp = false, test = true) {})
-            tellWatch("sent")
+            if (callOnly) {
+                CrashAlertActivity.showStatus(callee(app)?.let { app.getString(R.string.crash_call_sim, it) } ?: app.getString(R.string.crash_call_none))
+                tellWatch("stop")
+            } else {
+                CrashAlertActivity.showTest(sendAlerts(app, followUp = false, test = true) {})
+                tellWatch("sent")
+            }
+            letSleep()
+            maybeDisarm()
+            return@Runnable
+        }
+        if (callOnly) {
+            val who = callee(app)
+            val calling = flow.takeCall(who != null, canCall(app)) && callFirstContact(app)
+            val text = if (calling) app.getString(R.string.crash_calling, who) else app.getString(R.string.crash_call_failed)
+            CrashAlertActivity.showStatus(text)
+            postSentNotification(app, text)
+            tellWatch(if (calling) "calling" else "nocall")
             letSleep()
             maybeDisarm()
             return@Runnable
@@ -508,21 +534,23 @@ object CrashDetector : SensorEventListener {
 
     /**
      * Rings the first contact once the SMS are out, speaker on, through the dialer (public API only).
-     * Needs CALL_PHONE (GitHub build); without it, or if the system refuses, nothing happens.
+     * Needs CALL_PHONE; false without it, or if the system refuses.
      */
-    private fun callFirstContact(ctx: Context) {
-        val c = contacts(ctx).firstOrNull() ?: return
-        if (!canCall(ctx)) return
+    private fun callFirstContact(ctx: Context): Boolean {
+        val c = contacts(ctx).firstOrNull() ?: return false
+        if (!canCall(ctx)) return false
         try {
-            val tm = ctx.getSystemService(Context.TELECOM_SERVICE) as? android.telecom.TelecomManager ?: return
+            val tm = ctx.getSystemService(Context.TELECOM_SERVICE) as? android.telecom.TelecomManager ?: return false
             val extras = android.os.Bundle().apply { putBoolean(android.telecom.TelecomManager.EXTRA_START_CALL_WITH_SPEAKERPHONE, true) }
             tm.placeCall(android.net.Uri.fromParts("tel", c.number, null), extras)
             LogBus.log("[CRASH] calling first contact (speaker on)")
+            return true
         } catch (e: SecurityException) {
             LogBus.log("[CRASH] call not allowed: $e")
         } catch (e: Exception) {
             LogBus.log("[CRASH] call failed: $e")
         }
+        return false
     }
 
     private fun playAlarm() {
@@ -581,7 +609,10 @@ object CrashDetector : SensorEventListener {
         val n = NotificationCompat.Builder(app, CHANNEL)
             .setSmallIcon(R.drawable.ic_power)
             .setContentTitle(app.getString(R.string.crash_alert_title))
-            .setContentText(app.getString(R.string.crash_alert_text, COUNTDOWN_S))
+            .setContentText(when {
+                smsSupported -> app.getString(R.string.crash_alert_text, COUNTDOWN_S)
+                else -> callee(app)?.let { app.getString(R.string.crash_call_text, it, COUNTDOWN_S) } ?: app.getString(R.string.crash_call_none)
+            })
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setOngoing(true)

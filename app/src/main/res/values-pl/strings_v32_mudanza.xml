@@ -15,7 +15,6 @@
     <string name="move_overlay">Wyświetlanie nad innymi aplikacjami</string>
     <string name="move_done_uninstall">Odinstaluj \"%1$s\", wersję spoza Google Play: gdy są obie naraz, połączenie z motocyklem może się nie udać.</string>
     <string name="move_uninstall">Odinstaluj drugą</string>
-    <string name="move_done_sms">Uwaga: w wersji z Google Play wykrywanie upadku włącza alarm, ale nie wysyła SMS-ów ani nie dzwoni do twoich kontaktów. Google na to nie pozwala.</string>
     <string name="move_done_rest">Jeśli używasz zegarka, zainstaluj na nim wersję z Google Play. Widżety na ekranie głównym trzeba dodać ponownie.</string>
     <string name="move_finish">Gotowe</string>
     <string name="move_out_title">Przenieść wszystko do RideScreen z Google Play?</string>

@@ -15,7 +15,6 @@
     <string name="move_overlay">Mostra sopra altre app</string>
     <string name="move_done_uninstall">Disinstalla \"%1$s\", la versione fuori da Google Play: con entrambe insieme, la connessione con la moto può non funzionare.</string>
     <string name="move_uninstall">Disinstalla l’altra</string>
-    <string name="move_done_sms">Attenzione: nella versione di Google Play, il rilevamento delle cadute fa suonare l’allarme, ma non invia SMS né chiama i tuoi contatti. Google non lo consente.</string>
     <string name="move_done_rest">Se usi l’orologio, installaci la versione di Google Play. I widget della schermata Home vanno aggiunti di nuovo.</string>
     <string name="move_finish">Fine</string>
     <string name="move_out_title">Passare tutto alla RideScreen di Google Play?</string>

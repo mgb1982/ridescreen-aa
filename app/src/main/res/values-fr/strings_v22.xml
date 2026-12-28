@@ -31,7 +31,6 @@
     <string name="crash_test_sms">Envoyer un SMS de test</string>
     <string name="crash_test_sms_confirm">Un vrai SMS signalé comme test sera envoyé à : %1$s</string>
     <string name="crash_disclaimer">Ce dispositif de sécurité n’est pas certifié : il peut ne pas détecter une chute ou déclencher une fausse alerte. Préviens tes contacts pour éviter de les inquiéter. Les SMS sont facturés selon ton forfait.</string>
-    <string name="crash_disclaimer_play">Dans cette version (Google Play), l’application ne peut pas envoyer de SMS : seule l’alarme sonore fonctionne. Ce dispositif de sécurité n’est pas certifié.</string>
     <string name="crash_warn_contacts">Ajouter au moins un contact</string>
     <string name="crash_warn_sms">Autoriser les SMS (toucher ici)</string>
     <string name="crash_warn_notif">Autoriser les notifications (toucher ici)</string>

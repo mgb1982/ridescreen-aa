@@ -15,7 +15,6 @@
     <string name="move_overlay">Показ поверх інших застосунків</string>
     <string name="move_done_uninstall">Видаліть «%1$s», версію не з Google Play: коли встановлено обидві, з’єднання з мотоциклом може збоїти.</string>
     <string name="move_uninstall">Видалити іншу</string>
-    <string name="move_done_sms">Увага: у версії з Google Play виявлення падіння вмикає сигнал тривоги, але не надсилає SMS і не телефонує вашим контактам. Google цього не дозволяє.</string>
     <string name="move_done_rest">Якщо користуєтеся годинником, встановіть на нього версію з Google Play. Віджети на головному екрані потрібно додати знову.</string>
     <string name="move_finish">Готово</string>
     <string name="move_out_title">Перенести все в RideScreen з Google Play?</string>

@@ -71,19 +71,26 @@ class CrashSettingsActivity : AppCompatActivity() {
                 !shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS)
             ) showRestrictedHelp()
         }
+        if (res.containsKey(Manifest.permission.CALL_PHONE) && !granted(Manifest.permission.CALL_PHONE)) {
+            getSharedPreferences("crash_detector", MODE_PRIVATE).edit().putBoolean("call_asked", true).apply()
+        }
         refresh()
+    }
+
+    private fun openAppSettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        } catch (_: Exception) {}
     }
 
     private fun showRestrictedHelp() {
         if (isFinishing || isDestroyed) return
+        // An app from Google Play has no "restricted settings": it was refused, and only Android's screen can undo it.
+        if (BuildConfig.STORE == "play") { openAppSettings(); return }
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.crash_restricted_title)
             .setMessage(R.string.crash_restricted_steps)
-            .setPositiveButton(R.string.crash_restricted_open) { _, _ ->
-                try {
-                    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-                } catch (_: Exception) {}
-            }
+            .setPositiveButton(R.string.crash_restricted_open) { _, _ -> openAppSettings() }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
@@ -100,7 +107,7 @@ class CrashSettingsActivity : AppCompatActivity() {
             setTextColor(color(R.color.text_primary))
             typeface = ResourcesCompat.getFont(context, R.font.archivo_black)
         })
-        root.addView(body(getString(R.string.crash_how)))
+        root.addView(body(getString(if (CrashDetector.callOnly) R.string.crash_call_how else R.string.crash_how)))
 
         toggle = MaterialSwitch(this).apply {
             setText(R.string.crash_enable)
@@ -116,7 +123,7 @@ class CrashSettingsActivity : AppCompatActivity() {
         status = body("")
         root.addView(status)
 
-        root.addView(header(getString(R.string.crash_name_title)))
+        root.addView(header(getString(if (CrashDetector.callOnly) R.string.crash_call_name else R.string.crash_name_title)))
         root.addView(EditText(this).apply {
             setText(CrashDetector.riderName(this@CrashSettingsActivity))
             hint = getString(R.string.crash_name_hint)
@@ -152,7 +159,7 @@ class CrashSettingsActivity : AppCompatActivity() {
         root.addView(header(getString(R.string.crash_test_title)))
         root.addView(button(getString(R.string.crash_simulate)) {
             MaterialAlertDialogBuilder(this)
-                .setMessage(R.string.crash_simulate_confirm)
+                .setMessage(if (CrashDetector.callOnly) R.string.crash_call_simulate else R.string.crash_simulate_confirm)
                 .setPositiveButton(R.string.crash_simulate) { _, _ -> CrashDetector.startAlarm(this, test = true) }
                 .setNeutralButton(getString(R.string.crash_simulate_delayed, SIM_DELAY_S)) { _, _ -> simulateDelayed() }
                 .setNegativeButton(android.R.string.cancel, null)
@@ -185,7 +192,7 @@ class CrashSettingsActivity : AppCompatActivity() {
                     .show()
             })
         }
-        root.addView(body(getString(if (CrashDetector.smsSupported) R.string.crash_disclaimer else R.string.crash_disclaimer_play)))
+        root.addView(body(getString(if (CrashDetector.smsSupported) R.string.crash_disclaimer else R.string.crash_call_disclaimer)))
 
         setContentView(scroll)
         ViewCompat.setOnApplyWindowInsetsListener(scroll) { v, insets ->
@@ -209,13 +216,28 @@ class CrashSettingsActivity : AppCompatActivity() {
         val want = ArrayList<String>()
         if (!granted(Manifest.permission.ACCESS_FINE_LOCATION)) want += listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
         if (CrashDetector.smsSupported && !granted(Manifest.permission.SEND_SMS)) want += Manifest.permission.SEND_SMS
-        if (CrashDetector.smsSupported && !granted(Manifest.permission.CALL_PHONE)) want += Manifest.permission.CALL_PHONE
+        if (!granted(Manifest.permission.CALL_PHONE)) want += Manifest.permission.CALL_PHONE
         if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) want += Manifest.permission.POST_NOTIFICATIONS
         // Already refused once (or blocked as a restricted setting): go straight to the explanation.
-        val smsAsked = getSharedPreferences("crash_detector", MODE_PRIVATE).getBoolean("sms_asked", false)
+        val prefs = getSharedPreferences("crash_detector", MODE_PRIVATE)
+        val smsAsked = prefs.getBoolean("sms_asked", false)
         if (Manifest.permission.SEND_SMS in want && smsAsked && Build.VERSION.SDK_INT >= 33 &&
             !shouldShowRequestPermissionRationale(Manifest.permission.SEND_SMS)
         ) { showRestrictedHelp(); return }
+        // The same with the calls: Android doesn't ask a third time, and the tap did nothing.
+        if (want == listOf(Manifest.permission.CALL_PHONE) && prefs.getBoolean("call_asked", false) &&
+            !shouldShowRequestPermissionRationale(Manifest.permission.CALL_PHONE)
+        ) { openAppSettings(); return }
+        // On Google Play the SMS permission is only for this, and that is said before Android asks.
+        if (Manifest.permission.SEND_SMS in want && BuildConfig.STORE == "play") {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.crash_sms_why_title)
+                .setMessage(R.string.crash_sms_why)
+                .setPositiveButton(R.string.bgloc_allow) { _, _ -> askPerms.launch(want.toTypedArray()) }
+                .setNegativeButton(R.string.bgloc_later, null)
+                .show()
+            return
+        }
         if (want.isNotEmpty()) askPerms.launch(want.toTypedArray())
         else if (!CrashDetector.locationReady(this)) try { startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) } catch (_: Exception) {}
         else if (!fullScreenOk()) openFullScreenSettings()
@@ -268,7 +290,7 @@ class CrashSettingsActivity : AppCompatActivity() {
             if (!CrashDetector.locationReady(this)) problems += getString(R.string.crash_warn_location)
             if (list.isEmpty()) problems += getString(R.string.crash_warn_contacts)
             if (CrashDetector.smsSupported && !granted(Manifest.permission.SEND_SMS)) problems += getString(R.string.crash_warn_sms)
-            if (CrashDetector.smsSupported && !granted(Manifest.permission.CALL_PHONE)) problems += getString(R.string.crash_warn_call)
+            if (!granted(Manifest.permission.CALL_PHONE)) problems += getString(R.string.crash_warn_call)
             if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) problems += getString(R.string.crash_warn_notif)
             if (!fullScreenOk()) problems += getString(R.string.crash_warn_fullscreen)
         }
