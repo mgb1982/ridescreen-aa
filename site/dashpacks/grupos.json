@@ -328,6 +328,45 @@
         "escuela-magia",
         "casita-gatuna"
       ]
+    },
+    {
+      "id": "vertical",
+      "name": {
+        "es": "Pantallas verticales",
+        "ca": "Pantalles verticals",
+        "en": "Vertical screens",
+        "it": "Schermi verticali",
+        "el": "Κάθετες οθόνες",
+        "ru": "Вертикальные экраны",
+        "de": "Hochkant-Displays",
+        "fr": "Écrans verticaux",
+        "pt": "Ecrãs verticais",
+        "th": "หน้าจอแนวตั้ง",
+        "bg": "Вертикални екрани",
+        "cs": "Svislé displeje",
+        "hu": "Függőleges kijelzők",
+        "ko": "세로 화면",
+        "nl": "Verticale schermen",
+        "pl": "Ekrany pionowe",
+        "ro": "Ecrane verticale",
+        "tr": "Dikey ekranlar",
+        "uk": "Вертикальні екрани",
+        "zh": "竖屏"
+      },
+      "packs": [
+        "surtidor-vertical",
+        "pinball-vertical",
+        "cosmonauta-vertical",
+        "calavera-vertical",
+        "astrolabio-vertical",
+        "faro-vertical",
+        "estanque-vertical",
+        "sakura-vertical",
+        "cara-a-vertical",
+        "tokio-vertical",
+        "barcelona-vertical",
+        "noria-vertical"
+      ]
     }
   ],
   "versions": {

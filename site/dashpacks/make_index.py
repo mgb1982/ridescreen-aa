@@ -373,6 +373,42 @@ SEED = {
     "surtidor": {
         "es": "Un surtidor antiguo de carretera: la velocidad y los kilómetros del viaje van en sus rodillos, y las revoluciones encienden las bombillas. En la zona roja se ilumina FULL THROTTLE y el cactus se pone las gafas de sol. De día y de noche, con el neón encendido.",
         "platforms": ["android", "ios"]},
+    "surtidor-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El surtidor antiguo de carretera, entero: la velocidad y los kilómetros del viaje van en sus rodillos y las revoluciones encienden las bombillas. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "pinball-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. La máquina de pinball, ahora de pie: la velocidad y la hora salen en el marcador de puntos y las revoluciones encienden las letras de RIDE THE REDLINE. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "cosmonauta-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El casco del cosmonauta con la velocidad en la visera y los datos en el pecho: las revoluciones encienden el aro de luces. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "calavera-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. La calavera de azúcar del Día de Muertos: las revoluciones hacen florecer la corona de cempasúchil; la temperatura y el voltaje van en los ojos. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "astrolabio-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El reloj astronómico: el sol da una vuelta al día sobre un cielo que cambia con la hora y las revoluciones encienden el zodiaco. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "faro-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El faro en su roca: el haz de luz es la aguja del cuentarrevoluciones y la zona roja trae la tormenta. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "estanque-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El estanque visto desde arriba: la carpa roja nada alrededor de la velocidad con las revoluciones, la dorada es la brújula y los datos flotan en hojas de nenúfar. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "sakura-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El cerezo viejo delante de la luna: las revoluciones lo florecen rama a rama y en la zona roja se levanta una tormenta de pétalos. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "cara-a-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El tocadiscos y su amplificador: el disco gira y el brazo avanza con la velocidad, y las revoluciones llenan el vúmetro. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "tokio-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Una avenida de Tokio con la torre y el monte Fuji al fondo: 28 letreros se encienden uno a uno con las revoluciones y el tráfico crece con la velocidad. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "barcelona-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El Eixample en perspectiva, con Collserola al fondo: la luz sube por la Sagrada Família con las revoluciones y en la zona roja brilla la cruz. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "noria-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. La feria: la noria gira con la velocidad y sus bombillas se encienden con las revoluciones. De día y de noche.",
+        "platforms": ["android", "ios"]},
 }
 NEWEST = 12                   # designs in the "just arrived" row
 
@@ -486,7 +522,8 @@ def build():
     for x in themes["groups"]:
         for i in x["packs"]:
             found[i]["group"] = x["id"]
-            found[i]["added"] = old.get(i, {}).get("added") or datetime.date.today().isoformat()
+            if x["id"] != "vertical":             # few dashes are vertical: without a day, neither this page nor the apps put them among the new ones
+                found[i]["added"] = old.get(i, {}).get("added") or datetime.date.today().isoformat()
             if i in themes["versions"]:
                 found[i]["versionOf"] = themes["versions"][i]
     packs = [found[i] for i in ids]
@@ -633,8 +670,8 @@ def page(lang, t, doc):
     style = ' style="--kd:%g;--km:%g"' % (kd, km) if (kd, km) != (1, 1) else ""
     js = {k: t[k] for k in ("count_one", "count_many", "none", "none_map", "hint", "versions_label", "t_share", "t_android", "t_ios", "t_pc")}
     order = list(SEED)                                       # the same day: the last one published goes first
-    fresh = sorted(main, key=lambda p: (p["added"], order.index(p["id"]) if p["id"] in SEED else -1), reverse=True)[:NEWEST]
-    mark = lambda p: p["added"] if p["added"] >= fresh[-1]["added"] else ""
+    fresh = sorted((p for p in main if "added" in p), key=lambda p: (p["added"], order.index(p["id"]) if p["id"] in SEED else -1), reverse=True)[:NEWEST]
+    mark = lambda p: p["added"] if p.get("added", "") >= fresh[-1]["added"] else ""
     rows = [shelf("new", t["r_new"], [card(p, lang, t, base, kids[p["id"]], "new") for p in fresh]),
             shelf("top", t["r_top"], [card(by_id[i], lang, t, base, kids[i], "top", k + 1) for k, i in enumerate(doc["popular"])])]
     with open(os.path.join(HERE, "grupos.json"), encoding="utf-8") as f:

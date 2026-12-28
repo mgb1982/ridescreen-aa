@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "groups": [
     {
       "id": "gauges",
@@ -200,6 +200,31 @@
         "tr": "Kutlama ve fantezi",
         "uk": "Свята й фантазія",
         "zh": "节日与奇幻"
+      }
+    },
+    {
+      "id": "vertical",
+      "name": {
+        "es": "Pantallas verticales",
+        "ca": "Pantalles verticals",
+        "en": "Vertical screens",
+        "it": "Schermi verticali",
+        "el": "Κάθετες οθόνες",
+        "ru": "Вертикальные экраны",
+        "de": "Hochkant-Displays",
+        "fr": "Écrans verticaux",
+        "pt": "Ecrãs verticais",
+        "th": "หน้าจอแนวตั้ง",
+        "bg": "Вертикални екрани",
+        "cs": "Svislé displeje",
+        "hu": "Függőleges kijelzők",
+        "ko": "세로 화면",
+        "nl": "Verticale schermen",
+        "pl": "Ekrany pionowe",
+        "ro": "Ecrane verticale",
+        "tr": "Dikey ekranlar",
+        "uk": "Вертикальні екрани",
+        "zh": "竖屏"
       }
     }
   ],
@@ -3618,6 +3643,306 @@
       },
       "group": "festive",
       "added": "2026-12-07"
+    },
+    {
+      "id": "surtidor-vertical",
+      "version": 1,
+      "name": {
+        "es": "Surtidor vertical",
+        "en": "Vertical Gas Pump",
+        "ca": "Sortidor vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El surtidor antiguo de carretera, entero: la velocidad y los kilómetros del viaje van en sus rodillos y las revoluciones encienden las bombillas. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The old roadside gas pump, all of it: the speed and the trip distance are on its rollers and the revs light the bulbs. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. L'antic sortidor de carretera, sencer: la velocitat i els quilòmetres del viatge van als seus corrons i les revolucions encenen les bombetes. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "surtidor-vertical.rsdash",
+      "size": 839391,
+      "sha256": "c9079e9c9a513e052e7be1bd7e3718a77ac3f3a70cc6339d418eb93186f14472",
+      "preview": "surtidor-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "pinball-vertical",
+      "version": 1,
+      "name": {
+        "es": "Pinball vertical",
+        "en": "Vertical Pinball",
+        "ca": "Pinball vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. La máquina de pinball, ahora de pie: la velocidad y la hora salen en el marcador de puntos y las revoluciones encienden las letras de RIDE THE REDLINE. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. Needs RideScreen AA 3.1 or, on iPhone, version 1.5. The pinball machine, now standing up: the speed and the time show on the dot-matrix display and the revs light up the letters of RIDE THE REDLINE. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. Necessita RideScreen AA 3.1 o, a l'iPhone, la 1.5. La màquina de pinball, ara dreta: la velocitat i l'hora surten al marcador de punts i les revolucions encenen les lletres de RIDE THE REDLINE. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "pinball-vertical.rsdash",
+      "size": 3526669,
+      "sha256": "1d57780d4b62a04b06fe87b656b17b03909facdfc939fd3da64770ca46d7c015",
+      "preview": "pinball-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "cosmonauta-vertical",
+      "version": 1,
+      "name": {
+        "es": "Cosmonauta vertical",
+        "en": "Vertical Cosmonaut",
+        "ca": "Cosmonauta vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El casco del cosmonauta con la velocidad en la visera y los datos en el pecho: las revoluciones encienden el aro de luces. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The cosmonaut's helmet with the speed on the visor and the readings on the chest: the revs light the ring of lamps. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. El casc del cosmonauta amb la velocitat a la visera i les dades al pit: les revolucions encenen l'anell de llums. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "cosmonauta-vertical.rsdash",
+      "size": 1430947,
+      "sha256": "5388b8984dcc64bd1b3ea471f6c538c2bebdc04a98f095daad5aa175d525b6b6",
+      "preview": "cosmonauta-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "calavera-vertical",
+      "version": 1,
+      "name": {
+        "es": "Calavera vertical",
+        "en": "Vertical Sugar Skull",
+        "ca": "Calavera vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. La calavera de azúcar del Día de Muertos: las revoluciones hacen florecer la corona de cempasúchil; la temperatura y el voltaje van en los ojos. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The Day of the Dead sugar skull: the revs bloom its crown of marigolds; coolant and volts sit in the eyes. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. La calavera de sucre del Dia dels Morts: les revolucions fan florir la corona de clavells de moro; la temperatura i el voltatge van als ulls. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "calavera-vertical.rsdash",
+      "size": 2378997,
+      "sha256": "cdf4e2692bdd18418a73b9f309079ae82022edfea5dcad78159a4dceefefa31e",
+      "preview": "calavera-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "astrolabio-vertical",
+      "version": 1,
+      "name": {
+        "es": "Reloj astronómico vertical",
+        "en": "Vertical Astronomical Clock",
+        "ca": "Rellotge astronòmic vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. El reloj astronómico: el sol da una vuelta al día sobre un cielo que cambia con la hora y las revoluciones encienden el zodiaco. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. Needs RideScreen AA 3.1 or, on iPhone, version 1.5. The astronomical clock: the sun goes round once a day over a sky that changes with the hour and the revs light the zodiac. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. Necessita RideScreen AA 3.1 o, a l'iPhone, la 1.5. El rellotge astronòmic: el sol fa una volta al dia sobre un cel que canvia amb l'hora i les revolucions encenen el zodíac. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "astrolabio-vertical.rsdash",
+      "size": 2814950,
+      "sha256": "381c596bee8abf3f62f7198687ebc8c8bacefdd1d3b0cb14db55701cdc658220",
+      "preview": "astrolabio-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "faro-vertical",
+      "version": 1,
+      "name": {
+        "es": "Faro vertical",
+        "en": "Vertical Lighthouse",
+        "ca": "Far vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El faro en su roca: el haz de luz es la aguja del cuentarrevoluciones y la zona roja trae la tormenta. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The lighthouse on its rock: the beam is the rev needle and the redline brings the storm. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. El far a la seva roca: el feix de llum és l'agulla del comptarevolucions i la zona vermella porta la tempesta. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "faro-vertical.rsdash",
+      "size": 4210459,
+      "sha256": "15a935f6d0a02eedb69af88ebbd891dbbde4290d7cd1b5d387dd85abe9efe1f0",
+      "preview": "faro-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "estanque-vertical",
+      "version": 1,
+      "name": {
+        "es": "Estanque vertical",
+        "en": "Vertical Koi Pond",
+        "ca": "Estany vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El estanque visto desde arriba: la carpa roja nada alrededor de la velocidad con las revoluciones, la dorada es la brújula y los datos flotan en hojas de nenúfar. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The pond seen from above: the red koi swims round the speed with the revs, the golden one is the compass and the readings float on lily pads. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. L'estany vist des de dalt: la carpa vermella neda al voltant de la velocitat amb les revolucions, la daurada és la brúixola i les dades suren en fulles de nenúfar. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "estanque-vertical.rsdash",
+      "size": 1487855,
+      "sha256": "92703caa40dd85b7dab0947194fff984087d67d945c70373f6028bd8aeccde7b",
+      "preview": "estanque-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "sakura-vertical",
+      "version": 1,
+      "name": {
+        "es": "Sakura vertical",
+        "en": "Vertical Sakura",
+        "ca": "Sakura vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El cerezo viejo delante de la luna: las revoluciones lo florecen rama a rama y en la zona roja se levanta una tormenta de pétalos. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The old cherry tree in front of the moon: the revs open its blossom branch by branch and the redline raises a storm of petals. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. El cirerer vell davant de la lluna: les revolucions el fan florir branca a branca i a la zona vermella s'aixeca una tempesta de pètals. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "sakura-vertical.rsdash",
+      "size": 3718946,
+      "sha256": "9fac4a77ba2efea41f07b255cac2ad261936714e293f07de60439f4a39d2296d",
+      "preview": "sakura-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "cara-a-vertical",
+      "version": 1,
+      "name": {
+        "es": "Cara A vertical",
+        "en": "Vertical Side A",
+        "ca": "Cara A vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El tocadiscos y su amplificador: el disco gira y el brazo avanza con la velocidad, y las revoluciones llenan el vúmetro. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The turntable and its amplifier: the record turns and the arm moves along with the speed, and the revs fill the level meter. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. El tocadiscs i el seu amplificador: el disc gira i el braç avança amb la velocitat, i les revolucions omplen el vúmetre. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "cara-a-vertical.rsdash",
+      "size": 2167482,
+      "sha256": "07ff132c3bb1ea04a0e52d1845c3ac2cbddb250c7c4ca65127b921fb7283af0b",
+      "preview": "cara-a-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "tokio-vertical",
+      "version": 1,
+      "name": {
+        "es": "Tokio vertical",
+        "en": "Vertical Tokyo",
+        "ca": "Tòquio vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Una avenida de Tokio con la torre y el monte Fuji al fondo: 28 letreros se encienden uno a uno con las revoluciones y el tráfico crece con la velocidad. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. A Tokyo avenue with the tower and Mount Fuji behind: 28 signs light up one by one with the revs and the traffic grows with the speed. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. Una avinguda de Tòquio amb la torre i el mont Fuji al fons: 28 rètols s'encenen un a un amb les revolucions i el trànsit creix amb la velocitat. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "tokio-vertical.rsdash",
+      "size": 1551376,
+      "sha256": "96175ec41a310a5480e8c7e85d704a83c4eade03747b4193822dd6595ee16f14",
+      "preview": "tokio-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "barcelona-vertical",
+      "version": 1,
+      "name": {
+        "es": "Barcelona vertical",
+        "en": "Vertical Barcelona",
+        "ca": "Barcelona vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El Eixample en perspectiva, con Collserola al fondo: la luz sube por la Sagrada Família con las revoluciones y en la zona roja brilla la cruz. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The Eixample in perspective, with the Collserola hills behind: the light climbs the Sagrada Família with the revs and at the redline the cross shines. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. L'Eixample en perspectiva, amb Collserola al fons: la llum puja per la Sagrada Família amb les revolucions i a la zona vermella brilla la creu. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "barcelona-vertical.rsdash",
+      "size": 2274380,
+      "sha256": "9d32f5a123ce8a5facc6015a7ccb1486f72fd94ad9acb7066cbfbb348a3b647c",
+      "preview": "barcelona-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "noria-vertical",
+      "version": 1,
+      "name": {
+        "es": "Noria vertical",
+        "en": "Vertical Big Wheel",
+        "ca": "Nòria vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. La feria: la noria gira con la velocidad y sus bombillas se encienden con las revoluciones. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The funfair: the big wheel turns with the speed and its bulbs light up with the revs. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. La fira: la nòria gira amb la velocitat i les seves bombetes s'encenen amb les revolucions. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "noria-vertical.rsdash",
+      "size": 1209940,
+      "sha256": "a19f53f94bcd0d5f43874ec19810fce250e402144b37245811fec351b8032260",
+      "preview": "noria-vertical-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
     }
   ]
 }

@@ -83,5 +83,17 @@
  "astrolabio": ["#EFE6D2", "#1E2A5A", "#10246E", "#F2D27A"],
  "vidriera": ["#D9CCB2", "#2A2116", "#1A1822", "#F2B01E"],
  "ultima-llamada": ["#FFD21F", "#17181C", "#1B1E22", "#FFD21F"],
- "surtidor": ["#FFF0CC", "#A3141C", "#1E1240", "#8FEAFF"]
+ "surtidor": ["#FFF0CC", "#A3141C", "#1E1240", "#8FEAFF"],
+ "surtidor-vertical": ["#FFF0CC", "#A3141C", "#1E1240", "#8FEAFF"],
+ "pinball-vertical": ["#FFB35C", "#3A1238", "#2A0F5C", "#5FE8FF"],
+ "cosmonauta-vertical": ["#F0A35A", "#2A1606", "#0E1424", "#FFC05A"],
+ "calavera-vertical": ["#FFA66E", "#4A0F3A", "#2C0936", "#FFB54A"],
+ "astrolabio-vertical": ["#EFE6D2", "#1E2A5A", "#10246E", "#F2D27A"],
+ "faro-vertical": ["#9CCFE3", "#0A2530", "#0A1730", "#FFE08A"],
+ "estanque-vertical": ["#7CC7B4", "#0A2620", "#08262A", "#FF8A5C"],
+ "sakura-vertical": ["#FFD3DC", "#4A1C36", "#1C1238", "#FF9FC0"],
+ "cara-a-vertical": ["#DAD9D3", "#22281C", "#2A170C", "#FFC46A"],
+ "tokio-vertical": ["#A6DCF4", "#12284C", "#1E1458", "#FF9AC8"],
+ "barcelona-vertical": ["#8EC3EC", "#0F2342", "#35204F", "#FFC27A"],
+ "noria-vertical": ["#8FD0EE", "#0B2433", "#1A1238", "#FFC84A"]
 }
