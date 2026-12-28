@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Během jízdy telefon hlídá silný náraz, po kterém motocykl i telefon zůstanou v klidu. Pak 60 s zní poplach na telefonu, na desce i na hodinkách. Pokud nikdo neklepne na „JSEM V POHODĚ“, aplikace zavolá prvnímu kontaktu v seznamu se zapnutým hlasitým odposlechem. Tísňovou linku nikdy nevolá sama.</string>
+    <string name="crash_call_disclaimer">Tato verze (Google Play) neposílá SMS: pouze volá prvnímu kontaktu. Nejde o certifikované bezpečnostní zařízení: může nehodu minout nebo vyvolat falešný poplach. Řekněte o tom svému kontaktu, ať ho hovor nevyděsí.</string>
+    <string name="crash_call_info">Pokud neodpovíte, aplikace zavolá na %1$s se zapnutým hlasitým odposlechem.</string>
+    <string name="crash_call_none">Zazní jen poplach: chybí kontakt nebo oprávnění k volání.</string>
+    <string name="crash_call_text">Volání na %1$s za %2$d s</string>
+    <string name="crash_call_dash">Pád? Volání vašemu kontaktu za %1$d s</string>
+    <string name="crash_call_now">Zavolat hned</string>
+    <string name="crash_calling">Aplikace zavolala na %1$s. Pokud nikdo neodpovídá, požádejte o pomoc.</string>
+    <string name="crash_call_failed">Nepodařilo se nikomu zavolat. Pokud potřebujete pomoc, požádejte o ni.</string>
+    <string name="crash_call_sim">Simulace: proběhl by hovor na %1$s. Nikomu se nevolalo.</string>
+    <string name="move_done_call">Pozor: ve verzi z Google Play detekce nehody neposílá SMS. Spustí poplach a zavolá vašemu prvnímu kontaktu.</string>
+    <string name="crash_call_name">Vaše jméno</string>
+    <string name="crash_sms_why_title">Oprávnění k upozornění přes SMS</string>
+    <string name="crash_sms_why">Pokud spadnete a neodpovíte, aplikace pošle SMS s vaší polohou kontaktům, které zde vyberete, a další o 5 minut později. Toto oprávnění používá jen k tomu a vaše zprávy nečte.</string>
+    <string name="crash_call_simulate">Zazní poplach a začne odpočet, i na desce a na hodinkách. Nikomu se volat nebude.</string>
+</resources>

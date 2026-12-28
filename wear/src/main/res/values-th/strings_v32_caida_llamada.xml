@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">โทรศัพท์โทรหาผู้ติดต่อของคุณแล้ว หากไม่มีผู้รับสาย ให้ขอความช่วยเหลือ</string>
+    <string name="crash_no_call">โทรศัพท์โทรออกไม่ได้ ขอความช่วยเหลือหากต้องการ</string>
+</resources>

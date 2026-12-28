@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">手机已拨打你联系人的电话。如果无人接听，请求助。</string>
+    <string name="crash_no_call">手机未能拨打电话。如有需要，请求助。</string>
+</resources>

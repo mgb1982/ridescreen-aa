@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Mentre vas amb moto, el mòbil vigila si hi ha un cop fort i després la moto i el mòbil es queden quiets. Llavors sona una alarma de 60 s al mòbil, al quadre i al rellotge. Si ningú prem «Estic bé», l’app truca al primer contacte de la llista amb l’altaveu activat. Mai no truca a emergències pel seu compte.</string>
+    <string name="crash_call_disclaimer">Aquesta versió (Google Play) no envia SMS: només truca al primer contacte. No és un dispositiu de seguretat certificat: pot no detectar una caiguda o donar una falsa alarma. Avisa el teu contacte perquè la trucada no l’espanti.</string>
+    <string name="crash_call_info">Si no respons, l’app trucarà a %1$s amb l’altaveu activat.</string>
+    <string name="crash_call_none">Només sona l’alarma: falta un contacte o el permís per trucar.</string>
+    <string name="crash_call_text">Trucarem a %1$s d’aquí a %2$d s</string>
+    <string name="crash_call_dash">Caiguda? Truquem al contacte d’aquí a %1$d s</string>
+    <string name="crash_call_now">Truca ara</string>
+    <string name="crash_calling">L’app ha trucat a %1$s. Si no contesta, demana ajuda.</string>
+    <string name="crash_call_failed">No s’ha pogut trucar a ningú. Demana ajuda si la necessites.</string>
+    <string name="crash_call_sim">Simulació: s’hauria trucat a %1$s. No s’ha trucat a ningú.</string>
+    <string name="move_done_call">Atenció: a la versió de Google Play, la detecció de caigudes no envia SMS. Fa sonar l’alarma i truca al teu primer contacte.</string>
+    <string name="crash_call_name">El teu nom</string>
+    <string name="crash_sms_why_title">Permís per avisar per SMS</string>
+    <string name="crash_sms_why">Si caus i no respons, l’app envia un SMS amb la teva ubicació als contactes que triïs aquí, i un altre al cap de 5 minuts. Només fa servir aquest permís per a això, i no llegeix els teus missatges.</string>
+    <string name="crash_call_simulate">Sonarà l’alarma i començarà el compte enrere, també al quadre i al rellotge. No es trucarà a ningú.</string>
+</resources>

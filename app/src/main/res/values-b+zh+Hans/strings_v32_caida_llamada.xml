@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">骑行时，手机会监测是否出现剧烈撞击，以及随后摩托车和手机是否静止不动。一旦发生，手机、仪表和手表会响起 60 s 的警报。如果没人点按“我没事”，应用会开着扬声器拨打列表中第一位联系人的电话。它绝不会自行拨打急救电话。</string>
+    <string name="crash_call_disclaimer">此版本（Google Play）不发送短信：只会拨打第一位联系人的电话。这不是经过认证的安全设备：它可能漏检摔车，也可能误报。请提前告诉你的联系人，以免来电吓到他们。</string>
+    <string name="crash_call_info">如果你没有回应，应用将开着扬声器拨打 %1$s 的电话。</string>
+    <string name="crash_call_none">只会响起警报：没有联系人，或没有拨打电话的权限。</string>
+    <string name="crash_call_text">%2$d s 后拨打 %1$s 的电话</string>
+    <string name="crash_call_dash">摔车了？%1$d s 后拨打联系人电话</string>
+    <string name="crash_call_now">立即拨打</string>
+    <string name="crash_calling">应用已拨打 %1$s 的电话。如果无人接听，请求助。</string>
+    <string name="crash_call_failed">未能拨通任何人的电话。如有需要，请求助。</string>
+    <string name="crash_call_sim">模拟：本应拨打 %1$s 的电话。实际没有拨打任何电话。</string>
+    <string name="move_done_call">注意：在 Google Play 版本中，摔车检测不发送短信。它会响起警报并拨打第一位联系人的电话。</string>
+    <string name="crash_call_name">你的名字</string>
+    <string name="crash_sms_why_title">用短信通知的权限</string>
+    <string name="crash_sms_why">如果你摔车且没有回应，应用会把你的位置用短信发给你在此选择的联系人，5 分钟后再发一次。此权限仅用于此目的，应用不会读取你的短信。</string>
+    <string name="crash_call_simulate">警报会响起并开始倒计时，仪表和手表上也一样。不会拨打任何人的电话。</string>
+</resources>

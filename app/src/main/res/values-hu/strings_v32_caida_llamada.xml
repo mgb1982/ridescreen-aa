@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Motorozás közben a telefon figyeli, hogy történik-e erős ütközés, amely után a motor és a telefon mozdulatlan marad. Ekkor 60 másodperces riasztás szól a telefonon, a műszerfalon és az órán. Ha senki nem koppint a „Jól vagyok” gombra, az app kihangosítva felhívja a lista első kapcsolattartóját. Segélyhívót magától soha nem hív.</string>
+    <string name="crash_call_disclaimer">Ez a verzió (Google Play) nem küld SMS-t: csak az első kapcsolattartót hívja fel. Ez nem minősített biztonsági eszköz: lehet, hogy nem észlel egy esést, vagy téves riasztást ad. Szólj a kapcsolattartódnak, hogy ne ijedjen meg a hívástól.</string>
+    <string name="crash_call_info">Ha nem válaszolsz, az app kihangosítva felhívja őt: %1$s.</string>
+    <string name="crash_call_none">Csak a riasztás szól: hiányzik egy kapcsolattartó vagy a hívási engedély.</string>
+    <string name="crash_call_text">Hívás: %1$s, %2$d másodperc múlva</string>
+    <string name="crash_call_dash">Elesés? Kapcsolattartód hívása %1$d mp múlva</string>
+    <string name="crash_call_now">Hívás most</string>
+    <string name="crash_calling">Az app felhívta őt: %1$s. Ha nem veszi fel, kérj segítséget.</string>
+    <string name="crash_call_failed">Senkit sem sikerült felhívni. Kérj segítséget, ha szükséged van rá.</string>
+    <string name="crash_call_sim">Szimuláció: az app őt hívta volna fel: %1$s. Senkit sem hívott fel.</string>
+    <string name="move_done_call">Figyelem: a Google Play-verzióban a balesetészlelés nem küld SMS-t. Megszólaltatja a riasztást, és felhívja az első kapcsolattartódat.</string>
+    <string name="crash_call_name">A neved</string>
+    <string name="crash_sms_why_title">Engedély az SMS-ben való értesítéshez</string>
+    <string name="crash_sms_why">Ha elesel és nem válaszolsz, az app SMS-ben elküldi a helyzetedet az itt kiválasztott kapcsolattartóknak, majd 5 perc múlva újra. Ezt az engedélyt csak erre használja, és nem olvassa az üzeneteidet.</string>
+    <string name="crash_call_simulate">A riasztás megszólal és a visszaszámlálás elindul, a műszerfalon és az órán is. Senkit sem hív fel.</string>
+</resources>

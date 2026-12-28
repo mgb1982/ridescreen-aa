@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">A telefon hívta a kapcsolattartódat. Ha nem veszi fel, kérj segítséget.</string>
+    <string name="crash_no_call">A telefon nem tudott hívni. Kérj segítséget, ha szükséged van rá.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">Telefon zavolal tvému kontaktu. Pokud neodpovídá, požádej o pomoc.</string>
+    <string name="crash_no_call">Telefon nemohl zavolat. Pokud potřebuješ pomoc, požádej o ni.</string>
+</resources>

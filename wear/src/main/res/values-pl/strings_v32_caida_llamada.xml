@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">Telefon zadzwonił do Twojego kontaktu. Jeśli nie odbiera, wezwij pomoc.</string>
+    <string name="crash_no_call">Telefon nie mógł zadzwonić. Wezwij pomoc, jeśli jej potrzebujesz.</string>
+</resources>
