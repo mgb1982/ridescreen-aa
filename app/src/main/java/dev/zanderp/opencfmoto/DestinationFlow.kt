@@ -18,6 +18,9 @@ import androidx.core.content.ContextCompat
  *  3) nothing projected: open the Map hub with the search.
  */
 object DestinationFlow {
+    /** Our own map is on the bike and listening: destinations go to it, not to Google Maps or Waze. */
+    val ownMapOnBike: Boolean get() = GpxSession.active && DashRemote.isAvailable
+
     /** [onAccepted] runs when the text was taken (so the caller can clear its field). */
     fun go(activity: Activity, dest: String, onAccepted: () -> Unit = {}) {
         val text = dest.trim()
@@ -34,8 +37,7 @@ object DestinationFlow {
             return
         }
         val aaLive = AaVideoBridge.pipeline != null
-        val ourMapOnBike = GpxSession.active && DashRemote.isAvailable
-        if (ourMapOnBike) {
+        if (ownMapOnBike) {
             onAccepted()
             DashDestination.pick(activity, text) { GpxActivity.startSearch(activity, text) }
             return
@@ -61,7 +63,7 @@ object DestinationFlow {
      */
     fun goPlace(activity: Activity, place: MapPlace) {
         val aaLive = AaVideoBridge.pipeline != null
-        if (GpxSession.active && DashRemote.isAvailable) {
+        if (ownMapOnBike) {
             LogBus.log("[search] phone → dash: a picked place")
             if (!GpxNavSync.request(place)) GpxActivity.startPlace(activity, place)
             return

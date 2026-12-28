@@ -264,8 +264,19 @@ class FuelActivity : AppCompatActivity() {
         return card
     }
 
-    /** Ask Waze or Google Maps every time (when both are installed), then start turn-by-turn. */
+    /**
+     * With our own map on the bike the station goes straight to it, as any place picked on the phone does. Otherwise
+     * ask Waze or Google Maps every time (when both are installed), then start turn-by-turn.
+     */
     private fun navigate(s: FuelStations.Station) {
+        if (DestinationFlow.ownMapOnBike) {
+            val name = s.brand.ifBlank { s.address }.ifBlank { s.town }
+            LogBus.log("[FUEL] station → own map")
+            DestinationFlow.goPlace(this, MapPlace(name, s.lat, s.lon, subtitle = s.address))
+            Toast.makeText(this, "→ $name", Toast.LENGTH_SHORT).show()
+            finish()   // back to where the ride is shown: left here, it looked as if nothing had happened
+            return
+        }
         val go = {
             if (!NavLauncher.navigateLatLon(this, s.lat, s.lon, s.brand) { LogBus.log(it) }) {
                 Toast.makeText(this, R.string.open_failed, Toast.LENGTH_SHORT).show()
