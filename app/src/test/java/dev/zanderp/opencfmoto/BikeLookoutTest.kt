@@ -23,4 +23,11 @@ class BikeLookoutTest {
     @Test fun thePhoneHasNotLooked() {
         assertEquals(Near.UNKNOWN, BikeLookout.judge(all = emptyList(), bike = emptyList()))
     }
+
+    @Test fun aNewInstallationAsksForThePermissionBeforeLookingForTheBike() {
+        org.junit.Assert.assertTrue(BikeLookout.askFirst(BikeLookout.Near.CANNOT_LOOK, allowed = false, answered = false))
+        org.junit.Assert.assertFalse("they said no: as before", BikeLookout.askFirst(BikeLookout.Near.CANNOT_LOOK, false, true))
+        org.junit.Assert.assertFalse("allowed, but location is off", BikeLookout.askFirst(BikeLookout.Near.CANNOT_LOOK, true, false))
+        org.junit.Assert.assertFalse(BikeLookout.askFirst(BikeLookout.Near.SEEN, false, false))
+    }
 }

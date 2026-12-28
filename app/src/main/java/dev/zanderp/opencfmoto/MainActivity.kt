@@ -587,6 +587,13 @@ class MainActivity : AppCompatActivity() {
                 else "→ background location not allowed — open the app once per ride to record the trip")
             return
         }
+        if (requestCode == REQ_LOCATION && locationAskedForAuto && !locationAnswered) {
+            // Empty: Android dropped the question (another one was up). It is asked again at the next [onResume].
+            if (grantResults.isEmpty()) { locationAskedForAuto = false; return }
+            locationAnswered = true
+            maybeAutoConnect()
+            return
+        }
         if (requestCode == REQ_MIC_FOR_AA) {
             val ok = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
             log(if (ok) "→ microphone allowed — voice commands will work" else "→ microphone denied — voice commands won't work")
@@ -1271,6 +1278,15 @@ class MainActivity : AppCompatActivity() {
         if (near == BikeLookout.Near.NOT_SEEN || near == BikeLookout.Near.UNKNOWN) {
             logAutoConnectSkipOnce("'${BikeMemory.lastBikeName(this)}' not in sight — it will connect when its Wi-Fi appears, with the app open")
             lookFor(saved)
+            return
+        }
+        // A new installation has no location permission yet, so it can't tell whether the bike is near: it looked for it
+        // anyway, with Android's search window over the screen of somebody who was on the sofa (28 Dec 2026). The
+        // permission first; [onRequestPermissionsResult] comes back here with the answer.
+        if (BikeLookout.askFirst(near, locationAllowed(), locationAnswered)) {
+            logAutoConnectSkipOnce("asking for the location permission first: without it the phone doesn't say whether the bike is near")
+            // This is also reached from under the question itself: asked twice, Android would drop one.
+            if (!locationAskedForAuto) { locationAskedForAuto = true; ensureLocationPermission() }
             return
         }
         // Locked from the app a moment ago with the dash still on, or importing from the bike's camera: not a new ride.
@@ -2913,13 +2929,16 @@ class MainActivity : AppCompatActivity() {
         ).also { it.start() }
     }
 
+    private fun locationAllowed(): Boolean =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
     private fun ensureLocationPermission() {
         // Some OEMs require fine location to associate via WifiNetworkSpecifier.
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
             != PackageManager.PERMISSION_GRANTED
         ) {
             ActivityCompat.requestPermissions(
-                this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 1,
+                this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), REQ_LOCATION,
             )
         }
     }
@@ -3293,6 +3312,7 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_RECONNECT = "fit_reconnect"
         /** When set with [EXTRA_START_GPX], join the bike even if not already live. */
         const val EXTRA_GPX_TO_BIKE = "gpx_to_bike"
+        private const val REQ_LOCATION = 1
         private const val REQ_BT_FOR_AA = 4
         private const val REQ_NEARBY_UPFRONT = 7343
         private const val REQ_P2P_PERM = 7344
@@ -3312,6 +3332,9 @@ class MainActivity : AppCompatActivity() {
         private const val REQ_MIC_FOR_AA = 7342
         /** Latched once an auto-connect attempt actually starts, so it fires only once per process. */
         @Volatile private var autoConnectStarted = false
+        /** Once per process: somebody who says no gets the connect without knowing whether the bike is near, as before. */
+        @Volatile private var locationAskedForAuto = false
+        @Volatile private var locationAnswered = false
         /** The last "idle" reason written to the log, so that it is not written again on every onResume retry. */
         @Volatile private var autoConnectSkipLogged: String? = null
     }

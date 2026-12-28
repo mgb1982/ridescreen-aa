@@ -97,6 +97,10 @@ class BikeLookout(
             else -> Near.UNKNOWN
         }
 
+        /** Connecting by itself: whether to ask for the location permission before anything else. */
+        internal fun askFirst(near: Near, allowed: Boolean, answered: Boolean): Boolean =
+            near == Near.CANNOT_LOOK && !allowed && !answered
+
         @Suppress("DEPRECATION")
         fun near(ctx: Context, qr: QrData): Near {
             if (BikeWifi.currentNetwork != null || BikeWifiP2p.isConnected) return Near.SEEN
