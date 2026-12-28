@@ -29,6 +29,6 @@
     <string name="backup_full_save">Зберегти повну копію</string>
     <string name="backup_full_restore">Відновити копію</string>
     <string name="backup_restore_title">Відновити повну копію?</string>
-    <string name="backup_restore_message">Копія від %1$s (RideScreen AA %2$s).\n\nНалаштування, поїздки, місця й мотоцикли на цьому телефоні буде замінено даними з копії. Після цього застосунок перезапуститься.</string>
+    <string name="backup_restore_message">Копія від %1$s (RideScreen %2$s).\n\nНалаштування, поїздки, місця й мотоцикли на цьому телефоні буде замінено даними з копії. Після цього застосунок перезапуститься.</string>
     <string name="backup_restore_confirm">Відновити</string>
 </resources>

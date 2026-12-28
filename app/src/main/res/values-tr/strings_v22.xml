@@ -16,8 +16,8 @@
     <string name="crash_close">Kapat</string>
     <string name="crash_sms_someone">Sürücü</string>
     <string name="crash_sms_no_location">konum bilinmiyor</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s motosikletiyle kaza geçirmiş olabilir ve %2$d sn\'dir yanıt vermiyor. Konum: %3$s (%4$s). Otomatik mesaj.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, güncelleme: %1$s hâlâ yanıt vermiyor (ilk uyarı %2$d sn sonra). Şimdiki konum: %3$s (%4$s). Otomatik mesaj.</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s motosikletiyle kaza geçirmiş olabilir ve %2$d sn\'dir yanıt vermiyor. Konum: %3$s (%4$s). Otomatik mesaj.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, güncelleme: %1$s hâlâ yanıt vermiyor (ilk uyarı %2$d sn sonra). Şimdiki konum: %3$s (%4$s). Otomatik mesaj.</string>
     <string name="crash_sms_test_prefix">[TEST, yok say]</string>
     <string name="crash_title">Kaza algılama (deneysel)</string>
     <string name="crash_how">Sürerken telefon, sert bir darbeyi ve ardından motor ile telefonun hareketsiz kalmasını izler. Sonra telefonda ve saatte 60 sn alarm çalar. Kimse \"İYİYİM\"e dokunmazsa en fazla 3 kişiye, konumuna giden harita bağlantısıyla SMS gönderir ve 5 dakika sonra tekrar eder. Acil servisleri kendiliğinden asla aramaz.</string>
@@ -76,7 +76,7 @@
     <string name="tv_speed_fast">Hızlı ×4 (sessiz)</string>
     <string name="tv_make">Videoyu oluştur</string>
     <string name="tv_making">Video oluşturuluyor… bu ekrandan çıkabilirsin, hazır olunca bir bildirim haber verir.</string>
-    <string name="tv_done">Tamam: Movies/RideScreen AA klasörüne kaydedildi</string>
+    <string name="tv_done">Tamam: Movies/RideScreen klasörüne kaydedildi</string>
     <string name="tv_save_failed">Video oluşturuldu ama galeriye kaydedilemedi.</string>
     <string name="tv_failed">Video oluşturulamadı (%1$s).</string>
     <string name="tv_open">İzle</string>
@@ -124,10 +124,10 @@
         <item quantity="other">%1$d bugün</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s açık, ama telefonunun Wi‑Fi\'si kapalı</string>
-    <string name="bt_trigger_wifi_off_text">Wi‑Fi\'yi açmak için dokun: RideScreen AA kendiliğinden bağlanacak.</string>
+    <string name="bt_trigger_wifi_off_text">Wi‑Fi\'yi açmak için dokun: RideScreen kendiliğinden bağlanacak.</string>
     <string name="help_update_watch">⌚ Saat uygulamasını güncelle</string>
     <string name="wear_update_title">Saat uygulamasını güncelle</string>
-    <string name="wear_update_body">Telefon yeni saat uygulamasını Bluetooth üzerinden gönderir, kurulumu saatte sen onaylarsın. Saatin bağlı olması ve RideScreen AA 2.2 veya daha yeni olması gerekir (daha eski sürümler bir kez elle kurulmalı).</string>
+    <string name="wear_update_body">Telefon yeni saat uygulamasını Bluetooth üzerinden gönderir, kurulumu saatte sen onaylarsın. Saatin bağlı olması ve RideScreen 2.2 veya daha yeni olması gerekir (daha eski sürümler bir kez elle kurulmalı).</string>
     <string name="wear_update_latest">Son sürüm</string>
     <string name="wear_update_pick">APK seç…</string>
     <string name="wear_update_downloading">Saat uygulaması indiriliyor…</string>

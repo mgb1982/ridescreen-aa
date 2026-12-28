@@ -29,6 +29,6 @@
     <string name="backup_full_save">Guardar copia completa</string>
     <string name="backup_full_restore">Restaurar copia</string>
     <string name="backup_restore_title">¿Restaurar la copia completa?</string>
-    <string name="backup_restore_message">Copia del %1$s (RideScreen AA %2$s).\n\nSustituye los ajustes, viajes, lugares y motos de este teléfono por los de la copia. Después la app se reinicia.</string>
+    <string name="backup_restore_message">Copia del %1$s (RideScreen %2$s).\n\nSustituye los ajustes, viajes, lugares y motos de este teléfono por los de la copia. Después la app se reinicia.</string>
     <string name="backup_restore_confirm">Restaurar</string>
 </resources>

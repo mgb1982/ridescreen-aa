@@ -29,6 +29,6 @@
     <string name="backup_full_save">Αποθήκευση πλήρους αντιγράφου</string>
     <string name="backup_full_restore">Επαναφορά αντιγράφου</string>
     <string name="backup_restore_title">Επαναφορά πλήρους αντιγράφου;</string>
-    <string name="backup_restore_message">Αντίγραφο από %1$s (RideScreen AA %2$s).\n\nΑντικαθιστά τις ρυθμίσεις, διαδρομές, τοποθεσίες και μοτοσικλέτες αυτού του τηλεφώνου με εκείνες του αντιγράφου. Μετά η εφαρμογή επανεκκινείται.</string>
+    <string name="backup_restore_message">Αντίγραφο από %1$s (RideScreen %2$s).\n\nΑντικαθιστά τις ρυθμίσεις, διαδρομές, τοποθεσίες και μοτοσικλέτες αυτού του τηλεφώνου με εκείνες του αντιγράφου. Μετά η εφαρμογή επανεκκινείται.</string>
     <string name="backup_restore_confirm">Επαναφορά</string>
 </resources>

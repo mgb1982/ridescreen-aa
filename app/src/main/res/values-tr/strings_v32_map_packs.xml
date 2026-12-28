@@ -16,7 +16,7 @@
     <string name="dash_pack_later">Daha sonra</string>
     <string name="dash_pack_title">RideScreen tasarımı</string>
     <string name="dash_pack_open_label">RideScreen tasarımı</string>
-    <string name="dash_pack_share_text">RideScreen AA için “%1$s” gösterge paneli tasarımı. İçe aktarmak için dosyayı uygulamayla aç.</string>
+    <string name="dash_pack_share_text">RideScreen için “%1$s” gösterge paneli tasarımı. İçe aktarmak için dosyayı uygulamayla aç.</string>
     <string name="dash_pack_create">Oluştur…</string>
     <string name="dash_pack_edit">Düzenle</string>
     <string name="dash_editor_leave">Kaydedilmemiş değişiklikler var. Düzenleyiciden çıkılsın mı?</string>

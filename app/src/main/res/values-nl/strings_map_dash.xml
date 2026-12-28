@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Rondrit</string>
     <string name="map_dash_type_phone_hint">Typ op het toetsenbord van je TELEFOON…</string>
     <string name="map_dash_type_phone_status">⌨ Typ op de TELEFOON — resultaten verschijnen hier</string>
-    <string name="map_dash_open_app_on_phone">Open RideScreen AA op je telefoon en typ dan</string>
+    <string name="map_dash_open_app_on_phone">Open RideScreen op je telefoon en typ dan</string>
     <string name="map_dash_search_hint">Zoek plaatsen of adres</string>
     <string name="map_dash_gps_navigate_to">GPS… · navigeer naar %1$s</string>
     <string name="map_dash_straight_line">Rechte lijn (geen route over de weg)</string>

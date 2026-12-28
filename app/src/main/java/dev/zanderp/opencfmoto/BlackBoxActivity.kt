@@ -104,7 +104,7 @@ class BlackBoxActivity : AppCompatActivity() {
         val fmt = DateFormat.getDateTimeInstance(DateFormat.FULL, DateFormat.MEDIUM)
         val dash = "—"
         val text = buildString {
-            appendLine("RideScreen AA · ${getString(R.string.bb_event)}")
+            appendLine("RideScreen · ${getString(R.string.bb_event)}")
             appendLine(fmt.format(Date(s.impact)))
             appendLine()
             appendLine("${getString(R.string.bb_speed_impact)}: ${s.kmhAtImpact?.let { Fmt.speed(this@BlackBoxActivity, it.toDouble()) } ?: dash}")

@@ -30,8 +30,8 @@
     <string name="week_line_fuel_eur">Yakıt: yaklaşık %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">Yakıt: yaklaşık %1$s L</string>
     <string name="week_line_streak">🔥 Seri: %1$d gündür arka arkaya</string>
-    <string name="arrive_sms_home">Eve doğru yoldayım, yaklaşık %1$s\'de orada olurum (yaklaşık %2$d dk). — RideScreen AA tarafından otomatik mesaj</string>
-    <string name="arrive_sms_work">İşe doğru yoldayım, yaklaşık %1$s\'de orada olurum (yaklaşık %2$d dk). — RideScreen AA tarafından otomatik mesaj</string>
+    <string name="arrive_sms_home">Eve doğru yoldayım, yaklaşık %1$s\'de orada olurum (yaklaşık %2$d dk). — RideScreen tarafından otomatik mesaj</string>
+    <string name="arrive_sms_work">İşe doğru yoldayım, yaklaşık %1$s\'de orada olurum (yaklaşık %2$d dk). — RideScreen tarafından otomatik mesaj</string>
     <string name="arrive_sent">📨 %1$s, yaklaşık %2$s\'de varacağını biliyor</string>
     <string name="arrive_who">📨 Yola çıktığımda haber ver: %1$s</string>
     <string name="arrive_none">📨 Yola çıktığımda birine haber ver…</string>
@@ -99,7 +99,7 @@
     <string name="tv_style">Stil</string>
     <string name="tv_map">Harita</string>
     <string name="tv_cards">Açılış ve kapanış kartları (başlık, harita ve özet)</string>
-    <string name="tv_watermark">Kapanış kartında «RideScreen AA ile yapıldı»</string>
+    <string name="tv_watermark">Kapanış kartında «RideScreen ile yapıldı»</string>
     <string name="tv_speed_title">Hız</string>
     <string name="tv_sync_title">Verilerin senkronu</string>
     <string name="tv_sync_help">Hız veya harita görüntünün önünde ya da gerisinde kalıyorsa burada kaydır. Her klip için geçerlidir ve önizleme sonucu gösterir.</string>
@@ -121,7 +121,7 @@
     <string name="tvl_time">SÜRE</string>
     <string name="tvl_avg">ORTALAMA</string>
     <string name="tvl_max">EN YÜKSEK HIZ</string>
-    <string name="tvl_watermark">RideScreen AA ile yapıldı</string>
+    <string name="tvl_watermark">RideScreen ile yapıldı</string>
     <string name="tv_made_title">Bu sürüşten yaptığın videolar</string>
     <string name="tv_button_made">🎬 Video · %1$d yapıldı</string>
     <string name="conn_detail_hus_wedged">Telefondaki Android Auto takıldı: bağlantıyı aldı ama yanıt vermiyor. Head unit sunucusunu yeniden başlat (aşağıdaki düğme: ⋮ → Head unit sunucusunu durdur, sonra Head unit sunucusunu başlat) ve tekrar Bağlan\'a dokun.</string>
@@ -158,9 +158,9 @@
     <string name="bike_picker_other">Başka motor (otomatik kurulum)</string>
     <string name="bike_picker_menu">Motor modeli…</string>
     <string name="stat_speed_now">şu an</string>
-    <string name="remote_service_label">RideScreen AA · gidon kumandası</string>
+    <string name="remote_service_label">RideScreen · gidon kumandası</string>
     <string name="remote_service_summary">Seçtiğin gidon kumandasının ekranda Android Auto\'yu yönetmesini sağlar.</string>
-    <string name="remote_service_desc">Yalnızca RideScreen AA → Kontroller\'da seçtiğin kumandanın tuşlarını okur ve yalnızca Android Auto ekrandayken. Ekranı, yazdıklarını veya diğer uygulamaları okumaz. Diğer kumandalar, motor ve interkomun her zamanki gibi çalışmaya devam eder.</string>
+    <string name="remote_service_desc">Yalnızca RideScreen → Kontroller\'da seçtiğin kumandanın tuşlarını okur ve yalnızca Android Auto ekrandayken. Ekranı, yazdıklarını veya diğer uygulamaları okumaz. Diğer kumandalar, motor ve interkomun her zamanki gibi çalışmaya devam eder.</string>
     <string name="remote_dedicated_title">Yalnızca Android Auto için kumanda</string>
     <string name="remote_dedicated_desc">Bir Bluetooth gidon kumandası seç: Android Auto ekrandayken tuşları Android Auto içinde hareket ettirir (+/− yukarı/aşağı, ‹/› sol/sağ, orta = Tamam, basılı tut = ana sayfa, çift = geri) ve müziğe veya sese asla dokunmaz. İnterkomun müziği kontrol etmeye devam eder.</string>
     <string name="remote_dedicated_pick">Kumanda seç…</string>
@@ -170,7 +170,7 @@
     <string name="remote_dedicated_ready">✓ %1$s Android Auto\'yu yönetiyor.</string>
     <string name="remote_dedicated_no_devices">Bağlı kumanda yok. Android Bluetooth ayarlarında eşleştir, tuşlarından birine bas ve tekrar dene. (İnterkomlar ve kulaklıklar burada görünmez: müziği kontrol etmeye devam ederler.)</string>
     <string name="remote_dedicated_remove">Kaldır</string>
-    <string name="remote_dedicated_service_explain">Kumandanın telefon kilitliyken çalışması için Erişilebilirlik\'te «RideScreen AA · gidon kumandası»nı aç. Bu kumandanın tuşlarını yalnızca Android Auto ekrandayken okur.</string>
+    <string name="remote_dedicated_service_explain">Kumandanın telefon kilitliyken çalışması için Erişilebilirlik\'te «RideScreen · gidon kumandası»nı aç. Bu kumandanın tuşlarını yalnızca Android Auto ekrandayken okur.</string>
     <string name="help_interfaces">💡 Bağlıyken özgün gösterge</string>
     <string name="help_interfaces_title">💡 Bağlıyken özgün gösterge</string>
     <string name="help_interfaces_body">Bağlanmayı her zamanki gibi göstergenin ekran yansıtma arayüzünde yap (125X\'te 3. ekran). Android Auto göstergedeyken motorun özgün göstergesini görmek için başka bir arayüze geçebilirsin: uygulama bağlı kalır ve sürüşü kaydetmeye devam eder, Android Auto da arka planda çalışır.\n\nEkran yansıtma arayüzüne geri dönersen Android Auto hemen oradadır.\n\nGösterge Wi‑Fi\'sini yalnızca o arayüzde açar, bu yüzden ilk bağlantı her zaman orada yapılmalıdır.</string>
@@ -186,7 +186,7 @@
     <string name="ext_control_copy">Eylem adlarını kopyala</string>
     <string name="ext_control_copied">Kopyalandı</string>
     <string name="xiaomi_autostart_title">Xiaomi\'de kendiliğinden bağlan</string>
-    <string name="xiaomi_autostart_body">Xiaomi, Redmi ve POCO telefonlarda RideScreen AA, motorun Bluetooth\'u bağlandığında kendiliğinden başlayabilmesi için «Otomatik başlatma» açık olmalıdır.\n\nSonraki ekranda RideScreen AA için aç. Oradayken pil tasarrufunu «Kısıtlama yok» olarak ayarla.</string>
+    <string name="xiaomi_autostart_body">Xiaomi, Redmi ve POCO telefonlarda RideScreen, motorun Bluetooth\'u bağlandığında kendiliğinden başlayabilmesi için «Otomatik başlatma» açık olmalıdır.\n\nSonraki ekranda RideScreen için aç. Oradayken pil tasarrufunu «Kısıtlama yok» olarak ayarla.</string>
     <string name="xiaomi_autostart_open">Ayarları aç</string>
     <string name="stat_clock_fix">kontrol ⚠ dokun</string>
     <string name="clock_fix_title">Gösterge saatini ayarla</string>

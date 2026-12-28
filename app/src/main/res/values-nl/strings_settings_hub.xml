@@ -29,6 +29,6 @@
     <string name="backup_full_save">Volledige back-up opslaan</string>
     <string name="backup_full_restore">Back-up herstellen</string>
     <string name="backup_restore_title">Volledige back-up herstellen?</string>
-    <string name="backup_restore_message">Back-up van %1$s (RideScreen AA %2$s).\n\nDit vervangt de instellingen, ritten, plaatsen en motoren van deze telefoon door die uit de back-up. Daarna start de app opnieuw.</string>
+    <string name="backup_restore_message">Back-up van %1$s (RideScreen %2$s).\n\nDit vervangt de instellingen, ritten, plaatsen en motoren van deze telefoon door die uit de back-up. Daarna start de app opnieuw.</string>
     <string name="backup_restore_confirm">Herstellen</string>
 </resources>

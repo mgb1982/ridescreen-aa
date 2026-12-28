@@ -13,8 +13,8 @@
     <string name="crash_close">ปิด</string>
     <string name="crash_sms_someone">ผู้ขับขี่</string>
     <string name="crash_sms_no_location">ไม่ทราบตำแหน่ง</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s อาจประสบอุบัติเหตุรถจักรยานยนต์และไม่ตอบกลับเป็นเวลา %2$d วินาที ตำแหน่ง: %3$s (%4$s) ข้อความอัตโนมัติ</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, อัปเดต: %1$s ยังไม่ตอบกลับ (การแจ้งเตือนครั้งแรกหลัง %2$d วินาที) ตำแหน่งปัจจุบัน: %3$s (%4$s) ข้อความอัตโนมัติ</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s อาจประสบอุบัติเหตุรถจักรยานยนต์และไม่ตอบกลับเป็นเวลา %2$d วินาที ตำแหน่ง: %3$s (%4$s) ข้อความอัตโนมัติ</string>
+    <string name="crash_sms_followup">🆘 RideScreen, อัปเดต: %1$s ยังไม่ตอบกลับ (การแจ้งเตือนครั้งแรกหลัง %2$d วินาที) ตำแหน่งปัจจุบัน: %3$s (%4$s) ข้อความอัตโนมัติ</string>
     <string name="crash_sms_test_prefix">[ทดสอบ, ไม่ต้องสนใจ]</string>
     <string name="crash_title">ตรวจจับอุบัติเหตุ (ทดลอง)</string>
     <string name="crash_how">ขณะขับขี่ โทรศัพท์จะตรวจจับแรงกระแทกรุนแรง ตามด้วยการหยุดนิ่งของรถและโทรศัพท์ จากนั้นจะส่งเสียงเตือนเป็นเวลา 60 วินาทีทั้งบนโทรศัพท์และนาฬิกา หากไม่มีใครแตะ “ฉันปลอดภัย” ระบบจะส่ง SMS พร้อมลิงก์แผนที่ตำแหน่งของคุณไปยังผู้ติดต่อสูงสุด 3 คน และส่งอีกครั้งหลัง 5 นาที ระบบจะไม่โทรหาหน่วยฉุกเฉินด้วยตนเอง</string>
@@ -73,7 +73,7 @@
     <string name="tv_speed_fast">เร็ว ×4 (ไม่มีเสียง)</string>
     <string name="tv_make">สร้างวิดีโอ</string>
     <string name="tv_making">กำลังสร้างวิดีโอ… คุณออกจากหน้านี้ได้ การแจ้งเตือนจะแจ้งเมื่อพร้อม</string>
-    <string name="tv_done">เสร็จแล้ว: บันทึกไว้ใน Movies/RideScreen AA</string>
+    <string name="tv_done">เสร็จแล้ว: บันทึกไว้ใน Movies/RideScreen</string>
     <string name="tv_save_failed">สร้างวิดีโอแล้ว แต่บันทึกลงแกลเลอรีไม่ได้</string>
     <string name="tv_failed">สร้างวิดีโอไม่ได้ (%1$s)</string>
     <string name="tv_open">ดู</string>
@@ -122,10 +122,10 @@
         <item quantity="other">%1$d วันนี้</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">เปิด %1$s แล้ว แต่ Wi‑Fi ของโทรศัพท์ปิดอยู่</string>
-    <string name="bt_trigger_wifi_off_text">แตะเพื่อเปิด Wi‑Fi: RideScreen AA จะเชื่อมต่อเอง</string>
+    <string name="bt_trigger_wifi_off_text">แตะเพื่อเปิด Wi‑Fi: RideScreen จะเชื่อมต่อเอง</string>
     <string name="help_update_watch">⌚ อัปเดตแอปนาฬิกา</string>
     <string name="wear_update_title">อัปเดตแอปนาฬิกา</string>
-    <string name="wear_update_body">โทรศัพท์ส่งแอปนาฬิการุ่นใหม่ผ่าน Bluetooth และคุณยืนยันการติดตั้งบนนาฬิกา นาฬิกาต้องเชื่อมต่ออยู่และใช้ RideScreen AA 2.2 หรือใหม่กว่า (เวอร์ชันเก่ากว่ายังต้องติดตั้งด้วยตนเองหนึ่งครั้ง)</string>
+    <string name="wear_update_body">โทรศัพท์ส่งแอปนาฬิการุ่นใหม่ผ่าน Bluetooth และคุณยืนยันการติดตั้งบนนาฬิกา นาฬิกาต้องเชื่อมต่ออยู่และใช้ RideScreen 2.2 หรือใหม่กว่า (เวอร์ชันเก่ากว่ายังต้องติดตั้งด้วยตนเองหนึ่งครั้ง)</string>
     <string name="wear_update_latest">เวอร์ชันล่าสุด</string>
     <string name="wear_update_pick">เลือก APK…</string>
     <string name="wear_update_downloading">กำลังดาวน์โหลดแอปนาฬิกา…</string>

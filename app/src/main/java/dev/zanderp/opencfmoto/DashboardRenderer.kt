@@ -768,8 +768,8 @@ internal object DashboardRenderer {
     private fun drawHeader(c: Canvas, d: DashboardMode.Data, p: Palette) {
         still {
             text.typeface = fValue; text.textSize = 19f
-            val logoW = text.measureText("RideScreenAA")
-            textWithGlow(c, "RideScreenAA", 22f, 26f, 19f, p.fg, fValue, null)
+            val logoW = text.measureText("RideScreen")
+            textWithGlow(c, "RideScreen", 22f, 26f, 19f, p.fg, fValue, null)
             textWithGlow(c, "///", 22f + logoW + 6f, 26f, 19f, p.accent, fValue, p.accent)
             drawWifi(c, 690f, 24f, p.fg)
             drawPhone(c, 744f, 18f, GREEN)

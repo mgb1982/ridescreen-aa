@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="support_button">❤ Υποστήριξε το έργο</string>
-    <string name="support_title">Υποστήριξε το RideScreen AA</string>
-    <string name="support_body">Το RideScreen AA είναι δωρεάν και χωρίς διαφημίσεις. Αν κάνει τις διαδρομές σου καλύτερες, μπορείς να με κεράσεις έναν καφέ για να βοηθήσεις στα έξοδα (όπως ο λογαριασμός προγραμματιστή του Google Play). Ευχαριστώ!</string>
+    <string name="support_title">Υποστήριξε το RideScreen</string>
+    <string name="support_body">Το RideScreen είναι δωρεάν και χωρίς διαφημίσεις. Αν κάνει τις διαδρομές σου καλύτερες, μπορείς να με κεράσεις έναν καφέ για να βοηθήσεις στα έξοδα (όπως ο λογαριασμός προγραμματιστή του Google Play). Ευχαριστώ!</string>
     <string name="support_kofi">Κέρασέ με έναν καφέ (Ko-fi)</string>
     <string name="support_original">Υποστήριξε τον δημιουργό του OpenCfMoto</string>
     <string name="support_later">Όχι τώρα</string>
-    <string name="settings_support">Στήριξε το RideScreen AA</string>
+    <string name="settings_support">Στήριξε το RideScreen</string>
     <string name="settings_support_sub">Δωρεάν, χωρίς διαφημίσεις και ανοιχτού κώδικα. Ένας καφές το βοηθά να μεγαλώνει.</string>
 </resources>

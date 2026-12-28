@@ -9,7 +9,7 @@
     <string name="conn_detail_bike_wifi_not_found">Das WLAN des Motorrads wurde nicht gefunden: Schalte das Motorrad ein und öffne auf dem Display die Bildschirmspiegelung (beim 125X Bildschirm 3). Tippe dann auf Verbinden</string>
     <string name="wifi_picker_hint">Wenn Android eine Verbindung zu %1$s anfragt, tippe auf Verbinden: Das ist das WLAN deines Motorrads</string>
     <string name="wifi_off_title">WLAN einschalten</string>
-    <string name="wifi_off_message">RideScreen AA verbindet sich per WLAN mit dem Motorrad, aber das WLAN deines Telefons ist ausgeschaltet. Schalte es ein (du musst keinem Netzwerk beitreten). Tippe auf Verbinden, der Rest läuft automatisch.</string>
+    <string name="wifi_off_message">RideScreen verbindet sich per WLAN mit dem Motorrad, aber das WLAN deines Telefons ist ausgeschaltet. Schalte es ein (du musst keinem Netzwerk beitreten). Tippe auf Verbinden, der Rest läuft automatisch.</string>
     <string name="wifi_off_turn_on">WLAN einschalten</string>
     <string name="fuel_title">Tankstellen in der Nähe</string>
     <string name="fuel_pill">⛽ Tankstellen in der Nähe (Preis für 95)</string>
@@ -17,7 +17,7 @@
     <string name="fuel_sort_distance">Nächste</string>
     <string name="fuel_locating">Standort wird gesucht …</string>
     <string name="fuel_loading">Preise werden geladen …</string>
-    <string name="fuel_no_location">Noch kein Standort: Erlaube RideScreen AA den Standortzugriff und aktiviere GPS.</string>
+    <string name="fuel_no_location">Noch kein Standort: Erlaube RideScreen den Standortzugriff und aktiviere GPS.</string>
     <string name="fuel_offline">Preise konnten nicht geladen werden. Prüfe die Verbindung und versuche es erneut.</string>
     <string name="fuel_only_spain">Kraftstoffpreise sind derzeit nur in Spanien verfügbar.</string>
     <string name="fuel_none">Keine Tankstellen mit 95 Oktan im Umkreis von %1$d km.</string>
@@ -42,7 +42,7 @@
     <string name="whats_new_body">🪟 Layouts mit Fenster für Android Auto: Ein .rsdash-Design kann ein Rechteck reservieren, in dem Android Auto angezeigt wird, mit deinen Daten darum herum. Im Editor heißt die Ebene «Android Auto».\n\n🎵 Musikunterbrechungen mit dem Sparmodus des Dashboards: Android Auto wird nicht mehr neu gestartet, wenn es nur stummgeschaltet ist. (in Erprobung)\n\n🧠 Speicher: Die App gibt Bild-Caches frei, wenn das System es verlangt. (in Erprobung)\n\n🩹 Absturz behoben, der auftrat, wenn der Update- oder Hotspot-Hinweis bei bereits ausgeschaltetem Bildschirm erschien.\n\n⏳ Warteanzeige: «Warte auf Android Auto… N s», mit einem Tipp bei 30 s.</string>
     <string name="whats_new_title_25">Neu in v2.5</string>
     <string name="whats_new_ok">Verstanden</string>
-    <string name="whats_new_body_25">📊 Dein Cockpit, wie du es willst: 9 neue Designs, Akzentfarbe, dein eigenes Hintergrundfoto und geteilter Bildschirm Android Auto + Daten.\n\n⏱️ 0–60- und 0–100-km/h-Messung mit Countdown im Cockpit.\n\n🏍️ Die Fahrt wird aufgezeichnet, auch wenn das Handy in der Tasche ist. Schräglage, G-Kräfte und Puls in Dashboards und Videos, dazu ein neuer HUD-Videostil.\n\n⌚ Sperre das Motorrad von der Uhr aus und aktualisiere die Uhr-App vom Handy.\n\n🔌 OBD: der Kilometerstand des Motorrads und das Gas auf 100 % skaliert.\n\n🏠 Neue Menüs: Start, Fahrten, Motorrad und Einstellungen (die Hilfe ist jetzt in den Einstellungen).\n\n☕ RideScreen AA ist kostenlos, werbefrei und wird von einer einzigen Person mit eurer Hilfe gemacht. Wenn es dich begleitet, kannst du es unten unterstützen.</string>
+    <string name="whats_new_body_25">📊 Dein Cockpit, wie du es willst: 9 neue Designs, Akzentfarbe, dein eigenes Hintergrundfoto und geteilter Bildschirm Android Auto + Daten.\n\n⏱️ 0–60- und 0–100-km/h-Messung mit Countdown im Cockpit.\n\n🏍️ Die Fahrt wird aufgezeichnet, auch wenn das Handy in der Tasche ist. Schräglage, G-Kräfte und Puls in Dashboards und Videos, dazu ein neuer HUD-Videostil.\n\n⌚ Sperre das Motorrad von der Uhr aus und aktualisiere die Uhr-App vom Handy.\n\n🔌 OBD: der Kilometerstand des Motorrads und das Gas auf 100 % skaliert.\n\n🏠 Neue Menüs: Start, Fahrten, Motorrad und Einstellungen (die Hilfe ist jetzt in den Einstellungen).\n\n☕ RideScreen ist kostenlos, werbefrei und wird von einer einzigen Person mit eurer Hilfe gemacht. Wenn es dich begleitet, kannst du es unten unterstützen.</string>
     <string name="park_photo_need_camera">Erlaube den Kamerazugriff, um ein Foto vom Parkplatz aufzunehmen</string>
     <string name="fit_open">🎯 Bildschirm an das Motorrad-Display anpassen (live)</string>
     <string name="fit_open_hint">Pfeile auf dem Telefon, Live-Ergebnis auf dem Motorrad. Verbinde zuerst, damit du es auf dem Display sehen kannst.</string>
@@ -80,7 +80,7 @@
     <string name="bt_trigger_title">%1$s ist eingeschaltet</string>
     <string name="bt_trigger_text">Tippe, um dich mit dem Display zu verbinden</string>
     <string name="mic_perm_title">Mikrofon für Sprachbefehle</string>
-    <string name="mic_perm_message">Für „Ok Google“, die Sprechtaste der Gegensprechanlage oder die Uhr während der Verbindung benötigt RideScreen AA Zugriff auf das Mikrofon.\n\nWähle „Während der Nutzung der App“. Bei „Nur dieses Mal“ oder „Jedes Mal fragen“ kann die Spracheingabe während der Fahrt ausfallen.</string>
+    <string name="mic_perm_message">Für „Ok Google“, die Sprechtaste der Gegensprechanlage oder die Uhr während der Verbindung benötigt RideScreen Zugriff auf das Mikrofon.\n\nWähle „Während der Nutzung der App“. Bei „Nur dieses Mal“ oder „Jedes Mal fragen“ kann die Spracheingabe während der Fahrt ausfallen.</string>
     <string name="mic_perm_allow">Erlauben</string>
     <string name="mic_perm_settings">Einstellungen öffnen</string>
     <string name="mic_perm_not_now">Jetzt nicht</string>

@@ -16,7 +16,7 @@
     <string name="dash_pack_later">Plus tard</string>
     <string name="dash_pack_title">Design RideScreen</string>
     <string name="dash_pack_open_label">Design RideScreen</string>
-    <string name="dash_pack_share_text">Design de tableau de bord « %1$s » pour RideScreen AA. Ouvre le fichier avec l’appli pour l’importer.</string>
+    <string name="dash_pack_share_text">Design de tableau de bord « %1$s » pour RideScreen. Ouvre le fichier avec l’appli pour l’importer.</string>
     <string name="dash_pack_create">Créer…</string>
     <string name="dash_pack_edit">Modifier</string>
     <string name="dash_editor_leave">Des modifications ne sont pas enregistrées. Quitter l’éditeur ?</string>

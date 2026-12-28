@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="status_no_phone">Fără date de la telefon</string>
     <string name="status_streaming">● Conectat la bord</string>
     <string name="status_reconnecting">● Se reconectează…</string>

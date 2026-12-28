@@ -33,8 +33,8 @@
     <string name="share_rides">ritten</string>
     <string name="share_hours">uur rijden</string>
     <string name="share_all_title">Alles wat ik sinds %1$s heb gereden</string>
-    <string name="share_footer">Android Auto op het dashboard · RideScreen AA</string>
-    <string name="share_text">Gereden met RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto op het dashboard · RideScreen</string>
+    <string name="share_text">Gereden met RideScreen 🏍️</string>
     <string name="share_chooser">Rit delen</string>
     <string name="all_rides_button">🗺 Alles</string>
     <string name="all_rides_title">Alles wat ik heb gereden</string>

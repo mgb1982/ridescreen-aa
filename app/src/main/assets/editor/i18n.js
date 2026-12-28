@@ -76,7 +76,7 @@ const I18N = {
     err_newer: 'Este diseño necesita una versión más reciente de RideScreen',
     confirm_replace: 'Ya tienes un diseño guardado con el nombre «%s». Si guardas, lo sustituye.',
     group_hint: 'Los motoristas que ves son de ejemplo. En la moto salen los de tu grupo.',
-    need_group: 'Este diseño necesita RideScreen AA 3.0 o RideScreen 1.4, o posterior.', need_fonts: 'Este diseño necesita RideScreen AA 3.1 o RideScreen 1.5, o posterior.',
+    need_group: 'Este diseño necesita RideScreen 3.0 (Android) o RideScreen 1.4 (iPhone), o posterior.', need_fonts: 'Este diseño necesita RideScreen 3.1 (Android) o RideScreen 1.5 (iPhone), o posterior.',
   },
   ca: {
     add_ticks: 'Escala', type_ticks: 'Escala', scale_speed: 'Velocitat', scale_rpm: 'Revolucions',
@@ -145,7 +145,7 @@ const I18N = {
     err_newer: 'Aquest disseny necessita una versió més recent de RideScreen',
     confirm_replace: 'Ja tens un disseny desat amb el nom «%s». Si deses, el substitueix.',
     group_hint: 'Els motoristes que veus són d’exemple. A la moto surten els del teu grup.',
-    need_group: 'Aquest disseny necessita RideScreen AA 3.0 o RideScreen 1.4, o posterior.', need_fonts: 'Aquest disseny necessita RideScreen AA 3.1 o RideScreen 1.5, o posterior.',
+    need_group: 'Aquest disseny necessita RideScreen 3.0 (Android) o RideScreen 1.4 (iPhone), o posterior.', need_fonts: 'Aquest disseny necessita RideScreen 3.1 (Android) o RideScreen 1.5 (iPhone), o posterior.',
   },
   en: {
     add_ticks: 'Scale', type_ticks: 'Scale', scale_speed: 'Speed', scale_rpm: 'RPM',
@@ -215,7 +215,7 @@ const I18N = {
     err_one_group: 'only one group list fits', err_group_row: 'each row needs a height of 24 or more', err_newer: 'This design needs a newer version of RideScreen',
     confirm_replace: 'You already have a saved design named “%s”. Saving replaces it.',
     group_hint: 'The riders shown here are samples. On the bike you see your own group.',
-    need_group: 'This design needs RideScreen AA 3.0 or RideScreen 1.4, or later.', need_fonts: 'This design needs RideScreen AA 3.1 or RideScreen 1.5, or later.',
+    need_group: 'This design needs RideScreen 3.0 (Android) or RideScreen 1.4 (iPhone), or later.', need_fonts: 'This design needs RideScreen 3.1 (Android) or RideScreen 1.5 (iPhone), or later.',
   },
   it: {
     add_ticks: 'Scala', type_ticks: 'Scala', scale_speed: 'Velocità', scale_rpm: 'Giri', f_scale: 'Segui la scala della moto',
@@ -282,7 +282,7 @@ const I18N = {
     err_newer: 'Questo design richiede una versione più recente di RideScreen',
     confirm_replace: 'Hai già un design salvato con il nome «%s». Se salvi, lo sostituisce.',
     group_hint: 'I motociclisti mostrati qui sono di esempio. Sulla moto vedrai quelli del tuo gruppo.',
-    need_group: 'Questo design richiede RideScreen AA 3.0 o RideScreen 1.4, o successivi.', need_fonts: 'Questo design richiede RideScreen AA 3.1 o RideScreen 1.5, o successivi.',
+    need_group: 'Questo design richiede RideScreen 3.0 (Android) o RideScreen 1.4 (iPhone), o successivi.', need_fonts: 'Questo design richiede RideScreen 3.1 (Android) o RideScreen 1.5 (iPhone), o successivi.',
   },
   el: {
     add_ticks: 'Κλίμακα', type_ticks: 'Κλίμακα', scale_speed: 'Ταχύτητα', scale_rpm: 'Στροφές', f_scale: 'Ακολούθησε την κλίμακα της μοτοσικλέτας',
@@ -351,7 +351,7 @@ const I18N = {
     err_newer: 'Αυτό το σχέδιο χρειάζεται νεότερη έκδοση του RideScreen',
     confirm_replace: 'Έχεις ήδη ένα αποθηκευμένο σχέδιο με το όνομα «%s». Αν αποθηκεύσεις, θα το αντικαταστήσει.',
     group_hint: 'Οι αναβάτες εδώ είναι δείγμα. Στη μοτοσυκλέτα θα βλέπεις την ομάδα σου.',
-    need_group: 'Αυτό το σχέδιο χρειάζεται RideScreen AA 3.0 ή RideScreen 1.4, ή νεότερο.', need_fonts: 'Αυτό το σχέδιο χρειάζεται RideScreen AA 3.1 ή RideScreen 1.5, ή νεότερο.',
+    need_group: 'Αυτό το σχέδιο χρειάζεται RideScreen 3.0 (Android) ή RideScreen 1.4 (iPhone), ή νεότερο.', need_fonts: 'Αυτό το σχέδιο χρειάζεται RideScreen 3.1 (Android) ή RideScreen 1.5 (iPhone), ή νεότερο.',
   },
   ru: {
     add_ticks: 'Шкала', type_ticks: 'Шкала', scale_speed: 'Скорость', scale_rpm: 'Обороты', f_scale: 'Следовать шкале мотоцикла',
@@ -416,7 +416,7 @@ const I18N = {
     err_group_row: 'высота каждой строки — не меньше 24', err_newer: 'Для этого дизайна нужна более новая версия RideScreen',
     confirm_replace: 'У вас уже есть сохранённый дизайн с названием «%s». При сохранении он будет заменён.',
     group_hint: 'Мотоциклисты здесь показаны для примера. На мотоцикле будет ваша группа.',
-    need_group: 'Нужен RideScreen AA 3.0 или RideScreen 1.4 либо новее.', need_fonts: 'Нужен RideScreen AA 3.1 или RideScreen 1.5 либо новее.',
+    need_group: 'Нужен RideScreen 3.0 (Android) или RideScreen 1.4 (iPhone) либо новее.', need_fonts: 'Нужен RideScreen 3.1 (Android) или RideScreen 1.5 (iPhone) либо новее.',
   },
   de: {
     add_ticks: 'Skala', type_ticks: 'Skala', scale_speed: 'Tempo', scale_rpm: 'Drehzahl', f_scale: 'Der Skala des Motorrads folgen',
@@ -484,7 +484,7 @@ const I18N = {
     err_newer: 'Dieses Design braucht eine neuere Version von RideScreen',
     confirm_replace: 'Du hast bereits ein gespeichertes Design mit dem Namen „%s“. Beim Speichern wird es ersetzt.',
     group_hint: 'Die Fahrer hier sind nur Beispiele. Auf dem Motorrad siehst du deine Gruppe.',
-    need_group: 'Dieses Design braucht RideScreen AA 3.0 oder RideScreen 1.4 oder neuer.', need_fonts: 'Dieses Design braucht RideScreen AA 3.1 oder RideScreen 1.5 oder neuer.',
+    need_group: 'Dieses Design braucht RideScreen 3.0 (Android) oder RideScreen 1.4 (iPhone) oder neuer.', need_fonts: 'Dieses Design braucht RideScreen 3.1 (Android) oder RideScreen 1.5 (iPhone) oder neuer.',
   },
   fr: {
     add_ticks: 'Échelle', type_ticks: 'Échelle', scale_speed: 'Vitesse', scale_rpm: 'Régime', f_scale: 'Suivre l\'échelle de la moto',
@@ -551,7 +551,7 @@ const I18N = {
     err_newer: 'Ce design nécessite une version plus récente de RideScreen',
     confirm_replace: 'Tu as déjà un design enregistré sous le nom « %s ». Si tu enregistres, il sera remplacé.',
     group_hint: 'Les motards affichés ici sont des exemples. Sur la moto, tu verras ton groupe.',
-    need_group: 'Ce design nécessite RideScreen AA 3.0 ou RideScreen 1.4, ou plus récent.', need_fonts: 'Ce design nécessite RideScreen AA 3.1 ou RideScreen 1.5, ou plus récent.',
+    need_group: 'Ce design nécessite RideScreen 3.0 (Android) ou RideScreen 1.4 (iPhone), ou plus récent.', need_fonts: 'Ce design nécessite RideScreen 3.1 (Android) ou RideScreen 1.5 (iPhone), ou plus récent.',
   },
   pt: {
     add_ticks: 'Escala', type_ticks: 'Escala', scale_speed: 'Velocidade', scale_rpm: 'Rotações', f_scale: 'Seguir a escala da mota',
@@ -615,7 +615,7 @@ const I18N = {
     err_newer: 'Este design precisa de uma versão mais recente do RideScreen',
     confirm_replace: 'Já tens um design guardado com o nome «%s». Se guardares, substitui-o.',
     group_hint: 'Os motociclistas mostrados aqui são exemplos. Na mota aparece o teu grupo.',
-    need_group: 'Este design precisa do RideScreen AA 3.0 ou do RideScreen 1.4, ou posterior.', need_fonts: 'Este design precisa do RideScreen AA 3.1 ou do RideScreen 1.5, ou posterior.',
+    need_group: 'Este design precisa do RideScreen 3.0 (Android) ou do RideScreen 1.4 (iPhone), ou posterior.', need_fonts: 'Este design precisa do RideScreen 3.1 (Android) ou do RideScreen 1.5 (iPhone), ou posterior.',
   },
   th: {
     add_ticks: 'สเกล', type_ticks: 'สเกล', scale_speed: 'ความเร็ว', scale_rpm: 'รอบเครื่อง', f_scale: 'ตามสเกลของรถ',
@@ -674,7 +674,7 @@ const I18N = {
     err_one_group: 'ใส่รายชื่อกลุ่มได้เพียงรายการเดียว', err_group_row: 'แต่ละแถวต้องสูงอย่างน้อย 24', err_newer: 'ดีไซน์นี้ต้องใช้ RideScreen เวอร์ชันใหม่กว่า',
     confirm_replace: 'คุณมีดีไซน์ที่บันทึกไว้ชื่อ “%s” อยู่แล้ว หากบันทึก ดีไซน์นั้นจะถูกแทนที่',
     group_hint: 'ผู้ขี่ที่เห็นที่นี่เป็นเพียงตัวอย่าง บนรถจะแสดงกลุ่มของคุณ',
-    need_group: 'ดีไซน์นี้ต้องใช้ RideScreen AA 3.0 หรือ RideScreen 1.4 ขึ้นไป', need_fonts: 'ดีไซน์นี้ต้องใช้ RideScreen AA 3.1 หรือ RideScreen 1.5 ขึ้นไป',
+    need_group: 'ดีไซน์นี้ต้องใช้ RideScreen 3.0 (Android) หรือ RideScreen 1.4 (iPhone) ขึ้นไป', need_fonts: 'ดีไซน์นี้ต้องใช้ RideScreen 3.1 (Android) หรือ RideScreen 1.5 (iPhone) ขึ้นไป',
   },
   uk: {
     add_ticks: 'Шкала',
@@ -899,7 +899,7 @@ const I18N = {
     err_group_row: 'висота кожного рядка — щонайменше 24', err_newer: 'Для цього дизайну потрібна новіша версія RideScreen',
     confirm_replace: 'У вас уже є збережений дизайн із назвою «%s». Якщо зберегти, його буде замінено.',
     group_hint: 'Мотоциклісти тут лише для прикладу. На мотоциклі буде ваша група.',
-    need_group: 'Потрібен RideScreen AA 3.0 або RideScreen 1.4 чи новіший.', need_fonts: 'Потрібен RideScreen AA 3.1 або RideScreen 1.5 чи новіший.',
+    need_group: 'Потрібен RideScreen 3.0 (Android) або RideScreen 1.4 (iPhone) чи новіший.', need_fonts: 'Потрібен RideScreen 3.1 (Android) або RideScreen 1.5 (iPhone) чи новіший.',
   },
   ms: {
     add_ticks: 'Skala', type_ticks: 'Skala', scale_speed: 'Kelajuan', scale_rpm: 'RPM',
@@ -969,7 +969,7 @@ const I18N = {
     err_one_group: 'hanya satu senarai kumpulan dibenarkan', err_group_row: 'setiap baris perlukan ketinggian 24 atau lebih', err_newer: 'Reka bentuk ini perlukan versi RideScreen yang lebih baharu',
     confirm_replace: 'Anda sudah ada reka bentuk tersimpan bernama “%s”. Menyimpan akan menggantikannya.',
     group_hint: 'Penunggang yang dipaparkan di sini hanyalah contoh. Pada motosikal anda akan melihat kumpulan anda sendiri.',
-    need_group: 'Reka bentuk ini perlukan RideScreen AA 3.0 atau RideScreen 1.4, atau lebih baharu.', need_fonts: 'Reka bentuk ini perlukan RideScreen AA 3.1 atau RideScreen 1.5, atau lebih baharu.',
+    need_group: 'Reka bentuk ini perlukan RideScreen 3.0 (Android) atau RideScreen 1.4 (iPhone), atau lebih baharu.', need_fonts: 'Reka bentuk ini perlukan RideScreen 3.1 (Android) atau RideScreen 1.5 (iPhone), atau lebih baharu.',
   },
   zh: {
     add_ticks: '刻度',
@@ -1192,7 +1192,7 @@ const I18N = {
     f_row_empty_img: '空行的背景', f_empty_img: '无车队时的图片', test_riders: '示例骑手', test_no_group: '无车队', err_one_group: '只能放一个车队列表', err_group_row: '每行高度至少为 24',
     err_newer: '此样式需要更新版本的 RideScreen', group_hint: '这里显示的骑手只是示例。在摩托车上会显示你的车队。',
     confirm_replace: '已有名为“%s”的样式。保存后会将其替换。',
-    need_group: '此样式需要 RideScreen AA 3.0 或 RideScreen 1.4 及更高版本。', need_fonts: '此样式需要 RideScreen AA 3.1 或 RideScreen 1.5 及更高版本。',
+    need_group: '此样式需要 RideScreen 3.0 (Android) 或 RideScreen 1.4 (iPhone) 及更高版本。', need_fonts: '此样式需要 RideScreen 3.1 (Android) 或 RideScreen 1.5 (iPhone) 及更高版本。',
   },
 };
 

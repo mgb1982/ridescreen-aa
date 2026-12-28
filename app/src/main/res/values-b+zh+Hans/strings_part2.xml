@@ -72,7 +72,7 @@
     <string name="setup_share_json">分享 JSON</string>
     <string name="setup_import">导入…</string>
     <string name="setup_supported_bikes">支持的摩托车</string>
-    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen AA · 基于 OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
+    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen · 基于 OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
     <string name="trip_trip_computer">行车电脑</string>
     <string name="trip_saved_trips">已保存行程</string>
     <string name="trip_waiting_for_gps">正在等待 GPS…</string>
@@ -221,21 +221,21 @@
     <string name="main_bike_search_hint">摩托车仪表搜索 — 在此输入</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_title">RideScreen AA — Android Auto</string>
+    <string name="notif_aa_title">RideScreen — Android Auto</string>
     <string name="notif_aa_reconnecting">正在重新连接摩托车仪表…</string>
     <string name="notif_aa_receiving">正在为摩托车仪表接收 Android Auto — 点按打开</string>
     <string name="notif_bike_reconnected">摩托车已重新连接</string>
     <string name="notif_tap_resume">点按恢复投屏到仪表</string>
     <string name="notif_tap_for_trip">点按记录此行程 — Android 阻止了后台 GPS</string>
     <string name="bgloc_title">手机放在口袋里也能记录行程</string>
-    <string name="bgloc_body">RideScreen AA 会收集位置数据，用于记录你的行程、保存停车位置，以及在你开启时用于摔车检测和实时位置共享。即使应用已关闭或未在使用，也会收集位置数据。\n\n当应用通过 Bluetooth 自动启动时，只有你在下一个页面选择“%1$s”，Android 才会给它完整的 GPS。</string>
+    <string name="bgloc_body">RideScreen 会收集位置数据，用于记录你的行程、保存停车位置，以及在你开启时用于摔车检测和实时位置共享。即使应用已关闭或未在使用，也会收集位置数据。\n\n当应用通过 Bluetooth 自动启动时，只有你在下一个页面选择“%1$s”，Android 才会给它完整的 GPS。</string>
     <string name="bgloc_option">始终允许</string>
     <string name="bgloc_allow">继续</string>
     <string name="bgloc_later">以后再说</string>
-    <string name="notif_map_title">RideScreen AA 地图</string>
+    <string name="notif_map_title">RideScreen 地图</string>
     <string name="notif_map_text">地图显示在仪表上 — 车把按键按你的按键映射工作</string>
     <string name="notif_mirror_channel">屏幕镜像</string>
-    <string name="notif_mirror_title">RideScreen AA</string>
+    <string name="notif_mirror_title">RideScreen</string>
     <string name="notif_mirror_text">正在将屏幕镜像到摩托车</string>
     <string name="notif_media_channel">摩托车按键控制</string>
     <string name="notif_media_title">Android Auto 控制</string>
@@ -328,14 +328,14 @@
     <string name="garage_remove_message">这会清除它的配对、照片和设置。之后你可以重新扫描仪表二维码，或再次输入 Wi‑Fi。</string>
     <!-- WifiGate -->
     <string name="wifigate_notif_title">打开 Wi‑Fi</string>
-    <string name="wifigate_notif_text">RideScreen AA 无法连接摩托车 — 点按打开 Wi‑Fi 设置。</string>
+    <string name="wifigate_notif_text">RideScreen 无法连接摩托车 — 点按打开 Wi‑Fi 设置。</string>
     <!-- Crash recovery dialog -->
-    <string name="crash_dialog_message">RideScreen AA 上次意外关闭。日志和崩溃报告已保存 — 打开日志并点按“分享日志”，让我们看看发生了什么。</string>
+    <string name="crash_dialog_message">RideScreen 上次意外关闭。日志和崩溃报告已保存 — 打开日志并点按“分享日志”，让我们看看发生了什么。</string>
     <string name="crash_dialog_share">分享日志</string>
     <string name="crash_dialog_keep">保留日志</string>
     <string name="crash_dialog_dismiss">忽略</string>
     <!-- Button mapping -->
-    <string name="buttons_overlay_settings_hint">打开 设置 → 应用 → RideScreen AA → 显示在其他应用上层</string>
+    <string name="buttons_overlay_settings_hint">打开 设置 → 应用 → RideScreen → 显示在其他应用上层</string>
     <!-- DependencyPrompt -->
     <string name="dep_aa_title">Google Android Auto</string>
     <string name="dep_aa_detail">将 Maps / Waze 投屏到仪表需要它。请从 Play Store 安装。</string>
@@ -348,8 +348,8 @@
     <string name="dep_mic_title">麦克风（可选）</string>
     <string name="dep_mic_detail">控制板上的语音 / 助手需要它。你可以在使用语音时再授予。</string>
     <string name="dep_overlay_title">显示在其他应用上层（可选）</string>
-    <string name="dep_overlay_detail">让 RideScreen AA 在长时间停车后无需点按通知即可重新启动 Android Auto。</string>
-    <string name="dep_header">RideScreen AA 需要先在这部手机上准备好以下几项，才能与你的摩托车通信：</string>
+    <string name="dep_overlay_detail">让 RideScreen 在长时间停车后无需点按通知即可重新启动 Android Auto。</string>
+    <string name="dep_header">RideScreen 需要先在这部手机上准备好以下几项，才能与你的摩托车通信：</string>
     <string name="dep_recommended">推荐：</string>
     <string name="dep_dialog_title">缺少依赖项</string>
     <string name="dep_btn_install_aa">安装 Android Auto</string>

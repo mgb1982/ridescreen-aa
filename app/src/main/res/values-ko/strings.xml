@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="about_copyright">© 2026 Alexandru</string>
     <string name="about_copyright_body">Maintained by Alexandru (zanderp). Free software under the GNU AGPL v3 or later — see LICENSE and NOTICE in the repository for the full copyright and attribution text.</string>
     <string name="about_license_body">You may use, study, share, and modify this app under the AGPL. If you redistribute a modified version (including as a network service), you must offer the complete corresponding source under the same license.</string>
     <string name="about_credits">Built on the open-cfmoto community lineage:\n\n• dcoletto / coletz — original QR &amp; EasyConn work\n• BojanJ — Android Auto receiver integration\n• richardbizik — 1000 MT‑X support\n• ionutradu252 / open-cflink — handlebar controls, margins, reconnect &amp; polish\n• eugen0309 — Wi‑Fi Direct / CL‑C450 path\n• headunit-revived — Android Auto projection stack (AGPL)\n\nAnd everyone who tested bikes, shared logs, and filed issues.</string>
-    <string name="about_disclaimer">RideScreen AA is an independent community project. It is not affiliated with, endorsed by, or sponsored by CFMOTO, Carbit, Google, Android Auto, or other brands that license EasyConnect-style dashes (including Voge, Zontes, Moto Morini, Benelli, QJ Motor, Morbidelli, and Longjia). CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto, and related marks are trademarks of their respective owners. Use at your own risk — set your route before you ride.</string>
+    <string name="about_disclaimer">RideScreen is an independent community project. It is not affiliated with, endorsed by, or sponsored by CFMOTO, Carbit, Google, Android Auto, or other brands that license EasyConnect-style dashes (including Voge, Zontes, Moto Morini, Benelli, QJ Motor, Morbidelli, and Longjia). CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto, and related marks are trademarks of their respective owners. Use at your own risk — set your route before you ride.</string>
     <string name="supported_bikes_intro">Works with CFMoto MotoPlay / EasyConnect and other Carbit-framework dashes that show a pairing QR. No T‑BOX required. US and international — if you see the QR, try Connect.</string>
     <string name="supported_bikes_confirmed_title">Confirmed with OpenCfMoto</string>
     <string name="supported_bikes_confirmed">CFMoto: 800MT (MT‑X / Explore / Explore GT) · 1000 MT‑X · 800NK (US CRCP) · 800NK Advanced · 450SR (+ SR‑S / TC) · 450CL‑C / CL‑C450 · 150SC scooter\nOther: Voge DS800 Rally · Moto Morini X-Cape 649 · Moto Morini X-Cape 700 · Moto Morini Seiemmezzo · Morbidelli T1002VX</string>
@@ -178,7 +178,7 @@
     <string name="main_search_a_place_or_address">Search a place or address…</string>
     <string name="main_go">Go</string>
     <string name="main_rider_tips">Rider tips</string>
-    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Connect — start Android Auto on the dash (becomes Stop while linked).\n• Map — RideScreen AA map / GPX (not Google Maps). Mirror — cast phone screen.\n• While connected, Map / Mirror switch what the dash shows.\n• Dash view &amp; Controls — phone HUD and D-pad / handlebar.</string>
+    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Connect — start Android Auto on the dash (becomes Stop while linked).\n• Map — RideScreen map / GPX (not Google Maps). Mirror — cast phone screen.\n• While connected, Map / Mirror switch what the dash shows.\n• Dash view &amp; Controls — phone HUD and D-pad / handlebar.</string>
     <string name="main_about_credits">About &amp; credits</string>
     <string name="main_check_for_update">Check for update</string>
     <string name="main_report_a_problem">Report a problem</string>
@@ -201,7 +201,7 @@
     <string name="setup_a_one_time_setup_so_android_auto_can_project_to_">Android Auto가 바이크 디스플레이에 투사할 수 있도록 한 번만 하는 설정이며, 디스플레이 및 배터리 옵션도 포함됩니다.</string>
     <string name="setup_get_started">Get started</string>
     <string name="setup_1_android_auto">1. Android Auto</string>
-    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto runs Maps/Waze. RideScreen AA relays its screen to the bike.</string>
+    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto runs Maps/Waze. RideScreen relays its screen to the bike.</string>
     <string name="setup_install_android_auto">Install Android Auto</string>
     <string name="setup_2_permissions">2. Permissions</string>
     <string name="setup_camera_scan_the_dash_qr_location_join_the_bike_w">Camera (scan the dash QR), Location (join the bike Wi-Fi), Notifications (keep running while you ride).</string>
@@ -295,7 +295,7 @@
     <string name="setup_share_json">Share JSON</string>
     <string name="setup_import">Import…</string>
     <string name="setup_supported_bikes">Supported bikes</string>
-    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen AA · based on OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
+    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen · based on OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
     <string name="trip_trip_computer">Trip computer</string>
     <string name="trip_saved_trips">Saved trips</string>
     <string name="trip_waiting_for_gps">Waiting for GPS…</string>
@@ -406,21 +406,21 @@
     <string name="main_bike_search_hint">Bike dash search — type here</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_title">RideScreen AA — Android Auto</string>
+    <string name="notif_aa_title">RideScreen — Android Auto</string>
     <string name="notif_aa_reconnecting">Reconnecting to the bike dash…</string>
     <string name="notif_aa_receiving">Receiving Android Auto for the bike dash — tap to open</string>
     <string name="notif_bike_reconnected">Bike reconnected</string>
     <string name="notif_tap_resume">Tap to resume projection to the dash</string>
     <string name="notif_tap_for_trip">탭하여 주행 기록 — Android가 백그라운드 GPS를 차단했습니다</string>
     <string name="bgloc_title">휴대폰을 주머니에 넣고 주행 기록</string>
-    <string name="bgloc_body">RideScreen AA는 주행 기록, 주차 위치 저장, 그리고 켜 둔 경우 사고 감지와 실시간 위치 공유를 위해 위치 데이터를 수집합니다. 앱이 닫혀 있거나 사용 중이 아닐 때도 수집합니다.\n\n앱이 블루투스로 자동 시작될 때 Android는 다음 화면에서 \"%1$s\"을 선택해야만 앱에 전체 GPS를 제공합니다.</string>
+    <string name="bgloc_body">RideScreen은 주행 기록, 주차 위치 저장, 그리고 켜 둔 경우 사고 감지와 실시간 위치 공유를 위해 위치 데이터를 수집합니다. 앱이 닫혀 있거나 사용 중이 아닐 때도 수집합니다.\n\n앱이 블루투스로 자동 시작될 때 Android는 다음 화면에서 \"%1$s\"을 선택해야만 앱에 전체 GPS를 제공합니다.</string>
     <string name="bgloc_option">항상 허용</string>
     <string name="bgloc_allow">계속</string>
     <string name="bgloc_later">나중에</string>
-    <string name="notif_map_title">RideScreen AA Map</string>
+    <string name="notif_map_title">RideScreen Map</string>
     <string name="notif_map_text">Map on the dash — handlebars use your button mapping</string>
     <string name="notif_mirror_channel">Screen mirroring</string>
-    <string name="notif_mirror_title">RideScreen AA</string>
+    <string name="notif_mirror_title">RideScreen</string>
     <string name="notif_mirror_text">Mirroring screen to bike</string>
     <string name="notif_media_channel">Bike button control</string>
     <string name="notif_media_title">Android Auto control</string>
@@ -478,7 +478,7 @@
     <string name="setup_aa_dpi_desc">자동은 오토바이 프로필을 따릅니다. DPI를 높이면 지도와 AA 화면 요소가 커집니다(TFT 글꼴이 너무 작을 때 유용).</string>
     <string name="setup_aa_dpi_auto">자동</string>
     <string name="setup_bt_trigger">Bluetooth 기기가 연결되면 연결</string>
-    <string name="setup_bt_trigger_desc">선택 사항입니다. 먼저 트리거 기기(헬멧 리모컨, 워치)를 페어링하세요. 다음에 그 기기가 연결되면 저장된 오토바이로 RideScreen AA가 연결을 시작합니다.</string>
+    <string name="setup_bt_trigger_desc">선택 사항입니다. 먼저 트리거 기기(헬멧 리모컨, 워치)를 페어링하세요. 다음에 그 기기가 연결되면 저장된 오토바이로 RideScreen이 연결을 시작합니다.</string>
     <string name="setup_bt_trigger_pick">페어링된 기기 선택</string>
     <string name="setup_bt_trigger_none">끔</string>
     <string name="setup_bt_trigger_set">트리거: %1$s</string>
@@ -508,7 +508,7 @@
     <string name="gpx_downloading_roadside_poi">도로변 POI를 내려받는 중…</string>
     <string name="gpx_no_roadside_poi_in_corridor">이 경로에 도로변 POI가 없습니다</string>
     <string name="gpx_roadside_poi_count">도로변 POI: %1$d개 (주유소, 주차, 음식점…)</string>
-    <string name="gpx_export_map_subject">RideScreen AA 지도 데이터</string>
+    <string name="gpx_export_map_subject">RideScreen 지도 데이터</string>
     <string name="gpx_export_map_chooser">지도 데이터 내보내기</string>
     <string name="gpx_export_failed">내보내기 실패: %1$s</string>
     <string name="gpx_free_ride_place">자유 주행</string>
@@ -548,7 +548,7 @@
     <string name="main_report_hint_problem">무엇이 잘못되었나요?</string>
     <string name="main_report_hint_bike_model">오토바이 모델 (예: 800NK Advanced)</string>
     <string name="main_report_hint_year">연식 (선택)</string>
-    <string name="main_mirror_leave_shared_app">화면에 공유 앱을 그대로 두기 (RideScreen AA는 알림에 남아 있음)</string>
+    <string name="main_mirror_leave_shared_app">화면에 공유 앱을 그대로 두기 (RideScreen은 알림에 남아 있음)</string>
     <string name="main_share_problem_report">문제 보고서 공유</string>
     <string name="margins_summary_none">없음 — Android Auto가 계기판 전체를 사용합니다</string>
     <string name="margins_summary_profile_default">위 %1$d · 아래 %2$d · 왼쪽 %3$d · 오른쪽 %4$d px (프로필 기본값)</string>
@@ -697,12 +697,12 @@
         <item quantity="other">주행 %1$d회 · %2$.1f km</item>
     </plurals>
     <string name="wifigate_notif_title">Wi‑Fi 켜기</string>
-    <string name="wifigate_notif_text">RideScreen AA가 바이크에 연결할 수 없습니다 — 눌러서 Wi‑Fi 설정을 여세요.</string>
-    <string name="crash_dialog_message">RideScreen AA가 지난번에 예기치 않게 종료되었습니다. 로그와 충돌 보고서가 저장되었습니다. 로그를 열고 로그 공유를 눌러 무슨 일이 있었는지 확인할 수 있게 해 주세요.</string>
+    <string name="wifigate_notif_text">RideScreen이 바이크에 연결할 수 없습니다 — 눌러서 Wi‑Fi 설정을 여세요.</string>
+    <string name="crash_dialog_message">RideScreen이 지난번에 예기치 않게 종료되었습니다. 로그와 충돌 보고서가 저장되었습니다. 로그를 열고 로그 공유를 눌러 무슨 일이 있었는지 확인할 수 있게 해 주세요.</string>
     <string name="crash_dialog_share">로그 공유</string>
     <string name="crash_dialog_keep">로그 유지</string>
     <string name="crash_dialog_dismiss">닫기</string>
-    <string name="buttons_overlay_settings_hint">설정 → 앱 → RideScreen AA → 다른 앱 위에 표시를 여세요</string>
+    <string name="buttons_overlay_settings_hint">설정 → 앱 → RideScreen → 다른 앱 위에 표시를 여세요</string>
     <string name="dep_aa_title">Google Android Auto</string>
     <string name="dep_aa_detail">Maps / Waze를 바이크 디스플레이에 투사하려면 필요합니다. Play Store에서 설치하세요.</string>
     <string name="dep_gms_title">Google Play services</string>
@@ -714,8 +714,8 @@
     <string name="dep_mic_title">마이크 (선택 사항)</string>
     <string name="dep_mic_detail">패드의 Voice / Assistant에 필요합니다. Voice를 사용할 때 나중에 허용할 수 있습니다.</string>
     <string name="dep_overlay_title">다른 앱 위에 표시 (선택 사항)</string>
-    <string name="dep_overlay_detail">긴 정차 후 알림을 누르지 않고도 RideScreen AA가 Android Auto를 다시 실행할 수 있게 합니다.</string>
-    <string name="dep_header">RideScreen AA가 바이크와 통신하려면 이 휴대폰에서 몇 가지가 필요합니다:</string>
+    <string name="dep_overlay_detail">긴 정차 후 알림을 누르지 않고도 RideScreen이 Android Auto를 다시 실행할 수 있게 합니다.</string>
+    <string name="dep_header">RideScreen이 바이크와 통신하려면 이 휴대폰에서 몇 가지가 필요합니다:</string>
     <string name="dep_recommended">권장:</string>
     <string name="dep_dialog_title">누락된 종속 항목</string>
     <string name="dep_btn_install_aa">Android Auto 설치</string>

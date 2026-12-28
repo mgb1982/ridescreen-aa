@@ -33,8 +33,8 @@
     <string name="share_rides">percursos</string>
     <string name="share_hours">horas a conduzir</string>
     <string name="share_all_title">Tudo o que conduzi desde %1$s</string>
-    <string name="share_footer">Android Auto no painel · RideScreen AA</string>
-    <string name="share_text">Conduzi com o RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto no painel · RideScreen</string>
+    <string name="share_text">Conduzi com o RideScreen 🏍️</string>
     <string name="share_chooser">Partilhar percurso</string>
     <string name="all_rides_button">🗺 Todos</string>
     <string name="all_rides_title">Tudo o que conduzi</string>

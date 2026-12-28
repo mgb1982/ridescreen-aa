@@ -30,8 +30,8 @@
     <string name="week_line_fuel_eur">Palivo: asi %1$s € (%2$s l)</string>
     <string name="week_line_fuel_l">Palivo: asi %1$s l</string>
     <string name="week_line_streak">🔥 Série: %1$d dní v řadě</string>
-    <string name="arrive_sms_home">Jedu domů, budu tam kolem %1$s (asi za %2$d min). — automatická zpráva od RideScreen AA</string>
-    <string name="arrive_sms_work">Jedu do práce, budu tam kolem %1$s (asi za %2$d min). — automatická zpráva od RideScreen AA</string>
+    <string name="arrive_sms_home">Jedu domů, budu tam kolem %1$s (asi za %2$d min). — automatická zpráva od RideScreen</string>
+    <string name="arrive_sms_work">Jedu do práce, budu tam kolem %1$s (asi za %2$d min). — automatická zpráva od RideScreen</string>
     <string name="arrive_sent">📨 %1$s ví, že dorazíte kolem %2$s</string>
     <string name="arrive_who">📨 Říct, až vyrazím: %1$s</string>
     <string name="arrive_none">📨 Říct někomu, až vyrazím…</string>
@@ -99,7 +99,7 @@
     <string name="tv_style">Styl</string>
     <string name="tv_map">Mapa</string>
     <string name="tv_cards">Úvodní a závěrečné karty (název, mapa a souhrn)</string>
-    <string name="tv_watermark">„Vytvořeno s RideScreen AA“ na závěrečné kartě</string>
+    <string name="tv_watermark">„Vytvořeno s RideScreen“ na závěrečné kartě</string>
     <string name="tv_speed_title">Rychlost</string>
     <string name="tv_sync_title">Synchronizace dat</string>
     <string name="tv_sync_help">Pokud rychlost nebo mapa předbíhají obraz nebo za ním zaostávají, posuňte je zde. Platí pro všechny klipy a náhled ukáže výsledek.</string>
@@ -121,7 +121,7 @@
     <string name="tvl_time">ČAS</string>
     <string name="tvl_avg">PRŮMĚR</string>
     <string name="tvl_max">NEJVYŠŠÍ RYCHLOST</string>
-    <string name="tvl_watermark">Vytvořeno s RideScreen AA</string>
+    <string name="tvl_watermark">Vytvořeno s RideScreen</string>
     <string name="tv_made_title">Videa, která jste z této jízdy vytvořili</string>
     <string name="tv_button_made">🎬 Video · vytvořeno %1$d</string>
     <string name="conn_detail_hus_wedged">Android Auto v telefonu se zaseklo: převzalo spojení, ale neodpovídá. Restartujte jeho server hlavní jednotky (tlačítko níže: ⋮ → Zastavit server hlavní jednotky, pak Spustit server hlavní jednotky) a znovu klepněte na Připojit.</string>
@@ -158,9 +158,9 @@
     <string name="bike_picker_other">Jiný motocykl (automatické nastavení)</string>
     <string name="bike_picker_menu">Model motocyklu…</string>
     <string name="stat_speed_now">právě teď</string>
-    <string name="remote_service_label">RideScreen AA · ovladač na řídítkách</string>
+    <string name="remote_service_label">RideScreen · ovladač na řídítkách</string>
     <string name="remote_service_summary">Umožní vybranému ovladači na řídítkách ovládat Android Auto na desce.</string>
-    <string name="remote_service_desc">Čte pouze klávesy ovladače, který jste vybrali v RideScreen AA → Ovládání, a jen když je Android Auto na desce. Nečte obrazovku, co píšete, ani jiné aplikace. Jiné ovladače, motocykl a interkom fungují jako obvykle.</string>
+    <string name="remote_service_desc">Čte pouze klávesy ovladače, který jste vybrali v RideScreen → Ovládání, a jen když je Android Auto na desce. Nečte obrazovku, co píšete, ani jiné aplikace. Jiné ovladače, motocykl a interkom fungují jako obvykle.</string>
     <string name="remote_dedicated_title">Ovladač jen pro Android Auto</string>
     <string name="remote_dedicated_desc">Vyberte Bluetooth ovladač na řídítkách: když je Android Auto na desce, jeho tlačítka ovládají Android Auto (+/− nahoru/dolů, ‹/› vlevo/vpravo, střed = OK, podržení = domů, dvojklik = zpět) a nikdy se nedotýkají hudby ani hlasitosti. Interkom dál ovládá hudbu.</string>
     <string name="remote_dedicated_pick">Vybrat ovladač…</string>
@@ -170,7 +170,7 @@
     <string name="remote_dedicated_ready">✓ %1$s ovládá Android Auto.</string>
     <string name="remote_dedicated_no_devices">Není připojen žádný ovladač. Spárujte ho v nastavení Bluetooth Androidu, stiskněte kterékoli jeho tlačítko a zkuste to znovu. (Interkomy a sluchátka se tu nezobrazují: dál ovládají hudbu.)</string>
     <string name="remote_dedicated_remove">Odebrat</string>
-    <string name="remote_dedicated_service_explain">Aby ovladač fungoval se zamčeným telefonem, zapněte v Přístupnosti položku «RideScreen AA · ovladač na řídítkách». Čte klávesy tohoto ovladače jen tehdy, když je Android Auto na desce.</string>
+    <string name="remote_dedicated_service_explain">Aby ovladač fungoval se zamčeným telefonem, zapněte v Přístupnosti položku «RideScreen · ovladač na řídítkách». Čte klávesy tohoto ovladače jen tehdy, když je Android Auto na desce.</string>
     <string name="help_interfaces">💡 Původní deska při připojení</string>
     <string name="help_interfaces_title">💡 Původní deska při připojení</string>
     <string name="help_interfaces_body">Připojte se na rozhraní zrcadlení obrazovky desky jako obvykle (u 125X obrazovka 3). Jakmile je Android Auto na desce, můžete přepnout na jiné rozhraní a zobrazit původní desku motocyklu: aplikace zůstane připojená a dál zaznamenává jízdu a Android Auto běží na pozadí.\n\nKdyž se vrátíte na rozhraní zrcadlení obrazovky, Android Auto tam je hned.\n\nDeska zapíná Wi‑Fi jen na tomto rozhraní, takže první připojení se musí vždy provést právě tam.</string>
@@ -186,7 +186,7 @@
     <string name="ext_control_copy">Kopírovat názvy akcí</string>
     <string name="ext_control_copied">Zkopírováno</string>
     <string name="xiaomi_autostart_title">Připojit se samo na Xiaomi</string>
-    <string name="xiaomi_autostart_body">Na telefonech Xiaomi, Redmi a POCO může RideScreen AA začít samo, až se Bluetooth motocyklu připojí, jen pokud je zapnutý „Automatické spuštění“.\n\nZapněte ho pro RideScreen AA na další obrazovce. Když tam budete, nastavte úsporný režim na „Bez omezení“.</string>
+    <string name="xiaomi_autostart_body">Na telefonech Xiaomi, Redmi a POCO může RideScreen začít samo, až se Bluetooth motocyklu připojí, jen pokud je zapnutý „Automatické spuštění“.\n\nZapněte ho pro RideScreen na další obrazovce. Když tam budete, nastavte úsporný režim na „Bez omezení“.</string>
     <string name="xiaomi_autostart_open">Otevřít nastavení</string>
     <string name="stat_clock_fix">kontrola ⚠ klepnutí</string>
     <string name="clock_fix_title">Nastavit hodiny na desce</string>

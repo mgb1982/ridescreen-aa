@@ -29,6 +29,6 @@
     <string name="backup_full_save">Salvează copia completă</string>
     <string name="backup_full_restore">Restabilește copia</string>
     <string name="backup_restore_title">Restabilești copia completă?</string>
-    <string name="backup_restore_message">Copie din %1$s (RideScreen AA %2$s).\n\nÎnlocuiește setările, traseele, locurile și motocicletele de pe acest telefon cu cele din copie. Apoi aplicația repornește.</string>
+    <string name="backup_restore_message">Copie din %1$s (RideScreen %2$s).\n\nÎnlocuiește setările, traseele, locurile și motocicletele de pe acest telefon cu cele din copie. Apoi aplicația repornește.</string>
     <string name="backup_restore_confirm">Restabilește</string>
 </resources>

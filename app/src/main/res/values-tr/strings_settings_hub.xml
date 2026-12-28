@@ -29,6 +29,6 @@
     <string name="backup_full_save">Tam yedeği kaydet</string>
     <string name="backup_full_restore">Yedeği geri yükle</string>
     <string name="backup_restore_title">Tam yedek geri yüklensin mi?</string>
-    <string name="backup_restore_message">%1$s tarihli yedek (RideScreen AA %2$s).\n\nBu telefondaki ayarları, sürüşleri, yerleri ve motorları yedekteki verilerle değiştirir. Ardından uygulama yeniden başlar.</string>
+    <string name="backup_restore_message">%1$s tarihli yedek (RideScreen %2$s).\n\nBu telefondaki ayarları, sürüşleri, yerleri ve motorları yedekteki verilerle değiştirir. Ardından uygulama yeniden başlar.</string>
     <string name="backup_restore_confirm">Geri yükle</string>
 </resources>

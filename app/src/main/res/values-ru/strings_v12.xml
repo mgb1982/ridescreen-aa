@@ -33,8 +33,8 @@
     <string name="share_rides">поездки</string>
     <string name="share_hours">часов в пути</string>
     <string name="share_all_title">Всё, что я проехал с %1$s</string>
-    <string name="share_footer">Android Auto на дисплее · RideScreen AA</string>
-    <string name="share_text">Поездка с RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto на дисплее · RideScreen</string>
+    <string name="share_text">Поездка с RideScreen 🏍️</string>
     <string name="share_chooser">Поделиться поездкой</string>
     <string name="all_rides_button">🗺 Все</string>
     <string name="all_rides_title">Всё, что я проехал</string>

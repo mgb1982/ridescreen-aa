@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Tur</string>
     <string name="map_dash_type_phone_hint">TELEFONUN klavyesiyle yaz…</string>
     <string name="map_dash_type_phone_status">⌨ TELEFONDA yaz — sonuçlar burada çıkar</string>
-    <string name="map_dash_open_app_on_phone">Telefonda RideScreen AA\'yı aç, sonra yaz</string>
+    <string name="map_dash_open_app_on_phone">Telefonda RideScreen\'i aç, sonra yaz</string>
     <string name="map_dash_search_hint">Yer veya adres ara</string>
     <string name="map_dash_gps_navigate_to">GPS… · %1$s hedefine git</string>
     <string name="map_dash_straight_line">Düz çizgi (karayolu rotası yok)</string>

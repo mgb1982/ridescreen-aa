@@ -31,8 +31,8 @@
     <string name="week_line_fuel_eur">油费：约 %1$s €（%2$s L）</string>
     <string name="week_line_fuel_l">油耗：约 %1$s L</string>
     <string name="week_line_streak">🔥 连续：%1$d 天</string>
-    <string name="arrive_sms_home">我在回家路上，大约 %1$s 到（约 %2$d 分钟）。—— RideScreen AA 自动发送</string>
-    <string name="arrive_sms_work">我在去上班的路上，大约 %1$s 到（约 %2$d 分钟）。—— RideScreen AA 自动发送</string>
+    <string name="arrive_sms_home">我在回家路上，大约 %1$s 到（约 %2$d 分钟）。—— RideScreen 自动发送</string>
+    <string name="arrive_sms_work">我在去上班的路上，大约 %1$s 到（约 %2$d 分钟）。—— RideScreen 自动发送</string>
     <string name="arrive_sent">📨 %1$s 已知道你大约 %2$s 到</string>
     <string name="arrive_who">📨 出发时通知：%1$s</string>
     <string name="arrive_none">📨 出发时通知某人…</string>
@@ -102,7 +102,7 @@
     <string name="tv_style">风格</string>
     <string name="tv_map">地图</string>
     <string name="tv_cards">片头和片尾（标题、地图和总结）</string>
-    <string name="tv_watermark">片尾显示“由 RideScreen AA 生成”</string>
+    <string name="tv_watermark">片尾显示“由 RideScreen 生成”</string>
     <string name="tv_speed_title">速度</string>
     <string name="tv_sync_title">数据同步</string>
     <string name="tv_sync_help">如果速度或地图比画面快或慢，可以在这里调整。设置会应用到所有片段，预览会显示效果。</string>
@@ -124,7 +124,7 @@
     <string name="tvl_time">时间</string>
     <string name="tvl_avg">平均</string>
     <string name="tvl_max">最高速度</string>
-    <string name="tvl_watermark">由 RideScreen AA 生成</string>
+    <string name="tvl_watermark">由 RideScreen 生成</string>
     <string name="tv_made_title">你为这次行程制作的视频</string>
     <string name="tv_button_made">🎬 视频 · 已制作 %1$d 个</string>
     <string name="conn_detail_hus_wedged">手机上的 Android Auto 卡住了：它接受了连接但没有响应。请重启它的车机服务器（下方按钮：⋮ → “Stop head unit server”，再点“Start head unit server”），然后重新点按“连接”。</string>
@@ -161,9 +161,9 @@
     <string name="bike_picker_other">其他摩托车（自动设置）</string>
     <string name="bike_picker_menu">摩托车型号…</string>
     <string name="stat_speed_now">当前</string>
-    <string name="remote_service_label">RideScreen AA · 车把遥控器</string>
+    <string name="remote_service_label">RideScreen · 车把遥控器</string>
     <string name="remote_service_summary">让你选择的车把遥控器在仪表上操作 Android Auto。</string>
-    <string name="remote_service_desc">只读取你在 RideScreen AA → 控制 中选择的遥控器的按键，而且只在仪表显示 Android Auto 时读取。不会读取屏幕内容、你输入的文字或其他应用。其他遥控器、摩托车和头盔对讲机照常工作。</string>
+    <string name="remote_service_desc">只读取你在 RideScreen → 控制 中选择的遥控器的按键，而且只在仪表显示 Android Auto 时读取。不会读取屏幕内容、你输入的文字或其他应用。其他遥控器、摩托车和头盔对讲机照常工作。</string>
     <string name="remote_dedicated_title">Android Auto 专用遥控器</string>
     <string name="remote_dedicated_desc">选择一个蓝牙车把遥控器：仪表显示 Android Auto 时，它的按键用于在 Android Auto 中移动（+/− 上/下，‹/› 左/右，中键 = 确定，长按 = 主页，双击 = 返回），绝不会改动音乐或音量。头盔对讲机继续控制音乐。</string>
     <string name="remote_dedicated_pick">选择遥控器…</string>
@@ -173,7 +173,7 @@
     <string name="remote_dedicated_ready">✓ %1$s 正在控制 Android Auto。</string>
     <string name="remote_dedicated_no_devices">没有已连接的遥控器。请在 Android 的蓝牙设置中配对，按下它的任意按键后再试。（头盔对讲机和耳机不会出现在这里：它们继续控制音乐。）</string>
     <string name="remote_dedicated_remove">移除</string>
-    <string name="remote_dedicated_service_explain">要在手机锁屏时使用遥控器，请在“无障碍”中开启“RideScreen AA · 车把遥控器”。它只在仪表显示 Android Auto 时读取该遥控器的按键。</string>
+    <string name="remote_dedicated_service_explain">要在手机锁屏时使用遥控器，请在“无障碍”中开启“RideScreen · 车把遥控器”。它只在仪表显示 Android Auto 时读取该遥控器的按键。</string>
     <string name="help_interfaces">💡 连接时查看原厂仪表</string>
     <string name="help_interfaces_title">💡 连接时查看原厂仪表</string>
     <string name="help_interfaces_body">像平常一样在仪表的投屏界面上连接（125X 上是第 3 个界面）。仪表显示 Android Auto 后，你可以切换到其他界面查看摩托车的原厂仪表：应用保持连接并继续记录行程，Android Auto 也在后台继续运行。\n\n切回投屏界面，Android Auto 会立即出现。\n\n仪表只在投屏界面打开 Wi‑Fi，所以第一次连接必须在那里进行。</string>
@@ -189,7 +189,7 @@
     <string name="ext_control_copy">复制动作名称</string>
     <string name="ext_control_copied">已复制</string>
     <string name="xiaomi_autostart_title">小米手机上自动连接</string>
-    <string name="xiaomi_autostart_body">在小米、Redmi 和 POCO 手机上，只有开启“自启动”后，RideScreen AA 才能在摩托车的蓝牙连接时自动启动。\n\n请在下一个页面为 RideScreen AA 开启它。顺便把省电策略设为“无限制”。</string>
+    <string name="xiaomi_autostart_body">在小米、Redmi 和 POCO 手机上，只有开启“自启动”后，RideScreen 才能在摩托车的蓝牙连接时自动启动。\n\n请在下一个页面为 RideScreen 开启它。顺便把省电策略设为“无限制”。</string>
     <string name="xiaomi_autostart_open">打开设置</string>
     <string name="stat_clock_fix">检查 ⚠ 点按</string>
     <string name="clock_fix_title">校准仪表时间</string>

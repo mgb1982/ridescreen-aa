@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="about_copyright">© 2026 Alexandru</string>
     <string name="about_copyright_body">Поддерживается Александром (zanderp). Свободное программное обеспечение под лицензией GNU AGPL v3 или более поздней версии. Полный текст авторских прав и сведения об атрибуции см. в файлах LICENSE и NOTICE в репозитории.</string>
     <string name="about_license_body">Ты можешь использовать, изучать, распространять и изменять это приложение на условиях AGPL. Если ты распространяешь изменённую версию, в том числе как сетевую службу, необходимо предоставить полный соответствующий исходный код на тех же условиях лицензии.</string>
     <string name="about_credits">Создано на основе сообщества open-cfmoto:\n\n• dcoletto / coletz — исходная работа с QR и EasyConn\n• BojanJ — интеграция приёмника Android Auto\n• richardbizik — поддержка 1000 MT‑X\n• ionutradu252 / open-cflink — кнопки на руле, поля, переподключение и улучшения\n• eugen0309 — поддержка Wi‑Fi Direct / CL‑C450\n• Martin Escudero (martinescudero) — сервер головного устройства для Android Auto 17.4+\n• Glifaus — поддержание соединения Wi‑Fi Direct\n• sashop2001 — AA DPI, запуск по Bluetooth, болгарский перевод\n• Authoritt — заметки о телеметрии транспортных средств\n• headunit-revived — стек проекции Android Auto (AGPL)\n\nИ всем, кто тестировал мотоциклы, делился журналами и сообщал об ошибках.</string>
-    <string name="about_disclaimer">RideScreen AA — независимый общественный проект. Он не связан с CFMOTO, Carbit, Google, Android Auto и другими брендами, лицензирующими дисплеи на основе EasyConnect (в том числе Voge, Zontes, Moto Morini, Benelli, Rieju, QJ Motor, Morbidelli, Longjia и Kove), не одобрен и не спонсируется ими. CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto и связанные обозначения являются товарными знаками их владельцев. Используй приложение на свой риск: настрой маршрут до начала поездки.</string>
+    <string name="about_disclaimer">RideScreen — независимый общественный проект. Он не связан с CFMOTO, Carbit, Google, Android Auto и другими брендами, лицензирующими дисплеи на основе EasyConnect (в том числе Voge, Zontes, Moto Morini, Benelli, Rieju, QJ Motor, Morbidelli, Longjia и Kove), не одобрен и не спонсируется ими. CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto и связанные обозначения являются товарными знаками их владельцев. Используй приложение на свой риск: настрой маршрут до начала поездки.</string>
     <string name="supported_bikes_intro">Работает с CFMoto MotoPlay / EasyConnect и другими дисплеями на платформе Carbit, которые показывают QR-код сопряжения. T‑BOX не нужен. Для США и других регионов: если видишь QR-код, попробуй нажать «Подключить».</string>
     <string name="supported_bikes_confirmed_title">Подтверждено сообществом OpenCfMoto</string>
     <string name="supported_bikes_confirmed">CFMoto: 800MT (MT‑X / Explore / Explore GT / Ibex 800) · 1000 MT‑X · 800NK (US CRCP) · 800NK Advanced · 675NK · 675SR‑R · 700MT Adventure · 450MT · 450SR (+ SR‑S / TC) · 450CL‑C / CL‑C450 · 450NK · скутер 150SC · CFORCE 850 / 1000 · GOES Terrox 1000 / Gladiator G3 1000\nДругие: Voge DS800 Rally / DS900X · Moto Morini X-Cape 649 / 700 / Seiemmezzo · Benelli TRK 702 / 702X · Rieju 307 · Morbidelli T1002VX / T352X · QJ Motor SRK800RR / SRK450RR / SRK250RD / SRT 600 / SRV600</string>
@@ -15,7 +15,7 @@
     <string name="supported_bikes_full">Naked: 125NK · 450NK · 675NK · 800NK · 800NK Advanced · 800NK Sport · 800NK (US CRCP)\nСпорт: 300SR · 450SR · 450SR‑S · 450SR TC · 500SR VOOM · 675SR · 675SR‑R\nТуринг / Adventure: 450MT · 700MT · 700MT Adventure · 800MT‑X · 800MT Explore · 800MT Explore GT · 1000 MT‑X\nКруизеры: 450CL‑C · CL-C450\nСкутер: 150SC\nATV / SSV (TFT): CFORCE 800 · CFORCE 850 Touring · CFORCE 1000 · CFORCE 1000 Touring · GOES Terrox 1000 / Gladiator G3 1000\nДругие: U10 Pro (если на дисплее есть QR-код)</string>
     <string name="supported_bikes_unlikely_title">Обычно без QR-кода проекции</string>
     <string name="supported_bikes_unlikely">800MT Sport · 800MT Touring · 450SR World Champion Edition · 700CL‑X (Adventure / Heritage / Sport) · PAPIO — если только на твоём устройстве всё же не отображается QR-код.</string>
-    <string name="supported_bikes_footer">Исходный список OpenCfMoto: github.com/zanderp/open-cfmoto → docs/SUPPORTED-BIKES.md. Отчёты RideScreen AA и новые модели: github.com/mgb1982/ridescreen-aa/issues</string>
+    <string name="supported_bikes_footer">Исходный список OpenCfMoto: github.com/zanderp/open-cfmoto → docs/SUPPORTED-BIKES.md. Отчёты RideScreen и новые модели: github.com/mgb1982/ridescreen-aa/issues</string>
     <string name="about_about">О приложении</string>
     <string name="about_wireless_android_auto_for_carbit_easyconnect_das">Беспроводной Android Auto для дисплеев Carbit / EasyConnect (CFMoto MotoPlay и аналогичных систем).</string>
     <string name="about_community_support">Сообщество и поддержка</string>
@@ -45,7 +45,7 @@
     <string name="setup_aa_dpi_desc">Автоматический режим использует профиль мотоцикла. При более высоком DPI элементы Maps / Android Auto становятся крупнее; это полезно, если шрифт TFT слишком мелкий.</string>
     <string name="setup_aa_dpi_auto">Авто</string>
     <string name="setup_bt_trigger">Подключаться при подключении Bluetooth-устройства</string>
-    <string name="setup_bt_trigger_desc">Необязательно. Сначала сопряги устройство-триггер (пульт шлема, часы). При следующем подключении RideScreen AA запустит соединение с сохранённым мотоциклом.</string>
+    <string name="setup_bt_trigger_desc">Необязательно. Сначала сопряги устройство-триггер (пульт шлема, часы). При следующем подключении RideScreen запустит соединение с сохранённым мотоциклом.</string>
     <string name="setup_bt_trigger_pick">Выбрать сопряжённое устройство</string>
     <string name="setup_bt_trigger_none">Выкл.</string>
     <string name="setup_bt_trigger_set">Триггер: %1$s</string>
@@ -197,7 +197,7 @@
     <string name="gpx_downloading_roadside_poi">Скачивание точек интереса вдоль дороги…</string>
     <string name="gpx_no_roadside_poi_in_corridor">Вдоль этого коридора нет точек интереса</string>
     <string name="gpx_roadside_poi_count">Точки интереса вдоль дороги: %1$d (заправки, парковки, еда…)</string>
-    <string name="gpx_export_map_subject">Данные карты RideScreen AA</string>
+    <string name="gpx_export_map_subject">Данные карты RideScreen</string>
     <string name="gpx_export_map_chooser">Экспорт данных карты</string>
     <string name="gpx_export_failed">Не удалось экспортировать: %1$s</string>
     <string name="gpx_free_ride_place">Свободная поездка</string>
@@ -256,7 +256,7 @@
     <string name="main_search_a_place_or_address">Поиск места или адреса…</string>
     <string name="main_go">Перейти</string>
     <string name="main_rider_tips">Советы водителю</string>
-    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Подключить — запустить Android Auto на дисплее (при соединении кнопка становится «Остановить»).\n• Карта — карта / GPX RideScreen AA (не Google Maps). Зеркалирование — вывод экрана телефона.\n• При подключении кнопки «Карта» и «Зеркалирование» переключают изображение на дисплее.\n• Вид дисплея и Управление — HUD телефона, крестовина и кнопки руля.</string>
+    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Подключить — запустить Android Auto на дисплее (при соединении кнопка становится «Остановить»).\n• Карта — карта / GPX RideScreen (не Google Maps). Зеркалирование — вывод экрана телефона.\n• При подключении кнопки «Карта» и «Зеркалирование» переключают изображение на дисплее.\n• Вид дисплея и Управление — HUD телефона, крестовина и кнопки руля.</string>
     <string name="main_about_credits">О приложении и участниках</string>
     <string name="main_check_for_update">Проверить обновления</string>
     <string name="main_report_a_problem">Сообщить о проблеме</string>
@@ -264,7 +264,7 @@
     <string name="main_report_hint_problem">Что пошло не так?</string>
     <string name="main_report_hint_bike_model">Модель мотоцикла (например, 800NK Advanced)</string>
     <string name="main_report_hint_year">Год выпуска (необязательно)</string>
-    <string name="main_mirror_leave_shared_app">Оставить общую трансляцию на экране (RideScreen AA останется в уведомлении)</string>
+    <string name="main_mirror_leave_shared_app">Оставить общую трансляцию на экране (RideScreen останется в уведомлении)</string>
     <string name="main_share_problem_report">Поделиться отчётом о проблеме</string>
     <string name="main_diagnostics">Диагностика</string>
     <string name="main_share">Поделиться</string>
@@ -288,7 +288,7 @@
     <string name="setup_a_one_time_setup_so_android_auto_can_project_to_">Однократная настройка, чтобы Android Auto мог выводить изображение на дисплей мотоцикла, а также параметры экрана и батареи.</string>
     <string name="setup_get_started">Начать</string>
     <string name="setup_1_android_auto">1. Android Auto</string>
-    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto запускает Maps/Waze. RideScreen AA передаёт изображение на дисплей мотоцикла.</string>
+    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto запускает Maps/Waze. RideScreen передаёт изображение на дисплей мотоцикла.</string>
     <string name="setup_open_android_auto">Открыть Android Auto</string>
     <string name="setup_install_android_auto">Установить Android Auto</string>
     <string name="setup_2_permissions">2. Разрешения</string>
@@ -442,7 +442,7 @@
     <string name="setup_share_json">Поделиться JSON</string>
     <string name="setup_import">Импорт…</string>
     <string name="setup_supported_bikes">Поддерживаемые мотоциклы</string>
-    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen AA · на основе OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
+    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen · на основе OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
     <string name="trip_trip_computer">Компьютер поездки</string>
     <string name="trip_saved_trips">Сохранённые поездки</string>
     <string name="trip_waiting_for_gps">Ожидание GPS…</string>
@@ -594,21 +594,21 @@
     <string name="main_bike_search_hint">Поиск на дисплее мотоцикла — введи запрос здесь</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_title">RideScreen AA — Android Auto</string>
+    <string name="notif_aa_title">RideScreen — Android Auto</string>
     <string name="notif_aa_reconnecting">Переподключение к дисплею мотоцикла…</string>
     <string name="notif_aa_receiving">Приём Android Auto для дисплея мотоцикла — нажми, чтобы открыть</string>
     <string name="notif_bike_reconnected">Мотоцикл подключён повторно</string>
     <string name="notif_tap_resume">Нажми, чтобы возобновить проекцию на дисплей</string>
     <string name="notif_tap_for_trip">Нажми, чтобы записать поездку — Android заблокировал GPS в фоне</string>
     <string name="bgloc_title">Запись поездок с телефоном в кармане</string>
-    <string name="bgloc_body">RideScreen AA собирает данные о местоположении, чтобы записывать твои поездки, сохранять место парковки и, если ты их включишь, определять аварии и делиться позицией в реальном времени, даже когда приложение закрыто или не используется.\n\nКогда приложение запускается само по Bluetooth, Android даёт ему полный GPS, только если на следующем экране ты выберешь \"%1$s\".</string>
+    <string name="bgloc_body">RideScreen собирает данные о местоположении, чтобы записывать твои поездки, сохранять место парковки и, если ты их включишь, определять аварии и делиться позицией в реальном времени, даже когда приложение закрыто или не используется.\n\nКогда приложение запускается само по Bluetooth, Android даёт ему полный GPS, только если на следующем экране ты выберешь \"%1$s\".</string>
     <string name="bgloc_option">Разрешить в любом режиме</string>
     <string name="bgloc_allow">Далее</string>
     <string name="bgloc_later">Не сейчас</string>
-    <string name="notif_map_title">Карта RideScreen AA</string>
+    <string name="notif_map_title">Карта RideScreen</string>
     <string name="notif_map_text">Карта на дисплее — кнопки руля используют назначенные действия</string>
     <string name="notif_mirror_channel">Зеркалирование экрана</string>
-    <string name="notif_mirror_title">RideScreen AA</string>
+    <string name="notif_mirror_title">RideScreen</string>
     <string name="notif_mirror_text">Зеркалирование экрана на мотоцикл</string>
     <string name="notif_media_channel">Управление кнопками мотоцикла</string>
     <string name="notif_media_title">Управление Android Auto</string>
@@ -700,12 +700,12 @@
     <string name="garage_remove_title">Удалить %s?</string>
     <string name="garage_remove_message">Будут забыты сопряжение, фото и настройки. Позже можно снова отсканировать QR с приборной панели или ввести Wi‑Fi.</string>
     <string name="wifigate_notif_title">Включите Wi‑Fi</string>
-    <string name="wifigate_notif_text">RideScreen AA не может связаться с мотоциклом — нажмите, чтобы открыть настройки Wi‑Fi.</string>
-    <string name="crash_dialog_message">RideScreen AA неожиданно закрылась в прошлый раз. Лог и отчёт о сбое сохранены — откройте «Логи» и нажмите «Поделиться логами», чтобы мы могли понять, что произошло.</string>
+    <string name="wifigate_notif_text">RideScreen не может связаться с мотоциклом — нажмите, чтобы открыть настройки Wi‑Fi.</string>
+    <string name="crash_dialog_message">RideScreen неожиданно закрылась в прошлый раз. Лог и отчёт о сбое сохранены — откройте «Логи» и нажмите «Поделиться логами», чтобы мы могли понять, что произошло.</string>
     <string name="crash_dialog_share">Поделиться логами</string>
     <string name="crash_dialog_keep">Оставить логи</string>
     <string name="crash_dialog_dismiss">Закрыть</string>
-    <string name="buttons_overlay_settings_hint">Откройте Настройки → Приложения → RideScreen AA → Показ поверх других приложений</string>
+    <string name="buttons_overlay_settings_hint">Откройте Настройки → Приложения → RideScreen → Показ поверх других приложений</string>
     <string name="dep_aa_title">Google Android Auto</string>
     <string name="dep_aa_detail">Нужна, чтобы выводить Maps / Waze на дисплей мотоцикла. Установите её из Play Store.</string>
     <string name="dep_gms_title">Google Play services</string>
@@ -717,8 +717,8 @@
     <string name="dep_mic_title">Микрофон (необязательно)</string>
     <string name="dep_mic_detail">Нужен для Voice / Assistant на пульте. Вы можете разрешить его позже, когда будете использовать Voice.</string>
     <string name="dep_overlay_title">Показ поверх других приложений (необязательно)</string>
-    <string name="dep_overlay_detail">Позволяет RideScreen AA снова запускать Android Auto после долгой остановки без нажатия на уведомление.</string>
-    <string name="dep_header">RideScreen AA нужно несколько вещей на этом телефоне, прежде чем он сможет связаться с мотоциклом:</string>
+    <string name="dep_overlay_detail">Позволяет RideScreen снова запускать Android Auto после долгой остановки без нажатия на уведомление.</string>
+    <string name="dep_header">RideScreen нужно несколько вещей на этом телефоне, прежде чем он сможет связаться с мотоциклом:</string>
     <string name="dep_recommended">Рекомендуется:</string>
     <string name="dep_dialog_title">Недостающие компоненты</string>
     <string name="dep_btn_install_aa">Установить Android Auto</string>

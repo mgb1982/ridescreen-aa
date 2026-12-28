@@ -30,8 +30,8 @@
     <string name="week_line_fuel_eur">Combustível: cerca de %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">Combustível: cerca de %1$s L</string>
     <string name="week_line_streak">🔥 Sequência: %1$d dias seguidos</string>
-    <string name="arrive_sms_home">Estou a caminho de casa, chego por volta das %1$s (daqui a cerca de %2$d min). — Mensagem automática da RideScreen AA</string>
-    <string name="arrive_sms_work">Estou a caminho do trabalho, chego por volta das %1$s (daqui a cerca de %2$d min). — Mensagem automática da RideScreen AA</string>
+    <string name="arrive_sms_home">Estou a caminho de casa, chego por volta das %1$s (daqui a cerca de %2$d min). — Mensagem automática da RideScreen</string>
+    <string name="arrive_sms_work">Estou a caminho do trabalho, chego por volta das %1$s (daqui a cerca de %2$d min). — Mensagem automática da RideScreen</string>
     <string name="arrive_sent">📨 %1$s sabe que vais chegar por volta das %2$s</string>
     <string name="arrive_who">📨 Avisar quando sair: %1$s</string>
     <string name="arrive_none">📨 Avisar alguém quando sair…</string>
@@ -99,7 +99,7 @@
     <string name="tv_style">Estilo</string>
     <string name="tv_map">Mapa</string>
     <string name="tv_cards">Cartões de abertura e fecho (título, mapa e resumo)</string>
-    <string name="tv_watermark">«Made with RideScreen AA» no cartão final</string>
+    <string name="tv_watermark">«Made with RideScreen» no cartão final</string>
     <string name="tv_speed_title">Velocidade</string>
     <string name="tv_sync_title">Sincronizar os dados</string>
     <string name="tv_sync_help">Se a velocidade ou o mapa estiverem adiantados ou atrasados em relação à imagem, ajusta aqui o desfasamento. Aplica-se a todos os clips e a pré-visualização mostra o resultado.</string>
@@ -121,7 +121,7 @@
     <string name="tvl_time">TEMPO</string>
     <string name="tvl_avg">MÉDIA</string>
     <string name="tvl_max">VELOCIDADE MÁXIMA</string>
-    <string name="tvl_watermark">Criado com RideScreen AA</string>
+    <string name="tvl_watermark">Criado com RideScreen</string>
     <string name="tv_made_title">Vídeos que criaste desta viagem</string>
     <string name="tv_button_made">🎬 Vídeos · %1$d criados</string>
     <string name="conn_detail_hus_wedged">O Android Auto no telemóvel ficou bloqueado: aceita a ligação mas não responde. Reinicia o servidor da unidade principal (botão abaixo: ⋮ → Parar servidor da unidade principal e depois Iniciar servidor da unidade principal) e toca novamente em Ligar.</string>
@@ -158,9 +158,9 @@
     <string name="bike_picker_other">Outra mota (configuração automática)</string>
     <string name="bike_picker_menu">Modelo da mota…</string>
     <string name="stat_speed_now">agora mesmo</string>
-    <string name="remote_service_label">RideScreen AA · comando no guiador</string>
+    <string name="remote_service_label">RideScreen · comando no guiador</string>
     <string name="remote_service_summary">Permite que o comando de guiador escolhido controle o Android Auto no painel.</string>
-    <string name="remote_service_desc">Lê apenas as teclas do comando escolhido em RideScreen AA → Controlos e apenas enquanto o Android Auto está no painel. Não lê o ecrã, o que escreves nem outras aplicações. Os outros comandos, a mota e o intercomunicador continuam a funcionar normalmente.</string>
+    <string name="remote_service_desc">Lê apenas as teclas do comando escolhido em RideScreen → Controlos e apenas enquanto o Android Auto está no painel. Não lê o ecrã, o que escreves nem outras aplicações. Os outros comandos, a mota e o intercomunicador continuam a funcionar normalmente.</string>
     <string name="remote_dedicated_title">Comando exclusivo para Android Auto</string>
     <string name="remote_dedicated_desc">Escolhe um comando Bluetooth para o guiador: enquanto o Android Auto estiver no painel, os seus botões navegam no Android Auto (+/− cima/baixo, ‹/› esquerda/direita, centro = OK, manter premido = início, duplo toque = voltar) sem controlar a música nem o volume. O intercomunicador continua a controlar a música.</string>
     <string name="remote_dedicated_pick">Escolher comando…</string>
@@ -170,7 +170,7 @@
     <string name="remote_dedicated_ready">✓ %1$s controla o Android Auto.</string>
     <string name="remote_dedicated_no_devices">Não há nenhum comando ligado. Emparelha-o nas definições Bluetooth do Android, carrega num dos botões e tenta novamente. (Os intercomunicadores e auscultadores não aparecem aqui: continuam a controlar a música.)</string>
     <string name="remote_dedicated_remove">Remover</string>
-    <string name="remote_dedicated_service_explain">Para o comando funcionar com o telemóvel bloqueado, ativa «RideScreen AA · comando no guiador» em Acessibilidade. Só lê as teclas desse comando enquanto o Android Auto está no painel.</string>
+    <string name="remote_dedicated_service_explain">Para o comando funcionar com o telemóvel bloqueado, ativa «RideScreen · comando no guiador» em Acessibilidade. Só lê as teclas desse comando enquanto o Android Auto está no painel.</string>
     <string name="help_interfaces">💡 Painel original enquanto está ligado</string>
     <string name="help_interfaces_title">💡 Painel original enquanto está ligado</string>
     <string name="help_interfaces_body">Liga-te normalmente através da interface de espelhamento de ecrã do painel (no modelo 125X, ecrã 3). Quando o Android Auto aparecer no painel, podes mudar para outra interface para ver o painel original da mota: a aplicação continua ligada e a registar a viagem, enquanto o Android Auto continua a funcionar em segundo plano.\n\nVolta à interface de espelhamento e o Android Auto aparece imediatamente.\n\nO painel só ativa o Wi-Fi nessa interface, por isso a primeira ligação tem de ser feita sempre aí.</string>
@@ -186,7 +186,7 @@
     <string name="ext_control_copy">Copiar nomes das ações</string>
     <string name="ext_control_copied">Copiado</string>
     <string name="xiaomi_autostart_title">Ligação automática em Xiaomi</string>
-    <string name="xiaomi_autostart_body">Nos telemóveis Xiaomi, Redmi e POCO, o RideScreen AA só pode arrancar automaticamente quando o Bluetooth da mota se liga se a opção «Início automático» estiver ativada.\n\nAtiva-a para o RideScreen AA no ecrã seguinte. Aproveita também para definir a poupança de bateria como «Sem restrições».</string>
+    <string name="xiaomi_autostart_body">Nos telemóveis Xiaomi, Redmi e POCO, o RideScreen só pode arrancar automaticamente quando o Bluetooth da mota se liga se a opção «Início automático» estiver ativada.\n\nAtiva-a para o RideScreen no ecrã seguinte. Aproveita também para definir a poupança de bateria como «Sem restrições».</string>
     <string name="xiaomi_autostart_open">Abrir definições</string>
     <string name="stat_clock_fix">verificar ⚠ tocar</string>
     <string name="clock_fix_title">Acertar o relógio do painel</string>

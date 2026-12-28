@@ -30,8 +30,8 @@
     <string name="week_line_fuel_eur">Kraftstoff: etwa %1$s € (%2$s l)</string>
     <string name="week_line_fuel_l">Kraftstoff: etwa %1$s l</string>
     <string name="week_line_streak">🔥 Serie: %1$d Tage hintereinander</string>
-    <string name="arrive_sms_home">Ich bin auf dem Heimweg und komme gegen %1$s an (in etwa %2$d Min.). — Automatische Nachricht von RideScreen AA</string>
-    <string name="arrive_sms_work">Ich bin auf dem Weg zur Arbeit und komme gegen %1$s an (in etwa %2$d Min.). — Automatische Nachricht von RideScreen AA</string>
+    <string name="arrive_sms_home">Ich bin auf dem Heimweg und komme gegen %1$s an (in etwa %2$d Min.). — Automatische Nachricht von RideScreen</string>
+    <string name="arrive_sms_work">Ich bin auf dem Weg zur Arbeit und komme gegen %1$s an (in etwa %2$d Min.). — Automatische Nachricht von RideScreen</string>
     <string name="arrive_sent">📨 %1$s weiß, dass du gegen %2$s ankommst</string>
     <string name="arrive_who">📨 Beim Losfahren Bescheid geben: %1$s</string>
     <string name="arrive_none">📨 Jemandem beim Losfahren Bescheid geben…</string>
@@ -99,7 +99,7 @@
     <string name="tv_style">Stil</string>
     <string name="tv_map">Karte</string>
     <string name="tv_cards">Anfangs- und Schlusskarten (Titel, Karte und Zusammenfassung)</string>
-    <string name="tv_watermark">„Made with RideScreen AA“ auf der Schlusskarte</string>
+    <string name="tv_watermark">„Made with RideScreen“ auf der Schlusskarte</string>
     <string name="tv_speed_title">Geschwindigkeit</string>
     <string name="tv_sync_title">Daten synchronisieren</string>
     <string name="tv_sync_help">Wenn Geschwindigkeit oder Karte dem Bild voraus- oder hinterherlaufen, kannst du die Verschiebung hier anpassen. Sie gilt für alle Clips; in der Vorschau siehst du das Ergebnis.</string>
@@ -121,7 +121,7 @@
     <string name="tvl_time">ZEIT</string>
     <string name="tvl_avg">DURCHSCHNITT</string>
     <string name="tvl_max">HÖCHSTGESCHWINDIGKEIT</string>
-    <string name="tvl_watermark">Erstellt mit RideScreen AA</string>
+    <string name="tvl_watermark">Erstellt mit RideScreen</string>
     <string name="tv_made_title">Erstellte Videos dieser Fahrt</string>
     <string name="tv_button_made">🎬 Videos · %1$d erstellt</string>
     <string name="conn_detail_hus_wedged">Android Auto auf dem Telefon hängt: Es nimmt die Verbindung an, reagiert aber nicht. Starte den Headunit-Server neu (Schaltfläche unten: ⋮ → Headunit-Server stoppen und danach starten) und tippe erneut auf Verbinden.</string>
@@ -158,9 +158,9 @@
     <string name="bike_picker_other">Anderes Motorrad (automatische Einrichtung)</string>
     <string name="bike_picker_menu">Motorradmodell…</string>
     <string name="stat_speed_now">jetzt</string>
-    <string name="remote_service_label">RideScreen AA · Lenkerfernbedienung</string>
+    <string name="remote_service_label">RideScreen · Lenkerfernbedienung</string>
     <string name="remote_service_summary">Ermöglicht der ausgewählten Lenkerfernbedienung, Android Auto auf dem Display zu steuern.</string>
-    <string name="remote_service_desc">Liest nur die Tasten der in RideScreen AA → Steuerung ausgewählten Fernbedienung und nur, während Android Auto auf dem Display läuft. Der Bildschirm, deine Eingaben und andere Apps werden nicht gelesen. Andere Fernbedienungen, Motorrad und Intercom funktionieren weiterhin wie gewohnt.</string>
+    <string name="remote_service_desc">Liest nur die Tasten der in RideScreen → Steuerung ausgewählten Fernbedienung und nur, während Android Auto auf dem Display läuft. Der Bildschirm, deine Eingaben und andere Apps werden nicht gelesen. Andere Fernbedienungen, Motorrad und Intercom funktionieren weiterhin wie gewohnt.</string>
     <string name="remote_dedicated_title">Fernbedienung nur für Android Auto</string>
     <string name="remote_dedicated_desc">Wähle eine Bluetooth-Lenkerfernbedienung: Solange Android Auto auf dem Display läuft, navigieren ihre Tasten durch Android Auto (+/− hoch/runter, ‹/› links/rechts, Mitte = OK, lang drücken = Startseite, doppelt drücken = zurück), ohne Musik oder Lautstärke zu steuern. Dein Intercom steuert weiterhin die Musik.</string>
     <string name="remote_dedicated_pick">Fernbedienung auswählen…</string>
@@ -170,7 +170,7 @@
     <string name="remote_dedicated_ready">✓ %1$s steuert Android Auto.</string>
     <string name="remote_dedicated_no_devices">Keine Fernbedienung verbunden. Kopple sie in den Android-Bluetooth-Einstellungen, drücke eine Taste und versuche es erneut. (Intercoms und Headsets erscheinen hier nicht: Sie steuern weiterhin die Musik.)</string>
     <string name="remote_dedicated_remove">Entfernen</string>
-    <string name="remote_dedicated_service_explain">Damit die Fernbedienung bei gesperrtem Telefon funktioniert, aktiviere unter Bedienungshilfen „RideScreen AA · Lenkerfernbedienung“. Sie liest nur deren Tasten, während Android Auto auf dem Display läuft.</string>
+    <string name="remote_dedicated_service_explain">Damit die Fernbedienung bei gesperrtem Telefon funktioniert, aktiviere unter Bedienungshilfen „RideScreen · Lenkerfernbedienung“. Sie liest nur deren Tasten, während Android Auto auf dem Display läuft.</string>
     <string name="help_interfaces">💡 Originales Motorraddisplay bei aktiver Verbindung</string>
     <string name="help_interfaces_title">💡 Originales Motorraddisplay bei aktiver Verbindung</string>
     <string name="help_interfaces_body">Verbinde dich wie gewohnt über die Bildschirmspiegelungs-Oberfläche des Displays (bei der 125X Bildschirm 3). Sobald Android Auto auf dem Display läuft, kannst du zu einer anderen Oberfläche wechseln, um das originale Motorraddisplay zu sehen: Die App bleibt verbunden und zeichnet die Fahrt weiter auf, während Android Auto im Hintergrund weiterläuft.\n\nWechsle zurück zur Spiegelungsoberfläche, und Android Auto ist sofort wieder da.\n\nDas Display aktiviert WLAN nur auf dieser Oberfläche. Die erste Verbindung muss deshalb immer dort hergestellt werden.</string>
@@ -186,7 +186,7 @@
     <string name="ext_control_copy">Aktionsnamen kopieren</string>
     <string name="ext_control_copied">Kopiert</string>
     <string name="xiaomi_autostart_title">Automatisch verbinden auf Xiaomi</string>
-    <string name="xiaomi_autostart_body">Auf Xiaomi-, Redmi- und POCO-Telefonen kann RideScreen AA beim Verbinden des Motorrad-Bluetooths nur automatisch starten, wenn „Autostart“ aktiviert ist.\n\nAktiviere diese Option für RideScreen AA auf dem nächsten Bildschirm. Stelle dort auch den Akku-Sparmodus auf „Keine Einschränkungen“.</string>
+    <string name="xiaomi_autostart_body">Auf Xiaomi-, Redmi- und POCO-Telefonen kann RideScreen beim Verbinden des Motorrad-Bluetooths nur automatisch starten, wenn „Autostart“ aktiviert ist.\n\nAktiviere diese Option für RideScreen auf dem nächsten Bildschirm. Stelle dort auch den Akku-Sparmodus auf „Keine Einschränkungen“.</string>
     <string name="xiaomi_autostart_open">Einstellungen öffnen</string>
     <string name="stat_clock_fix">prüfen ⚠ tippen</string>
     <string name="clock_fix_title">Uhr des Displays einstellen</string>

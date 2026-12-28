@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Circuit</string>
     <string name="map_dash_type_phone_hint">Scrie de la tastatura TELEFONULUI…</string>
     <string name="map_dash_type_phone_status">⌨ Scrie pe TELEFON — rezultatele apar aici</string>
-    <string name="map_dash_open_app_on_phone">Deschide RideScreen AA pe telefon, apoi scrie</string>
+    <string name="map_dash_open_app_on_phone">Deschide RideScreen pe telefon, apoi scrie</string>
     <string name="map_dash_search_hint">Caută locuri sau adrese</string>
     <string name="map_dash_gps_navigate_to">GPS… · navigare spre %1$s</string>
     <string name="map_dash_straight_line">Linie dreaptă (fără rută rutieră)</string>

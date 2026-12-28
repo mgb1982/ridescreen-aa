@@ -185,7 +185,7 @@ object CrashGuard {
         error.printStackTrace(PrintWriter(sw))
         val stack = sw.toString()
         val header = buildString {
-            append("=== RideScreen AA FATAL ")
+            append("=== RideScreen FATAL ")
             append(stampFmt.format(Date()))
             append(" ===\n")
             append("version=").append(BuildConfig.VERSION_NAME)

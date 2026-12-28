@@ -33,8 +33,8 @@
     <string name="share_rides">trajets</string>
     <string name="share_hours">heures de roulage</string>
     <string name="share_all_title">Tous mes trajets depuis %1$s</string>
-    <string name="share_footer">Android Auto sur le tableau de bord · RideScreen AA</string>
-    <string name="share_text">Trajet effectué avec RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto sur le tableau de bord · RideScreen</string>
+    <string name="share_text">Trajet effectué avec RideScreen 🏍️</string>
     <string name="share_chooser">Partager le trajet</string>
     <string name="all_rides_button">🗺 Tout</string>
     <string name="all_rides_title">Tous mes trajets</string>

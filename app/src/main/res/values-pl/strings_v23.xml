@@ -30,8 +30,8 @@
     <string name="week_line_fuel_eur">Paliwo: około %1$s € (%2$s l)</string>
     <string name="week_line_fuel_l">Paliwo: około %1$s l</string>
     <string name="week_line_streak">🔥 Seria: %1$d dni z rzędu</string>
-    <string name="arrive_sms_home">W drodze do domu, będę około %1$s (ok. %2$d min). — wiadomość automatyczna z RideScreen AA</string>
-    <string name="arrive_sms_work">W drodze do pracy, będę około %1$s (ok. %2$d min). — wiadomość automatyczna z RideScreen AA</string>
+    <string name="arrive_sms_home">W drodze do domu, będę około %1$s (ok. %2$d min). — wiadomość automatyczna z RideScreen</string>
+    <string name="arrive_sms_work">W drodze do pracy, będę około %1$s (ok. %2$d min). — wiadomość automatyczna z RideScreen</string>
     <string name="arrive_sent">📨 %1$s wie, że dotrzesz około %2$s</string>
     <string name="arrive_who">📨 Powiadom, gdy ruszę: %1$s</string>
     <string name="arrive_none">📨 Powiadom kogoś, gdy ruszę…</string>
@@ -99,7 +99,7 @@
     <string name="tv_style">Styl</string>
     <string name="tv_map">Mapa</string>
     <string name="tv_cards">Karty otwarcia i zamknięcia (tytuł, mapa i podsumowanie)</string>
-    <string name="tv_watermark">«Zrobiono w RideScreen AA» na karcie zamykającej</string>
+    <string name="tv_watermark">«Zrobiono w RideScreen» na karcie zamykającej</string>
     <string name="tv_speed_title">Prędkość</string>
     <string name="tv_sync_title">Synchronizacja danych</string>
     <string name="tv_sync_help">Jeśli prędkość lub mapa wyprzedzają obraz albo są w tyle, przesuń je tutaj. Dotyczy wszystkich nagrań, a podgląd pokazuje wynik.</string>
@@ -121,7 +121,7 @@
     <string name="tvl_time">CZAS</string>
     <string name="tvl_avg">ŚREDNIA</string>
     <string name="tvl_max">MAKS. PRĘDKOŚĆ</string>
-    <string name="tvl_watermark">Zrobiono w RideScreen AA</string>
+    <string name="tvl_watermark">Zrobiono w RideScreen</string>
     <string name="tv_made_title">Wideo, które zrobiłeś z tej podróży</string>
     <string name="tv_button_made">🎬 Wideo · zrobione: %1$d</string>
     <string name="conn_detail_hus_wedged">Android Auto w telefonie się zawiesił: przejął połączenie, ale nie odpowiada. Uruchom ponownie jego serwer head unit (przycisk poniżej: ⋮ → Zatrzymaj serwer head unit, a potem Uruchom serwer head unit) i ponownie dotknij Połącz.</string>
@@ -158,9 +158,9 @@
     <string name="bike_picker_other">Inny motocykl (automatyczna konfiguracja)</string>
     <string name="bike_picker_menu">Model motocykla…</string>
     <string name="stat_speed_now">w tej chwili</string>
-    <string name="remote_service_label">RideScreen AA · pilot na kierownicę</string>
+    <string name="remote_service_label">RideScreen · pilot na kierownicę</string>
     <string name="remote_service_summary">Pozwala wybranemu pilotowi na kierownicę sterować Android Auto na ekranie motocykla.</string>
-    <string name="remote_service_desc">Odczytuje wyłącznie klawisze wybranego pilota w RideScreen AA → Sterowanie i tylko wtedy, gdy Android Auto jest na ekranie motocykla. Nie czyta ekranu, tego, co piszesz, ani innych aplikacji. Inne piloty, motocykl i interkom działają jak zwykle.</string>
+    <string name="remote_service_desc">Odczytuje wyłącznie klawisze wybranego pilota w RideScreen → Sterowanie i tylko wtedy, gdy Android Auto jest na ekranie motocykla. Nie czyta ekranu, tego, co piszesz, ani innych aplikacji. Inne piloty, motocykl i interkom działają jak zwykle.</string>
     <string name="remote_dedicated_title">Pilot tylko dla Android Auto</string>
     <string name="remote_dedicated_desc">Wybierz pilot Bluetooth na kierownicę: gdy Android Auto jest na ekranie motocykla, jego przyciski poruszają się po Android Auto (+/− góra/dół, ‹/› lewo/prawo, środek = OK, przytrzymanie = ekran główny, dwukrotnie = wstecz) i nigdy nie dotykają muzyki ani głośności. Interkom dalej steruje muzyką.</string>
     <string name="remote_dedicated_pick">Wybierz pilot…</string>
@@ -170,7 +170,7 @@
     <string name="remote_dedicated_ready">✓ %1$s steruje Android Auto.</string>
     <string name="remote_dedicated_no_devices">Nie połączono pilota. Sparuj go w ustawieniach Bluetooth Androida, naciśnij dowolny jego przycisk i spróbuj ponownie. (Interkomy i zestawy słuchawkowe się tu nie pojawiają: dalej sterują muzyką.)</string>
     <string name="remote_dedicated_remove">Usuń</string>
-    <string name="remote_dedicated_service_explain">Aby pilot działał przy zablokowanym telefonie, włącz «RideScreen AA · pilot na kierownicę» w Dostępności. Odczytuje klawisze tego pilota tylko wtedy, gdy Android Auto jest na ekranie motocykla.</string>
+    <string name="remote_dedicated_service_explain">Aby pilot działał przy zablokowanym telefonie, włącz «RideScreen · pilot na kierownicę» w Dostępności. Odczytuje klawisze tego pilota tylko wtedy, gdy Android Auto jest na ekranie motocykla.</string>
     <string name="help_interfaces">💡 Oryginalny ekran podczas połączenia</string>
     <string name="help_interfaces_title">💡 Oryginalny ekran podczas połączenia</string>
     <string name="help_interfaces_body">Połącz się na interfejsie lustrzanego odbicia ekranu motocykla jak zwykle (w 125X ekran 3). Gdy Android Auto jest już na ekranie, możesz przełączyć się na inny interfejs, aby zobaczyć oryginalny ekran motocykla: aplikacja pozostaje połączona i dalej zapisuje jazdę, a Android Auto działa w tle.\n\nWróć do interfejsu lustrzanego odbicia, a Android Auto jest od razu.\n\nEkran włącza Wi‑Fi tylko na tym interfejsie, więc pierwsze połączenie zawsze trzeba wykonać właśnie tam.</string>
@@ -186,7 +186,7 @@
     <string name="ext_control_copy">Kopiuj nazwy akcji</string>
     <string name="ext_control_copied">Skopiowano</string>
     <string name="xiaomi_autostart_title">Łączenie samodzielne na Xiaomi</string>
-    <string name="xiaomi_autostart_body">W telefonach Xiaomi, Redmi i POCO RideScreen AA może uruchomić się samodzielnie, gdy Bluetooth motocykla się połączy, tylko jeśli włączony jest „Autostart”.\n\nWłącz go dla RideScreen AA na następnym ekranie. Przy okazji ustaw oszczędzanie baterii na „Bez ograniczeń”.</string>
+    <string name="xiaomi_autostart_body">W telefonach Xiaomi, Redmi i POCO RideScreen może uruchomić się samodzielnie, gdy Bluetooth motocykla się połączy, tylko jeśli włączony jest „Autostart”.\n\nWłącz go dla RideScreen na następnym ekranie. Przy okazji ustaw oszczędzanie baterii na „Bez ograniczeń”.</string>
     <string name="xiaomi_autostart_open">Otwórz ustawienia</string>
     <string name="stat_clock_fix">sprawdź ⚠ dotknij</string>
     <string name="clock_fix_title">Ustaw zegar na ekranie</string>

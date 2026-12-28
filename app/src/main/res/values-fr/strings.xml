@@ -5,7 +5,7 @@
     <string name="about_copyright_body">Entretenu par Alexandru (zanderp). Logiciel gratuit sous GNU AGPL v3 ou version ultérieure — voir LICENCE et AVIS dans le référentiel pour le texte complet du droit d\'auteur et de l\'attribution.</string>
     <string name="about_license_body">Tu peux utiliser, étudier, partager et modifier cette application sous l’AGPL. Si tu redistribues une version modifiée (y compris en tant que service réseau), tu dois proposer le code source complet correspondant sous la même licence.</string>
     <string name="about_credits">Construit sur la lignée de la communauté open-cfmoto :\n\n• dcoletto / coletz – travail original QR et EasyConn\n• BojanJ – Intégration du récepteur Android Auto\n• Richardbizik – Prise en charge de 1 000 MT‑X\n• ionutradu252 / open-cflink — commandes au guidon, marges, reconnexion et polissage\n• eugen0309 : chemin Wi‑Fi Direct/CL‑C450\n• unité centrale relancée : pile de projection Android Auto (AGPL)\n\nEt tous ceux qui ont testé des motos, partagé des journaux et signalé des problèmes.</string>
-    <string name="about_disclaimer">RideScreen AA est un projet communautaire indépendant. Il n’est pas affilié à CFMOTO, Carbit, Google, Android Auto ni aux autres marques qui proposent des tableaux de bord de type EasyConnect (dont Voge, Zontes, Moto Morini, Benelli, QJ Motor, Morbidelli et Longjia). CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto et les marques associées sont des marques de leurs propriétaires respectifs. Utilise cette application à tes propres risques : définis ton itinéraire avant de prendre la route.</string>
+    <string name="about_disclaimer">RideScreen est un projet communautaire indépendant. Il n’est pas affilié à CFMOTO, Carbit, Google, Android Auto ni aux autres marques qui proposent des tableaux de bord de type EasyConnect (dont Voge, Zontes, Moto Morini, Benelli, QJ Motor, Morbidelli et Longjia). CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto et les marques associées sont des marques de leurs propriétaires respectifs. Utilise cette application à tes propres risques : définis ton itinéraire avant de prendre la route.</string>
     <string name="supported_bikes_intro">Fonctionne avec CFMoto MotoPlay / EasyConnect et d’autres tableaux de bord Carbit qui affichent un QR d’appairage. Aucune T-BOX requise. Aux États-Unis comme ailleurs : si tu vois le QR, essaie Connect.</string>
     <string name="supported_bikes_confirmed_title">Confirmé avec OpenCfMoto</string>
     <string name="supported_bikes_confirmed">CFMoto: 800MT (MT‑X / Explore / Explore GT) · 1000 MT‑X · 800NK (US CRCP) · 800NK Advanced · 675NK · 700MT Adventure · 450MT · 450SR (+ SR‑S / TC) · 450CL‑C / CL‑C450 · 450NK · 150SC scooter · CFORCE 850 / 1000 · GOES Terrox 1000 / Gladiator G3 1000\nAutre: Voge DS800 Rally / DS900X · Moto Morini X-Cape 649 / 700 / Seiemmezzo · Benelli TRK 702 / 702X · Rieju 307 · Zontes 125X · Morbidelli T1002VX / T352X · QJ Motor SRK800RR / SRK450RR / SRK250RD / SRT 600 / SRV600</string>
@@ -173,7 +173,7 @@
     <string name="main_search_a_place_or_address">Rechercher un lieu ou une adresse…</string>
     <string name="main_go">Go</string>
     <string name="main_rider_tips">Conseils aux motards</string>
-    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Connecter : démarre Android Auto sur le tableau de bord (le bouton devient Arrêter une fois connecté).\n• Carte : ouvre la carte RideScreen AA/GPX (pas Google Maps). Miroir : projette l’écran du téléphone.\n• Une fois connecté, Carte / Miroir change ce que le tableau de bord affiche.\n• Vue et commandes du tableau de bord : HUD du téléphone et pavé directionnel / commandes au guidon.</string>
+    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Connecter : démarre Android Auto sur le tableau de bord (le bouton devient Arrêter une fois connecté).\n• Carte : ouvre la carte RideScreen/GPX (pas Google Maps). Miroir : projette l’écran du téléphone.\n• Une fois connecté, Carte / Miroir change ce que le tableau de bord affiche.\n• Vue et commandes du tableau de bord : HUD du téléphone et pavé directionnel / commandes au guidon.</string>
     <string name="main_about_credits">À propos et crédits</string>
     <string name="main_check_for_update">Vérifier la mise à jour</string>
     <string name="main_report_a_problem">Signaler un problème</string>
@@ -196,7 +196,7 @@
     <string name="setup_a_one_time_setup_so_android_auto_can_project_to_">Une configuration unique pour permettre à Android Auto de se projeter sur le tableau de bord de ta moto, avec des options d’affichage et de batterie.</string>
     <string name="setup_get_started">Commencer</string>
     <string name="setup_1_android_auto">1. Android Auto</string>
-    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto exécute Maps/Waze. RideScreen AA relaie son écran à la moto.</string>
+    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto exécute Maps/Waze. RideScreen relaie son écran à la moto.</string>
     <string name="setup_install_android_auto">Installer Android Auto</string>
     <string name="setup_2_permissions">2. Autorisations</string>
     <string name="setup_camera_scan_the_dash_qr_location_join_the_bike_w">Caméra (pour scanner le QR du tableau de bord), localisation (pour rejoindre le Wi-Fi de la moto), notifications (pour que l’application continue de fonctionner pendant que tu roules).</string>
@@ -285,7 +285,7 @@
     <string name="setup_share_json">Partager JSON</string>
     <string name="setup_import">Importer…</string>
     <string name="setup_supported_bikes">Motos prises en charge</string>
-    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen AA · based on OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
+    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen · based on OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
     <string name="trip_trip_computer">Ordinateur de voyage</string>
     <string name="trip_saved_trips">Voyages enregistrés</string>
     <string name="trip_waiting_for_gps">En attente du GPS…</string>
@@ -380,21 +380,21 @@
     <string name="main_mirror_ready_title">Miroir prêt</string>
     <string name="main_rival_title">Une autre application bloque la connexion</string>
     <string name="main_bike_search_hint">Recherche de tableau de bord de moto : toucher ici pour saisir</string>
-    <string name="notif_aa_title">RideScreen AA — Android Auto</string>
+    <string name="notif_aa_title">RideScreen — Android Auto</string>
     <string name="notif_aa_reconnecting">Reconnexion au tableau de bord de la moto…</string>
     <string name="notif_aa_receiving">Réception d’Android Auto pour le tableau de bord de la moto : appuyer pour ouvrir</string>
     <string name="notif_bike_reconnected">Moto reconnecté</string>
     <string name="notif_tap_resume">Appuie pour reprendre la projection sur le tableau de bord</string>
     <string name="notif_tap_for_trip">Appuie pour enregistrer le trajet : Android a bloqué le GPS en arrière-plan</string>
     <string name="bgloc_title">Enregistrer les trajets téléphone en poche</string>
-    <string name="bgloc_body">RideScreen AA collecte les données de localisation pour enregistrer tes trajets, mémoriser où tu te gares et, si tu les actives, détecter les accidents et partager ta position en direct, même quand l’app est fermée ou inutilisée.\n\nQuand l’app démarre seule par Bluetooth, Android ne lui donne le GPS complet que si tu choisis \"%1$s\" à l’écran suivant.</string>
+    <string name="bgloc_body">RideScreen collecte les données de localisation pour enregistrer tes trajets, mémoriser où tu te gares et, si tu les actives, détecter les accidents et partager ta position en direct, même quand l’app est fermée ou inutilisée.\n\nQuand l’app démarre seule par Bluetooth, Android ne lui donne le GPS complet que si tu choisis \"%1$s\" à l’écran suivant.</string>
     <string name="bgloc_option">Autoriser tout le temps</string>
     <string name="bgloc_allow">Continuer</string>
     <string name="bgloc_later">Plus tard</string>
-    <string name="notif_map_title">Carte RideScreen AA</string>
+    <string name="notif_map_title">Carte RideScreen</string>
     <string name="notif_map_text">Carte sur le tableau de bord : les commodos utilisent le mappage de tes boutons</string>
     <string name="notif_mirror_channel">Mise en miroir de l\'écran</string>
-    <string name="notif_mirror_title">RideScreen AA</string>
+    <string name="notif_mirror_title">RideScreen</string>
     <string name="notif_mirror_text">Écran miroir sur moto</string>
     <string name="notif_media_channel">Commande des boutons de moto</string>
     <string name="notif_media_title">Contrôle automatique Android</string>
@@ -431,7 +431,7 @@
     <string name="setup_anonymous_id">Id anonyme : %1$s</string>
 
     <!-- Traductions ajoutées pour compléter les clés de la version anglaise -->
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="buttons_bt_status_placeholder">Bluetooth : …</string>
     <string name="buttons_teach_handlebar">Configurer mes commandes au guidon…</string>
     <string name="buttons_remote_pad">Pavé de commande Bluetooth</string>
@@ -444,7 +444,7 @@
     <string name="setup_aa_dpi_desc">Auto utilise le profil de la moto. Un DPI plus élevé agrandit Maps et l’interface Android Auto (utile si la police du TFT est trop petite).</string>
     <string name="setup_aa_dpi_auto">Auto</string>
     <string name="setup_bt_trigger">Se connecter lorsqu’un appareil Bluetooth se connecte</string>
-    <string name="setup_bt_trigger_desc">Facultatif. Associe d’abord l’appareil déclencheur (télécommande de casque, montre). À sa prochaine connexion, RideScreen AA lancera Connect avec la moto enregistrée.</string>
+    <string name="setup_bt_trigger_desc">Facultatif. Associe d’abord l’appareil déclencheur (télécommande de casque, montre). À sa prochaine connexion, RideScreen lancera Connect avec la moto enregistrée.</string>
     <string name="setup_bt_trigger_pick">Choisir un appareil associé</string>
     <string name="setup_bt_trigger_none">Désactivé</string>
     <string name="setup_bt_trigger_set">Déclencheur : %1$s</string>
@@ -479,7 +479,7 @@
     <string name="gpx_downloading_roadside_poi">Téléchargement des points d’intérêt en bord de route…</string>
     <string name="gpx_no_roadside_poi_in_corridor">Aucun point d’intérêt en bord de route sur cet itinéraire</string>
     <string name="gpx_roadside_poi_count">Points d’intérêt en bord de route : %1$d (carburant, stationnement, restauration…)</string>
-    <string name="gpx_export_map_subject">Données cartographiques RideScreen AA</string>
+    <string name="gpx_export_map_subject">Données cartographiques RideScreen</string>
     <string name="gpx_export_map_chooser">Exporter les données cartographiques</string>
     <string name="gpx_export_failed">Échec de l’exportation : %1$s</string>
     <string name="gpx_free_ride_place">Balade libre</string>
@@ -519,7 +519,7 @@
     <string name="main_report_hint_problem">Que s’est-il passé ?</string>
     <string name="main_report_hint_bike_model">Modèle de moto (par ex. 800NK Advanced)</string>
     <string name="main_report_hint_year">Année (facultatif)</string>
-    <string name="main_mirror_leave_shared_app">Laisse l’application en cours de partage à l’écran (RideScreen AA reste dans la notification)</string>
+    <string name="main_mirror_leave_shared_app">Laisse l’application en cours de partage à l’écran (RideScreen reste dans la notification)</string>
     <string name="main_share_problem_report">Partager le rapport de problème</string>
     <string name="margins_summary_none">Aucune : Android Auto utilise tout l’écran de la moto</string>
     <string name="margins_summary_profile_default">Haut %1$d · bas %2$d · gauche %3$d · droite %4$d px (valeurs par défaut du profil)</string>
@@ -691,12 +691,12 @@
     <string name="garage_remove_title">Supprimer %s ?</string>
     <string name="garage_remove_message">Cela efface l\'appairage, la photo et les réglages. Tu pourras rescanner le QR du tableau de bord ou saisir de nouveau le Wi‑Fi plus tard.</string>
     <string name="wifigate_notif_title">Active le Wi‑Fi</string>
-    <string name="wifigate_notif_text">RideScreen AA ne peut pas joindre la moto — appuie pour ouvrir les paramètres Wi‑Fi.</string>
-    <string name="crash_dialog_message">RideScreen AA s’est fermée de façon inattendue la dernière fois. Le journal et le rapport de plantage ont été enregistrés : ouvre Journaux et appuie sur Partager les journaux pour qu’on puisse voir ce qui s’est passé.</string>
+    <string name="wifigate_notif_text">RideScreen ne peut pas joindre la moto — appuie pour ouvrir les paramètres Wi‑Fi.</string>
+    <string name="crash_dialog_message">RideScreen s’est fermée de façon inattendue la dernière fois. Le journal et le rapport de plantage ont été enregistrés : ouvre Journaux et appuie sur Partager les journaux pour qu’on puisse voir ce qui s’est passé.</string>
     <string name="crash_dialog_share">Partager les journaux</string>
     <string name="crash_dialog_keep">Garder les journaux</string>
     <string name="crash_dialog_dismiss">Ignorer</string>
-    <string name="buttons_overlay_settings_hint">Ouvre Paramètres → Applications → RideScreen AA → Afficher par-dessus les autres applis</string>
+    <string name="buttons_overlay_settings_hint">Ouvre Paramètres → Applications → RideScreen → Afficher par-dessus les autres applis</string>
     <string name="dep_aa_title">Google Android Auto</string>
     <string name="dep_aa_detail">Nécessaire pour projeter Maps / Waze sur le tableau de bord. Installe-la depuis le Play Store.</string>
     <string name="dep_gms_title">Google Play services</string>
@@ -708,8 +708,8 @@
     <string name="dep_mic_title">Microphone (facultatif)</string>
     <string name="dep_mic_detail">Nécessaire pour Voice / Assistant sur le pad. Tu pourras l’accorder plus tard, lorsque tu utiliseras Voice.</string>
     <string name="dep_overlay_title">Afficher par-dessus les autres applis (facultatif)</string>
-    <string name="dep_overlay_detail">Permet à RideScreen AA de relancer Android Auto après un long arrêt, sans toucher une notification.</string>
-    <string name="dep_header">RideScreen AA a besoin de quelques éléments sur ce téléphone avant de pouvoir communiquer avec ta moto :</string>
+    <string name="dep_overlay_detail">Permet à RideScreen de relancer Android Auto après un long arrêt, sans toucher une notification.</string>
+    <string name="dep_header">RideScreen a besoin de quelques éléments sur ce téléphone avant de pouvoir communiquer avec ta moto :</string>
     <string name="dep_recommended">Recommandé :</string>
     <string name="dep_dialog_title">Dépendances manquantes</string>
     <string name="dep_btn_install_aa">Installer Android Auto</string>

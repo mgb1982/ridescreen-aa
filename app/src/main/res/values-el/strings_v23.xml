@@ -30,8 +30,8 @@
     <string name="week_line_fuel_eur">Καύσιμα: περίπου %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">Καύσιμα: περίπου %1$s L</string>
     <string name="week_line_streak">🔥 Σερί: %1$d συνεχόμενες ημέρες</string>
-    <string name="arrive_sms_home">Επιστρέφω σπίτι, θα φτάσω περίπου στις %1$s (σε περίπου %2$d λεπτά). — Αυτόματο μήνυμα από το RideScreen AA</string>
-    <string name="arrive_sms_work">Πηγαίνω στη δουλειά, θα φτάσω περίπου στις %1$s (σε περίπου %2$d λεπτά). — Αυτόματο μήνυμα από το RideScreen AA</string>
+    <string name="arrive_sms_home">Επιστρέφω σπίτι, θα φτάσω περίπου στις %1$s (σε περίπου %2$d λεπτά). — Αυτόματο μήνυμα από το RideScreen</string>
+    <string name="arrive_sms_work">Πηγαίνω στη δουλειά, θα φτάσω περίπου στις %1$s (σε περίπου %2$d λεπτά). — Αυτόματο μήνυμα από το RideScreen</string>
     <string name="arrive_sent">📨 Ο/Η %1$s γνωρίζει ότι θα φτάσεις περίπου στις %2$s</string>
     <string name="arrive_who">📨 Ειδοποίηση κατά την αναχώρηση: %1$s</string>
     <string name="arrive_none">📨 Ειδοποίησε κάποιον όταν ξεκινήσεις…</string>
@@ -99,7 +99,7 @@
     <string name="tv_style">Στυλ</string>
     <string name="tv_map">Χάρτης</string>
     <string name="tv_cards">Κάρτες αρχής και τέλους (τίτλος, χάρτης και σύνοψη)</string>
-    <string name="tv_watermark">«Made with RideScreen AA» στην κάρτα τέλους</string>
+    <string name="tv_watermark">«Made with RideScreen» στην κάρτα τέλους</string>
     <string name="tv_speed_title">Ταχύτητα</string>
     <string name="tv_sync_title">Συγχρονισμός δεδομένων</string>
     <string name="tv_sync_help">Αν η ταχύτητα ή ο χάρτης προηγούνται ή καθυστερούν σε σχέση με το βίντεο, ρύθμισε εδώ τη μετατόπιση. Εφαρμόζεται σε όλα τα κλιπ και η προεπισκόπηση δείχνει το αποτέλεσμα.</string>
@@ -121,7 +121,7 @@
     <string name="tvl_time">ΧΡΟΝΟΣ</string>
     <string name="tvl_avg">ΜΕΣΟΣ ΟΡΟΣ</string>
     <string name="tvl_max">ΜΕΓΙΣΤΗ ΤΑΧΥΤΗΤΑ</string>
-    <string name="tvl_watermark">Δημιουργήθηκε με το RideScreen AA</string>
+    <string name="tvl_watermark">Δημιουργήθηκε με το RideScreen</string>
     <string name="tv_made_title">Βίντεο που δημιούργησες από αυτή τη διαδρομή</string>
     <string name="tv_button_made">🎬 Βίντεο · δημιουργήθηκαν %1$d</string>
     <string name="conn_detail_hus_wedged">Το Android Auto στο τηλέφωνο έχει κολλήσει: δέχεται τη σύνδεση αλλά δεν ανταποκρίνεται. Επανεκκίνησε τον διακομιστή κεντρικής μονάδας (κουμπί παρακάτω: ⋮ → Διακοπή διακομιστή και μετά Έναρξη διακομιστή) και πάτησε ξανά Σύνδεση.</string>
@@ -158,9 +158,9 @@
     <string name="bike_picker_other">Άλλη μοτοσικλέτα (αυτόματη ρύθμιση)</string>
     <string name="bike_picker_menu">Μοντέλο μοτοσικλέτας…</string>
     <string name="stat_speed_now">τώρα</string>
-    <string name="remote_service_label">RideScreen AA · τηλεχειριστήριο τιμονιού</string>
+    <string name="remote_service_label">RideScreen · τηλεχειριστήριο τιμονιού</string>
     <string name="remote_service_summary">Επιτρέπει στο επιλεγμένο τηλεχειριστήριο τιμονιού να ελέγχει το Android Auto στο ταμπλό.</string>
-    <string name="remote_service_desc">Διαβάζει μόνο τα πλήκτρα του τηλεχειριστηρίου που επέλεξες στο RideScreen AA → Χειριστήρια και μόνο όταν το Android Auto εμφανίζεται στο ταμπλό. Δεν διαβάζει την οθόνη, όσα πληκτρολογείς ή άλλες εφαρμογές. Τα υπόλοιπα τηλεχειριστήρια, η μοτοσικλέτα και το intercom συνεχίζουν να λειτουργούν κανονικά.</string>
+    <string name="remote_service_desc">Διαβάζει μόνο τα πλήκτρα του τηλεχειριστηρίου που επέλεξες στο RideScreen → Χειριστήρια και μόνο όταν το Android Auto εμφανίζεται στο ταμπλό. Δεν διαβάζει την οθόνη, όσα πληκτρολογείς ή άλλες εφαρμογές. Τα υπόλοιπα τηλεχειριστήρια, η μοτοσικλέτα και το intercom συνεχίζουν να λειτουργούν κανονικά.</string>
     <string name="remote_dedicated_title">Τηλεχειριστήριο μόνο για Android Auto</string>
     <string name="remote_dedicated_desc">Επίλεξε ένα τηλεχειριστήριο Bluetooth στο τιμόνι: όταν το Android Auto εμφανίζεται στο ταμπλό, τα κουμπιά του πλοηγούνται στο Android Auto (+/− πάνω/κάτω, ‹/› αριστερά/δεξιά, κέντρο = OK, παρατεταμένο πάτημα = αρχική, διπλό πάτημα = πίσω) χωρίς να επηρεάζουν τη μουσική ή την ένταση. Το intercom συνεχίζει να ελέγχει τη μουσική.</string>
     <string name="remote_dedicated_pick">Επιλογή τηλεχειριστηρίου…</string>
@@ -170,7 +170,7 @@
     <string name="remote_dedicated_ready">✓ Το %1$s ελέγχει το Android Auto.</string>
     <string name="remote_dedicated_no_devices">Δεν υπάρχει συνδεδεμένο τηλεχειριστήριο. Κάνε σύζευξη στις ρυθμίσεις Bluetooth του Android, πάτησε ένα κουμπί του και δοκίμασε ξανά. (Τα intercom και τα ακουστικά δεν εμφανίζονται εδώ: συνεχίζουν να ελέγχουν τη μουσική.)</string>
     <string name="remote_dedicated_remove">Αφαίρεση</string>
-    <string name="remote_dedicated_service_explain">Για να λειτουργεί το τηλεχειριστήριο όταν το τηλέφωνο είναι κλειδωμένο, ενεργοποίησε στις ρυθμίσεις Προσβασιμότητας το «RideScreen AA · τηλεχειριστήριο τιμονιού». Διαβάζει μόνο τα πλήκτρα αυτού του τηλεχειριστηρίου όταν το Android Auto εμφανίζεται στο ταμπλό.</string>
+    <string name="remote_dedicated_service_explain">Για να λειτουργεί το τηλεχειριστήριο όταν το τηλέφωνο είναι κλειδωμένο, ενεργοποίησε στις ρυθμίσεις Προσβασιμότητας το «RideScreen · τηλεχειριστήριο τιμονιού». Διαβάζει μόνο τα πλήκτρα αυτού του τηλεχειριστηρίου όταν το Android Auto εμφανίζεται στο ταμπλό.</string>
     <string name="help_interfaces">💡 Αρχικό ταμπλό ενώ είσαι συνδεδεμένος</string>
     <string name="help_interfaces_title">💡 Αρχικό ταμπλό ενώ είσαι συνδεδεμένος</string>
     <string name="help_interfaces_body">Συνδέσου κανονικά από τη διεπαφή κατοπτρισμού οθόνης του ταμπλό (στην 125X, οθόνη 3). Μόλις εμφανιστεί το Android Auto στο ταμπλό, μπορείς να μεταβείς σε άλλη διεπαφή για να δεις το αρχικό ταμπλό: η εφαρμογή παραμένει συνδεδεμένη και συνεχίζει να καταγράφει τη διαδρομή, ενώ το Android Auto συνεχίζει να λειτουργεί στο παρασκήνιο.\n\nΕπέστρεψε στη διεπαφή κατοπτρισμού και το Android Auto θα εμφανιστεί αμέσως.\n\nΤο ταμπλό ενεργοποιεί το Wi-Fi μόνο σε αυτή τη διεπαφή, επομένως η πρώτη σύνδεση πρέπει πάντα να γίνει εκεί.</string>
@@ -186,7 +186,7 @@
     <string name="ext_control_copy">Αντιγραφή ονομάτων ενεργειών</string>
     <string name="ext_control_copied">Αντιγράφηκε</string>
     <string name="xiaomi_autostart_title">Αυτόματη σύνδεση σε Xiaomi</string>
-    <string name="xiaomi_autostart_body">Σε τηλέφωνα Xiaomi, Redmi και POCO, το RideScreen AA ξεκινά αυτόματα όταν συνδεθεί το Bluetooth της μοτοσικλέτας μόνο αν είναι ενεργή η ρύθμιση «Αυτόματη εκκίνηση».\n\nΕνεργοποίησέ την για το RideScreen AA στην επόμενη οθόνη. Όσο βρίσκεσαι εκεί, όρισε και την εξοικονόμηση μπαταρίας σε «Χωρίς περιορισμούς».</string>
+    <string name="xiaomi_autostart_body">Σε τηλέφωνα Xiaomi, Redmi και POCO, το RideScreen ξεκινά αυτόματα όταν συνδεθεί το Bluetooth της μοτοσικλέτας μόνο αν είναι ενεργή η ρύθμιση «Αυτόματη εκκίνηση».\n\nΕνεργοποίησέ την για το RideScreen στην επόμενη οθόνη. Όσο βρίσκεσαι εκεί, όρισε και την εξοικονόμηση μπαταρίας σε «Χωρίς περιορισμούς».</string>
     <string name="xiaomi_autostart_open">Άνοιγμα ρυθμίσεων</string>
     <string name="stat_clock_fix">έλεγχος ⚠ πάτημα</string>
     <string name="clock_fix_title">Ρύθμιση ρολογιού ταμπλό</string>

@@ -16,7 +16,7 @@
     <string name="dash_pack_later">Později</string>
     <string name="dash_pack_title">Vzhled RideScreen</string>
     <string name="dash_pack_open_label">Vzhled RideScreen</string>
-    <string name="dash_pack_share_text">Vzhled přístrojové desky „%1$s“ pro RideScreen AA. Otevřete soubor v aplikaci a naimportujte ho.</string>
+    <string name="dash_pack_share_text">Vzhled přístrojové desky „%1$s“ pro RideScreen. Otevřete soubor v aplikaci a naimportujte ho.</string>
     <string name="dash_pack_create">Vytvořit…</string>
     <string name="dash_pack_edit">Upravit</string>
     <string name="dash_editor_leave">Jsou zde neuložené změny. Opustit editor?</string>

@@ -33,8 +33,8 @@
     <string name="share_rides">ทริป</string>
     <string name="share_hours">ชั่วโมงขับขี่</string>
     <string name="share_all_title">ทุกเส้นทางที่ฉันขับขี่ตั้งแต่ %1$s</string>
-    <string name="share_footer">Android Auto บนหน้าปัด · RideScreen AA</string>
-    <string name="share_text">ขับขี่พร้อม RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto บนหน้าปัด · RideScreen</string>
+    <string name="share_text">ขับขี่พร้อม RideScreen 🏍️</string>
     <string name="share_chooser">แชร์ทริป</string>
     <string name="all_rides_button">🗺 ทั้งหมด</string>
     <string name="all_rides_title">ทุกเส้นทางที่ฉันขับขี่</string>

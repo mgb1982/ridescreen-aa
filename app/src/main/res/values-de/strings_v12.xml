@@ -33,8 +33,8 @@
     <string name="share_rides">Fahrten</string>
     <string name="share_hours">Stunden unterwegs</string>
     <string name="share_all_title">Alles, was ich seit %1$s gefahren bin</string>
-    <string name="share_footer">Android Auto auf dem Motorrad-Display · RideScreen AA</string>
-    <string name="share_text">Unterwegs mit RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto auf dem Motorrad-Display · RideScreen</string>
+    <string name="share_text">Unterwegs mit RideScreen 🏍️</string>
     <string name="share_chooser">Fahrt teilen</string>
     <string name="all_rides_button">🗺 Alle</string>
     <string name="all_rides_title">Alles, was ich gefahren bin</string>

@@ -1263,7 +1263,7 @@ class TripLook(
     private fun brand(c: Canvas, w: Int, h: Int, u: Float, portrait: Boolean, x0: Float) {
         val icon = 9 * u
         val nameSize = 4.6f * u
-        val name = "RideScreen AA"
+        val name = "RideScreen"
         p.reset(); p.isAntiAlias = true; p.typeface = tfArchivoBlack; p.textSize = nameSize
         val nameW = p.measureText(name)
         val blockW = icon + 2.2f * u + nameW

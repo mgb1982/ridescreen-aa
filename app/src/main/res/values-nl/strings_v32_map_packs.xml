@@ -16,7 +16,7 @@
     <string name="dash_pack_later">Later</string>
     <string name="dash_pack_title">RideScreen-ontwerp</string>
     <string name="dash_pack_open_label">RideScreen-ontwerp</string>
-    <string name="dash_pack_share_text">Dashboardontwerp “%1$s” voor RideScreen AA. Open het bestand met de app om het te importeren.</string>
+    <string name="dash_pack_share_text">Dashboardontwerp “%1$s” voor RideScreen. Open het bestand met de app om het te importeren.</string>
     <string name="dash_pack_create">Maken…</string>
     <string name="dash_pack_edit">Bewerken</string>
     <string name="dash_editor_leave">Er zijn niet-opgeslagen wijzigingen. De editor verlaten?</string>

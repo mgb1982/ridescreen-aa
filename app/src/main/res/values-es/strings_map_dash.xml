@@ -32,7 +32,7 @@
     <string name="map_dash_circuit">Circuito</string>
     <string name="map_dash_type_phone_hint">Escribe con el teclado del MÓVIL…</string>
     <string name="map_dash_type_phone_status">⌨ Escribe en el MÓVIL: aquí salen los resultados</string>
-    <string name="map_dash_open_app_on_phone">Abre RideScreen AA en el móvil y escribe</string>
+    <string name="map_dash_open_app_on_phone">Abre RideScreen en el móvil y escribe</string>
     <string name="map_dash_voice_type_on_phone">Escribe tu búsqueda en el móvil</string>
     <string name="map_dash_search_hint">Busca lugares o direcciones</string>
     <string name="map_dash_gps_navigate_to">GPS… · ir a %1$s</string>

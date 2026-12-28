@@ -9,7 +9,7 @@
     <string name="conn_detail_bike_wifi_not_found">Nu găsesc Wi‑Fi-ul moto: pornește moto și pune bordul pe interfața de oglindire a ecranului (ecranul 3 la 125X), apoi Conectează</string>
     <string name="wifi_picker_hint">Dacă Android îți cere să te conectezi la %1$s, atinge Conectează: e Wi‑Fi-ul moto</string>
     <string name="wifi_off_title">Pornește Wi‑Fi-ul</string>
-    <string name="wifi_off_message">RideScreen AA se conectează la moto prin Wi‑Fi, iar Wi‑Fi-ul telefonului e oprit. Pornește-l (nu trebuie să te conectezi la nicio rețea) și Conectarea continuă singură.</string>
+    <string name="wifi_off_message">RideScreen se conectează la moto prin Wi‑Fi, iar Wi‑Fi-ul telefonului e oprit. Pornește-l (nu trebuie să te conectezi la nicio rețea) și Conectarea continuă singură.</string>
     <string name="wifi_off_turn_on">Pornește Wi‑Fi-ul</string>
     <string name="fuel_title">Benzinărie în apropiere</string>
     <string name="fuel_pill">⛽ Benzinărie în apropiere (prețul la 95)</string>
@@ -17,7 +17,7 @@
     <string name="fuel_sort_distance">Cele mai apropiate</string>
     <string name="fuel_locating">Se caută unde ești…</string>
     <string name="fuel_loading">Se iau prețurile…</string>
-    <string name="fuel_no_location">Încă nu există locație: permite accesul la locație pentru RideScreen AA și pornește GPS-ul.</string>
+    <string name="fuel_no_location">Încă nu există locație: permite accesul la locație pentru RideScreen și pornește GPS-ul.</string>
     <string name="fuel_offline">Nu s-au putut lua prețurile. Verifică conexiunea și încearcă din nou.</string>
     <string name="fuel_only_spain">Prețurile la carburant sunt disponibile deocamdată doar în Spania.</string>
     <string name="fuel_none">Nicio benzinărie cu 95 în %1$d km.</string>
@@ -42,7 +42,7 @@
     <string name="whats_new_body">🪟 Machete cu fereastră pentru Android Auto: un design .rsdash poate rezerva un dreptunghi unde se vede Android Auto, cu datele tale în jur. În editor este stratul «Android Auto».\n\n🎵 Întreruperi muzicale cu economisirea dashboardului: Android Auto nu mai repornește când este doar pus pe mut. (în testare)\n\n🧠 Memorie: aplicația eliberează cache-urile de imagini când sistemul o cere. (în testare)\n\n🩹 Reparată o închidere forțată la apariția avizului de actualizare sau a punctului de acces cu ecranul deja stins.\n\n⏳ Ecran de așteptare: «Se așteaptă Android Auto… N s», cu un indiciu la 30 s.</string>
     <string name="whats_new_title_25">Noutăți în v2.5</string>
     <string name="whats_new_ok">Am înțeles</string>
-    <string name="whats_new_body_25">📊 Bordul tău, cum vrei tu: 9 design-uri noi, culoare de accent, propria fotografie de fundal și ecran împărțit Android Auto + date.\n\n⏱️ Cronometru 0–60 și 0–100 km/h cu numărătoare inversă pe bord.\n\n🏍️ Cursa se înregistrează chiar și cu telefonul în buzunar. Înclinare, forțe G și puls în dashboarduri și videoclipuri, plus un nou stil video HUD.\n\n⌚ Blochează motocicleta de pe ceas și actualizează aplicația ceasului de pe telefon.\n\n🔌 OBD: kilometrajul motocicletei și accelerația rescalată până la 100 %.\n\n🏠 Meniuri noi: Acasă, Curse, Motocicletă și Setări (Ajutorul e acum în Setări).\n\n☕ RideScreen AA este gratuit, fără reclame și îl face o singură persoană cu ajutorul vostru. Dacă te însoțește, îl poți susține mai jos.</string>
+    <string name="whats_new_body_25">📊 Bordul tău, cum vrei tu: 9 design-uri noi, culoare de accent, propria fotografie de fundal și ecran împărțit Android Auto + date.\n\n⏱️ Cronometru 0–60 și 0–100 km/h cu numărătoare inversă pe bord.\n\n🏍️ Cursa se înregistrează chiar și cu telefonul în buzunar. Înclinare, forțe G și puls în dashboarduri și videoclipuri, plus un nou stil video HUD.\n\n⌚ Blochează motocicleta de pe ceas și actualizează aplicația ceasului de pe telefon.\n\n🔌 OBD: kilometrajul motocicletei și accelerația rescalată până la 100 %.\n\n🏠 Meniuri noi: Acasă, Curse, Motocicletă și Setări (Ajutorul e acum în Setări).\n\n☕ RideScreen este gratuit, fără reclame și îl face o singură persoană cu ajutorul vostru. Dacă te însoțește, îl poți susține mai jos.</string>
     <string name="park_photo_need_camera">Permite camerei să facă poza de parcare</string>
     <string name="fit_open">🎯 Potrivește ecranul cu bordul (live)</string>
     <string name="fit_open_hint">Săgețile pe telefon, rezultatul live pe moto. Conectează-te întâi ca să-l vezi pe bord.</string>
@@ -80,7 +80,7 @@
     <string name="bt_trigger_title">%1$s e pornit</string>
     <string name="bt_trigger_text">Atinge ca să te conectezi la bord</string>
     <string name="mic_perm_title">Microfon pentru comenzi vocale</string>
-    <string name="mic_perm_message">Ca să folosești „Ok Google”, butonul de voce al interfonului sau ceasul cât ești conectat, RideScreen AA are nevoie de microfon.\n\nAlege „Doar când folosești aplicația”. Cu „Doar de data aceasta” sau „Întreabă de fiecare dată”, vocea se poate opri în timpul turului.</string>
+    <string name="mic_perm_message">Ca să folosești „Ok Google”, butonul de voce al interfonului sau ceasul cât ești conectat, RideScreen are nevoie de microfon.\n\nAlege „Doar când folosești aplicația”. Cu „Doar de data aceasta” sau „Întreabă de fiecare dată”, vocea se poate opri în timpul turului.</string>
     <string name="mic_perm_allow">Permite</string>
     <string name="mic_perm_settings">Deschide setările</string>
     <string name="mic_perm_not_now">Nu acum</string>

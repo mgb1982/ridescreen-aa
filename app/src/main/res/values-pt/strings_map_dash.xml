@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Circuito</string>
     <string name="map_dash_type_phone_hint">Escreva no teclado do TELEMÓVEL…</string>
     <string name="map_dash_type_phone_status">⌨ Escreva no TELEMÓVEL — os resultados aparecem aqui</string>
-    <string name="map_dash_open_app_on_phone">Abra a RideScreen AA no telemóvel e escreva</string>
+    <string name="map_dash_open_app_on_phone">Abra a RideScreen no telemóvel e escreva</string>
     <string name="map_dash_search_hint">Pesquisar locais ou morada</string>
     <string name="map_dash_gps_navigate_to">GPS… · ir para %1$s</string>
     <string name="map_dash_straight_line">Linha reta (sem rota por estrada)</string>

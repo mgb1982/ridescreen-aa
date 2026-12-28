@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Круг</string>
     <string name="map_dash_type_phone_hint">Печатайте на клавиатуре ТЕЛЕФОНА…</string>
     <string name="map_dash_type_phone_status">⌨ Печатайте на ТЕЛЕФОНЕ — результаты появятся здесь</string>
-    <string name="map_dash_open_app_on_phone">Откройте RideScreen AA на телефоне и печатайте</string>
+    <string name="map_dash_open_app_on_phone">Откройте RideScreen на телефоне и печатайте</string>
     <string name="map_dash_search_hint">Поиск мест или адреса</string>
     <string name="map_dash_gps_navigate_to">GPS… · навигация: %1$s</string>
     <string name="map_dash_straight_line">Прямая (нет дорожного маршрута)</string>

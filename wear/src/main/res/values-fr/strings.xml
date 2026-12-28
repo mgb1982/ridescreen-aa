@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="status_no_phone">Aucune donnée du téléphone</string>
     <string name="status_streaming">● Connecté au tableau de bord</string>
     <string name="status_reconnecting">● Reconnexion…</string>

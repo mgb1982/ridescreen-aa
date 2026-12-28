@@ -33,8 +33,8 @@
     <string name="share_rides">行程</string>
     <string name="share_hours">骑行小时</string>
     <string name="share_all_title">自 %1$s 以来的全部骑行</string>
-    <string name="share_footer">仪表上的 Android Auto · RideScreen AA</string>
-    <string name="share_text">用 RideScreen AA 记录的骑行 🏍️</string>
+    <string name="share_footer">仪表上的 Android Auto · RideScreen</string>
+    <string name="share_text">用 RideScreen 记录的骑行 🏍️</string>
     <string name="share_chooser">分享行程</string>
     <string name="all_rides_button">🗺 全部</string>
     <string name="all_rides_title">全部骑行</string>

@@ -31,8 +31,8 @@
     <string name="week_line_fuel_eur">Пальне: приблизно %1$s € (%2$s л)</string>
     <string name="week_line_fuel_l">Пальне: приблизно %1$s л</string>
     <string name="week_line_streak">🔥 Серія: днів поспіль: %1$d</string>
-    <string name="arrive_sms_home">Їду додому, буду приблизно о %1$s (через %2$d хв). — Автоматичне повідомлення від RideScreen AA</string>
-    <string name="arrive_sms_work">Їду на роботу, буду приблизно о %1$s (через %2$d хв). — Автоматичне повідомлення від RideScreen AA</string>
+    <string name="arrive_sms_home">Їду додому, буду приблизно о %1$s (через %2$d хв). — Автоматичне повідомлення від RideScreen</string>
+    <string name="arrive_sms_work">Їду на роботу, буду приблизно о %1$s (через %2$d хв). — Автоматичне повідомлення від RideScreen</string>
     <string name="arrive_sent">📨 %1$s уже знає, що ви приїдете приблизно о %2$s</string>
     <string name="arrive_who">📨 Повідомляти про виїзд: %1$s</string>
     <string name="arrive_none">📨 Повідомляти комусь про виїзд…</string>
@@ -102,7 +102,7 @@
     <string name="tv_style">Стиль</string>
     <string name="tv_map">Карта</string>
     <string name="tv_cards">Початкова і кінцева заставки (заголовок, карта і підсумок)</string>
-    <string name="tv_watermark">«Made with RideScreen AA» на кінцевій заставці</string>
+    <string name="tv_watermark">«Made with RideScreen» на кінцевій заставці</string>
     <string name="tv_speed_title">Швидкість</string>
     <string name="tv_sync_title">Синхронізація даних</string>
     <string name="tv_sync_help">Якщо швидкість або карта випереджають зображення чи відстають від нього, змістіть їх тут. Зсув стосується всіх кліпів, а результат видно в попередньому перегляді.</string>
@@ -124,7 +124,7 @@
     <string name="tvl_time">ЧАС</string>
     <string name="tvl_avg">СЕРЕДНЯ</string>
     <string name="tvl_max">МАКС. ШВИДКІСТЬ</string>
-    <string name="tvl_watermark">Створено в RideScreen AA</string>
+    <string name="tvl_watermark">Створено в RideScreen</string>
     <string name="tv_made_title">Створені відео цієї поїздки</string>
     <string name="tv_button_made">🎬 Відео · створено: %1$d</string>
     <string name="conn_detail_hus_wedged">Android Auto на телефоні завис: приймає з’єднання, але не відповідає. Перезапустіть його сервер головного пристрою (кнопка нижче: ⋮ → «Stop head unit server», потім «Start head unit server») і знову торкніться «Під’єднати».</string>
@@ -161,9 +161,9 @@
     <string name="bike_picker_other">Інший мотоцикл (автоматичне налаштування)</string>
     <string name="bike_picker_menu">Модель мотоцикла…</string>
     <string name="stat_speed_now">зараз</string>
-    <string name="remote_service_label">RideScreen AA · пульт на кермі</string>
+    <string name="remote_service_label">RideScreen · пульт на кермі</string>
     <string name="remote_service_summary">Дозволяє вибраному пульту на кермі керувати Android Auto на панелі приладів.</string>
-    <string name="remote_service_desc">Зчитує лише кнопки пульта, який ви вибрали в RideScreen AA → Керування, і лише коли Android Auto відображається на панелі. Не читає екран, введений текст чи інші застосунки. Інші пульти, мотоцикл та інтерком працюють як зазвичай.</string>
+    <string name="remote_service_desc">Зчитує лише кнопки пульта, який ви вибрали в RideScreen → Керування, і лише коли Android Auto відображається на панелі. Не читає екран, введений текст чи інші застосунки. Інші пульти, мотоцикл та інтерком працюють як зазвичай.</string>
     <string name="remote_dedicated_title">Пульт лише для Android Auto</string>
     <string name="remote_dedicated_desc">Виберіть Bluetooth-пульт на кермі: поки Android Auto на панелі, його кнопки керують Android Auto (+/− вгору/вниз, ‹/› ліворуч/праворуч, центральна = OK, утримання = головна, подвійне = назад) і ніколи не торкаються музики чи гучності. Інтерком і далі керує музикою.</string>
     <string name="remote_dedicated_pick">Вибрати пульт…</string>
@@ -173,7 +173,7 @@
     <string name="remote_dedicated_ready">✓ %1$s керує Android Auto.</string>
     <string name="remote_dedicated_no_devices">Під’єднаного пульта немає. Створіть пару в налаштуваннях Bluetooth Android, натисніть будь-яку його кнопку й спробуйте ще раз. (Інтеркоми та гарнітури тут не показуються: вони й далі керують музикою.)</string>
     <string name="remote_dedicated_remove">Прибрати</string>
-    <string name="remote_dedicated_service_explain">Щоб пульт працював із заблокованим телефоном, увімкніть «RideScreen AA · пульт на кермі» у спеціальних можливостях. Він зчитує лише кнопки цього пульта, поки Android Auto на панелі.</string>
+    <string name="remote_dedicated_service_explain">Щоб пульт працював із заблокованим телефоном, увімкніть «RideScreen · пульт на кермі» у спеціальних можливостях. Він зчитує лише кнопки цього пульта, поки Android Auto на панелі.</string>
     <string name="help_interfaces">💡 Оригінальна панель без від’єднання</string>
     <string name="help_interfaces_title">💡 Оригінальна панель без від’єднання</string>
     <string name="help_interfaces_body">Під’єднуйтеся в інтерфейсі дублювання екрана на панелі, як завжди (на 125X це екран 3). Коли Android Auto вже на панелі, можна перемкнутися на інший інтерфейс і побачити оригінальну панель: застосунок залишається під’єднаним, записує поїздку, а Android Auto працює у фоновому режимі.\n\nЩойно ви повернетеся до інтерфейсу дублювання екрана, Android Auto з’явиться одразу.\n\nПанель вмикає свій Wi‑Fi лише в цьому інтерфейсі, тож перше під’єднання завжди потрібно виконувати саме там.</string>
@@ -189,7 +189,7 @@
     <string name="ext_control_copy">Копіювати назви дій</string>
     <string name="ext_control_copied">Скопійовано</string>
     <string name="xiaomi_autostart_title">Автопід’єднання на Xiaomi</string>
-    <string name="xiaomi_autostart_body">На телефонах Xiaomi, Redmi і POCO RideScreen AA може запускатися сама під час під’єднання Bluetooth мотоцикла, лише якщо ввімкнено «Автозапуск».\n\nУвімкніть його для RideScreen AA на наступному екрані. Заодно встановіть для економії заряду значення «Без обмежень».</string>
+    <string name="xiaomi_autostart_body">На телефонах Xiaomi, Redmi і POCO RideScreen може запускатися сама під час під’єднання Bluetooth мотоцикла, лише якщо ввімкнено «Автозапуск».\n\nУвімкніть його для RideScreen на наступному екрані. Заодно встановіть для економії заряду значення «Без обмежень».</string>
     <string name="xiaomi_autostart_open">Відкрити налаштування</string>
     <string name="stat_clock_fix">перевірте ⚠ торкн.</string>
     <string name="clock_fix_title">Налаштувати годинник панелі</string>

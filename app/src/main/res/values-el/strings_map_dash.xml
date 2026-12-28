@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Κύκλος</string>
     <string name="map_dash_type_phone_hint">Πληκτρολογήστε στο πληκτρολόγιο του ΤΗΛΕΦΩΝΟΥ…</string>
     <string name="map_dash_type_phone_status">⌨ Πληκτρολογήστε στο ΤΗΛΕΦΩΝΟ — τα αποτελέσματα εμφανίζονται εδώ</string>
-    <string name="map_dash_open_app_on_phone">Ανοίξτε το RideScreen AA στο τηλέφωνο και πληκτρολογήστε</string>
+    <string name="map_dash_open_app_on_phone">Ανοίξτε το RideScreen στο τηλέφωνο και πληκτρολογήστε</string>
     <string name="map_dash_search_hint">Αναζήτηση μέρους ή διεύθυνσης</string>
     <string name="map_dash_gps_navigate_to">GPS… · πλοήγηση προς %1$s</string>
     <string name="map_dash_straight_line">Ευθεία γραμμή (χωρίς οδική διαδρομή)</string>

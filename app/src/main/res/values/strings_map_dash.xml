@@ -33,7 +33,7 @@
     <string name="map_dash_circuit">Circuit</string>
     <string name="map_dash_type_phone_hint">Type on your PHONE keyboard…</string>
     <string name="map_dash_type_phone_status">⌨ Type on PHONE — results show here</string>
-    <string name="map_dash_open_app_on_phone">Open RideScreen AA on the phone, then type</string>
+    <string name="map_dash_open_app_on_phone">Open RideScreen on the phone, then type</string>
     <string name="map_dash_voice_type_on_phone">Type your search on the phone</string>
     <string name="map_dash_search_hint">Search places or address</string>
     <string name="map_dash_gps_navigate_to">GPS… · navigate to %1$s</string>

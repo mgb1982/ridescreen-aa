@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Pętla</string>
     <string name="map_dash_type_phone_hint">Pisz na klawiaturze TELEFONU…</string>
     <string name="map_dash_type_phone_status">⌨ Pisz na TELEFONIE — wyniki pojawią się tu</string>
-    <string name="map_dash_open_app_on_phone">Otwórz RideScreen AA w telefonie i wpisz</string>
+    <string name="map_dash_open_app_on_phone">Otwórz RideScreen w telefonie i wpisz</string>
     <string name="map_dash_search_hint">Szukaj miejsc lub adresu</string>
     <string name="map_dash_gps_navigate_to">GPS… · nawiguj do: %1$s</string>
     <string name="map_dash_straight_line">Linia prosta (brak trasy drogowej)</string>

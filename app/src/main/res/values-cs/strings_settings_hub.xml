@@ -29,6 +29,6 @@
     <string name="backup_full_save">Uložit úplnou zálohu</string>
     <string name="backup_full_restore">Obnovit zálohu</string>
     <string name="backup_restore_title">Obnovit úplnou zálohu?</string>
-    <string name="backup_restore_message">Záloha z %1$s (RideScreen AA %2$s).\n\nNahradí nastavení, jízdy, místa a motorky v tomto telefonu těmi ze zálohy. Poté se aplikace restartuje.</string>
+    <string name="backup_restore_message">Záloha z %1$s (RideScreen %2$s).\n\nNahradí nastavení, jízdy, místa a motorky v tomto telefonu těmi ze zálohy. Poté se aplikace restartuje.</string>
     <string name="backup_restore_confirm">Obnovit</string>
 </resources>

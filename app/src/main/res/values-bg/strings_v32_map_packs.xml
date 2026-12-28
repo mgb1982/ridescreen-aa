@@ -16,7 +16,7 @@
     <string name="dash_pack_later">По-късно</string>
     <string name="dash_pack_title">Дизайн на RideScreen</string>
     <string name="dash_pack_open_label">Дизайн на RideScreen</string>
-    <string name="dash_pack_share_text">Дизайн на таблото „%1$s“ за RideScreen AA. Отворете файла с приложението, за да го импортирате.</string>
+    <string name="dash_pack_share_text">Дизайн на таблото „%1$s“ за RideScreen. Отворете файла с приложението, за да го импортирате.</string>
     <string name="dash_pack_create">Създай…</string>
     <string name="dash_pack_edit">Редактирай</string>
     <string name="dash_editor_leave">Има незапазени промени. Излизане от редактора?</string>

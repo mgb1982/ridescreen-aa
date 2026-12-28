@@ -29,6 +29,6 @@
     <string name="backup_full_save">Simpan sandaran penuh</string>
     <string name="backup_full_restore">Pulihkan sandaran</string>
     <string name="backup_restore_title">Pulihkan sandaran penuh?</string>
-    <string name="backup_restore_message">Sandaran daripada %1$s (RideScreen AA %2$s).\n\nIa menggantikan tetapan, perjalanan, tempat dan motosikal telefon ini dengan yang ada dalam sandaran. Apl dimulakan semula selepas itu.</string>
+    <string name="backup_restore_message">Sandaran daripada %1$s (RideScreen %2$s).\n\nIa menggantikan tetapan, perjalanan, tempat dan motosikal telefon ini dengan yang ada dalam sandaran. Apl dimulakan semula selepas itu.</string>
     <string name="backup_restore_confirm">Pulihkan</string>
 </resources>

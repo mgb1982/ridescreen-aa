@@ -31,8 +31,8 @@ Ma: %2$d perc ajtótól ajtóig · szokásos: %3$d perc.</string>
     <string name="week_line_fuel_eur">Üzemanyag: kb. %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">Üzemanyag: kb. %1$s L</string>
     <string name="week_line_streak">🔥 Sorozat: %1$d egymás utáni nap</string>
-    <string name="arrive_sms_home">Úton haza, kb. %1$s-kor érek oda (kb. %2$d perc). — automatikus üzenet a RideScreen AA-tól</string>
-    <string name="arrive_sms_work">Úton a munkahelyre, kb. %1$s-kor érek oda (kb. %2$d perc). — automatikus üzenet a RideScreen AA-tól</string>
+    <string name="arrive_sms_home">Úton haza, kb. %1$s-kor érek oda (kb. %2$d perc). — automatikus üzenet a RideScreentől</string>
+    <string name="arrive_sms_work">Úton a munkahelyre, kb. %1$s-kor érek oda (kb. %2$d perc). — automatikus üzenet a RideScreentől</string>
     <string name="arrive_sent">📨 %1$s tudja, hogy kb. %2$s-kor érkezel</string>
     <string name="arrive_who">📨 Értesítsd, amikor elindulok: %1$s</string>
     <string name="arrive_none">📨 Értesíts valakit, amikor elindulok…</string>
@@ -102,7 +102,7 @@ Ma: %2$d perc ajtótól ajtóig · szokásos: %3$d perc.</string>
     <string name="tv_style">Stílus</string>
     <string name="tv_map">Térkép</string>
     <string name="tv_cards">Nyitó- és záró kártyák (cím, térkép és összefoglaló)</string>
-    <string name="tv_watermark">«Készült a RideScreen AA-val» a záró kártyán</string>
+    <string name="tv_watermark">«Készült a RideScreennel» a záró kártyán</string>
     <string name="tv_speed_title">Sebesség</string>
     <string name="tv_sync_title">Adatok szinkronizálása</string>
     <string name="tv_sync_help">Ha a sebesség vagy a térkép megelőzi vagy lemarad a képhez képest, itt tolhatod el őket. Minden klipre vonatkozik, az előnézet mutatja az eredményt.</string>
@@ -124,7 +124,7 @@ Ma: %2$d perc ajtótól ajtóig · szokásos: %3$d perc.</string>
     <string name="tvl_time">IDŐ</string>
     <string name="tvl_avg">ÁTLAG</string>
     <string name="tvl_max">CSÚCSSEBESSÉG</string>
-    <string name="tvl_watermark">Készült a RideScreen AA-val</string>
+    <string name="tvl_watermark">Készült a RideScreennel</string>
     <string name="tv_made_title">Ebből az útból készített videók</string>
     <string name="tv_button_made">🎬 Videó · %1$d készült</string>
     <string name="conn_detail_hus_wedged">Az Android Auto a telefonon elakadt: átvette a kapcsolatot, de nem válaszol. Indítsd újra a head unit szerverét (lent a gomb: ⋮ → Head unit szerver leállítása, majd Head unit szerver indítása), és koppints újra a Csatlakozásra.</string>
@@ -161,9 +161,9 @@ Ma: %2$d perc ajtótól ajtóig · szokásos: %3$d perc.</string>
     <string name="bike_picker_other">Másik motor (automatikus beállítás)</string>
     <string name="bike_picker_menu">Motortípus…</string>
     <string name="stat_speed_now">éppen most</string>
-    <string name="remote_service_label">RideScreen AA · kormány-távirányító</string>
+    <string name="remote_service_label">RideScreen · kormány-távirányító</string>
     <string name="remote_service_summary">Lehetővé teszi, hogy a kiválasztott kormány-távirányító vezérelje az Android Autót a műszerfalon.</string>
-    <string name="remote_service_desc">Csak a RideScreen AA → Vezérlés menüben kiválasztott távirányító gombjait olvassa, és csak akkor, amikor az Android Auto a műszerfalon van. Nem olvassa a képernyőt, amit beírsz, vagy más alkalmazásokat. A többi távirányító, a motor és az intercom szokás szerint működik tovább.</string>
+    <string name="remote_service_desc">Csak a RideScreen → Vezérlés menüben kiválasztott távirányító gombjait olvassa, és csak akkor, amikor az Android Auto a műszerfalon van. Nem olvassa a képernyőt, amit beírsz, vagy más alkalmazásokat. A többi távirányító, a motor és az intercom szokás szerint működik tovább.</string>
     <string name="remote_dedicated_title">Távirányító csak az Android Autóhoz</string>
     <string name="remote_dedicated_desc">Válassz egy Bluetooth-os kormány-távirányítót: amíg az Android Auto a műszerfalon van, a gombjai az Android Autón belül mozognak (+/− fel/le, ‹/› balra/jobbra, közép = OK, tartva = kezdőképernyő, dupla = vissza), és soha nem nyúlnak a zenéhez vagy a hangerőhöz. Az intercom továbbra is a zenét vezérli.</string>
     <string name="remote_dedicated_pick">Távirányító kiválasztása…</string>
@@ -173,7 +173,7 @@ Ma: %2$d perc ajtótól ajtóig · szokásos: %3$d perc.</string>
     <string name="remote_dedicated_ready">✓ %1$s vezérli az Android Autót.</string>
     <string name="remote_dedicated_no_devices">Nincs csatlakoztatott távirányító. Párosítsd az Android Bluetooth-beállításaiban, nyomj meg bármelyik gombját, és próbáld újra. (Az intercomok és a fejhallgatók itt nem jelennek meg: ők továbbra is a zenét vezérlik.)</string>
     <string name="remote_dedicated_remove">Eltávolítás</string>
-    <string name="remote_dedicated_service_explain">Hogy a távirányító zárolt telefonnal is működjön, kapcsold be a «RideScreen AA · kormány-távirányító» lehetőséget a kisegítő lehetőségeknél. Csak akkor olvassa ennek a távirányítónak a gombjait, amikor az Android Auto a műszerfalon van.</string>
+    <string name="remote_dedicated_service_explain">Hogy a távirányító zárolt telefonnal is működjön, kapcsold be a «RideScreen · kormány-távirányító» lehetőséget a kisegítő lehetőségeknél. Csak akkor olvassa ennek a távirányítónak a gombjait, amikor az Android Auto a műszerfalon van.</string>
     <string name="help_interfaces">💡 Eredeti műszerfal csatlakozva</string>
     <string name="help_interfaces_title">💡 Eredeti műszerfal csatlakozva</string>
     <string name="help_interfaces_body">Csatlakozz a szokásos módon a műszerfal képtükrözési felületén (a 125X-en a 3. képernyő). Miután az Android Auto a műszerfalon van, átválthatsz egy másik felületre, hogy lásd a motor eredeti műszerfalát: az alkalmazás csatlakozva marad, és továbbra is naplózza az utat, az Android Auto pedig a háttérben fut.
@@ -193,9 +193,9 @@ A műszerfal csak ezen a felületen kapcsolja be a Wi‑Fi-jét, ezért az első
     <string name="ext_control_copy">Műveletnevek másolása</string>
     <string name="ext_control_copied">Másolva</string>
     <string name="xiaomi_autostart_title">Automatikus csatlakozás Xiaomin</string>
-    <string name="xiaomi_autostart_body">Xiaomi, Redmi és POCO telefonokon a RideScreen AA csak akkor tud magától indulni, amikor a motor Bluetooth-kapcsolata létrejön, ha az «Automatikus indítás» be van kapcsolva.
+    <string name="xiaomi_autostart_body">Xiaomi, Redmi és POCO telefonokon a RideScreen csak akkor tud magától indulni, amikor a motor Bluetooth-kapcsolata létrejön, ha az «Automatikus indítás» be van kapcsolva.
 
-A következő képernyőn kapcsold be a RideScreen AA-nál. Ott állítsd az akkumulátorkímélőt «Nincs korlátozás»-ra.</string>
+A következő képernyőn kapcsold be a RideScreennél. Ott állítsd az akkumulátorkímélőt «Nincs korlátozás»-ra.</string>
     <string name="xiaomi_autostart_open">Beállítások megnyitása</string>
     <string name="stat_clock_fix">ellenőrizd ⚠ koppints</string>
     <string name="clock_fix_title">Műszerfali óra beállítása</string>

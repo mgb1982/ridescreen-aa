@@ -29,6 +29,6 @@
     <string name="backup_full_save">Zapisz pełną kopię zapasową</string>
     <string name="backup_full_restore">Przywróć kopię zapasową</string>
     <string name="backup_restore_title">Przywrócić pełną kopię zapasową?</string>
-    <string name="backup_restore_message">Kopia z %1$s (RideScreen AA %2$s).\n\nZastąpi ustawienia, wycieczki, miejsca i motocykle w tym telefonie danymi z kopii. Potem aplikacja uruchomi się ponownie.</string>
+    <string name="backup_restore_message">Kopia z %1$s (RideScreen %2$s).\n\nZastąpi ustawienia, wycieczki, miejsca i motocykle w tym telefonie danymi z kopii. Potem aplikacja uruchomi się ponownie.</string>
     <string name="backup_restore_confirm">Przywróć</string>
 </resources>

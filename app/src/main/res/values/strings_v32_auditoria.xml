@@ -2,7 +2,7 @@
 <resources>
     <!-- 3.2: audit fixes -->
     <string name="crash_fine_button">I\'m fine: tell them</string>
-    <string name="crash_sms_fine">✅ RideScreen AA: %1$s says they are fine. No need to worry about the earlier alert (%2$s).</string>
+    <string name="crash_sms_fine">✅ RideScreen: %1$s says they are fine. No need to worry about the earlier alert (%2$s).</string>
     <string name="crash_sms_age">position from %1$d min ago</string>
     <string name="live_stop_pending">No connection: your position will be deleted from the link as soon as there is internet</string>
     <string name="live_end_pending">Ending when there is internet</string>

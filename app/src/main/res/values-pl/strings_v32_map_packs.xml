@@ -16,7 +16,7 @@
     <string name="dash_pack_later">Później</string>
     <string name="dash_pack_title">Projekt RideScreen</string>
     <string name="dash_pack_open_label">Projekt RideScreen</string>
-    <string name="dash_pack_share_text">Projekt wskaźników „%1$s” dla RideScreen AA. Otwórz plik w aplikacji, aby go zaimportować.</string>
+    <string name="dash_pack_share_text">Projekt wskaźników „%1$s” dla RideScreen. Otwórz plik w aplikacji, aby go zaimportować.</string>
     <string name="dash_pack_create">Utwórz…</string>
     <string name="dash_pack_edit">Edytuj</string>
     <string name="dash_editor_leave">Są niezapisane zmiany. Wyjść z edytora?</string>

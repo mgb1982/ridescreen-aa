@@ -16,8 +16,8 @@
     <string name="crash_close">Zavřít</string>
     <string name="crash_sms_someone">Jezdec</string>
     <string name="crash_sms_no_location">poloha neznámá</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s mohl s motorkou spadnout a %2$d s neodpovídá. Poloha: %3$s (%4$s). Automatická zpráva.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, aktualizace: %1$s stále neodpovídá (první upozornění po %2$d s). Aktuální poloha: %3$s (%4$s). Automatická zpráva.</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s mohl s motorkou spadnout a %2$d s neodpovídá. Poloha: %3$s (%4$s). Automatická zpráva.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, aktualizace: %1$s stále neodpovídá (první upozornění po %2$d s). Aktuální poloha: %3$s (%4$s). Automatická zpráva.</string>
     <string name="crash_sms_test_prefix">[TEST, ignorovat]</string>
     <string name="crash_title">Detekce nehody (experimentální)</string>
     <string name="crash_how">Během jízdy telefon hlídá silný náraz, po kterém motocykl i telefon zůstanou v klidu. Pak 60 s zní poplach na telefonu i na hodinkách. Pokud nikdo neklepne na „JSEM V POHODĚ“, pošle SMS až 3 kontaktům s odkazem na mapu, kde se nacházíte, a znovu o 5 minut později. Tísňovou linku nikdy nevolá sama.</string>
@@ -76,7 +76,7 @@
     <string name="tv_speed_fast">Rychle ×4 (bez zvuku)</string>
     <string name="tv_make">Vytvořit video</string>
     <string name="tv_making">Vytváření videa… můžete odejít z této obrazovky, oznámení vám řekne, až bude hotovo.</string>
-    <string name="tv_done">Hotovo: uloženo do Filmy/RideScreen AA</string>
+    <string name="tv_done">Hotovo: uloženo do Filmy/RideScreen</string>
     <string name="tv_save_failed">Video bylo vytvořeno, ale nepodařilo se ho uložit do galerie.</string>
     <string name="tv_failed">Video se nepodařilo vytvořit (%1$s).</string>
     <string name="tv_open">Přehrát</string>
@@ -127,10 +127,10 @@
         <item quantity="other">%1$d dnes</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s je zapnutý, ale Wi‑Fi telefonu je vypnuté</string>
-    <string name="bt_trigger_wifi_off_text">Klepnutím zapnete Wi‑Fi: RideScreen AA se připojí samo.</string>
+    <string name="bt_trigger_wifi_off_text">Klepnutím zapnete Wi‑Fi: RideScreen se připojí samo.</string>
     <string name="help_update_watch">⌚ Aktualizovat aplikaci pro hodinky</string>
     <string name="wear_update_title">Aktualizovat aplikaci pro hodinky</string>
-    <string name="wear_update_body">Telefon pošle novou aplikaci pro hodinky přes Bluetooth a instalaci potvrdíte na hodinkách. Hodinky musí být připojené a mít RideScreen AA 2.2 nebo novější (starší verze se musí jednou nainstalovat ručně).</string>
+    <string name="wear_update_body">Telefon pošle novou aplikaci pro hodinky přes Bluetooth a instalaci potvrdíte na hodinkách. Hodinky musí být připojené a mít RideScreen 2.2 nebo novější (starší verze se musí jednou nainstalovat ručně).</string>
     <string name="wear_update_latest">Nejnovější verze</string>
     <string name="wear_update_pick">Vybrat APK…</string>
     <string name="wear_update_downloading">Stahování aplikace pro hodinky…</string>

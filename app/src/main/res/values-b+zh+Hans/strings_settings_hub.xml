@@ -29,6 +29,6 @@
     <string name="backup_full_save">保存完整备份</string>
     <string name="backup_full_restore">恢复备份</string>
     <string name="backup_restore_title">恢复完整备份？</string>
-    <string name="backup_restore_message">%1$s 的备份（RideScreen AA %2$s）。\n\n这将用备份中的设置、行程、地点和摩托车替换这部手机上的数据。之后应用会重启。</string>
+    <string name="backup_restore_message">%1$s 的备份（RideScreen %2$s）。\n\n这将用备份中的设置、行程、地点和摩托车替换这部手机上的数据。之后应用会重启。</string>
     <string name="backup_restore_confirm">恢复</string>
 </resources>

@@ -30,8 +30,8 @@
     <string name="week_line_fuel_eur">เชื้อเพลิง: ประมาณ %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">เชื้อเพลิง: ประมาณ %1$s L</string>
     <string name="week_line_streak">🔥 ขับขี่ต่อเนื่อง: %1$d วัน</string>
-    <string name="arrive_sms_home">กำลังเดินทางกลับบ้าน คาดว่าจะถึงประมาณ %1$s (อีกประมาณ %2$d นาที) — ข้อความอัตโนมัติจาก RideScreen AA</string>
-    <string name="arrive_sms_work">กำลังเดินทางไปทำงาน คาดว่าจะถึงประมาณ %1$s (อีกประมาณ %2$d นาที) — ข้อความอัตโนมัติจาก RideScreen AA</string>
+    <string name="arrive_sms_home">กำลังเดินทางกลับบ้าน คาดว่าจะถึงประมาณ %1$s (อีกประมาณ %2$d นาที) — ข้อความอัตโนมัติจาก RideScreen</string>
+    <string name="arrive_sms_work">กำลังเดินทางไปทำงาน คาดว่าจะถึงประมาณ %1$s (อีกประมาณ %2$d นาที) — ข้อความอัตโนมัติจาก RideScreen</string>
     <string name="arrive_sent">📨 %1$s ทราบแล้วว่าคุณจะถึงประมาณ %2$s</string>
     <string name="arrive_who">📨 แจ้งเมื่อฉันออกเดินทาง: %1$s</string>
     <string name="arrive_none">📨 แจ้งใครสักคนเมื่อฉันออกเดินทาง…</string>
@@ -99,7 +99,7 @@
     <string name="tv_style">สไตล์</string>
     <string name="tv_map">แผนที่</string>
     <string name="tv_cards">การ์ดเปิดและปิด (ชื่อเรื่อง แผนที่ และสรุป)</string>
-    <string name="tv_watermark">«สร้างด้วย RideScreen AA» บนการ์ดปิดท้าย</string>
+    <string name="tv_watermark">«สร้างด้วย RideScreen» บนการ์ดปิดท้าย</string>
     <string name="tv_speed_title">ความเร็ว</string>
     <string name="tv_sync_title">ซิงค์ข้อมูล</string>
     <string name="tv_sync_help">หากความเร็วหรือแผนที่แสดงนำหน้าหรือล่าช้ากว่าภาพ ให้ปรับเวลาเลื่อนที่นี่ มีผลกับทุกคลิป และภาพตัวอย่างจะแสดงผลลัพธ์</string>
@@ -121,7 +121,7 @@
     <string name="tvl_time">เวลา</string>
     <string name="tvl_avg">เฉลี่ย</string>
     <string name="tvl_max">ความเร็วสูงสุด</string>
-    <string name="tvl_watermark">สร้างด้วย RideScreen AA</string>
+    <string name="tvl_watermark">สร้างด้วย RideScreen</string>
     <string name="tv_made_title">วิดีโอที่คุณสร้างจากทริปนี้</string>
     <string name="tv_button_made">🎬 วิดีโอ · สร้างแล้ว %1$d รายการ</string>
     <string name="conn_detail_hus_wedged">Android Auto บนโทรศัพท์ค้างอยู่: รับการเชื่อมต่อแล้วแต่ไม่ตอบสนอง รีสตาร์ตเซิร์ฟเวอร์หน่วยหลัก (ปุ่มด้านล่าง: ⋮ → หยุดเซิร์ฟเวอร์หน่วยหลัก แล้วแตะเริ่มเซิร์ฟเวอร์หน่วยหลัก) จากนั้นแตะเชื่อมต่ออีกครั้ง</string>
@@ -158,9 +158,9 @@
     <string name="bike_picker_other">รถรุ่นอื่น (ตั้งค่าอัตโนมัติ)</string>
     <string name="bike_picker_menu">รุ่นรถ…</string>
     <string name="stat_speed_now">ขณะนี้</string>
-    <string name="remote_service_label">RideScreen AA · รีโมตบนแฮนด์</string>
+    <string name="remote_service_label">RideScreen · รีโมตบนแฮนด์</string>
     <string name="remote_service_summary">ให้รีโมตบนแฮนด์ที่คุณเลือกควบคุม Android Auto บนหน้าปัด</string>
-    <string name="remote_service_desc">อ่านเฉพาะปุ่มของรีโมตที่คุณเลือกใน RideScreen AA → การควบคุม และเฉพาะเมื่อ Android Auto อยู่บนหน้าปัดเท่านั้น ไม่อ่านหน้าจอ ข้อความที่คุณพิมพ์ หรือแอปอื่น รีโมตอื่น รถ และอินเตอร์คอมยังทำงานตามปกติ</string>
+    <string name="remote_service_desc">อ่านเฉพาะปุ่มของรีโมตที่คุณเลือกใน RideScreen → การควบคุม และเฉพาะเมื่อ Android Auto อยู่บนหน้าปัดเท่านั้น ไม่อ่านหน้าจอ ข้อความที่คุณพิมพ์ หรือแอปอื่น รีโมตอื่น รถ และอินเตอร์คอมยังทำงานตามปกติ</string>
     <string name="remote_dedicated_title">รีโมตสำหรับ Android Auto เท่านั้น</string>
     <string name="remote_dedicated_desc">เลือกรีโมตบนแฮนด์ Bluetooth: ขณะ Android Auto แสดงบนหน้าปัด ปุ่มของรีโมตจะควบคุม Android Auto (+/− ขึ้น/ลง, ‹/› ซ้าย/ขวา, ตรงกลาง = OK, กดค้าง = หน้าแรก, แตะสองครั้ง = ย้อนกลับ) และจะไม่ควบคุมเพลงหรือระดับเสียง อินเตอร์คอมของคุณยังคงควบคุมเพลง</string>
     <string name="remote_dedicated_pick">เลือกรีโมต…</string>
@@ -170,7 +170,7 @@
     <string name="remote_dedicated_ready">✓ %1$s ควบคุม Android Auto แล้ว</string>
     <string name="remote_dedicated_no_devices">ไม่มีรีโมตเชื่อมต่อ จับคู่ในการตั้งค่า Bluetooth ของ Android กดปุ่มใดก็ได้บนรีโมต แล้วลองอีกครั้ง (อินเตอร์คอมและชุดหูฟังจะไม่ปรากฏที่นี่ เพราะยังคงควบคุมเพลง)</string>
     <string name="remote_dedicated_remove">นำออก</string>
-    <string name="remote_dedicated_service_explain">เพื่อให้รีโมตทำงานได้ขณะล็อกโทรศัพท์ ให้เปิด «RideScreen AA · รีโมตบนแฮนด์» ในการช่วยเหลือพิเศษ ระบบจะอ่านเฉพาะปุ่มของรีโมตนั้นขณะ Android Auto แสดงบนหน้าปัด</string>
+    <string name="remote_dedicated_service_explain">เพื่อให้รีโมตทำงานได้ขณะล็อกโทรศัพท์ ให้เปิด «RideScreen · รีโมตบนแฮนด์» ในการช่วยเหลือพิเศษ ระบบจะอ่านเฉพาะปุ่มของรีโมตนั้นขณะ Android Auto แสดงบนหน้าปัด</string>
     <string name="help_interfaces">💡 หน้าปัดเดิมขณะเชื่อมต่อ</string>
     <string name="help_interfaces_title">💡 หน้าปัดเดิมขณะเชื่อมต่อ</string>
     <string name="help_interfaces_body">เชื่อมต่อบนอินเทอร์เฟซฉายหน้าจอของหน้าปัดตามปกติ (บน 125X คือหน้าจอ 3) เมื่อ Android Auto แสดงบนหน้าปัดแล้ว คุณสามารถสลับไปยังอินเทอร์เฟซอื่นเพื่อดูหน้าปัดเดิมของรถได้ แอปยังคงเชื่อมต่อและบันทึกทริปต่อไป และ Android Auto ยังคงทำงานอยู่เบื้องหลัง\n\nกลับไปยังอินเทอร์เฟซฉายหน้าจอ แล้ว Android Auto จะปรากฏทันที\n\nหน้าปัดจะเปิด Wi‑Fi เฉพาะในอินเทอร์เฟซนั้น ดังนั้นการเชื่อมต่อครั้งแรกต้องทำจากอินเทอร์เฟซนั้นเสมอ</string>
@@ -186,7 +186,7 @@
     <string name="ext_control_copy">คัดลอกชื่อการทำงาน</string>
     <string name="ext_control_copied">คัดลอกแล้ว</string>
     <string name="xiaomi_autostart_title">เชื่อมต่อเองบน Xiaomi</string>
-    <string name="xiaomi_autostart_body">บนโทรศัพท์ Xiaomi, Redmi และ POCO RideScreen AA จะเริ่มทำงานเองเมื่อ Bluetooth ของรถเชื่อมต่อได้ก็ต่อเมื่อเปิด «Autostart»\n\nเปิดใช้งานสำหรับ RideScreen AA ในหน้าจอถัดไป ขณะอยู่ที่นั่น ให้ตั้งค่าประหยัดแบตเตอรี่เป็น «ไม่มีข้อจำกัด»</string>
+    <string name="xiaomi_autostart_body">บนโทรศัพท์ Xiaomi, Redmi และ POCO RideScreen จะเริ่มทำงานเองเมื่อ Bluetooth ของรถเชื่อมต่อได้ก็ต่อเมื่อเปิด «Autostart»\n\nเปิดใช้งานสำหรับ RideScreen ในหน้าจอถัดไป ขณะอยู่ที่นั่น ให้ตั้งค่าประหยัดแบตเตอรี่เป็น «ไม่มีข้อจำกัด»</string>
     <string name="xiaomi_autostart_open">เปิดการตั้งค่า</string>
     <string name="stat_clock_fix">ตรวจสอบ ⚠ แตะ</string>
     <string name="clock_fix_title">ตั้งนาฬิกาหน้าปัด</string>

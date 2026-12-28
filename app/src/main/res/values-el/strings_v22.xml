@@ -13,8 +13,8 @@
     <string name="crash_close">Κλείσιμο</string>
     <string name="crash_sms_someone">Ο οδηγός</string>
     <string name="crash_sms_no_location">άγνωστη τοποθεσία</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: ο/η %1$s μπορεί να είχε ατύχημα με μοτοσικλέτα και δεν απάντησε για %2$d δευτ. Τοποθεσία: %3$s (%4$s). Αυτόματο μήνυμα.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, ενημέρωση: ο/η %1$s δεν έχει απαντήσει ακόμη (πρώτη ειδοποίηση μετά από %2$d δευτ.). Τώρα βρίσκεται: %3$s (%4$s). Αυτόματο μήνυμα.</string>
+    <string name="crash_sms_body">🆘 RideScreen: ο/η %1$s μπορεί να είχε ατύχημα με μοτοσικλέτα και δεν απάντησε για %2$d δευτ. Τοποθεσία: %3$s (%4$s). Αυτόματο μήνυμα.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, ενημέρωση: ο/η %1$s δεν έχει απαντήσει ακόμη (πρώτη ειδοποίηση μετά από %2$d δευτ.). Τώρα βρίσκεται: %3$s (%4$s). Αυτόματο μήνυμα.</string>
     <string name="crash_sms_test_prefix">[ΔΟΚΙΜΗ, αγνόησέ το]</string>
     <string name="crash_title">Ανίχνευση ατυχήματος (πειραματική)</string>
     <string name="crash_how">Κατά την οδήγηση, το τηλέφωνο παρακολουθεί για ισχυρή πρόσκρουση που ακολουθείται από ακινησία της μοτοσικλέτας και του τηλεφώνου. Τότε ηχεί συναγερμός για 60 δευτ. στο τηλέφωνο και στο ρολόι. Αν κανείς δεν πατήσει «Είμαι καλά», στέλνει SMS έως και σε 3 επαφές με σύνδεσμο χάρτη για την τοποθεσία σου και ξανά μετά από 5 λεπτά. Δεν καλεί ποτέ από μόνο του τις υπηρεσίες έκτακτης ανάγκης.</string>
@@ -67,7 +67,7 @@
     <string name="tv_speed_fast">Γρήγορα ×4 (χωρίς ήχο)</string>
     <string name="tv_make">Δημιουργία βίντεο</string>
     <string name="tv_making">Δημιουργείται το βίντεο… μπορείς να φύγεις από αυτή την οθόνη· θα λάβεις ειδοποίηση όταν είναι έτοιμο.</string>
-    <string name="tv_done">Έτοιμο: αποθηκεύτηκε στο Movies/RideScreen AA</string>
+    <string name="tv_done">Έτοιμο: αποθηκεύτηκε στο Movies/RideScreen</string>
     <string name="tv_save_failed">Το βίντεο δημιουργήθηκε, αλλά δεν αποθηκεύτηκε στη συλλογή.</string>
     <string name="tv_failed">Δεν ήταν δυνατή η δημιουργία του βίντεο (%1$s).</string>
     <string name="tv_open">Παρακολούθηση</string>
@@ -116,10 +116,10 @@
         <item quantity="other">%1$d σήμερα</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">Το %1$s είναι ενεργό, αλλά το Wi-Fi του τηλεφώνου σου είναι απενεργοποιημένο</string>
-    <string name="bt_trigger_wifi_off_text">Πάτησε για ενεργοποίηση Wi-Fi: το RideScreen AA θα συνδεθεί μόνο του.</string>
+    <string name="bt_trigger_wifi_off_text">Πάτησε για ενεργοποίηση Wi-Fi: το RideScreen θα συνδεθεί μόνο του.</string>
     <string name="help_update_watch">⌚ Ενημέρωση εφαρμογής ρολογιού</string>
     <string name="wear_update_title">Ενημέρωση εφαρμογής ρολογιού</string>
-    <string name="wear_update_body">Το τηλέφωνο στέλνει τη νέα εφαρμογή στο ρολόι μέσω Bluetooth και επιβεβαιώνεις την εγκατάσταση στο ρολόι. Το ρολόι πρέπει να είναι συνδεδεμένο και να έχει RideScreen AA 2.2 ή νεότερο (οι παλιότερες εκδόσεις χρειάζονται μία χειροκίνητη εγκατάσταση).</string>
+    <string name="wear_update_body">Το τηλέφωνο στέλνει τη νέα εφαρμογή στο ρολόι μέσω Bluetooth και επιβεβαιώνεις την εγκατάσταση στο ρολόι. Το ρολόι πρέπει να είναι συνδεδεμένο και να έχει RideScreen 2.2 ή νεότερο (οι παλιότερες εκδόσεις χρειάζονται μία χειροκίνητη εγκατάσταση).</string>
     <string name="wear_update_latest">Τελευταία έκδοση</string>
     <string name="wear_update_pick">Επιλογή APK…</string>
     <string name="wear_update_downloading">Λήψη εφαρμογής ρολογιού…</string>

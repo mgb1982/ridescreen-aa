@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="status_no_phone">Нет данных с телефона</string>
     <string name="status_streaming">● Подключено к дисплею мотоцикла</string>
     <string name="status_reconnecting">● Повторное подключение…</string>

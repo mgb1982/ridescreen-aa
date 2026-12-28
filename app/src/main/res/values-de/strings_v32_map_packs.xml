@@ -16,7 +16,7 @@
     <string name="dash_pack_later">Später</string>
     <string name="dash_pack_title">RideScreen-Design</string>
     <string name="dash_pack_open_label">RideScreen-Design</string>
-    <string name="dash_pack_share_text">Cockpit-Design „%1$s“ für RideScreen AA. Öffne die Datei mit der App, um es zu importieren.</string>
+    <string name="dash_pack_share_text">Cockpit-Design „%1$s“ für RideScreen. Öffne die Datei mit der App, um es zu importieren.</string>
     <string name="dash_pack_create">Erstellen…</string>
     <string name="dash_pack_edit">Bearbeiten</string>
     <string name="dash_editor_leave">Es gibt ungespeicherte Änderungen. Editor verlassen?</string>

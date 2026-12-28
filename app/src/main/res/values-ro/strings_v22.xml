@@ -16,8 +16,8 @@
     <string name="crash_close">Închide</string>
     <string name="crash_sms_someone">Motociclistul</string>
     <string name="crash_sms_no_location">locație necunoscută</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s ar fi putut cădea cu motocicleta și nu a răspuns de %2$d s. Locație: %3$s (%4$s). Mesaj automat.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, actualizare: %1$s încă nu a răspuns (prima alertă după %2$d s). Locație acum: %3$s (%4$s). Mesaj automat.</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s ar fi putut cădea cu motocicleta și nu a răspuns de %2$d s. Locație: %3$s (%4$s). Mesaj automat.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, actualizare: %1$s încă nu a răspuns (prima alertă după %2$d s). Locație acum: %3$s (%4$s). Mesaj automat.</string>
     <string name="crash_sms_test_prefix">[TEST, ignorați]</string>
     <string name="crash_title">Detectarea accidentului (experimental)</string>
     <string name="crash_how">Când conduci, telefonul urmărește un impact puternic urmat de moto și telefon care rămân nemișcate. Apoi sună o alarmă de 60 s pe telefon și pe ceas. Dacă nimeni nu atinge „SUNT OK”, trimite SMS la până la 3 contacte cu un link pe hartă spre locația ta și din nou după 5 minute. Nu sună niciodată singură la serviciile de urgență.</string>
@@ -76,7 +76,7 @@
     <string name="tv_speed_fast">Rapid ×4 (fără sunet)</string>
     <string name="tv_make">Creează videoclipul</string>
     <string name="tv_making">Se creează videoclipul… poți părăsi ecranul, o notificare te anunță când e gata.</string>
-    <string name="tv_done">Gata: salvat în Movies/RideScreen AA</string>
+    <string name="tv_done">Gata: salvat în Movies/RideScreen</string>
     <string name="tv_save_failed">Videoclipul a fost creat, dar nu a putut fi salvat în galerie.</string>
     <string name="tv_failed">Nu s-a putut crea videoclipul (%1$s).</string>
     <string name="tv_open">Vezi</string>
@@ -126,10 +126,10 @@
         <item quantity="other">%1$d de ture azi</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s e pornit, dar Wi‑Fi-ul telefonului e oprit</string>
-    <string name="bt_trigger_wifi_off_text">Atinge ca să pornești Wi‑Fi-ul: RideScreen AA se va conecta singur.</string>
+    <string name="bt_trigger_wifi_off_text">Atinge ca să pornești Wi‑Fi-ul: RideScreen se va conecta singur.</string>
     <string name="help_update_watch">⌚ Actualizează aplicația de ceas</string>
     <string name="wear_update_title">Actualizează aplicația de ceas</string>
-    <string name="wear_update_body">Telefonul trimite aplicația nouă de ceas prin Bluetooth, iar tu confirmi instalarea pe ceas. Ceasul trebuie să fie conectat și să aibă RideScreen AA 2.2 sau mai nou (versiunile mai vechi trebuie instalate manual o dată).</string>
+    <string name="wear_update_body">Telefonul trimite aplicația nouă de ceas prin Bluetooth, iar tu confirmi instalarea pe ceas. Ceasul trebuie să fie conectat și să aibă RideScreen 2.2 sau mai nou (versiunile mai vechi trebuie instalate manual o dată).</string>
     <string name="wear_update_latest">Ultima versiune</string>
     <string name="wear_update_pick">Alege APK…</string>
     <string name="wear_update_downloading">Se descarcă aplicația de ceas…</string>

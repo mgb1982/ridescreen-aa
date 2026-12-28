@@ -9,7 +9,7 @@
     <string name="conn_detail_bike_wifi_not_found">No encuentro el Wi‑Fi de la moto: enciéndela, pon el cuadro en la interfaz de screen mirroring (en la 125X, la 3) y vuelve a Conectar</string>
     <string name="wifi_picker_hint">Si Android pregunta si conectar a %1$s, pulsa Conectar: es el Wi‑Fi de tu moto</string>
     <string name="wifi_off_title">Activa el Wi‑Fi</string>
-    <string name="wifi_off_message">RideScreen AA se conecta a la moto por Wi‑Fi y el del móvil está apagado. Actívalo (no hace falta conectarse a ninguna red) y la conexión seguirá sola.</string>
+    <string name="wifi_off_message">RideScreen se conecta a la moto por Wi‑Fi y el del móvil está apagado. Actívalo (no hace falta conectarse a ninguna red) y la conexión seguirá sola.</string>
     <string name="wifi_off_turn_on">Activar Wi‑Fi</string>
     <string name="fuel_title">Gasolineras cerca</string>
     <string name="fuel_pill">⛽ Gasolineras cerca (precio SP95)</string>
@@ -17,7 +17,7 @@
     <string name="fuel_sort_distance">Más cercanas</string>
     <string name="fuel_locating">Buscando dónde estás…</string>
     <string name="fuel_loading">Consultando precios…</string>
-    <string name="fuel_no_location">Aún no hay ubicación: permite la ubicación a RideScreen AA y activa el GPS.</string>
+    <string name="fuel_no_location">Aún no hay ubicación: permite la ubicación a RideScreen y activa el GPS.</string>
     <string name="fuel_offline">No se han podido consultar los precios. Revisa la conexión y vuelve a intentarlo.</string>
     <string name="fuel_only_spain">De momento los precios solo están disponibles en España.</string>
     <string name="fuel_none">No hay gasolineras con SP95 a menos de %1$d km.</string>
@@ -50,7 +50,7 @@
 
 ⏳ Pantalla de espera: «Esperando a Android Auto… N s», con una pista a los 30 s.</string>
     <string name="whats_new_ok">Entendido</string>
-    <string name="whats_new_body_25">📊 Tu cuadro, a tu manera: 9 diseños nuevos, color de acento, tu foto de fondo y pantalla partida Android Auto + datos.\n\n⏱️ Cronómetro 0–60 y 0–100 km/h con cuenta atrás en el cuadro.\n\n🏍️ El viaje se graba aunque lleves el móvil en el bolsillo. Inclinación, fuerzas G y pulso en dashboards y vídeos, y un nuevo estilo de vídeo HUD.\n\n⌚ Bloquea la moto desde el reloj y actualiza la app del reloj desde el móvil.\n\n🔌 OBD: el kilometraje de la moto y el acelerador reescalado para llegar al 100 %.\n\n🏠 Menús nuevos: Inicio, Viajes, Moto y Ajustes (la Ayuda ahora está en Ajustes).\n\n☕ RideScreen AA es gratis, sin anuncios y lo hace una sola persona con tu ayuda. Si te acompaña, puedes apoyarlo aquí abajo.</string>
+    <string name="whats_new_body_25">📊 Tu cuadro, a tu manera: 9 diseños nuevos, color de acento, tu foto de fondo y pantalla partida Android Auto + datos.\n\n⏱️ Cronómetro 0–60 y 0–100 km/h con cuenta atrás en el cuadro.\n\n🏍️ El viaje se graba aunque lleves el móvil en el bolsillo. Inclinación, fuerzas G y pulso en dashboards y vídeos, y un nuevo estilo de vídeo HUD.\n\n⌚ Bloquea la moto desde el reloj y actualiza la app del reloj desde el móvil.\n\n🔌 OBD: el kilometraje de la moto y el acelerador reescalado para llegar al 100 %.\n\n🏠 Menús nuevos: Inicio, Viajes, Moto y Ajustes (la Ayuda ahora está en Ajustes).\n\n☕ RideScreen es gratis, sin anuncios y lo hace una sola persona con tu ayuda. Si te acompaña, puedes apoyarlo aquí abajo.</string>
     <string name="park_photo_need_camera">Permite la cámara para hacer la foto del aparcamiento</string>
     <string name="fit_open">🎯 Ajustar la pantalla al cuadro (en directo)</string>
     <string name="fit_open_hint">Flechas en el móvil y resultado en directo en la moto. Conecta primero para verlo en el cuadro.</string>
@@ -88,7 +88,7 @@
     <string name="bt_trigger_title">%1$s encendida</string>
     <string name="bt_trigger_text">Toca para conectar con el cuadro</string>
     <string name="mic_perm_title">Micrófono para los comandos de voz</string>
-    <string name="mic_perm_message">Para usar «Ok Google», el botón de voz del intercomunicador o el del reloj mientras estás conectado, RideScreen AA necesita el micrófono.\n\nElige «Mientras se usa la app». Con «Solo esta vez» o «Preguntar siempre», la voz puede dejar de funcionar a mitad del viaje.</string>
+    <string name="mic_perm_message">Para usar «Ok Google», el botón de voz del intercomunicador o el del reloj mientras estás conectado, RideScreen necesita el micrófono.\n\nElige «Mientras se usa la app». Con «Solo esta vez» o «Preguntar siempre», la voz puede dejar de funcionar a mitad del viaje.</string>
     <string name="mic_perm_allow">Permitir</string>
     <string name="mic_perm_settings">Abrir ajustes</string>
     <string name="mic_perm_not_now">Ahora no</string>

@@ -9,7 +9,7 @@
     <string name="conn_detail_bike_wifi_not_found">Can\'t find the bike\'s Wi‑Fi: switch the bike on and put the dash on its screen mirroring interface (screen 3 on the 125X), then Connect</string>
     <string name="wifi_picker_hint">If Android asks to connect to %1$s, tap Connect: it\'s your bike\'s Wi‑Fi</string>
     <string name="wifi_off_title">Turn on Wi‑Fi</string>
-    <string name="wifi_off_message">RideScreen AA connects to the bike over Wi‑Fi, and your phone\'s Wi‑Fi is off. Turn it on (you don\'t need to join any network) and Connect carries on by itself.</string>
+    <string name="wifi_off_message">RideScreen connects to the bike over Wi‑Fi, and your phone\'s Wi‑Fi is off. Turn it on (you don\'t need to join any network) and Connect carries on by itself.</string>
     <string name="wifi_off_turn_on">Turn on Wi‑Fi</string>
     <string name="fuel_title">Petrol nearby</string>
     <string name="fuel_pill">⛽ Petrol nearby (95 price)</string>
@@ -17,7 +17,7 @@
     <string name="fuel_sort_distance">Nearest</string>
     <string name="fuel_locating">Finding where you are…</string>
     <string name="fuel_loading">Getting prices…</string>
-    <string name="fuel_no_location">No location yet: allow location for RideScreen AA and turn on GPS.</string>
+    <string name="fuel_no_location">No location yet: allow location for RideScreen and turn on GPS.</string>
     <string name="fuel_offline">Couldn\'t get the prices. Check your connection and try again.</string>
     <string name="fuel_only_spain">Fuel prices are only available in Spain for now.</string>
     <string name="fuel_none">No stations with 95 within %1$d km.</string>
@@ -50,7 +50,7 @@
 
 ⏳ Waiting screen: “Waiting for Android Auto… N s”, with a hint after 30 s.</string>
     <string name="whats_new_ok">Got it</string>
-    <string name="whats_new_body_25">📊 Your dashboard, your way: 9 new designs, an accent colour, your own background photo and split screen with Android Auto + data.\n\n⏱️ 0–60 and 0–100 km/h timer with a countdown on the dash.\n\n🏍️ Your ride is recorded even with the phone in your pocket. Lean angle, G-forces and heart rate in dashboards and videos, plus a new HUD video style.\n\n⌚ Lock the bike from your watch, and update the watch app from your phone.\n\n🔌 OBD: your bike\'s mileage, and the throttle rescaled to reach 100 %.\n\n🏠 New menus: Home, Trips, Bike and Settings (Help now lives in Settings).\n\n☕ RideScreen AA is free, ad-free and made by one person with your help. If it rides with you, you can support it below.</string>
+    <string name="whats_new_body_25">📊 Your dashboard, your way: 9 new designs, an accent colour, your own background photo and split screen with Android Auto + data.\n\n⏱️ 0–60 and 0–100 km/h timer with a countdown on the dash.\n\n🏍️ Your ride is recorded even with the phone in your pocket. Lean angle, G-forces and heart rate in dashboards and videos, plus a new HUD video style.\n\n⌚ Lock the bike from your watch, and update the watch app from your phone.\n\n🔌 OBD: your bike\'s mileage, and the throttle rescaled to reach 100 %.\n\n🏠 New menus: Home, Trips, Bike and Settings (Help now lives in Settings).\n\n☕ RideScreen is free, ad-free and made by one person with your help. If it rides with you, you can support it below.</string>
     <string name="park_photo_need_camera">Allow the camera to take the parking photo</string>
     <string name="fit_open">🎯 Fit the screen to the dash (live)</string>
     <string name="fit_open_hint">Arrows on the phone, result live on the bike. Connect first to see it on the dash.</string>
@@ -88,7 +88,7 @@
     <string name="bt_trigger_title">%1$s is on</string>
     <string name="bt_trigger_text">Tap to connect to the dash</string>
     <string name="mic_perm_title">Microphone for voice commands</string>
-    <string name="mic_perm_message">To use \"Ok Google\", the intercom voice button or the watch while connected, RideScreen AA needs the microphone.\n\nPick \"While using the app\". With \"Only this time\" or \"Ask every time\" voice can stop working mid-ride.</string>
+    <string name="mic_perm_message">To use \"Ok Google\", the intercom voice button or the watch while connected, RideScreen needs the microphone.\n\nPick \"While using the app\". With \"Only this time\" or \"Ask every time\" voice can stop working mid-ride.</string>
     <string name="mic_perm_allow">Allow</string>
     <string name="mic_perm_settings">Open settings</string>
     <string name="mic_perm_not_now">Not now</string>

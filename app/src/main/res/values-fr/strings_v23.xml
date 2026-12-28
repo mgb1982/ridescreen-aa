@@ -30,8 +30,8 @@
     <string name="week_line_fuel_eur">Carburant : environ %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">Carburant : environ %1$s L</string>
     <string name="week_line_streak">🔥 Série : %1$d jours d’affilée</string>
-    <string name="arrive_sms_home">Je rentre à la maison, j’arriverai vers %1$s (dans environ %2$d min). — Message automatique de RideScreen AA</string>
-    <string name="arrive_sms_work">Je pars au travail, j’arriverai vers %1$s (dans environ %2$d min). — Message automatique de RideScreen AA</string>
+    <string name="arrive_sms_home">Je rentre à la maison, j’arriverai vers %1$s (dans environ %2$d min). — Message automatique de RideScreen</string>
+    <string name="arrive_sms_work">Je pars au travail, j’arriverai vers %1$s (dans environ %2$d min). — Message automatique de RideScreen</string>
     <string name="arrive_sent">📨 %1$s sait que tu arriveras vers %2$s</string>
     <string name="arrive_who">📨 Prévenir au départ : %1$s</string>
     <string name="arrive_none">📨 Prévenir quelqu’un au départ…</string>
@@ -99,7 +99,7 @@
     <string name="tv_style">Style</string>
     <string name="tv_map">Carte</string>
     <string name="tv_cards">Cartons d’ouverture et de fin (titre, carte et résumé)</string>
-    <string name="tv_watermark">« Made with RideScreen AA » sur le carton de fin</string>
+    <string name="tv_watermark">« Made with RideScreen » sur le carton de fin</string>
     <string name="tv_speed_title">Vitesse</string>
     <string name="tv_sync_title">Synchronisation des données</string>
     <string name="tv_sync_help">Si la vitesse ou la carte est en avance ou en retard sur l’image, ajuste le décalage ici. Il s’applique à tous les clips et l’aperçu montre le résultat.</string>
@@ -121,7 +121,7 @@
     <string name="tvl_time">DURÉE</string>
     <string name="tvl_avg">MOYENNE</string>
     <string name="tvl_max">VITESSE MAX.</string>
-    <string name="tvl_watermark">Réalisé avec RideScreen AA</string>
+    <string name="tvl_watermark">Réalisé avec RideScreen</string>
     <string name="tv_made_title">Vidéos créées de ce trajet</string>
     <string name="tv_button_made">🎬 Vidéos · %1$d créées</string>
     <string name="conn_detail_hus_wedged">Android Auto est bloqué sur le téléphone : il accepte la connexion mais ne répond pas. Redémarre son serveur d’unité principale (bouton ci-dessous : ⋮ → Arrêter le serveur, puis Démarrer le serveur) et touche de nouveau Connecter.</string>
@@ -158,9 +158,9 @@
     <string name="bike_picker_other">Autre moto (configuration automatique)</string>
     <string name="bike_picker_menu">Modèle de moto…</string>
     <string name="stat_speed_now">à l’instant</string>
-    <string name="remote_service_label">RideScreen AA · télécommande au guidon</string>
+    <string name="remote_service_label">RideScreen · télécommande au guidon</string>
     <string name="remote_service_summary">Permet à la télécommande au guidon choisie de contrôler Android Auto sur le tableau de bord.</string>
-    <string name="remote_service_desc">Lit uniquement les touches de la télécommande choisie dans RideScreen AA → Commandes, et seulement lorsque Android Auto est affiché sur le tableau de bord. Ne lit ni l’écran, ni ce que tu saisis, ni les autres applications. Les autres télécommandes, la moto et l’intercom continuent de fonctionner normalement.</string>
+    <string name="remote_service_desc">Lit uniquement les touches de la télécommande choisie dans RideScreen → Commandes, et seulement lorsque Android Auto est affiché sur le tableau de bord. Ne lit ni l’écran, ni ce que tu saisis, ni les autres applications. Les autres télécommandes, la moto et l’intercom continuent de fonctionner normalement.</string>
     <string name="remote_dedicated_title">Télécommande réservée à Android Auto</string>
     <string name="remote_dedicated_desc">Choisis une télécommande Bluetooth au guidon : lorsque Android Auto est affiché sur le tableau de bord, ses boutons naviguent dans Android Auto (+/− haut/bas, ‹/› gauche/droite, centre = OK, appui long = accueil, double appui = retour) sans toucher à la musique ni au volume. Ton intercom continue de contrôler la musique.</string>
     <string name="remote_dedicated_pick">Choisir une télécommande…</string>
@@ -170,7 +170,7 @@
     <string name="remote_dedicated_ready">✓ %1$s contrôle Android Auto.</string>
     <string name="remote_dedicated_no_devices">Aucune télécommande connectée. Associe-la dans les paramètres Bluetooth d’Android, appuie sur l’un de ses boutons puis réessaie. (Les intercoms et casques n’apparaissent pas ici : ils continuent de contrôler la musique.)</string>
     <string name="remote_dedicated_remove">Supprimer</string>
-    <string name="remote_dedicated_service_explain">Pour utiliser la télécommande lorsque le téléphone est verrouillé, active « RideScreen AA · télécommande au guidon » dans Accessibilité. Elle ne lit que les touches de cette télécommande lorsque Android Auto est affiché sur le tableau de bord.</string>
+    <string name="remote_dedicated_service_explain">Pour utiliser la télécommande lorsque le téléphone est verrouillé, active « RideScreen · télécommande au guidon » dans Accessibilité. Elle ne lit que les touches de cette télécommande lorsque Android Auto est affiché sur le tableau de bord.</string>
     <string name="help_interfaces">💡 Tableau de bord d’origine pendant la connexion</string>
     <string name="help_interfaces_title">💡 Tableau de bord d’origine pendant la connexion</string>
     <string name="help_interfaces_body">Connecte-toi normalement depuis l’interface de duplication d’écran du tableau de bord (écran 3 sur la 125X). Une fois Android Auto affiché, tu peux passer à une autre interface pour voir le tableau de bord d’origine : l’application reste connectée et continue d’enregistrer le trajet, tandis qu’Android Auto tourne en arrière-plan.\n\nReviens à l’interface de duplication d’écran pour retrouver Android Auto immédiatement.\n\nLe tableau de bord n’active le Wi-Fi que sur cette interface ; la première connexion doit donc toujours s’y faire.</string>
@@ -186,7 +186,7 @@
     <string name="ext_control_copy">Copier les noms des actions</string>
     <string name="ext_control_copied">Copié</string>
     <string name="xiaomi_autostart_title">Connexion automatique sur Xiaomi</string>
-    <string name="xiaomi_autostart_body">Sur les téléphones Xiaomi, Redmi et POCO, RideScreen AA ne peut se lancer automatiquement à la connexion Bluetooth de la moto que si « Démarrage automatique » est activé.\n\nActive cette option pour RideScreen AA sur l’écran suivant. Profites-en pour régler l’économiseur de batterie sur « Aucune restriction ».</string>
+    <string name="xiaomi_autostart_body">Sur les téléphones Xiaomi, Redmi et POCO, RideScreen ne peut se lancer automatiquement à la connexion Bluetooth de la moto que si « Démarrage automatique » est activé.\n\nActive cette option pour RideScreen sur l’écran suivant. Profites-en pour régler l’économiseur de batterie sur « Aucune restriction ».</string>
     <string name="xiaomi_autostart_open">Ouvrir les paramètres</string>
     <string name="stat_clock_fix">vérifier ⚠ toucher</string>
     <string name="clock_fix_title">Régler l’horloge du tableau de bord</string>

@@ -524,7 +524,7 @@ class MainActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT < 37) return true
         if (ContextCompat.checkSelfPermission(this, PERM_LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED) return true
         if (localNetAsked) {
-            log("→ local network access NOT allowed — the dash will not answer (Settings → Apps → RideScreen AA → Permissions → Nearby devices)")
+            log("→ local network access NOT allowed — the dash will not answer (Settings → Apps → RideScreen → Permissions → Nearby devices)")
             return true
         }
         localNetAsked = true
@@ -1416,11 +1416,10 @@ class MainActivity : AppCompatActivity() {
             visibility = if (text.isBlank()) View.GONE else View.VISIBLE // an empty line of 40sp still takes its height
         }
         findViewById<TextView>(R.id.hero_sub).text = bike?.qr?.ssid ?: getString(R.string.main_no_bike_paired_yet)
-        // Wordmark: the last word in gold.
+        // Wordmark: "Ride" and, in gold, "Screen".
         findViewById<TextView>(R.id.brand_title).apply {
             val t = getString(R.string.brand_wordmark)
-            // "RideScreen" + " AA" in gold.
-            val split = t.lastIndexOf(' ').takeIf { it > 0 } ?: t.length
+            val split = t.indexOf("Screen").coerceAtLeast(0)
             text = android.text.SpannableString(t).apply {
                 setSpan(
                     android.text.style.ForegroundColorSpan(RideColors.of(this@MainActivity, R.color.brand_gold)),
@@ -3044,7 +3043,7 @@ class MainActivity : AppCompatActivity() {
 
             val send = Intent(if (uris.size > 1) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).apply {
                 type = if (uris.size > 1) "*/*" else "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, "RideScreen AA log $stamp")
+                putExtra(Intent.EXTRA_SUBJECT, "RideScreen log $stamp")
                 if (uris.size > 1) putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
                 else putExtra(Intent.EXTRA_STREAM, uris[0])
                 // Some apps (Claude among them) only read the shared file through ClipData; without it

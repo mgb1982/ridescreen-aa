@@ -32,7 +32,7 @@
     <string name="map_dash_circuit">Litar</string>
     <string name="map_dash_type_phone_hint">Taip pada papan kekunci TELEFON anda…</string>
     <string name="map_dash_type_phone_status">⌨ Taip pada TELEFON — keputusan dipaparkan di sini</string>
-    <string name="map_dash_open_app_on_phone">Buka RideScreen AA pada telefon, kemudian taip</string>
+    <string name="map_dash_open_app_on_phone">Buka RideScreen pada telefon, kemudian taip</string>
     <string name="map_dash_voice_type_on_phone">Taip carian anda pada telefon</string>
     <string name="map_dash_search_hint">Cari tempat atau alamat</string>
     <string name="map_dash_gps_navigate_to">GPS… · navigasi ke %1$s</string>

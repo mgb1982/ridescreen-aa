@@ -16,7 +16,7 @@
     <string name="dash_pack_later">Αργότερα</string>
     <string name="dash_pack_title">Σχέδιο RideScreen</string>
     <string name="dash_pack_open_label">Σχέδιο RideScreen</string>
-    <string name="dash_pack_share_text">Σχέδιο ταμπλό «%1$s» για το RideScreen AA. Άνοιξε το αρχείο με την εφαρμογή για να το εισαγάγεις.</string>
+    <string name="dash_pack_share_text">Σχέδιο ταμπλό «%1$s» για το RideScreen. Άνοιξε το αρχείο με την εφαρμογή για να το εισαγάγεις.</string>
     <string name="dash_pack_create">Δημιουργία…</string>
     <string name="dash_pack_edit">Επεξεργασία</string>
     <string name="dash_editor_leave">Υπάρχουν μη αποθηκευμένες αλλαγές. Έξοδος από τον επεξεργαστή;</string>

@@ -14,7 +14,7 @@
     <string name="dash_pack_later">稍后</string>
     <string name="dash_pack_title">RideScreen 仪表样式</string>
     <string name="dash_pack_open_label">RideScreen 仪表样式</string>
-    <string name="dash_pack_share_text">RideScreen AA 的仪表样式“%1$s”。用应用打开此文件即可导入。</string>
+    <string name="dash_pack_share_text">RideScreen 的仪表样式“%1$s”。用应用打开此文件即可导入。</string>
     <string name="dash_pack_create">新建…</string>
     <string name="dash_pack_edit">编辑</string>
     <string name="dash_editor_leave">有未保存的更改。退出编辑器？</string>

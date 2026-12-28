@@ -16,8 +16,8 @@
     <string name="crash_close">Bezárás</string>
     <string name="crash_sms_someone">A motoros</string>
     <string name="crash_sms_no_location">ismeretlen hely</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s valószínűleg elesett a motorjával, és %2$d másodperce nem válaszol. Hely: %3$s (%4$s). Automatikus üzenet.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, frissítés: %1$s továbbra sem válaszol (az első riasztás %2$d másodperce történt). Most a hely: %3$s (%4$s). Automatikus üzenet.</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s valószínűleg elesett a motorjával, és %2$d másodperce nem válaszol. Hely: %3$s (%4$s). Automatikus üzenet.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, frissítés: %1$s továbbra sem válaszol (az első riasztás %2$d másodperce történt). Most a hely: %3$s (%4$s). Automatikus üzenet.</string>
     <string name="crash_sms_test_prefix">[TESZT, hagyd figyelmen kívül]</string>
     <string name="crash_title">Balesetészlelés (kísérleti)</string>
     <string name="crash_how">Vezetés közben a telefon figyeli az erős ütközést, amelyet a motor és a telefon mozdulatlansága követ. Ekkor a telefonon és az órán 60 másodpercig szól a riasztás. Ha senki nem koppint a \"Jól vagyok\" gombra, legfeljebb 3 kapcsolattartónak SMS megy a térképes hivatkozással a helyedről, majd 5 perc múlva újra. Segélyhívót magától soha nem hív.</string>
@@ -76,7 +76,7 @@
     <string name="tv_speed_fast">Gyors ×4 (hang nélkül)</string>
     <string name="tv_make">Videó készítése</string>
     <string name="tv_making">Videó készítése… elhagyhatod ezt a képernyőt, egy értesítés szól, ha kész.</string>
-    <string name="tv_done">Kész: mentve ide: Filmek/RideScreen AA</string>
+    <string name="tv_done">Kész: mentve ide: Filmek/RideScreen</string>
     <string name="tv_save_failed">A videó elkészült, de nem sikerült a galériába menteni.</string>
     <string name="tv_failed">Nem sikerült elkészíteni a videót (%1$s).</string>
     <string name="tv_open">Megnézés</string>
@@ -125,10 +125,10 @@
         <item quantity="other">%1$d ma</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s be van kapcsolva, de a telefonod Wi‑Fi-je ki van kapcsolva</string>
-    <string name="bt_trigger_wifi_off_text">Koppints a Wi‑Fi bekapcsolásához: a RideScreen AA magától fog csatlakozni.</string>
+    <string name="bt_trigger_wifi_off_text">Koppints a Wi‑Fi bekapcsolásához: a RideScreen magától fog csatlakozni.</string>
     <string name="help_update_watch">⌚ Az óra alkalmazásának frissítése</string>
     <string name="wear_update_title">Az óra alkalmazásának frissítése</string>
-    <string name="wear_update_body">A telefon Bluetooth-on küldi el az új óra-alkalmazást, az óránál pedig te erősíted meg a telepítést. Az órának csatlakozva kell lennie, és a RideScreen AA 2.2-es vagy újabb verziójával kell rendelkeznie (a régebbi verziókat egyszer még kézzel kell telepíteni).</string>
+    <string name="wear_update_body">A telefon Bluetooth-on küldi el az új óra-alkalmazást, az óránál pedig te erősíted meg a telepítést. Az órának csatlakozva kell lennie, és a RideScreen 2.2-es vagy újabb verziójával kell rendelkeznie (a régebbi verziókat egyszer még kézzel kell telepíteni).</string>
     <string name="wear_update_latest">Legújabb verzió</string>
     <string name="wear_update_pick">APK kiválasztása…</string>
     <string name="wear_update_downloading">Óra-alkalmazás letöltése…</string>

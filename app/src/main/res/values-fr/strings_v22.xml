@@ -13,8 +13,8 @@
     <string name="crash_close">Fermer</string>
     <string name="crash_sms_someone">Le motard</string>
     <string name="crash_sms_no_location">position inconnue</string>
-    <string name="crash_sms_body">🆘 RideScreen AA : %1$s a peut-être eu un accident à moto et n’a pas répondu depuis %2$d s. Position : %3$s (%4$s). Message automatique.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, mise à jour : %1$s n’a toujours pas répondu (première alerte après %2$d s). Position actuelle : %3$s (%4$s). Message automatique.</string>
+    <string name="crash_sms_body">🆘 RideScreen : %1$s a peut-être eu un accident à moto et n’a pas répondu depuis %2$d s. Position : %3$s (%4$s). Message automatique.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, mise à jour : %1$s n’a toujours pas répondu (première alerte après %2$d s). Position actuelle : %3$s (%4$s). Message automatique.</string>
     <string name="crash_sms_test_prefix">[TEST, ignorer]</string>
     <string name="crash_title">Détection de chute (expérimental)</string>
     <string name="crash_how">Pendant que tu roules, le téléphone détecte un choc violent suivi d’une immobilité de la moto et du téléphone. Une alarme retentit alors pendant 60 s sur le téléphone et la montre. Si personne ne touche « Je vais bien », un SMS contenant un lien vers ta position est envoyé à 3 contacts maximum, puis un autre 5 minutes plus tard. L’application n’appelle jamais les secours automatiquement.</string>
@@ -73,7 +73,7 @@
     <string name="tv_speed_fast">Rapide ×4 (sans son)</string>
     <string name="tv_make">Créer la vidéo</string>
     <string name="tv_making">Création de la vidéo… Tu peux quitter cet écran ; une notification t’indiquera quand elle sera prête.</string>
-    <string name="tv_done">Terminé : vidéo enregistrée dans Movies/RideScreen AA</string>
+    <string name="tv_done">Terminé : vidéo enregistrée dans Movies/RideScreen</string>
     <string name="tv_save_failed">La vidéo a été créée, mais n’a pas pu être enregistrée dans la galerie.</string>
     <string name="tv_failed">Impossible de créer la vidéo (%1$s).</string>
     <string name="tv_open">Regarder</string>
@@ -122,10 +122,10 @@
         <item quantity="other">%1$d aujourd’hui</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s est en marche, mais le Wi-Fi de ton téléphone est désactivé</string>
-    <string name="bt_trigger_wifi_off_text">Touche pour activer le Wi-Fi : RideScreen AA se connectera automatiquement.</string>
+    <string name="bt_trigger_wifi_off_text">Touche pour activer le Wi-Fi : RideScreen se connectera automatiquement.</string>
     <string name="help_update_watch">⌚ Mettre à jour l’application de la montre</string>
     <string name="wear_update_title">Mettre à jour l’application de la montre</string>
-    <string name="wear_update_body">Le téléphone envoie la nouvelle application à la montre par Bluetooth, puis tu confirmes l’installation sur la montre. La montre doit être connectée et utiliser RideScreen AA 2.2 ou une version ultérieure (les anciennes versions doivent encore être installées manuellement une première fois).</string>
+    <string name="wear_update_body">Le téléphone envoie la nouvelle application à la montre par Bluetooth, puis tu confirmes l’installation sur la montre. La montre doit être connectée et utiliser RideScreen 2.2 ou une version ultérieure (les anciennes versions doivent encore être installées manuellement une première fois).</string>
     <string name="wear_update_latest">Dernière version</string>
     <string name="wear_update_pick">Choisir un APK…</string>
     <string name="wear_update_downloading">Téléchargement de l’application de la montre…</string>

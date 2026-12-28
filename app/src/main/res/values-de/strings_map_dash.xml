@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Rundtour</string>
     <string name="map_dash_type_phone_hint">Mit der Tastatur des HANDYS tippen…</string>
     <string name="map_dash_type_phone_status">⌨ Am HANDY tippen — Ergebnisse erscheinen hier</string>
-    <string name="map_dash_open_app_on_phone">RideScreen AA am Handy öffnen und tippen</string>
+    <string name="map_dash_open_app_on_phone">RideScreen am Handy öffnen und tippen</string>
     <string name="map_dash_search_hint">Orte oder Adresse suchen</string>
     <string name="map_dash_gps_navigate_to">GPS… · Navigation nach %1$s</string>
     <string name="map_dash_straight_line">Luftlinie (keine Straßenroute)</string>

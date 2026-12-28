@@ -9,7 +9,7 @@
     <string name="conn_detail_bike_wifi_not_found">Impossible de trouver le Wi-Fi de la moto : allume-la et affiche l’interface de duplication d’écran du tableau de bord (écran 3 sur la 125X), puis touche Connecter.</string>
     <string name="wifi_picker_hint">Si Android te demande de te connecter à %1$s, touche Connecter : c’est le Wi-Fi de ta moto.</string>
     <string name="wifi_off_title">Activer le Wi-Fi</string>
-    <string name="wifi_off_message">RideScreen AA se connecte à la moto par Wi-Fi, mais le Wi-Fi de ton téléphone est désactivé. Active-le (tu n’as pas besoin de rejoindre un réseau) et la connexion se poursuivra automatiquement.</string>
+    <string name="wifi_off_message">RideScreen se connecte à la moto par Wi-Fi, mais le Wi-Fi de ton téléphone est désactivé. Active-le (tu n’as pas besoin de rejoindre un réseau) et la connexion se poursuivra automatiquement.</string>
     <string name="wifi_off_turn_on">Activer le Wi-Fi</string>
     <string name="fuel_title">Stations-service à proximité</string>
     <string name="fuel_pill">⛽ Carburant à proximité (prix du SP95)</string>
@@ -17,7 +17,7 @@
     <string name="fuel_sort_distance">Les plus proches</string>
     <string name="fuel_locating">Recherche de ta position…</string>
     <string name="fuel_loading">Récupération des prix…</string>
-    <string name="fuel_no_location">Position indisponible : autorise l’accès à la localisation pour RideScreen AA et active le GPS.</string>
+    <string name="fuel_no_location">Position indisponible : autorise l’accès à la localisation pour RideScreen et active le GPS.</string>
     <string name="fuel_offline">Impossible de récupérer les prix. Vérifie ta connexion et réessaie.</string>
     <string name="fuel_only_spain">Pour le moment, les prix du carburant sont disponibles uniquement en Espagne.</string>
     <string name="fuel_none">Aucune station proposant du SP95 dans un rayon de %1$d km.</string>
@@ -42,7 +42,7 @@
     <string name="whats_new_body">🪟 Designs avec fenêtre Android Auto : un design .rsdash peut réserver un rectangle où s\'affiche Android Auto, avec tes données autour. Dans l\'éditeur, c\'est le calque «Android Auto».\n\n🎵 Coupures de musique avec l\'économie du dashboard : Android Auto ne redémarre plus quand il est seulement en sourdine. (en test)\n\n🧠 Mémoire : l\'app libère les caches d\'images lorsque le système le demande. (en test)\n\n🩹 Correction d\'un plantage lorsque l\'alerte de mise à jour ou du point d\'accès s\'affichait alors que l\'écran était déjà éteint.\n\n⏳ Écran d\'attente : «En attente d\'Android Auto… N s», avec un conseil à 30 s.</string>
     <string name="whats_new_title_25">Nouveautés de la v2.5</string>
     <string name="whats_new_ok">Compris</string>
-    <string name="whats_new_body_25">📊 Votre tableau de bord, à votre façon : 9 nouveaux designs, une couleur d\'accent, votre photo de fond et l\'écran partagé Android Auto + données.\n\n⏱️ Chrono 0–60 et 0–100 km/h avec compte à rebours sur le tableau de bord.\n\n🏍️ Le trajet est enregistré même avec le téléphone dans la poche. Inclinaison, forces G et pouls dans les dashboards et les vidéos, et un nouveau style de vidéo HUD.\n\n⌚ Verrouillez la moto depuis la montre et mettez à jour l\'app de la montre depuis le téléphone.\n\n🔌 OBD : le kilométrage de la moto et l\'accélérateur recalibré pour atteindre 100 %.\n\n🏠 Nouveaux menus : Accueil, Trajets, Moto et Réglages (l\'Aide est maintenant dans Réglages).\n\n☕ RideScreen AA est gratuit, sans pub et fait par une seule personne avec votre aide. S\'il vous accompagne, vous pouvez le soutenir ci-dessous.</string>
+    <string name="whats_new_body_25">📊 Votre tableau de bord, à votre façon : 9 nouveaux designs, une couleur d\'accent, votre photo de fond et l\'écran partagé Android Auto + données.\n\n⏱️ Chrono 0–60 et 0–100 km/h avec compte à rebours sur le tableau de bord.\n\n🏍️ Le trajet est enregistré même avec le téléphone dans la poche. Inclinaison, forces G et pouls dans les dashboards et les vidéos, et un nouveau style de vidéo HUD.\n\n⌚ Verrouillez la moto depuis la montre et mettez à jour l\'app de la montre depuis le téléphone.\n\n🔌 OBD : le kilométrage de la moto et l\'accélérateur recalibré pour atteindre 100 %.\n\n🏠 Nouveaux menus : Accueil, Trajets, Moto et Réglages (l\'Aide est maintenant dans Réglages).\n\n☕ RideScreen est gratuit, sans pub et fait par une seule personne avec votre aide. S\'il vous accompagne, vous pouvez le soutenir ci-dessous.</string>
     <string name="park_photo_need_camera">Autorise l’accès à l’appareil photo pour prendre la photo du stationnement.</string>
     <string name="fit_open">🎯 Ajuster l’écran au tableau de bord (en direct)</string>
     <string name="fit_open_hint">Flèches sur le téléphone, résultat en direct sur la moto. Connecte-toi d’abord pour voir le résultat sur le tableau de bord.</string>
@@ -81,7 +81,7 @@ Zone Android Auto : %5$d × %6$d</string>
     <string name="bt_trigger_title">%1$s est en marche</string>
     <string name="bt_trigger_text">Touche pour te connecter au tableau de bord</string>
     <string name="mic_perm_title">Micro pour les commandes vocales</string>
-    <string name="mic_perm_message">Pour utiliser « Ok Google », le bouton vocal de l’intercom ou la montre pendant la connexion, RideScreen AA a besoin du microphone.\n\nChoisis « Pendant l’utilisation de l’application ». Avec « Cette fois seulement » ou « Toujours demander », les commandes vocales risquent de ne plus fonctionner en cours de trajet.</string>
+    <string name="mic_perm_message">Pour utiliser « Ok Google », le bouton vocal de l’intercom ou la montre pendant la connexion, RideScreen a besoin du microphone.\n\nChoisis « Pendant l’utilisation de l’application ». Avec « Cette fois seulement » ou « Toujours demander », les commandes vocales risquent de ne plus fonctionner en cours de trajet.</string>
     <string name="mic_perm_allow">Autoriser</string>
     <string name="mic_perm_settings">Ouvrir les paramètres</string>
     <string name="mic_perm_not_now">Pas maintenant</string>

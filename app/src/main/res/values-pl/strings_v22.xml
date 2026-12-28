@@ -16,8 +16,8 @@
     <string name="crash_close">Zamknij</string>
     <string name="crash_sms_someone">Kierowca</string>
     <string name="crash_sms_no_location">lokalizacja nieznana</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s mógł mieć upadek na motocyklu i nie odpowiada od %2$d s. Lokalizacja: %3$s (%4$s). Wiadomość automatyczna.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, aktualizacja: %1$s nadal nie odpowiada (pierwszy alert po %2$d s). Lokalizacja teraz: %3$s (%4$s). Wiadomość automatyczna.</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s mógł mieć upadek na motocyklu i nie odpowiada od %2$d s. Lokalizacja: %3$s (%4$s). Wiadomość automatyczna.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, aktualizacja: %1$s nadal nie odpowiada (pierwszy alert po %2$d s). Lokalizacja teraz: %3$s (%4$s). Wiadomość automatyczna.</string>
     <string name="crash_sms_test_prefix">[TEST, ignoruj]</string>
     <string name="crash_title">Wykrywanie upadku (eksperymentalne)</string>
     <string name="crash_how">Podczas jazdy telefon wykrywa mocne uderzenie, po którym motocykl i telefon pozostają nieruchome. Wtedy przez 60 s brzmi alarm w telefonie i na zegarku. Jeśli nikt nie dotknie „Jestem OK”, wysyła SMS do maksymalnie 3 kontaktów z linkiem do mapy z twoją lokalizacją, a ponownie 5 minut później. Nigdy sama nie dzwoni na numery alarmowe.</string>
@@ -76,7 +76,7 @@
     <string name="tv_speed_fast">Szybko ×4 (bez dźwięku)</string>
     <string name="tv_make">Utwórz wideo</string>
     <string name="tv_making">Tworzę wideo… możesz opuścić ten ekran, powiadomienie da znać, gdy będzie gotowe.</string>
-    <string name="tv_done">Gotowe: zapisano w Movies/RideScreen AA</string>
+    <string name="tv_done">Gotowe: zapisano w Movies/RideScreen</string>
     <string name="tv_save_failed">Wideo zostało utworzone, ale nie udało się zapisać go w galerii.</string>
     <string name="tv_failed">Nie udało się utworzyć wideo (%1$s).</string>
     <string name="tv_open">Odtwórz</string>
@@ -127,10 +127,10 @@
         <item quantity="other">%1$d dziś</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s jest włączony, ale Wi‑Fi telefonu jest wyłączone</string>
-    <string name="bt_trigger_wifi_off_text">Dotknij, aby włączyć Wi‑Fi: RideScreen AA połączy się samodzielnie.</string>
+    <string name="bt_trigger_wifi_off_text">Dotknij, aby włączyć Wi‑Fi: RideScreen połączy się samodzielnie.</string>
     <string name="help_update_watch">⌚ Zaktualizuj aplikację na zegarku</string>
     <string name="wear_update_title">Zaktualizuj aplikację na zegarku</string>
-    <string name="wear_update_body">Telefon wysyła nową aplikację na zegarek przez Bluetooth, a instalację potwierdzasz na zegarku. Zegarek musi być połączony i mieć RideScreen AA 2.2 lub nowszy (starsze wersje trzeba jeszcze raz zainstalować ręcznie).</string>
+    <string name="wear_update_body">Telefon wysyła nową aplikację na zegarek przez Bluetooth, a instalację potwierdzasz na zegarku. Zegarek musi być połączony i mieć RideScreen 2.2 lub nowszy (starsze wersje trzeba jeszcze raz zainstalować ręcznie).</string>
     <string name="wear_update_latest">Najnowsza wersja</string>
     <string name="wear_update_pick">Wybierz APK…</string>
     <string name="wear_update_downloading">Pobieram aplikację na zegarek…</string>

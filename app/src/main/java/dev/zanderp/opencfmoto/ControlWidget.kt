@@ -258,7 +258,7 @@ class ControlWidget : AppWidgetProvider() {
             tp.typeface = font(ctx, R.font.archivo_black)
             tp.color = GOLD
             tp.textSize = 21f * k
-            val name = bike?.name?.takeIf { it.isNotBlank() } ?: "RideScreen AA"
+            val name = bike?.name?.takeIf { it.isNotBlank() } ?: "RideScreen"
             c.drawText(TextUtils.ellipsize(name, tp, w - 2 * padX, TextUtils.TruncateAt.END).toString(), padX, ph - 30f * k, tp)
 
             val r = runCatching { PkeBattery.last(ctx) }.getOrNull()

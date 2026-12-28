@@ -3,7 +3,7 @@
 <resources>
     <string name="pad_title">Cuadro</string>
     <string name="pad_hint">Bisel: adelante / atrás</string>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="unit_kmh">km/h</string>
     <string name="btn_ok">OK</string>
 </resources>

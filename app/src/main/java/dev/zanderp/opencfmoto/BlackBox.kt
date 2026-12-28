@@ -224,7 +224,7 @@ object BlackBox {
 
     /** GPX of the recorded track, for any map tool. */
     fun gpx(s: Summary): String = buildString {
-        append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"RideScreen AA\">\n<trk><name>RideScreen AA black box</name><trkseg>\n")
+        append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"RideScreen\">\n<trk><name>RideScreen black box</name><trkseg>\n")
         val iso = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
         s.gps.forEach { f -> append("<trkpt lat=\"${f.lat}\" lon=\"${f.lon}\"><time>${iso.format(java.util.Date(s.impact + f.t))}</time></trkpt>\n") }
         append("</trkseg></trk>\n</gpx>\n")

@@ -30,8 +30,8 @@
     <string name="week_line_fuel_eur">연료: 약 %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">연료: 약 %1$s L</string>
     <string name="week_line_streak">🔥 연속 주행: %1$d일 연속</string>
-    <string name="arrive_sms_home">집으로 가는 중입니다. %1$s쯤 도착할 예정입니다 (약 %2$d분). — RideScreen AA 자동 발송 메시지</string>
-    <string name="arrive_sms_work">회사로 가는 중입니다. %1$s쯤 도착할 예정입니다 (약 %2$d분). — RideScreen AA 자동 발송 메시지</string>
+    <string name="arrive_sms_home">집으로 가는 중입니다. %1$s쯤 도착할 예정입니다 (약 %2$d분). — RideScreen 자동 발송 메시지</string>
+    <string name="arrive_sms_work">회사로 가는 중입니다. %1$s쯤 도착할 예정입니다 (약 %2$d분). — RideScreen 자동 발송 메시지</string>
     <string name="arrive_sent">📨 %1$s님께 %2$s쯤 도착 예정이라고 알렸습니다</string>
     <string name="arrive_who">📨 출발할 때 알릴 대상: %1$s</string>
     <string name="arrive_none">📨 출발할 때 누군가에게 알리기…</string>
@@ -99,7 +99,7 @@
     <string name="tv_style">스타일</string>
     <string name="tv_map">지도</string>
     <string name="tv_cards">시작 및 마무리 카드 (제목, 지도, 요약)</string>
-    <string name="tv_watermark">마무리 카드의 «Made with RideScreen AA»</string>
+    <string name="tv_watermark">마무리 카드의 «Made with RideScreen»</string>
     <string name="tv_speed_title">속도</string>
     <string name="tv_sync_title">데이터 싱크</string>
     <string name="tv_sync_help">속도나 지도가 영상보다 빠르거나 늦으면 여기에서 조정하세요. 모든 클립에 적용되며 미리보기에서 결과를 확인할 수 있습니다.</string>
@@ -121,7 +121,7 @@
     <string name="tvl_time">시간</string>
     <string name="tvl_avg">평균</string>
     <string name="tvl_max">최고 속도</string>
-    <string name="tvl_watermark">Made with RideScreen AA</string>
+    <string name="tvl_watermark">Made with RideScreen</string>
     <string name="tv_made_title">이 주행으로 만든 영상</string>
     <string name="tv_button_made">🎬 영상 · %1$d개 만듦</string>
     <string name="conn_detail_hus_wedged">휴대폰의 Android Auto가 멈췄습니다. 연결은 잡았지만 응답하지 않습니다. 아래 버튼으로 헤드 유닛 서버를 다시 시작하세요(⋮ → 헤드 유닛 서버 중지, 그다음 헤드 유닛 서버 시작). 그런 뒤 연결을 다시 누르세요.</string>
@@ -158,9 +158,9 @@
     <string name="bike_picker_other">다른 오토바이 (자동 설정)</string>
     <string name="bike_picker_menu">오토바이 모델…</string>
     <string name="stat_speed_now">현재</string>
-    <string name="remote_service_label">RideScreen AA · 핸들바 리모컨</string>
+    <string name="remote_service_label">RideScreen · 핸들바 리모컨</string>
     <string name="remote_service_summary">선택한 핸들바 리모컨으로 계기판의 Android Auto를 조작할 수 있습니다.</string>
-    <string name="remote_service_desc">RideScreen AA → 조작에서 선택한 리모컨의 키만 읽으며, Android Auto가 계기판에 있을 때만 동작합니다. 화면, 입력한 내용, 다른 앱은 읽지 않습니다. 다른 리모컨, 오토바이, 인터컴은 평소처럼 작동합니다.</string>
+    <string name="remote_service_desc">RideScreen → 조작에서 선택한 리모컨의 키만 읽으며, Android Auto가 계기판에 있을 때만 동작합니다. 화면, 입력한 내용, 다른 앱은 읽지 않습니다. 다른 리모컨, 오토바이, 인터컴은 평소처럼 작동합니다.</string>
     <string name="remote_dedicated_title">Android Auto 전용 리모컨</string>
     <string name="remote_dedicated_desc">Bluetooth 핸들바 리모컨을 고르세요. Android Auto가 계기판에 있는 동안 리모컨 버튼이 Android Auto를 조작합니다(+/− 위아래, ‹/› 좌우, 가운데 = 확인, 길게 = 홈, 두 번 = 뒤로). 음악이나 음량은 건드리지 않습니다. 인터컴은 계속 음악을 조작합니다.</string>
     <string name="remote_dedicated_pick">리모컨 선택…</string>
@@ -170,7 +170,7 @@
     <string name="remote_dedicated_ready">✓ %1$s로 Android Auto를 조작합니다.</string>
     <string name="remote_dedicated_no_devices">연결된 리모컨이 없습니다. Android Bluetooth 설정에서 페어링한 뒤 아무 버튼이나 누르고 다시 시도하세요. (인터컴과 헤드셋은 여기에 나타나지 않습니다. 음악 조작은 그대로 유지됩니다.)</string>
     <string name="remote_dedicated_remove">삭제</string>
-    <string name="remote_dedicated_service_explain">휴대폰이 잠긴 상태에서도 리모컨이 동작하려면 접근성에서 «RideScreen AA · 핸들바 리모컨»을 켜세요. Android Auto가 계기판에 있을 때만 해당 리모컨의 키를 읽습니다.</string>
+    <string name="remote_dedicated_service_explain">휴대폰이 잠긴 상태에서도 리모컨이 동작하려면 접근성에서 «RideScreen · 핸들바 리모컨»을 켜세요. Android Auto가 계기판에 있을 때만 해당 리모컨의 키를 읽습니다.</string>
     <string name="help_interfaces">💡 연결 중 원래 계기판 사용</string>
     <string name="help_interfaces_title">💡 연결 중 원래 계기판 사용</string>
     <string name="help_interfaces_body">평소처럼 계기판의 화면 미러링 인터페이스(125X에서는 3번 화면)에 연결하세요. Android Auto가 계기판에 표시된 뒤에는 다른 인터페이스로 전환해 오토바이의 원래 계기판을 볼 수 있습니다. 앱은 계속 연결되어 주행을 기록하고, Android Auto도 백그라운드에서 계속 실행됩니다.\n\n화면 미러링 인터페이스로 돌아가면 Android Auto가 바로 표시됩니다.\n\n계기판은 해당 인터페이스에서만 Wi‑Fi를 켜므로, 처음 연결은 항상 그곳에서 해야 합니다.</string>
@@ -186,7 +186,7 @@
     <string name="ext_control_copy">동작 이름 복사</string>
     <string name="ext_control_copied">복사됨</string>
     <string name="xiaomi_autostart_title">Xiaomi에서 자동 연결</string>
-    <string name="xiaomi_autostart_body">Xiaomi, Redmi, POCO 휴대폰에서는 «자동 시작»이 켜져 있어야 오토바이 Bluetooth가 연결될 때 RideScreen AA가 스스로 시작할 수 있습니다.\n\n다음 화면에서 RideScreen AA의 자동 시작을 켜세요. 같은 화면에서 배터리 절약을 «제한 없음»으로 설정하세요.</string>
+    <string name="xiaomi_autostart_body">Xiaomi, Redmi, POCO 휴대폰에서는 «자동 시작»이 켜져 있어야 오토바이 Bluetooth가 연결될 때 RideScreen이 스스로 시작할 수 있습니다.\n\n다음 화면에서 RideScreen의 자동 시작을 켜세요. 같은 화면에서 배터리 절약을 «제한 없음»으로 설정하세요.</string>
     <string name="xiaomi_autostart_open">설정 열기</string>
     <string name="stat_clock_fix">확인 ⚠ 누르기</string>
     <string name="clock_fix_title">계기판 시계 맞추기</string>

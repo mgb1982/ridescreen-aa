@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Draft + terminology pass — improve via PR: docs/TRANSLATIONS.md -->
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="about_copyright">© 2026 Alexandru</string>
     <string name="about_copyright_body">Karbantartja Alexandru (zanderp). Szabad szoftver a GNU AGPL v3 vagy újabb alatt — a teljes szerzői jogi és attribúciós szöveg a LICENSE és NOTICE fájlokban található a repóban.</string>
     <string name="about_license_body">Az AGPL alatt használhatod, tanulmányozhatod, megoszthatod és módosíthatod ezt az alkalmazást. Ha módosított verziót terjesztesz (beleértve hálózati szolgáltatásként is), a teljes megfelelő forráskódot ugyanezen licenc alatt kell elérhetővé tenned.</string>
     <string name="about_credits">Az open-cfmoto közösségi örökségre épül:\n\n• dcoletto / coletz — eredeti QR és EasyConn munka\n• BojanJ — Android Auto vevő integráció\n• richardbizik — 1000 MT‑X támogatás\n• ionutradu252 / open-cflink — kormányvezérlés, margók, újracsatlakozás és finomítások\n• eugen0309 — Wi‑Fi Direct / CL‑C450 útvonal\n• headunit-revived — Android Auto vetítési stack (AGPL)\n\nÉs mindenki, aki tesztelte a motorokat, megosztotta a naplókat és jelentette a hibákat.</string>
-    <string name="about_disclaimer">Az RideScreen AA független közösségi projekt. Nem áll kapcsolatban a CFMOTO-val, a Carbit-tel, a Google-lal, az Android Autóval vagy más EasyConnect-stílusú műszerfalakat licencelő márkákkal (köztük Voge, Zontes, Moto Morini, Benelli, QJ Motor, Morbidelli és Longjia), és nem támogatják vagy szponzorálják őket. A CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto és kapcsolódó védjegyek a megfelelő tulajdonosok védjegyei. Saját felelősségre használd — állítsd be az útvonalat indulás előtt.</string>
+    <string name="about_disclaimer">Az RideScreen független közösségi projekt. Nem áll kapcsolatban a CFMOTO-val, a Carbit-tel, a Google-lal, az Android Autóval vagy más EasyConnect-stílusú műszerfalakat licencelő márkákkal (köztük Voge, Zontes, Moto Morini, Benelli, QJ Motor, Morbidelli és Longjia), és nem támogatják vagy szponzorálják őket. A CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto és kapcsolódó védjegyek a megfelelő tulajdonosok védjegyei. Saját felelősségre használd — állítsd be az útvonalat indulás előtt.</string>
     <string name="supported_bikes_intro">Működik CFMoto MotoPlay / EasyConnect és más Carbit-keretrendszerű műszerfalakkal, amelyek párosító QR-kódot mutatnak. T‑BOX nem szükséges. USA és nemzetközi — ha látod a QR-kódot, próbáld a Csatlakozást.</string>
     <string name="supported_bikes_confirmed_title">OpenCfMoto-val megerősítve</string>
     <string name="supported_bikes_confirmed">CFMoto: 800MT (MT‑X / Explore / Explore GT) · 1000 MT‑X · 800NK (US CRCP) · 800NK Advanced · 675NK · 700MT Adventure · 450MT · 450SR (+ SR‑S / TC) · 450CL‑C / CL‑C450 · 450NK · 150SC scooter · CFORCE 850 / 1000 · GOES Terrox 1000 / Gladiator G3 1000\nEgyéb: Voge DS800 Rally / DS900X · Moto Morini X-Cape 649 / 700 / Seiemmezzo · Benelli TRK 702 / 702X · Rieju 307 · Zontes 125X · Morbidelli T1002VX / T352X · QJ Motor SRK800RR / SRK450RR / SRK250RD / SRT 600 / SRV600</string>
@@ -174,7 +174,7 @@
     <string name="gpx_downloading_roadside_poi">Útszéli POI letöltése…</string>
     <string name="gpx_no_roadside_poi_in_corridor">Nincs útszéli POI a folyosón</string>
     <string name="gpx_roadside_poi_count">Útszéli POI: %1$d (benzinkút, parkoló, étterem…)</string>
-    <string name="gpx_export_map_subject">RideScreen AA térkép adatok</string>
+    <string name="gpx_export_map_subject">RideScreen térkép adatok</string>
     <string name="gpx_export_map_chooser">Térkép adatok exportálása</string>
     <string name="gpx_export_failed">Export sikertelen: %1$s</string>
     <string name="gpx_free_ride_place">Szabad vezetés</string>
@@ -233,7 +233,7 @@
     <string name="main_search_a_place_or_address">Hely vagy cím keresése…</string>
     <string name="main_go">Indítás</string>
     <string name="main_rider_tips">Motoros tippek</string>
-    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Csatlakozás — Android Auto indítása a műszerfalon (kapcsolat közben Leállítás lesz).\n• Térkép — RideScreen AA térkép / GPX (nem Google Maps). Tükrözés — telefon képernyő tükrözése.\n• Kapcsolat közben a Térkép / Tükrözés váltja, mit mutat a műszerfal.\n• Műszerfal nézet és Vezérlés — telefon HUD és D-pad / kormány.</string>
+    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Csatlakozás — Android Auto indítása a műszerfalon (kapcsolat közben Leállítás lesz).\n• Térkép — RideScreen térkép / GPX (nem Google Maps). Tükrözés — telefon képernyő tükrözése.\n• Kapcsolat közben a Térkép / Tükrözés váltja, mit mutat a műszerfal.\n• Műszerfal nézet és Vezérlés — telefon HUD és D-pad / kormány.</string>
     <string name="main_about_credits">Névjegy és köszönet</string>
     <string name="main_check_for_update">Frissítés keresése</string>
     <string name="main_report_a_problem">Probléma jelentése</string>
@@ -241,7 +241,7 @@
     <string name="main_report_hint_problem">Mi volt a probléma?</string>
     <string name="main_report_hint_bike_model">Modell (pl. 800NK Advanced)</string>
     <string name="main_report_hint_year">Évjárat (opcionális)</string>
-    <string name="main_mirror_leave_shared_app">Hagyd a megosztott alkalmazást a képernyőn (az RideScreen AA az értesítésben marad)</string>
+    <string name="main_mirror_leave_shared_app">Hagyd a megosztott alkalmazást a képernyőn (az RideScreen az értesítésben marad)</string>
     <string name="main_share_problem_report">Probléma jelentés megosztása</string>
     <string name="main_diagnostics">Diagnosztika</string>
     <string name="main_share">Megosztás</string>
@@ -265,7 +265,7 @@
     <string name="setup_a_one_time_setup_so_android_auto_can_project_to_">Egyszeri beállítás, hogy az Android Auto vetíthessen a motor műszerfalára, plusz kijelző- és akkumulátor-beállítások.</string>
     <string name="setup_get_started">Kezdés</string>
     <string name="setup_1_android_auto">1. Android Auto</string>
-    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Az Android Auto futtatja a Maps/Waze-t. Az RideScreen AA továbbítja a képernyőjét a motorra.</string>
+    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Az Android Auto futtatja a Maps/Waze-t. Az RideScreen továbbítja a képernyőjét a motorra.</string>
     <string name="setup_open_android_auto">Android Auto megnyitása</string>
     <string name="setup_install_android_auto">Android Auto telepítése</string>
     <string name="setup_2_permissions">2. Engedélyek</string>
@@ -392,7 +392,7 @@
     <string name="setup_share_json">JSON megosztása</string>
     <string name="setup_import">Importálás…</string>
     <string name="setup_supported_bikes">Támogatott motorok</string>
-    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen AA · based on OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
+    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen · based on OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
     <string name="trip_trip_computer">Útinformáció</string>
     <string name="trip_saved_trips">Mentett túrák</string>
     <string name="trip_waiting_for_gps">GPS várakozás…</string>
@@ -520,21 +520,21 @@
     <string name="main_bike_search_hint">Motor műszerfal keresés — írj ide</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_title">RideScreen AA — Android Auto</string>
+    <string name="notif_aa_title">RideScreen — Android Auto</string>
     <string name="notif_aa_reconnecting">Újracsatlakozás a motor műszerfalához…</string>
     <string name="notif_aa_receiving">Android Auto fogadása a motor műszerfalához — koppints a megnyitáshoz</string>
     <string name="notif_bike_reconnected">Motor újracsatlakozott</string>
     <string name="notif_tap_resume">Koppints a tükrözés folytatásához a műszerfalra</string>
     <string name="notif_tap_for_trip">Koppints az út rögzítéséhez – az Android a háttérben letiltotta a GPS-t</string>
     <string name="bgloc_title">Utak rögzítése zsebben lévő telefonnal</string>
-    <string name="bgloc_body">A RideScreen AA helyadatokat gyűjt, hogy rögzítse a túráidat, elmentse, hol parkoltál, és – ha bekapcsolod – felismerje a baleseteket és élőben megossza a helyzetedet, akkor is, ha az app be van zárva vagy nem használod.\n\nHa az app Bluetooth-on magától indul, az Android csak akkor ad neki teljes GPS-t, ha a következő képernyőn a \"%1$s\" lehetőséget választod.</string>
+    <string name="bgloc_body">A RideScreen helyadatokat gyűjt, hogy rögzítse a túráidat, elmentse, hol parkoltál, és – ha bekapcsolod – felismerje a baleseteket és élőben megossza a helyzetedet, akkor is, ha az app be van zárva vagy nem használod.\n\nHa az app Bluetooth-on magától indul, az Android csak akkor ad neki teljes GPS-t, ha a következő képernyőn a \"%1$s\" lehetőséget választod.</string>
     <string name="bgloc_option">Mindig engedélyezés</string>
     <string name="bgloc_allow">Tovább</string>
     <string name="bgloc_later">Most nem</string>
-    <string name="notif_map_title">RideScreen AA Térkép</string>
+    <string name="notif_map_title">RideScreen Térkép</string>
     <string name="notif_map_text">Térkép a műszerfalon — a kormány a gomb-hozzárendelésedet használja</string>
     <string name="notif_mirror_channel">Képernyő tükrözés</string>
-    <string name="notif_mirror_title">RideScreen AA</string>
+    <string name="notif_mirror_title">RideScreen</string>
     <string name="notif_mirror_text">Képernyő tükrözése a motorra</string>
     <string name="notif_media_channel">Motor gomb vezérlés</string>
     <string name="notif_media_title">Android Auto vezérlés</string>
@@ -592,7 +592,7 @@
     <string name="setup_aa_dpi_desc">Az automatikus mód a motor profilját használja. A magasabb DPI nagyobbá teszi a Maps / AA felületet (hasznos, ha a TFT betűkészlete túl kicsi).</string>
     <string name="setup_aa_dpi_auto">Automatikus</string>
     <string name="setup_bt_trigger">Csatlakozás, amikor Bluetooth-eszköz csatlakozik</string>
-    <string name="setup_bt_trigger_desc">Opcionális. Előbb párosítsd a kiváltó eszközt (sisakos távirányító, óra). Legközelebb, amikor az csatlakozik, a RideScreen AA a mentett motorral elindítja a Csatlakozást.</string>
+    <string name="setup_bt_trigger_desc">Opcionális. Előbb párosítsd a kiváltó eszközt (sisakos távirányító, óra). Legközelebb, amikor az csatlakozik, a RideScreen a mentett motorral elindítja a Csatlakozást.</string>
     <string name="setup_bt_trigger_pick">Válassz egy párosított eszközt</string>
     <string name="setup_bt_trigger_none">Ki</string>
     <string name="setup_bt_trigger_set">Kiváltó: %1$s</string>
@@ -699,12 +699,12 @@
     <string name="garage_remove_title">Eltávolítod: %s?</string>
     <string name="garage_remove_message">Ez törli a párosítását, a fotóját és a beállításait. Később újra beolvashatod a műszerfal QR-kódját, vagy újra megadhatod a Wi‑Fi-t.</string>
     <string name="wifigate_notif_title">Kapcsold be a Wi‑Fi-t</string>
-    <string name="wifigate_notif_text">A RideScreen AA nem éri el a motort – koppints a Wi‑Fi-beállítások megnyitásához.</string>
-    <string name="crash_dialog_message">A RideScreen AA legutóbb váratlanul leállt. A napló és az összeomlási jelentés mentésre került – nyisd meg a Naplókat, és koppints a Naplók megosztása gombra, hogy lássuk, mi történt.</string>
+    <string name="wifigate_notif_text">A RideScreen nem éri el a motort – koppints a Wi‑Fi-beállítások megnyitásához.</string>
+    <string name="crash_dialog_message">A RideScreen legutóbb váratlanul leállt. A napló és az összeomlási jelentés mentésre került – nyisd meg a Naplókat, és koppints a Naplók megosztása gombra, hogy lássuk, mi történt.</string>
     <string name="crash_dialog_share">Naplók megosztása</string>
     <string name="crash_dialog_keep">Naplók megtartása</string>
     <string name="crash_dialog_dismiss">Bezárás</string>
-    <string name="buttons_overlay_settings_hint">Nyisd meg: Beállítások → Alkalmazások → RideScreen AA → Megjelenítés más alkalmazások felett</string>
+    <string name="buttons_overlay_settings_hint">Nyisd meg: Beállítások → Alkalmazások → RideScreen → Megjelenítés más alkalmazások felett</string>
     <string name="dep_aa_title">Google Android Auto</string>
     <string name="dep_aa_detail">A Maps / Waze műszerfalra vetítéséhez szükséges. Telepítsd a Play Store-ból.</string>
     <string name="dep_gms_title">Google Play services</string>
@@ -716,8 +716,8 @@
     <string name="dep_mic_title">Mikrofon (opcionális)</string>
     <string name="dep_mic_detail">A pad Voice / Assistant funkciójához szükséges. Később is megadhatod, amikor a Voice-t használod.</string>
     <string name="dep_overlay_title">Megjelenítés más alkalmazások felett (opcionális)</string>
-    <string name="dep_overlay_detail">Lehetővé teszi, hogy a RideScreen AA hosszú állás után értesítés megérintése nélkül újraindítsa az Android Autót.</string>
-    <string name="dep_header">A RideScreen AA-nak néhány dologra van szüksége ezen a telefonon, mielőtt kommunikálhatna a motorral:</string>
+    <string name="dep_overlay_detail">Lehetővé teszi, hogy a RideScreen hosszú állás után értesítés megérintése nélkül újraindítsa az Android Autót.</string>
+    <string name="dep_header">A RideScreennek néhány dologra van szüksége ezen a telefonon, mielőtt kommunikálhatna a motorral:</string>
     <string name="dep_recommended">Ajánlott:</string>
     <string name="dep_dialog_title">Hiányzó függőségek</string>
     <string name="dep_btn_install_aa">Android Auto telepítése</string>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="about_copyright">© 2026 Alexandru</string>
     <string name="about_copyright_body">Diselenggara oleh Alexandru (zanderp). Perisian bebas di bawah GNU AGPL v3 atau lebih baharu — lihat LICENSE dan NOTICE dalam repositori untuk teks hak cipta dan atribusi penuh.</string>
     <string name="about_license_body">Anda boleh menggunakan, mengkaji, berkongsi dan mengubah suai apl ini di bawah AGPL. Jika anda mengedarkan semula versi yang diubah suai (termasuk sebagai perkhidmatan rangkaian), anda mesti menawarkan kod sumber lengkap yang sepadan di bawah lesen yang sama.</string>
     <string name="about_credits">Dibina atas salasilah komuniti open-cfmoto:\n\n• dcoletto / coletz — kerja asal QR &amp; EasyConn\n• BojanJ — integrasi penerima Android Auto\n• richardbizik — sokongan 1000 MT‑X\n• ionutradu252 / open-cflink — kawalan hendal, margin, sambung semula &amp; kemasan\n• eugen0309 — laluan Wi‑Fi Direct / CL‑C450\n• Martin Escudero (martinescudero) — laluan pelayan unit kepala Android Auto 17.4+\n• Glifaus — keep-alive Wi‑Fi Direct\n• sashop2001 — DPI AA, pencetus Bluetooth, bahasa Bulgaria\n• Authoritt — nota lapangan telemetri kenderaan\n• headunit-revived — tindanan unjuran Android Auto (AGPL)\n\nDan semua yang menguji motosikal, berkongsi log dan melaporkan isu.</string>
-    <string name="about_disclaimer">RideScreen AA ialah projek komuniti bebas. Ia tiada kaitan dengan, tidak disokong atau ditaja oleh CFMOTO, Carbit, Google, Android Auto atau jenama lain yang melesenkan papan pemuka gaya EasyConnect (termasuk Voge, Zontes, Moto Morini, Benelli, Rieju, QJ Motor, Morbidelli, Longjia dan Kove). CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto dan tanda berkaitan ialah tanda dagangan pemilik masing-masing. Guna atas risiko sendiri — tetapkan laluan anda sebelum menunggang.</string>
+    <string name="about_disclaimer">RideScreen ialah projek komuniti bebas. Ia tiada kaitan dengan, tidak disokong atau ditaja oleh CFMOTO, Carbit, Google, Android Auto atau jenama lain yang melesenkan papan pemuka gaya EasyConnect (termasuk Voge, Zontes, Moto Morini, Benelli, Rieju, QJ Motor, Morbidelli, Longjia dan Kove). CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto dan tanda berkaitan ialah tanda dagangan pemilik masing-masing. Guna atas risiko sendiri — tetapkan laluan anda sebelum menunggang.</string>
     <string name="supported_bikes_intro">Berfungsi dengan papan pemuka CFMoto MotoPlay / EasyConnect dan papan pemuka rangka kerja Carbit lain yang menunjukkan QR gandingan. Tidak perlukan T‑BOX. AS dan antarabangsa — jika anda nampak QR, cuba Sambung.</string>
     <string name="supported_bikes_confirmed_title">Disahkan oleh komuniti OpenCfMoto</string>
     <string name="supported_bikes_confirmed">CFMoto: 800MT (MT‑X / Explore / Explore GT / Ibex 800) · 1000 MT‑X · 800NK (US CRCP) · 800NK Advanced · 675NK · 675SR‑R · 700MT Adventure · 450MT · 450SR (+ SR‑S / TC) · 450CL‑C / CL‑C450 · 450NK · skuter 150SC · CFORCE 850 / 1000 · GOES Terrox 1000 / Gladiator G3 1000\nLain-lain: Voge DS800 Rally / DS900X · Moto Morini X-Cape 649 / 700 / Seiemmezzo · Benelli TRK 702 / 702X · Rieju 307 · Morbidelli T1002VX / T352X · QJ Motor SRK800RR / SRK450RR / SRK250RD / SRT 600 / SRV600</string>
@@ -15,7 +15,7 @@
     <string name="supported_bikes_full">Naked:  125NK · 450NK · 675NK · 800NK · 800NK Advanced · 800NK Sport · 800NK (US CRCP)\nSport:  300SR · 450SR · 450SR‑S · 450SR TC · 500SR VOOM · 675SR · 675SR‑R\nTouring / Adv:  450MT · 700MT · 700MT Adventure · 800MT‑X · 800MT Explore · 800MT Explore GT · 1000 MT‑X\nCruiser:  450CL‑C · CL‑C450\nSkuter:  150SC\nATV / SSV (TFT):  CFORCE 800 · CFORCE 850 Touring · CFORCE 1000 · CFORCE 1000 Touring · GOES Terrox 1000 / Gladiator G3 1000\nLain-lain:  U10 Pro (jika papan pemuka menawarkan QR)</string>
     <string name="supported_bikes_unlikely_title">Biasanya tiada QR unjuran</string>
     <string name="supported_bikes_unlikely">800MT Sport · 800MT Touring · 450SR World Champion Edition · 700CL‑X (Adventure / Heritage / Sport) · PAPIO — kecuali unit anda menunjukkan QR juga.</string>
-    <string name="supported_bikes_footer">Senarai OpenCfMoto asal: github.com/zanderp/open-cfmoto → docs/SUPPORTED-BIKES.md. Laporan RideScreen AA dan motosikal baharu: github.com/mgb1982/ridescreen-aa/issues</string>
+    <string name="supported_bikes_footer">Senarai OpenCfMoto asal: github.com/zanderp/open-cfmoto → docs/SUPPORTED-BIKES.md. Laporan RideScreen dan motosikal baharu: github.com/mgb1982/ridescreen-aa/issues</string>
     <string name="about_about">Perihal</string>
     <string name="about_wireless_android_auto_for_carbit_easyconnect_das">Android Auto wayarles untuk papan pemuka Carbit / EasyConnect (CFMoto MotoPlay dan model sepertinya).</string>
     <string name="about_community_support">Komuniti &amp; sokongan</string>
@@ -45,7 +45,7 @@
     <string name="setup_aa_dpi_desc">Auto menggunakan profil motosikal. DPI lebih tinggi menjadikan Maps / antara muka AA lebih besar (berguna jika fon TFT terlalu kecil).</string>
     <string name="setup_aa_dpi_auto">Auto</string>
     <string name="setup_bt_trigger">Sambung apabila peranti Bluetooth menyertai</string>
-    <string name="setup_bt_trigger_desc">Pilihan. Gandingkan peranti pencetus dahulu (alat kawalan topi keledar, jam). Pada sambungan seterusnya, RideScreen AA memulakan Sambung menggunakan motosikal yang disimpan.</string>
+    <string name="setup_bt_trigger_desc">Pilihan. Gandingkan peranti pencetus dahulu (alat kawalan topi keledar, jam). Pada sambungan seterusnya, RideScreen memulakan Sambung menggunakan motosikal yang disimpan.</string>
     <string name="setup_bt_trigger_pick">Pilih peranti yang telah digandingkan</string>
     <string name="setup_bt_trigger_none">Mati</string>
     <string name="setup_bt_trigger_set">Pencetus: %1$s</string>
@@ -197,7 +197,7 @@
     <string name="gpx_downloading_roadside_poi">Memuat turun POI tepi jalan…</string>
     <string name="gpx_no_roadside_poi_in_corridor">Tiada POI tepi jalan di laluan ini</string>
     <string name="gpx_roadside_poi_count">POI tepi jalan: %1$d (petrol, parkir, makanan…)</string>
-    <string name="gpx_export_map_subject">Data peta RideScreen AA</string>
+    <string name="gpx_export_map_subject">Data peta RideScreen</string>
     <string name="gpx_export_map_chooser">Eksport data peta</string>
     <string name="gpx_export_failed">Eksport gagal: %1$s</string>
     <string name="gpx_free_ride_place">Perjalanan bebas</string>
@@ -256,7 +256,7 @@
     <string name="main_search_a_place_or_address">Cari tempat atau alamat…</string>
     <string name="main_go">Pergi</string>
     <string name="main_rider_tips">Tip penunggang</string>
-    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Sambung — mulakan Android Auto pada papan pemuka (bertukar menjadi Henti semasa bersambung).\n• Peta — peta / GPX RideScreen AA (bukan Google Maps). Cermin — siarkan skrin telefon.\n• Semasa bersambung, Peta / Cermin menukar apa yang dipaparkan.\n• Papan pemuka &amp; Kawalan — HUD telefon dan D-pad / hendal.</string>
+    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Sambung — mulakan Android Auto pada papan pemuka (bertukar menjadi Henti semasa bersambung).\n• Peta — peta / GPX RideScreen (bukan Google Maps). Cermin — siarkan skrin telefon.\n• Semasa bersambung, Peta / Cermin menukar apa yang dipaparkan.\n• Papan pemuka &amp; Kawalan — HUD telefon dan D-pad / hendal.</string>
     <string name="main_about_credits">Perihal &amp; kredit</string>
     <string name="main_check_for_update">Semak kemas kini</string>
     <string name="main_report_a_problem">Laporkan masalah</string>
@@ -264,7 +264,7 @@
     <string name="main_report_hint_problem">Apa yang tidak kena?</string>
     <string name="main_report_hint_bike_model">Model motosikal (cth. 800NK Advanced)</string>
     <string name="main_report_hint_year">Tahun (pilihan)</string>
-    <string name="main_mirror_leave_shared_app">Biarkan apl yang dikongsi pada skrin (RideScreen AA kekal dalam pemberitahuan)</string>
+    <string name="main_mirror_leave_shared_app">Biarkan apl yang dikongsi pada skrin (RideScreen kekal dalam pemberitahuan)</string>
     <string name="main_share_problem_report">Kongsi laporan masalah</string>
     <string name="main_diagnostics">Diagnostik</string>
     <string name="main_share">Kongsi</string>
@@ -288,7 +288,7 @@
     <string name="setup_a_one_time_setup_so_android_auto_can_project_to_">Persediaan sekali sahaja supaya Android Auto boleh memproyeksi ke papan pemuka motosikal anda, serta pilihan paparan dan bateri.</string>
     <string name="setup_get_started">Mulakan</string>
     <string name="setup_1_android_auto">1. Android Auto</string>
-    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto menjalankan Maps/Waze. RideScreen AA menyampaikan skrinnya ke motosikal.</string>
+    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto menjalankan Maps/Waze. RideScreen menyampaikan skrinnya ke motosikal.</string>
     <string name="setup_open_android_auto">Buka Android Auto</string>
     <string name="setup_install_android_auto">Pasang Android Auto</string>
     <string name="setup_2_permissions">2. Kebenaran</string>
@@ -442,7 +442,7 @@
     <string name="setup_share_json">Kongsi JSON</string>
     <string name="setup_import">Import…</string>
     <string name="setup_supported_bikes">Motosikal disokong</string>
-    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen AA · berdasarkan OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
+    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen · berdasarkan OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
     <string name="trip_trip_computer">Komputer perjalanan</string>
     <string name="trip_saved_trips">Perjalanan disimpan</string>
     <string name="trip_waiting_for_gps">Menunggu GPS…</string>
@@ -585,20 +585,20 @@
     <string name="main_mirror_ready_title">Cermin sedia</string>
     <string name="main_rival_title">Apl lain menghalang sambungan</string>
     <string name="main_bike_search_hint">Carian papan pemuka motosikal — taip di sini</string>
-    <string name="notif_aa_title">RideScreen AA — Android Auto</string>
+    <string name="notif_aa_title">RideScreen — Android Auto</string>
     <string name="notif_aa_reconnecting">Menyambung semula ke papan pemuka motosikal…</string>
     <string name="notif_aa_receiving">Menerima Android Auto untuk papan pemuka motor — ketik untuk buka</string>
     <string name="notif_bike_reconnected">Motosikal bersambung semula</string>
     <string name="notif_tap_resume">Ketik untuk sambung semula unjuran ke papan pemuka</string>
     <string name="notif_tap_for_trip">Ketik untuk rakam perjalanan ini — Android menyekat GPS di latar belakang</string>
     <string name="bgloc_title">Rakam perjalanan dengan telefon dalam poket</string>
-    <string name="bgloc_body">RideScreen AA mengumpul data lokasi untuk merakam perjalanan anda, menyimpan tempat anda meletakkan motosikal dan, jika anda menghidupkannya, mengesan kemalangan serta berkongsi kedudukan anda secara langsung, walaupun apl ditutup atau tidak digunakan.\n\nApabila apl bermula sendiri melalui Bluetooth, Android hanya memberikan GPS penuh jika anda memilih \"%1$s\" pada skrin seterusnya.</string>
+    <string name="bgloc_body">RideScreen mengumpul data lokasi untuk merakam perjalanan anda, menyimpan tempat anda meletakkan motosikal dan, jika anda menghidupkannya, mengesan kemalangan serta berkongsi kedudukan anda secara langsung, walaupun apl ditutup atau tidak digunakan.\n\nApabila apl bermula sendiri melalui Bluetooth, Android hanya memberikan GPS penuh jika anda memilih \"%1$s\" pada skrin seterusnya.</string>
     <string name="bgloc_allow">Teruskan</string>
     <string name="bgloc_later">Bukan sekarang</string>
-    <string name="notif_map_title">Peta RideScreen AA</string>
+    <string name="notif_map_title">Peta RideScreen</string>
     <string name="notif_map_text">Peta di papan pemuka — hendal menggunakan pemetaan butang anda</string>
     <string name="notif_mirror_channel">Pencerminan skrin</string>
-    <string name="notif_mirror_title">RideScreen AA</string>
+    <string name="notif_mirror_title">RideScreen</string>
     <string name="notif_mirror_text">Mencerminkan skrin ke motosikal</string>
     <string name="notif_media_channel">Kawalan butang motor</string>
     <string name="notif_media_title">Kawalan Android Auto</string>
@@ -686,12 +686,12 @@
     <string name="garage_remove_title">Buang %s?</string>
     <string name="garage_remove_message">Ini akan melupakan gandingan, foto dan tetapannya. Anda boleh mengimbas semula QR papan pemuka atau memasukkan Wi‑Fi semula kemudian.</string>
     <string name="wifigate_notif_title">Hidupkan Wi‑Fi</string>
-    <string name="wifigate_notif_text">RideScreen AA tidak dapat mencapai motosikal — ketik untuk buka tetapan Wi‑Fi.</string>
-    <string name="crash_dialog_message">RideScreen AA tertutup secara tidak dijangka kali lepas. Log dan laporan ranap telah disimpan — buka Log dan ketik Kongsi Log supaya kami dapat melihat apa yang berlaku.</string>
+    <string name="wifigate_notif_text">RideScreen tidak dapat mencapai motosikal — ketik untuk buka tetapan Wi‑Fi.</string>
+    <string name="crash_dialog_message">RideScreen tertutup secara tidak dijangka kali lepas. Log dan laporan ranap telah disimpan — buka Log dan ketik Kongsi Log supaya kami dapat melihat apa yang berlaku.</string>
     <string name="crash_dialog_share">Kongsi Log</string>
     <string name="crash_dialog_keep">Simpan log</string>
     <string name="crash_dialog_dismiss">Tutup</string>
-    <string name="buttons_overlay_settings_hint">Buka Tetapan → Apl → RideScreen AA → Papar di atas apl lain</string>
+    <string name="buttons_overlay_settings_hint">Buka Tetapan → Apl → RideScreen → Papar di atas apl lain</string>
     <string name="dep_aa_title">Google Android Auto</string>
     <string name="dep_aa_detail">Diperlukan untuk menunjuk Maps / Waze ke papan pemuka. Pasang daripada Play Store.</string>
     <string name="dep_gms_title">Perkhidmatan Google Play</string>
@@ -703,8 +703,8 @@
     <string name="dep_mic_title">Mikrofon (pilihan)</string>
     <string name="dep_mic_detail">Diperlukan untuk Suara / Pembantu pada pad. Anda boleh memberikannya kemudian apabila menggunakan Suara.</string>
     <string name="dep_overlay_title">Papar di atas apl lain (pilihan)</string>
-    <string name="dep_overlay_detail">Membolehkan RideScreen AA melancarkan semula Android Auto selepas berhenti lama tanpa mengetik pemberitahuan.</string>
-    <string name="dep_header">RideScreen AA memerlukan beberapa perkara pada telefon ini sebelum dapat berhubung dengan motosikal anda:</string>
+    <string name="dep_overlay_detail">Membolehkan RideScreen melancarkan semula Android Auto selepas berhenti lama tanpa mengetik pemberitahuan.</string>
+    <string name="dep_header">RideScreen memerlukan beberapa perkara pada telefon ini sebelum dapat berhubung dengan motosikal anda:</string>
     <string name="dep_recommended">Disyorkan:</string>
     <string name="dep_dialog_title">Prasyarat belum lengkap</string>
     <string name="dep_btn_install_aa">Pasang Android Auto</string>

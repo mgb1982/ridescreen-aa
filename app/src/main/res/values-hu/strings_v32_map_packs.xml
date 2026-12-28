@@ -16,7 +16,7 @@
     <string name="dash_pack_later">Később</string>
     <string name="dash_pack_title">RideScreen terv</string>
     <string name="dash_pack_open_label">RideScreen terv</string>
-    <string name="dash_pack_share_text">„%1$s” műszerfalterv a RideScreen AA-hoz. Nyisd meg a fájlt az alkalmazással az importáláshoz.</string>
+    <string name="dash_pack_share_text">„%1$s” műszerfalterv a RideScreenhez. Nyisd meg a fájlt az alkalmazással az importáláshoz.</string>
     <string name="dash_pack_create">Létrehozás…</string>
     <string name="dash_pack_edit">Szerkesztés</string>
     <string name="dash_editor_leave">Vannak nem mentett módosítások. Kilépsz a szerkesztőből?</string>

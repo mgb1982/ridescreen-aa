@@ -33,8 +33,8 @@
     <string name="share_rides">карания</string>
     <string name="share_hours">часа каране</string>
     <string name="share_all_title">Всичко, с което съм карал от %1$s</string>
-    <string name="share_footer">Android Auto на таблото · RideScreen AA</string>
-    <string name="share_text">Карано с RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto на таблото · RideScreen</string>
+    <string name="share_text">Карано с RideScreen 🏍️</string>
     <string name="share_chooser">Споделяне на каране</string>
     <string name="all_rides_button">🗺 Всички</string>
     <string name="all_rides_title">Всичко, с което съм карал</string>

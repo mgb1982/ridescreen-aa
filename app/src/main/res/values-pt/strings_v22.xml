@@ -13,8 +13,8 @@
     <string name="crash_close">Fechar</string>
     <string name="crash_sms_someone">O condutor</string>
     <string name="crash_sms_no_location">localização desconhecida</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s pode ter sofrido um acidente de mota e não responde há %2$d s. Localização: %3$s (%4$s). Mensagem automática.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, atualização: %1$s continua sem responder (primeiro alerta após %2$d s). Localização atual: %3$s (%4$s). Mensagem automática.</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s pode ter sofrido um acidente de mota e não responde há %2$d s. Localização: %3$s (%4$s). Mensagem automática.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, atualização: %1$s continua sem responder (primeiro alerta após %2$d s). Localização atual: %3$s (%4$s). Mensagem automática.</string>
     <string name="crash_sms_test_prefix">[TESTE, ignorar]</string>
     <string name="crash_title">Deteção de acidente (experimental)</string>
     <string name="crash_how">Durante a condução, o telemóvel deteta um impacto forte seguido da imobilidade da mota e do telemóvel. Depois toca um alarme durante 60 s no telemóvel e no relógio. Se ninguém tocar em «Estou bem», envia um SMS a até 3 contactos com um mapa da tua localização, e volta a enviar após 5 minutos. Nunca liga automaticamente para os serviços de emergência.</string>
@@ -67,7 +67,7 @@
     <string name="tv_speed_fast">Rápido ×4 (sem som)</string>
     <string name="tv_make">Criar vídeo</string>
     <string name="tv_making">A criar o vídeo… podes sair deste ecrã; receberás uma notificação quando estiver pronto.</string>
-    <string name="tv_done">Concluído: guardado em Movies/RideScreen AA</string>
+    <string name="tv_done">Concluído: guardado em Movies/RideScreen</string>
     <string name="tv_save_failed">O vídeo foi criado, mas não foi possível guardá-lo na galeria.</string>
     <string name="tv_failed">Não foi possível criar o vídeo (%1$s).</string>
     <string name="tv_open">Ver</string>
@@ -116,10 +116,10 @@
         <item quantity="other">%1$d hoje</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s está ligada, mas o Wi-Fi do teu telemóvel está desligado</string>
-    <string name="bt_trigger_wifi_off_text">Toca para ativar o Wi-Fi: o RideScreen AA liga-se automaticamente.</string>
+    <string name="bt_trigger_wifi_off_text">Toca para ativar o Wi-Fi: o RideScreen liga-se automaticamente.</string>
     <string name="help_update_watch">⌚ Atualizar a aplicação do relógio</string>
     <string name="wear_update_title">Atualizar a aplicação do relógio</string>
-    <string name="wear_update_body">O telemóvel envia a nova aplicação para o relógio por Bluetooth e confirmas a instalação no relógio. O relógio tem de estar ligado e ter o RideScreen AA 2.2 ou posterior (as versões antigas ainda precisam de uma instalação manual).</string>
+    <string name="wear_update_body">O telemóvel envia a nova aplicação para o relógio por Bluetooth e confirmas a instalação no relógio. O relógio tem de estar ligado e ter o RideScreen 2.2 ou posterior (as versões antigas ainda precisam de uma instalação manual).</string>
     <string name="wear_update_latest">Versão mais recente</string>
     <string name="wear_update_pick">Escolher APK…</string>
     <string name="wear_update_downloading">A transferir a aplicação do relógio…</string>

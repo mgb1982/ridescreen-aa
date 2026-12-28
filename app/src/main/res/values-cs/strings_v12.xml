@@ -33,8 +33,8 @@
     <string name="share_rides">jízd</string>
     <string name="share_hours">hodin na motocyklu</string>
     <string name="share_all_title">Vše, co jsem najel od %1$s</string>
-    <string name="share_footer">Android Auto na desce · RideScreen AA</string>
-    <string name="share_text">Najeto s RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto na desce · RideScreen</string>
+    <string name="share_text">Najeto s RideScreen 🏍️</string>
     <string name="share_chooser">Sdílet jízdu</string>
     <string name="all_rides_button">🗺 Vše</string>
     <string name="all_rides_title">Vše, co jsem najel</string>

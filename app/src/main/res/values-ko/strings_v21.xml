@@ -9,7 +9,7 @@
     <string name="conn_detail_bike_wifi_not_found">오토바이 Wi‑Fi를 찾을 수 없습니다: 오토바이를 켜고 계기판을 화면 미러링 화면(125X에서는 3번 화면)으로 설정한 뒤 연결을 누르세요</string>
     <string name="wifi_picker_hint">Android가 %1$s에 연결할지 묻으면 연결을 누르세요. 오토바이의 Wi‑Fi입니다</string>
     <string name="wifi_off_title">Wi‑Fi 켜기</string>
-    <string name="wifi_off_message">RideScreen AA는 Wi‑Fi로 오토바이에 연결하는데, 휴대폰 Wi‑Fi가 꺼져 있습니다. 켜 주세요(네트워크에 참여할 필요는 없습니다). 그러면 연결이 자동으로 이어집니다.</string>
+    <string name="wifi_off_message">RideScreen은 Wi‑Fi로 오토바이에 연결하는데, 휴대폰 Wi‑Fi가 꺼져 있습니다. 켜 주세요(네트워크에 참여할 필요는 없습니다). 그러면 연결이 자동으로 이어집니다.</string>
     <string name="wifi_off_turn_on">Wi‑Fi 켜기</string>
     <string name="fuel_title">근처 주유소</string>
     <string name="fuel_pill">⛽ 근처 주유소 (휘발유 95 가격)</string>
@@ -17,7 +17,7 @@
     <string name="fuel_sort_distance">가까운 순</string>
     <string name="fuel_locating">현재 위치를 찾는 중…</string>
     <string name="fuel_loading">가격을 가져오는 중…</string>
-    <string name="fuel_no_location">아직 위치가 없습니다: RideScreen AA에 위치 권한을 허용하고 GPS를 켜세요.</string>
+    <string name="fuel_no_location">아직 위치가 없습니다: RideScreen에 위치 권한을 허용하고 GPS를 켜세요.</string>
     <string name="fuel_offline">가격을 가져올 수 없습니다. 연결을 확인한 뒤 다시 시도하세요.</string>
     <string name="fuel_only_spain">현재 연료 가격은 스페인에서만 제공됩니다.</string>
     <string name="fuel_none">%1$d km 이내에 휘발유 95를 판매하는 주유소가 없습니다.</string>
@@ -42,7 +42,7 @@
     <string name="whats_new_body">🪟 Android Auto 창이 있는 디자인: .rsdash 디자인은 Android Auto가 표시될 사각형 영역을 비워 두고, 그 주변에 내 데이터를 배치할 수 있습니다. 편집기에서는 «Android Auto» 레이어입니다.\n\n🎵 대시보드 절전 중에도 음악 끊김 줄이기: Android Auto가 음소거 상태일 때 더 이상 다시 시작되지 않습니다. (테스트 중)\n\n🧠 메모리: 시스템이 요청하면 앱이 이미지 캐시를 비웁니다. (테스트 중)\n\n🩹 화면이 이미 꺼진 상태에서 업데이트 또는 핫스팟 알림이 뜰 때 발생하던 종료 문제를 수정했습니다.\n\n⏳ 대기 화면: «Android Auto 기다리는 중… N s», 30초에 안내 문구가 표시됩니다.</string>
     <string name="whats_new_title_25">v2.5의 새로운 기능</string>
     <string name="whats_new_ok">확인</string>
-    <string name="whats_new_body_25">📊 내 마음대로 꾸미는 계기판: 새 디자인 9종, 강조 색상, 내 배경 사진, Android Auto + 데이터 분할 화면.\n\n⏱️ 계기판에 카운트다운이 나오는 0–60, 0–100 km/h 측정.\n\n🏍️ 휴대폰을 주머니에 넣어도 주행이 기록됩니다. 대시보드와 영상에 기울기, G 포스, 심박수 표시, 새로운 HUD 영상 스타일도 추가.\n\n⌚ 시계에서 바이크를 잠그고, 휴대폰에서 시계 앱을 업데이트하세요.\n\n🔌 OBD: 바이크 주행거리와 100 %까지 다시 맞춘 스로틀.\n\n🏠 새 메뉴: 홈, 주행, 바이크, 설정 (도움말은 이제 설정에 있습니다).\n\n☕ RideScreen AA는 무료이고 광고가 없으며, 여러분의 도움으로 한 사람이 만듭니다. 함께 달리고 있다면 아래에서 응원해 주세요.</string>
+    <string name="whats_new_body_25">📊 내 마음대로 꾸미는 계기판: 새 디자인 9종, 강조 색상, 내 배경 사진, Android Auto + 데이터 분할 화면.\n\n⏱️ 계기판에 카운트다운이 나오는 0–60, 0–100 km/h 측정.\n\n🏍️ 휴대폰을 주머니에 넣어도 주행이 기록됩니다. 대시보드와 영상에 기울기, G 포스, 심박수 표시, 새로운 HUD 영상 스타일도 추가.\n\n⌚ 시계에서 바이크를 잠그고, 휴대폰에서 시계 앱을 업데이트하세요.\n\n🔌 OBD: 바이크 주행거리와 100 %까지 다시 맞춘 스로틀.\n\n🏠 새 메뉴: 홈, 주행, 바이크, 설정 (도움말은 이제 설정에 있습니다).\n\n☕ RideScreen은 무료이고 광고가 없으며, 여러분의 도움으로 한 사람이 만듭니다. 함께 달리고 있다면 아래에서 응원해 주세요.</string>
     <string name="park_photo_need_camera">주차 사진을 찍으려면 카메라를 허용하세요</string>
     <string name="fit_open">🎯 계기판에 화면 맞추기 (실시간)</string>
     <string name="fit_open_hint">휴대폰의 화살표로 조절하면 결과가 오토바이에 실시간으로 보입니다. 계기판에서 보려면 먼저 연결하세요.</string>
@@ -80,7 +80,7 @@
     <string name="bt_trigger_title">%1$s 켜짐</string>
     <string name="bt_trigger_text">눌러서 계기판에 연결</string>
     <string name="mic_perm_title">음성 명령용 마이크</string>
-    <string name="mic_perm_message">연결된 상태에서 \"Ok Google\", 인터컴 음성 버튼 또는 워치를 사용하려면 RideScreen AA에 마이크 권한이 필요합니다.\n\n\"앱 사용 중에만 허용\"을 선택하세요. \"이번만 허용\" 또는 \"매번 확인\"을 고르면 주행 중에 음성이 멈출 수 있습니다.</string>
+    <string name="mic_perm_message">연결된 상태에서 \"Ok Google\", 인터컴 음성 버튼 또는 워치를 사용하려면 RideScreen에 마이크 권한이 필요합니다.\n\n\"앱 사용 중에만 허용\"을 선택하세요. \"이번만 허용\" 또는 \"매번 확인\"을 고르면 주행 중에 음성이 멈출 수 있습니다.</string>
     <string name="mic_perm_allow">허용</string>
     <string name="mic_perm_settings">설정 열기</string>
     <string name="mic_perm_not_now">나중에</string>

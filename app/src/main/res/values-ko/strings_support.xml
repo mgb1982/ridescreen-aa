@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="support_button">❤ 프로젝트 후원하기</string>
-    <string name="support_title">RideScreen AA 후원</string>
-    <string name="support_body">RideScreen AA는 무료이며 광고가 없습니다. 주행이 더 즐거워졌다면 운영 비용(Google Play 개발자 계정 등)에 도움이 되도록 커피 한 잔 사 주세요. 감사합니다!</string>
+    <string name="support_title">RideScreen 후원</string>
+    <string name="support_body">RideScreen은 무료이며 광고가 없습니다. 주행이 더 즐거워졌다면 운영 비용(Google Play 개발자 계정 등)에 도움이 되도록 커피 한 잔 사 주세요. 감사합니다!</string>
     <string name="support_kofi">커피 한 잔 사 주기 (Ko-fi)</string>
     <string name="support_original">OpenCfMoto 제작자 후원하기</string>
     <string name="support_later">나중에</string>
-    <string name="settings_support">RideScreen AA 응원하기</string>
+    <string name="settings_support">RideScreen 응원하기</string>
     <string name="settings_support_sub">무료, 광고 없음, 오픈 소스. 커피 한 잔이 계속 성장하는 데 힘이 됩니다.</string>
 </resources>

@@ -29,6 +29,6 @@
     <string name="backup_full_save">Save full backup</string>
     <string name="backup_full_restore">Restore backup</string>
     <string name="backup_restore_title">Restore full backup?</string>
-    <string name="backup_restore_message">Backup from %1$s (RideScreen AA %2$s).\n\nIt replaces this phone\'s settings, trips, places and bikes with the backup\'s. The app restarts afterwards.</string>
+    <string name="backup_restore_message">Backup from %1$s (RideScreen %2$s).\n\nIt replaces this phone\'s settings, trips, places and bikes with the backup\'s. The app restarts afterwards.</string>
     <string name="backup_restore_confirm">Restore</string>
 </resources>

@@ -291,7 +291,7 @@ class EasyConnProber(
             val holders = try { RivalClient.installedLabels(context) } catch (_: Exception) { emptyList() }
             val who = holders.joinToString(", ").ifEmpty { context.getString(R.string.conn_detail_rival_fallback) }
             log("!! link ports are held by another app (installed official apps: ${holders.joinToString(", ").ifEmpty { "none found" }}). " +
-                "Close it (force-stop) and reconnect — RideScreen AA needs ports ${LISTEN_PORTS.toList()}.")
+                "Close it (force-stop) and reconnect — RideScreen needs ports ${LISTEN_PORTS.toList()}.")
             RivalClient.portsHeld = true
             ConnectionState.fail(Cause.PORTS_HELD, context.getString(R.string.conn_detail_close_rival, who), "close $who, then reconnect")
             stop()

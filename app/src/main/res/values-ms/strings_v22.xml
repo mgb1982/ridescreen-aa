@@ -16,8 +16,8 @@
     <string name="crash_close">Tutup</string>
     <string name="crash_sms_someone">Penunggang</string>
     <string name="crash_sms_no_location">lokasi tidak diketahui</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s mungkin terlibat dalam kemalangan motosikal dan tidak menjawab selama %2$d s. Lokasi: %3$s (%4$s). Mesej automatik.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, kemas kini: %1$s masih belum menjawab (amaran pertama selepas %2$d s). Lokasi sekarang: %3$s (%4$s). Mesej automatik.</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s mungkin terlibat dalam kemalangan motosikal dan tidak menjawab selama %2$d s. Lokasi: %3$s (%4$s). Mesej automatik.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, kemas kini: %1$s masih belum menjawab (amaran pertama selepas %2$d s). Lokasi sekarang: %3$s (%4$s). Mesej automatik.</string>
     <string name="crash_sms_test_prefix">[UJIAN, abaikan]</string>
     <string name="crash_title">Pengesanan kemalangan (eksperimental)</string>
     <string name="crash_how">Semasa anda menunggang, telefon memantau hentakan kuat diikuti motor dan telefon tidak bergerak. Kemudian ia membunyikan penggera selama 60 s pada telefon dan jam. Jika tiada sesiapa mengetik “Saya OK”, ia menghantar SMS kepada sehingga 3 kenalan dengan pautan peta ke tempat anda berada, dan sekali lagi 5 minit kemudian. Ia tidak pernah menelefon perkhidmatan kecemasan dengan sendiri.</string>
@@ -76,7 +76,7 @@
     <string name="tv_speed_fast">Pantas ×4 (tanpa bunyi)</string>
     <string name="tv_make">Buat video</string>
     <string name="tv_making">Membuat video… anda boleh keluar dari skrin ini, pemberitahuan akan memaklumkan apabila siap.</string>
-    <string name="tv_done">Siap: disimpan dalam Movies/RideScreen AA</string>
+    <string name="tv_done">Siap: disimpan dalam Movies/RideScreen</string>
     <string name="tv_save_failed">Video telah dibuat tetapi tidak dapat disimpan ke galeri.</string>
     <string name="tv_failed">Tidak dapat membuat video (%1$s).</string>
     <string name="tv_open">Tonton</string>
@@ -124,10 +124,10 @@
         <item quantity="other">%1$d hari ini</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s dihidupkan, tetapi Wi‑Fi telefon anda dimatikan</string>
-    <string name="bt_trigger_wifi_off_text">Ketik untuk menghidupkan Wi‑Fi: RideScreen AA akan bersambung dengan sendiri.</string>
+    <string name="bt_trigger_wifi_off_text">Ketik untuk menghidupkan Wi‑Fi: RideScreen akan bersambung dengan sendiri.</string>
     <string name="help_update_watch">⌚ Kemas kini apl jam</string>
     <string name="wear_update_title">Kemas kini apl jam</string>
-    <string name="wear_update_body">Telefon menghantar apl jam baharu melalui Bluetooth, dan anda mengesahkan pemasangan pada jam. Jam mesti bersambung dan mempunyai RideScreen AA 2.2 atau lebih baharu (versi lama masih perlu dipasang secara manual sekali).</string>
+    <string name="wear_update_body">Telefon menghantar apl jam baharu melalui Bluetooth, dan anda mengesahkan pemasangan pada jam. Jam mesti bersambung dan mempunyai RideScreen 2.2 atau lebih baharu (versi lama masih perlu dipasang secara manual sekali).</string>
     <string name="wear_update_latest">Versi terkini</string>
     <string name="wear_update_pick">Pilih APK…</string>
     <string name="wear_update_downloading">Memuat turun apl jam…</string>

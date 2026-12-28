@@ -33,8 +33,8 @@
     <string name="share_rides">주행</string>
     <string name="share_hours">주행 시간</string>
     <string name="share_all_title">%1$s 이후 주행한 전체 기록</string>
-    <string name="share_footer">계기판의 Android Auto · RideScreen AA</string>
-    <string name="share_text">RideScreen AA로 주행했습니다 🏍️</string>
+    <string name="share_footer">계기판의 Android Auto · RideScreen</string>
+    <string name="share_text">RideScreen으로 주행했습니다 🏍️</string>
     <string name="share_chooser">주행 공유</string>
     <string name="all_rides_button">🗺 전체</string>
     <string name="all_rides_title">전체 주행 기록</string>

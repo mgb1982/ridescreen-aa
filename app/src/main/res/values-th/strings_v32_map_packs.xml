@@ -16,7 +16,7 @@
     <string name="dash_pack_later">ภายหลัง</string>
     <string name="dash_pack_title">ดีไซน์ RideScreen</string>
     <string name="dash_pack_open_label">ดีไซน์ RideScreen</string>
-    <string name="dash_pack_share_text">ดีไซน์แดชบอร์ด “%1$s” สำหรับ RideScreen AA เปิดไฟล์ด้วยแอปเพื่อนำเข้า</string>
+    <string name="dash_pack_share_text">ดีไซน์แดชบอร์ด “%1$s” สำหรับ RideScreen เปิดไฟล์ด้วยแอปเพื่อนำเข้า</string>
     <string name="dash_pack_create">สร้าง…</string>
     <string name="dash_pack_edit">แก้ไข</string>
     <string name="dash_editor_leave">มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก ออกจากตัวแก้ไขไหม</string>

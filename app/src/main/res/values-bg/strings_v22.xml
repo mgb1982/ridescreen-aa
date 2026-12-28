@@ -16,8 +16,8 @@
     <string name="crash_close">Затвори</string>
     <string name="crash_sms_someone">Водачът</string>
     <string name="crash_sms_no_location">местоположението е неизвестно</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s може да е паднал с мотора и не е отговорил от %2$d сек. Местоположение: %3$s (%4$s). Автоматично съобщение.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, актуализация: %1$s все още не е отговорил (първият сигнал след %2$d сек.). Местоположение сега: %3$s (%4$s). Автоматично съобщение.</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s може да е паднал с мотора и не е отговорил от %2$d сек. Местоположение: %3$s (%4$s). Автоматично съобщение.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, актуализация: %1$s все още не е отговорил (първият сигнал след %2$d сек.). Местоположение сега: %3$s (%4$s). Автоматично съобщение.</string>
     <string name="crash_sms_test_prefix">[ТЕСТ, игнорирайте]</string>
     <string name="crash_title">Откриване на катастрофа (експериментално)</string>
     <string name="crash_how">Докато карате, телефонът следи за силен удар, последван от това моторът и телефонът да стоят неподвижни. Тогава алармата звучи 60 сек. на телефона и часовника. Ако никой не докосне „ДОБРЕ СЪМ“, се изпращат SMS до най-много 3 контакта с линк към картата на мястото, където сте, и пак след 5 минути. Никога сам не се обажда на спешните служби.</string>
@@ -76,7 +76,7 @@
     <string name="tv_speed_fast">Бързо ×4 (без звук)</string>
     <string name="tv_make">Направи видеото</string>
     <string name="tv_making">Създаване на видеото… можете да напуснете този екран, известие ще ви каже, когато е готово.</string>
-    <string name="tv_done">Готово: запазено в Movies/RideScreen AA</string>
+    <string name="tv_done">Готово: запазено в Movies/RideScreen</string>
     <string name="tv_save_failed">Видеото е направено, но не можа да се запази в галерията.</string>
     <string name="tv_failed">Видеото не можа да се направи (%1$s).</string>
     <string name="tv_open">Гледане</string>
@@ -125,10 +125,10 @@
         <item quantity="other">%1$d днес</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s е включен, но Wi‑Fi на телефона е изключен</string>
-    <string name="bt_trigger_wifi_off_text">Докоснете, за да включите Wi‑Fi: RideScreen AA ще се свърже сам.</string>
+    <string name="bt_trigger_wifi_off_text">Докоснете, за да включите Wi‑Fi: RideScreen ще се свърже сам.</string>
     <string name="help_update_watch">⌚ Обновяване на приложението за часовника</string>
     <string name="wear_update_title">Обновяване на приложението за часовника</string>
-    <string name="wear_update_body">Телефонът изпраща новото приложение за часовника през Bluetooth, а вие потвърждавате инсталирането на часовника. Часовникът трябва да е свързан и да има RideScreen AA 2.2 или по-нова версия (по-старите версии все още трябва да се инсталират ръчно веднъж).</string>
+    <string name="wear_update_body">Телефонът изпраща новото приложение за часовника през Bluetooth, а вие потвърждавате инсталирането на часовника. Часовникът трябва да е свързан и да има RideScreen 2.2 или по-нова версия (по-старите версии все още трябва да се инсталират ръчно веднъж).</string>
     <string name="wear_update_latest">Последна версия</string>
     <string name="wear_update_pick">Избор на APK…</string>
     <string name="wear_update_downloading">Изтегляне на приложението за часовника…</string>

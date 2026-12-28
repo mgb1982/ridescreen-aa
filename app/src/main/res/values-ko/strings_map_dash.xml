@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">순환 경로</string>
     <string name="map_dash_type_phone_hint">휴대폰 키보드로 입력하세요…</string>
     <string name="map_dash_type_phone_status">⌨ 휴대폰에서 입력 — 결과가 여기에 표시됩니다</string>
-    <string name="map_dash_open_app_on_phone">휴대폰에서 RideScreen AA를 열고 입력하세요</string>
+    <string name="map_dash_open_app_on_phone">휴대폰에서 RideScreen을 열고 입력하세요</string>
     <string name="map_dash_search_hint">장소 또는 주소 검색</string>
     <string name="map_dash_gps_navigate_to">GPS… · %1$s(으)로 안내</string>
     <string name="map_dash_straight_line">직선 (도로 경로 없음)</string>

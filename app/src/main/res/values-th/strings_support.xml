@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="support_button">❤ สนับสนุนโครงการ</string>
-    <string name="support_title">สนับสนุน RideScreen AA</string>
-    <string name="support_body">RideScreen AA ใช้งานฟรีและไม่มีโฆษณา หากแอปช่วยให้การขับขี่ของคุณดีขึ้น คุณสามารถเลี้ยงกาแฟฉันเพื่อช่วยค่าใช้จ่าย เช่น บัญชีนักพัฒนา Google Play ขอบคุณ!</string>
+    <string name="support_title">สนับสนุน RideScreen</string>
+    <string name="support_body">RideScreen ใช้งานฟรีและไม่มีโฆษณา หากแอปช่วยให้การขับขี่ของคุณดีขึ้น คุณสามารถเลี้ยงกาแฟฉันเพื่อช่วยค่าใช้จ่าย เช่น บัญชีนักพัฒนา Google Play ขอบคุณ!</string>
     <string name="support_kofi">เลี้ยงกาแฟฉัน (Ko-fi)</string>
     <string name="support_original">สนับสนุนผู้สร้าง OpenCfMoto</string>
     <string name="support_later">ยังไม่ใช่ตอนนี้</string>
-    <string name="settings_support">สนับสนุน RideScreen AA</string>
+    <string name="settings_support">สนับสนุน RideScreen</string>
     <string name="settings_support_sub">ฟรี ไม่มีโฆษณา และเป็นโอเพนซอร์ส กาแฟหนึ่งแก้วช่วยให้แอปเติบโตต่อไป</string>
 </resources>

@@ -16,8 +16,8 @@
     <string name="crash_close">Sluiten</string>
     <string name="crash_sms_someone">De rijder</string>
     <string name="crash_sms_no_location">locatie onbekend</string>
-    <string name="crash_sms_body">🆘 RideScreen AA: %1$s is mogelijk gevallen met de motor en heeft al %2$d s niet geantwoord. Locatie: %3$s (%4$s). Automatisch bericht.</string>
-    <string name="crash_sms_followup">🆘 RideScreen AA, update: %1$s heeft nog steeds niet geantwoord (eerste waarschuwing na %2$d s). Locatie nu: %3$s (%4$s). Automatisch bericht.</string>
+    <string name="crash_sms_body">🆘 RideScreen: %1$s is mogelijk gevallen met de motor en heeft al %2$d s niet geantwoord. Locatie: %3$s (%4$s). Automatisch bericht.</string>
+    <string name="crash_sms_followup">🆘 RideScreen, update: %1$s heeft nog steeds niet geantwoord (eerste waarschuwing na %2$d s). Locatie nu: %3$s (%4$s). Automatisch bericht.</string>
     <string name="crash_sms_test_prefix">[TEST, negeren]</string>
     <string name="crash_title">Botsingdetectie (experimenteel)</string>
     <string name="crash_how">Tijdens het rijden let de telefoon op een harde klap, gevolgd door de motor en de telefoon die stil blijven staan. Daarna klinkt er 60 s lang een alarm op de telefoon en het horloge. Als niemand op \"Ik ben OK\" tikt, stuurt hij tot 3 contactpersonen een sms met een kaartlink naar uw locatie, en nog een keer 5 minuten later. Hij belt nooit zelf de hulpdiensten.</string>
@@ -76,7 +76,7 @@
     <string name="tv_speed_fast">Snel ×4 (geen geluid)</string>
     <string name="tv_make">Video maken</string>
     <string name="tv_making">Video wordt gemaakt… u kunt dit scherm verlaten, een melding laat u weten wanneer hij klaar is.</string>
-    <string name="tv_done">Klaar: opgeslagen in Movies/RideScreen AA</string>
+    <string name="tv_done">Klaar: opgeslagen in Movies/RideScreen</string>
     <string name="tv_save_failed">De video is gemaakt maar kon niet in de galerij worden opgeslagen.</string>
     <string name="tv_failed">De video kon niet worden gemaakt (%1$s).</string>
     <string name="tv_open">Bekijken</string>
@@ -125,10 +125,10 @@
         <item quantity="other">%1$d vandaag</item>
     </plurals>
     <string name="bt_trigger_wifi_off_title">%1$s is aan, maar de Wi‑Fi van uw telefoon staat uit</string>
-    <string name="bt_trigger_wifi_off_text">Tik om Wi‑Fi aan te zetten: RideScreen AA verbindt dan vanzelf.</string>
+    <string name="bt_trigger_wifi_off_text">Tik om Wi‑Fi aan te zetten: RideScreen verbindt dan vanzelf.</string>
     <string name="help_update_watch">⌚ De horlogeapp bijwerken</string>
     <string name="wear_update_title">De horlogeapp bijwerken</string>
-    <string name="wear_update_body">De telefoon stuurt de nieuwe horlogeapp via Bluetooth en u bevestigt de installatie op het horloge. Het horloge moet verbonden zijn en RideScreen AA 2.2 of nieuwer hebben (oudere versies moeten eenmalig met de hand worden geïnstalleerd).</string>
+    <string name="wear_update_body">De telefoon stuurt de nieuwe horlogeapp via Bluetooth en u bevestigt de installatie op het horloge. Het horloge moet verbonden zijn en RideScreen 2.2 of nieuwer hebben (oudere versies moeten eenmalig met de hand worden geïnstalleerd).</string>
     <string name="wear_update_latest">Nieuwste versie</string>
     <string name="wear_update_pick">APK kiezen…</string>
     <string name="wear_update_downloading">De horlogeapp downloaden…</string>

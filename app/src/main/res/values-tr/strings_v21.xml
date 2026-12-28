@@ -9,7 +9,7 @@
     <string name="conn_detail_bike_wifi_not_found">Motorun Wi‑Fi\'si bulunamadı: motoru aç ve ekranı yansıtma arayüzüne al (125X\'te 3. ekran), sonra Bağlan</string>
     <string name="wifi_picker_hint">Android %1$s\'e bağlanmak isterse Bağlan\'a dokun: bu motorun Wi‑Fi\'si</string>
     <string name="wifi_off_title">Wi‑Fi\'yi aç</string>
-    <string name="wifi_off_message">RideScreen AA motora Wi‑Fi üzerinden bağlanır ve telefonunun Wi‑Fi\'si kapalı. Aç (herhangi bir ağa katılman gerekmez), Bağlan kendiliğinden devam eder.</string>
+    <string name="wifi_off_message">RideScreen motora Wi‑Fi üzerinden bağlanır ve telefonunun Wi‑Fi\'si kapalı. Aç (herhangi bir ağa katılman gerekmez), Bağlan kendiliğinden devam eder.</string>
     <string name="wifi_off_turn_on">Wi‑Fi\'yi aç</string>
     <string name="fuel_title">Yakında akaryakıt</string>
     <string name="fuel_pill">⛽ Yakında akaryakıt (95 fiyatı)</string>
@@ -17,7 +17,7 @@
     <string name="fuel_sort_distance">En yakın</string>
     <string name="fuel_locating">Konumun bulunuyor…</string>
     <string name="fuel_loading">Fiyatlar alınıyor…</string>
-    <string name="fuel_no_location">Henüz konum yok: RideScreen AA için konuma izin ver ve GPS\'i aç.</string>
+    <string name="fuel_no_location">Henüz konum yok: RideScreen için konuma izin ver ve GPS\'i aç.</string>
     <string name="fuel_offline">Fiyatlar alınamadı. Bağlantını kontrol edip tekrar dene.</string>
     <string name="fuel_only_spain">Akaryakıt fiyatları şimdilik yalnızca İspanya\'da mevcut.</string>
     <string name="fuel_none">%1$d km içinde 95 satan istasyon yok.</string>
@@ -42,7 +42,7 @@
     <string name="whats_new_body">🪟 Android Auto pencereli tasarımlar: bir .rsdash tasarımı, Android Auto\'nun görüneceği bir dikdörtgen ayırabilir; etrafında verileriniz yer alır. Düzenleyicide bu «Android Auto» katmanıdır.\n\n🎵 Dashboard tasarrufuyla müzik kesintileri: Android Auto yalnızca sessize alındığında artık yeniden başlatılmıyor. (test aşamasında)\n\n🧠 Bellek: sistem istediğinde uygulama görsel önbelleklerini serbest bırakır. (test aşamasında)\n\n🩹 Ekran zaten kapalıyken güncelleme veya erişim noktası uyarısı çıktığında oluşan bir çökme düzeltildi.\n\n⏳ Bekleme ekranı: «Android Auto bekleniyor… N s», 30 s\'de bir ipucuyla.</string>
     <string name="whats_new_title_25">v2.5\'teki yenilikler</string>
     <string name="whats_new_ok">Anlaşıldı</string>
-    <string name="whats_new_body_25">📊 Göstergen, istediğin gibi: 9 yeni tasarım, vurgu rengi, kendi arka plan fotoğrafın ve Android Auto + veri bölünmüş ekranı.\n\n⏱️ Göstergede geri sayımlı 0–60 ve 0–100 km/s ölçümü.\n\n🏍️ Telefon cebindeyken bile sürüş kaydedilir. Yatış açısı, G kuvvetleri ve nabız dashboard\'larda ve videolarda; ayrıca yeni HUD video stili.\n\n⌚ Motosikleti saatten kilitle ve saat uygulamasını telefondan güncelle.\n\n🔌 OBD: motosikletin kilometresi ve %100\'e ulaşacak şekilde yeniden ölçeklenen gaz.\n\n🏠 Yeni menüler: Ana sayfa, Sürüşler, Motosiklet ve Ayarlar (Yardım artık Ayarlar\'da).\n\n☕ RideScreen AA ücretsiz, reklamsız ve sizin yardımınızla tek bir kişi tarafından yapılıyor. Sana eşlik ediyorsa aşağıdan destek olabilirsin.</string>
+    <string name="whats_new_body_25">📊 Göstergen, istediğin gibi: 9 yeni tasarım, vurgu rengi, kendi arka plan fotoğrafın ve Android Auto + veri bölünmüş ekranı.\n\n⏱️ Göstergede geri sayımlı 0–60 ve 0–100 km/s ölçümü.\n\n🏍️ Telefon cebindeyken bile sürüş kaydedilir. Yatış açısı, G kuvvetleri ve nabız dashboard\'larda ve videolarda; ayrıca yeni HUD video stili.\n\n⌚ Motosikleti saatten kilitle ve saat uygulamasını telefondan güncelle.\n\n🔌 OBD: motosikletin kilometresi ve %100\'e ulaşacak şekilde yeniden ölçeklenen gaz.\n\n🏠 Yeni menüler: Ana sayfa, Sürüşler, Motosiklet ve Ayarlar (Yardım artık Ayarlar\'da).\n\n☕ RideScreen ücretsiz, reklamsız ve sizin yardımınızla tek bir kişi tarafından yapılıyor. Sana eşlik ediyorsa aşağıdan destek olabilirsin.</string>
     <string name="park_photo_need_camera">Park fotoğrafını çekmek için kameraya izin ver</string>
     <string name="fit_open">🎯 Ekranı göstergeye uyarla (canlı)</string>
     <string name="fit_open_hint">Oklar telefonda, sonuç motorda canlı görünür. Ekranda görmek için önce bağlan.</string>
@@ -80,7 +80,7 @@
     <string name="bt_trigger_title">%1$s açık</string>
     <string name="bt_trigger_text">Ekrana bağlanmak için dokun</string>
     <string name="mic_perm_title">Sesli komutlar için mikrofon</string>
-    <string name="mic_perm_message">Bağlıyken \"Ok Google\", interkom ses düğmesi veya saat için RideScreen AA\'nın mikrofona ihtiyacı var.\n\n\"Yalnızca uygulamayı kullanırken\"i seç. \"Yalnızca bu sefer\" veya \"Her seferinde sor\" seçilirse ses sürüş sırasında durabilir.</string>
+    <string name="mic_perm_message">Bağlıyken \"Ok Google\", interkom ses düğmesi veya saat için RideScreen\'in mikrofona ihtiyacı var.\n\n\"Yalnızca uygulamayı kullanırken\"i seç. \"Yalnızca bu sefer\" veya \"Her seferinde sor\" seçilirse ses sürüş sırasında durabilir.</string>
     <string name="mic_perm_allow">İzin ver</string>
     <string name="mic_perm_settings">Ayarları aç</string>
     <string name="mic_perm_not_now">Şimdi değil</string>

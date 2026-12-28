@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Обиколка</string>
     <string name="map_dash_type_phone_hint">Пишете с клавиатурата на ТЕЛЕФОНА…</string>
     <string name="map_dash_type_phone_status">⌨ Пишете на ТЕЛЕФОНА — резултатите се показват тук</string>
-    <string name="map_dash_open_app_on_phone">Отворете RideScreen AA на телефона и пишете</string>
+    <string name="map_dash_open_app_on_phone">Отворете RideScreen на телефона и пишете</string>
     <string name="map_dash_search_hint">Търсене на места или адрес</string>
     <string name="map_dash_gps_navigate_to">GPS… · навигация до %1$s</string>
     <string name="map_dash_straight_line">Права линия (няма пътен маршрут)</string>

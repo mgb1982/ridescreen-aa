@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="about_copyright">© 2026 Alexandru</string>
     <string name="about_copyright_body">ดูแลโดย Alexandru (zanderp) ซอฟต์แวร์เสรีภายใต้ GNU AGPL v3 หรือใหม่กว่า ดูข้อความลิขสิทธิ์และการระบุที่มาอย่างครบถ้วนได้ใน LICENSE และ NOTICE ใน repository</string>
     <string name="about_license_body">คุณสามารถใช้ ศึกษา แชร์ และแก้ไขแอปนี้ภายใต้ AGPL หากแจกจ่ายเวอร์ชันที่แก้ไข (รวมถึงในรูปแบบบริการเครือข่าย) คุณต้องเผยแพร่ซอร์สโค้ดที่เกี่ยวข้องทั้งหมดภายใต้สัญญาอนุญาตเดียวกัน</string>
     <string name="about_credits">พัฒนาต่อยอดจากชุมชน open-cfmoto:\n\n• dcoletto / coletz งาน QR และ EasyConn ดั้งเดิม\n• BojanJ การผสานตัวรับ Android Auto\n• richardbizik การรองรับ 1000 MT‑X\n• ionutradu252 / open-cflink การควบคุมบนแฮนด์ ระยะขอบ การเชื่อมต่อใหม่ และการปรับแต่ง\n• eugen0309 เส้นทาง Wi‑Fi Direct / CL‑C450\n• Martin Escudero (martinescudero) เส้นทางเซิร์ฟเวอร์หน่วยหลัก Android Auto 17.4+\n• Glifaus การคงการเชื่อมต่อ Wi‑Fi Direct\n• sashop2001 AA DPI, Bluetooth trigger และภาษาบัลแกเรีย\n• Authoritt บันทึกข้อมูลเทเลเมทรีของรถ\n• headunit-revived ชุดระบบฉายภาพ Android Auto (AGPL)\n\nและทุกคนที่ทดสอบรถ แชร์บันทึก และแจ้งปัญหา</string>
-    <string name="about_disclaimer">RideScreen AA เป็นโครงการชุมชนอิสระ ไม่ได้มีความเกี่ยวข้อง ได้รับการรับรอง หรือได้รับการสนับสนุนจาก CFMOTO, Carbit, Google, Android Auto หรือแบรนด์อื่นที่ใช้สิทธิ์ในหน้าปัดแบบ EasyConnect (รวมถึง Voge, Zontes, Moto Morini, Benelli, Rieju, QJ Motor, Morbidelli, Longjia และ Kove) CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto และเครื่องหมายที่เกี่ยวข้องเป็นเครื่องหมายการค้าของเจ้าของแต่ละราย ใช้งานโดยยอมรับความเสี่ยงเอง ตั้งค่าเส้นทางก่อนเริ่มขับขี่</string>
+    <string name="about_disclaimer">RideScreen เป็นโครงการชุมชนอิสระ ไม่ได้มีความเกี่ยวข้อง ได้รับการรับรอง หรือได้รับการสนับสนุนจาก CFMOTO, Carbit, Google, Android Auto หรือแบรนด์อื่นที่ใช้สิทธิ์ในหน้าปัดแบบ EasyConnect (รวมถึง Voge, Zontes, Moto Morini, Benelli, Rieju, QJ Motor, Morbidelli, Longjia และ Kove) CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto และเครื่องหมายที่เกี่ยวข้องเป็นเครื่องหมายการค้าของเจ้าของแต่ละราย ใช้งานโดยยอมรับความเสี่ยงเอง ตั้งค่าเส้นทางก่อนเริ่มขับขี่</string>
     <string name="supported_bikes_intro">ใช้งานได้กับหน้าปัด CFMoto MotoPlay / EasyConnect และหน้าปัดอื่นที่ใช้ Carbit framework ซึ่งแสดง QR สำหรับจับคู่ ไม่จำเป็นต้องใช้ T‑BOX ทั้งในสหรัฐฯ และประเทศอื่น หากเห็น QR ให้ลองแตะเชื่อมต่อ</string>
     <string name="supported_bikes_confirmed_title">ยืนยันโดยชุมชน OpenCfMoto แล้ว</string>
     <string name="supported_bikes_confirmed">CFMoto: 800MT (MT‑X / Explore / Explore GT / Ibex 800) · 1000 MT‑X · 800NK (US CRCP) · 800NK Advanced · 675NK · 675SR‑R · 700MT Adventure · 450MT · 450SR (+ SR‑S / TC) · 450CL‑C / CL‑C450 · 450NK · สกู๊ตเตอร์ 150SC · CFORCE 850 / 1000 · GOES Terrox 1000 / Gladiator G3 1000\nอื่น ๆ: Voge DS800 Rally / DS900X · Moto Morini X-Cape 649 / 700 / Seiemmezzo · Benelli TRK 702 / 702X · Rieju 307 · Morbidelli T1002VX / T352X · QJ Motor SRK800RR / SRK450RR / SRK250RD / SRT 600 / SRV600</string>
@@ -15,7 +15,7 @@
     <string name="supported_bikes_full">Naked: 125NK · 450NK · 675NK · 800NK · 800NK Advanced · 800NK Sport · 800NK (US CRCP)\nSport: 300SR · 450SR · 450SR‑S · 450SR TC · 500SR VOOM · 675SR · 675SR‑R\nTouring / Adv: 450MT · 700MT · 700MT Adventure · 800MT‑X · 800MT Explore · 800MT Explore GT · 1000 MT‑X\nCruiser: 450CL‑C · CL‑C450\nScooter: 150SC\nATV / SSV (TFT): CFORCE 800 · CFORCE 850 Touring · CFORCE 1000 · CFORCE 1000 Touring · GOES Terrox 1000 / Gladiator G3 1000\nอื่น ๆ: U10 Pro (เมื่อหน้าปัดมี QR ให้ใช้)</string>
     <string name="supported_bikes_unlikely_title">โดยปกติไม่มี QR สำหรับฉายภาพ</string>
     <string name="supported_bikes_unlikely">800MT Sport · 800MT Touring · 450SR World Champion Edition · 700CL‑X (Adventure / Heritage / Sport) · PAPIO ยกเว้นอุปกรณ์ของคุณจะแสดง QR</string>
-    <string name="supported_bikes_footer">รายการ OpenCfMoto ต้นฉบับ: github.com/zanderp/open-cfmoto → docs/SUPPORTED-BIKES.md รายงาน RideScreen AA และรถรุ่นใหม่: github.com/mgb1982/ridescreen-aa/issues</string>
+    <string name="supported_bikes_footer">รายการ OpenCfMoto ต้นฉบับ: github.com/zanderp/open-cfmoto → docs/SUPPORTED-BIKES.md รายงาน RideScreen และรถรุ่นใหม่: github.com/mgb1982/ridescreen-aa/issues</string>
     <string name="about_about">เกี่ยวกับ</string>
     <string name="about_wireless_android_auto_for_carbit_easyconnect_das">Android Auto แบบไร้สายสำหรับหน้าปัด Carbit / EasyConnect (CFMoto MotoPlay และรุ่นที่เกี่ยวข้อง)</string>
     <string name="about_community_support">ชุมชนและการสนับสนุน</string>
@@ -45,7 +45,7 @@
     <string name="setup_aa_dpi_desc">โหมดอัตโนมัติใช้โปรไฟล์รถ ค่า DPI ที่สูงขึ้นจะทำให้องค์ประกอบ Maps / AA ใหญ่ขึ้น (มีประโยชน์หากตัวอักษร TFT เล็กเกินไป)</string>
     <string name="setup_aa_dpi_auto">อัตโนมัติ</string>
     <string name="setup_bt_trigger">เชื่อมต่อเมื่ออุปกรณ์ Bluetooth เชื่อมต่อเข้ามา</string>
-    <string name="setup_bt_trigger_desc">ไม่บังคับ จับคู่อุปกรณ์ที่จะใช้เป็นตัวกระตุ้นก่อน (รีโมตหมวกกันน็อกหรือนาฬิกา) เมื่ออุปกรณ์เชื่อมต่อครั้งถัดไป RideScreen AA จะเริ่มการเชื่อมต่อโดยใช้รถที่บันทึกไว้</string>
+    <string name="setup_bt_trigger_desc">ไม่บังคับ จับคู่อุปกรณ์ที่จะใช้เป็นตัวกระตุ้นก่อน (รีโมตหมวกกันน็อกหรือนาฬิกา) เมื่ออุปกรณ์เชื่อมต่อครั้งถัดไป RideScreen จะเริ่มการเชื่อมต่อโดยใช้รถที่บันทึกไว้</string>
     <string name="setup_bt_trigger_pick">เลือกอุปกรณ์ที่จับคู่แล้ว</string>
     <string name="setup_bt_trigger_none">ปิด</string>
     <string name="setup_bt_trigger_set">ตัวกระตุ้น: %1$s</string>
@@ -197,7 +197,7 @@
     <string name="gpx_downloading_roadside_poi">กำลังดาวน์โหลด POI ริมทาง…</string>
     <string name="gpx_no_roadside_poi_in_corridor">ไม่มี POI ริมทางในแนวเส้นทาง</string>
     <string name="gpx_roadside_poi_count">POI ริมทาง: %1$d (เชื้อเพลิง ที่จอดรถ อาหาร…)</string>
-    <string name="gpx_export_map_subject">ข้อมูลแผนที่ RideScreen AA</string>
+    <string name="gpx_export_map_subject">ข้อมูลแผนที่ RideScreen</string>
     <string name="gpx_export_map_chooser">ส่งออกข้อมูลแผนที่</string>
     <string name="gpx_export_failed">ส่งออกไม่สำเร็จ: %1$s</string>
     <string name="gpx_free_ride_place">ขับขี่อิสระ</string>
@@ -256,7 +256,7 @@
     <string name="main_search_a_place_or_address">ค้นหาสถานที่หรือที่อยู่…</string>
     <string name="main_go">ไป</string>
     <string name="main_rider_tips">คำแนะนำผู้ขับขี่</string>
-    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• เชื่อมต่อ: เริ่ม Android Auto บนหน้าปัด (เปลี่ยนเป็นหยุดเมื่อเชื่อมต่อแล้ว)\n• แผนที่: แผนที่ / GPX ของ RideScreen AA (ไม่ใช่ Google Maps) ฉายหน้าจอ: ส่งภาพหน้าจอโทรศัพท์ไปยังหน้าปัด\n• ขณะเชื่อมต่อ แผนที่ / ฉายหน้าจอจะสลับสิ่งที่แสดงบนหน้าปัด\n• มุมมองหน้าปัดและการควบคุม: HUD บนโทรศัพท์และ D-pad / แฮนด์</string>
+    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• เชื่อมต่อ: เริ่ม Android Auto บนหน้าปัด (เปลี่ยนเป็นหยุดเมื่อเชื่อมต่อแล้ว)\n• แผนที่: แผนที่ / GPX ของ RideScreen (ไม่ใช่ Google Maps) ฉายหน้าจอ: ส่งภาพหน้าจอโทรศัพท์ไปยังหน้าปัด\n• ขณะเชื่อมต่อ แผนที่ / ฉายหน้าจอจะสลับสิ่งที่แสดงบนหน้าปัด\n• มุมมองหน้าปัดและการควบคุม: HUD บนโทรศัพท์และ D-pad / แฮนด์</string>
     <string name="main_about_credits">เกี่ยวกับและเครดิต</string>
     <string name="main_check_for_update">ตรวจสอบการอัปเดต</string>
     <string name="main_report_a_problem">รายงานปัญหา</string>
@@ -264,7 +264,7 @@
     <string name="main_report_hint_problem">เกิดปัญหาอะไรขึ้น?</string>
     <string name="main_report_hint_bike_model">รุ่นรถ (เช่น 800NK Advanced)</string>
     <string name="main_report_hint_year">ปี (ไม่บังคับ)</string>
-    <string name="main_mirror_leave_shared_app">คงแอปที่แชร์ไว้บนหน้าจอ (RideScreen AA จะยังอยู่ในการแจ้งเตือน)</string>
+    <string name="main_mirror_leave_shared_app">คงแอปที่แชร์ไว้บนหน้าจอ (RideScreen จะยังอยู่ในการแจ้งเตือน)</string>
     <string name="main_share_problem_report">แชร์รายงานปัญหา</string>
     <string name="main_diagnostics">การวินิจฉัย</string>
     <string name="main_share">แชร์</string>
@@ -288,7 +288,7 @@
     <string name="setup_a_one_time_setup_so_android_auto_can_project_to_">ตั้งค่าเพียงครั้งเดียวเพื่อให้ Android Auto ฉายภาพไปยังหน้าปัดรถของคุณ พร้อมตัวเลือกจอและแบตเตอรี่</string>
     <string name="setup_get_started">เริ่มต้น</string>
     <string name="setup_1_android_auto">1. Android Auto</string>
-    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto ใช้งาน Maps/Waze ส่วน RideScreen AA ส่งภาพหน้าจอไปยังรถ</string>
+    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto ใช้งาน Maps/Waze ส่วน RideScreen ส่งภาพหน้าจอไปยังรถ</string>
     <string name="setup_open_android_auto">เปิด Android Auto</string>
     <string name="setup_install_android_auto">ติดตั้ง Android Auto</string>
     <string name="setup_2_permissions">2. สิทธิ์การเข้าถึง</string>
@@ -442,7 +442,7 @@
     <string name="setup_share_json">แชร์ JSON</string>
     <string name="setup_import">นำเข้า…</string>
     <string name="setup_supported_bikes">รถรุ่นที่รองรับ</string>
-    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen AA · พัฒนาต่อยอดจาก OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
+    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen · พัฒนาต่อยอดจาก OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
     <string name="trip_trip_computer">คอมพิวเตอร์ทริป</string>
     <string name="trip_saved_trips">ทริปที่บันทึกไว้</string>
     <string name="trip_waiting_for_gps">กำลังรอ GPS…</string>
@@ -591,21 +591,21 @@
     <string name="main_bike_search_hint">ค้นหาบนหน้าปัดรถ พิมพ์ที่นี่</string>
 
     <!-- Notifications -->
-    <string name="notif_aa_title">RideScreen AA — Android Auto</string>
+    <string name="notif_aa_title">RideScreen — Android Auto</string>
     <string name="notif_aa_reconnecting">กำลังเชื่อมต่อกับหน้าปัดรถอีกครั้ง…</string>
     <string name="notif_aa_receiving">กำลังรับ Android Auto สำหรับหน้าปัดรถ แตะเพื่อเปิด</string>
     <string name="notif_bike_reconnected">เชื่อมต่อรถอีกครั้งแล้ว</string>
     <string name="notif_tap_resume">แตะเพื่อกลับมาฉายภาพไปยังหน้าปัด</string>
     <string name="notif_tap_for_trip">แตะเพื่อบันทึกการเดินทาง — Android บล็อก GPS ขณะทำงานเบื้องหลัง</string>
     <string name="bgloc_title">บันทึกการเดินทางขณะมือถืออยู่ในกระเป๋า</string>
-    <string name="bgloc_body">RideScreen AA เก็บข้อมูลตำแหน่งเพื่อบันทึกทริป จำที่จอดรถ และถ้าคุณเปิดใช้ ก็ใช้ตรวจจับอุบัติเหตุและแชร์ตำแหน่งสดของคุณ โดยเก็บข้อมูลตำแหน่งแม้ปิดแอปอยู่หรือไม่ได้ใช้งาน\n\nเมื่อแอปเริ่มเองผ่านบลูทูธ Android จะให้ GPS เต็มที่ก็ต่อเมื่อคุณเลือก \"%1$s\" ในหน้าถัดไป</string>
+    <string name="bgloc_body">RideScreen เก็บข้อมูลตำแหน่งเพื่อบันทึกทริป จำที่จอดรถ และถ้าคุณเปิดใช้ ก็ใช้ตรวจจับอุบัติเหตุและแชร์ตำแหน่งสดของคุณ โดยเก็บข้อมูลตำแหน่งแม้ปิดแอปอยู่หรือไม่ได้ใช้งาน\n\nเมื่อแอปเริ่มเองผ่านบลูทูธ Android จะให้ GPS เต็มที่ก็ต่อเมื่อคุณเลือก \"%1$s\" ในหน้าถัดไป</string>
     <string name="bgloc_option">อนุญาตตลอดเวลา</string>
     <string name="bgloc_allow">ต่อไป</string>
     <string name="bgloc_later">ไม่ใช่ตอนนี้</string>
-    <string name="notif_map_title">แผนที่ RideScreen AA</string>
+    <string name="notif_map_title">แผนที่ RideScreen</string>
     <string name="notif_map_text">แผนที่บนหน้าปัด ปุ่มบนแฮนด์ใช้การกำหนดปุ่มของคุณ</string>
     <string name="notif_mirror_channel">การฉายหน้าจอ</string>
-    <string name="notif_mirror_title">RideScreen AA</string>
+    <string name="notif_mirror_title">RideScreen</string>
     <string name="notif_mirror_text">กำลังฉายหน้าจอไปยังรถ</string>
     <string name="notif_media_channel">การควบคุมปุ่มรถ</string>
     <string name="notif_media_title">การควบคุม Android Auto</string>
@@ -697,12 +697,12 @@
     <string name="garage_remove_title">นำ %s ออกใช่ไหม</string>
     <string name="garage_remove_message">ระบบจะลืมการจับคู่ รูปภาพ และการตั้งค่า คุณสามารถสแกน QR ของแดชบอร์ดใหม่ หรือกรอก Wi‑Fi อีกครั้งภายหลังได้</string>
     <string name="wifigate_notif_title">เปิด Wi‑Fi</string>
-    <string name="wifigate_notif_text">RideScreen AA เชื่อมต่อกับรถไม่ได้ — แตะเพื่อเปิดการตั้งค่า Wi‑Fi</string>
-    <string name="crash_dialog_message">RideScreen AA ปิดตัวลงโดยไม่คาดคิดในครั้งที่แล้ว บันทึกและรายงานข้อผิดพลาดถูกบันทึกไว้แล้ว — เปิดบันทึกแล้วแตะแชร์บันทึกเพื่อให้เราดูได้ว่าเกิดอะไรขึ้น</string>
+    <string name="wifigate_notif_text">RideScreen เชื่อมต่อกับรถไม่ได้ — แตะเพื่อเปิดการตั้งค่า Wi‑Fi</string>
+    <string name="crash_dialog_message">RideScreen ปิดตัวลงโดยไม่คาดคิดในครั้งที่แล้ว บันทึกและรายงานข้อผิดพลาดถูกบันทึกไว้แล้ว — เปิดบันทึกแล้วแตะแชร์บันทึกเพื่อให้เราดูได้ว่าเกิดอะไรขึ้น</string>
     <string name="crash_dialog_share">แชร์บันทึก</string>
     <string name="crash_dialog_keep">เก็บบันทึกไว้</string>
     <string name="crash_dialog_dismiss">ปิด</string>
-    <string name="buttons_overlay_settings_hint">เปิด การตั้งค่า → แอป → RideScreen AA → แสดงทับแอปอื่น</string>
+    <string name="buttons_overlay_settings_hint">เปิด การตั้งค่า → แอป → RideScreen → แสดงทับแอปอื่น</string>
     <string name="dep_aa_title">Google Android Auto</string>
     <string name="dep_aa_detail">จำเป็นสำหรับฉาย Maps / Waze ไปยังหน้าปัด ติดตั้งจาก Play Store</string>
     <string name="dep_gms_title">Google Play services</string>
@@ -714,8 +714,8 @@
     <string name="dep_mic_title">ไมโครโฟน (ไม่บังคับ)</string>
     <string name="dep_mic_detail">จำเป็นสำหรับ Voice / Assistant บนแพด คุณให้สิทธิ์ภายหลังได้เมื่อใช้ Voice</string>
     <string name="dep_overlay_title">แสดงทับแอปอื่น (ไม่บังคับ)</string>
-    <string name="dep_overlay_detail">ช่วยให้ RideScreen AA เปิด Android Auto อีกครั้งหลังจอดนาน โดยไม่ต้องแตะการแจ้งเตือน</string>
-    <string name="dep_header">RideScreen AA ต้องการสิ่งต่อไปนี้ในโทรศัพท์นี้ก่อนจึงจะเชื่อมต่อกับรถของคุณได้:</string>
+    <string name="dep_overlay_detail">ช่วยให้ RideScreen เปิด Android Auto อีกครั้งหลังจอดนาน โดยไม่ต้องแตะการแจ้งเตือน</string>
+    <string name="dep_header">RideScreen ต้องการสิ่งต่อไปนี้ในโทรศัพท์นี้ก่อนจึงจะเชื่อมต่อกับรถของคุณได้:</string>
     <string name="dep_recommended">แนะนำ:</string>
     <string name="dep_dialog_title">ไม่มีส่วนประกอบที่จำเป็น</string>
     <string name="dep_btn_install_aa">ติดตั้ง Android Auto</string>

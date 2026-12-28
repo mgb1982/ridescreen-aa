@@ -33,8 +33,8 @@
     <string name="share_rides">perjalanan</string>
     <string name="share_hours">jam menunggang</string>
     <string name="share_all_title">Semua perjalanan saya sejak %1$s</string>
-    <string name="share_footer">Android Auto pada papan pemuka · RideScreen AA</string>
-    <string name="share_text">Ditunggang dengan RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto pada papan pemuka · RideScreen</string>
+    <string name="share_text">Ditunggang dengan RideScreen 🏍️</string>
     <string name="share_chooser">Kongsi perjalanan</string>
     <string name="all_rides_button">🗺 Semua</string>
     <string name="all_rides_title">Semua perjalanan saya</string>

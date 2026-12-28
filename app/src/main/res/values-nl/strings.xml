@@ -5,7 +5,7 @@
     <string name="about_copyright_body">Onderhouden door Alexandru (zanderp). Gratis software onder de GNU AGPL v3 of hoger — zie LICENTIE en MEDEDELING in de repository voor de volledige copyright- en toeschrijvingstekst.</string>
     <string name="about_license_body">U mag deze app gebruiken, bestuderen, delen en wijzigen onder de AGPL. Als u een gewijzigde versie herdistribueert (ook als netwerkdienst), moet u de volledige bijbehorende bron onder dezelfde licentie aanbieden.</string>
     <string name="about_credits">Gebouwd op de open-cfmoto-gemeenschapslijn:\n\n• dcoletto / coletz — origineel QR- en EasyConn-werk\n• BojanJ — Integratie van Android Auto-ontvangers\n• richardbizik — 1000 MT‑X-ondersteuning\n• ionutradu252 / open-cflink — stuurbediening, marges, opnieuw verbinden en polijsten\n• eugen0309 — Wi‑Fi Direct/CL‑C450-pad\n• Autoradio nieuw leven ingeblazen: Android Auto-projectiestapel (AGPL)\n\nEn iedereen die motoren heeft getest, logs heeft gedeeld en problemen heeft gemeld.</string>
-    <string name="about_disclaimer">RideScreen AA is een onafhankelijk gemeenschapsproject. Het is niet aangesloten bij, onderschreven door of gesponsord door CFMOTO, Carbit, Google, Android Auto of andere merken die licenties voor dashes in EasyConnect-stijl hebben (waaronder Voge, Zontes, Moto Morini, Benelli, QJ Motor, Morbidelli en Longjia). CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto en gerelateerde merken zijn handelsmerken van hun respectievelijke eigenaren. Gebruik op eigen risico: bepaal uw route voordat u gaat rijden.</string>
+    <string name="about_disclaimer">RideScreen is een onafhankelijk gemeenschapsproject. Het is niet aangesloten bij, onderschreven door of gesponsord door CFMOTO, Carbit, Google, Android Auto of andere merken die licenties voor dashes in EasyConnect-stijl hebben (waaronder Voge, Zontes, Moto Morini, Benelli, QJ Motor, Morbidelli en Longjia). CFMOTO, MotoPlay, EasyConn, Carbit, Android, Android Auto en gerelateerde merken zijn handelsmerken van hun respectievelijke eigenaren. Gebruik op eigen risico: bepaal uw route voordat u gaat rijden.</string>
     <string name="supported_bikes_intro">Werkt met CFMoto MotoPlay / EasyConnect en andere dashboards met het Carbit-framework die een koppelings-QR tonen. Geen T-BOX vereist. Amerikaans en internationaal: probeer Verbinden als u de QR ziet.</string>
     <string name="supported_bikes_confirmed_title">Bevestigd met OpenCfMoto</string>
     <string name="supported_bikes_confirmed">CFMoto: 800MT (MT‑X / Explore / Explore GT) · 1000 MT‑X · 800NK (US CRCP) · 800NK Advanced · 675NK · 700MT Adventure · 450MT · 450SR (+ SR‑S / TC) · 450CL‑C / CL‑C450 · 450NK · 150SC scooter · CFORCE 850 / 1000 · GOES Terrox 1000 / Gladiator G3 1000\nOverig: Voge DS800 Rally / DS900X · Moto Morini X-Cape 649 / 700 / Seiemmezzo · Benelli TRK 702 / 702X · Rieju 307 · Zontes 125X · Morbidelli T1002VX / T352X · QJ Motor SRK800RR / SRK450RR / SRK250RD / SRT 600 / SRV600</string>
@@ -173,7 +173,7 @@
     <string name="main_search_a_place_or_address">Zoek een plaats of adres…</string>
     <string name="main_go">Gaan</string>
     <string name="main_rider_tips">Tips voor ruiters</string>
-    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Verbinden: start Android Auto op het dashboard (wordt Stop wanneer gekoppeld).\n• Kaart — RideScreen AA-kaart / GPX (niet Google Maps). Spiegelen: telefoonscherm casten.\n• Terwijl de verbinding is gemaakt, schakelt Kaart/Spiegel over naar wat het dashboard laat zien.\n• Dashweergave en bedieningselementen: telefoon-HUD en D-pad/stuur.</string>
+    <string name="main_connect_start_android_auto_on_the_dash_becomes_s">• Verbinden: start Android Auto op het dashboard (wordt Stop wanneer gekoppeld).\n• Kaart — RideScreen-kaart / GPX (niet Google Maps). Spiegelen: telefoonscherm casten.\n• Terwijl de verbinding is gemaakt, schakelt Kaart/Spiegel over naar wat het dashboard laat zien.\n• Dashweergave en bedieningselementen: telefoon-HUD en D-pad/stuur.</string>
     <string name="main_about_credits">Over &amp; kredieten</string>
     <string name="main_check_for_update">Controleer op update</string>
     <string name="main_report_a_problem">Meld een probleem</string>
@@ -196,7 +196,7 @@
     <string name="setup_a_one_time_setup_so_android_auto_can_project_to_">Een eenmalige installatie zodat Android Auto kan projecteren op het dashboard van uw motor, plus weergave- en batterijopties.</string>
     <string name="setup_get_started">Ga aan de slag</string>
     <string name="setup_1_android_auto">1. Android Auto</string>
-    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto voert Maps/Waze uit. RideScreen AA stuurt zijn scherm door naar de motor.</string>
+    <string name="setup_android_auto_runs_maps_waze_opencfmoto_relays_it">Android Auto voert Maps/Waze uit. RideScreen stuurt zijn scherm door naar de motor.</string>
     <string name="setup_install_android_auto">Installeer Android Auto</string>
     <string name="setup_2_permissions">2. Machtigingen</string>
     <string name="setup_camera_scan_the_dash_qr_location_join_the_bike_w">Camera (scan de QR op het dashboard), Locatie (meld je aan bij de Wi-Fi van de motor), Meldingen (blijf rennen terwijl je motort).</string>
@@ -285,7 +285,7 @@
     <string name="setup_share_json">Deel JSON</string>
     <string name="setup_import">Importeren…</string>
     <string name="setup_supported_bikes">Ondersteunde motoren</string>
-    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen AA · based on OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
+    <string name="setup_2026_alexandru_opencfmoto_agpl_3_0">RideScreen · based on OpenCfMoto © 2026 Alexandru · AGPL‑3.0</string>
     <string name="trip_trip_computer">Tripcomputer</string>
     <string name="trip_saved_trips">Opgeslagen reizen</string>
     <string name="trip_waiting_for_gps">Wachten op GPS…</string>
@@ -380,21 +380,21 @@
     <string name="main_mirror_ready_title">Spiegel klaar</string>
     <string name="main_rival_title">Een andere app blokkeert de verbinding</string>
     <string name="main_bike_search_hint">Zoektocht naar motordash — typ hier</string>
-    <string name="notif_aa_title">RideScreen AA — Android Auto</string>
+    <string name="notif_aa_title">RideScreen — Android Auto</string>
     <string name="notif_aa_reconnecting">Opnieuw verbinding maken met het motordashboard…</string>
     <string name="notif_aa_receiving">Android Auto ontvangen voor het motordashboard: tik om te openen</string>
     <string name="notif_bike_reconnected">Motor opnieuw aangesloten</string>
     <string name="notif_tap_resume">Tik om de projectie naar het dashboard te hervatten</string>
     <string name="notif_tap_for_trip">Tik om de rit op te nemen — Android blokkeerde gps op de achtergrond</string>
     <string name="bgloc_title">Ritten opnemen met de telefoon in je zak</string>
-    <string name="bgloc_body">RideScreen AA verzamelt locatiegegevens om je ritten op te nemen, te bewaren waar je parkeert en, als je ze aanzet, ongelukken te detecteren en je live positie te delen, ook als de app gesloten is of niet in gebruik is.\n\nAls de app zelf start via Bluetooth, geeft Android alleen volledige gps als je op het volgende scherm \"%1$s\" kiest.</string>
+    <string name="bgloc_body">RideScreen verzamelt locatiegegevens om je ritten op te nemen, te bewaren waar je parkeert en, als je ze aanzet, ongelukken te detecteren en je live positie te delen, ook als de app gesloten is of niet in gebruik is.\n\nAls de app zelf start via Bluetooth, geeft Android alleen volledige gps als je op het volgende scherm \"%1$s\" kiest.</string>
     <string name="bgloc_option">Altijd toestaan</string>
     <string name="bgloc_allow">Doorgaan</string>
     <string name="bgloc_later">Niet nu</string>
-    <string name="notif_map_title">RideScreen AA-kaart</string>
+    <string name="notif_map_title">RideScreen-kaart</string>
     <string name="notif_map_text">Kaart op het dashboard - het stuur gebruikt uw knoptoewijzing</string>
     <string name="notif_mirror_channel">Schermspiegeling</string>
-    <string name="notif_mirror_title">RideScreen AA</string>
+    <string name="notif_mirror_title">RideScreen</string>
     <string name="notif_mirror_text">Spiegelscherm naar motor</string>
     <string name="notif_media_channel">Bediening van de motorknop</string>
     <string name="notif_media_title">Android Auto-besturing</string>
@@ -437,7 +437,7 @@
     <string name="controls_dash_wifi_buttons">Stuurknoppen via wifi (bèta)</string>
     <string name="controls_dash_wifi_buttons_desc">Voor dashboards die de stuurknoppen via de projectie-wifi sturen in plaats van via Bluetooth (we denken de Zontes 368-reeks). Muziek en volume altijd; pijlen, OK, terug en assistent alleen als de knoppen Android Auto bedienen. Standaard uit: zet het alleen aan als je knoppen niets doen, en stuur ons je logs.</string>
 
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="buttons_bt_status_placeholder">Bluetooth: …</string>
     <string name="buttons_teach_handlebar">Mijn stuur leren…</string>
     <string name="buttons_remote_pad">Bluetooth-afstandsbediening</string>
@@ -450,7 +450,7 @@
     <string name="setup_aa_dpi_desc">Auto gebruikt het motorprofiel. Een hogere DPI maakt Maps- en AA-elementen groter (handig als het TFT-lettertype te klein is).</string>
     <string name="setup_aa_dpi_auto">Auto</string>
     <string name="setup_bt_trigger">Verbinden wanneer een Bluetooth-apparaat verbinding maakt</string>
-    <string name="setup_bt_trigger_desc">Optioneel. Koppel eerst het triggerapparaat (helmafstandsbediening, horloge). De volgende keer dat het verbinding maakt, start RideScreen AA Verbinden met de opgeslagen motor.</string>
+    <string name="setup_bt_trigger_desc">Optioneel. Koppel eerst het triggerapparaat (helmafstandsbediening, horloge). De volgende keer dat het verbinding maakt, start RideScreen Verbinden met de opgeslagen motor.</string>
     <string name="setup_bt_trigger_pick">Kies een gekoppeld apparaat</string>
     <string name="setup_bt_trigger_none">Uit</string>
     <string name="setup_bt_trigger_set">Trigger: %1$s</string>
@@ -485,7 +485,7 @@
     <string name="gpx_downloading_roadside_poi">Wegkant-POI downloaden…</string>
     <string name="gpx_no_roadside_poi_in_corridor">Geen wegkant-POI in de corridor</string>
     <string name="gpx_roadside_poi_count">Wegkant-POI: %1$d (brandstof, parkeren, eten…)</string>
-    <string name="gpx_export_map_subject">RideScreen AA-kaartgegevens</string>
+    <string name="gpx_export_map_subject">RideScreen-kaartgegevens</string>
     <string name="gpx_export_map_chooser">Kaartgegevens exporteren</string>
     <string name="gpx_export_failed">Exporteren mislukt: %1$s</string>
     <string name="gpx_free_ride_place">Vrije rit</string>
@@ -525,7 +525,7 @@
     <string name="main_report_hint_problem">Wat ging er mis?</string>
     <string name="main_report_hint_bike_model">Motormodel (bijv. 800NK Advanced)</string>
     <string name="main_report_hint_year">Bouwjaar (optioneel)</string>
-    <string name="main_mirror_leave_shared_app">Laat de gedeelde app op het scherm staan (RideScreen AA blijft in de melding)</string>
+    <string name="main_mirror_leave_shared_app">Laat de gedeelde app op het scherm staan (RideScreen blijft in de melding)</string>
     <string name="main_share_problem_report">Probleemrapport delen</string>
     <string name="margins_summary_none">Geen — Android Auto gebruikt het hele dashboard</string>
     <string name="margins_summary_profile_default">Boven %1$d · onder %2$d · links %3$d · rechts %4$d px (standaard profiel)</string>
@@ -690,12 +690,12 @@
     <string name="garage_remove_title">%s verwijderen?</string>
     <string name="garage_remove_message">Dit vergeet de koppeling, foto en instellingen. U kunt later opnieuw de QR van het dashboard scannen of de Wi‑Fi opnieuw invoeren.</string>
     <string name="wifigate_notif_title">Schakel Wi‑Fi in</string>
-    <string name="wifigate_notif_text">RideScreen AA kan de motor niet bereiken — tik om de Wi‑Fi-instellingen te openen.</string>
-    <string name="crash_dialog_message">RideScreen AA is de vorige keer onverwacht gesloten. Het logboek en het crashrapport zijn opgeslagen — open Logboeken en tik op Logboeken delen, zodat we kunnen zien wat er is gebeurd.</string>
+    <string name="wifigate_notif_text">RideScreen kan de motor niet bereiken — tik om de Wi‑Fi-instellingen te openen.</string>
+    <string name="crash_dialog_message">RideScreen is de vorige keer onverwacht gesloten. Het logboek en het crashrapport zijn opgeslagen — open Logboeken en tik op Logboeken delen, zodat we kunnen zien wat er is gebeurd.</string>
     <string name="crash_dialog_share">Logboeken delen</string>
     <string name="crash_dialog_keep">Logboeken bewaren</string>
     <string name="crash_dialog_dismiss">Negeren</string>
-    <string name="buttons_overlay_settings_hint">Open Instellingen → Apps → RideScreen AA → Weergeven boven andere apps</string>
+    <string name="buttons_overlay_settings_hint">Open Instellingen → Apps → RideScreen → Weergeven boven andere apps</string>
     <string name="dep_aa_title">Google Android Auto</string>
     <string name="dep_aa_detail">Nodig om Maps / Waze op het dashboard te projecteren. Installeer het via de Play Store.</string>
     <string name="dep_gms_title">Google Play services</string>
@@ -707,8 +707,8 @@
     <string name="dep_mic_title">Microfoon (optioneel)</string>
     <string name="dep_mic_detail">Nodig voor Voice / Assistant op het pad. U kunt dit later toestaan wanneer u Voice gebruikt.</string>
     <string name="dep_overlay_title">Weergeven boven andere apps (optioneel)</string>
-    <string name="dep_overlay_detail">Hiermee kan RideScreen AA Android Auto na een lange stop opnieuw starten zonder een melding aan te tikken.</string>
-    <string name="dep_header">RideScreen AA heeft enkele dingen op deze telefoon nodig voordat het met uw motor kan communiceren:</string>
+    <string name="dep_overlay_detail">Hiermee kan RideScreen Android Auto na een lange stop opnieuw starten zonder een melding aan te tikken.</string>
+    <string name="dep_header">RideScreen heeft enkele dingen op deze telefoon nodig voordat het met uw motor kan communiceren:</string>
     <string name="dep_recommended">Aanbevolen:</string>
     <string name="dep_dialog_title">Ontbrekende afhankelijkheden</string>
     <string name="dep_btn_install_aa">Android Auto installeren</string>

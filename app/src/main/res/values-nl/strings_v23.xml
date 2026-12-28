@@ -31,8 +31,8 @@ Vandaag: %2$d min van deur tot deur · gebruikelijk: %3$d min.</string>
     <string name="week_line_fuel_eur">Brandstof: ongeveer %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">Brandstof: ongeveer %1$s L</string>
     <string name="week_line_streak">🔥 Reeks: %1$d dagen achter elkaar</string>
-    <string name="arrive_sms_home">Ik ben onderweg naar huis, ik ben er rond %1$s (ongeveer %2$d min). — automatisch bericht van RideScreen AA</string>
-    <string name="arrive_sms_work">Ik ben onderweg naar het werk, ik ben er rond %1$s (ongeveer %2$d min). — automatisch bericht van RideScreen AA</string>
+    <string name="arrive_sms_home">Ik ben onderweg naar huis, ik ben er rond %1$s (ongeveer %2$d min). — automatisch bericht van RideScreen</string>
+    <string name="arrive_sms_work">Ik ben onderweg naar het werk, ik ben er rond %1$s (ongeveer %2$d min). — automatisch bericht van RideScreen</string>
     <string name="arrive_sent">📨 %1$s weet dat u rond %2$s aankomt</string>
     <string name="arrive_who">📨 Vertel het wanneer ik vertrek: %1$s</string>
     <string name="arrive_none">📨 Iemand laten weten wanneer ik vertrek…</string>
@@ -102,7 +102,7 @@ Vandaag: %2$d min van deur tot deur · gebruikelijk: %3$d min.</string>
     <string name="tv_style">Stijl</string>
     <string name="tv_map">Kaart</string>
     <string name="tv_cards">Openings- en slotkaarten (titel, kaart en samenvatting)</string>
-    <string name="tv_watermark">«Gemaakt met RideScreen AA» op de slotkaart</string>
+    <string name="tv_watermark">«Gemaakt met RideScreen» op de slotkaart</string>
     <string name="tv_speed_title">Snelheid</string>
     <string name="tv_sync_title">Gegevens synchroniseren</string>
     <string name="tv_sync_help">Als de snelheid of de kaart voor- of achterloopt op het beeld, verschuift u ze hier. Het geldt voor elke clip en het voorbeeld toont het resultaat.</string>
@@ -124,7 +124,7 @@ Vandaag: %2$d min van deur tot deur · gebruikelijk: %3$d min.</string>
     <string name="tvl_time">TIJD</string>
     <string name="tvl_avg">GEMIDDELD</string>
     <string name="tvl_max">TOPSNELHEID</string>
-    <string name="tvl_watermark">Gemaakt met RideScreen AA</string>
+    <string name="tvl_watermark">Gemaakt met RideScreen</string>
     <string name="tv_made_title">Video\'s die u van deze rit hebt gemaakt</string>
     <string name="tv_button_made">🎬 Video · %1$d gemaakt</string>
     <string name="conn_detail_hus_wedged">Android Auto op de telefoon is vastgelopen: het heeft de verbinding overgenomen maar reageert niet. Herstart de head unit-server (knop hieronder: ⋮ → Stop head unit server, daarna Start head unit server) en tik opnieuw op Verbinden.</string>
@@ -161,9 +161,9 @@ Vandaag: %2$d min van deur tot deur · gebruikelijk: %3$d min.</string>
     <string name="bike_picker_other">Andere motor (automatische instelling)</string>
     <string name="bike_picker_menu">Motormodel…</string>
     <string name="stat_speed_now">nu</string>
-    <string name="remote_service_label">RideScreen AA · stuurafstandsbediening</string>
+    <string name="remote_service_label">RideScreen · stuurafstandsbediening</string>
     <string name="remote_service_summary">Laat de stuurafstandsbediening die u kiest Android Auto op het dashboard bedienen.</string>
-    <string name="remote_service_desc">Leest alleen de toetsen van de afstandsbediening die u kiest in RideScreen AA → Bediening, en alleen terwijl Android Auto op het dashboard staat. Het leest niet het scherm, wat u typt of andere apps. Andere afstandsbedieningen, de motor en uw intercom blijven gewoon werken.</string>
+    <string name="remote_service_desc">Leest alleen de toetsen van de afstandsbediening die u kiest in RideScreen → Bediening, en alleen terwijl Android Auto op het dashboard staat. Het leest niet het scherm, wat u typt of andere apps. Andere afstandsbedieningen, de motor en uw intercom blijven gewoon werken.</string>
     <string name="remote_dedicated_title">Afstandsbediening alleen voor Android Auto</string>
     <string name="remote_dedicated_desc">Kies een Bluetooth-stuurafstandsbediening: terwijl Android Auto op het dashboard staat, bewegen de knoppen door Android Auto (+/− omhoog/omlaag, ‹/› links/rechts, midden = OK, vasthouden = start, dubbel = terug) en raken ze nooit de muziek of het volume. Uw intercom blijft de muziek bedienen.</string>
     <string name="remote_dedicated_pick">Afstandsbediening kiezen…</string>
@@ -173,7 +173,7 @@ Vandaag: %2$d min van deur tot deur · gebruikelijk: %3$d min.</string>
     <string name="remote_dedicated_ready">✓ %1$s bedient Android Auto.</string>
     <string name="remote_dedicated_no_devices">Geen afstandsbediening verbonden. Koppel hem in de Bluetooth-instellingen van Android, druk op een van de knoppen en probeer het opnieuw. (Intercoms en headsets verschijnen hier niet: die blijven de muziek bedienen.)</string>
     <string name="remote_dedicated_remove">Verwijderen</string>
-    <string name="remote_dedicated_service_explain">Om de afstandsbediening te laten werken als de telefoon vergrendeld is, zet u «RideScreen AA · stuurafstandsbediening» aan onder Toegankelijkheid. Hij leest alleen de toetsen van die afstandsbediening terwijl Android Auto op het dashboard staat.</string>
+    <string name="remote_dedicated_service_explain">Om de afstandsbediening te laten werken als de telefoon vergrendeld is, zet u «RideScreen · stuurafstandsbediening» aan onder Toegankelijkheid. Hij leest alleen de toetsen van die afstandsbediening terwijl Android Auto op het dashboard staat.</string>
     <string name="help_interfaces">💡 Origineel dashboard tijdens verbinding</string>
     <string name="help_interfaces_title">💡 Origineel dashboard tijdens verbinding</string>
     <string name="help_interfaces_body">Verbind zoals gewoonlijk op de schermspiegelingsinterface van het dashboard (op de 125X: scherm 3). Zodra Android Auto op het dashboard staat, kunt u naar een andere interface schakelen om het originele dashboard van de motor te zien: de app blijft verbonden en registreert de rit verder, en Android Auto blijft op de achtergrond draaien.\n\nGa terug naar de schermspiegelingsinterface en Android Auto is meteen weer beschikbaar.\n\nHet dashboard zet zijn Wi‑Fi alleen op die interface aan, dus de eerste verbinding moet altijd daar worden gemaakt.</string>
@@ -189,7 +189,7 @@ Vandaag: %2$d min van deur tot deur · gebruikelijk: %3$d min.</string>
     <string name="ext_control_copy">Actienamen kopiëren</string>
     <string name="ext_control_copied">Gekopieerd</string>
     <string name="xiaomi_autostart_title">Zelf verbinden op Xiaomi</string>
-    <string name="xiaomi_autostart_body">Op Xiaomi-, Redmi- en POCO-telefoons kan RideScreen AA alleen zelf starten wanneer de Bluetooth van de motor verbindt als «Autostart» aan staat.\n\nZet dat aan voor RideScreen AA op het volgende scherm. Stel daar ook de batterijbesparing in op «Geen beperkingen».</string>
+    <string name="xiaomi_autostart_body">Op Xiaomi-, Redmi- en POCO-telefoons kan RideScreen alleen zelf starten wanneer de Bluetooth van de motor verbindt als «Autostart» aan staat.\n\nZet dat aan voor RideScreen op het volgende scherm. Stel daar ook de batterijbesparing in op «Geen beperkingen».</string>
     <string name="xiaomi_autostart_open">Instellingen openen</string>
     <string name="stat_clock_fix">controleer ⚠ tik</string>
     <string name="clock_fix_title">De dashboardklok instellen</string>

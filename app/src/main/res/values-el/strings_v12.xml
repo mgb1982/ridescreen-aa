@@ -33,8 +33,8 @@
     <string name="share_rides">διαδρομές</string>
     <string name="share_hours">ώρες οδήγησης</string>
     <string name="share_all_title">Όσα έχω οδηγήσει από %1$s</string>
-    <string name="share_footer">Android Auto στο ταμπλό · RideScreen AA</string>
-    <string name="share_text">Οδήγησα με το RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto στο ταμπλό · RideScreen</string>
+    <string name="share_text">Οδήγησα με το RideScreen 🏍️</string>
     <string name="share_chooser">Κοινοποίηση διαδρομής</string>
     <string name="all_rides_button">🗺 Όλα</string>
     <string name="all_rides_title">Όσα έχω οδηγήσει</string>

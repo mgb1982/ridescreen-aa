@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="support_button">❤ Projeyi destekle</string>
-    <string name="support_title">RideScreen AA\'yı destekle</string>
-    <string name="support_body">RideScreen AA ücretsiz ve reklamsız. Sürüşlerini daha iyi hale getiriyorsa, masrafların (Google Play geliştirici hesabı gibi) karşılanmasına yardımcı olmak için bana bir kahve ısmarlayabilirsin. Teşekkürler!</string>
+    <string name="support_title">RideScreen\'i destekle</string>
+    <string name="support_body">RideScreen ücretsiz ve reklamsız. Sürüşlerini daha iyi hale getiriyorsa, masrafların (Google Play geliştirici hesabı gibi) karşılanmasına yardımcı olmak için bana bir kahve ısmarlayabilirsin. Teşekkürler!</string>
     <string name="support_kofi">Bana kahve ısmarla (Ko-fi)</string>
     <string name="support_original">OpenCfMoto\'nun yazarını destekle</string>
     <string name="support_later">Şimdi değil</string>
-    <string name="settings_support">RideScreen AA\'yı destekle</string>
+    <string name="settings_support">RideScreen\'i destekle</string>
     <string name="settings_support_sub">Ücretsiz, reklamsız ve açık kaynak. Bir kahve büyümeye devam etmesine yardım eder.</string>
 </resources>

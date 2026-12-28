@@ -274,7 +274,7 @@ object RideShare {
             nameX = cx + r + 30f
         }
         p.typeface = black; p.textSize = 52f; p.color = GOLD
-        c.drawText(fit(p, bike?.name ?: "RideScreen AA", W - nameX - 60f), nameX, rowY + 18f, p)
+        c.drawText(fit(p, bike?.name ?: "RideScreen", W - nameX - 60f), nameX, rowY + 18f, p)
 
         // Stats 2×2.
         val top = MAP_TOP + MAP_H + 70f

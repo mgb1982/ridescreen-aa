@@ -29,6 +29,6 @@
     <string name="backup_full_save">Teljes mentés mentése</string>
     <string name="backup_full_restore">Mentés visszaállítása</string>
     <string name="backup_restore_title">Visszaállítod a teljes mentést?</string>
-    <string name="backup_restore_message">Mentés innen: %1$s (RideScreen AA %2$s).\n\nA mentés beállításaival, túráival, helyeivel és motorjaival felülírja ennek a telefonnak az adatait. Utána az app újraindul.</string>
+    <string name="backup_restore_message">Mentés innen: %1$s (RideScreen %2$s).\n\nA mentés beállításaival, túráival, helyeivel és motorjaival felülírja ennek a telefonnak az adatait. Utána az app újraindul.</string>
     <string name="backup_restore_confirm">Visszaállítás</string>
 </resources>

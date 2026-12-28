@@ -29,6 +29,6 @@
     <string name="backup_full_save">전체 백업 저장</string>
     <string name="backup_full_restore">백업 복원</string>
     <string name="backup_restore_title">전체 백업을 복원할까요?</string>
-    <string name="backup_restore_message">%1$s 백업 (RideScreen AA %2$s).\n\n이 휴대폰의 설정, 주행 기록, 장소, 바이크를 백업 내용으로 바꿉니다. 이후 앱이 다시 시작됩니다.</string>
+    <string name="backup_restore_message">%1$s 백업 (RideScreen %2$s).\n\n이 휴대폰의 설정, 주행 기록, 장소, 바이크를 백업 내용으로 바꿉니다. 이후 앱이 다시 시작됩니다.</string>
     <string name="backup_restore_confirm">복원</string>
 </resources>

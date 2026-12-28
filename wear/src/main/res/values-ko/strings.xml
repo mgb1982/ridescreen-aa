@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="status_no_phone">휴대폰 데이터 없음</string>
     <string name="status_streaming">● 계기판 연결됨</string>
     <string name="status_reconnecting">● 다시 연결 중…</string>

@@ -28,7 +28,7 @@
     <string name="map_dash_circuit">Boucle</string>
     <string name="map_dash_type_phone_hint">Saisissez sur le clavier du TÉLÉPHONE…</string>
     <string name="map_dash_type_phone_status">⌨ Saisie sur le TÉLÉPHONE — résultats ici</string>
-    <string name="map_dash_open_app_on_phone">Ouvrez RideScreen AA sur le téléphone, puis saisissez</string>
+    <string name="map_dash_open_app_on_phone">Ouvrez RideScreen sur le téléphone, puis saisissez</string>
     <string name="map_dash_search_hint">Rechercher un lieu ou une adresse</string>
     <string name="map_dash_gps_navigate_to">GPS… · aller à %1$s</string>
     <string name="map_dash_straight_line">Ligne droite (pas d\'itinéraire routier)</string>

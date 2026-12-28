@@ -29,6 +29,6 @@
     <string name="backup_full_save">Vollsicherung speichern</string>
     <string name="backup_full_restore">Sicherung wiederherstellen</string>
     <string name="backup_restore_title">Vollsicherung wiederherstellen?</string>
-    <string name="backup_restore_message">Sicherung vom %1$s (RideScreen AA %2$s).\n\nSie ersetzt die Einstellungen, Fahrten, Orte und Motorräder auf diesem Telefon durch die aus der Sicherung. Danach startet die App neu.</string>
+    <string name="backup_restore_message">Sicherung vom %1$s (RideScreen %2$s).\n\nSie ersetzt die Einstellungen, Fahrten, Orte und Motorräder auf diesem Telefon durch die aus der Sicherung. Danach startet die App neu.</string>
     <string name="backup_restore_confirm">Wiederherstellen</string>
 </resources>

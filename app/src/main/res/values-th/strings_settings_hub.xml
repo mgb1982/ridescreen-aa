@@ -29,6 +29,6 @@
     <string name="backup_full_save">บันทึกการสำรองข้อมูลทั้งหมด</string>
     <string name="backup_full_restore">กู้คืนข้อมูลสำรอง</string>
     <string name="backup_restore_title">กู้คืนข้อมูลสำรองทั้งหมดใช่ไหม</string>
-    <string name="backup_restore_message">ข้อมูลสำรองจาก %1$s (RideScreen AA %2$s)\n\nจะแทนที่การตั้งค่า ทริป สถานที่ และรถในโทรศัพท์นี้ด้วยข้อมูลจากไฟล์สำรอง จากนั้นแอปจะรีสตาร์ท</string>
+    <string name="backup_restore_message">ข้อมูลสำรองจาก %1$s (RideScreen %2$s)\n\nจะแทนที่การตั้งค่า ทริป สถานที่ และรถในโทรศัพท์นี้ด้วยข้อมูลจากไฟล์สำรอง จากนั้นแอปจะรีสตาร์ท</string>
     <string name="backup_restore_confirm">กู้คืน</string>
 </resources>

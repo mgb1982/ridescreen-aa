@@ -31,8 +31,8 @@ Azi: %2$d min de la plecare la sosire · de obicei: %3$d min.</string>
     <string name="week_line_fuel_eur">Combustibil: cam %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">Combustibil: cam %1$s L</string>
     <string name="week_line_streak">🔥 Serie: %1$d zile la rând</string>
-    <string name="arrive_sms_home">Sunt în drum spre casă, ajung pe la %1$s (cam %2$d min). — mesaj automat de la RideScreen AA</string>
-    <string name="arrive_sms_work">Sunt în drum spre serviciu, ajung pe la %1$s (cam %2$d min). — mesaj automat de la RideScreen AA</string>
+    <string name="arrive_sms_home">Sunt în drum spre casă, ajung pe la %1$s (cam %2$d min). — mesaj automat de la RideScreen</string>
+    <string name="arrive_sms_work">Sunt în drum spre serviciu, ajung pe la %1$s (cam %2$d min). — mesaj automat de la RideScreen</string>
     <string name="arrive_sent">📨 %1$s știe că ajungi pe la %2$s</string>
     <string name="arrive_who">📨 Anunță când plec: %1$s</string>
     <string name="arrive_none">📨 Anunță pe cineva când plec…</string>
@@ -102,7 +102,7 @@ Azi: %2$d min de la plecare la sosire · de obicei: %3$d min.</string>
     <string name="tv_style">Stil</string>
     <string name="tv_map">Hartă</string>
     <string name="tv_cards">Cartele de deschidere și închidere (titlu, hartă și rezumat)</string>
-    <string name="tv_watermark">«Realizat cu RideScreen AA» pe cartela de închidere</string>
+    <string name="tv_watermark">«Realizat cu RideScreen» pe cartela de închidere</string>
     <string name="tv_speed_title">Viteză</string>
     <string name="tv_sync_title">Sincronizarea datelor</string>
     <string name="tv_sync_help">Dacă viteza sau harta merg înaintea imaginii sau în urma ei, decalează-le aici. Se aplică tuturor clipurilor, iar previzualizarea arată rezultatul.</string>
@@ -124,7 +124,7 @@ Azi: %2$d min de la plecare la sosire · de obicei: %3$d min.</string>
     <string name="tvl_time">TIMP</string>
     <string name="tvl_avg">MEDIE</string>
     <string name="tvl_max">VITEZĂ MAX.</string>
-    <string name="tvl_watermark">Realizat cu RideScreen AA</string>
+    <string name="tvl_watermark">Realizat cu RideScreen</string>
     <string name="tv_made_title">Videoclipuri făcute din acest tur</string>
     <string name="tv_button_made">🎬 Video · %1$d făcute</string>
     <string name="conn_detail_hus_wedged">Android Auto de pe telefon s-a blocat: a preluat conexiunea, dar nu răspunde. Repornește-i serverul head unit (butonul de mai jos: ⋮ → Oprește serverul head unit, apoi Pornește serverul head unit) și atinge din nou Conectează.</string>
@@ -161,9 +161,9 @@ Azi: %2$d min de la plecare la sosire · de obicei: %3$d min.</string>
     <string name="bike_picker_other">Altă moto (configurare automată)</string>
     <string name="bike_picker_menu">Model moto…</string>
     <string name="stat_speed_now">chiar acum</string>
-    <string name="remote_service_label">RideScreen AA · telecomandă ghidon</string>
+    <string name="remote_service_label">RideScreen · telecomandă ghidon</string>
     <string name="remote_service_summary">Lasă telecomanda de ghidon aleasă să controleze Android Auto pe bord.</string>
-    <string name="remote_service_desc">Citește doar tastele telecomenzii alese în RideScreen AA → Comenzi, și doar cât timp Android Auto e pe bord. Nu citește ecranul, ce scrii sau alte aplicații. Celelalte telecomenzi, moto și interfonul continuă să funcționeze normal.</string>
+    <string name="remote_service_desc">Citește doar tastele telecomenzii alese în RideScreen → Comenzi, și doar cât timp Android Auto e pe bord. Nu citește ecranul, ce scrii sau alte aplicații. Celelalte telecomenzi, moto și interfonul continuă să funcționeze normal.</string>
     <string name="remote_dedicated_title">Telecomandă doar pentru Android Auto</string>
     <string name="remote_dedicated_desc">Alege o telecomandă Bluetooth de ghidon: cât timp Android Auto e pe bord, butoanele ei mută lucrurile în Android Auto (+/− sus/jos, ‹/› stânga/dreapta, centru = OK, menținere = acasă, dublu = înapoi) și nu ating niciodată muzica sau volumul. Interfonul păstrează controlul muzicii.</string>
     <string name="remote_dedicated_pick">Alege telecomanda…</string>
@@ -173,7 +173,7 @@ Azi: %2$d min de la plecare la sosire · de obicei: %3$d min.</string>
     <string name="remote_dedicated_ready">✓ %1$s controlează Android Auto.</string>
     <string name="remote_dedicated_no_devices">Nicio telecomandă conectată. Asociaz-o în setările Bluetooth ale Android, apasă orice buton și reîncearcă. (Interfoanele și căștile nu apar aici: ele controlează în continuare muzica.)</string>
     <string name="remote_dedicated_remove">Elimină</string>
-    <string name="remote_dedicated_service_explain">Ca telecomanda să funcționeze cu telefonul blocat, activează «RideScreen AA · telecomandă ghidon» în Accesibilitate. Citește tastele telecomenzii doar cât timp Android Auto e pe bord.</string>
+    <string name="remote_dedicated_service_explain">Ca telecomanda să funcționeze cu telefonul blocat, activează «RideScreen · telecomandă ghidon» în Accesibilitate. Citește tastele telecomenzii doar cât timp Android Auto e pe bord.</string>
     <string name="help_interfaces">💡 Bordul original cât ești conectat</string>
     <string name="help_interfaces_title">💡 Bordul original cât ești conectat</string>
     <string name="help_interfaces_body">Conectează-te pe interfața de oglindire a ecranului bordului ca de obicei (la 125X, ecranul 3). Odată ce Android Auto e pe bord, poți trece pe altă interfață ca să vezi bordul original al moto: aplicația rămâne conectată și înregistrează în continuare turul, iar Android Auto rulează în fundal.\n\nRevino pe interfața de oglindire și Android Auto e acolo imediat.\n\nBordul își pornește Wi‑Fi-ul doar pe interfața aceea, deci prima conectare trebuie făcută acolo.</string>
@@ -189,7 +189,7 @@ Azi: %2$d min de la plecare la sosire · de obicei: %3$d min.</string>
     <string name="ext_control_copy">Copiază numele acțiunilor</string>
     <string name="ext_control_copied">Copiat</string>
     <string name="xiaomi_autostart_title">Se conectează singur pe Xiaomi</string>
-    <string name="xiaomi_autostart_body">Pe telefoanele Xiaomi, Redmi și POCO, RideScreen AA poate porni singur când se conectează Bluetooth-ul moto doar dacă «Pornire automată» e activată.\n\nActiveaz-o pentru RideScreen AA pe ecranul următor. Cât ești acolo, setează economisirea bateriei la «Fără restricții».</string>
+    <string name="xiaomi_autostart_body">Pe telefoanele Xiaomi, Redmi și POCO, RideScreen poate porni singur când se conectează Bluetooth-ul moto doar dacă «Pornire automată» e activată.\n\nActiveaz-o pentru RideScreen pe ecranul următor. Cât ești acolo, setează economisirea bateriei la «Fără restricții».</string>
     <string name="xiaomi_autostart_open">Deschide setările</string>
     <string name="stat_clock_fix">verifică ⚠ atinge</string>
     <string name="clock_fix_title">Setează ceasul bordului</string>

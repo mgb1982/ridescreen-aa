@@ -33,8 +33,8 @@
     <string name="share_rides">jazdy</string>
     <string name="share_hours">godzin na motocyklu</string>
     <string name="share_all_title">Wszystko, czym jeździłem od %1$s</string>
-    <string name="share_footer">Android Auto na ekranie motocykla · RideScreen AA</string>
-    <string name="share_text">Przejechane z RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto na ekranie motocykla · RideScreen</string>
+    <string name="share_text">Przejechane z RideScreen 🏍️</string>
     <string name="share_chooser">Udostępnij jazdę</string>
     <string name="all_rides_button">🗺 Wszystkie</string>
     <string name="all_rides_title">Wszystko, czym jeździłem</string>

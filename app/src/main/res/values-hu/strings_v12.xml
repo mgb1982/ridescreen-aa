@@ -33,8 +33,8 @@
     <string name="share_rides">utak</string>
     <string name="share_hours">óra motorozás</string>
     <string name="share_all_title">Mindent, amivel motoroztam %1$s óta</string>
-    <string name="share_footer">Android Auto a műszerfalon · RideScreen AA</string>
-    <string name="share_text">Motoroztam a RideScreen AA-val 🏍️</string>
+    <string name="share_footer">Android Auto a műszerfalon · RideScreen</string>
+    <string name="share_text">Motoroztam a RideScreennel 🏍️</string>
     <string name="share_chooser">Út megosztása</string>
     <string name="all_rides_button">🗺 Mind</string>
     <string name="all_rides_title">Mindent, amivel motoroztam</string>

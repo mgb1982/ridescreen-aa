@@ -37,7 +37,7 @@ object FullBackup {
     data class Result(val ok: Boolean, val message: String)
 
     fun suggestedFileName(): String =
-        "RideScreenAA-backup-" + SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date()) + ".zip"
+        "RideScreen-backup-" + SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date()) + ".zip"
 
     private fun manifest() = JSONObject()
         .put("format", FORMAT).put("version", VERSION)
@@ -138,13 +138,13 @@ object FullBackup {
                 while (e != null) {
                     if (e.name == "manifest.json") {
                         val m = JSONObject(readCapped(zip, MAX_MANIFEST).toString(Charsets.UTF_8))
-                        return if (m.optString("format") == FORMAT) m to null else null to "Not a RideScreen AA full backup"
+                        return if (m.optString("format") == FORMAT) m to null else null to "Not a RideScreen full backup"
                     }
                     e = zip.nextEntry
                 }
             }
         }
-        null to "Not a RideScreen AA full backup (no manifest)"
+        null to "Not a RideScreen full backup (no manifest)"
     } catch (e: Exception) { null to "Can't read the backup: ${e.message}" }
 
     /**

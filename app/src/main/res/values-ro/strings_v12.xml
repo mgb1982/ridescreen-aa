@@ -33,8 +33,8 @@
     <string name="share_rides">ture</string>
     <string name="share_hours">ore de condus</string>
     <string name="share_all_title">Tot ce am condus din %1$s</string>
-    <string name="share_footer">Android Auto pe bord · RideScreen AA</string>
-    <string name="share_text">Condus cu RideScreen AA 🏍️</string>
+    <string name="share_footer">Android Auto pe bord · RideScreen</string>
+    <string name="share_text">Condus cu RideScreen 🏍️</string>
     <string name="share_chooser">Partajează turul</string>
     <string name="all_rides_button">🗺 Toate</string>
     <string name="all_rides_title">Tot ce am condus</string>

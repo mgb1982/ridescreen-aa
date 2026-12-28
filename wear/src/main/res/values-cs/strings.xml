@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RideScreen AA</string>
+    <string name="app_name">RideScreen</string>
     <string name="status_no_phone">Žádná data z telefonu</string>
     <string name="status_streaming">● Připojeno k displeji</string>
     <string name="status_reconnecting">● Připojování znovu…</string>

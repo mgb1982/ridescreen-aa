@@ -32,7 +32,7 @@
     <string name="map_dash_circuit">Коло</string>
     <string name="map_dash_type_phone_hint">Друкуйте на клавіатурі ТЕЛЕФОНА…</string>
     <string name="map_dash_type_phone_status">⌨ Друкуйте на ТЕЛЕФОНІ — результати з’являться тут</string>
-    <string name="map_dash_open_app_on_phone">Відкрийте RideScreen AA на телефоні й друкуйте</string>
+    <string name="map_dash_open_app_on_phone">Відкрийте RideScreen на телефоні й друкуйте</string>
     <string name="map_dash_voice_type_on_phone">Введіть пошук на телефоні</string>
     <string name="map_dash_search_hint">Пошук місць або адрес</string>
     <string name="map_dash_gps_navigate_to">GPS… · навігація: %1$s</string>

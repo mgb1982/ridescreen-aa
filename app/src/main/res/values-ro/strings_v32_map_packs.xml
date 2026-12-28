@@ -16,7 +16,7 @@
     <string name="dash_pack_later">Mai târziu</string>
     <string name="dash_pack_title">Design RideScreen</string>
     <string name="dash_pack_open_label">Design RideScreen</string>
-    <string name="dash_pack_share_text">Designul de bord „%1$s” pentru RideScreen AA. Deschide fișierul cu aplicația ca să-l imporți.</string>
+    <string name="dash_pack_share_text">Designul de bord „%1$s” pentru RideScreen. Deschide fișierul cu aplicația ca să-l imporți.</string>
     <string name="dash_pack_create">Creează…</string>
     <string name="dash_pack_edit">Editează</string>
     <string name="dash_editor_leave">Ai modificări nesalvate. Ieși din editor?</string>

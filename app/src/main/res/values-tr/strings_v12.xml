@@ -33,8 +33,8 @@
     <string name="share_rides">sürüş</string>
     <string name="share_hours">sürüş saati</string>
     <string name="share_all_title">%1$s tarihinden beri sürdüğüm her şey</string>
-    <string name="share_footer">Ekranda Android Auto · RideScreen AA</string>
-    <string name="share_text">RideScreen AA ile sürüldü 🏍️</string>
+    <string name="share_footer">Ekranda Android Auto · RideScreen</string>
+    <string name="share_text">RideScreen ile sürüldü 🏍️</string>
     <string name="share_chooser">Sürüşü paylaş</string>
     <string name="all_rides_button">🗺 Tümü</string>
     <string name="all_rides_title">Sürdüğüm her şey</string>

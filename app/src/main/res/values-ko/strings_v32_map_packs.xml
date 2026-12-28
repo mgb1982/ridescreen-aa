@@ -16,7 +16,7 @@
     <string name="dash_pack_later">나중에</string>
     <string name="dash_pack_title">RideScreen 디자인</string>
     <string name="dash_pack_open_label">RideScreen 디자인</string>
-    <string name="dash_pack_share_text">RideScreen AA용 계기판 디자인 “%1$s”입니다. 앱으로 파일을 열면 가져올 수 있습니다.</string>
+    <string name="dash_pack_share_text">RideScreen용 계기판 디자인 “%1$s”입니다. 앱으로 파일을 열면 가져올 수 있습니다.</string>
     <string name="dash_pack_create">만들기…</string>
     <string name="dash_pack_edit">편집</string>
     <string name="dash_editor_leave">저장하지 않은 변경 사항이 있습니다. 편집기를 나갈까요?</string>

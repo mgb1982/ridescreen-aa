@@ -9,7 +9,7 @@
     <string name="conn_detail_bike_wifi_not_found">No trobo la Wi‑Fi de la moto: encén-la, posa el quadre a la interfície de screen mirroring (a la 125X, la 3) i torna a Connectar</string>
     <string name="wifi_picker_hint">Si Android pregunta si connectar a %1$s, prem Connecta: és la Wi‑Fi de la teva moto</string>
     <string name="wifi_off_title">Activa la Wi‑Fi</string>
-    <string name="wifi_off_message">RideScreen AA es connecta a la moto per Wi‑Fi i la del mòbil està apagada. Activa-la (no cal connectar-se a cap xarxa) i la connexió continuarà sola.</string>
+    <string name="wifi_off_message">RideScreen es connecta a la moto per Wi‑Fi i la del mòbil està apagada. Activa-la (no cal connectar-se a cap xarxa) i la connexió continuarà sola.</string>
     <string name="wifi_off_turn_on">Activa la Wi‑Fi</string>
     <string name="fuel_title">Benzineres a prop</string>
     <string name="fuel_pill">⛽ Benzineres a prop (preu SP95)</string>
@@ -17,7 +17,7 @@
     <string name="fuel_sort_distance">Més properes</string>
     <string name="fuel_locating">Buscant on ets…</string>
     <string name="fuel_loading">Consultant preus…</string>
-    <string name="fuel_no_location">Encara no hi ha ubicació: permet la ubicació a RideScreen AA i activa el GPS.</string>
+    <string name="fuel_no_location">Encara no hi ha ubicació: permet la ubicació a RideScreen i activa el GPS.</string>
     <string name="fuel_offline">No s\'han pogut consultar els preus. Revisa la connexió i torna-ho a provar.</string>
     <string name="fuel_only_spain">De moment els preus només estan disponibles a Espanya.</string>
     <string name="fuel_none">No hi ha benzineres amb SP95 a menys de %1$d km.</string>
@@ -42,7 +42,7 @@
     <string name="whats_new_title">Novetats de la v2.6.1</string>
     <string name="whats_new_body">🪟 Dissenys amb finestra d\'Android Auto: un disseny .rsdash pot reservar un rectangle on es veu Android Auto, amb les teves dades al voltant. A l\'editor és la capa «Android Auto».\n\n🎵 Talls de música amb l\'estalvi del dashboard: Android Auto ja no es rellança quan només està en silenci. (en proves)\n\n🧠 Memòria: l\'app allibera les cachés d\'imatges quan el sistema ho demana. (en proves)\n\n🩹 Arreglat un tancament en sortir l\'avís d\'actualització o del punt d\'accés amb la pantalla ja apagada.\n\n⏳ Pantalla d\'espera: «Esperant Android Auto… N s», amb una pista als 30 s.</string>
     <string name="whats_new_ok">Entesos</string>
-    <string name="whats_new_body_25">📊 El teu quadre, a la teva manera: 9 dissenys nous, color d\'accent, la teva foto de fons i pantalla partida Android Auto + dades.\n\n⏱️ Cronòmetre 0–60 i 0–100 km/h amb compte enrere al quadre.\n\n🏍️ El viatge es grava encara que portis el mòbil a la butxaca. Inclinació, forces G i pols als dashboards i vídeos, i un nou estil de vídeo HUD.\n\n⌚ Bloqueja la moto des del rellotge i actualitza l\'app del rellotge des del mòbil.\n\n🔌 OBD: el quilometratge de la moto i l\'accelerador reescalat per arribar al 100 %.\n\n🏠 Menús nous: Inici, Viatges, Moto i Ajustos (l\'Ajuda ara és a Ajustos).\n\n☕ RideScreen AA és gratuït, sense anuncis i el fa una sola persona amb la teva ajuda. Si t\'acompanya, pots donar-hi suport aquí sota.</string>
+    <string name="whats_new_body_25">📊 El teu quadre, a la teva manera: 9 dissenys nous, color d\'accent, la teva foto de fons i pantalla partida Android Auto + dades.\n\n⏱️ Cronòmetre 0–60 i 0–100 km/h amb compte enrere al quadre.\n\n🏍️ El viatge es grava encara que portis el mòbil a la butxaca. Inclinació, forces G i pols als dashboards i vídeos, i un nou estil de vídeo HUD.\n\n⌚ Bloqueja la moto des del rellotge i actualitza l\'app del rellotge des del mòbil.\n\n🔌 OBD: el quilometratge de la moto i l\'accelerador reescalat per arribar al 100 %.\n\n🏠 Menús nous: Inici, Viatges, Moto i Ajustos (l\'Ajuda ara és a Ajustos).\n\n☕ RideScreen és gratuït, sense anuncis i el fa una sola persona amb la teva ajuda. Si t\'acompanya, pots donar-hi suport aquí sota.</string>
     <string name="park_photo_need_camera">Permet la càmera per fer la foto de l\'aparcament</string>
     <string name="fit_open">🎯 Ajustar la pantalla al quadre (en directe)</string>
     <string name="fit_open_hint">Fletxes al mòbil i resultat en directe a la moto. Connecta primer per veure-ho al quadre.</string>
@@ -80,7 +80,7 @@
     <string name="bt_trigger_title">%1$s engegada</string>
     <string name="bt_trigger_text">Toca per connectar amb el quadre</string>
     <string name="mic_perm_title">Micròfon per a les ordres de veu</string>
-    <string name="mic_perm_message">Per fer servir «Ok Google», el botó de veu de l\'intercomunicador o el del rellotge mentre estàs connectat, RideScreen AA necessita el micròfon.\n\nTria «Mentre s\'utilitza l\'aplicació». Amb «Només aquesta vegada» o «Pregunta sempre», la veu pot deixar de funcionar a mig viatge.</string>
+    <string name="mic_perm_message">Per fer servir «Ok Google», el botó de veu de l\'intercomunicador o el del rellotge mentre estàs connectat, RideScreen necessita el micròfon.\n\nTria «Mentre s\'utilitza l\'aplicació». Amb «Només aquesta vegada» o «Pregunta sempre», la veu pot deixar de funcionar a mig viatge.</string>
     <string name="mic_perm_allow">Permet</string>
     <string name="mic_perm_settings">Obre la configuració</string>
     <string name="mic_perm_not_now">Ara no</string>

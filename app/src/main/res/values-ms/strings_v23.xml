@@ -31,8 +31,8 @@ Hari ini: %2$d min dari pintu ke pintu · biasa: %3$d min.</string>
     <string name="week_line_fuel_eur">Petrol: kira-kira %1$s € (%2$s L)</string>
     <string name="week_line_fuel_l">Petrol: kira-kira %1$s L</string>
     <string name="week_line_streak">🔥 Berturut-turut: %1$d hari</string>
-    <string name="arrive_sms_home">Dalam perjalanan pulang, saya sampai sekitar %1$s (kira-kira %2$d min). — mesej automatik daripada RideScreen AA</string>
-    <string name="arrive_sms_work">Dalam perjalanan ke tempat kerja, saya sampai sekitar %1$s (kira-kira %2$d min). — mesej automatik daripada RideScreen AA</string>
+    <string name="arrive_sms_home">Dalam perjalanan pulang, saya sampai sekitar %1$s (kira-kira %2$d min). — mesej automatik daripada RideScreen</string>
+    <string name="arrive_sms_work">Dalam perjalanan ke tempat kerja, saya sampai sekitar %1$s (kira-kira %2$d min). — mesej automatik daripada RideScreen</string>
     <string name="arrive_sent">📨 %1$s tahu anda akan tiba sekitar %2$s</string>
     <string name="arrive_who">📨 Beritahu apabila saya bertolak: %1$s</string>
     <string name="arrive_none">📨 Beritahu seseorang apabila saya bertolak…</string>
@@ -102,7 +102,7 @@ Hari ini: %2$d min dari pintu ke pintu · biasa: %3$d min.</string>
     <string name="tv_style">Gaya</string>
     <string name="tv_map">Peta</string>
     <string name="tv_cards">Kad pembuka dan penutup (tajuk, peta dan ringkasan)</string>
-    <string name="tv_watermark">«Dibuat dengan RideScreen AA» pada kad penutup</string>
+    <string name="tv_watermark">«Dibuat dengan RideScreen» pada kad penutup</string>
     <string name="tv_speed_title">Kelajuan</string>
     <string name="tv_sync_title">Menyegerakkan data</string>
     <string name="tv_sync_help">Jika kelajuan atau peta mendahului atau ketinggalan daripada gambar, anjakkan di sini. Ia dikenakan pada setiap klip dan pratonton menunjukkan hasilnya.</string>
@@ -124,7 +124,7 @@ Hari ini: %2$d min dari pintu ke pintu · biasa: %3$d min.</string>
     <string name="tvl_time">MASA</string>
     <string name="tvl_avg">PURATA</string>
     <string name="tvl_max">KELAJUAN TERTINGGI</string>
-    <string name="tvl_watermark">Dibuat dengan RideScreen AA</string>
+    <string name="tvl_watermark">Dibuat dengan RideScreen</string>
     <string name="tv_made_title">Video yang anda buat tentang perjalanan ini</string>
     <string name="tv_button_made">🎬 Video · %1$d dibuat</string>
     <string name="conn_detail_hus_wedged">Android Auto pada telefon tersangkut: ia mengambil sambungan tetapi tidak menjawab. Mulakan semula pelayan unit kepalanya (butang di bawah: ⋮ → Stop head unit server, kemudian Start head unit server) dan ketik Sambung sekali lagi.</string>
@@ -161,9 +161,9 @@ Hari ini: %2$d min dari pintu ke pintu · biasa: %3$d min.</string>
     <string name="bike_picker_other">Motosikal lain (persediaan automatik)</string>
     <string name="bike_picker_menu">Model motosikal…</string>
     <string name="stat_speed_now">sekarang</string>
-    <string name="remote_service_label">RideScreen AA · alat kawalan hendal</string>
+    <string name="remote_service_label">RideScreen · alat kawalan hendal</string>
     <string name="remote_service_summary">Membolehkan alat kawalan hendal pilihan anda mengawal Android Auto pada papan pemuka.</string>
-    <string name="remote_service_desc">Hanya membaca kekunci alat kawalan yang anda pilih dalam RideScreen AA → Kawalan, dan hanya semasa Android Auto berada pada papan pemuka. Ia tidak membaca skrin, apa yang anda taip atau apl lain. Alat kawalan lain, motosikal dan interkom anda terus berfungsi seperti biasa.</string>
+    <string name="remote_service_desc">Hanya membaca kekunci alat kawalan yang anda pilih dalam RideScreen → Kawalan, dan hanya semasa Android Auto berada pada papan pemuka. Ia tidak membaca skrin, apa yang anda taip atau apl lain. Alat kawalan lain, motosikal dan interkom anda terus berfungsi seperti biasa.</string>
     <string name="remote_dedicated_title">Alat kawalan khas Android Auto</string>
     <string name="remote_dedicated_desc">Pilih alat kawalan hendal Bluetooth: semasa Android Auto berada pada papan pemuka, butangnya menggerakkan Android Auto (+/− atas/bawah, ‹/› kiri/kanan, tengah = OK, tekan lama = utama, dua kali = kembali) dan tidak pernah menyentuh muzik atau kelantangan. Interkom anda terus mengawal muzik.</string>
     <string name="remote_dedicated_pick">Pilih alat kawalan…</string>
@@ -173,7 +173,7 @@ Hari ini: %2$d min dari pintu ke pintu · biasa: %3$d min.</string>
     <string name="remote_dedicated_ready">✓ %1$s mengawal Android Auto.</string>
     <string name="remote_dedicated_no_devices">Tiada alat kawalan disambungkan. Gandingkan dalam tetapan Bluetooth Android, tekan mana-mana butangnya dan cuba lagi. (Interkom dan fon kepala tidak muncul di sini: ia terus mengawal muzik.)</string>
     <string name="remote_dedicated_remove">Alih keluar</string>
-    <string name="remote_dedicated_service_explain">Supaya alat kawalan berfungsi semasa telefon dikunci, hidupkan “RideScreen AA · alat kawalan hendal” dalam Kebolehcapaian. Ia hanya membaca kekunci alat kawalan itu semasa Android Auto berada pada papan pemuka.</string>
+    <string name="remote_dedicated_service_explain">Supaya alat kawalan berfungsi semasa telefon dikunci, hidupkan “RideScreen · alat kawalan hendal” dalam Kebolehcapaian. Ia hanya membaca kekunci alat kawalan itu semasa Android Auto berada pada papan pemuka.</string>
     <string name="help_interfaces">💡 Papan pemuka asal semasa bersambung</string>
     <string name="help_interfaces_title">💡 Papan pemuka asal semasa bersambung</string>
     <string name="help_interfaces_body">Sambung pada antara muka pencerminan skrin papan pemuka seperti biasa (pada 125X, skrin 3). Apabila Android Auto sudah ada pada papan pemuka, anda boleh beralih ke antara muka lain untuk melihat papan pemuka asal motosikal: apl kekal bersambung dan terus merekod perjalanan, dan Android Auto terus berjalan di latar belakang.\n\nKembali ke antara muka pencerminan skrin dan Android Auto terus ada.\n\nPapan pemuka hanya menghidupkan Wi‑Fi pada antara muka itu, jadi sambungan pertama mesti dibuat di situ.</string>
@@ -189,7 +189,7 @@ Hari ini: %2$d min dari pintu ke pintu · biasa: %3$d min.</string>
     <string name="ext_control_copy">Salin nama tindakan</string>
     <string name="ext_control_copied">Disalin</string>
     <string name="xiaomi_autostart_title">Sambung sendiri pada Xiaomi</string>
-    <string name="xiaomi_autostart_body">Pada telefon Xiaomi, Redmi dan POCO, RideScreen AA hanya boleh bermula sendiri apabila Bluetooth motosikal bersambung jika “Autostart” dihidupkan.\n\nHidupkannya untuk RideScreen AA pada skrin seterusnya. Sementara di situ, tetapkan penjimat bateri kepada “Tiada sekatan”.</string>
+    <string name="xiaomi_autostart_body">Pada telefon Xiaomi, Redmi dan POCO, RideScreen hanya boleh bermula sendiri apabila Bluetooth motosikal bersambung jika “Autostart” dihidupkan.\n\nHidupkannya untuk RideScreen pada skrin seterusnya. Sementara di situ, tetapkan penjimat bateri kepada “Tiada sekatan”.</string>
     <string name="xiaomi_autostart_open">Buka tetapan</string>
     <string name="stat_clock_fix">semak ⚠ ketik</string>
     <string name="clock_fix_title">Tetapkan jam papan pemuka</string>
