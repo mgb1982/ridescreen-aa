@@ -3645,6 +3645,106 @@
       "added": "2026-12-07"
     },
     {
+      "id": "taxi-vertical",
+      "version": 1,
+      "name": {
+        "es": "El taxímetro vertical",
+        "en": "Vertical The Taxi Meter",
+        "ca": "El taxímetre vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Desde el asiento de atrás de un taxi, con el mapa en la pantalla: la velocidad corre en el taxímetro y los datos salen impresos en el recibo. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. Needs RideScreen AA 3.1 or, on iPhone, version 1.5. From the back seat of a taxi, with the map on its screen: the speed runs on the meter and the readings come printed on the receipt. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. Necessita RideScreen AA 3.1 o, a l'iPhone, la 1.5. Des del seient del darrere d'un taxi, amb el mapa a la pantalla: la velocitat corre al taxímetre i les dades surten impreses al rebut. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "taxi-vertical.rsdash",
+      "size": 392902,
+      "sha256": "1f5aff230e1232f248bfe126d0aea82a13b5e9f4fcfccd7cd9b30cb4db76e8d3",
+      "preview": "taxi-vertical-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "nevera-vertical",
+      "version": 1,
+      "name": {
+        "es": "La nevera vertical",
+        "en": "Vertical The Fridge",
+        "ca": "La nevera vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. La puerta de la nevera, con el mapa cogido con imanes: la velocidad va en números de colores y las revoluciones son una fila de frutas. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. The fridge door, with the map held up by magnets: the speed is in colourful numbers and the revs are a row of fruit. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. La porta de la nevera, amb el mapa agafat amb imants: la velocitat va en números de colors i les revolucions són una filera de fruites. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "nevera-vertical.rsdash",
+      "size": 845279,
+      "sha256": "94393fb0a3c670a5beedd15d54e343faae71ca738fa64739fa966bad745c9d0d",
+      "preview": "nevera-vertical-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "mesa-del-capitan-vertical",
+      "version": 1,
+      "name": {
+        "es": "La mesa del capitán vertical",
+        "en": "Vertical The Captain's Table",
+        "ca": "La taula del capità vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. La mesa de un capitán pirata: tu mapa va en el pergamino, la velocidad en oro y las revoluciones se pagan en doblones. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. Needs RideScreen AA 3.1 or, on iPhone, version 1.5. A pirate captain's table: your map is on the parchment, the speed is in gold and the revs are paid in doubloons. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. Necessita RideScreen AA 3.1 o, a l'iPhone, la 1.5. La taula d'un capità pirata: el teu mapa va al pergamí, la velocitat en or i les revolucions es paguen en doblons. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "mesa-del-capitan-vertical.rsdash",
+      "size": 1324844,
+      "sha256": "8c925499a82f59e9e6d56326c5380c2264f5ff06d380522e11cc1eefffaf4b89",
+      "preview": "mesa-del-capitan-vertical-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
+      "id": "escaner-vertical",
+      "version": 1,
+      "name": {
+        "es": "Escáner de neumáticos vertical",
+        "en": "Vertical Tyre Scanner",
+        "ca": "Escàner de pneumàtics vertical"
+      },
+      "description": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El puesto de un taller de carreras, con el mapa en el centro, dos neumáticos en el escáner y las revoluciones en una fila de luces. De día y de noche.",
+        "en": "Only for dashes with a vertical screen: on a horizontal one it is cut off. A bay in a racing workshop, with the map in the middle, two tyres on the scanner and the revs on a row of lights. Day and night.",
+        "ca": "Només per a quadres amb pantalla vertical: en un d'horitzontal surt tallat. El lloc d'un taller de curses, amb el mapa al centre, dos pneumàtics a l'escàner i les revolucions en una filera de llums. De dia i de nit."
+      },
+      "author": "RideScreen",
+      "file": "escaner-vertical.rsdash",
+      "size": 450220,
+      "sha256": "ea08be75716b0a3b29514bceab79cfc7db23d686734847dd582c16e3a8a2b7a7",
+      "preview": "escaner-vertical-noche.jpg",
+      "hasMap": true,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "vertical"
+    },
+    {
       "id": "surtidor-vertical",
       "version": 1,
       "name": {

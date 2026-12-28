@@ -409,6 +409,18 @@ SEED = {
     "noria-vertical": {
         "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. La feria: la noria gira con la velocidad y sus bombillas se encienden con las revoluciones. De día y de noche.",
         "platforms": ["android", "ios"]},
+    "taxi-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. Desde el asiento de atrás de un taxi, con el mapa en la pantalla: la velocidad corre en el taxímetro y los datos salen impresos en el recibo. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "nevera-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. La puerta de la nevera, con el mapa cogido con imanes: la velocidad va en números de colores y las revoluciones son una fila de frutas. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "mesa-del-capitan-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. Necesita RideScreen AA 3.1 o, en iPhone, la 1.5. La mesa de un capitán pirata: tu mapa va en el pergamino, la velocidad en oro y las revoluciones se pagan en doblones. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "escaner-vertical": {
+        "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El puesto de un taller de carreras, con el mapa en el centro, dos neumáticos en el escáner y las revoluciones en una fila de luces. De día y de noche.",
+        "platforms": ["android", "ios"]},
 }
 NEWEST = 12                   # designs in the "just arrived" row
 

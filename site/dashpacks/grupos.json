@@ -354,6 +354,10 @@
         "zh": "竖屏"
       },
       "packs": [
+        "taxi-vertical",
+        "nevera-vertical",
+        "mesa-del-capitan-vertical",
+        "escaner-vertical",
         "surtidor-vertical",
         "pinball-vertical",
         "cosmonauta-vertical",

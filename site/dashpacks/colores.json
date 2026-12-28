@@ -95,5 +95,9 @@
  "cara-a-vertical": ["#DAD9D3", "#22281C", "#2A170C", "#FFC46A"],
  "tokio-vertical": ["#A6DCF4", "#12284C", "#1E1458", "#FF9AC8"],
  "barcelona-vertical": ["#8EC3EC", "#0F2342", "#35204F", "#FFC27A"],
- "noria-vertical": ["#8FD0EE", "#0B2433", "#1A1238", "#FFC84A"]
+ "noria-vertical": ["#8FD0EE", "#0B2433", "#1A1238", "#FFC84A"],
+ "taxi-vertical": ["#BFE0F2", "#1C1C22", "#1A1430", "#FFC81F"],
+ "nevera-vertical": ["#A8E2D4", "#8A0F1F", "#123A42", "#FF6A80"],
+ "mesa-del-capitan-vertical": ["#C98F55", "#2C1708", "#22100A", "#FFD56A"],
+ "escaner-vertical": ["#DCE7F2", "#0A4FA8", "#07101F", "#35D8FF"]
 }
