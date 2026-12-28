@@ -531,7 +531,7 @@ class AndroidAutoService : Service() {
             }
             GpsScreenWatch.Step.CONFIRMED -> LogBus.log("[GPX] the GPS is back with the screen on: it stays on")
             GpsScreenWatch.Step.LET_GO -> {
-                LogBus.log("[GPX] the screen is no longer held for the GPS")
+                LogBus.log("[GPX] the screen is no longer held for the GPS (last position ${if (fixAt == 0L) "never" else "${(now - fixAt) / 1000} s ago"})")
                 if (!AppSettings.mapNeedsScreen(this)) releaseScreenWake()
             }
             GpsScreenWatch.Step.NONE -> Unit

@@ -8,6 +8,9 @@ package dev.zanderp.opencfmoto
  * Galaxy S25; the same on the virtual phone with such a saver). When the own map is on the dash, the screen is off and
  * the GPS stops, the screen is turned on, and held on if that brings the GPS back.
  *
+ * With no saver to blame it may just be a tunnel, and the GPS comes back at the end of it. So the first time the screen is
+ * let go again; it is held only when the GPS stops once more soon after the screen goes off.
+ *
  * Pure state: [AndroidAutoService] calls [tick] with what it sees and does what it says. Times are elapsedRealtime.
  */
 internal class GpsScreenWatch {
@@ -17,7 +20,7 @@ internal class GpsScreenWatch {
         LIGHT,
         /** The GPS is back with the screen on: it stays on. */
         CONFIRMED,
-        /** Let the screen go: it was not that, the cause is gone, the map ended or the rider keeps turning it off. */
+        /** Let the screen go: not sure it was that, the cause is gone, the map ended or the rider keeps turning it off. */
         LET_GO,
     }
 
@@ -29,6 +32,9 @@ internal class GpsScreenWatch {
     private var litAt = 0L
     private var quietAt = 0L
     private var bySaver = false
+    /** It came back with the screen on, once and with no saver to blame: a tunnel or the phone itself. */
+    private var suspect = false
+    private var again = false
     private var turnedOff = 0
 
     /** The screen is wanted on because of the GPS. */
@@ -42,16 +48,18 @@ internal class GpsScreenWatch {
         if (!mapOn) {
             val held = holds
             state = State.IDLE
-            mapOnAt = 0L; seenOnAt = 0L; litAt = 0L; turnedOff = 0
+            mapOnAt = 0L; seenOnAt = 0L; litAt = 0L; turnedOff = 0; suspect = false
             return if (held) Step.LET_GO else Step.NONE
         }
         if (mapOnAt == 0L) mapOnAt = now
         val step = when (state) {
-            State.IDLE -> if (!screenOn && lost(now, fixAt, saverCuts)) light(now, saverCuts) else Step.NONE
+            State.IDLE -> if (!screenOn && lost(now, fixAt, saverCuts)) light(now, fixAt, saverCuts) else Step.NONE
             State.TRYING, State.HELD -> when {
                 bySaver && !saverCuts -> letGo(now, State.IDLE)
-                !screenOn -> if (lost(now, fixAt, saverCuts)) light(now, saverCuts) else Step.NONE
-                state == State.TRYING && fixAt > litAt -> { state = State.HELD; Step.CONFIRMED }
+                !screenOn -> if (lost(now, fixAt, saverCuts)) light(now, fixAt, saverCuts) else Step.NONE
+                state == State.TRYING && fixAt > litAt ->
+                    if (bySaver || again) { state = State.HELD; Step.CONFIRMED }
+                    else { suspect = true; letGo(now, State.IDLE) }
                 // Without a saver to blame it was a tunnel or a garage. With one, letting go would only cut it again.
                 state == State.TRYING && !bySaver && now - litAt >= TRY_MS -> letGo(now, State.QUIET)
                 else -> Step.NONE
@@ -71,10 +79,13 @@ internal class GpsScreenWatch {
         fixAt == 0L -> false
         // Already without GPS when the screen went off: the screen has nothing to do with it.
         fixAt < seenOnAt - ALIVE_MS -> false
-        else -> now - fixAt >= if (state == State.HELD) KNOWN_CAUSE_MS else UNKNOWN_CAUSE_MS
+        else -> now - fixAt >= if (state == State.HELD || stoppedAgain(fixAt)) KNOWN_CAUSE_MS else UNKNOWN_CAUSE_MS
     }
 
-    private fun light(now: Long, saverCuts: Boolean): Step {
+    private fun stoppedAgain(fixAt: Long) = suspect && fixAt - seenOnAt <= SOON_MS
+
+    private fun light(now: Long, fixAt: Long, saverCuts: Boolean): Step {
+        again = stoppedAgain(fixAt)
         turnedOff = if (litAt != 0L && now - litAt < INSISTS_MS) turnedOff + 1 else 0
         if (turnedOff >= MAX_TURNED_OFF) return letGo(now, State.QUIET)
         if (state != State.HELD) state = State.TRYING
@@ -101,6 +112,8 @@ internal class GpsScreenWatch {
         /** The screen goes off again this soon after being lit, [MAX_TURNED_OFF] times: the rider wants it off. */
         const val INSISTS_MS = 30_000L
         const val MAX_TURNED_OFF = 3
+        /** A second stop this soon after the screen goes off is the phone's doing, not another tunnel. */
+        const val SOON_MS = 60_000L
 
         /**
          * Whether a battery saver with this [android.os.PowerManager.getLocationPowerSaveMode] cuts the GPS when the screen

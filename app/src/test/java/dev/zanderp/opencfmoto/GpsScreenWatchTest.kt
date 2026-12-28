@@ -41,10 +41,13 @@ class GpsScreenWatchTest {
         assertEquals(listOf(Step.CONFIRMED), ride(10, screen = true, gps = true, saver = true))
     }
 
-    @Test fun anUnknownCauseWaitsLongerAndIsConfirmedByTheGps() {
+    @Test fun anUnknownCauseWaitsLongerAndIsHeldTheSecondTime() {
         ride(30, screen = true, gps = true)
         assertEquals(emptyList<Step>(), ride(60, screen = false, gps = true))
         assertEquals(emptyList<Step>(), ride(15, screen = false, gps = false))
+        assertEquals(listOf(Step.LIGHT), ride(5, screen = false, gps = false))
+        assertEquals(listOf(Step.LET_GO), ride(30, screen = true, gps = true))
+        // The screen goes off by itself and the GPS with it, again: it is the phone.
         assertEquals(listOf(Step.LIGHT), ride(5, screen = false, gps = false))
         assertEquals(listOf(Step.CONFIRMED), ride(60, screen = true, gps = true))
         // Known by now: turned off by hand, it does not take 20 s again.
@@ -60,6 +63,16 @@ class GpsScreenWatchTest {
         // Out of it, and into another one.
         assertEquals(emptyList<Step>(), ride(30, screen = false, gps = true))
         assertEquals(listOf(Step.LIGHT), ride(20, screen = false, gps = false))
+    }
+
+    @Test fun shortTunnelsDoNotLeaveTheScreenOnForTheRestOfTheRide() {
+        ride(30, screen = true, gps = true)
+        repeat(4) {
+            ride(300, screen = false, gps = true)
+            assertEquals(listOf(Step.LIGHT), ride(20, screen = false, gps = false))
+            assertEquals(listOf(Step.LET_GO), ride(20, screen = true, gps = true))
+            assertFalse(w.holds)
+        }
     }
 
     @Test fun screenOffWhenTheGpsWasAlreadyLost() {
