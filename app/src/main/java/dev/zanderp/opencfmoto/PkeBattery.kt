@@ -374,6 +374,8 @@ object PkeBattery {
     fun noteLocked(ctx: Context, locked: Boolean) {
         val prev = last(ctx)
         save(ctx, Reading(prev?.volts, locked, System.currentTimeMillis(), prev?.voltsAtMs ?: 0L))
+        // Asked from the widget itself, the app may not be opened for hours: without this it went on saying the old state.
+        try { ControlWidget.onReading(ctx) } catch (_: Exception) {}
     }
 
     class Live internal constructor(private val ctx: Context, private val pke: String, private val link: Link) {
