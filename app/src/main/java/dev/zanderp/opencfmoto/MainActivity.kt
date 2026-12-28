@@ -1001,7 +1001,7 @@ class MainActivity : AppCompatActivity() {
             private val run = Runnable {
                 val q = destField.text?.toString()?.trim().orEmpty()
                 // Live suggestions only while OUR map is on the bike — not while Android Auto is live.
-                if (q.length >= 2 && GpxSession.active && DashRemote.isAvailable) DashRemote.submit(q)
+                if (q.length >= 2 && GpxSession.active && DashRemote.isAvailable) DashRemote.submit(q, typing = true)
             }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}

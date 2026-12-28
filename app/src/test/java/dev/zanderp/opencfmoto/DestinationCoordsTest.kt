@@ -20,7 +20,7 @@ class DestinationCoordsTest {
             assertFalse(DestinationFlow.ownMapOnBike)
             GpxSession.prepareFreeRide()
             assertFalse("a map nobody is showing on the bike", DestinationFlow.ownMapOnBike)
-            DashRemote.setHandler { }
+            DashRemote.setHandler { _, _ -> }
             assertTrue(DestinationFlow.ownMapOnBike)
             GpxSession.clear()
             assertFalse("a handler left behind by a session that ended", DestinationFlow.ownMapOnBike)

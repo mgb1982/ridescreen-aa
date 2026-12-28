@@ -12,13 +12,13 @@ package dev.zanderp.opencfmoto
  * keyboard/focus handler so a bike tap can raise the phone IME.
  */
 object DashRemote {
-    @Volatile private var handler: ((String) -> Unit)? = null
+    @Volatile private var handler: ((String, Boolean) -> Unit)? = null
     @Volatile private var typeOnPhone: (() -> Unit)? = null
 
     /** True when a dash is bound and can receive a search (e.g. projected to the bike). */
     val isAvailable: Boolean get() = handler != null
 
-    fun setHandler(h: ((String) -> Unit)?) {
+    fun setHandler(h: ((String, Boolean) -> Unit)?) {
         handler = h
     }
 
@@ -26,12 +26,12 @@ object DashRemote {
         typeOnPhone = h
     }
 
-    /** Send a search query to the active dash. Returns false if no dash is listening. */
-    fun submit(query: String): Boolean {
+    /** Send a search query to the active dash; [typing]: the rider hasn't finished it. Returns false if no dash is listening. */
+    fun submit(query: String, typing: Boolean = false): Boolean {
         val q = query.trim()
         if (q.isEmpty()) return false
         val h = handler ?: return false
-        h(q)
+        h(q, typing)
         return true
     }
 

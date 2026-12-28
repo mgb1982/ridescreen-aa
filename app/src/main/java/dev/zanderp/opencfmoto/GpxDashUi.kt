@@ -1171,8 +1171,15 @@ class GpxDashUi(
                 if (searchInput.text.isNullOrBlank()) showIdle()
             } else if (GroupRide.revision != seenGroupRev) refreshGroup()
         }
-        fun runDashSearch(query: String) {
+        var askedText = ""
+        var dashSearch = 0   // an answer to older letters never covers a newer search, whichever kind they are
+        /** [typing]: only the server that allows it is asked, one letter after another; the button and Enter ask everything. */
+        fun runDashSearch(query: String, typing: Boolean = false) {
             val q = query.trim()
+            // The same text comes twice from the phone's keyboard, and Enter may come before the pause of the last letter is over.
+            if (typing && q == askedText) return
+            askedText = q
+            val mine = ++dashSearch
             if (q.isEmpty()) {
                 showIdle()
                 return
@@ -1186,19 +1193,20 @@ class GpxDashUi(
             fun offline(orElse: () -> Unit) = Thread({
                 val found = try { OfflinePoiIndex.search(context, q, nearLat, nearLon) } catch (_: Exception) { emptyList() }
                 main.post {
-                    if (!isAlive() || released) return@post
+                    if (!isAlive() || released || mine != dashSearch) return@post
                     if (found.isNotEmpty()) showSearchResults(found) else orElse()
                 }
             }, "offline-search").start()
             NominatimSearch.searchAsync(
                 q, nearLat, nearLon,
+                liveOnly = typing,
                 source = "dash_map",
                 onResult = { list -> main.post {
-                    if (!isAlive() || released) return@post
+                    if (!isAlive() || released || mine != dashSearch) return@post
                     if (list.isNotEmpty()) showSearchResults(list) else offline { showSearchResults(list) }
                 } },
                 onError = { err -> main.post {
-                    if (!isAlive() || released) return@post
+                    if (!isAlive() || released || mine != dashSearch) return@post
                     offline { searchStatus.text = err }
                 } },
             )
@@ -1217,6 +1225,7 @@ class GpxDashUi(
                 searchStatus.text = context.getString(R.string.map_dash_need_gps_poi)
                 return
             }
+            dashSearch++
             searchStatus.text = context.getString(R.string.map_dash_finding_nearby, chip.label)
             searchResults.removeAllViews()
             // Offline area first (instant, no data). Then a real Overpass "around me" tag search —
@@ -1527,7 +1536,7 @@ class GpxDashUi(
         root.findViewById<View>(R.id.gpx_search_close).setOnClickListener { hideSheets() }
         dimmer.setOnClickListener { hideSheets() }
         // Phone → dash search bridge: the phone keyboard types into this (projected) search.
-        DashRemote.setHandler { q ->
+        DashRemote.setHandler { q, typing ->
             main.post {
                 if (!isAlive() || released) return@post
                 menuPanel.visibility = View.GONE
@@ -1537,7 +1546,7 @@ class GpxDashUi(
                 searchPanel.bringToFront()
                 searchInput.setText(q)
                 searchInput.setSelection(q.length)
-                runDashSearch(q)
+                runDashSearch(q, typing)
             }
         }
         root.findViewById<View>(R.id.gpx_search_go).setOnClickListener {
@@ -1552,7 +1561,7 @@ class GpxDashUi(
             if (!isAlive() || released) return@Runnable
             if (searchPanel.visibility != View.VISIBLE) return@Runnable
             val q = searchInput.text?.toString()?.trim().orEmpty()
-            if (q.length >= 2) runDashSearch(q)
+            if (q.length >= 2) runDashSearch(q, typing = true)
         }
         searchInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -1561,6 +1570,7 @@ class GpxDashUi(
                 main.removeCallbacks(suggestRunnable)
                 val q = s?.toString()?.trim().orEmpty()
                 if (q.length < 2) {
+                    dashSearch++; askedText = ""
                     showIdle()
                     return
                 }

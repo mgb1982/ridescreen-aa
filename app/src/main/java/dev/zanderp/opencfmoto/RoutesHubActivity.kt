@@ -287,7 +287,7 @@ class RoutesHubActivity : AppCompatActivity() {
         liveSearch = Runnable {
             val q = field.text?.toString()?.trim().orEmpty()
             // Live suggestions on the dash while typing (only while our own map is on the bike), as Home did.
-            if (q.length >= 2 && GpxSession.active && DashRemote.isAvailable) DashRemote.submit(q)
+            if (q.length >= 2 && GpxSession.active && DashRemote.isAvailable) DashRemote.submit(q, typing = true)
             searchOnPhone(q, results, goButton) { place ->
                 hideKeyboard()
                 field.setText("")

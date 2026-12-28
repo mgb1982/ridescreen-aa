@@ -72,6 +72,9 @@ object NominatimSearch {
     private const val PHOTON_TIMEOUT_MS = 5_000
     /** Nominatim can't be reached from mainland China (25 Dec 2026): each search that needed it waited in vain, then said it failed. */
     private val nominatimPause = ServerPause(10 * 60_000L)
+    private val photonGate = PhotonGate()
+    /** For [photonGate]: the phone setting its clock back must not leave the search waiting. */
+    private fun ticks() = System.nanoTime() / 1_000_000
 
     fun search(
         query: String, nearLat: Double? = null, nearLon: Double? = null, liveOnly: Boolean = false,
@@ -87,7 +90,12 @@ object NominatimSearch {
         val number = PlaceSearchLogic.houseNumber(q)
         val result = if (nearLat != null && nearLon != null) {
             val t0 = System.currentTimeMillis()
-            val asked = runCatching { searchPhotonBiased(q, nearLat, nearLon) }.onFailure { LogBus.log("[search] Photon failed: $it") }
+            if (liveOnly && !waitForPhoton(q, cacheKey, wanted)) return emptyList()
+            // Told off a moment ago: "Go" asks the other server instead of insisting, unless that one can't be reached here.
+            val leaveIt = !liveOnly && photonGate.pausedMs(ticks()) > 0 && !nominatimPause.on(t0)
+            val asked = if (leaveIt) Result.failure(IOException("Photon is being left alone")) else runCatching { askPhoton(q, nearLat, nearLon, cacheKey) }
+                .onFailure { LogBus.log("[search] Photon failed: $it" + photonGate.pausedMs(ticks()).let { ms -> if (ms > 0) " · left alone for ${(ms + 999) / 1000} s" else "" }) }
+            if (liveOnly) asked.exceptionOrNull()?.let { throw it }
             var photon = asked.getOrDefault(emptyList())
             if (!wanted()) return emptyList()
             // A street with its number: Photon often answers with the street alone. Nominatim knows the door
@@ -104,13 +112,42 @@ object NominatimSearch {
             if (photon.isNotEmpty() || liveOnly) rankScored(photon, q, nearLat, nearLon)
             else rankScored(askNominatim(q, nearLat, nearLon, asked.isSuccess), q, nearLat, nearLon)
         } else if (liveOnly) {
-            emptyList()
+            if (!waitForPhoton(q, cacheKey, wanted)) return emptyList()
+            rankScored(askPhoton(q, null, null, cacheKey), q, null, null)
         } else {
             rankScored(searchAnywhere(q), q, nearLat, nearLon)
         }
         // A live (Photon-only) answer is not kept: the full search may add the exact door from Nominatim.
         if (result.isNotEmpty() && !liveOnly) cachePut(cacheKey, result)
         return result
+    }
+
+    /** While typing: waits for its turn. False: not wanted any more. Throws when the server is being left alone for longer than that. */
+    private fun waitForPhoton(q: String, key: String, wanted: () -> Boolean): Boolean {
+        while (wanted()) {
+            if (synchronized(photonCache) { key in photonCache }) return true   // the phone's list and the dash ask the same at once
+            val now = ticks()
+            if (photonGate.pausedMs(now) > PhotonGate.WORTH_WAITING_MS) throw IOException("Map service temporarily unavailable")
+            val ms = photonGate.takeTurn(now, if (PhotonGate.mayBeATown(q)) 2 else 1)
+            if (ms <= 0) return true
+            Thread.sleep(minOf(ms, 100L))
+        }
+        return false
+    }
+
+    private fun askPhoton(q: String, nearLat: Double?, nearLon: Double?, key: String): List<ScoredPlace> {
+        synchronized(photonCache) { photonCache[key] }?.let { return it }
+        return try {
+            val (found, whole) = if (nearLat != null && nearLon != null) searchPhotonBiased(q, nearLat, nearLon)
+                else fetchPhoton(q, null, null, limit = 12, settlementsOnly = false) to true
+            photonGate.answered()
+            if (whole) synchronized(photonCache) { photonCache[key] = found }
+            found
+        } catch (e: IOException) {
+            // No internet at all is not the server's doing.
+            if (e !is java.net.UnknownHostException) photonGate.refused(ticks())
+            throw e
+        }
     }
 
     /** Nominatim, unless it is known not to answer here. [photonAnswered]: there is internet, so not reaching it is its own fault. */
@@ -148,6 +185,11 @@ object NominatimSearch {
             size > CACHE_MAX
     }
 
+    /** What Photon said, so that going back a letter or pressing "Go" doesn't ask it the same again. */
+    private val photonCache = object : LinkedHashMap<String, List<ScoredPlace>>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<ScoredPlace>>) = size > CACHE_MAX
+    }
+
     private fun cacheKey(q: String, lat: Double?, lon: Double?): String {
         val near = if (lat != null && lon != null) "%.2f,%.2f".format(lat, lon) else "-"
         return "${q.lowercase()}|$near"
@@ -159,18 +201,21 @@ object NominatimSearch {
     /**
      * Two Photon queries, then one rank:
      * 1) general autocomplete (POIs / streets / everything near you)
-     * 2) settlements only (city/town/municipality) so "Cons" → Constanța, not a metro stop
+     * 2) settlements only (city/town/municipality) so "Cons" → Constanța, not a metro stop; not when there is a number: an address
+     *
+     * With whether both were answered.
      */
-    private fun searchPhotonBiased(query: String, nearLat: Double, nearLon: Double): List<ScoredPlace> {
+    private fun searchPhotonBiased(query: String, nearLat: Double, nearLon: Double): Pair<List<ScoredPlace>, Boolean> {
+        if (!PhotonGate.mayBeATown(query)) return fetchPhoton(query, nearLat, nearLon, limit = 12, settlementsOnly = false) to true
         // Both at once: one after the other doubled the wait for every suggestion.
-        var settlements: List<ScoredPlace> = emptyList()
+        var settlements: List<ScoredPlace>? = null
         val side = thread(name = "place-search-towns") {
-            settlements = runCatching { fetchPhoton(query, nearLat, nearLon, limit = 10, settlementsOnly = true) }
-                .getOrDefault(emptyList())
+            settlements = runCatching { fetchPhoton(query, nearLat, nearLon, limit = 10, settlementsOnly = true) }.getOrNull()
         }
         val general = fetchPhoton(query, nearLat, nearLon, limit = 12, settlementsOnly = false)
         side.join(PHOTON_TIMEOUT_MS.toLong())
-        return general + settlements
+        val towns = settlements
+        return (general + towns.orEmpty()) to (towns != null)
     }
 
     private fun fetchPhoton(
@@ -385,6 +430,42 @@ internal class SearchTickets {
 
     companion object {
         fun key(source: String, liveOnly: Boolean): String = source + if (liveOnly) "#live" else "#full"
+    }
+}
+
+/**
+ * How often Photon, a free server shared by everybody, may be asked. On 28 Dec 2026 it answered 503 to a rider who was
+ * typing and then stopped answering for two minutes, while the app went on asking twice a pause: 63 failures. The 503 is its
+ * limit: with two questions every 0.9 s it came again the same evening.
+ */
+internal class PhotonGate {
+    private var nextAt = 0L
+    private var until = 0L
+    private var refusals = 0
+
+    /** While typing: 0 when it can be asked now, and the turn is taken for as many [questions]; else how long to wait. */
+    @Synchronized fun takeTurn(now: Long, questions: Int): Long {
+        val ms = maxOf(nextAt - now, until - now)
+        if (ms <= 0) nextAt = now + EVERY_MS * questions
+        return maxOf(ms, 0L)
+    }
+    @Synchronized fun pausedMs(now: Long): Long = maxOf(until - now, 0L)
+    @Synchronized fun answered() { refusals = 0; until = 0L }
+    /** Several asked at once fail together: that is one refusal. */
+    @Synchronized fun refused(now: Long) {
+        if (now < until) return
+        until = now + minOf(FIRST_PAUSE_MS shl minOf(refusals, 5), LONGEST_PAUSE_MS)
+        refusals++
+    }
+
+    companion object {
+        const val EVERY_MS = 1_000L
+        const val FIRST_PAUSE_MS = 3_000L
+        const val LONGEST_PAUSE_MS = 60_000L
+        /** A pause as short as the first one is waited for; with a longer one the rider is told. */
+        const val WORTH_WAITING_MS = FIRST_PAUSE_MS
+        /** Written whole too: "san fernando" from Barcelona brings twelve streets and shops, and no town. */
+        fun mayBeATown(q: String): Boolean = q.none { it.isDigit() } && q.length <= 40
     }
 }
 
