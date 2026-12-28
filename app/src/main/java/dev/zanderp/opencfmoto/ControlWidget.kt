@@ -162,12 +162,11 @@ class ControlWidget : AppWidgetProvider() {
                     Spec(R.id.wk_seat, R.drawable.ic_line_seat, TEAL, R.string.pke_short_seat),
                     Spec(R.id.wk_fuel, R.drawable.ic_line_fuel, ORANGE, R.string.pke_short_fuel),
                 )
-                for (id in ids) {
-                    val (wDp, hDp, k) = sizeFor(ctx, mgr, id)
-                    val w = (wDp * k).toInt()
-                    val h = (hDp * k).toInt()
-                    // One row (resized short) → compact 5×1: just the icon row, no photo header, no labels.
-                    val compact = hDp < COMPACT_MAX_DP
+                // One row (resized short) → compact 5×1: just the icon row, no photo header, no labels.
+                fun draw(size: Dp, compact: Boolean): RemoteViews {
+                    val k = minOf(ctx.resources.displayMetrics.density, 960f / size.w)
+                    val w = (size.w * k).toInt()
+                    val h = (size.h * k).toInt()
                     val v = RemoteViews(ctx.packageName, if (compact) R.layout.widget_control_compact else R.layout.widget_control)
                     v.setImageViewBitmap(R.id.wk_bg, if (compact) plainCard(w, h, k) else header(ctx, w, h, k))
                     val bandH = if (compact) h else h - (h * HEADER).toInt()
@@ -175,7 +174,18 @@ class ControlWidget : AppWidgetProvider() {
                         v.setImageViewBitmap(s.id, button(ctx, w / 5, bandH, k, s, st == St.CONNECTING && s.id == R.id.wk_connect, labelled = !compact))
                         v.setOnClickPendingIntent(s.id, pis.getValue(s.id))
                     }
-                    mgr.updateAppWidget(id, v)
+                    return v
+                }
+                for (id in ids) {
+                    val o = mgr.getAppWidgetOptions(id)
+                    val minH = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
+                    val (portrait, landscape) = drawSizes(
+                        o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0), minH,
+                        o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 0), o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0),
+                    )
+                    val compact = landscape.h < COMPACT_MAX_DP
+                    val upright = draw(portrait, compact)
+                    mgr.updateAppWidget(id, if (portrait == landscape) upright else RemoteViews(draw(landscape, compact), upright))
                 }
             } catch (e: Exception) {
                 LogBus.log("[widget] control widget draw failed: $e")
@@ -196,14 +206,17 @@ class ControlWidget : AppWidgetProvider() {
                 FLAGS,
             )
 
-        /** Width and height in dp, and the pixels per dp to draw at (capped so the bitmaps stay small). */
-        private fun sizeFor(ctx: Context, mgr: AppWidgetManager, id: Int): Triple<Float, Float, Float> {
-            val o = mgr.getAppWidgetOptions(id)
-            val d = ctx.resources.displayMetrics.density
-            var w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0).toFloat()
-            var h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0).toFloat()
-            if (w <= 0f || h <= 0f) { w = 300f; h = 120f }
-            return Triple(w, h, minOf(d, 960f / w))
+        /** A size to draw the widget at, in dp. */
+        internal data class Dp(val w: Float, val h: Float)
+
+        /**
+         * The two sizes a widget really has: upright it is as narrow and as tall as the launcher says, lying down as
+         * wide and as short. Drawn only at the smallest of both, the picture was cut at the sides on an upright phone.
+         * First the upright one, then the other; a launcher that says nothing gets 300×120.
+         */
+        internal fun drawSizes(minW: Int, minH: Int, maxW: Int, maxH: Int): Pair<Dp, Dp> {
+            if (minW <= 0 || minH <= 0) return Dp(300f, 120f).let { it to it }
+            return Dp(minW.toFloat(), maxOf(minH, maxH).toFloat()) to Dp(maxOf(minW, maxW).toFloat(), minH.toFloat())
         }
 
         private fun font(ctx: Context, res: Int): Typeface = ResourcesCompat.getFont(ctx, res) ?: Typeface.DEFAULT_BOLD
