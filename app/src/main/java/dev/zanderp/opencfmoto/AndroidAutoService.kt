@@ -478,7 +478,7 @@ class AndroidAutoService : Service() {
             LogBus.log("[AA] CPU wake lock expired (4 h ceiling) — taking it again")
             reacquireLocks()
         }
-        if (GpxSession.active && !mapParked && AppSettings.mapNeedsScreen(this) && LockRenewal.due(true, screenWakeLock?.isHeld == true, now, lastScreenRenewAt)) {
+        if (mapHoldsScreen && LockRenewal.due(true, screenWakeLock?.isHeld == true, now, lastScreenRenewAt)) {
             lastScreenRenewAt = now
             LogBus.log("[GPX] screen wake lock expired (4 h ceiling) — taking it again")
             applyGpxScreenWake(true)
@@ -523,7 +523,7 @@ class AndroidAutoService : Service() {
     private fun tickPocketDim() {
         val canDraw = android.provider.Settings.canDrawOverlays(this)
         val enabled = AppSettings.pocketDim(this)
-        val gpx = GpxSession.active && !mapParked && AppSettings.mapNeedsScreen(this)
+        val gpx = mapHoldsScreen
         val bg = AppVisibility.backgroundForMs()
         if (PocketCover.covering) {
             if (PocketDim.shouldUncover(enabled, gpx, canDraw, AppVisibility.inForeground, true)) {
