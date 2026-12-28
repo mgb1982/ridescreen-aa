@@ -29,6 +29,12 @@ class DestinationCoordsTest {
         }
     }
 
+    @Test fun aSavedPlaceKeepsTheNameTheRiderGaveIt() {
+        assertEquals(MapPlace("Casa", 41.5, 2.25), DestinationFlow.placeOf("41.5,2.25", "Casa"))
+        assertEquals(MapPlace("41.5,2.25", 41.5, 2.25), DestinationFlow.placeOf("41.5,2.25", ""))
+        assertNull("an address has to be looked up", DestinationFlow.placeOf("Calle Mayor 5, Madrid", "Casa"))
+    }
+
     @Test fun leavesAddressesAlone() {
         assertNull(DestinationFlow.coords("Calle Mayor 5, Madrid"))
         assertNull(DestinationFlow.coords("28001"))

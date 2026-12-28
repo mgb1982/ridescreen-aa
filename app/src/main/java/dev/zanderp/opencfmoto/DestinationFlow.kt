@@ -7,6 +7,8 @@ import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.LocationManager
+import android.os.Handler
+import android.os.Looper
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 
@@ -77,6 +79,40 @@ object DestinationFlow {
         }
         GpxActivity.startPlace(activity, place)
     }
+
+    /**
+     * A destination that comes without a screen to choose on (a handlebar button, the passenger's phone): our map on the
+     * bike takes it. Coordinates go as they are; a text is looked up and the first place found is taken, as with Android
+     * Auto. [name] is what the rider called it, if anything. False when our map is not on the bike: then it is for
+     * Google Maps or Waze.
+     */
+    fun toOwnMap(context: Context, query: String, name: String = ""): Boolean {
+        val text = query.trim()
+        if (text.isEmpty() || !ownMapOnBike) return false
+        val main = Handler(Looper.getMainLooper())
+        fun send(place: MapPlace) = main.post {
+            LogBus.log("[search] no screen → dash: a place")
+            if (!GpxNavSync.request(place)) LogBus.log("[search] the dash map is not there any more")
+        }
+        placeOf(text, name)?.let { send(it); return true }
+        LogBus.log("[search] no screen → dash: looking up a place (${text.length} letters)…")   // never the place: logs are shared
+        val near = lastKnownLatLon(context)
+        fun nothing() = main.post { Toast.makeText(context, R.string.ux_search_no_results_connection, Toast.LENGTH_LONG).show() }
+        NominatimSearch.searchAsync(
+            query = text, nearLat = near?.first, nearLon = near?.second,
+            onResult = { places ->
+                val best = places.firstOrNull()
+                if (best != null) send(best.copy(name = name.ifBlank { best.name.ifBlank { text } })) else nothing()
+            },
+            onError = { nothing() },
+            source = "no-screen",
+        )
+        return true
+    }
+
+    /** [text] when it is coordinates already (a saved place picked from a search), called [name] if it has one. */
+    internal fun placeOf(text: String, name: String): MapPlace? =
+        coords(text)?.let { (lat, lon) -> MapPlace(name.ifBlank { text }, lat, lon) }
 
     private val COORDS = Regex("""^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$""")
 

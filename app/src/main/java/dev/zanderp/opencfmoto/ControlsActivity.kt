@@ -75,6 +75,8 @@ class ControlsActivity : AppCompatActivity() {
             val dest = nav.text?.toString()?.trim().orEmpty()
             if (dest.isEmpty()) {
                 Toast.makeText(this, R.string.main_type_place, Toast.LENGTH_SHORT).show()
+            } else if (DestinationFlow.ownMapOnBike) {
+                DestinationFlow.go(this, dest)
             } else {
                 NavLauncher.navigate(this, dest, LogBus::log)
             }

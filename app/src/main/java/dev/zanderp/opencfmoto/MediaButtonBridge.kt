@@ -875,7 +875,8 @@ class MediaButtonBridge(private val context: Context, private val log: (String) 
     }
 
     private fun navigate(slot: Int) {
-        NavLauncher.navigate(context, SavedPlaces.query(context, slot), log)
+        val query = SavedPlaces.query(context, slot)
+        if (!DestinationFlow.toOwnMap(context, query, SavedPlaces.name(context, slot))) NavLauncher.navigate(context, query, log)
     }
 
     // ── where gestures come from ─────────────────────────────────────────────────────────────────

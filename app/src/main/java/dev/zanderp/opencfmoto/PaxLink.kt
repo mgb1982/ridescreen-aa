@@ -325,11 +325,12 @@ object PaxLink {
         when (o.optString("t")) {
             "dest" -> o.optString("q").takeIf { it.isNotBlank() }?.let { q ->
                 log("destination from the passenger")
-                NavLauncher.navigate(ctx, q) { LogBus.log(it) }
+                if (!DestinationFlow.toOwnMap(ctx, q)) NavLauncher.navigate(ctx, q) { LogBus.log(it) }
                 Toast.makeText(ctx, ctx.getString(R.string.pax_dest_toast, peerName ?: "", q), Toast.LENGTH_LONG).show()
             }
             "place" -> o.optInt("slot", -1).takeIf { it in 0 until SavedPlaces.COUNT && SavedPlaces.isSet(ctx, it) }?.let { slot ->
-                NavLauncher.navigate(ctx, SavedPlaces.query(ctx, slot)) { LogBus.log(it) }
+                val query = SavedPlaces.query(ctx, slot)
+                if (!DestinationFlow.toOwnMap(ctx, query, SavedPlaces.name(ctx, slot))) NavLauncher.navigate(ctx, query) { LogBus.log(it) }
             }
             "key" -> {
                 val k = o.optInt("k")
