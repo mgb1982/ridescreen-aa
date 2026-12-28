@@ -76,7 +76,7 @@ class BikeDataActivity : AppCompatActivity() {
         put(R.string.bike_data_live, use(v?.liveL100))
         put(R.string.bike_data_ride, use(v?.rideL100))
         put(R.string.bike_data_avg, use(v?.avgL100))
-        put(R.string.bike_data_wheels, v?.wheelA?.let { a -> "${a.toInt()} · ${v.wheelB?.toInt()}" })
+        put(R.string.bike_data_wheels, v?.wheelA?.let { a -> "%.1f · %.1f km/h".format(java.util.Locale.ROOT, a, v.wheelB ?: 0.0) })
         put(R.string.bike_data_coolant, v?.coolantC?.let { getString(R.string.bike_data_degrees1, it) })
         put(R.string.bike_data_engine_c, degrees(v?.engineC))
         put(R.string.bike_data_air, degrees(v?.moduleC))

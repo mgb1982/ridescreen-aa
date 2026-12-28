@@ -54,7 +54,7 @@ class BikeEarTest {
         for (d in listOf("0762051C643FA501", "0762051864 46EB01".replace(" ", ""), "0762051964 46D801".replace(" ", ""), "0762051A6446C501"))
             v(d).let { assertEquals("11.8 litres by the average", 11.8 / it.avgL100!! * 100, it.rangeKm!!, 1.0) }
         val moving = BikeBox().with(1_000, 0x12C, "0099009500001234")
-        assertEquals(153.0, moving.values(1_001).wheelA!!, 0.0); assertEquals(149.0, moving.values(1_001).wheelB!!, 0.0)
+        assertEquals(8.5, moving.values(1_001).wheelA!!, 0.01); assertEquals(8.28, moving.values(1_001).wheelB!!, 0.01)
         assertNull("the wheels are not kept for long", moving.values(17_000).wheelA)
         assertEquals("12C=009900950000", moving.busText(1_000)); assertEquals("only what has just been heard", "", moving.busText(1_001))
     }

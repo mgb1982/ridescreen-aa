@@ -179,7 +179,7 @@ internal class BikeEar(
     }
 
     companion object {
-        val ALLOWED = Regex("^(ATH[01]|ATCAF[01]|ATCSM1|ATCM7F[FE8]|ATCF461|ATCF7E8|ATMA|ATCF(128|212|222|101|110|118))$")
+        val ALLOWED = Regex("^(ATH[01]|ATCAF[01]|ATCSM1|ATCM(7F[FE8]|29F)|ATCF461|ATCF7E8|ATCF001|ATMA|ATCF(128|212|222|101|110|118))$")
         /** Identifiers shown, bytes as they are, without a word on the bus, and only 0x461. */
         val OPEN = listOf("ATH1", "ATCAF0", "ATCSM1", "ATCM7FF", "ATCF461")
         /** The engine answers from 0x7E8 to 0x7EF. */
@@ -200,6 +200,8 @@ internal class BikeEar(
         )
         private val WHEELS = Triple("7F8", "128", setOf(0x12A, 0x12C))
         const val GLANCE_MS = 300L
+        /** The same for [BikeFast], which already hears 101: the wheels and the brakes every other time. */
+        internal val LOOKS = GLANCES.filter { 0x101 !in it.third }.distinct().flatMap { listOf(WHEELS, it) }
 
         const val SEARCH_MS = 2_600L
         private const val OVERLAP_MS = 100L

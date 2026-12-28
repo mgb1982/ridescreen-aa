@@ -17,8 +17,8 @@ import android.os.SystemClock
  * A guess: 3, last byte = the temperature of the module itself (29 with 11 outside).
  *
  * And what the engine and the brakes say to everyone all the time ([with] keeps the last of each, [BUS]): 101 = rpm / 4 and
- * coolant in tenths of a kelvin, 212 = volts in tenths, sure; 118 = intake pressure, a guess; 12C = one number for each wheel,
- * its speed (153 and 149 at some 8 km/h), in a unit still to be found.
+ * coolant in tenths of a kelvin and, in its third byte, km/h ([BikeFast]); 212 = volts in tenths, sure; 118 = intake pressure,
+ * a guess; 12C = the speed of each wheel, 18 a km/h (another 125X, 28 Dec 2026, up to 52 km/h; off by 1.2 at the most).
  */
 data class BikeBox(
     private val raw: Map<Int, Pair<Long, List<Int>>> = emptyMap(),
@@ -62,7 +62,7 @@ data class BikeBox(
             engineC = of(TYRES, 5)?.get(4)?.takeIf { it in 1..254 }?.toDouble(),
             coolantC = frame(0x101)?.let { high(it, 4) / 10.0 - 273.15 }?.takeIf { it in -50.0..200.0 },
             volt = frame(0x212)?.get(2)?.takeIf { it in 1..254 }?.let { it / 10.0 },
-            wheelA = wheels?.let { high(it, 0).toDouble() }, wheelB = wheels?.let { high(it, 2).toDouble() },
+            wheelA = wheels?.let { high(it, 0) / WHEEL_KMH }, wheelB = wheels?.let { high(it, 2) / WHEEL_KMH },
             mapKpa = frame(0x118)?.let { high(it, 1) / 5.0 }?.takeIf { it in 1.0..400.0 },
         )
     }
@@ -83,7 +83,7 @@ data class BikeBox(
         val serviceKm: Double? = null, val engineMin: Double? = null, val engineHours: Double? = null,
         val avgL100: Double? = null, val moduleC: Double? = null, val engineC: Double? = null,
         val coolantC: Double? = null, val volt: Double? = null, val mapKpa: Double? = null,
-        /** As they come, unit not known. */
+        /** Each wheel's own speed, km/h; which is which, not known. */
         val wheelA: Double? = null, val wheelB: Double? = null,
         /** Not said by the bike: worked out by the app ([FuelUse]). */
         val liveL100: Double? = null, val rideL100: Double? = null,
@@ -94,7 +94,7 @@ data class BikeBox(
         private fun miles(km: Double) = FmtCore.distanceValue(km * 1000.0, true)
         /** Rounded as it is drawn: the dash is painted again only when this changes. */
         fun signature(): String = listOf(frontBar to 100, rearBar to 100, frontC to 1, rearC to 1, odoKm to 1, tripKm to 10, fuelPct to 1, rangeKm to 1,
-            serviceKm to 1, engineMin to 1, engineHours to 10, avgL100 to 10, moduleC to 1, wheelA to 1, wheelB to 1, engineC to 1, coolantC to 10, volt to 10, mapKpa to 1,
+            serviceKm to 1, engineMin to 1, engineHours to 10, avgL100 to 10, moduleC to 1, wheelA to 10, wheelB to 10, engineC to 1, coolantC to 10, volt to 10, mapKpa to 1,
             liveL100 to 10, rideL100 to 10)
             .joinToString(",") { (v, k) -> v?.let { Math.round(it * k).toString() } ?: "-" }
     }
@@ -106,6 +106,7 @@ data class BikeBox(
         /** Some twenty rounds: a tyre changes slowly, and the sensors of a parked bike go to sleep. */
         const val FRESH_MS = 200_000L
         private const val WHEELS_MS = 15_000L
+        private const val WHEEL_KMH = 18.0
         /** What is said to everyone ten or more times a second, and worth a look. Never 0x115: it is always the same and may tell a bike from another. */
         val BUS = setOf(0x101, 0x110, 0x111, 0x118, 0x12A, 0x12C, 0x212, 0x222)
         /** Their last two bytes only count and check. */

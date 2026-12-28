@@ -428,6 +428,26 @@ object ObdLive {
                 glances = glanceStrikes < EAR_STRIKES,
                 onGlance = { box, since -> seen = Glance(latest?.speed, latest?.speedAtMs ?: 0L, latest?.rpm, box.busAtMs(0x12C) ?: since, box.busText(since)) },
             ) { BikeBox.latest = it } else null
+            // Revs and speed without asking, on the bikes that say them by themselves; it hears the modules too, so [ear] waits.
+            var fuelAt = 0L; var tripAt = 0L
+            var airHeard: Double? = null
+            val fast = if (ear != null && glanceStrikes < EAR_STRIKES) BikeFast(
+                elm, SystemClock::elapsedRealtime, { stopping() || pkeBusy() || !dashboardVisible() }, { log("live reader: $it") },
+                { BikeBox.latest }, { BikeBox.latest = it },
+            ) { h ->
+                val prev = latest
+                val (speed, speedAt) = speedOf(h.kmh, prev, zero, h.atMs)
+                val s = Snapshot(
+                    h.rpm, speed, prev?.coolant, prev?.throttle, h.atMs, prev?.volt, prev?.load, prev?.intake, prev?.baro, prev?.absoluteLoad,
+                    h.throttleRaw?.let { ThrottleScale.scale(it, throttleCap) } ?: prev?.relativeThrottle, speedAtMs = speedAt,
+                )
+                latest = s
+                if (h.atMs - fuelAt >= 250) { fuelAt = h.atMs; FuelUse.latest.add(h.atMs, airHeard, h.rpm, speed) }
+                if (h.atMs - tripAt >= 250) { tripAt = h.atMs; TripLogger.current?.recordObdSample(s.asTripSample()) }
+                val e = engineFromRpm(h.rpm)
+                if (e != engine) log("engine ${if (e) "ON" else "OFF"} at ${"%.0f".format(h.rpm)} rpm (heard)")
+                setEngine(e)
+            } else null
             var air: Double? = null  // absolute load, for the fuel worked out: asked for more often than for the dashboard
             var heardSince = false   // it listened after the last good round: if none follows, that was why
             var roundMs = 0L
@@ -438,9 +458,13 @@ object ObdLive {
             var failed = 0
             while (!stopping()) {
                 if (pkeBusy()) { yieldedToPke = true; return true }
-                if (ear != null && ear.msToWindow(roundMs) == 0L) { ear.listen(); heardSince = true; if (stopping()) break; if (pkeBusy()) { yieldedToPke = true; return true } }
+                // While the engine runs with the dashboard on: a stretch of listening, and then a round of questions to check it.
+                val listening = fast != null && fast.alive && dashboardVisible() && (fast.trusted || (latest?.rpm ?: 0.0) >= ENGINE_ON_RPM)
+                if (listening) { fast!!.listen(); heardSince = true; if (stopping()) break; if (pkeBusy()) { yieldedToPke = true; return true } }
+                // Once it is trusted the other one has nothing left to hear.
+                if (ear != null && !(listening && fast?.trusted == true) && ear.msToWindow(roundMs) == 0L) { ear.listen(); heardSince = true; if (stopping()) break; if (pkeBusy()) { yieldedToPke = true; return true } }
                 val t0 = SystemClock.elapsedRealtime()
-                val got = readRound(elm, mode, pids, round)
+                val got = readRound(elm, mode, pids, round, checking = listening && fast?.trusted == true)
                 val now = SystemClock.elapsedRealtime()
                 judgeSpeed(ctx, zero, got[0x0D], now)
                 if (got.isEmpty()) {
@@ -454,6 +478,7 @@ object ObdLive {
                     latest?.let { s -> if (s.speed != null && now - s.speedAtMs > SPEED_FRESH_MS) latest = s.withoutSpeed() }
                 } else {
                     failed = 0
+                    if (listening) fast?.compare(got[0x0C], got[0x0D].takeUnless { zero.stuck }, got[0x45])
                     if (heardSince) { heardSince = false; earStrikes = 0; if (ear?.isGlancing == true) glanceStrikes = 0 }
                     got.forEach { (pid, v) -> stats.record(pid, v) }
                     val prev = latest
@@ -478,7 +503,7 @@ object ObdLive {
                     )
                     latest = snapshot
                     seen?.let { g -> if (got[0x0D] != null) { log(g.line(got[0x0D], now, got[0x0C])); seen = null } }
-                    if (ear != null) { got[0x43]?.let { air = it }; FuelUse.latest.add(now, air, got[0x0C], speed) }
+                    if (ear != null) { got[0x43]?.let { air = it; airHeard = it }; FuelUse.latest.add(now, air, got[0x0C], speed) }
                     TripLogger.current?.recordObdSample(snapshot.asTripSample())
                     val rpm = got[0x0C]
                     if (rpm != null) {
@@ -488,12 +513,13 @@ object ObdLive {
                     }
                 }
                 // One extra PID per round (rotating), outside the nine dashboard PIDs: never in the snapshot.
-                if (got.isNotEmpty() && ear?.alive == true && round % 2 == 1 && 0x43 in pids) ObdDecode.value(elm.cmd("0143$countSuffix", 2_000), 0x43)?.let { air = it }
+                if (got.isNotEmpty() && ear?.alive == true && round % 2 == 1 && 0x43 in pids) ObdDecode.value(elm.cmd("0143$countSuffix", 2_000), 0x43)?.let { air = it; airHeard = it }
                 else if (got.isNotEmpty()) ObdExtras.rotatingPid(supported, misses.dead, extraStep++)?.let { readExtra(elm, it, stats, misses, countSuffix) }
                 rate.onRound(got.containsKey(0x0C))
                 if (rate.due(SystemClock.elapsedRealtime())) {
                     ObdExtras.extrasLine(stats)?.let { log("extras: $it") }
                     log("rate: ${rate.take(SystemClock.elapsedRealtime(), dashboardVisible())}")
+                    if (fast?.trusted == true) log("live reader: ${fast.take()}")
                 }
                 if (round % 40 == 0) LogBus.logThrottled("obd-live", "[OBD] live: ${describe(latest)} (${now - t0} ms/round)", 60_000)
                 round++
@@ -577,14 +603,14 @@ object ObdLive {
     ).joinToString(" · ")
 
     /** One round of reads; coolant and module voltage, which barely move, only every 10th round in the one-PID modes. */
-    private fun readRound(elm: ObdProbe.Elm, mode: Mode, pids: List<Int>, round: Int): Map<Int, Double> {
+    private fun readRound(elm: ObdProbe.Elm, mode: Mode, pids: List<Int>, round: Int, checking: Boolean = false): Map<Int, Double> {
         if (mode == Mode.MULTI) {
             val cmd = "01" + pids.joinToString("") { "%02X".format(it) }
             return ObdDecode.multi(elm.cmd(cmd, 2_000), pids) ?: emptyMap()
         }
         val out = HashMap<Int, Double>()
         for (pid in pids) {
-            if (!ObdPace.shouldRead(pid, round)) continue
+            if (!(if (checking) ObdPace.shouldCheck(pid, round) else ObdPace.shouldRead(pid, round))) continue
             val cmd = "01%02X".format(pid) + if (mode == Mode.SINGLE_COUNT) "1" else ""
             ObdDecode.value(elm.cmd(cmd, 2_000), pid)?.let { out[pid] = it }
         }
