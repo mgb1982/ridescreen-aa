@@ -242,6 +242,9 @@ object VideoPrefs {
         val qr = BikeMemory.lastQr(ctx)
         val id = ssid ?: qr?.ssid
         DashMemory.get(ctx, id)?.let { return it }
+        // The first connection of a known dash: its profile only has the usual size, and the picture lost 48 lines above and
+        // as many below until the second one (703RR, 28 Dec 2026).
+        if (id == qr?.ssid) KnownDashes.panelFor(qr?.modelId, ctx)?.let { return it }
         BikeProfileHolder.active.panelSize?.let { return it }
         return BikeProfiles.selectByQr(qr, ctx).panelSize
     }

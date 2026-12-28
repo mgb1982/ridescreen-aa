@@ -25,8 +25,10 @@ object BikePicker {
         Z368K("Zontes 368K", "368"),
         Z368E("Zontes 368E", "368"),
         // 703F: shares the 368's channel 21334 and 1024×425 panel (tester log, 23 Oct 2026).
-        // The 703R/RR is not here on purpose: we have no log of it yet (status unconfirmed).
         Z703F("Zontes 703F", "368"),
+        // The same channel and panel, with Android Auto and the map on its dash (tester log and photos, 28 Dec 2026).
+        // The 703R is not here: no log of it yet.
+        Z703RR("Zontes 703RR", "368"),
         OTHER("", null),
     }
 
