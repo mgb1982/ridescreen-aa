@@ -122,7 +122,8 @@ h3 { font: 800 12px archivo_extrabold, system-ui, sans-serif; letter-spacing: .0
   .stage { flex: 1; position: sticky; top: 56px; padding-right: 0; }
   .panel { width: 400px; flex: none; max-height: calc(100vh - 56px); overflow: auto; position: sticky; top: 56px; }
   .bottom .primary { max-width: 376px; }
-  .canvas-wrap.tall canvas { height: min(calc(100vh - 200px), 1016px); max-width: 100%; }
+  .bottom { left: auto; width: 400px; }   /* only under the panel: it covered the button that makes the portrait version */
+  .canvas-wrap.tall canvas { height: min(calc(100vh - 230px), 1016px); max-width: 100%; }
 }
 
 /* The keyboard is up (fitKeyboard in editor.js): room for the field being written in. */
