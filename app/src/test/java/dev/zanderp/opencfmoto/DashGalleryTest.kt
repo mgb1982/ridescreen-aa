@@ -152,4 +152,29 @@ class DashGalleryTest {
         assertFalse(DashGallery.isNew("", today))
         assertFalse(DashGallery.isNew("2026-99-99", today))
     }
+
+    private class Pic(val name: String, val bytes: Long, val usedAt: Long)
+    private fun gone(max: Long, vararg p: Pic) =
+        DashGallery.picturesToDelete(p.asList(), { it.name }, { it.bytes }, { it.usedAt }, 10_000_000L, max).map { it.name }
+
+    @Test
+    fun thePicturesUsedLongestAgoGoFirst() {
+        val a = Pic("a.jpg", 40, 300); val b = Pic("b.jpg", 40, 100); val c = Pic("c.jpg", 40, 200)
+        assertEquals(emptyList<String>(), gone(120, a, b, c))
+        assertEquals(listOf("b.jpg"), gone(100, a, b, c))
+        assertEquals(listOf("c.jpg", "b.jpg"), gone(60, a, b, c))
+    }
+
+    @Test
+    fun aDownloadUnderWayIsKept() {
+        assertEquals(listOf("old.1.tmp"), gone(100, Pic("now.2.tmp", 90, 9_999_000L), Pic("old.1.tmp", 90, 1_000L), Pic("a.jpg", 90, 5)))
+    }
+
+    @Test
+    fun datesThatChangeWhileTidyingDoNotCloseTheApp() {
+        val r = java.util.Random(7)
+        repeat(200) {
+            DashGallery.picturesToDelete((0 until 300).toList(), { "$it.jpg" }, { 1L }, { r.nextLong() }, 0L, 100L).let { assertEquals(200, it.size) }
+        }
+    }
 }

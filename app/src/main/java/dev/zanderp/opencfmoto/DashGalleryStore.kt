@@ -111,9 +111,9 @@ object DashGalleryStore {
 
     /** The oldest pictures go when all of them pass 30 MB. Once each time the gallery opens. */
     fun tidy(ctx: Context) {
-        val files = File(dir(ctx), "pictures").listFiles()?.sortedByDescending { it.lastModified() } ?: return
-        var total = 0L
-        for (f in files) { total += f.length(); if (total > PICTURES_MAX_BYTES || f.name.endsWith(".tmp")) f.delete() }
+        val files = File(dir(ctx), "pictures").listFiles() ?: return
+        DashGallery.picturesToDelete(files.asList(), { it.name }, { it.length() }, { it.lastModified() }, System.currentTimeMillis(), PICTURES_MAX_BYTES)
+            .forEach { it.delete() }
     }
 
     // ── designs ─────────────────────────────────────────────────────────────────────────────
