@@ -18,6 +18,8 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -185,13 +187,17 @@ class CrashActivity : ComponentActivity() {
         val red = Color(170, 20, 20)
         Box(Modifier.fillMaxSize().background(red)) { AppScaffold {
             ScreenScaffold { _ ->
-                Box(Modifier.fillMaxSize()) {
+                // The scaffold paints its own black over the red behind it.
+                Box(Modifier.fillMaxSize().background(red)) {
+                val counting = shown == "counting"
+                // The text ends where the button starts: in several languages it used to cover "ask for help".
                 Column(
-                    Modifier.fillMaxSize().padding(horizontal = 28.dp).padding(top = 20.dp, bottom = 56.dp),
+                    Modifier.fillMaxSize().padding(horizontal = 26.dp).padding(top = 24.dp, bottom = if (counting) 94.dp else 60.dp)
+                        .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Text(
+                    if (counting) Text(
                         stringResource(R.string.crash_title), color = Color.White, fontSize = 16.sp,
                         textAlign = TextAlign.Center, fontWeight = FontWeight.Bold,
                     )
@@ -214,7 +220,6 @@ class CrashActivity : ComponentActivity() {
                         Num(secs.toString(), 44, Color.White)
                     }
                 }
-                val counting = shown == "counting"
                 EdgeButton(
                     onClick = {
                         // The screen stays until the phone confirms: only then is it cancelled.
@@ -223,12 +228,14 @@ class CrashActivity : ComponentActivity() {
                     },
                     enabled = shown != "cancelling",
                     modifier = Modifier.align(Alignment.BottomCenter),
-                    buttonSize = EdgeButtonSize.Large,
+                    buttonSize = if (counting) EdgeButtonSize.Large else EdgeButtonSize.Small,
                     colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = red),
                 ) {
+                    val label = stringResource(if (counting) R.string.crash_im_ok else R.string.crash_close)
+                    // "MIR GEHT ES GUT" was cut to "MIR GEHT…": the long ones take two lines.
                     Text(
-                        stringResource(if (counting) R.string.crash_im_ok else R.string.crash_close),
-                        fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+                        label, fontSize = if (counting && label.length > 11) 16.sp else 18.sp, fontWeight = FontWeight.Bold,
+                        maxLines = if (counting) 2 else 1, textAlign = TextAlign.Center,
                     )
                 }
                 }
