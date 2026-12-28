@@ -69,6 +69,8 @@ class GpxDashUi(
     private val REROUTE_WAIT_MS = 15_000L
     private val REROUTE_WAIT_MAX_MS = 60_000L
     private val THEME_LOOK_MS = 30_000L
+    /** The speed on the map without a new GPS reading; the dashboards' is the same ([DashPhone]). */
+    private val SPEED_MAX_AGE_MS = 5_000L
     private var locationListener: LocationListener? = null
     private var locationManager: LocationManager? = null
     private var sensorManager: SensorManager? = null
@@ -2362,8 +2364,36 @@ class GpxDashUi(
                 "len=${liveNav?.let { GpxNav.formatDistance(it.totalM, units) } ?: "—"}",
         )
 
+        // The speed on the map is as good as its GPS reading: 5 s without one and it goes, as on the dashboards. It used to
+        // stay at the last one: 45 km/h for as long as the GPS was away.
+        var speedAt = 0L
+        var speedGone = false
+        /** Only the GPS (or the OBD in a tunnel) knows the speed; a position from the network has none and would paint a 0. */
+        fun knowsSpeed(loc: Location) = loc.hasSpeed() || loc.provider == LocationManager.GPS_PROVIDER
+        fun paintSpeed(speedKmh: Float) {
+            chipSpeed.text = GpxNav.formatSpeed(speedKmh, units)
+            chipSpeedUnit?.text = GpxNav.speedUnitLabel(units)
+        }
+        fun dropOldSpeed(obdMs: Double?) {
+            if (speedAt == 0L || android.os.SystemClock.elapsedRealtime() - speedAt <= SPEED_MAX_AGE_MS) return
+            if (obdMs != null) {
+                paintSpeed((obdMs * 3.6).toFloat())
+                wSpeed.text = chipSpeed.text
+                speedGone = false
+                return
+            }
+            if (speedGone) return
+            speedGone = true
+            log("[MAP] no GPS for ${SPEED_MAX_AGE_MS / 1000} s: the old speed goes (${if (projected) "dash" else "phone"})")
+            chipSpeed.text = "—"
+            chipSpeed.setTextColor(0xFFFFFFFF.toInt())
+            chipSpeedUnit?.text = context.getString(R.string.map_dash_no_gps)
+            wSpeed.text = "—"
+            statusView.text = context.getString(R.string.map_dash_no_gps)
+        }
+
         fun applyProgress(prog: GpxNav.Progress?, speedKmh: Float, loc: Location) {
-            wSpeed.text = GpxNav.formatSpeed(speedKmh, units)
+            if (knowsSpeed(loc)) wSpeed.text = GpxNav.formatSpeed(speedKmh, units)
             val nav = liveNav
             val dest = liveDest
             if (prog != null && nav != null) {
@@ -2507,9 +2537,11 @@ class GpxDashUi(
                     applyMapTheme()
                 }
                 syncPlacesIfChanged()
-                val speedKmhEarly = loc.speed * 3.6f
-                chipSpeed.text = GpxNav.formatSpeed(speedKmhEarly, units)
-                chipSpeedUnit?.text = GpxNav.speedUnitLabel(units)
+                if (knowsSpeed(loc)) {
+                    speedAt = loc.elapsedRealtimeNanos / 1_000_000L
+                    speedGone = false
+                    paintSpeed(loc.speed * 3.6f)
+                }
                 rideStats.onLocation(loc.latitude, loc.longitude, loc.speed)
                 if (lapTimer.onFix(loc.latitude, loc.longitude, loc.time.takeIf { it > 0L }
                         ?: System.currentTimeMillis())
@@ -2593,6 +2625,7 @@ class GpxDashUi(
                     else ->
                         context.getString(R.string.map_dash_hud_free_ride, GpxNav.formatSpeed(speedKmh, units), GpxNav.speedUnitLabel(units), GpxNav.formatSpeed(rideStats.avgKmh(), units))
                 }
+                if (speedGone) statusView.text = context.getString(R.string.map_dash_no_gps)
                 applyProgress(prog, speedKmh, loc)
                 // Auto-reroute: sustained off-route in NAV_TO recalculates from the current spot.
                 // A loop keeps its line: the map guides back to it.
@@ -2689,6 +2722,7 @@ class GpxDashUi(
                 if (released) return
                 main.postDelayed(this, 1_000L)
                 if (!isAlive()) return
+                dropOldSpeed(obdSpeedMs())
                 val was = reckoning.isEstimating
                 val nav = liveNav
                 val route = safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() } ?: safety.sectionRoute()

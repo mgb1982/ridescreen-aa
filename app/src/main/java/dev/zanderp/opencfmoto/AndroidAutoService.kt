@@ -178,6 +178,7 @@ class AndroidAutoService : Service() {
                 try { adaptive.onTick(pipeline) } catch (e: Exception) { logTickFailure("Adaptive", e) }
                 try { tickTripLogging() } catch (e: Exception) { logTickFailure("TripLogging", e) }
                 try { renewExpiredLocks() } catch (e: Exception) { logTickFailure("LockRenewal", e) }
+                try { tickGpsScreen() } catch (e: Exception) { logTickFailure("GpsScreen", e) }
                 try { tickPocketDim() } catch (e: Exception) { logTickFailure("PocketDim", e) }
                 try { tickBatteryLog() } catch (e: Exception) { logTickFailure("BatteryLog", e) }
                 watchdogHandler.postDelayed(this, WATCHDOG_TICK_MS)
@@ -503,9 +504,39 @@ class AndroidAutoService : Service() {
         }
     }
 
-    /** On a phone that stops drawing the map with its screen off: from the first picture on, not while the bike is still looked for. */
-    private val mapHoldsScreen: Boolean
-        get() = GpxSession.active && !mapParked && (sawStream || VideoPipeline.liveMap != null) && AppSettings.mapNeedsScreen(this)
+    /** The own map is on the dash: from the first picture on, not while the bike is still looked for. */
+    private val mapOnDash: Boolean
+        get() = GpxSession.active && !mapParked && (sawStream || VideoPipeline.liveMap != null)
+
+    /** On a phone that stops drawing the map, or cuts its GPS, with the screen off. */
+    private val screenWanted: Boolean get() = AppSettings.mapNeedsScreen(this) || gpsScreen.holds
+    private val mapHoldsScreen: Boolean get() = mapOnDash && screenWanted
+
+    private val gpsScreen = GpsScreenWatch()
+
+    /** The GPS stopped with the phone's screen off: see [GpsScreenWatch]. */
+    private fun tickGpsScreen() {
+        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+        val now = android.os.SystemClock.elapsedRealtime()
+        val fixAt = LocationHub.gpsFixAt
+        val saver = GpsScreenWatch.saverCuts(pm.isPowerSaveMode, pm.locationPowerSaveMode)
+        when (gpsScreen.tick(now, mapOnDash, pm.isInteractive, fixAt, saver)) {
+            GpsScreenWatch.Step.LIGHT -> {
+                val ago = if (fixAt == 0L) "none yet" else "the last ${(now - fixAt) / 1000} s ago"
+                LogBus.log("[GPX] no GPS with the screen off ($ago, battery saver ${if (saver) "cuts it" else "not to blame"}) — turning the screen on")
+                // A lock taken before does not turn on a screen that was switched off by hand.
+                try { screenWakeLock?.let { if (it.isHeld) it.release() } } catch (_: Exception) {}
+                screenWakeLock = null
+                applyGpxScreenWake(true)
+            }
+            GpsScreenWatch.Step.CONFIRMED -> LogBus.log("[GPX] the GPS is back with the screen on: it stays on")
+            GpsScreenWatch.Step.LET_GO -> {
+                LogBus.log("[GPX] the screen is no longer held for the GPS")
+                if (!AppSettings.mapNeedsScreen(this)) releaseScreenWake()
+            }
+            GpsScreenWatch.Step.NONE -> Unit
+        }
+    }
 
     /** A1 · cover the (still lit) phone screen with a minimum-brightness black overlay while pocketed in map mode. */
     private fun tickPocketDim() {
@@ -547,7 +578,7 @@ class AndroidAutoService : Service() {
             if (on) {
                 reacquireLocks() // CPU + Wi‑Fi locks — screen-off must not stall the map pipeline
                 if (screenWakeLock?.isHeld == true) return
-                if (!AppSettings.mapNeedsScreen(this)) {
+                if (!screenWanted) {
                     if (!saidScreenMaySleep) { saidScreenMaySleep = true; LogBus.log("[GPX] the screen may lock: the map draws with it off (held on only if the picture stops)") }
                     return
                 }
