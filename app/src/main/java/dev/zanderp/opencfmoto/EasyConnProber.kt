@@ -162,6 +162,8 @@ class EasyConnProber(
     @Volatile private var everConnected = false
     @Volatile private var reprobing = false
     @Volatile private var reconnectAttempts = 0
+    /** Calls in a row the dash has left unanswered with its Wi-Fi up ([DashSilence]). */
+    @Volatile private var unanswered = 0
     /**
      * Dash sessions in a row that closed without a single video frame sent. The dash hangs up ~10 s
      * after connecting when it gets no picture; re-probing then loops forever ("Link dropped —
@@ -206,6 +208,7 @@ class EasyConnProber(
         lastFrameAt = 0L
         everConnected = false
         reconnectAttempts = 0
+        unanswered = 0
         emptySessions = 0
         mediaSeen = false
         controlOnlySessions = 0
@@ -643,7 +646,9 @@ class EasyConnProber(
             attempt++
             try {
                 log("[PROBE] connect #$attempt -> ${host.hostAddress}:$port")
-                if (greet(host, port, myIp, network, packageName)) {
+                val taken = greet(host, port, myIp, network, packageName)
+                unanswered = 0
+                if (taken) {
                     if (stillOn(mine)) {
                         probed = true
                         greetUntilItCalls(mine, host, port, myIp, network, packageName)
@@ -661,6 +666,7 @@ class EasyConnProber(
             } catch (e: Exception) {
                 log("[PROBE] failed: ${e.javaClass.simpleName}: ${e.message}")
                 BikeWifi.logLinkNow("probe failed")
+                unanswered = DashSilence.after(unanswered, e, network != null && BikeWifi.linkUp())
             }
             try { Thread.sleep(750L * attempt) } catch (_: InterruptedException) { return }
         }
@@ -857,6 +863,7 @@ class EasyConnProber(
                 DashReport.onDashAnswered()
                 if (port != PORT_PXC_CTRL) { mediaSeen = true; controlOnlySessions = 0; controlOnlySinceMs = 0L }
                 reconnectAttempts = 0            // a fresh connection resets the retry budget
+                unanswered = 0
                 if (liveConns.incrementAndGet() == 1 && port == PORT_PXC_CTRL) {
                     controlOnlySinceMs = android.os.SystemClock.elapsedRealtime()
                 }
@@ -916,10 +923,10 @@ class EasyConnProber(
             try {
                 while (ReprobePolicy.goOn(running, liveConns.get(), yunmo != null, reconnectAttempts, MAX_RECONNECT_ATTEMPTS)) {
                     reconnectAttempts++
-                    if (controlOnlySessions == 0) {
+                    if (controlOnlySessions == 0 && !DashSilence.tell(unanswered, ConnectionState.pictured)) {
                         ConnectionState.set(
                             Phase.RECONNECTING,
-                            context.getString(R.string.conn_detail_attempt, reconnectAttempts), "attempt $reconnectAttempts",
+                            context.getString(R.string.conn_detail_attempt, reconnectAttempts), "attempt $reconnectAttempts", passing = true,
                         )
                     }
                     // Faster early retries (1s, 1.5s, 2s…) then cap — don't burn the budget on long waits.
@@ -939,6 +946,10 @@ class EasyConnProber(
                     yunmo = null
                     // Fast path for reconnect — classic wake → NSD → Yunmo SoftAP :8200.
                     probeTarget(bi, BIKE_PROBE_PORT, mi, network, attempts = 2)
+                    if (!probed && running && liveConns.get() == 0 && DashSilence.tell(unanswered, ConnectionState.pictured)) {
+                        log("[link] the dash is on its Wi-Fi but has left $unanswered calls unanswered — telling the rider")
+                        DashSilence.show(context)
+                    }
                     if (!probed && running && liveConns.get() == 0) {
                         val ep = EasyConnDiscovery.discoverNsd(context, log)
                         if (ep != null) probeTarget(ep.host, ep.port, mi, network, attempts = 2)

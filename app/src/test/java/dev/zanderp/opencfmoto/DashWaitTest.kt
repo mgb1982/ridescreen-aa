@@ -31,10 +31,14 @@ class DashWaitTest {
         assertEquals(15_000L, DashWait.nextGreetingAfter(500))
     }
 
-    @Test fun theHintLeavesWithTheFirstPicture() {
+    @Test fun theHintLeavesWithTheFirstPictureAndTheNameIsBack() {
         val hint = ConnectionDetail("My bike").next(Phase.PXC_CONNECTING, "hint", newPassing = true)
         assertEquals("hint", hint.text)
-        assertEquals("", hint.next(Phase.STREAMING, null, newPassing = false).text)
+        assertEquals("My bike", hint.next(Phase.STREAMING, null, newPassing = false).text)
+        val second = hint.next(Phase.RECONNECTING, "another hint", newPassing = true)
+        assertEquals("another hint", second.text)
+        assertEquals("My bike", second.next(Phase.STREAMING, null, newPassing = false).text)
+        assertEquals("", ConnectionDetail().next(Phase.PXC_CONNECTING, "hint", newPassing = true).next(Phase.STREAMING, null, newPassing = false).text)
     }
 
     @Test fun theBikeNameStillStaysOnceConnected() {

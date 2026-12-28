@@ -263,7 +263,7 @@ object BikeWifiP2p {
             log("$TAG calling the dash again (try $n) … [down ${(android.os.SystemClock.elapsedRealtime() - lost) / 1000}s]")
             // Don't stomp the WAITING_FOR_BIKE the service sets once Android Auto is parked.
             if (ConnectionState.phase != Phase.WAITING_FOR_BIKE) {
-                ConnectionState.set(Phase.RECONNECTING, ctx.getString(R.string.conn_detail_waiting_bike_wifi), "waiting for bike Wi-Fi")
+                ConnectionState.set(Phase.RECONNECTING, ctx.getString(R.string.conn_detail_waiting_bike_wifi), "waiting for bike Wi-Fi", passing = true)
             }
             connect(
                 context = ctx, qr = qr, log = log, timeoutMs = AGAIN_TIMEOUT_MS,

@@ -417,6 +417,11 @@ object BikeWifi {
      * Logs the state of the bike's link right now ([LinkSnapshot]): asked when the video stalls or a probe fails, to
      * tell a dead radio from a frozen dash. Never throws.
      */
+    /** The phone is on the bike's Wi-Fi right now. False on a Wi-Fi Direct group, where nothing tells whether the bike is still there. */
+    fun linkUp(): Boolean = try {
+        currentNetwork?.let { cm?.getNetworkCapabilities(it) } != null
+    } catch (_: Exception) { false }
+
     fun logLinkNow(reason: String) {
         try {
             val cm = this.cm
@@ -481,7 +486,7 @@ object BikeWifi {
                 ConnectionState.set(
                     Phase.RECONNECTING,
                     appContext?.getString(R.string.conn_detail_waiting_bike_wifi) ?: "waiting for bike Wi-Fi",
-                    "waiting for bike Wi-Fi",
+                    "waiting for bike Wi-Fi", passing = true,
                 )
             }
             registerCallback()

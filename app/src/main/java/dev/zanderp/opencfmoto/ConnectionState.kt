@@ -109,6 +109,7 @@ object ConnectionState {
         try { ControlWidget.onPhase(newPhase) } catch (_: Exception) {}
         try { DashReport.onPhase(newPhase) } catch (_: Exception) {}
         try { ClosedByPhone.onPhase(newPhase) } catch (_: Exception) {}
+        try { DashSilence.onState(logDetail) } catch (_: Exception) {}
         if (newPhase == Phase.STOPPED) try { CarbitBtNet.release() } catch (_: Exception) {}
         if (newPhase == Phase.STOPPED) try { AppHttp.releaseCellularUplink("stopped") } catch (_: Exception) {}
         try {
@@ -120,7 +121,7 @@ object ConnectionState {
     /** A [passing] hint that no longer applies goes, with the phase as it is. */
     fun dropHint() {
         if (!current.passing || phase == Phase.ERROR) return
-        current = ConnectionDetail()
+        current = current.uncovered()
         refresh()
     }
 

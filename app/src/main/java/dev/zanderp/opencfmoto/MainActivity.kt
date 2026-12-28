@@ -2213,7 +2213,8 @@ class MainActivity : AppCompatActivity() {
                 " · " + getString(R.string.clock_resyncing) else "") +
             (if ((phase == Phase.STREAMING || phase == Phase.MIRRORING) && engineState() == true)
                 " · " + getString(R.string.engine_running) else "")
-        bikeView.text = if (detail.isNotBlank()) detail else bikeLabelText()
+        // Without a text of its own, a connection under way shows the bike: "tap Connect" is only for when there is none.
+        bikeView.text = detail.ifBlank { (if (phase.inUse) BikeMemory.lastBikeName(this) else null) ?: bikeLabelText() }
         val color = when (phase) {
             Phase.STREAMING, Phase.MIRRORING -> ContextCompat.getColor(this, R.color.status_live)
             Phase.ERROR -> RideColors.of(this, R.color.status_error)
