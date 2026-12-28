@@ -28,6 +28,9 @@ object DashPackStore {
         /** Changes when the pack is re-imported: part of every cache key. */
         val stamp: String get() = "${pack.id}@${pack.version}@${folder.lastModified()}"
         fun file(name: String) = File(folder, name)
+        private val tall: Installed? by lazy { pack.portrait?.let { Installed(it, folder) } }
+        /** The version for a dash of this size ([DashPack.Pack.on]). */
+        fun on(dashW: Int, dashH: Int): Installed = tall?.takeIf { TallLayout.isTall(dashW, dashH) } ?: this
     }
 
     sealed class Result {
@@ -106,7 +109,7 @@ object DashPackStore {
                     total += n
                     if (total > DashPack.MAX_UNZIPPED_BYTES) return Result.Failed("the pictures are too big in total")
                 }
-                val sizes = ArrayList<Pair<Int, Int>>()
+                val sizes = HashMap<String, Pair<Int, Int>>()
                 for (name in pack.images) {
                     val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                     BitmapFactory.decodeFile(File(staging, name).path, o)
@@ -114,10 +117,11 @@ object DashPackStore {
                     if (o.outWidth > DashPack.MAX_IMAGE_SIDE || o.outHeight > DashPack.MAX_IMAGE_SIDE) {
                         return Result.Failed("$name is larger than ${DashPack.MAX_IMAGE_SIDE} px")
                     }
-                    sizes += o.outWidth to o.outHeight
+                    sizes[name] = o.outWidth to o.outHeight
                 }
                 // All the pictures decoded add up in memory (4 bytes a pixel): a small zip can still ask for gigabytes.
-                if (!DashPackBudget.withinBudget(sizes)) return Result.Failed("the pictures are too big in total")
+                // A dash only ever needs one of the two versions, so each is counted on its own.
+                if (listOfNotNull(pack.wideImages, pack.portrait?.images).any { set -> !DashPackBudget.withinBudget(set.mapNotNull { sizes[it] }) }) return Result.Failed("the pictures are too big in total")
             }
             val target = File(root, pack.id)
             if (external && !replace) get(ctx, pack.id)?.let { return Result.Failed("already installed", it) }

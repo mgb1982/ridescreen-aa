@@ -23,6 +23,9 @@ object DashPack {
     /** The design space every pack is drawn in (the same as the built-in designs, see [DashboardRenderer]). */
     const val W = 800f
     const val H = 416f
+    /** 3.2 · the space of a design's own version for portrait dashes (the "portrait" block). Older apps don't look at it. */
+    const val TALL_W = 400f
+    const val TALL_H = 508f
 
     // Limits: a pack is a few pictures and a list of layers. Anything bigger is refused, not trimmed.
     const val MAX_ZIP_BYTES = 16L * 1024 * 1024
@@ -48,7 +51,7 @@ object DashPack {
     )
     /** Readings of a group ride, new in format 2: missing without an active group. */
     val GROUP_BINDS = setOf("group_count", "group_last_km", "group_first_km", "group_stop_km")
-    /** What the bike's own modules say ([BikeBox]), new in format 3: missing on a bike that doesn't. A test: names not agreed yet. */
+    /** What the bike's own modules say ([BikeBox]), new in format 3: missing on a bike that doesn't. */
     val BIKE_BINDS = setOf("tyre_front_bar", "tyre_rear_bar", "tyre_front_c", "tyre_rear_c", "odo_km", "bike_trip_km", "fuel_pct", "range_km",
         "service_km", "engine_min", "engine_hours", "live_l100", "ride_l100", "avg_l100", "wheel_a", "wheel_b", "bike_coolant_c", "bike_engine_c", "bike_module_c", "bike_volt", "bike_map_kpa")
     /** The newest format this app reads. Format 2 adds [GROUP_BINDS] and the "group_list" layer; format 3, [BIKE_BINDS]. */
@@ -216,12 +219,22 @@ object DashPack {
 
     /** The first layer when it is a picture covering the whole design space: it also fills a wider dash's sides. */
     fun Pack.backdrop(day: Boolean): Layer.Image? =
-        (layers(day).firstOrNull() as? Layer.Image)?.takeIf { it.x <= 0f && it.y <= 0f && it.x + it.w >= W && it.y + it.h >= H }
+        (layers(day).firstOrNull() as? Layer.Image)?.takeIf { it.x <= 0f && it.y <= 0f && it.x + it.w >= w && it.y + it.h >= h }
 
     data class Pack(
         val id: String, val name: String, val names: Map<String, String>, val author: String, val version: Int,
-        val window: Window?, val night: List<Layer>, val day: List<Layer>?, val images: Set<String>,
+        val window: Window?, val night: List<Layer>, val day: List<Layer>?,
+        /** Every picture named in the file, those of [portrait] too. */
+        val images: Set<String>,
+        /** The space [night] and [day] are drawn in. */
+        val w: Float = W, val h: Float = H,
+        /** The same design for a portrait dash: its own layers in [TALL_W]×[TALL_H], and only its own [images]. */
+        val portrait: Pack? = null,
+        /** The pictures of the ordinary version alone: only one of the two is ever decoded for a dash. */
+        val wideImages: Set<String> = images,
     ) {
+        /** The version for a dash of this size. */
+        fun on(dashW: Int, dashH: Int): Pack = portrait?.takeIf { TallLayout.isTall(dashW, dashH) } ?: this
         fun layers(day: Boolean): List<Layer> = if (day) this.day ?: night else night
         /** The projected-screen rectangle of this variant, if the design has one. */
         fun screen(day: Boolean): Layer.Screen? = layers(day).firstNotNullOfOrNull { it as? Layer.Screen }
@@ -295,7 +308,19 @@ object DashPack {
         val images = HashSet<String>()
         val night = variant(o.optJSONObject("night") ?: throw Invalid("\"night\" is required"), images)
         val day = o.optJSONObject("day")?.let { variant(it, images) }
-        return Pack(id, name, names, author, version, window, night, day, images)
+        val wide = images.toSet()
+        val portrait = if (!o.has("portrait")) null else {
+            val p = o.optJSONObject("portrait") ?: throw Invalid("\"portrait\" is not an object")
+            val own = HashSet<String>()
+            try {
+                val pn = variant(p.optJSONObject("night") ?: throw Invalid("\"night\" is required"), own)
+                val pd = p.optJSONObject("day")?.let { variant(it, own) }
+                if ((pn + pd.orEmpty()).any { it is Layer.GroupList }) throw Invalid("no \"group_list\" here")
+                images += own
+                Pack(id, name, names, author, version, window, pn, pd, own, TALL_W, TALL_H)
+            } catch (e: Invalid) { throw Invalid("portrait: ${e.message}") }
+        }
+        return Pack(id, name, names, author, version, window, night, day, images, portrait = portrait, wideImages = wide)
     }
 
     private fun window(from: String, until: String): Window {

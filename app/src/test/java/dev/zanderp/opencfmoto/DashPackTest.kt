@@ -43,6 +43,41 @@ class DashPackTest {
         assertEquals(p.night, p.layers(day = true))
     }
 
+    @Test fun aPortraitVersionIsUsedOnlyOnAPortraitDash() {
+        val tall = ""","portrait":{"night":{"layers":[
+            {"type":"image","src":"tall.png","x":-14,"y":-75,"w":428,"h":658},
+            {"type":"screen","x":10,"y":30,"w":380,"h":320},
+            {"type":"text","bind":"speed","x":200,"y":440,"size":90,"color":"#FFFFFF"}]}}"""
+        val p = DashPack.parse(pack(extra = tall))
+        assertEquals(p, p.on(800, 416))
+        assertEquals(p, p.on(1024, 464))
+        val v = p.on(592, 752)
+        assertEquals(3, v.night.size)
+        assertEquals(400f, v.w); assertEquals(508f, v.h)
+        assertEquals(v.night, v.layers(day = true))
+        assertEquals(p.id, v.id)
+        assertEquals(380f, v.screen(false)!!.w)
+        assertNull(p.screen(false))
+        // The background is a portrait one, and each version counts only its own pictures; the file needs them all.
+        assertEquals("tall.png", with(DashPack) { v.backdrop(false) }!!.src)
+        assertEquals(setOf("tall.png"), v.images)
+        assertTrue("tall.png" in p.images && "bg.png" in p.images)
+        assertFalse("tall.png" in p.wideImages)
+        // Without it, the same design everywhere, as before.
+        val plain = DashPack.parse(pack())
+        assertEquals(plain, plain.on(592, 752))
+    }
+
+    @Test fun aWrongPortraitVersionRefusesTheDesign() {
+        fun bad(portrait: String, part: String) = try {
+            DashPack.parse(pack(extra = ""","portrait":$portrait""")); fail("accepted: $portrait")
+        } catch (e: DashPack.Invalid) { assertTrue("${e.message} should mention $part", e.message!!.contains(part)) }
+        bad("3", "portrait")
+        bad("""{"day":{"layers":[]}}""", "night")
+        bad("""{"night":{"layers":[]}}""", "no layers")
+        bad("""{"night":{"layers":[{"type":"text","bind":"tyre_front_bar","x":1,"y":1,"size":9,"color":"#FFFFFF"}]}}""", "format")
+    }
+
     @Test fun refusesWhatTheAppCantDraw() {
         fun bad(json: String, part: String) {
             try { DashPack.parse(json); fail("accepted: $part") } catch (e: DashPack.Invalid) {

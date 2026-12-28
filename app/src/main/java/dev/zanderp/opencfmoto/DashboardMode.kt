@@ -223,12 +223,18 @@ object DashboardMode {
         AaWindowLayout.bottomCropPct = v   // the compositor reads it every frame: live
     }
 
+    /** The version of the imported design this bike's dash gets: the portrait one, if the dash is and the design has it. */
+    private fun shown(ctx: Context, pack: DashPackStore.Installed? = activePack(ctx)): DashPack.Pack? = pack?.pack?.let { p ->
+        if (p.portrait == null) p else previewSize(ctx).let { (w, h) -> p.on(w, h) }
+    }
+
     /** 2.5 · the dashboard shows Android Auto in a window ([AaWindowLayout]). */
     fun aaWindow(ctx: Context): Boolean {
         val pack = activePack(ctx)
         // 2.6.1 · an imported design with a "screen" layer shows Android Auto in its own rectangle (day and night may differ).
-        val screen = pack?.pack?.screen(isLight(ctx))
-        AaWindowLayout.packScreen = screen?.let { AaWindowLayout.PackScreen(it.x, it.y, it.w, it.h, it.cover) }
+        val shown = shown(ctx, pack)
+        val screen = shown?.screen(isLight(ctx))
+        AaWindowLayout.packScreen = screen?.let { AaWindowLayout.PackScreen(it.x, it.y, it.w, it.h, it.cover, shown.w, shown.h) }
         AaWindowLayout.group = pack != null && GroupDashPack.tall(pack, 1, 2)
         val own = if (pack == null) design(ctx) else null
         AaWindowLayout.whole = own == Design.MAP
@@ -571,7 +577,7 @@ object DashboardMode {
             ),
         )
         // The group ride banner, only while a group is active and the design does not list the riders itself.
-        return if (pack?.pack?.listsGroup(isLight(ctx)) == true) face else GroupDashOverlay.overlay(ctx, face)
+        return if (pack?.pack?.on(w, h)?.listsGroup(isLight(ctx)) == true) face else GroupDashOverlay.overlay(ctx, face)
     }
 
     // ── data
@@ -610,7 +616,7 @@ object DashboardMode {
     }
 
     /** Focus only draws it with the engine known to be stopped, which without OBD never is. */
-    private fun showsVolt(ctx: Context): Boolean = activePack(ctx)?.pack?.binds("volt", isLight(ctx))
+    private fun showsVolt(ctx: Context): Boolean = shown(ctx)?.binds("volt", isLight(ctx))
         ?: (design(ctx) != Design.FOCUS && "volt" in visibleFields(ctx) && "volt" in DashFallback.drawnSlots(design(ctx)))
 
     /** A4 · what the dashboard would paint now, rounded like the renderer (text) and fine enough for needles. */

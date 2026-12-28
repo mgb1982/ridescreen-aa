@@ -273,6 +273,7 @@ internal object DashboardRenderer {
         pack: DashPackStore.Installed? = null,
     ): Bitmap {
         loadFonts(ctx)
+        @Suppress("NAME_SHADOWING") val pack = pack?.on(w, h)
         miles = pack == null && Fmt.imperial(ctx)
         @Suppress("NAME_SHADOWING") val d = if (miles) d.inMiles() else d
         var target = if (standalone) null else bitmap
@@ -335,12 +336,14 @@ internal object DashboardRenderer {
         // WINDOW draws in real canvas pixels (AaWindowLayout); the others in the virtual 800x416 space.
         val real = design == DashboardMode.Design.WINDOW && pack == null
         // 3.2 · on a portrait dash the built-in designs are laid out again over the whole height ([drawTall]);
-        // an imported design is one fixed picture and stays whole, centred.
+        // an imported design is one fixed picture and stays whole, centred: its own portrait version if it has one.
         val tallGroup = GroupDashPack.tall(pack, w, h)
         val tall = !real && (pack == null || tallGroup) && TallLayout.isTall(w, h)
-        val scale = if (real) 1f else if (tall) w / TallLayout.W else minOf(w / W, h / H)
-        val dx = if (real || tall) 0f else (w - W * scale) / 2f
-        val dy = if (real || tall) 0f else (h - H * scale) / 2f
+        val ownW = pack?.pack?.w ?: W
+        val ownH = pack?.pack?.h ?: H
+        val scale = if (real) 1f else if (tall) w / TallLayout.W else minOf(w / ownW, h / ownH)
+        val dx = if (real || tall) 0f else (w - ownW * scale) / 2f
+        val dy = if (real || tall) 0f else (h - ownH * scale) / 2f
         val spaceW = if (tall) TallLayout.W else W
         val spaceH = if (tall) TallLayout.height(w, h) else H
         fun face(cv: Canvas) = if (tall) drawTall(ctx, cv, d, p, design, all, cards, spaceH) else drawFace(ctx, cv, d, p, design, all, cards)

@@ -28,6 +28,10 @@ class AaWindowLayoutTest {
             assertEquals(Math.round(dx + 282 * k) - it.x, it.w); assertEquals(Math.round(290 * k) - it.y, it.h)
         }
         // a rectangle past the canvas is clamped, never empty
+        // A portrait version is 400x508: on 592x752 it fills the width and is centred, two pixels of a line to spare.
+        AaWindowLayout.fromDesign(AaWindowLayout.PackScreen(10f, 30f, 380f, 320f, true, 400f, 508f), 592, 752).let {
+            assertEquals(15, it.x); assertEquals(44, it.y); assertEquals(562, it.w); assertEquals(474, it.h)
+        }
         AaWindowLayout.fromDesign(AaWindowLayout.PackScreen(700f, 380f, 400f, 200f, false), 800, 416).let {
             assertTrue(it.w >= 1 && it.h >= 1 && it.x + it.w <= 800 && it.y + it.h <= 416)
         }

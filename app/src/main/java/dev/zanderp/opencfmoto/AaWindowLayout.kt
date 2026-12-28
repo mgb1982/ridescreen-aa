@@ -65,14 +65,18 @@ object AaWindowLayout {
      * 2.6.1 · an imported design ([DashPack.Layer.Screen]) says where Android Auto goes, in the 800x416 design space.
      * Set by [DashboardMode.aaWindow] while such a design is in use; null = the built-in window ([window]).
      */
-    class PackScreen(val x: Float, val y: Float, val w: Float, val h: Float, val cover: Boolean)
+    class PackScreen(
+        val x: Float, val y: Float, val w: Float, val h: Float, val cover: Boolean,
+        /** The space of the design: [DashPack.Pack.w] and [DashPack.Pack.h]. */
+        val spaceW: Float = DashPack.W, val spaceH: Float = DashPack.H,
+    )
     @Volatile var packScreen: PackScreen? = null
 
     /** A rectangle of the design space on the real canvas: scaled and centred exactly like the design itself. */
     fun fromDesign(s: PackScreen, canvasW: Int, canvasH: Int): Box {
-        val k = scale(canvasW, canvasH)
-        val dx = (canvasW - DESIGN_W * k) / 2f
-        val dy = (canvasH - DESIGN_H * k) / 2f
+        val k = minOf(canvasW / s.spaceW, canvasH / s.spaceH)
+        val dx = (canvasW - s.spaceW * k) / 2f
+        val dy = (canvasH - s.spaceH * k) / 2f
         val x0 = Math.round(dx + s.x * k).coerceIn(0, maxOf(0, canvasW - 1))
         val y0 = Math.round(dy + s.y * k).coerceIn(0, maxOf(0, canvasH - 1))
         val x1 = Math.round(dx + (s.x + s.w) * k).coerceIn(x0 + 1, maxOf(x0 + 1, canvasW))

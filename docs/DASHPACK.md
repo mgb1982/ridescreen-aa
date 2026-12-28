@@ -30,6 +30,22 @@ covers the whole space. Draw pictures at 2× (1600×832) for sharp results.
 The bike's dash lays its own strip over the bottom of the frame: keep anything readable **above y = 326**, and right
 of x = 676 above y = 284.
 
+### Portrait dashes
+
+On a dash at least 1.15 times as tall as it is wide, a pack can bring its own layout (Android 3.2 or later):
+
+```json
+"portrait": {"night": {"layers": [ ... ]}, "day": {"layers": [ ... ]}}
+```
+
+- It is placed in **400×508 units**, scaled uniformly by `min(width / 400, height / 508)` and centred.
+- Dashes differ a little in shape, so a background should go on past the edges: from x = -14 to 414 and from y = -75 to 583.
+- The app's own notices come out at the top: keep anything readable **below y = 26**. Nothing is covered at the bottom.
+- `night` is required inside it and `day` is optional; `group_list` is not allowed. Everything else is as in the rest of
+  the file, and any mistake refuses the whole pack.
+- It doesn't raise `format`: older apps ignore the block and show the landscape design whole, in the middle, which is also
+  what every app does with a pack that has no `portrait`.
+
 ## Manifest
 
 ```json
@@ -48,12 +64,13 @@ of x = 676 above y = 284.
 
 | Field | |
 |---|---|
-| `format` | `1`, or `2` when the design uses the group list or a `group_*` reading (Android 3.0 or later; older versions refuse it). The editor sets it by itself. |
+| `format` | `1`, or `2` when the design uses the group list or a `group_*` reading (Android 3.0 or later; older versions refuse it), or `3` when it uses the bike's own readings (Android 3.2 or later). The editor sets it by itself. |
 | `id` | `a-z 0-9 -`, up to 40. Importing a pack with the same id replaces it. |
 | `name`, `names` | Up to 40 characters; `names` by language code. |
 | `author`, `version` | Shown in the list; `version` is a whole number. |
 | `available` | Optional, `MM-DD` both included; wraps over New Year. Outside it the pack can't be chosen and the bike shows the built-in design. |
 | `night` | Required. `day` is optional (night is used by day too). |
+| `portrait` | Optional: the layout for portrait dashes (see above). |
 
 Layers are drawn in order (first = bottom), at most 200 per variant. Colours are `#RRGGBB` or `#AARRGGBB`. Angles as
 on Android: 0° = east (right), clockwise. A layer without a reading is drawn once and cached; layers with `bind`
@@ -67,6 +84,12 @@ are redrawn every frame, so keep the heavy art in pictures.
 
 With `"format": 2`, from a group ride: `group_count` (riders, you included), `group_last_km`, `group_first_km` (to the
 rider furthest behind and furthest ahead), `group_stop_km` (to the next common stop). Missing without a group.
+
+With `"format": 3`, what the bike says of itself through an OBD adapter: `tyre_front_bar`, `tyre_rear_bar`,
+`tyre_front_c`, `tyre_rear_c`, `odo_km`, `bike_trip_km`, `fuel_pct`, `range_km`, `service_km`, `engine_min`, `engine_hours`,
+`live_l100`, `ride_l100`, `avg_l100`, `wheel_a`, `wheel_b` (km/h), `bike_coolant_c`, `bike_engine_c`, `bike_module_c`,
+`bike_volt`, `bike_map_kpa`. Checked on the Zontes 125X; other bikes may give some of them or none, and those show as
+missing. The app always shows them in these units.
 
 Without OBD most engine readings are missing: text shows `missing` (default `—`), gauges and lamps stay unlit.
 
