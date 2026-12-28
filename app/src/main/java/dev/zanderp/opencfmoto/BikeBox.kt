@@ -6,8 +6,8 @@ import android.os.SystemClock
 
 /**
  * What one module of a Zontes 125X (0x461) tells another (0x460), which asks it for six values in turn, all of them every
- * ten seconds: "02 22 NN", answered "0L 62 NN data...". Found on Manel's bike on 27 Dec 2026 against a photo of its dash,
- * with air let out of the front tyre. The app only listens ([BikeEar]): it never asks. Not known on any other bike.
+ * ten seconds: "02 22 NN", answered "0L 62 NN data...". Found on one bike on 27 Dec 2026 against a photo of its dash,
+ * with air let out of the front tyre; a second 125X and a 368G say the same six. The app only listens ([BikeEar]): it never asks.
  *
  * Sure, checked against something else: 6 = front (2 kPa a unit), front degrees C, rear, rear degrees C. 2 = total km. 1 =
  * trip in tenths of a km. 3 = minutes since the engine started. 6, last byte = engine temperature. Low byte first.
@@ -136,17 +136,20 @@ data class BikeBox(
 /**
  * Fuel worked out from what the engine already answers (absolute load, revs and speed): the air each cylinder draws, and
  * 14.7 grams of air for each one of fuel. It does not know when the injection is cut or the mixture is rich, so it is an
- * estimate, to be compared with the dash and with the petrol pump. Only for one engine: [LITRES].
+ * estimate, to be compared with the dash and with the petrol pump. Only for engines whose size is known: [engine].
  */
 internal class FuelUse {
+    /** Litres of the engine; null: not known, and nothing is worked out. */
+    @Volatile var engine: Double? = LITRES
     private var atMs = 0L
     private var litres = 0.0; private var km = 0.0
     private var lastLitres = 0.0; private var lastKm = 0.0     // of the last few seconds
 
     @Synchronized fun add(nowMs: Long, absLoadPct: Double?, rpm: Double?, kmh: Double?) {
         val dt = nowMs - atMs; atMs = nowMs
-        if (absLoadPct == null || rpm == null || kmh == null || dt !in 1..MAX_GAP_MS) return
-        val l = litresPerHour(absLoadPct, rpm) * dt / 3_600_000.0
+        val size = engine
+        if (size == null || absLoadPct == null || rpm == null || kmh == null || dt !in 1..MAX_GAP_MS) return
+        val l = litresPerHour(absLoadPct, rpm, size) * dt / 3_600_000.0
         val d = kmh * dt / 3_600_000.0
         litres += l; km += d
         val keep = Math.exp(-dt / SMOOTH_MS)
@@ -163,7 +166,14 @@ internal class FuelUse {
         const val LITRES = 0.125
         private const val MAX_GAP_MS = 3_000L
         private const val SMOOTH_MS = 3_000.0
-        fun litresPerHour(absLoadPct: Double, rpm: Double): Double = absLoadPct / 100 * 1.184 * LITRES * rpm / 2 / 14.7 * 60 / 745
+        fun litresPerHour(absLoadPct: Double, rpm: Double, size: Double = LITRES): Double = absLoadPct / 100 * 1.184 * size * rpm / 2 / 14.7 * 60 / 745
+        /** The bike the rider picked, or the channel of the 125X when none was. */
+        fun engineLitres(model: BikePicker.Model?, channel: String?): Double? = when (model) {
+            BikePicker.Model.Z125X, BikePicker.Model.Z125V, BikePicker.Model.Z125D, BikePicker.Model.Z125E -> LITRES
+            BikePicker.Model.Z150X, BikePicker.Model.Z150V -> 0.150
+            null, BikePicker.Model.OTHER -> if (channel == "21340") LITRES else null
+            else -> null
+        }
         /** Of this run of the app; the reader starts again with each connection, this doesn't. */
         val latest = FuelUse()
     }

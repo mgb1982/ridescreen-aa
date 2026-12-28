@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">ข้อมูลรถ</string>
+    <string name="bike_data_sub">ยาง น้ำมัน และระยะทางตามที่ตัวรถบอก ผ่านอะแดปเตอร์ OBD</string>
+    <string name="bike_data_front">ยางหน้า</string>
+    <string name="bike_data_rear">ยางหลัง</string>
+    <string name="bike_data_fuel">น้ำมัน</string>
+    <string name="bike_data_range">ระยะที่วิ่งได้</string>
+    <string name="bike_data_odo">ระยะทางรวม</string>
+    <string name="bike_data_trip">ระยะทริป</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">อ่านค่ายางเมื่อ %1$d วิ ที่แล้ว</string>
+    <string name="bike_data_no_adapter">เลือกอะแดปเตอร์ของคุณก่อนที่ รถ ▸ เครื่องอ่าน OBD (ทดสอบ): รันการทดสอบแล้วแตะ “ใช้อะแดปเตอร์นี้ขณะฉายภาพ”</string>
+    <string name="bike_data_not_reading">แอปจะอ่านอะแดปเตอร์เฉพาะตอนที่เชื่อมต่อกับรถอยู่เท่านั้น</string>
+    <string name="bike_data_waiting">กำลังฟังข้อมูลจากรถ ค่าแรก ๆ อาจใช้เวลาถึง 1 นาที</string>
+    <string name="bike_data_note">ตรวจสอบแล้วกับ Zontes 125X และ 368G ก็ให้ค่าแบบเดียวกัน รถรุ่นอื่นอาจไม่ส่งค่าเหล่านี้ หรือส่งในรูปแบบอื่น สำหรับค่าเหล่านี้ แอปเพียงฟังข้อมูลจากรถเท่านั้น</string>
+    <string name="bike_data_checking">ยังอยู่ระหว่างตรวจสอบ</string>
+    <string name="bike_data_checking_note">เทียบกับหน้าปัดของคุณก่อนเชื่อค่าเหล่านี้</string>
+    <string name="bike_data_service">ระยะถึงเช็กระยะครั้งถัดไป</string>
+    <string name="bike_data_engine_min">เวลาตั้งแต่สตาร์ตเครื่อง</string>
+    <string name="bike_data_engine_hours">ชั่วโมงเครื่องยนต์</string>
+    <string name="bike_data_live">อัตราสิ้นเปลืองตอนนี้ (ประมาณ)</string>
+    <string name="bike_data_ride">อัตราสิ้นเปลืองทริปนี้ (ประมาณ)</string>
+    <string name="bike_data_avg">อัตราสิ้นเปลืองเฉลี่ย</string>
+    <string name="bike_data_wheels">ความเร็วแต่ละล้อ</string>
+    <string name="bike_data_coolant">น้ำหล่อเย็น</string>
+    <string name="bike_data_engine_c">อุณหภูมิเครื่องยนต์</string>
+    <string name="bike_data_air">อุณหภูมิอากาศ</string>
+    <string name="bike_data_volt">แรงดันไฟ</string>
+    <string name="bike_data_map">แรงดันไอดี</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f นาที</string>
+    <string name="bike_data_hours">%1$.1f ชม.</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">รอบเครื่องและความเร็วที่ไวขึ้น (ทดลอง)</string>
+    <string name="bike_data_listen_desc">แอปจะฟังข้อมูลจากเครื่องยนต์แทนการถาม เข็มจึงน่าจะขยับบ่อยขึ้น ถ้าเห็นอะไรผิดปกติให้ปิด มีผลเมื่อเชื่อมต่อครั้งถัดไป</string>
+</resources>

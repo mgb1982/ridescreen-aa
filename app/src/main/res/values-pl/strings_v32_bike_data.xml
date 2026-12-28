@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Dane motocykla</string>
+    <string name="bike_data_sub">Opony, paliwo i kilometry prosto z motocykla, przez adapter OBD</string>
+    <string name="bike_data_front">Przednia opona</string>
+    <string name="bike_data_rear">Tylna opona</string>
+    <string name="bike_data_fuel">Paliwo</string>
+    <string name="bike_data_range">Zasięg</string>
+    <string name="bike_data_odo">Przebieg całkowity</string>
+    <string name="bike_data_trip">Przebieg dzienny</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Opony odczytane %1$d s temu.</string>
+    <string name="bike_data_no_adapter">Najpierw wybierz adapter w Motocykl ▸ Czytnik OBD: zrób test i stuknij „Używaj tego adaptera podczas projekcji”.</string>
+    <string name="bike_data_not_reading">Adapter jest odczytywany tylko wtedy, gdy aplikacja jest połączona z motocyklem.</string>
+    <string name="bike_data_waiting">Nasłuchiwanie motocykla. Na pierwsze wartości trzeba poczekać do minuty.</string>
+    <string name="bike_data_note">Sprawdzone na Zontes 125X; 368G podaje to samo. Inne motocykle mogą nie podawać tych danych albo podawać je inaczej. Dla tych wartości aplikacja tylko słucha motocykla.</string>
+    <string name="bike_data_checking">Jeszcze sprawdzane</string>
+    <string name="bike_data_checking_note">Porównaj je ze swoim dashboardem, zanim im zaufasz.</string>
+    <string name="bike_data_service">Dystans do następnego przeglądu</string>
+    <string name="bike_data_engine_min">Czas od uruchomienia silnika</string>
+    <string name="bike_data_engine_hours">Motogodziny</string>
+    <string name="bike_data_live">Spalanie teraz (szacowane)</string>
+    <string name="bike_data_ride">Spalanie w tej jeździe (szacowane)</string>
+    <string name="bike_data_avg">Średnie spalanie</string>
+    <string name="bike_data_wheels">Prędkość każdego koła</string>
+    <string name="bike_data_coolant">Płyn chłodzący</string>
+    <string name="bike_data_engine_c">Temperatura silnika</string>
+    <string name="bike_data_air">Temperatura powietrza</string>
+    <string name="bike_data_volt">Napięcie</string>
+    <string name="bike_data_map">Ciśnienie w dolocie</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Szybsze obroty i prędkość (eksperymentalne)</string>
+    <string name="bike_data_listen_desc">Aplikacja nasłuchuje silnika, zamiast go odpytywać, więc wskazówki powinny ruszać się częściej. Jeśli zobaczysz coś dziwnego, wyłącz to. Zmiana zadziała przy następnym połączeniu.</string>
+</resources>

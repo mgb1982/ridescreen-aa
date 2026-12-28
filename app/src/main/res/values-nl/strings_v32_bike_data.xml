@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Motorgegevens</string>
+    <string name="bike_data_sub">Banden, benzine en km volgens de motor zelf, via de OBD-adapter</string>
+    <string name="bike_data_front">Voorband</string>
+    <string name="bike_data_rear">Achterband</string>
+    <string name="bike_data_fuel">Benzine</string>
+    <string name="bike_data_range">Actieradius</string>
+    <string name="bike_data_odo">Totale afstand</string>
+    <string name="bike_data_trip">Dagteller</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Banden %1$d s geleden uitgelezen.</string>
+    <string name="bike_data_no_adapter">Kies eerst je adapter in Motor ▸ OBD-lezer: doe de test en tik op „Deze adapter gebruiken tijdens projecteren”.</string>
+    <string name="bike_data_not_reading">De adapter wordt alleen uitgelezen als de app met de motor verbonden is.</string>
+    <string name="bike_data_waiting">Aan het meeluisteren met de motor. De eerste waarden duren tot een minuut.</string>
+    <string name="bike_data_note">Gecontroleerd op een Zontes 125X; een 368G geeft dezelfde. Andere motoren geven ze misschien niet, of op een andere manier. Voor deze waarden luistert de app alleen mee met de motor.</string>
+    <string name="bike_data_checking">Wordt nog gecontroleerd</string>
+    <string name="bike_data_checking_note">Vergelijk ze met je dashboard voordat je erop vertrouwt.</string>
+    <string name="bike_data_service">Afstand tot de volgende beurt</string>
+    <string name="bike_data_engine_min">Tijd sinds de motor startte</string>
+    <string name="bike_data_engine_hours">Motoruren</string>
+    <string name="bike_data_live">Verbruik nu (geschat)</string>
+    <string name="bike_data_ride">Verbruik deze rit (geschat)</string>
+    <string name="bike_data_avg">Gemiddeld verbruik</string>
+    <string name="bike_data_wheels">Snelheid van elk wiel</string>
+    <string name="bike_data_coolant">Koelvloeistof</string>
+    <string name="bike_data_engine_c">Motortemperatuur</string>
+    <string name="bike_data_air">Luchttemperatuur</string>
+    <string name="bike_data_volt">Spanning</string>
+    <string name="bike_data_map">Inlaatdruk</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Snellere toeren en snelheid (experimenteel)</string>
+    <string name="bike_data_listen_desc">De app luistert mee met de motor in plaats van ernaar te vragen, dus de wijzers zouden vaker moeten bewegen. Zie je iets vreemds, zet het dan uit. Het verandert bij de volgende verbinding.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Dati della moto</string>
+    <string name="bike_data_sub">Pneumatici, benzina e chilometri secondo la moto stessa, con l’adattatore OBD</string>
+    <string name="bike_data_front">Pneumatico anteriore</string>
+    <string name="bike_data_rear">Pneumatico posteriore</string>
+    <string name="bike_data_fuel">Benzina</string>
+    <string name="bike_data_range">Autonomia</string>
+    <string name="bike_data_odo">Distanza totale</string>
+    <string name="bike_data_trip">Parziale</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Pneumatici letti %1$d s fa.</string>
+    <string name="bike_data_no_adapter">Prima scegli il tuo adattatore in Moto ▸ Lettore OBD: fai la prova e tocca «Usa questo adattatore durante la proiezione».</string>
+    <string name="bike_data_not_reading">L’adattatore viene letto solo mentre l’app è collegata alla moto.</string>
+    <string name="bike_data_waiting">In ascolto della moto. I primi valori arrivano entro un minuto.</string>
+    <string name="bike_data_note">Verificato su una Zontes 125X; una 368G dà gli stessi. Altre moto potrebbero non darli, o darli in un altro modo. Per questi valori, l’app si limita ad ascoltare la moto.</string>
+    <string name="bike_data_checking">Ancora in verifica</string>
+    <string name="bike_data_checking_note">Confrontali con il tuo cruscotto prima di fidarti.</string>
+    <string name="bike_data_service">Distanza al prossimo tagliando</string>
+    <string name="bike_data_engine_min">Tempo dall’avvio del motore</string>
+    <string name="bike_data_engine_hours">Ore motore</string>
+    <string name="bike_data_live">Consumo ora (stimato)</string>
+    <string name="bike_data_ride">Consumo di questa uscita (stimato)</string>
+    <string name="bike_data_avg">Consumo medio</string>
+    <string name="bike_data_wheels">Velocità di ogni ruota</string>
+    <string name="bike_data_coolant">Refrigerante</string>
+    <string name="bike_data_engine_c">Temperatura del motore</string>
+    <string name="bike_data_air">Temperatura dell’aria</string>
+    <string name="bike_data_volt">Tensione</string>
+    <string name="bike_data_map">Pressione di aspirazione</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Giri e velocità più rapidi (sperimentale)</string>
+    <string name="bike_data_listen_desc">L’app ascolta il motore invece di interrogarlo, quindi le lancette dovrebbero muoversi più spesso. Se vedi qualcosa di strano, disattivalo. Cambia al prossimo collegamento.</string>
+</resources>

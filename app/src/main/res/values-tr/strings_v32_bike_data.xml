@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Motor verileri</string>
+    <string name="bike_data_sub">Motorun kendi bildirdiği lastik, yakıt ve km bilgileri, OBD adaptörüyle</string>
+    <string name="bike_data_front">Ön lastik</string>
+    <string name="bike_data_rear">Arka lastik</string>
+    <string name="bike_data_fuel">Yakıt</string>
+    <string name="bike_data_range">Menzil</string>
+    <string name="bike_data_odo">Toplam mesafe</string>
+    <string name="bike_data_trip">Ara mesafe</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Lastikler %1$d sn önce okundu.</string>
+    <string name="bike_data_no_adapter">Önce Motor ▸ OBD okuyucu bölümünden adaptörünü seç: testi çalıştır ve “Yansıtma sırasında bu adaptörü kullan” düğmesine dokun.</string>
+    <string name="bike_data_not_reading">Adaptör yalnızca uygulama motora bağlıyken okunur.</string>
+    <string name="bike_data_waiting">Motor dinleniyor. İlk değerlerin gelmesi bir dakikayı bulabilir.</string>
+    <string name="bike_data_note">Zontes 125X üzerinde denendi; 368G de aynı verileri bildiriyor. Başka motorlar bunları bildirmeyebilir ya da farklı bildirebilir. Bu değerler için uygulama motoru yalnızca dinler.</string>
+    <string name="bike_data_checking">Hâlâ kontrol ediliyor</string>
+    <string name="bike_data_checking_note">Güvenmeden önce kendi gösterge ekranınla karşılaştır.</string>
+    <string name="bike_data_service">Sonraki bakıma kalan mesafe</string>
+    <string name="bike_data_engine_min">Motor çalışalı geçen süre</string>
+    <string name="bike_data_engine_hours">Motor çalışma saati</string>
+    <string name="bike_data_live">Anlık tüketim (tahmini)</string>
+    <string name="bike_data_ride">Bu sürüşün tüketimi (tahmini)</string>
+    <string name="bike_data_avg">Ortalama tüketim</string>
+    <string name="bike_data_wheels">Her tekerleğin hızı</string>
+    <string name="bike_data_coolant">Soğutma sıvısı</string>
+    <string name="bike_data_engine_c">Motor sıcaklığı</string>
+    <string name="bike_data_air">Hava sıcaklığı</string>
+    <string name="bike_data_volt">Voltaj</string>
+    <string name="bike_data_map">Emme basıncı</string>
+    <string name="bike_data_l100">%1$.1f L/100 km</string>
+    <string name="bike_data_min">%1$.0f dk</string>
+    <string name="bike_data_hours">%1$.1f sa</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Daha hızlı devir ve hız (deneysel)</string>
+    <string name="bike_data_listen_desc">Uygulama motora sormak yerine onu dinler, böylece ibreler daha sık hareket etmeli. Tuhaf bir şey görürsen kapat. Değişiklik bir sonraki bağlantıda geçerli olur.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Datele motocicletei</string>
+    <string name="bike_data_sub">Anvelope, benzină și kilometri, așa cum le spune motocicleta, prin adaptorul OBD</string>
+    <string name="bike_data_front">Anvelopa față</string>
+    <string name="bike_data_rear">Anvelopa spate</string>
+    <string name="bike_data_fuel">Benzină</string>
+    <string name="bike_data_range">Autonomie</string>
+    <string name="bike_data_odo">Distanță totală</string>
+    <string name="bike_data_trip">Parțial</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Anvelope citite acum %1$d s.</string>
+    <string name="bike_data_no_adapter">Alege mai întâi adaptorul în Moto ▸ Cititor OBD: fă testul și apasă „Folosește adaptorul în timpul proiecției”.</string>
+    <string name="bike_data_not_reading">Adaptorul este citit doar cât timp aplicația e conectată la motocicletă.</string>
+    <string name="bike_data_waiting">Se ascultă motocicleta. Primele valori apar în cel mult un minut.</string>
+    <string name="bike_data_note">Verificat pe o Zontes 125X; o 368G le dă la fel. Alte motociclete pot să nu le dea sau să le dea altfel. Pentru aceste valori, aplicația doar ascultă motocicleta.</string>
+    <string name="bike_data_checking">Încă în verificare</string>
+    <string name="bike_data_checking_note">Compară-le cu bordul înainte să te bazezi pe ele.</string>
+    <string name="bike_data_service">Distanța până la următoarea revizie</string>
+    <string name="bike_data_engine_min">Timp de la pornirea motorului</string>
+    <string name="bike_data_engine_hours">Ore de motor</string>
+    <string name="bike_data_live">Consum acum (estimat)</string>
+    <string name="bike_data_ride">Consum în această tură (estimat)</string>
+    <string name="bike_data_avg">Consum mediu</string>
+    <string name="bike_data_wheels">Viteza fiecărei roți</string>
+    <string name="bike_data_coolant">Lichid de răcire</string>
+    <string name="bike_data_engine_c">Temperatura motorului</string>
+    <string name="bike_data_air">Temperatura aerului</string>
+    <string name="bike_data_volt">Tensiune</string>
+    <string name="bike_data_map">Presiune în admisie</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Turație și viteză mai rapide (experimental)</string>
+    <string name="bike_data_listen_desc">Aplicația ascultă motorul în loc să îl întrebe, așa că acele ar trebui să se miște mai des. Dacă vezi ceva ciudat, dezactivează. Se schimbă la următoarea conectare.</string>
+</resources>

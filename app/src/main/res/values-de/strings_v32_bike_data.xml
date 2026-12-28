@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Motorraddaten</string>
+    <string name="bike_data_sub">Reifen, Benzin und Kilometer, wie das Motorrad sie meldet, über den OBD-Adapter</string>
+    <string name="bike_data_front">Vorderreifen</string>
+    <string name="bike_data_rear">Hinterreifen</string>
+    <string name="bike_data_fuel">Benzin</string>
+    <string name="bike_data_range">Reichweite</string>
+    <string name="bike_data_odo">Gesamtstrecke</string>
+    <string name="bike_data_trip">Tageskilometer</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Reifen vor %1$d s gelesen.</string>
+    <string name="bike_data_no_adapter">Wähle zuerst deinen Adapter unter Motorrad ▸ OBD-Leser: Mach den Test und tippe auf „Diesen Adapter beim Projizieren verwenden“.</string>
+    <string name="bike_data_not_reading">Der Adapter wird nur gelesen, während die App mit dem Motorrad verbunden ist.</string>
+    <string name="bike_data_waiting">Höre dem Motorrad zu. Die ersten Werte dauern bis zu einer Minute.</string>
+    <string name="bike_data_note">Geprüft an einer Zontes 125X; eine 368G liefert dieselben. Andere Motorräder liefern sie vielleicht nicht oder auf andere Weise. Für diese Werte hört die App dem Motorrad nur zu.</string>
+    <string name="bike_data_checking">Wird noch geprüft</string>
+    <string name="bike_data_checking_note">Vergleiche sie mit deinem Cockpit, bevor du ihnen vertraust.</string>
+    <string name="bike_data_service">Strecke bis zur nächsten Inspektion</string>
+    <string name="bike_data_engine_min">Zeit seit dem Motorstart</string>
+    <string name="bike_data_engine_hours">Motorstunden</string>
+    <string name="bike_data_live">Verbrauch jetzt (geschätzt)</string>
+    <string name="bike_data_ride">Verbrauch dieser Fahrt (geschätzt)</string>
+    <string name="bike_data_avg">Durchschnittsverbrauch</string>
+    <string name="bike_data_wheels">Tempo je Rad</string>
+    <string name="bike_data_coolant">Kühlmittel</string>
+    <string name="bike_data_engine_c">Motortemperatur</string>
+    <string name="bike_data_air">Lufttemperatur</string>
+    <string name="bike_data_volt">Spannung</string>
+    <string name="bike_data_map">Ansaugdruck</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Schnellere Drehzahl und Tempo (experimentell)</string>
+    <string name="bike_data_listen_desc">Die App hört dem Motor zu, statt ihn abzufragen, daher sollten sich die Zeiger öfter bewegen. Wenn dir etwas seltsam vorkommt, schalte es aus. Gilt ab der nächsten Verbindung.</string>
+</resources>

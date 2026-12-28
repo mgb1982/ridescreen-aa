@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Δεδομένα μοτοσικλέτας</string>
+    <string name="bike_data_sub">Ελαστικά, βενζίνη και χιλιόμετρα όπως τα λέει η ίδια η μηχανή, μέσω του αντάπτορα OBD</string>
+    <string name="bike_data_front">Μπροστινό ελαστικό</string>
+    <string name="bike_data_rear">Πίσω ελαστικό</string>
+    <string name="bike_data_fuel">Βενζίνη</string>
+    <string name="bike_data_range">Αυτονομία</string>
+    <string name="bike_data_odo">Συνολική απόσταση</string>
+    <string name="bike_data_trip">Μερική απόσταση</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Τα ελαστικά διαβάστηκαν πριν από %1$d s.</string>
+    <string name="bike_data_no_adapter">Διάλεξε πρώτα τον αντάπτορά σου στο Μοτοσικλέτα ▸ Αναγνώστης OBD: κάνε τη δοκιμή και πάτησε «Χρήση αυτού του αντάπτορα κατά την προβολή».</string>
+    <string name="bike_data_not_reading">Ο αντάπτορας διαβάζεται μόνο όσο η εφαρμογή είναι συνδεδεμένη με τη μηχανή.</string>
+    <string name="bike_data_waiting">Ακούμε τη μηχανή. Οι πρώτες τιμές αργούν έως ένα λεπτό.</string>
+    <string name="bike_data_note">Ελεγμένο σε Zontes 125X· μια 368G δίνει τα ίδια. Άλλες μηχανές μπορεί να μην τα δίνουν ή να τα δίνουν αλλιώς. Για αυτές τις τιμές, η εφαρμογή μόνο ακούει τη μηχανή.</string>
+    <string name="bike_data_checking">Ακόμη υπό έλεγχο</string>
+    <string name="bike_data_checking_note">Σύγκρινέ τες με το ταμπλό σου πριν τις εμπιστευτείς.</string>
+    <string name="bike_data_service">Απόσταση ως το επόμενο σέρβις</string>
+    <string name="bike_data_engine_min">Χρόνος από την εκκίνηση του κινητήρα</string>
+    <string name="bike_data_engine_hours">Ώρες κινητήρα</string>
+    <string name="bike_data_live">Κατανάλωση τώρα (εκτίμηση)</string>
+    <string name="bike_data_ride">Κατανάλωση σε αυτή τη βόλτα (εκτίμηση)</string>
+    <string name="bike_data_avg">Μέση κατανάλωση</string>
+    <string name="bike_data_wheels">Ταχύτητα κάθε τροχού</string>
+    <string name="bike_data_coolant">Ψυκτικό</string>
+    <string name="bike_data_engine_c">Θερμοκρασία κινητήρα</string>
+    <string name="bike_data_air">Θερμοκρασία αέρα</string>
+    <string name="bike_data_volt">Τάση</string>
+    <string name="bike_data_map">Πίεση εισαγωγής</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Πιο γρήγορες στροφές και ταχύτητα (πειραματικό)</string>
+    <string name="bike_data_listen_desc">Η εφαρμογή ακούει τον κινητήρα αντί να τον ρωτά, οπότε οι βελόνες θα πρέπει να κινούνται πιο συχνά. Αν δεις κάτι περίεργο, απενεργοποίησέ το. Η αλλαγή ισχύει από την επόμενη σύνδεση.</string>
+</resources>

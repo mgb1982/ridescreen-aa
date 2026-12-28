@@ -106,7 +106,7 @@ internal class BikeEar(
      * Inside [open], with the adapter set to hear: one frame of each thing the engine and the brakes say all the time. The wheels
      * every round and one of the other groups. [CLOSE] comes next. An adapter that gives none is not insisted on.
      *
-     * One at a time: with more than one of the fast ones let through, Manel's adapter chokes without a word. With everything from
+     * One at a time: with more than one of the fast ones let through, one adapter chokes without a word. With everything from
      * 100 to 13F it gave something 2 times out of 25; with 128 to 12F, 6 out of 115, and with 110 and 111, 4 out of 20; with a
      * single one, 111 out of 116 (27 and 28 Dec 2026). Another of the same model, on another 125X, 245 out of 249: why, not known.
      */

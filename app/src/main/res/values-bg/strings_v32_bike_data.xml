@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Данни за мотора</string>
+    <string name="bike_data_sub">Гуми, гориво и километри според самия мотор, през OBD адаптера</string>
+    <string name="bike_data_front">Предна гума</string>
+    <string name="bike_data_rear">Задна гума</string>
+    <string name="bike_data_fuel">Гориво</string>
+    <string name="bike_data_range">Оставащ пробег</string>
+    <string name="bike_data_odo">Общ пробег</string>
+    <string name="bike_data_trip">Дневен пробег</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Гумите са отчетени преди %1$d сек.</string>
+    <string name="bike_data_no_adapter">Първо избери адаптера си в Мотор ▸ Четец на OBD: направи теста и натисни „Използване на този адаптер при прожектиране“.</string>
+    <string name="bike_data_not_reading">Адаптерът се чете само докато приложението е свързано с мотора.</string>
+    <string name="bike_data_waiting">Слушаме мотора. Първите стойности идват до минута.</string>
+    <string name="bike_data_note">Проверено на Zontes 125X; 368G дава същите. Други мотори може да не ги дават или да ги дават по друг начин. За тези стойности приложението само слуша мотора.</string>
+    <string name="bike_data_checking">Още се проверява</string>
+    <string name="bike_data_checking_note">Сравни ги с таблото си, преди да им се довериш.</string>
+    <string name="bike_data_service">Разстояние до следващото обслужване</string>
+    <string name="bike_data_engine_min">Време от запалването на двигателя</string>
+    <string name="bike_data_engine_hours">Моточасове</string>
+    <string name="bike_data_live">Разход в момента (прибл.)</string>
+    <string name="bike_data_ride">Разход за това каране (прибл.)</string>
+    <string name="bike_data_avg">Среден разход</string>
+    <string name="bike_data_wheels">Скорост на всяко колело</string>
+    <string name="bike_data_coolant">Охладителна течност</string>
+    <string name="bike_data_engine_c">Температура на двигателя</string>
+    <string name="bike_data_air">Температура на въздуха</string>
+    <string name="bike_data_volt">Напрежение</string>
+    <string name="bike_data_map">Налягане на всмукване</string>
+    <string name="bike_data_l100">%1$.1f л/100 км</string>
+    <string name="bike_data_min">%1$.0f мин</string>
+    <string name="bike_data_hours">%1$.1f ч</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">По-бързи обороти и скорост (експериментално)</string>
+    <string name="bike_data_listen_desc">Приложението слуша двигателя, вместо да го пита, така че стрелките би трябвало да се движат по-често. Ако видиш нещо странно, изключи го. Промяната важи от следващото свързване.</string>
+</resources>

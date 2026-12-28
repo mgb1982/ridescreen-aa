@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Dades de la moto</string>
+    <string name="bike_data_sub">Pneumàtics, benzina i quilòmetres segons la mateixa moto, amb l’adaptador OBD</string>
+    <string name="bike_data_front">Pneumàtic davanter</string>
+    <string name="bike_data_rear">Pneumàtic del darrere</string>
+    <string name="bike_data_fuel">Benzina</string>
+    <string name="bike_data_range">Autonomia</string>
+    <string name="bike_data_odo">Distància total</string>
+    <string name="bike_data_trip">Parcial</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Pneumàtics llegits fa %1$d s.</string>
+    <string name="bike_data_no_adapter">Primer tria el teu adaptador a Moto ▸ Lector OBD: fes la prova i prem «Usar aquest adaptador en projectar».</string>
+    <string name="bike_data_not_reading">L’adaptador només es llegeix mentre l’app està connectada a la moto.</string>
+    <string name="bike_data_waiting">Escoltant la moto. Els primers valors triguen fins a un minut.</string>
+    <string name="bike_data_note">Comprovat en una Zontes 125X; una 368G dona els mateixos. Altres motos potser no els donen, o els donen d’una altra manera. Per a aquests valors, l’app només escolta la moto.</string>
+    <string name="bike_data_checking">Encara en comprovació</string>
+    <string name="bike_data_checking_note">Compara’ls amb el teu quadre abans de fiar-te’n.</string>
+    <string name="bike_data_service">Distància fins a la pròxima revisió</string>
+    <string name="bike_data_engine_min">Temps des que ha arrencat el motor</string>
+    <string name="bike_data_engine_hours">Hores de motor</string>
+    <string name="bike_data_live">Consum ara (estimat)</string>
+    <string name="bike_data_ride">Consum d’aquesta sortida (estimat)</string>
+    <string name="bike_data_avg">Consum mitjà</string>
+    <string name="bike_data_wheels">Velocitat de cada roda</string>
+    <string name="bike_data_coolant">Refrigerant</string>
+    <string name="bike_data_engine_c">Temperatura del motor</string>
+    <string name="bike_data_air">Temperatura de l’aire</string>
+    <string name="bike_data_volt">Voltatge</string>
+    <string name="bike_data_map">Pressió d’admissió</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Revolucions i velocitat més ràpides (experimental)</string>
+    <string name="bike_data_listen_desc">L’app escolta el motor en lloc de preguntar-li, així que les agulles s’haurien de moure més sovint. Si veus res estrany, desactiva-ho. Canvia a la pròxima connexió.</string>
+</resources>

@@ -76,6 +76,17 @@ class BikeEarTest {
         assertNull("a gap is not a ride", g.ride())
     }
 
+    @Test fun theFuelIsOnlyWorkedOutForAnEngineOfKnownSize() {
+        assertEquals(0.125, FuelUse.engineLitres(BikePicker.Model.Z125V, null)!!, 0.0)
+        assertEquals(0.150, FuelUse.engineLitres(BikePicker.Model.Z150X, "21340")!!, 0.0)
+        assertEquals(0.125, FuelUse.engineLitres(BikePicker.Model.OTHER, "21340")!!, 0.0)
+        assertNull(FuelUse.engineLitres(BikePicker.Model.Z368G, "21334"))
+        assertNull(FuelUse.engineLitres(null, "37504"))
+        val f = FuelUse(); f.engine = null
+        for (i in 1..200) f.add(i * 250L, 50.0, 6000.0, 60.0)
+        assertNull(f.ride()); assertNull(f.live(50_000))
+    }
+
     @Test fun oldValuesAreNotShown() {
         assertNotNull(box().values(1_000 + BikeBox.FRESH_MS).frontBar)
         val old = box().values(1_001 + BikeBox.FRESH_MS)
@@ -122,7 +133,7 @@ class BikeEarTest {
             val until = t + ms
             while (t < until && !busy()) {
                 t++
-                // Manel's adapter chokes without a word when more than one of the fast ones is let through.
+                // one adapter chokes without a word when more than one of the fast ones is let through.
                 val frame = if (bus.keys.count { it < 0x200 && passes(it) } > 1) null else bus.entries.firstOrNull { (id, _) -> passes(id) && t % (if (id > 0x200) 100 else 10) == (id % 10).toLong() }
                 if (engine && frame != null && onLine("%03X".format(frame.key) + frame.value)) break
                 if (!passes(0x461)) continue

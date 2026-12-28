@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Данные мотоцикла</string>
+    <string name="bike_data_sub">Шины, топливо и километры, как их сообщает сам мотоцикл, через OBD-адаптер</string>
+    <string name="bike_data_front">Переднее колесо</string>
+    <string name="bike_data_rear">Заднее колесо</string>
+    <string name="bike_data_fuel">Топливо</string>
+    <string name="bike_data_range">Запас хода</string>
+    <string name="bike_data_odo">Общий пробег</string>
+    <string name="bike_data_trip">Суточный пробег</string>
+    <string name="bike_data_bar">%1$.2f бар</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Шины считаны %1$d с назад.</string>
+    <string name="bike_data_no_adapter">Сначала выбери адаптер в Мотоцикл ▸ Считыватель OBD: запусти тест и нажми «Использовать этот адаптер во время проекции».</string>
+    <string name="bike_data_not_reading">Адаптер считывается, только пока приложение подключено к мотоциклу.</string>
+    <string name="bike_data_waiting">Слушаем мотоцикл. Первые значения появятся в течение минуты.</string>
+    <string name="bike_data_note">Проверено на Zontes 125X; 368G сообщает те же данные. Другие мотоциклы могут их не сообщать или сообщать иначе. Для этих значений приложение только слушает мотоцикл.</string>
+    <string name="bike_data_checking">Ещё проверяется</string>
+    <string name="bike_data_checking_note">Сравни их с приборной панелью, прежде чем им доверять.</string>
+    <string name="bike_data_service">Расстояние до следующего ТО</string>
+    <string name="bike_data_engine_min">Время с запуска двигателя</string>
+    <string name="bike_data_engine_hours">Моточасы</string>
+    <string name="bike_data_live">Расход сейчас (оценка)</string>
+    <string name="bike_data_ride">Расход за эту поездку (оценка)</string>
+    <string name="bike_data_avg">Средний расход</string>
+    <string name="bike_data_wheels">Скорость каждого колеса</string>
+    <string name="bike_data_coolant">Охлаждающая жидкость</string>
+    <string name="bike_data_engine_c">Температура двигателя</string>
+    <string name="bike_data_air">Температура воздуха</string>
+    <string name="bike_data_volt">Напряжение</string>
+    <string name="bike_data_map">Давление на впуске</string>
+    <string name="bike_data_l100">%1$.1f л/100 км</string>
+    <string name="bike_data_min">%1$.0f мин</string>
+    <string name="bike_data_hours">%1$.1f ч</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f В</string>
+    <string name="bike_data_kpa">%1$.0f кПа</string>
+    <string name="bike_data_listen">Обороты и скорость быстрее (эксперимент)</string>
+    <string name="bike_data_listen_desc">Приложение слушает двигатель, а не опрашивает его, поэтому стрелки должны двигаться чаще. Если заметишь что-то странное, выключи. Изменение вступит в силу при следующем подключении.</string>
+</resources>

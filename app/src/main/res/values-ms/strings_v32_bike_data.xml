@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Data motosikal</string>
+    <string name="bike_data_sub">Tayar, petrol dan km seperti yang dilaporkan motosikal, melalui penyesuai OBD</string>
+    <string name="bike_data_front">Tayar depan</string>
+    <string name="bike_data_rear">Tayar belakang</string>
+    <string name="bike_data_fuel">Petrol</string>
+    <string name="bike_data_range">Julat</string>
+    <string name="bike_data_odo">Jumlah jarak</string>
+    <string name="bike_data_trip">Trip</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Tayar dibaca %1$d s lalu.</string>
+    <string name="bike_data_no_adapter">Pilih penyesuai anda dahulu di Motor ▸ Pembaca OBD: jalankan ujian dan ketik “Guna penyesuai ini semasa unjuran”.</string>
+    <string name="bike_data_not_reading">Penyesuai hanya dibaca semasa apl bersambung dengan motosikal.</string>
+    <string name="bike_data_waiting">Mendengar motosikal. Nilai pertama mengambil masa sehingga seminit.</string>
+    <string name="bike_data_note">Disemak pada Zontes 125X; 368G memberikan yang sama. Motosikal lain mungkin tidak memberikannya, atau memberikannya dengan cara lain. Untuk nilai ini, apl hanya mendengar motosikal.</string>
+    <string name="bike_data_checking">Masih disemak</string>
+    <string name="bike_data_checking_note">Bandingkan dengan papan pemuka anda sebelum mempercayainya.</string>
+    <string name="bike_data_service">Jarak ke servis seterusnya</string>
+    <string name="bike_data_engine_min">Masa sejak enjin dihidupkan</string>
+    <string name="bike_data_engine_hours">Jam enjin</string>
+    <string name="bike_data_live">Penggunaan kini (anggaran)</string>
+    <string name="bike_data_ride">Penggunaan perjalanan ini (anggaran)</string>
+    <string name="bike_data_avg">Penggunaan purata</string>
+    <string name="bike_data_wheels">Kelajuan setiap roda</string>
+    <string name="bike_data_coolant">Penyejuk</string>
+    <string name="bike_data_engine_c">Suhu enjin</string>
+    <string name="bike_data_air">Suhu udara</string>
+    <string name="bike_data_volt">Voltan</string>
+    <string name="bike_data_map">Tekanan masukan</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">RPM dan kelajuan lebih pantas (eksperimen)</string>
+    <string name="bike_data_listen_desc">Apl mendengar enjin dan bukannya bertanya kepadanya, jadi jarum sepatutnya bergerak lebih kerap. Jika anda nampak sesuatu yang pelik, matikannya. Berubah pada sambungan seterusnya.</string>
+</resources>

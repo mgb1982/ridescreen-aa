@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Motoradatok</string>
+    <string name="bike_data_sub">Gumik, benzin és km a motor szerint, az OBD-adapteren át</string>
+    <string name="bike_data_front">Első gumi</string>
+    <string name="bike_data_rear">Hátsó gumi</string>
+    <string name="bike_data_fuel">Benzin</string>
+    <string name="bike_data_range">Hatótáv</string>
+    <string name="bike_data_odo">Összes megtett út</string>
+    <string name="bike_data_trip">Napi számláló</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Gumik kiolvasva %1$d s-mal ezelőtt.</string>
+    <string name="bike_data_no_adapter">Előbb válaszd ki az adaptert itt: Motor ▸ OBD-olvasó. Futtasd le a tesztet, és koppints erre: „Ezt az adaptert használja vetítés közben”.</string>
+    <string name="bike_data_not_reading">Az adaptert csak akkor olvassa az app, amikor csatlakozik a motorhoz.</string>
+    <string name="bike_data_waiting">Figyeljük a motort. Az első értékekre akár egy percet is várni kell.</string>
+    <string name="bike_data_note">Zontes 125X-en ellenőrizve; egy 368G ugyanezeket adja. Más motorok lehet, hogy nem adják, vagy másképp adják. Ezeknél az értékeknél az app csak hallgatja a motort.</string>
+    <string name="bike_data_checking">Még ellenőrzés alatt</string>
+    <string name="bike_data_checking_note">Mielőtt megbízol bennük, vesd össze a műszerfaladdal.</string>
+    <string name="bike_data_service">Távolság a következő szervizig</string>
+    <string name="bike_data_engine_min">Motorindítás óta eltelt idő</string>
+    <string name="bike_data_engine_hours">Motor üzemórái</string>
+    <string name="bike_data_live">Fogyasztás most (becsült)</string>
+    <string name="bike_data_ride">Fogyasztás ezen az úton (becsült)</string>
+    <string name="bike_data_avg">Átlagfogyasztás</string>
+    <string name="bike_data_wheels">Kerekek sebessége</string>
+    <string name="bike_data_coolant">Hűtőfolyadék</string>
+    <string name="bike_data_engine_c">Motorhőmérséklet</string>
+    <string name="bike_data_air">Levegő hőmérséklete</string>
+    <string name="bike_data_volt">Feszültség</string>
+    <string name="bike_data_map">Szívócső-nyomás</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Gyorsabb fordulatszám és sebesség (kísérleti)</string>
+    <string name="bike_data_listen_desc">Az app a motort hallgatja, ahelyett hogy kérdezné, így a mutatóknak sűrűbben kell mozogniuk. Ha valami furcsát látsz, kapcsold ki. A következő csatlakozáskor lép életbe.</string>
+</resources>

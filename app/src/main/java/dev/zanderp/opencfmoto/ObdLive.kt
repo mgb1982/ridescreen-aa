@@ -430,8 +430,9 @@ object ObdLive {
             ) { BikeBox.latest = it } else null
             // Revs and speed without asking, on the bikes that say them by themselves; it hears the modules too, so [ear] waits.
             var fuelAt = 0L; var tripAt = 0L
+            FuelUse.latest.engine = FuelUse.engineLitres(BikePicker.selected(ctx), BikeMemory.lastQr(ctx)?.modelId)
             var airHeard: Double? = null
-            val fast = if (ear != null && glanceStrikes < EAR_STRIKES) BikeFast(
+            val fast = if (ear != null && glanceStrikes < EAR_STRIKES && AppSettings.obdListen(ctx)) BikeFast(
                 elm, SystemClock::elapsedRealtime, { stopping() || pkeBusy() || !dashboardVisible() }, { log("live reader: $it") },
                 { BikeBox.latest }, { BikeBox.latest = it },
             ) { h ->

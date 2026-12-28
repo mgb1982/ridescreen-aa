@@ -251,6 +251,10 @@ object AppSettings {
         prefs(ctx).edit().putString("obd_live_adapter", name?.ifBlank { null }).apply()
     }
 
+    /** Revs and speed by listening ([BikeFast]) instead of asking. Off: not proven on enough bikes yet. */
+    fun obdListen(ctx: Context): Boolean = prefs(ctx).getBoolean("obd_listen", false)
+    fun setObdListen(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("obd_listen", on).apply()
+
     fun applyToHolder(ctx: Context) {
         BikeProfileHolder.forceNonTouch = forceNonTouch(ctx)
         BikeProfileHolder.forceTouch = forceTouch(ctx)

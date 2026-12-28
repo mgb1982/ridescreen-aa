@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">摩托车数据</string>
+    <string name="bike_data_sub">通过 OBD 适配器读取摩托车给出的轮胎、燃油和里程</string>
+    <string name="bike_data_front">前轮胎</string>
+    <string name="bike_data_rear">后轮胎</string>
+    <string name="bike_data_fuel">燃油</string>
+    <string name="bike_data_range">续航里程</string>
+    <string name="bike_data_odo">总里程</string>
+    <string name="bike_data_trip">小计里程</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">胎压数据读取于 %1$d s 前。</string>
+    <string name="bike_data_no_adapter">请先在“摩托车 ▸ OBD 读取器”中选择适配器：运行测试，然后点“投屏时使用此适配器”。</string>
+    <string name="bike_data_not_reading">只有应用与摩托车连接时才会读取适配器。</string>
+    <string name="bike_data_waiting">正在监听摩托车。首批数值最长需要一分钟。</string>
+    <string name="bike_data_note">已在 Zontes 125X 上验证；368G 给出的数据相同。其他摩托车可能不提供这些数据，或以其他方式提供。读取这些数值时，应用只监听摩托车。</string>
+    <string name="bike_data_checking">仍在验证中</string>
+    <string name="bike_data_checking_note">请先与仪表对比，再决定是否相信。</string>
+    <string name="bike_data_service">距下次保养里程</string>
+    <string name="bike_data_engine_min">发动机启动后时间</string>
+    <string name="bike_data_engine_hours">发动机工作小时</string>
+    <string name="bike_data_live">瞬时油耗（估算）</string>
+    <string name="bike_data_ride">本次骑行油耗（估算）</string>
+    <string name="bike_data_avg">平均油耗</string>
+    <string name="bike_data_wheels">各车轮速度</string>
+    <string name="bike_data_coolant">冷却液</string>
+    <string name="bike_data_engine_c">发动机温度</string>
+    <string name="bike_data_air">空气温度</string>
+    <string name="bike_data_volt">电压</string>
+    <string name="bike_data_map">进气压力</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">更快的转速和车速（实验功能）</string>
+    <string name="bike_data_listen_desc">应用改为监听发动机，而不是向它询问，因此指针应该动得更频繁。如果发现异常，请关闭。下次连接时生效。</string>
+</resources>

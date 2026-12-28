@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Údaje motorky</string>
+    <string name="bike_data_sub">Pneumatiky, benzín a km podle samotné motorky, přes adaptér OBD</string>
+    <string name="bike_data_front">Přední pneumatika</string>
+    <string name="bike_data_rear">Zadní pneumatika</string>
+    <string name="bike_data_fuel">Benzín</string>
+    <string name="bike_data_range">Dojezd</string>
+    <string name="bike_data_odo">Celková vzdálenost</string>
+    <string name="bike_data_trip">Denní počítadlo</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_age">Pneumatiky načteny před %1$d s.</string>
+    <string name="bike_data_no_adapter">Nejdřív vyber adaptér v Motorka ▸ Čtečka OBD: spusť test a klepni na „Používat tento adaptér při promítání“.</string>
+    <string name="bike_data_not_reading">Adaptér se čte jen tehdy, když je aplikace připojená k motorce.</string>
+    <string name="bike_data_waiting">Nasloucháme motorce. První hodnoty mohou trvat až minutu.</string>
+    <string name="bike_data_note">Ověřeno na Zontes 125X; 368G dává stejné. Jiné motorky je dávat nemusí, nebo je dávají jinak. U těchto hodnot aplikace motorku jen poslouchá.</string>
+    <string name="bike_data_checking">Ještě se ověřuje</string>
+    <string name="bike_data_checking_note">Než jim uvěříš, porovnej je se svou přístrojovkou.</string>
+    <string name="bike_data_service">Vzdálenost do dalšího servisu</string>
+    <string name="bike_data_engine_min">Čas od nastartování motoru</string>
+    <string name="bike_data_engine_hours">Motohodiny</string>
+    <string name="bike_data_live">Spotřeba teď (odhad)</string>
+    <string name="bike_data_ride">Spotřeba této jízdy (odhad)</string>
+    <string name="bike_data_avg">Průměrná spotřeba</string>
+    <string name="bike_data_wheels">Rychlost každého kola</string>
+    <string name="bike_data_coolant">Chladicí kapalina</string>
+    <string name="bike_data_engine_c">Teplota motoru</string>
+    <string name="bike_data_air">Teplota vzduchu</string>
+    <string name="bike_data_volt">Napětí</string>
+    <string name="bike_data_map">Tlak v sání</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+    <string name="bike_data_listen">Rychlejší otáčky a rychlost (experimentální)</string>
+    <string name="bike_data_listen_desc">Aplikace motor poslouchá, místo aby se ho ptala, takže ručičky by se měly hýbat častěji. Když uvidíš něco divného, vypni to. Změní se při příštím připojení.</string>
+</resources>
