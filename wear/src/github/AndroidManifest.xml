@@ -3,4 +3,24 @@
      The Play build gets updates from the Play Store instead. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application>
+        <service android:name=".SessionListenerService">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.CHANNEL_EVENT" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/wearapk" />
+            </intent-filter>
+        </service>
+
+        <!-- ⌚ Self-update (v2.2): install screen + PackageInstaller result. -->
+        <activity
+            android:name=".WearUpdateActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.DeviceDefault" />
+
+        <receiver
+            android:name=".InstallResultReceiver"
+            android:exported="false" />
+    </application>
 </manifest>

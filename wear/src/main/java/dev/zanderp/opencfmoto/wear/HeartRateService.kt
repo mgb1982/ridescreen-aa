@@ -23,6 +23,7 @@ import android.os.Looper
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import androidx.wear.ongoing.OngoingActivity
 
 /**
  * Keeps the heart-rate sensor running while the phone records a trip, so the pulse reaches the trip (and the
@@ -52,12 +53,13 @@ class HeartRateService : Service(), SensorEventListener {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (!wantedNow() || !hasPermission(this)) { stopSelf(); return START_NOT_STICKY }
+        // First the notice, then the question: Android closes the app when a service it started for this ends without it.
         try {
             val n = notification()
             if (Build.VERSION.SDK_INT >= 34) startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH)
             else startForeground(NOTIF_ID, n)
         } catch (_: Exception) { stopSelf(); return START_NOT_STICKY }
+        if (!wantedNow() || !hasPermission(this)) { stopSelf(); return START_NOT_STICKY }
         if (!running) {
             running = true
             register()
@@ -98,13 +100,22 @@ class HeartRateService : Service(), SensorEventListener {
         nm?.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.channel_heart), NotificationManager.IMPORTANCE_LOW))
         val open = Intent(this, WearMainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val pi = PendingIntent.getActivity(this, 1, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        return NotificationCompat.Builder(this, CHANNEL)
+        val builder = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_moto)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.heart_active))
             .setOngoing(true)
             .setContentIntent(pi)
-            .build()
+        // On the watch face and in the recent apps while it measures, also when no dash is connected (Wear OS asks for it).
+        try {
+            OngoingActivity.Builder(this, NOTIF_ID, builder)
+                .setStaticIcon(R.drawable.ic_moto)
+                .setTouchIntent(pi)
+                .build()
+                .apply(this)
+        } catch (_: Exception) {
+        }
+        return builder.build()
     }
 
     companion object {
@@ -130,7 +141,8 @@ class HeartRateService : Service(), SensorEventListener {
         fun onPhoneMessage(ctx: Context, text: String) {
             when (text.trim()) {
                 "on" -> { wantedAt = SystemClock.elapsedRealtime(); startIfWanted(ctx) }
-                "off" -> { wantedAt = 0L; ctx.stopService(Intent(ctx, HeartRateService::class.java)) }
+                // Still starting: it stops itself in onStartCommand, once its notice is up.
+                "off" -> { wantedAt = 0L; if (running) ctx.stopService(Intent(ctx, HeartRateService::class.java)) }
             }
         }
 

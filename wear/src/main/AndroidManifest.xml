@@ -74,10 +74,6 @@
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/hr" />
             </intent-filter>
             <intent-filter>
-                <action android:name="com.google.android.gms.wearable.CHANNEL_EVENT" />
-                <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/wearapk" />
-            </intent-filter>
-            <intent-filter>
                 <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/tripmap" />
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/ocm/bikephoto" />
@@ -88,17 +84,6 @@
             android:name=".HeartRateService"
             android:exported="false"
             android:foregroundServiceType="health" />
-
-        <!-- ⌚ Self-update (v2.2): install screen + PackageInstaller result. -->
-        <activity
-            android:name=".WearUpdateActivity"
-            android:exported="false"
-            android:launchMode="singleTask"
-            android:theme="@android:style/Theme.DeviceDefault" />
-
-        <receiver
-            android:name=".InstallResultReceiver"
-            android:exported="false" />
 
         <service
             android:name=".RideTileService"
@@ -111,7 +96,7 @@
             </intent-filter>
             <meta-data
                 android:name="androidx.wear.tiles.PREVIEW"
-                android:resource="@drawable/ic_launcher" />
+                android:resource="@drawable/tile_preview" />
         </service>
 
         <service
