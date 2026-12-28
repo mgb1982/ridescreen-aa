@@ -2,7 +2,7 @@
 
 RideScreen es una app para Android que muestra en el cuadro de tu moto Android Auto, un mapa propio o la pantalla del móvil, y te deja grabar viajes. La publica Manel García (GitHub: mgb1982), a título individual. Contacto: hola@ridescreen.app
 
-Última actualización: 24 de diciembre de 2026
+Última actualización: 28 de diciembre de 2026
 
 Vale para la versión de Google Play y para la que se descarga de ridescreen.app. Donde se diferencian, se dice.
 
@@ -29,7 +29,8 @@ Vale para la versión de Google Play y para la que se descarga de ridescreen.app
 | Captura de pantalla | Android te pregunta cada vez que usas el modo espejo. |
 | Pulso (solo en el reloj, opcional) | Apuntar tus pulsaciones en el viaje que se está grabando. |
 | Vídeos (solo en la versión de ridescreen.app) | Encontrar los clips de un viaje para hacer su vídeo. En la versión de Google Play eliges tú los clips y no hace falta permiso. |
-| SMS y llamadas (solo en la versión de ridescreen.app) | Avisar a tus contactos si hay una caída y no respondes. La versión de Google Play no manda mensajes ni llama. |
+| Teléfono: hacer llamadas (opcional) | Llamar a tu primer contacto de emergencia, con el altavoz puesto, si hay una caída y no respondes. |
+| SMS (solo en la versión de ridescreen.app) | Avisar a tus contactos si hay una caída y no respondes. La versión de Google Play no manda mensajes. |
 
 Puedes quitar cualquiera de ellos en los ajustes de Android. Solo dejará de funcionar lo que depende de él.
 

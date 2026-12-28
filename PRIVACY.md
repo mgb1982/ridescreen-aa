@@ -1,6 +1,6 @@
 # OpenCfMoto — Privacy & Permissions
 
-_Last updated: 2026-12-26 (how far the connection got; designs installed from the gallery)_
+_Last updated: 2026-12-28 (the fall detector can call your first emergency contact)_
 
 > **RideScreen AA** is a fork of OpenCfMoto maintained by Manel (GitHub: mgb1982). Everything
 > below applies to it; the only difference is **who receives the anonymous reports** — since
@@ -50,6 +50,7 @@ This document explains what the app can access, why, and where data goes.
 | **Microphone** | When Android Auto is projected | Relays your helmet or phone microphone to Android Auto so “Ok Google” works | The app does not record or store audio |
 | **Calendar (read)** *(optional)* | Only if you enable calendar destinations | Suggests the location of your next calendar event as a one-tap destination | Read on the phone only; nothing is uploaded |
 | **Photos & videos (read)** *(optional)* | When you pick clips for the trip video | Lets the video editor read the clips you choose | Processed on the phone; shared only when you tap Share |
+| **Phone (make calls)** *(optional)* | If you add emergency contacts for the fall detector | Calls your first emergency contact, on speaker, if a crash is detected and you do not respond | Never calls anybody else, nor the emergency services |
 | **SMS (send)** *(GitHub build only)* | If you add emergency contacts for the fall detector | Sends the alert text if a crash is detected and you do not respond | Not in the Play Store build; never used otherwise |
 | **Notifications** | When starting mirroring / Android Auto (Android 13+) | Shows the required foreground-service status with controls to stop the session | Not telemetry; notifications stay on the phone |
 
@@ -202,8 +203,8 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
   last ~65 s of motion (acceleration, lean, GPS speed/heading/position) **in memory only**; nothing is written
   during a normal ride. If it detects an impact, the 60 s before and 30 s after are saved to a small file
   on the phone (the last 10 are kept) so you can read or share a summary. If you do not respond, the app
-  sends an SMS with a map link to up to 3 emergency contacts you chose (GitHub build only; the Play build
-  offers to call the first contact instead) and a second one later with a fresh position. It never calls
+  calls the first of the emergency contacts you chose, on speaker. The GitHub build also sends an SMS with
+  a map link to up to 3 of them, and a second one later with a fresh position. It never calls
   emergency services by itself. The detector can be wrong: it is not a certified safety device. The
   contacts and the recordings stay on the phone and are excluded from Android backups.
 - **Traffic lights and road data.** The app downloads traffic-signal positions from OpenStreetMap through

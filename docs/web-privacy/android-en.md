@@ -2,7 +2,7 @@
 
 RideScreen is an Android app that shows Android Auto, a map of its own or your phone's screen on your motorcycle's dash, and records your rides. It is published by Manel García (GitHub: mgb1982), as an individual. Contact: hola@ridescreen.app
 
-Last updated: 24 December 2026
+Last updated: 28 December 2026
 
 This covers both the Google Play version and the one downloaded from ridescreen.app. Where they differ, we say so.
 
@@ -29,7 +29,8 @@ This covers both the Google Play version and the one downloaded from ridescreen.
 | Screen capture | Android asks you each time you use mirror mode. |
 | Heart rate (watch only, optional) | Adding your heart rate to the ride being recorded. |
 | Videos (ridescreen.app version only) | Finding the clips of a ride to make its video. In the Google Play version you pick the clips yourself and no permission is needed. |
-| SMS and calls (ridescreen.app version only) | Alerting your contacts if there is a crash and you do not respond. The Google Play version sends no messages and makes no calls. |
+| Phone: make calls (optional) | Calling your first emergency contact, on speaker, if there is a crash and you do not respond. |
+| SMS (ridescreen.app version only) | Alerting your contacts if there is a crash and you do not respond. The Google Play version sends no messages. |
 
 You can remove any of them in Android's settings. Only what depends on it will stop working.
 
