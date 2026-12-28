@@ -243,12 +243,7 @@ object DashboardMode {
     fun preview(ctx: Context, design: Design, width: Int, height: Int, sample: Sample? = null): android.graphics.Bitmap {
         // A rider without an adapter sees the phone layout (what their bike will show); the others, the OBD one.
         val noObd = !DashPhone.adapterConfigured(ctx)
-        val data = if (noObd) sampleNoObd(speedKmh = sample?.speedKmh ?: 24.0) else Data(
-            rpm = sample?.rpm ?: 1832.0, speedKmh = sample?.speedKmh ?: 0.0, speedFromGps = false, coolant = sample?.coolant ?: 94.0,
-            throttle = 10.0, volt = sample?.volt ?: 14.1, load = 44.0, intake = 42.0,
-            baro = 100.0, absoluteLoad = 32.0, relativeThrottle = 10.0, obdLive = true,
-            lean = SAMPLE_LEAN,
-        )
+        val data = if (noObd) sampleNoObd(speedKmh = sample?.speedKmh ?: 24.0) else sampleObd(sample = sample)
         // While riding in a group the picture shows the riders there are, not an empty list.
         data.group = runCatching { GroupRide.dashData() }.getOrNull()
         // 2.5: the rider's own fields, order and colour, so the picker shows what the bike will.
@@ -295,6 +290,13 @@ object DashboardMode {
         clockMs = nowMs, tripKm = 12.4, tripMovingMs = (12.4 / 24.0 * 3_600_000.0).toLong(), avgKmh = 24.0, maxKmh = 88.0,
         phoneBatteryPct = 76, nextTurnM = 350, altitudeM = 312.0, headingDeg = 48.0, outsideC = 18.0,
         lean = SAMPLE_LEAN, noObd = true, obdConfigured = false,
+    )
+
+    /** The same for a rider with an adapter. The dash gets the phone readings too ([collect]), so a design with a clock is not left empty. */
+    internal fun sampleObd(nowMs: Long = System.currentTimeMillis(), sample: Sample? = null) = sampleNoObd(nowMs).copy(
+        rpm = sample?.rpm ?: 1832.0, speedKmh = sample?.speedKmh ?: 0.0, speedFromGps = false, coolant = sample?.coolant ?: 94.0,
+        throttle = 10.0, volt = sample?.volt ?: 14.1, load = 44.0, intake = 42.0,
+        baro = 100.0, absoluteLoad = 32.0, relativeThrottle = 10.0, obdLive = true, noObd = false, obdConfigured = true,
     )
 
     /** Previews: a left-hander at 24 degrees, 0.4 G, peaks 41 left / 36 right. */
