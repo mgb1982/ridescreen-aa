@@ -23,6 +23,7 @@ import android.os.Looper
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import androidx.wear.ongoing.OngoingActivity
 
 /**
  * Keeps the heart-rate sensor running while the phone records a trip, so the pulse reaches the trip (and the
@@ -98,13 +99,22 @@ class HeartRateService : Service(), SensorEventListener {
         nm?.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.channel_heart), NotificationManager.IMPORTANCE_LOW))
         val open = Intent(this, WearMainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val pi = PendingIntent.getActivity(this, 1, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        return NotificationCompat.Builder(this, CHANNEL)
+        val builder = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_moto)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.heart_active))
             .setOngoing(true)
             .setContentIntent(pi)
-            .build()
+        // On the watch face and in the recent apps while it measures, also when no dash is connected (Wear OS asks for it).
+        try {
+            OngoingActivity.Builder(this, NOTIF_ID, builder)
+                .setStaticIcon(R.drawable.ic_moto)
+                .setTouchIntent(pi)
+                .build()
+                .apply(this)
+        } catch (_: Exception) {
+        }
+        return builder.build()
     }
 
     companion object {
