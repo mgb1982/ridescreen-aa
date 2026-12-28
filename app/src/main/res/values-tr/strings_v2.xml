@@ -8,11 +8,11 @@
     <string name="map_period_year">Yıl</string>
     <string name="map_period_all">Tümü</string>
     <string name="hus_title">⚠️ Android Auto\'nun head unit sunucusu yanıt vermiyor</string>
-    <string name="hus_body">Bu olmadan Android Auto ekrana ulaşamaz. Android Auto\'da ⋮ → Head unit sunucusunu durdur, sonra Head unit sunucusunu başlat. Çoğu zaman telefonu yeniden başlattıktan sonra olur.</string>
+    <string name="hus_body">Bu olmadan Android Auto ekrana ulaşamaz. Android Auto\'da ⋮ → Head unit sunucusunu durdur, sonra Head unit sunucusunu başlat. Çoğu zaman telefonu yeniden başlattıktan veya tüm uygulamaları birden kapattıktan sonra olur.</string>
     <string name="hus_open">Android Auto\'yu aç</string>
     <string name="hus_how">Nasıl?</string>
     <string name="hus_how_title">Head unit sunucusunu başlat</string>
-    <string name="hus_how_steps">1. Android Auto ayarlarını aç.\n2. En alta kaydır ve \"Sürüm\"e 10 kez dokun (geliştirici modu).\n3. ⋮ menüsüne (sağ üst) dokun → \"Head unit sunucusunu başlat\".\n\n3. adımı yalnızca telefonu yeniden başlattıktan sonra tekrarlarsın.</string>
+    <string name="hus_how_steps">1. Android Auto ayarlarını aç.\n2. En alta kaydır ve \"Sürüm\"e 10 kez dokun (geliştirici modu).\n3. ⋮ menüsüne (sağ üst) dokun → \"Head unit sunucusunu başlat\".\n\n3. adımı yalnızca telefonu yeniden başlattıktan veya tüm uygulamaları birden kapattıktan sonra tekrarlarsın.</string>
     <string name="hus_fallback_toast">\"Uygulama içi ek ayarlar\"ı veya Ayarlar\'daki Android Auto girişini aç</string>
     <string name="trip_name_loop">%1$s üzerinden döngü</string>
     <string name="trip_name_within">%1$s çevresi</string>

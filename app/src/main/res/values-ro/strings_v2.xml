@@ -8,11 +8,11 @@
     <string name="map_period_year">An</string>
     <string name="map_period_all">Tot</string>
     <string name="hus_title">⚠️ Serverul head unit Android Auto nu răspunde</string>
-    <string name="hus_body">Fără el, Android Auto nu ajunge la bord. În Android Auto, ⋮ → Oprește serverul head unit, apoi Pornește serverul head unit. Se întâmplă des după repornirea telefonului.</string>
+    <string name="hus_body">Fără el, Android Auto nu ajunge la bord. În Android Auto, ⋮ → Oprește serverul head unit, apoi Pornește serverul head unit. Se întâmplă des după repornirea telefonului sau după închiderea tuturor aplicațiilor deodată.</string>
     <string name="hus_open">Deschide Android Auto</string>
     <string name="hus_how">Cum?</string>
     <string name="hus_how_title">Pornește serverul head unit</string>
-    <string name="hus_how_steps">1. Deschide setările Android Auto.\n2. Derulează până jos și atinge „Version” de 10 ori (modul dezvoltator).\n3. Atinge meniul ⋮ (sus dreapta) → „Pornește serverul head unit”.\n\nPasul 3 îl repeți doar după repornirea telefonului.</string>
+    <string name="hus_how_steps">1. Deschide setările Android Auto.\n2. Derulează până jos și atinge „Version” de 10 ori (modul dezvoltator).\n3. Atinge meniul ⋮ (sus dreapta) → „Pornește serverul head unit”.\n\nPasul 3 îl repeți doar după repornirea telefonului sau după închiderea tuturor aplicațiilor deodată.</string>
     <string name="hus_fallback_toast">Deschide „Setări suplimentare în aplicație” sau intrarea Android Auto din Setări</string>
     <string name="trip_name_loop">Buclă prin %1$s</string>
     <string name="trip_name_within">În jurul %1$s</string>

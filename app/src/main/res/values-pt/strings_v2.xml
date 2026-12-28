@@ -8,11 +8,11 @@
     <string name="map_period_year">Ano</string>
     <string name="map_period_all">Todos</string>
     <string name="hus_title">⚠️ O servidor da unidade principal do Android Auto não está a responder</string>
-    <string name="hus_body">Sem ele, o Android Auto não chega ao painel da mota. No Android Auto, abre o menu ⋮ → Parar servidor da unidade principal e depois Iniciar servidor da unidade principal. Acontece muitas vezes depois de reiniciares o telemóvel.</string>
+    <string name="hus_body">Sem ele, o Android Auto não chega ao painel da mota. No Android Auto, abre o menu ⋮ → Parar servidor da unidade principal e depois Iniciar servidor da unidade principal. Acontece muitas vezes depois de reiniciares o telemóvel ou de fechares todas as apps de uma vez.</string>
     <string name="hus_open">Abrir Android Auto</string>
     <string name="hus_how">Como?</string>
     <string name="hus_how_title">Iniciar servidor da unidade principal</string>
-    <string name="hus_how_steps">1. Abre as definições do Android Auto.\n2. Desce até ao fim e toca dez vezes em «Versão» (modo de programador).\n3. Toca no menu ⋮ no canto superior direito → «Iniciar servidor da unidade principal».\n\nDepois de reiniciares o telemóvel, só tens de repetir o passo 3.</string>
+    <string name="hus_how_steps">1. Abre as definições do Android Auto.\n2. Desce até ao fim e toca dez vezes em «Versão» (modo de programador).\n3. Toca no menu ⋮ no canto superior direito → «Iniciar servidor da unidade principal».\n\nDepois de reiniciares o telemóvel ou de fechares todas as apps de uma vez, só tens de repetir o passo 3.</string>
     <string name="hus_fallback_toast">Abre «Definições adicionais na aplicação» ou a entrada Android Auto nas Definições</string>
     <string name="trip_name_loop">Volta por %1$s</string>
     <string name="trip_name_within">À volta de %1$s</string>

@@ -8,11 +8,11 @@
     <string name="map_period_year">Année</string>
     <string name="map_period_all">Tout</string>
     <string name="hus_title">⚠️ Le serveur de l’unité principale d’Android Auto ne répond pas</string>
-    <string name="hus_body">Sans lui, Android Auto ne peut pas accéder au tableau de bord. Dans Android Auto, ⋮ → Arrêter le serveur de l’unité principale, puis Démarrer le serveur de l’unité principale. Cela arrive souvent après le redémarrage du téléphone.</string>
+    <string name="hus_body">Sans lui, Android Auto ne peut pas accéder au tableau de bord. Dans Android Auto, ⋮ → Arrêter le serveur de l’unité principale, puis Démarrer le serveur de l’unité principale. Cela arrive souvent après le redémarrage du téléphone ou la fermeture de toutes les applis d’un coup.</string>
     <string name="hus_open">Ouvrir Android Auto</string>
     <string name="hus_how">Comment faire ?</string>
     <string name="hus_how_title">Démarrer le serveur de l’unité principale</string>
-    <string name="hus_how_steps">1. Ouvre les paramètres d’Android Auto.\n2. Fais défiler jusqu’en bas et touche « Version » 10 fois (mode développeur).\n3. Touche le menu ⋮ (en haut à droite) → « Démarrer le serveur de l’unité principale ».\n\nTu n’auras à refaire que l’étape 3 après avoir redémarré le téléphone.</string>
+    <string name="hus_how_steps">1. Ouvre les paramètres d’Android Auto.\n2. Fais défiler jusqu’en bas et touche « Version » 10 fois (mode développeur).\n3. Touche le menu ⋮ (en haut à droite) → « Démarrer le serveur de l’unité principale ».\n\nTu n’auras à refaire que l’étape 3 après avoir redémarré le téléphone ou fermé toutes les applis d’un coup.</string>
     <string name="hus_fallback_toast">Ouvre « Paramètres supplémentaires dans l’application » ou la rubrique Android Auto dans les paramètres.</string>
     <string name="trip_name_loop">Boucle via %1$s</string>
     <string name="trip_name_within">Autour de %1$s</string>

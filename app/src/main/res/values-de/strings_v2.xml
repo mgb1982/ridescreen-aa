@@ -8,11 +8,11 @@
     <string name="map_period_year">Jahr</string>
     <string name="map_period_all">Alle</string>
     <string name="hus_title">⚠️ Der Android-Auto-Headunit-Server antwortet nicht</string>
-    <string name="hus_body">Ohne ihn erreicht Android Auto das Motorrad-Display nicht. Öffne in Android Auto das Menü ⋮ → Headunit-Server stoppen und danach Headunit-Server starten. Das passiert oft nach einem Neustart des Telefons.</string>
+    <string name="hus_body">Ohne ihn erreicht Android Auto das Motorrad-Display nicht. Öffne in Android Auto das Menü ⋮ → Headunit-Server stoppen und danach Headunit-Server starten. Das passiert oft nach einem Neustart des Telefons oder wenn alle Apps auf einmal geschlossen werden.</string>
     <string name="hus_open">Android Auto öffnen</string>
     <string name="hus_how">Wie?</string>
     <string name="hus_how_title">Headunit-Server starten</string>
-    <string name="hus_how_steps">1. Öffne die Einstellungen von Android Auto.\n2. Scrolle ganz nach unten und tippe zehnmal auf „Version“ (Entwicklermodus).\n3. Tippe oben rechts auf ⋮ → „Headunit-Server starten“.\n\nNach einem Neustart des Telefons musst du nur Schritt 3 wiederholen.</string>
+    <string name="hus_how_steps">1. Öffne die Einstellungen von Android Auto.\n2. Scrolle ganz nach unten und tippe zehnmal auf „Version“ (Entwicklermodus).\n3. Tippe oben rechts auf ⋮ → „Headunit-Server starten“.\n\nNach einem Neustart des Telefons oder nachdem du alle Apps auf einmal geschlossen hast, musst du nur Schritt 3 wiederholen.</string>
     <string name="hus_fallback_toast">Öffne „Zusätzliche Einstellungen in der App“ oder den Android-Auto-Eintrag in den Einstellungen</string>
     <string name="trip_name_loop">Runde über %1$s</string>
     <string name="trip_name_within">In der Umgebung von %1$s</string>

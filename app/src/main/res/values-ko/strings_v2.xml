@@ -8,11 +8,11 @@
     <string name="map_period_year">연</string>
     <string name="map_period_all">전체</string>
     <string name="hus_title">⚠️ Android Auto의 헤드 유닛 서버가 응답하지 않습니다</string>
-    <string name="hus_body">이 서버가 없으면 Android Auto가 계기판에 연결되지 않습니다. Android Auto에서 ⋮ → 헤드 유닛 서버 중지, 그다음 헤드 유닛 서버 시작을 누르세요. 휴대폰을 재시작한 뒤 자주 발생합니다.</string>
+    <string name="hus_body">이 서버가 없으면 Android Auto가 계기판에 연결되지 않습니다. Android Auto에서 ⋮ → 헤드 유닛 서버 중지, 그다음 헤드 유닛 서버 시작을 누르세요. 휴대폰을 재시작하거나 모든 앱을 한꺼번에 닫은 뒤 자주 발생합니다.</string>
     <string name="hus_open">Android Auto 열기</string>
     <string name="hus_how">방법은?</string>
     <string name="hus_how_title">헤드 유닛 서버 시작하기</string>
-    <string name="hus_how_steps">1. Android Auto 설정을 여세요.\n2. 아래로 스크롤해 \"버전\"을 10번 누르세요(개발자 모드).\n3. 오른쪽 위 ⋮ 메뉴 → \"헤드 유닛 서버 시작\"을 누르세요.\n\n3번은 휴대폰을 재시작한 뒤에만 다시 하면 됩니다.</string>
+    <string name="hus_how_steps">1. Android Auto 설정을 여세요.\n2. 아래로 스크롤해 \"버전\"을 10번 누르세요(개발자 모드).\n3. 오른쪽 위 ⋮ 메뉴 → \"헤드 유닛 서버 시작\"을 누르세요.\n\n3번은 휴대폰을 재시작하거나 모든 앱을 한꺼번에 닫은 뒤에만 다시 하면 됩니다.</string>
     <string name="hus_fallback_toast">\"앱의 추가 설정\" 또는 설정의 Android Auto 항목을 여세요</string>
     <string name="trip_name_loop">%1$s 순환 주행</string>
     <string name="trip_name_within">%1$s 주변</string>

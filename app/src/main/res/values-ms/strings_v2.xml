@@ -8,11 +8,11 @@
     <string name="map_period_year">Tahun</string>
     <string name="map_period_all">Semua</string>
     <string name="hus_title">⚠️ Pelayan unit kepala Android Auto tidak bertindak balas</string>
-    <string name="hus_body">Tanpanya Android Auto tidak akan sampai ke papan pemuka. Dalam Android Auto, ⋮ → Stop head unit server, kemudian Start head unit server. Ia sering berlaku selepas telefon dimulakan semula.</string>
+    <string name="hus_body">Tanpanya Android Auto tidak akan sampai ke papan pemuka. Dalam Android Auto, ⋮ → Stop head unit server, kemudian Start head unit server. Ia sering berlaku selepas telefon dimulakan semula atau selepas semua aplikasi ditutup serentak.</string>
     <string name="hus_open">Buka Android Auto</string>
     <string name="hus_how">Bagaimana?</string>
     <string name="hus_how_title">Mulakan pelayan unit kepala</string>
-    <string name="hus_how_steps">1. Buka tetapan Android Auto.\n2. Tatal ke bawah dan ketik “Version” 10 kali (mod pembangun).\n3. Ketik menu ⋮ (kanan atas) → “Start head unit server”.\n\nAnda hanya perlu ulang langkah 3 selepas telefon dimulakan semula.</string>
+    <string name="hus_how_steps">1. Buka tetapan Android Auto.\n2. Tatal ke bawah dan ketik “Version” 10 kali (mod pembangun).\n3. Ketik menu ⋮ (kanan atas) → “Start head unit server”.\n\nAnda hanya perlu ulang langkah 3 selepas telefon dimulakan semula atau selepas semua aplikasi ditutup serentak.</string>
     <string name="hus_fallback_toast">Buka “Additional settings in the app” atau entri Android Auto dalam Tetapan</string>
     <string name="trip_name_loop">Pusingan melalui %1$s</string>
     <string name="trip_name_within">Sekitar %1$s</string>

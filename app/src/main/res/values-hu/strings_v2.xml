@@ -8,11 +8,11 @@
     <string name="map_period_year">Év</string>
     <string name="map_period_all">Összes</string>
     <string name="hus_title">⚠️ Az Android Auto head unit szervere nem válaszol</string>
-    <string name="hus_body">Enélkül az Android Auto nem éri el a műszerfalat. Az Android Autóban: ⋮ → Head unit szerver leállítása, majd Head unit szerver indítása. Gyakran a telefon újraindítása után fordul elő.</string>
+    <string name="hus_body">Enélkül az Android Auto nem éri el a műszerfalat. Az Android Autóban: ⋮ → Head unit szerver leállítása, majd Head unit szerver indítása. Gyakran a telefon újraindítása vagy az összes alkalmazás egyszerre történő bezárása után fordul elő.</string>
     <string name="hus_open">Android Auto megnyitása</string>
     <string name="hus_how">Hogyan?</string>
     <string name="hus_how_title">A head unit szerver indítása</string>
-    <string name="hus_how_steps">1. Nyisd meg az Android Auto beállításait.\n2. Görgess az aljára, és koppints a \"Verzió\" elemre 10-szer (fejlesztői mód).\n3. Koppints a ⋮ menüre (jobb felül) → \"Head unit szerver indítása\".\n\nA 3. lépést csak a telefon újraindítása után kell megismételni.</string>
+    <string name="hus_how_steps">1. Nyisd meg az Android Auto beállításait.\n2. Görgess az aljára, és koppints a \"Verzió\" elemre 10-szer (fejlesztői mód).\n3. Koppints a ⋮ menüre (jobb felül) → \"Head unit szerver indítása\".\n\nA 3. lépést csak a telefon újraindítása vagy az összes alkalmazás egyszerre történő bezárása után kell megismételni.</string>
     <string name="hus_fallback_toast">Nyisd meg az \"Alkalmazás további beállításai\" menüpontot, vagy az Android Auto bejegyzését a Beállításokban</string>
     <string name="trip_name_loop">Körtúra ezen keresztül: %1$s</string>
     <string name="trip_name_within">%1$s környéke</string>

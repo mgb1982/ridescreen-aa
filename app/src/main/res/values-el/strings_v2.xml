@@ -8,11 +8,11 @@
     <string name="map_period_year">Έτος</string>
     <string name="map_period_all">Όλα</string>
     <string name="hus_title">⚠️ Ο διακομιστής head unit του Android Auto δεν αποκρίνεται</string>
-    <string name="hus_body">Χωρίς αυτόν, το Android Auto δεν θα εμφανίζεται στο ταμπλό της μοτοσικλέτας. Στο Android Auto άνοιξε το μενού ⋮ → Διακοπή διακομιστή head unit και μετά Έναρξη διακομιστή head unit. Συμβαίνει συχνά μετά την επανεκκίνηση του τηλεφώνου.</string>
+    <string name="hus_body">Χωρίς αυτόν, το Android Auto δεν θα εμφανίζεται στο ταμπλό της μοτοσικλέτας. Στο Android Auto άνοιξε το μενού ⋮ → Διακοπή διακομιστή head unit και μετά Έναρξη διακομιστή head unit. Συμβαίνει συχνά μετά την επανεκκίνηση του τηλεφώνου ή όταν κλείνεις όλες τις εφαρμογές μαζί.</string>
     <string name="hus_open">Άνοιγμα Android Auto</string>
     <string name="hus_how">Πώς;</string>
     <string name="hus_how_title">Έναρξη διακομιστή head unit</string>
-    <string name="hus_how_steps">1. Άνοιξε τις ρυθμίσεις του Android Auto.\n2. Κάνε κύλιση στο τέλος και πάτησε δέκα φορές την επιλογή «Έκδοση» (λειτουργία προγραμματιστή).\n3. Πάτησε το μενού ⋮ επάνω δεξιά → «Έναρξη διακομιστή head unit».\n\nΜετά από επανεκκίνηση του τηλεφώνου χρειάζεται να επαναλάβεις μόνο το βήμα 3.</string>
+    <string name="hus_how_steps">1. Άνοιξε τις ρυθμίσεις του Android Auto.\n2. Κάνε κύλιση στο τέλος και πάτησε δέκα φορές την επιλογή «Έκδοση» (λειτουργία προγραμματιστή).\n3. Πάτησε το μενού ⋮ επάνω δεξιά → «Έναρξη διακομιστή head unit».\n\nΜετά από επανεκκίνηση του τηλεφώνου ή αν κλείσεις όλες τις εφαρμογές μαζί, χρειάζεται να επαναλάβεις μόνο το βήμα 3.</string>
     <string name="hus_fallback_toast">Άνοιξε τις «Πρόσθετες ρυθμίσεις στην εφαρμογή» ή την καταχώριση Android Auto στις Ρυθμίσεις</string>
     <string name="trip_name_loop">Κύκλος μέσω %1$s</string>
     <string name="trip_name_within">Γύρω από %1$s</string>

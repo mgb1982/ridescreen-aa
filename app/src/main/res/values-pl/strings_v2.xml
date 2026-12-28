@@ -8,11 +8,11 @@
     <string name="map_period_year">Rok</string>
     <string name="map_period_all">Wszystko</string>
     <string name="hus_title">⚠️ Serwer head unit Android Auto nie odpowiada</string>
-    <string name="hus_body">Bez niego Android Auto nie połączy się z ekranem motocykla. W Android Auto: ⋮ → Zatrzymaj serwer head unit, a następnie Uruchom serwer head unit. Często dzieje się tak po restarcie telefonu.</string>
+    <string name="hus_body">Bez niego Android Auto nie połączy się z ekranem motocykla. W Android Auto: ⋮ → Zatrzymaj serwer head unit, a następnie Uruchom serwer head unit. Często dzieje się tak po restarcie telefonu lub po zamknięciu wszystkich aplikacji naraz.</string>
     <string name="hus_open">Otwórz Android Auto</string>
     <string name="hus_how">Jak?</string>
     <string name="hus_how_title">Uruchom serwer head unit</string>
-    <string name="hus_how_steps">1. Otwórz ustawienia Android Auto.\n2. Przewiń na sam dół i dotknij \"Wersja\" 10 razy (tryb dewelopera).\n3. Dotknij menu ⋮ (u góry po prawej) → \"Uruchom serwer head unit\".\n\nKrok 3 powtarzasz tylko po restarcie telefonu.</string>
+    <string name="hus_how_steps">1. Otwórz ustawienia Android Auto.\n2. Przewiń na sam dół i dotknij \"Wersja\" 10 razy (tryb dewelopera).\n3. Dotknij menu ⋮ (u góry po prawej) → \"Uruchom serwer head unit\".\n\nKrok 3 powtarzasz tylko po restarcie telefonu lub po zamknięciu wszystkich aplikacji naraz.</string>
     <string name="hus_fallback_toast">Otwórz \"Dodatkowe ustawienia w aplikacji\" lub wpis Android Auto w Ustawieniach</string>
     <string name="trip_name_loop">Pętla przez %1$s</string>
     <string name="trip_name_within">Okolice %1$s</string>

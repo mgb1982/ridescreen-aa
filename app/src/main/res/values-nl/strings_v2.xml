@@ -8,11 +8,11 @@
     <string name="map_period_year">Jaar</string>
     <string name="map_period_all">Alles</string>
     <string name="hus_title">⚠️ De head unit-server van Android Auto reageert niet</string>
-    <string name="hus_body">Zonder die server bereikt Android Auto het dashboard niet. Ga in Android Auto naar ⋮ → Stop head unit server en daarna Start head unit server. Dit gebeurt vaak na het herstarten van de telefoon.</string>
+    <string name="hus_body">Zonder die server bereikt Android Auto het dashboard niet. Ga in Android Auto naar ⋮ → Stop head unit server en daarna Start head unit server. Dit gebeurt vaak na het herstarten van de telefoon of als alle apps tegelijk worden gesloten.</string>
     <string name="hus_open">Android Auto openen</string>
     <string name="hus_how">Hoe?</string>
     <string name="hus_how_title">De head unit-server starten</string>
-    <string name="hus_how_steps">1. Open de instellingen van Android Auto.\n2. Scrol naar beneden en tik 10 keer op \"Versie\" (ontwikkelaarsmodus).\n3. Tik op het menu ⋮ (rechtsboven) → \"Start head unit server\".\n\nStap 3 hoeft u alleen opnieuw te doen na het herstarten van de telefoon.</string>
+    <string name="hus_how_steps">1. Open de instellingen van Android Auto.\n2. Scrol naar beneden en tik 10 keer op \"Versie\" (ontwikkelaarsmodus).\n3. Tik op het menu ⋮ (rechtsboven) → \"Start head unit server\".\n\nStap 3 hoeft u alleen opnieuw te doen na het herstarten van de telefoon of als alle apps tegelijk zijn gesloten.</string>
     <string name="hus_fallback_toast">Open \"Aanvullende instellingen in de app\" of het Android Auto-item in Instellingen</string>
     <string name="trip_name_loop">Rondje via %1$s</string>
     <string name="trip_name_within">Rond %1$s</string>

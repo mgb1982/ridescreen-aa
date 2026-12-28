@@ -8,11 +8,11 @@
     <string name="map_period_year">Rok</string>
     <string name="map_period_all">Vše</string>
     <string name="hus_title">⚠️ Server hlavní jednotky Android Auto neodpovídá</string>
-    <string name="hus_body">Bez něj se Android Auto na desku nedostane. V Android Auto: ⋮ → Zastavit server hlavní jednotky, pak Spustit server hlavní jednotky. Často se to stane po restartu telefonu.</string>
+    <string name="hus_body">Bez něj se Android Auto na desku nedostane. V Android Auto: ⋮ → Zastavit server hlavní jednotky, pak Spustit server hlavní jednotky. Často se to stane po restartu telefonu nebo po zavření všech aplikací najednou.</string>
     <string name="hus_open">Otevřít Android Auto</string>
     <string name="hus_how">Jak?</string>
     <string name="hus_how_title">Spuštění serveru hlavní jednotky</string>
-    <string name="hus_how_steps">1. Otevřete nastavení Android Auto.\n2. Přejděte na konec a 10krát klepněte na „Verze“ (vývojářský režim).\n3. Klepněte na nabídku ⋮ (vpravo nahoře) → „Spustit server hlavní jednotky“.\n\nKrok 3 opakujte jen po restartu telefonu.</string>
+    <string name="hus_how_steps">1. Otevřete nastavení Android Auto.\n2. Přejděte na konec a 10krát klepněte na „Verze“ (vývojářský režim).\n3. Klepněte na nabídku ⋮ (vpravo nahoře) → „Spustit server hlavní jednotky“.\n\nKrok 3 opakujte jen po restartu telefonu nebo po zavření všech aplikací najednou.</string>
     <string name="hus_fallback_toast">Otevřete „Další nastavení v aplikaci“ nebo položku Android Auto v Nastavení</string>
     <string name="trip_name_loop">Okruh přes %1$s</string>
     <string name="trip_name_within">Kolem %1$s</string>

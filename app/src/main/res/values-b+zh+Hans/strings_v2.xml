@@ -8,11 +8,11 @@
     <string name="map_period_year">年</string>
     <string name="map_period_all">全部</string>
     <string name="hus_title">⚠️ Android Auto 的车机服务器没有响应</string>
-    <string name="hus_body">没有它，Android Auto 无法显示到仪表上。在 Android Auto 中：⋮ → Stop head unit server，再点 Start head unit server。重启手机后经常会出现这种情况。</string>
+    <string name="hus_body">没有它，Android Auto 无法显示到仪表上。在 Android Auto 中：⋮ → Stop head unit server，再点 Start head unit server。重启手机或一次性关闭所有应用后，经常会出现这种情况。</string>
     <string name="hus_open">打开 Android Auto</string>
     <string name="hus_how">怎么做？</string>
     <string name="hus_how_title">启动车机服务器</string>
-    <string name="hus_how_steps">1. 打开 Android Auto 的设置。\n2. 滑到最底部，点按“Version” 10 次（开发者模式）。\n3. 点按右上角的 ⋮ 菜单 → “Start head unit server”。\n\n重启手机后只需重做第 3 步。</string>
+    <string name="hus_how_steps">1. 打开 Android Auto 的设置。\n2. 滑到最底部，点按“Version” 10 次（开发者模式）。\n3. 点按右上角的 ⋮ 菜单 → “Start head unit server”。\n\n重启手机或一次性关闭所有应用后，只需重做第 3 步。</string>
     <string name="hus_fallback_toast">打开“应用中的其他设置”或设置里的 Android Auto 入口</string>
     <string name="trip_name_loop">%1$s 环线</string>
     <string name="trip_name_within">%1$s 周边</string>

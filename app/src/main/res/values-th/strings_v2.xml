@@ -8,11 +8,11 @@
     <string name="map_period_year">ปี</string>
     <string name="map_period_all">ทั้งหมด</string>
     <string name="hus_title">⚠️ เซิร์ฟเวอร์หน่วยหลักของ Android Auto ไม่ตอบสนอง</string>
-    <string name="hus_body">หากไม่มีเซิร์ฟเวอร์นี้ Android Auto จะเชื่อมต่อกับหน้าปัดไม่ได้ ใน Android Auto แตะ ⋮ → หยุดเซิร์ฟเวอร์หน่วยหลัก แล้วแตะเริ่มเซิร์ฟเวอร์หน่วยหลัก ปัญหานี้มักเกิดหลังรีสตาร์ตโทรศัพท์</string>
+    <string name="hus_body">หากไม่มีเซิร์ฟเวอร์นี้ Android Auto จะเชื่อมต่อกับหน้าปัดไม่ได้ ใน Android Auto แตะ ⋮ → หยุดเซิร์ฟเวอร์หน่วยหลัก แล้วแตะเริ่มเซิร์ฟเวอร์หน่วยหลัก ปัญหานี้มักเกิดหลังรีสตาร์ตโทรศัพท์หรือปิดแอปทั้งหมดพร้อมกัน</string>
     <string name="hus_open">เปิด Android Auto</string>
     <string name="hus_how">วิธีทำ?</string>
     <string name="hus_how_title">เริ่มเซิร์ฟเวอร์หน่วยหลัก</string>
-    <string name="hus_how_steps">1. เปิดการตั้งค่า Android Auto\n2. เลื่อนลงไปด้านล่างสุดแล้วแตะ “เวอร์ชัน” 10 ครั้ง (โหมดนักพัฒนา)\n3. แตะเมนู ⋮ (มุมขวาบน) → “เริ่มเซิร์ฟเวอร์หน่วยหลัก”\n\nต้องทำขั้นตอนที่ 3 อีกครั้งหลังรีสตาร์ตโทรศัพท์เท่านั้น</string>
+    <string name="hus_how_steps">1. เปิดการตั้งค่า Android Auto\n2. เลื่อนลงไปด้านล่างสุดแล้วแตะ “เวอร์ชัน” 10 ครั้ง (โหมดนักพัฒนา)\n3. แตะเมนู ⋮ (มุมขวาบน) → “เริ่มเซิร์ฟเวอร์หน่วยหลัก”\n\nต้องทำขั้นตอนที่ 3 อีกครั้งหลังรีสตาร์ตโทรศัพท์หรือปิดแอปทั้งหมดพร้อมกันเท่านั้น</string>
     <string name="hus_fallback_toast">เปิด “การตั้งค่าเพิ่มเติมในแอป” หรือรายการ Android Auto ในการตั้งค่า</string>
     <string name="trip_name_loop">เส้นทางวนรอบผ่าน %1$s</string>
     <string name="trip_name_within">บริเวณ %1$s</string>
