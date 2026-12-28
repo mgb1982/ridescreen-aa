@@ -2,6 +2,16 @@
 
 Changes for the RideScreen AA fork. Version 2.4 is currently a preview line, not a stable release.
 
+## 3.2 (release candidate)
+
+- **Bike data over OBD:** tyre pressure and temperature, fuel, range, total and trip kilometres, next service and engine hours in Bike ▸ Bike data, and as dash pack readings (`"format": 3`). Checked on the Zontes 125X; still being checked on others. Revs and speed by listening to the bus: a switch, off by default.
+- **Portrait dashes:** a dash pack can carry its own portrait layout (`"portrait"`), and the editor makes and edits it.
+- **Own map:** fuel stations and places go straight to the dash, roundabout arrows show your exit, spoken directions in Chinese, miles on the dash.
+- **Connection:** many fixes when connecting and reconnecting; the picture has the right size from the first connection on dashes we know; a notice when the phone closes the app in the middle of a ride, with the way to go on. Zontes 703RR in the list of bikes.
+- **Clock:** QJ and other bikes with the 37501 dash.
+- **Group rides:** rules before joining, hide or report a rider.
+- **Languages and name:** Malay; the app is now called RideScreen.
+
 ## 3.1
 
 - **Home and Routes:** simpler Home (big dash card, quick row, keyless controls in a sheet, swipe the preview to change the design); a Routes tab with place search, Home and Work, and the weather along the route; "twisty route" preference; mountain-pass passport.
