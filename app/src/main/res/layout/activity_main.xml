@@ -63,6 +63,7 @@
                     android:background="@drawable/bg_hero_scrim" />
 
                 <LinearLayout
+                    android:id="@+id/hero_top"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top"
@@ -112,6 +113,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/hero_block"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|start"
@@ -124,6 +126,7 @@
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
                         android:background="@drawable/bg_status_pill"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
@@ -164,7 +167,7 @@
                         android:id="@+id/hero_name"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="2dp"
                         android:ellipsize="end"
                         android:fontFamily="@font/archivo_black"
                         android:maxLines="2"
@@ -178,7 +181,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:fontFamily="@font/archivo_medium"
-                        android:maxLines="2"
+                        android:maxLines="4"
                         android:text="@string/main_no_bike_paired_yet"
                         android:textColor="#E6F1F4EC"
                         android:textSize="14sp" />

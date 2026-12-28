@@ -826,6 +826,7 @@ class MainActivity : AppCompatActivity() {
         statusIcon = findViewById(R.id.status_icon)
         statusProgress = findViewById(R.id.status_progress)
         bikeView = findViewById(R.id.bike_view)
+        fitHero()
         connectBtn = findViewById(R.id.btn_connect)
         toggleLogBtn = findViewById(R.id.btn_toggle_log)
         logView.movementMethod = ScrollingMovementMethod()
@@ -1410,7 +1411,10 @@ class MainActivity : AppCompatActivity() {
         }
         photo.setImageBitmap(bmp)
         findViewById<View>(R.id.hero_placeholder).visibility = if (bmp == null) View.VISIBLE else View.GONE
-        findViewById<TextView>(R.id.hero_name).text = bike?.name ?: ""
+        findViewById<TextView>(R.id.hero_name).apply {
+            text = bike?.name ?: ""
+            visibility = if (text.isBlank()) View.GONE else View.VISIBLE // an empty line of 40sp still takes its height
+        }
         findViewById<TextView>(R.id.hero_sub).text = bike?.qr?.ssid ?: getString(R.string.main_no_bike_paired_yet)
         // Wordmark: the last word in gold.
         findViewById<TextView>(R.id.brand_title).apply {
@@ -1919,6 +1923,21 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton(android.R.string.ok, null)
             .setOnDismissListener { (pkeSheet.parent as? android.view.ViewGroup)?.removeView(pkeSheet) }
             .show()
+    }
+
+    /** The header is 280dp, or taller when its texts need it (large system font), so the status never covers the title. */
+    private fun fitHero() {
+        val hero = findViewById<View?>(R.id.hero_card) ?: return
+        val top = findViewById<View?>(R.id.hero_top) ?: return
+        val block = findViewById<View?>(R.id.hero_block) ?: return
+        val density = resources.displayMetrics.density
+        val fit = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val below = (block.layoutParams as android.view.ViewGroup.MarginLayoutParams).bottomMargin
+            val want = maxOf((280 * density).toInt(), top.height + (6 * density).toInt() + block.height + below)
+            if (hero.layoutParams.height != want) hero.post { hero.layoutParams = hero.layoutParams.apply { height = want } }
+        }
+        top.addOnLayoutChangeListener(fit)
+        block.addOnLayoutChangeListener(fit)
     }
 
     private fun renderHomeMode(phase: Phase) {
