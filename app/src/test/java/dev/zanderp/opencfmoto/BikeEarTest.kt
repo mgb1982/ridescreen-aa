@@ -122,8 +122,8 @@ class BikeEarTest {
             val until = t + ms
             while (t < until && !busy()) {
                 t++
-                // Manel's adapter chokes without a word when everything from 100 to 13F is let through.
-                val frame = if (passes(0x101) && passes(0x12A)) null else bus.entries.firstOrNull { (id, _) -> passes(id) && t % (if (id > 0x200) 100 else 10) == (id % 10).toLong() }
+                // Manel's adapter chokes without a word when more than one of the fast ones is let through.
+                val frame = if (bus.keys.count { it < 0x200 && passes(it) } > 1) null else bus.entries.firstOrNull { (id, _) -> passes(id) && t % (if (id > 0x200) 100 else 10) == (id % 10).toLong() }
                 if (engine && frame != null && onLine("%03X".format(frame.key) + frame.value)) break
                 if (!passes(0x461)) continue
                 if (!filters && t % 20 == 0L && onLine("1011B8B00000E1C0B91")) break
@@ -159,19 +159,19 @@ class BikeEarTest {
 
     @Test fun nothingIsEverMissingOnceHeard() {
         val b = Bike(); b.ride(120_000)
-        repeat(600) { b.ride(1_000); assertEquals("${b.t}", values, b.now.engineOff()); assertNotNull(b.now.mapKpa) }
+        repeat(600) { b.ride(1_000); assertEquals("${b.t}", values, b.now.engineOff()); assertNotNull(b.now.mapKpa); assertNotNull("the wheels are never blank", b.now.wheelA) }
     }
 
     @Test fun onlyTheTyresWhenToldSo() {
         val b = Bike(glances = false); b.ride(300_000)
         assertFalse(b.ear.isGlancing); assertEquals(values, b.now)
-        assertTrue(b.told.none { it == "ATCF128" || it == "ATCF212" })
+        assertTrue(b.told.none { it == "ATCF12C" || it == "ATCF212" })
     }
 
     @Test fun withoutTheEnginesFramesTheTyresGoOn() {
         val b = Bike(engine = false); b.ride(300_000)
         assertTrue(b.ear.alive); assertEquals(values, b.now)
-        assertEquals("tried a few times", 6, b.told.count { it == "ATCF128" })
+        assertEquals("tried a few times", 6, b.told.count { it == "ATCF12C" })
     }
 
     @Test fun theNeedlesHardlyStopAndTheTyresComeEveryTwentySeconds() {

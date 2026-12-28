@@ -106,8 +106,9 @@ internal class BikeEar(
      * Inside [open], with the adapter set to hear: one frame of each thing the engine and the brakes say all the time. The wheels
      * every round and one of the other groups. [CLOSE] comes next. An adapter that gives none is not insisted on.
      *
-     * In narrow groups: with everything from 100 to 13F at once (some 450 a second) Manel's adapter choked without a word, and
-     * gave something 2 times out of 25 (27 Dec 2026).
+     * One at a time: with more than one of the fast ones let through, Manel's adapter chokes without a word. With everything from
+     * 100 to 13F it gave something 2 times out of 25; with 128 to 12F, 6 out of 115, and with 110 and 111, 4 out of 20; with a
+     * single one, 111 out of 116 (27 and 28 Dec 2026). Another of the same model, on another 125X, 245 out of 249: why, not known.
      */
     private fun glance() {
         if (!glances || deaf >= 6) return
@@ -179,7 +180,7 @@ internal class BikeEar(
     }
 
     companion object {
-        val ALLOWED = Regex("^(ATH[01]|ATCAF[01]|ATCSM1|ATCM(7F[FE8]|29F)|ATCF461|ATCF7E8|ATCF001|ATMA|ATCF(128|212|222|101|110|118))$")
+        val ALLOWED = Regex("^(ATH[01]|ATCAF[01]|ATCSM1|ATCM(7F[F8]|29F)|ATCF461|ATCF7E8|ATCF001|ATMA|ATCF(12A|12C|212|222|101|110|111|118))$")
         /** Identifiers shown, bytes as they are, without a word on the bus, and only 0x461. */
         val OPEN = listOf("ATH1", "ATCAF0", "ATCSM1", "ATCM7FF", "ATCF461")
         /** The engine answers from 0x7E8 to 0x7EF. */
@@ -193,14 +194,12 @@ internal class BikeEar(
         /** Then the tyres every other round, and the rest in between. */
         private val TURNS = listOf(6, 3, 6, 4, 6, 5, 6, 1, 6, 2)
 
-        /** Mask, filter and what is wanted of all that passes: 100 to 13F, and 202, 212, 222 and 232. */
-        private val GLANCES = listOf(
-            Triple("7FF", "212", setOf(0x212)), Triple("7FF", "101", setOf(0x101)), Triple("7FF", "118", setOf(0x118)),
-            Triple("7FF", "212", setOf(0x212)), Triple("7FE", "110", setOf(0x110, 0x111)), Triple("7FF", "222", setOf(0x222)),
-        )
-        private val WHEELS = Triple("7F8", "128", setOf(0x12A, 0x12C))
+        /** Mask, filter and what is wanted of all that passes: only that one, see [glance]. */
+        private fun only(id: Int) = Triple("7FF", "%03X".format(id), setOf(id))
+        private val GLANCES = listOf(0x212, 0x101, 0x118, 0x12A, 0x212, 0x110, 0x222, 0x111).map(::only)
+        private val WHEELS = only(0x12C)
         const val GLANCE_MS = 300L
-        /** The same for [BikeFast], which already hears 101: the wheels and the brakes every other time. */
+        /** The same for [BikeFast], which already hears 101: the wheels every other time. */
         internal val LOOKS = GLANCES.filter { 0x101 !in it.third }.distinct().flatMap { listOf(WHEELS, it) }
 
         const val SEARCH_MS = 2_600L

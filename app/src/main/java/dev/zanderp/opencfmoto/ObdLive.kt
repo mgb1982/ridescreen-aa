@@ -426,7 +426,7 @@ object ObdLive {
             val ear = if (earStrikes < EAR_STRIKES && "11/500" in protocol) BikeEar(
                 elm, SystemClock::elapsedRealtime, { stopping() || pkeBusy() }, { log("live reader: $it") }, BikeBox.latest,
                 glances = glanceStrikes < EAR_STRIKES,
-                onGlance = { box, since -> seen = Glance(latest?.speed, latest?.speedAtMs ?: 0L, latest?.rpm, box.busAtMs(0x12C) ?: since, box.busText(since)) },
+                onGlance = { box, since -> seen = Glance(latest?.speed, latest?.speedAtMs ?: 0L, latest?.rpm, box.busAtMs(0x12C)?.takeIf { it >= since } ?: since, box.busText(since)) },
             ) { BikeBox.latest = it } else null
             // Revs and speed without asking, on the bikes that say them by themselves; it hears the modules too, so [ear] waits.
             var fuelAt = 0L; var tripAt = 0L

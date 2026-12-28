@@ -36,7 +36,9 @@ class BikeFastTest {
             val until = t + ms
             while (t < until && !busy()) {
                 t++
-                for ((id, d) in said()) if (id and mask == filter and mask && onLine("%03X%s".format(id, d))) { t += 40; return true }
+                // More than one of the fast ones at a time, and the adapter chokes without a word.
+                val now = said().filter { (id, _) -> id and mask == filter and mask }
+                if (now.count { it.first < 0x200 } < 2) for ((id, d) in now) if (id and mask == filter and mask && onLine("%03X%s".format(id, d))) { t += 40; return true }
             }
             t += 40
             return true
