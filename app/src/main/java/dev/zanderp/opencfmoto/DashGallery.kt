@@ -21,6 +21,19 @@ object DashGallery {
     const val SUPPORTED_VERSION = 1
     const val MAX_INDEX_BYTES = 2L * 1024 * 1024
     const val MAX_PREVIEW_BYTES = 3L * 1024 * 1024
+    private const val HALF_DONE_MS = 60L * 60 * 1000
+
+    /**
+     * Which saved pictures go: the ones used longest ago once all of them pass [max] bytes, and downloads left half done.
+     * Each date is read once: showing a picture renews its date, and sorting by dates that change meanwhile closed the
+     * app ("Comparison method violates its general contract", 3.1, 28 Dec 2026). A download under way is not left half done.
+     */
+    fun <T> picturesToDelete(files: List<T>, name: (T) -> String, bytes: (T) -> Long, usedAt: (T) -> Long, now: Long, max: Long): List<T> {
+        val (half, whole) = files.map { it to usedAt(it) }.partition { name(it.first).endsWith(".tmp") }
+        var total = 0L
+        return half.filter { now - it.second > HALF_DONE_MS }.map { it.first } +
+            whole.sortedByDescending { it.second }.map { it.first }.filter { total += bytes(it); total > max }
+    }
     /** "Just arrived": as many designs as on the web. */
     const val NEWEST = 12
     /** A design carries the "New" badge this many days. */
