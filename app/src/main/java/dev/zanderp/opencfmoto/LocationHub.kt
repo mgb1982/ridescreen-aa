@@ -35,6 +35,10 @@ internal object LocationHub {
     private var lm: LocationManager? = null
     private val hubLooper: Looper by lazy { Looper.getMainLooper() }
 
+    /** When the GPS itself last gave a position (elapsedRealtime); 0 = not yet. For [GpsScreenWatch]. */
+    @Volatile var gpsFixAt = 0L
+        private set
+
     /** Returns false if registration failed; the hub state is then as before the call. */
     @Synchronized
     fun subscribe(
@@ -106,6 +110,7 @@ internal object LocationHub {
         synchronized(this) {
             val reg = regs[provider] ?: return
             val now = SystemClock.elapsedRealtime()
+            if (provider == LocationManager.GPS_PROVIDER) gpsFixAt = now
             for (s in subs.values) {
                 val spec = s.specs.firstOrNull { it.provider == provider } ?: continue
                 val prev = s.lastLoc[provider]
