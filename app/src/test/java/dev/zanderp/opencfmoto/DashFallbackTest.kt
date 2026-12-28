@@ -239,6 +239,16 @@ class DashFallbackTest {
         assertEquals(phoneAll, DashFallback.available(s))
     }
 
+    @Test fun previewWithAnAdapterHasThePhoneReadingsToo() {
+        val s = DashboardMode.sampleObd(1_000L)
+        assertFalse(s.noObd)
+        assertTrue(s.obdLive && s.obdConfigured && !s.speedFromGps)
+        assertEquals(1_000L, s.clockMs)
+        assertEquals(1832.0, s.rpm!!, 0.0)
+        assertEquals(0.0, s.speedKmh!!, 0.0)
+        assertEquals(phoneAll, DashFallback.available(s))
+    }
+
     @Test fun freshObdMeansNoPlan() {
         // The renderer only asks for a plan when Data.noObd is set; a live reading never sets it.
         assertFalse(DashFallback.noObd(true, 0))
