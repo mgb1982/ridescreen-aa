@@ -53,12 +53,13 @@ class HeartRateService : Service(), SensorEventListener {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (!wantedNow() || !hasPermission(this)) { stopSelf(); return START_NOT_STICKY }
+        // First the notice, then the question: Android closes the app when a service it started for this ends without it.
         try {
             val n = notification()
             if (Build.VERSION.SDK_INT >= 34) startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH)
             else startForeground(NOTIF_ID, n)
         } catch (_: Exception) { stopSelf(); return START_NOT_STICKY }
+        if (!wantedNow() || !hasPermission(this)) { stopSelf(); return START_NOT_STICKY }
         if (!running) {
             running = true
             register()
@@ -140,7 +141,8 @@ class HeartRateService : Service(), SensorEventListener {
         fun onPhoneMessage(ctx: Context, text: String) {
             when (text.trim()) {
                 "on" -> { wantedAt = SystemClock.elapsedRealtime(); startIfWanted(ctx) }
-                "off" -> { wantedAt = 0L; ctx.stopService(Intent(ctx, HeartRateService::class.java)) }
+                // Still starting: it stops itself in onStartCommand, once its notice is up.
+                "off" -> { wantedAt = 0L; if (running) ctx.stopService(Intent(ctx, HeartRateService::class.java)) }
             }
         }
 
