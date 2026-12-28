@@ -61,7 +61,7 @@ object HelpMenu {
  */
 object WhatsNew {
     /** Bump together with whats_new_body / whats_new_title for the next feature release. */
-    private const val RELEASE = "3.1"
+    private const val RELEASE = "3.2"
     private const val PREFS = "whats_new"
     private const val KEY_SEEN = "seen"
 
@@ -79,25 +79,15 @@ object WhatsNew {
         return !freshInstall
     }
 
-    fun show(activity: Activity) {
-        if (activity.isFinishing || activity.isDestroyed) return
-        val density = activity.resources.displayMetrics.density
-        fun dp(v: Int) = (v * density).toInt()
-
-        // 3.1 news (expanded), then the 3.0 news collapsed behind a tap-to-expand header.
-        val body = TextView(activity).apply {
-            text = activity.getString(R.string.whats_new_body_31)
-            textSize = 15f
-            setLineSpacing(0f, 1.15f)
-        }
+    private fun older(activity: Activity, dp: (Int) -> Int, title: Int, news: Int): List<View> {
         val header = TextView(activity).apply {
-            text = "▸ " + activity.getString(R.string.whats_new_title_30)
+            text = "▸ " + activity.getString(title)
             textSize = 15f
             setTypeface(null, Typeface.BOLD)
             setPadding(0, dp(16), 0, 0)
         }
         val old = TextView(activity).apply {
-            text = activity.getString(R.string.whats_new_body_30)
+            text = activity.getString(news)
             textSize = 14f
             setLineSpacing(0f, 1.15f)
             visibility = View.GONE
@@ -105,20 +95,33 @@ object WhatsNew {
         header.setOnClickListener {
             val expand = old.visibility == View.GONE
             old.visibility = if (expand) View.VISIBLE else View.GONE
-            header.text = (if (expand) "▾ " else "▸ ") + activity.getString(R.string.whats_new_title_30)
+            header.text = (if (expand) "▾ " else "▸ ") + activity.getString(title)
         }
+        return listOf(header, old)
+    }
 
+    fun show(activity: Activity) {
+        if (activity.isFinishing || activity.isDestroyed) return
+        val density = activity.resources.displayMetrics.density
+        fun dp(v: Int) = (v * density).toInt()
+
+        // 3.2 news (expanded), then each older release collapsed behind a tap-to-expand header.
+        val body = TextView(activity).apply {
+            text = activity.getString(R.string.whats_new_body_32)
+            textSize = 15f
+            setLineSpacing(0f, 1.15f)
+        }
         val content = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(8), dp(16), 0)
             addView(body)
-            addView(header)
-            addView(old)
+            older(activity, ::dp, R.string.whats_new_title_31, R.string.whats_new_body_31).forEach(::addView)
+            older(activity, ::dp, R.string.whats_new_title_30, R.string.whats_new_body_30).forEach(::addView)
         }
         val scroll = ScrollView(activity).apply { addView(content) }
 
         MaterialAlertDialogBuilder(activity)
-            .setTitle(R.string.whats_new_title_31)
+            .setTitle(R.string.whats_new_title_32)
             .setView(scroll)
             .setPositiveButton(R.string.whats_new_ok, null)
             // v2.5: a quiet second button; the sheet only shows once per release.
