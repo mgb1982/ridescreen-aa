@@ -4,7 +4,15 @@
 'use strict';
 
 const DP = {
-  FORMAT: 1, FORMAT_MAX: 2, W: 800, H: 416,
+  FORMAT: 1, FORMAT_MAX: 3,
+  /** The space of the version being edited: 800×416, or 400×508 for the one of portrait dashes ("portrait"). */
+  tall: false, WIDE: [800, 416], TALL: [400, 508],
+  get W() { return (this.tall ? this.TALL : this.WIDE)[0]; },
+  get H() { return (this.tall ? this.TALL : this.WIDE)[1]; },
+  /** On a portrait dash the app's own notices come out here. */
+  TALL_TOP: 26,
+  /** What a background has to cover so that no portrait dash we know shows its end. */
+  TALL_BLEED: { w: 428, h: 658 },
   SAFE_BOTTOM: 326, SAFE_RIGHT_X: 676, SAFE_RIGHT_BOTTOM: 284,
   MAX_ZIP: 16 * 1024 * 1024, MAX_UNZIPPED: 32 * 1024 * 1024, MAX_JSON: 512 * 1024, MAX_IMAGE_BYTES: 6 * 1024 * 1024, MAX_SIDE: 2048,
   MAX_ENTRIES: 128, MAX_LAYERS: 200, MAX_LAMPS: 64, MAX_TEXT: 40,
@@ -12,7 +20,14 @@ const DP = {
   IMAGE_NAME: /^[a-z0-9_-]{1,48}(\/[a-z0-9_-]{1,48})?\.(png|webp|jpg|jpeg)$/,
   BINDS: ['speed', 'rpm', 'coolant', 'throttle', 'volt', 'load', 'intake', 'baro', 'absolute_load', 'relative_throttle',
     'clock', 'trip_km', 'avg_kmh', 'max_kmh', 'phone_battery', 'altitude', 'heading', 'outside', 'next_turn_m',
-    'group_count', 'group_last_km', 'group_first_km', 'group_stop_km'],
+    'group_count', 'group_last_km', 'group_first_km', 'group_stop_km',
+    'tyre_front_bar', 'tyre_rear_bar', 'tyre_front_c', 'tyre_rear_c', 'odo_km', 'bike_trip_km', 'fuel_pct', 'range_km',
+    'service_km', 'engine_min', 'engine_hours', 'live_l100', 'ride_l100', 'avg_l100', 'wheel_a', 'wheel_b',
+    'bike_coolant_c', 'bike_engine_c', 'bike_module_c', 'bike_volt', 'bike_map_kpa'],
+  /** What the bike says of itself through the OBD adapter: what makes a design format 3 (Android 3.2). */
+  BIKE_BINDS: ['tyre_front_bar', 'tyre_rear_bar', 'tyre_front_c', 'tyre_rear_c', 'odo_km', 'bike_trip_km', 'fuel_pct', 'range_km',
+    'service_km', 'engine_min', 'engine_hours', 'live_l100', 'ride_l100', 'avg_l100', 'wheel_a', 'wheel_b',
+    'bike_coolant_c', 'bike_engine_c', 'bike_module_c', 'bike_volt', 'bike_map_kpa'],
   /** Readings of a group ride: with the "group_list" layer, what makes a design format 2. */
   GROUP_BINDS: ['group_count', 'group_last_km', 'group_first_km', 'group_stop_km'],
   FONTS: {
@@ -158,18 +173,23 @@ async function writeZip(entries) {
 
 const COLOUR = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
+const usesBike = (l) => DP.BIKE_BINDS.includes(l.bind);
 const usesGroup = (l) => l.type === 'group_list' || DP.GROUP_BINDS.includes(l.bind);
 /** The fonts every version has; a design with any other one is refused by apps older than AA 3.1 / iPhone 1.5. */
 const FIRST_FONTS = ['archivo-black', 'archivo-extrabold', 'archivo-semibold', 'archivo-medium', 'archivo-regular',
   'barlow-bold', 'barlow-bold-italic', 'barlow-semibold-italic', 'barlow-medium'];
-/** The text that says which version these layers need ('need_fonts', 'need_group'), or null when any will do. */
+/** The text that says which version these layers need ('need_bike', 'need_fonts', 'need_group'), or null when any will do. */
 const needText = (...variants) => {
   const L = variants.flatMap((v) => v || []);
+  if (L.some(usesBike)) return 'need_bike';
   if (L.some((l) => [l.font, l.numFont].some((f) => f && !FIRST_FONTS.includes(f)))) return 'need_fonts';
   return L.some(usesGroup) ? 'need_group' : null;
 };
 /** The oldest format that can hold these layers, so a design without the group still opens in older apps. */
-const formatFor = (...variants) => (variants.some((L) => (L || []).some(usesGroup)) ? 2 : 1);
+const formatFor = (...variants) => {
+  const any = (f) => variants.some((L) => (L || []).some(f));
+  return any(usesBike) ? 3 : any(usesGroup) ? 2 : 1;
+};
 /** Height of a row of a group list. */
 const groupRowH = (l) => (l.h - (l.gap ?? DP.GROUP_GAP) * (l.rows - 1)) / l.rows;
 /** The same in 32-bit floats. Android checks it like this and iPhone apps up to 1.4 in 64 bits: a design must pass both. */
@@ -191,18 +211,23 @@ function checkPack(m, pictureNames) {
   }
   if (!m.night || !Array.isArray(m.night.layers)) err.push(T('err_no_night'));
   const used = new Set();
-  for (const variant of ['night', 'day']) {
-    const v = m[variant]; if (!v) continue;
+  if (m.portrait && (!m.portrait.night || !Array.isArray(m.portrait.night.layers))) err.push(`${T('shape_tall')}: ${T('err_no_night')}`);
+  const versions = [['night', m.night], ['day', m.day], ['night', m.portrait && m.portrait.night, true], ['day', m.portrait && m.portrait.day, true]];
+  for (const [variant, v, tall] of versions) {
+    if (!v) continue;
+    const label = tall ? `${T('shape_tall')} · ${T(variant)}` : T(variant);
     const L = v.layers || [];
-    if (!L.length) err.push(`${T(variant)}: ${T('err_no_layers')}`);
-    if (L.length > DP.MAX_LAYERS) err.push(`${T(variant)}: > ${DP.MAX_LAYERS}`);
-    if (L.filter((l) => l.type === 'screen').length > 1) err.push(`${T(variant)}: ${T('err_one_screen')}`);
-    if (L.filter((l) => l.type === 'group_list').length > 1) err.push(`${T(variant)}: ${T('err_one_group')}`);
+    if (!L.length) err.push(`${label}: ${T('err_no_layers')}`);
+    if (L.length > DP.MAX_LAYERS) err.push(`${label}: > ${DP.MAX_LAYERS}`);
+    if (L.filter((l) => l.type === 'screen').length > 1) err.push(`${label}: ${T('err_one_screen')}`);
+    if (L.filter((l) => l.type === 'group_list').length > 1) err.push(`${label}: ${T('err_one_group')}`);
     L.forEach((l, i) => {
-      const where = `${T(variant)} · ${i + 1} (${T('type_' + l.type) || l.type})`;
+      const where = `${label} · ${i + 1} (${T('type_' + l.type) || l.type})`;
       const bad = (what) => err.push(`${where}: ${what}`);
       if (!DP.TYPES.includes(l.type)) return bad(T('err_type'));
       if (m.format < 2 && usesGroup(l)) bad('format 2');
+      if (m.format < 3 && usesBike(l)) bad('format 3');
+      if (tall && l.type === 'group_list') bad(T('err_type'));
       const num = (k, req = true) => { if (!has(l, k)) { if (req) bad(`"${k}"`); return; } if (typeof l[k] !== 'number' || !isFinite(l[k]) || Math.abs(l[k]) > 1e5) bad(`"${k}"`); };
       const posn = (k) => { num(k); if (has(l, k) && !(l[k] > 0)) bad(`"${k}" > 0`); };
       const col = (c, k) => { if (!COLOUR.test(c || '')) bad(`${T('err_colour')} ${k}`); };
@@ -267,7 +292,8 @@ function checkPack(m, pictureNames) {
       }
       // Readable things under the dash's own strip.
       const box = layerBox(l);
-      if (box && l.type !== 'image' && (box.y + box.h > DP.SAFE_BOTTOM + 2 ||
+      if (tall) { if (box && l.type !== 'image' && l.type !== 'screen' && box.y < DP.TALL_TOP - 2) warn.push(`${where}: ${T('warn_top')}`); }
+      else if (box && l.type !== 'image' && (box.y + box.h > DP.SAFE_BOTTOM + 2 ||
           (box.x + box.w > DP.SAFE_RIGHT_X && box.y + box.h > DP.SAFE_RIGHT_BOTTOM + 2))) {
         warn.push(`${where}: ${T('warn_hidden')}`);
       }

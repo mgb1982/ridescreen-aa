@@ -25,11 +25,15 @@ const round = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
 
 const S = {
   meta: null, night: [], day: null,
+  tall: null,                   // the version for portrait dashes, {night, day}; null while the design has none. DP.tall: it is the one on screen
   variant: 'night', sel: -1, tab: 'layers',
   images: new Map(),            // name → {bytes: Uint8Array, bmp: ImageBitmap}
   data: { speed: 87, rpm: 6420, coolant: 88, volt: 14.3, throttle: 34, load: 52, intake: 24, baro: 101, absolute_load: 48,
     relative_throttle: 34, clock: 10 * 60 + 42, trip_km: 123.4, avg_kmh: 54, max_kmh: 131, phone_battery: 76, altitude: 640,
-    heading: 270, outside: 18, next_turn_m: 350 },
+    heading: 270, outside: 18, next_turn_m: 350,
+    tyre_front_bar: 2.1, tyre_rear_bar: 2.3, tyre_front_c: 24, tyre_rear_c: 27, odo_km: 1284, bike_trip_km: 86.4, fuel_pct: 72, range_km: 338,
+    service_km: 2716, engine_min: 48, engine_hours: 41.5, live_l100: 2.4, ride_l100: 2.6, avg_l100: 2.5, wheel_a: 87, wheel_b: 87,
+    bike_coolant_c: 88, bike_engine_c: 86, bike_module_c: 29, bike_volt: 14.3, bike_map_kpa: 62 },
   riders: 6,                    // invented riders of the group in the preview; 0 = no group
   noObd: false, safe: true, dirty: false, idAuto: true,
   savedId: null,                // id of the installed design being edited; null while it is not one yet
@@ -47,6 +51,15 @@ const BIND = {
   outside: { min: -10, max: 45, unit: '°C' }, next_turn_m: { min: 0, max: 1000, unit: 'm' },
   group_count: { min: 0, max: 40, unit: '' }, group_last_km: { min: 0, max: 10, unit: 'km', decimals: 1 },
   group_first_km: { min: 0, max: 10, unit: 'km', decimals: 1 }, group_stop_km: { min: 0, max: 100, unit: 'km', decimals: 1 },
+  tyre_front_bar: { min: 0, max: 4, unit: 'bar', decimals: 1 }, tyre_rear_bar: { min: 0, max: 4, unit: 'bar', decimals: 1 },
+  tyre_front_c: { min: -10, max: 80, unit: '°C' }, tyre_rear_c: { min: -10, max: 80, unit: '°C' },
+  odo_km: { min: 0, max: 100000, unit: 'km' }, bike_trip_km: { min: 0, max: 1000, unit: 'km', decimals: 1 },
+  fuel_pct: { min: 0, max: 100, unit: '%' }, range_km: { min: 0, max: 600, unit: 'km' }, service_km: { min: 0, max: 6000, unit: 'km' },
+  engine_min: { min: 0, max: 600, unit: 'min' }, engine_hours: { min: 0, max: 2000, unit: 'h', decimals: 1 },
+  live_l100: { min: 0, max: 12, unit: 'l/100', decimals: 1 }, ride_l100: { min: 0, max: 12, unit: 'l/100', decimals: 1 }, avg_l100: { min: 0, max: 12, unit: 'l/100', decimals: 1 },
+  wheel_a: { min: 0, max: 240, unit: 'km/h' }, wheel_b: { min: 0, max: 240, unit: 'km/h' },
+  bike_coolant_c: { min: 40, max: 130, unit: '°C' }, bike_engine_c: { min: 40, max: 130, unit: '°C' }, bike_module_c: { min: -10, max: 80, unit: '°C' },
+  bike_volt: { min: 10, max: 16, unit: 'V', decimals: 1 }, bike_map_kpa: { min: 0, max: 110, unit: 'kPa' },
 };
 /** Invented riders: who they are, how far (metres; ahead > 0, behind < 0) and their state. The first N ride. */
 const RIDERS = [['Marta', 'MA', 1240], ['Leo', 'LE', -350], ['Nina', 'NI', 420], ['Bruno', 'BR', -2100, 'stopped'], ['Alex', 'AL', -5300, 'lost'],
@@ -70,15 +83,19 @@ function applyBind(l) {
     if (b.div) l.div = b.div; else delete l.div;
   } else { l.min = b.min; l.max = b.max; }
 }
-/** Centre of the part of the screen the dash leaves visible (it covers the strip under y = 326). */
-const VIS_CY = DP.SAFE_BOTTOM / 2;
+/** Centre of the part of the screen that can be used: the dash covers the strip under y = 326; a portrait one, nothing, but the app's notices come out at the top. */
+const visCy = () => (DP.tall ? (DP.TALL_TOP + DP.H) / 2 : DP.SAFE_BOTTOM / 2);
 const undoStack = [], redoStack = [];
-const snapshot = () => JSON.stringify({ meta: S.meta, night: S.night, day: S.day });
-function restore(js) { const o = JSON.parse(js); S.meta = o.meta; S.night = o.night; S.day = o.day; }
+const snapshot = () => JSON.stringify({ meta: S.meta, night: S.night, day: S.day, tall: S.tall });
+function restore(js) { const o = JSON.parse(js); S.meta = o.meta; S.night = o.night; S.day = o.day; S.tall = o.tall || null; }
 
 /** The layers being edited; null by day when the pack has no day version yet (it shows the night one). */
-const editable = () => (S.variant === 'day' ? S.day : S.night);
-const shown = () => (S.variant === 'day' ? S.day || S.night : S.night);
+const version = () => (DP.tall ? S.tall : S);
+const of = (v) => (S.variant === 'day' ? v.day || v.night : v.night);
+const editable = () => { const v = version(); return v && (S.variant === 'day' ? v.day : v.night); };
+const shown = () => { const v = version(); return v ? of(v) : []; };
+/** The layers of every version, a list each. */
+const everyLayers = () => [S.night, S.day, S.tall && S.tall.night, S.tall && S.tall.day];
 const selected = () => { const L = editable(); return L && S.sel >= 0 ? L[S.sel] : null; };
 
 function commit(keepSel = true) {
@@ -118,7 +135,7 @@ const Draft = {
   flush() { if (!this.timer) return; this.cancel(); this.save(); },
   async save() {
     try {
-      const L = [...(S.night || []), ...(S.day || [])];
+      const L = everyLayers().flatMap((v) => v || []);
       const used = new Set(L.flatMap(layerPictures));
       const images = [...S.images].filter(([n]) => used.has(n)).map(([n, v]) => [n, v.bytes]);
       await this.tx('readwrite', (st) => st.put({ json: snapshot(), images, savedId: S.savedId, at: Date.now() }, 'current'));
@@ -130,7 +147,7 @@ const Draft = {
 async function restoreDraft(d) {
   S.images.clear();
   for (const [n, b] of d.images) await addImageBytes(n, b);
-  restore(d.json); S.savedId = d.savedId ?? null; S.idAuto = false; S.sel = -1; S.variant = 'night';
+  restore(d.json); S.savedId = d.savedId ?? null; S.idAuto = false; S.sel = -1; S.variant = 'night'; DP.tall = false;
   undoStack.length = 0; redoStack.length = 0; lastSaved = snapshot(); S.dirty = true;
   try { APP && APP.setDirty(true); } catch (e) { /* older app */ }
   refresh();
@@ -145,14 +162,22 @@ function draw() {
   drawQueued = true;
   requestAnimationFrame(() => {
     drawQueued = false;
+    if (cv.width !== DP.W * 2 || cv.height !== DP.H * 2) { cv.width = DP.W * 2; cv.height = DP.H * 2; }
     ctx.setTransform(2, 0, 0, 2, 0, 0);
     ctx.filter = 'none';
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, DP.W, DP.H);
-    PR.draw(ctx, shown(), dataNow(), (n) => S.images.get(n)?.bmp);
+    const picture = (n) => S.images.get(n)?.bmp;
+    if (version()) PR.draw(ctx, shown(), dataNow(), picture);
+    else {   // no portrait version: what the app does then, the whole design in the middle
+      const k = DP.W / DP.WIDE[0];
+      ctx.save(); ctx.translate(0, (DP.H - DP.WIDE[1] * k) / 2); ctx.scale(k, k);
+      ctx.beginPath(); ctx.rect(0, 0, ...DP.WIDE); ctx.clip();
+      PR.draw(ctx, of(S), dataNow(), picture); ctx.restore();
+    }
     if (S.safe) hiddenStrip();
     if (S.guides.length) {
       ctx.save(); ctx.strokeStyle = 'rgba(25,230,255,.9)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
-      for (const g of S.guides) { ctx.beginPath(); if (g === 'x') { ctx.moveTo(DP.W / 2, 0); ctx.lineTo(DP.W / 2, DP.H); } else { ctx.moveTo(0, VIS_CY); ctx.lineTo(DP.W, VIS_CY); } ctx.stroke(); }
+      for (const g of S.guides) { ctx.beginPath(); if (g === 'x') { ctx.moveTo(DP.W / 2, 0); ctx.lineTo(DP.W / 2, DP.H); } else { ctx.moveTo(0, visCy()); ctx.lineTo(DP.W, visCy()); } ctx.stroke(); }
       ctx.restore();
     }
     const l = selected();
@@ -161,6 +186,13 @@ function draw() {
 }
 function hiddenStrip() {
   ctx.save();
+  if (DP.tall) {
+    ctx.fillStyle = 'rgba(255,60,60,.18)'; ctx.fillRect(0, 0, DP.W, DP.TALL_TOP);
+    ctx.strokeStyle = 'rgba(255,90,90,.8)'; ctx.setLineDash([6, 5]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, DP.TALL_TOP); ctx.lineTo(DP.W, DP.TALL_TOP); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = 'rgba(255,200,200,.85)'; ctx.font = '11px archivo_extrabold';
+    ctx.fillText(T('top_zone_label'), 8, 17); ctx.restore(); return;
+  }
   ctx.fillStyle = 'rgba(255,60,60,.18)';
   ctx.fillRect(0, DP.SAFE_BOTTOM, DP.W, DP.H - DP.SAFE_BOTTOM);
   ctx.fillRect(DP.SAFE_RIGHT_X, DP.SAFE_RIGHT_BOTTOM, DP.W - DP.SAFE_RIGHT_X, DP.SAFE_BOTTOM - DP.SAFE_RIGHT_BOTTOM);
@@ -174,7 +206,7 @@ function dataNow() {
   const base = { ...S.data, ...(S.demo && S.demo.values), ...groupNow() };
   if (!S.noObd) return base;
   const d = { ...base };
-  for (const k of ['rpm', 'coolant', 'throttle', 'volt', 'load', 'intake', 'baro', 'absolute_load', 'relative_throttle']) d[k] = null;
+  for (const k of ['rpm', 'coolant', 'throttle', 'volt', 'load', 'intake', 'baro', 'absolute_load', 'relative_throttle', ...DP.BIKE_BINDS]) d[k] = null;
   return d;
 }
 function measure(l) {
@@ -220,7 +252,7 @@ function hit(p) {
   }
   return unseen;
 }
-/** The background always covers the whole screen: at least 800×416, no gap at any edge. */
+/** The background always covers the whole screen, no gap at any edge. */
 function coverClamp(l) {
   const k = Math.max(1, DP.W / l.w, DP.H / l.h);
   l.w *= k; l.h *= k;
@@ -243,6 +275,10 @@ function scaled(o, s, c, dx = 0, dy = 0) {
       mul('h', l.rows * DP.MIN_GROUP_ROW + (l.rows - 1) * (l.gap ?? DP.GROUP_GAP) + 0.1); break;
     }
     case 'arc': l.cx = px(l.cx); l.cy = py(l.cy); mul('r', 2); mul('width', 1); break;
+    case 'ticks':
+      l.cx = px(l.cx); l.cy = py(l.cy); mul('r', 2); mul('size', 4);
+      for (const m of [l.tick, l.minor]) if (m) for (const k of ['r1', 'r2', 'width']) m[k] = round(m[k] * s, 2);
+      break;
     case 'needle': l.cx = px(l.cx); l.cy = py(l.cy); mul('length', 2); mul('tail'); mul('width', 0.5); mul('w', 1); mul('h', 1); mul('pivotX'); mul('pivotY'); break;
     case 'lamps':
       l.items.forEach((it) => { const cx = it.x + it.w / 2, cy = it.y + it.h / 2, w = it.w * s, h = it.h * s; it.w = round(w, 2); it.h = round(h, 2); it.x = round(px(cx) - w / 2, 2); it.y = round(py(cy) - h / 2, 2); });
@@ -273,7 +309,7 @@ function snapped(l) {
   const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
   let dx = 0, dy = 0;
   if (Math.abs(cx - DP.W / 2) < 5) { dx = DP.W / 2 - cx; S.guides.push('x'); }
-  if (Math.abs(cy - VIS_CY) < 5) { dy = VIS_CY - cy; S.guides.push('y'); }
+  if (Math.abs(cy - visCy()) < 5) { dy = visCy() - cy; S.guides.push('y'); }
   return dx || dy ? moved(l, round(dx, 2), round(dy, 2)) : l;
 }
 function startGesture() {
@@ -494,6 +530,33 @@ const PRESETS = {
   lamps: () => ({ type: 'lamps', bind: 'rpm', min: 0, max: 14000, items: [], _gen: { count: 12, layout: 'line', x1: 220, y1: 40, x2: 580, y2: 40, cx: 400, cy: 230, r: 180, start: 200, sweep: 140, size: 9, on: '#25d366', on2: '#ff2a2a', off: '#30343a' } }),
 };
 
+/** Something new on the portrait version: no wider than it and whole inside. [mapped]: it comes placed for the other shape. */
+function placed(l, mapped = false) {
+  if (!DP.tall) return l;
+  const b = layerBox(l, measure); if (!b) return l;
+  const side = 10, top = DP.TALL_TOP + 4, s = Math.min(1, (DP.W - 2 * side) / b.w, (DP.H - top - side) / b.h);
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2, w = b.w * s / 2, h = b.h * s / 2;
+  const to = mapped ? { x: cx * DP.W / DP.WIDE[0], y: cy * DP.H / DP.WIDE[1] } : { x: cx, y: cy };
+  const x = Math.min(DP.W - side - w, Math.max(side + w, to.x)), y = Math.min(DP.H - side - h, Math.max(top + h, to.y));
+  return scaled(l, s, { x: cx, y: cy }, x - cx, y - cy);
+}
+/**
+ * The first portrait version: the same design at half its size in the middle, its background included so that what is
+ * drawn on it stays under its reading; behind, the background again, bigger and dimmed, over the whole dash.
+ */
+function tallFrom(L) {
+  const [w, h] = DP.WIDE, k = DP.TALL[0] / w, down = (DP.TALL[1] - h * k) / 2;
+  return L.filter((l) => l.type !== 'group_list').flatMap((l) => {
+    if (l.type === 'image' && l.x <= 0 && l.y <= 0 && l.x + l.w >= w && l.y + l.h >= h) {
+      const z = Math.max(DP.TALL_BLEED.w / l.w, DP.TALL_BLEED.h / l.h);   // some dashes are narrower or longer: it goes on past the edges
+      return [
+        { ...clone(l), x: round(DP.TALL[0] / 2 - l.w * z / 2, 2), y: round(DP.TALL[1] / 2 - l.h * z / 2, 2), w: round(l.w * z, 2), h: round(l.h * z, 2), alpha: round((l.alpha ?? 1) * 0.3, 2) },
+        { ...clone(l), x: round(l.x * k, 2), y: round(l.y * k + down, 2), w: round(l.w * k, 2), h: round(l.h * k, 2) },
+      ];
+    }
+    return scaled(l, k, { x: 0, y: 0 }, 0, down);
+  });
+}
 async function addLayer(kind) {
   const L = editable(); if (!L) return;
   if (kind === 'bg' || kind === 'image') {
@@ -507,7 +570,7 @@ async function addLayer(kind) {
         if (i >= 0) L[i] = layer; else L.unshift(layer);
         S.sel = -1;
       } else {
-        L.push({ type: 'image', src: name, x: round(400 - pic.w / 2), y: round(208 - pic.h / 2), w: round(pic.w), h: round(pic.h) });
+        L.push(placed({ type: 'image', src: name, x: round(DP.W / 2 - pic.w / 2), y: round(DP.H / 2 - pic.h / 2), w: round(pic.w), h: round(pic.h) }));
         S.sel = L.length - 1;
       }
       commit();
@@ -520,7 +583,8 @@ async function addLayer(kind) {
   }
   const l = PRESETS[kind]();
   if (l.type === 'lamps') { busy(true); await buildLamps(l); busy(false); }
-  L.push(l); S.sel = L.length - 1;
+  if (DP.tall && l.type === 'screen') { Object.assign(l, { x: 10, y: 160, w: 380, h: 330 }); L.push(l); }   // the width is what it lacks: all of it
+  else L.push(placed(l, true)); S.sel = L.length - 1;
   commit(); setTab('edit');
 }
 
@@ -537,7 +601,14 @@ $('#tabs').addEventListener('click', (e) => { if (e.target.dataset.tab) setTab(e
 function refresh() {
   $('#pack-name').value = S.meta.name;
   document.querySelectorAll('#variant button').forEach((b) => b.classList.toggle('on', b.dataset.v === S.variant));
-  $('#day-banner').hidden = !(S.variant === 'day' && !S.day);
+  document.querySelectorAll('#shape button').forEach((b) => b.classList.toggle('on', (b.dataset.s === 'tall') === DP.tall));
+  $('.canvas-wrap').classList.toggle('tall', DP.tall);
+  const missing = !version() ? 'tall' : S.variant === 'day' && !version().day ? 'day' : '';
+  $('#day-banner').hidden = !missing;
+  if (missing) {
+    $('#day-banner span').textContent = T(missing === 'tall' ? 'tall_uses_wide' : 'day_uses_night');
+    $('#btn-make-day').textContent = T(missing === 'tall' ? 'make_tall' : 'make_day');
+  }
   $('#btn-undo').disabled = !undoStack.length; $('#btn-redo').disabled = !redoStack.length;
   renderTab(); draw();
 }
@@ -559,6 +630,7 @@ function tabLayers(host) {
   const chips = el('div', { class: 'chips' });
   for (const [k, t] of [['bg', 'add_bg'], ['speed', 'add_speed'], ['value', 'add_value'], ['arc', 'add_arc'], ['bar', 'add_bar'],
     ['lamps', 'add_lamps'], ['ticks', 'add_ticks'], ['needle', 'add_needle'], ['screen', 'add_screen'], ['group', 'add_group'], ['label', 'add_label'], ['clock', 'add_clock'], ['image', 'add_image']]) {
+    if (k === 'group' && DP.tall) continue;   // not in the portrait version
     chips.append(el('button', { text: T(t), disabled: !L, onclick: () => addLayer(k) }));
   }
   host.append(chips, el('h3', { text: T('tab_layers') }));
@@ -682,7 +754,7 @@ const glowFields = (l, k) => () => [colour(l, k + '.color', T('f_color')), num(l
 
 function tabEdit(host) {
   const l = selected();
-  if (!l) { host.append(el('p', { class: 'hint', text: S.variant === 'day' && !S.day ? T('day_uses_night') : T('no_selection') })); return; }
+  if (!l) { host.append(el('p', { class: 'hint', text: !version() ? T('tall_uses_wide') : S.variant === 'day' && !version().day ? T('day_uses_night') : T('no_selection') })); return; }
   host.append(el('h3', { text: `${T('type_' + l.type)} · ${layerLabel(l)}` }), layerActions());
   if (!isBackdrop(l)) host.append(positionTools(l));
   const f = el('div', { class: 'form' });
@@ -778,7 +850,7 @@ function tabEdit(host) {
         colour(l, 'color', T('f_color'), { wide: true }),
         own('numColor', T('f_num_color'), number), own('aheadColor', T('f_ahead'), number), own('behindColor', T('f_behind'), number), own('dim', T('f_dim'), '#80ffffff'),
         optionalPicture(l, 'row', T('f_row_img')), optionalPicture(l, 'rowEmpty', T('f_row_empty_img')), optionalPicture(l, 'empty', T('f_empty_img')));
-      host.append(el('p', { class: 'hint', text: T('group_hint') + ' ' + T(needText(S.night, S.day)) }));
+      host.append(el('p', { class: 'hint', text: T('group_hint') + ' ' + T(needText(...everyLayers())) }));
       break;
     }
     case 'ticks': {
@@ -819,7 +891,7 @@ function positionTools(l) {
   const L = editable(), i = S.sel;
   const by = (dx, dy) => { L[i] = keepInside(moved(L[i], round(dx, 2), round(dy, 2))); commit(); };
   const box = () => layerBox(L[i], measure);
-  const centre = (h, v) => { const b = box(); by(h ? DP.W / 2 - (b.x + b.w / 2) : 0, v ? VIS_CY - (b.y + b.h / 2) : 0); };
+  const centre = (h, v) => { const b = box(); by(h ? DP.W / 2 - (b.x + b.w / 2) : 0, v ? visCy() - (b.y + b.h / 2) : 0); };
   const g = el('details', { class: 'group pos', open: S.posOpen });
   g.addEventListener('toggle', () => { S.posOpen = g.open; });
   g.append(el('summary', { text: T('position') }));
@@ -906,8 +978,9 @@ function tabTest(host) {
 }
 
 function tabPack(host) {
-  const need = needText(S.night, S.day);
+  const need = needText(...everyLayers());
   if (need) host.append(el('p', { class: 'hint', text: T(need) }));
+  if (S.tall) host.append(el('p', { class: 'hint', text: T('need_tall') }));
   const m = S.meta, f = el('div', { class: 'form' });
   const name = el('input', { value: m.name, maxlength: 40 });
   name.addEventListener('input', () => { setName(name.value); });
@@ -922,8 +995,12 @@ function tabPack(host) {
   f.append(g);
   host.append(f, el('p', { class: 'hint', text: T('pack_hint') }));
   host.append(el('h3', { text: T('day') }));
-  host.append(S.day ? el('button', { class: 'small', text: T('delete_day'), onclick: () => { S.day = null; commit(false); } })
-    : el('button', { class: 'small', text: T('make_day'), onclick: makeDay }));
+  const v = version();
+  host.append(v && v.day ? el('button', { class: 'small', text: T('delete_day'), onclick: () => { v.day = null; commit(false); } })
+    : el('button', { class: 'small', text: T('make_day'), disabled: !v, onclick: makeDay }));
+  host.append(el('h3', { text: T('shape_tall') }));
+  host.append(S.tall ? el('button', { class: 'small', text: T('delete_tall'), onclick: () => { S.tall = null; commit(false); } })
+    : el('button', { class: 'small', text: T('make_tall'), onclick: makeTall }));
   host.append(el('h3', { text: '·' }), el('div', { class: 'row-actions' },
     el('button', { text: T('new_pack'), onclick: () => confirmThen(T('confirm_new'), newPack) }),
     el('button', { text: T('open'), onclick: () => $('#file-pack').click() }),
@@ -940,8 +1017,10 @@ function setName(v) { S.meta.name = v; if (S.idAuto) S.meta.id = slug(v); $('#pa
 $('#pack-name').addEventListener('input', (e) => setName(e.target.value));
 $('#pack-name').addEventListener('change', () => commit());
 
-function makeDay() { S.day = clone(S.night); S.variant = 'day'; commit(false); }
-$('#btn-make-day').addEventListener('click', makeDay);
+function makeDay() { const v = version(); v.day = clone(v.night); S.variant = 'day'; commit(false); }
+function makeTall() { S.tall = { night: tallFrom(S.night), day: S.day ? tallFrom(S.day) : null }; DP.tall = true; commit(false); }
+$('#btn-make-day').addEventListener('click', () => (version() ? makeDay() : makeTall()));
+$('#shape').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; DP.tall = b.dataset.s === 'tall'; S.sel = -1; refresh(); });
 $('#variant').addEventListener('click', (e) => { const v = e.target.dataset.v; if (!v) return; S.variant = v; S.sel = -1; refresh(); });
 $('#safe').addEventListener('change', (e) => { S.safe = e.target.checked; draw(); });
 $('#btn-undo').addEventListener('click', () => { if (!undoStack.length) return; redoStack.push(snapshot()); restore(undoStack.pop()); lastSaved = snapshot(); S.sel = -1; setDirty(true); refresh(); });
@@ -966,13 +1045,14 @@ function confirmThen(text, fn) {
 // ── pack in / out ───────────────────────────────────────────────────────────────────────────────
 
 function manifest() {
-  const m = { format: formatFor(S.night, S.day), id: S.meta.id, name: S.meta.name.trim() };
+  const m = { format: formatFor(...everyLayers()), id: S.meta.id, name: S.meta.name.trim() };
   if (S.meta.names && Object.keys(S.meta.names).length) m.names = S.meta.names;
   if (S.meta.author) m.author = S.meta.author;
   m.version = S.meta.version || 1;
   if (S.meta.available) m.available = S.meta.available;
   m.night = { layers: S.night };
   if (S.day) m.day = { layers: S.day };
+  if (S.tall) { m.portrait = { night: { layers: S.tall.night } }; if (S.tall.day) m.portrait.day = { layers: S.tall.day }; }
   return m;
 }
 
@@ -1027,6 +1107,8 @@ async function openBytes(bytes, installed = false) {
     const m = JSON.parse(new TextDecoder().decode(files['dash.json']));
     if (m.format > DP.FORMAT_MAX) throw new Error(T('err_newer'));
     if (!(m.format >= DP.FORMAT) || !m.night || !Array.isArray(m.night.layers) || (m.day && !Array.isArray(m.day.layers))) throw new Error(T('err_not_zip'));
+    const p = m.portrait;
+    if (p != null && (!p.night || !Array.isArray(p.night.layers) || (p.day && !Array.isArray(p.day.layers)))) throw new Error(T('err_not_zip'));
     if (typeof m.id !== 'string' || !m.id || typeof m.name !== 'string') throw new Error(T('err_not_zip'));
     // Everything is read before the open design is touched: one picture that fails used to leave it without any.
     const images = new Map();
@@ -1035,6 +1117,7 @@ async function openBytes(bytes, installed = false) {
     for (const [n, v] of images) S.images.set(n, v);
     S.meta = { id: m.id, name: m.name, names: m.names, author: m.author || '', version: (m.version || 1) + 1, available: m.available };
     S.night = m.night.layers; S.day = m.day ? m.day.layers : null;
+    S.tall = p ? { night: p.night.layers, day: p.day ? p.day.layers : null } : null; DP.tall = false;
     S.savedId = installed ? m.id : null;
     S.idAuto = false; S.sel = -1; S.variant = 'night';
     undoStack.length = 0; redoStack.length = 0; lastSaved = snapshot(); setDirty(false);
@@ -1056,7 +1139,7 @@ function pickInstalled() {
 async function newPack() {
   S.images.clear();
   S.meta = { id: slug(T('untitled')), name: T('untitled'), author: '', version: 1 };
-  S.savedId = null; S.idAuto = true; S.day = null; S.variant = 'night'; S.sel = -1;
+  S.savedId = null; S.idAuto = true; S.day = null; S.tall = null; DP.tall = false; S.variant = 'night'; S.sel = -1;
   const bg = await defaultBackground();
   S.night = [{ type: 'image', src: bg, x: 0, y: 0, w: DP.W, h: DP.H }, PRESETS.arc(), PRESETS.speed(),
     { type: 'text', text: 'KM/H', x: 400, y: 236, size: 14, font: 'archivo-extrabold', align: 'center', spacing: 0.3, color: '#aebaa9' }];
@@ -1073,6 +1156,7 @@ function translate() {
   document.querySelectorAll('[data-title]').forEach((e) => (e.title = T(e.dataset.title)));
   document.querySelector('#variant [data-v=night]').textContent = T('night');
   document.querySelector('#variant [data-v=day]').textContent = T('day');
+  document.querySelectorAll('#shape button').forEach((b) => { b.title = T('shape_' + b.dataset.s); b.setAttribute('aria-label', b.title); });
   $('#btn-save').textContent = APP ? T('save_app') : T('download');
 }
 $('#btn-help').addEventListener('click', () => dialog(el('div', {}, el('h3', { text: T('help_title') }),

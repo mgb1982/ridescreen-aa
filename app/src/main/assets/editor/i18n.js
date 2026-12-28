@@ -4,6 +4,10 @@
 
 const I18N = {
   es: {
+    shape_wide: 'Horizontal', shape_tall: 'Vertical', make_tall: 'Crear versión vertical', delete_tall: 'Quitar la versión vertical', tall_uses_wide: 'En un cuadro vertical este diseño se ve entero, en el centro. Puedes crear una versión vertical a partir de él.', need_tall: 'La versión vertical se ve desde RideScreen 3.2 (Android). Las apps anteriores enseñan la horizontal.', need_bike: 'Este diseño necesita RideScreen 3.2 (Android), o posterior. Los datos de la moto llegan por un adaptador OBD, y no todas las motos los dan.', warn_top: 'una parte queda en la franja de arriba, donde salen los avisos', top_zone_label: 'Aquí salen los avisos de la app',
+    b_tyre_front_bar: 'Neumático delantero (bar)', b_tyre_rear_bar: 'Neumático trasero (bar)', b_tyre_front_c: 'Neumático delantero (°C)', b_tyre_rear_c: 'Neumático trasero (°C)', b_odo_km: 'Distancia total', b_bike_trip_km: 'Parcial', b_fuel_pct: 'Gasolina (%)',
+    b_range_km: 'Autonomía', b_service_km: 'Distancia hasta la próxima revisión', b_engine_min: 'Tiempo desde que arrancó el motor', b_engine_hours: 'Horas de motor', b_live_l100: 'Consumo ahora (estimado)', b_ride_l100: 'Consumo de esta salida (estimado)', b_avg_l100: 'Consumo medio',
+    b_wheel_a: 'Velocidad de cada rueda (A)', b_wheel_b: 'Velocidad de cada rueda (B)', b_bike_coolant_c: 'Refrigerante · Datos de la moto', b_bike_engine_c: 'Temperatura del motor', b_bike_module_c: 'Temperatura del aire', b_bike_volt: 'Voltaje · Datos de la moto', b_bike_map_kpa: 'Presión de admisión',
     add_ticks: 'Escala', type_ticks: 'Escala', scale_speed: 'Velocidad', scale_rpm: 'Revoluciones',
     f_scale: 'Seguir la escala de la moto', f_scale_hint: 'El máximo lo pone el ajuste de escala de cada moto (Ajustes ▸ Dashboard), como en los diseños de serie.',
     f_every: 'Número cada', f_tick: 'Marcas', f_minor: 'Marcas pequeñas', f_minorPer: 'Pequeñas entre cada dos', f_r1: 'Radio interior', f_r2: 'Radio exterior',
@@ -79,6 +83,10 @@ const I18N = {
     need_group: 'Este diseño necesita RideScreen 3.0 (Android) o RideScreen 1.4 (iPhone), o posterior.', need_fonts: 'Este diseño necesita RideScreen 3.1 (Android) o RideScreen 1.5 (iPhone), o posterior.',
   },
   ca: {
+    shape_wide: 'Horitzontal', shape_tall: 'Vertical', make_tall: 'Crea la versió vertical', delete_tall: 'Treu la versió vertical', tall_uses_wide: 'En un quadre vertical aquest disseny es veu sencer, al centre. Pots crear-ne una versió vertical a partir d’ell.', need_tall: 'La versió vertical es veu des de RideScreen 3.2 (Android). Les apps anteriors ensenyen l’horitzontal.', need_bike: 'Aquest disseny necessita RideScreen 3.2 (Android), o posterior. Les dades de la moto arriben per un adaptador OBD, i no totes les motos les donen.', warn_top: 'una part queda a la franja de dalt, on surten els avisos', top_zone_label: 'Aquí surten els avisos de l’app',
+    b_tyre_front_bar: 'Pneumàtic davanter (bar)', b_tyre_rear_bar: 'Pneumàtic del darrere (bar)', b_tyre_front_c: 'Pneumàtic davanter (°C)', b_tyre_rear_c: 'Pneumàtic del darrere (°C)', b_odo_km: 'Distància total', b_bike_trip_km: 'Parcial', b_fuel_pct: 'Benzina (%)',
+    b_range_km: 'Autonomia', b_service_km: 'Distància fins a la pròxima revisió', b_engine_min: 'Temps des que ha arrencat el motor', b_engine_hours: 'Hores de motor', b_live_l100: 'Consum ara (estimat)', b_ride_l100: 'Consum d’aquesta sortida (estimat)', b_avg_l100: 'Consum mitjà',
+    b_wheel_a: 'Velocitat de cada roda (A)', b_wheel_b: 'Velocitat de cada roda (B)', b_bike_coolant_c: 'Refrigerant · Dades de la moto', b_bike_engine_c: 'Temperatura del motor', b_bike_module_c: 'Temperatura de l’aire', b_bike_volt: 'Voltatge · Dades de la moto', b_bike_map_kpa: 'Pressió d’admissió',
     add_ticks: 'Escala', type_ticks: 'Escala', scale_speed: 'Velocitat', scale_rpm: 'Revolucions',
     f_scale: 'Segueix l\'escala de la moto', f_scale_hint: 'El màxim el posa l\'ajust d\'escala de cada moto (Ajustos ▸ Dashboard), com als dissenys de sèrie.',
     f_every: 'Número cada', f_tick: 'Marques', f_minor: 'Marques petites', f_minorPer: 'Petites entre cada dues', f_r1: 'Radi interior', f_r2: 'Radi exterior',
@@ -148,6 +156,10 @@ const I18N = {
     need_group: 'Aquest disseny necessita RideScreen 3.0 (Android) o RideScreen 1.4 (iPhone), o posterior.', need_fonts: 'Aquest disseny necessita RideScreen 3.1 (Android) o RideScreen 1.5 (iPhone), o posterior.',
   },
   en: {
+    shape_wide: 'Landscape', shape_tall: 'Portrait', make_tall: 'Create a portrait version', delete_tall: 'Remove the portrait version', tall_uses_wide: 'On a portrait dash this design is shown whole, in the middle. You can create a portrait version from it.', need_tall: 'The portrait version is seen from RideScreen 3.2 (Android). Older apps show the landscape one.', need_bike: 'This design needs RideScreen 3.2 (Android), or later. The bike data comes through an OBD adapter, and not every bike gives it.', warn_top: 'part of it is in the top strip, where the notices come out', top_zone_label: 'The app’s notices come out here',
+    b_tyre_front_bar: 'Front tyre (bar)', b_tyre_rear_bar: 'Rear tyre (bar)', b_tyre_front_c: 'Front tyre (°C)', b_tyre_rear_c: 'Rear tyre (°C)', b_odo_km: 'Total distance', b_bike_trip_km: 'Trip', b_fuel_pct: 'Fuel (%)',
+    b_range_km: 'Range', b_service_km: 'Distance to the next service', b_engine_min: 'Time since the engine started', b_engine_hours: 'Engine hours', b_live_l100: 'Fuel use now (estimated)', b_ride_l100: 'Fuel use, this ride (estimated)', b_avg_l100: 'Average fuel use',
+    b_wheel_a: 'Speed of each wheel (A)', b_wheel_b: 'Speed of each wheel (B)', b_bike_coolant_c: 'Coolant · Bike data', b_bike_engine_c: 'Engine temperature', b_bike_module_c: 'Air temperature', b_bike_volt: 'Voltage · Bike data', b_bike_map_kpa: 'Intake pressure',
     add_ticks: 'Scale', type_ticks: 'Scale', scale_speed: 'Speed', scale_rpm: 'RPM',
     f_scale: 'Follow the bike\'s scale', f_scale_hint: 'The top comes from each bike\'s scale setting (Settings ▸ Dashboard), like the built-in designs.',
     f_every: 'Number every', f_tick: 'Marks', f_minor: 'Small marks', f_minorPer: 'Small marks between two', f_r1: 'Inner radius', f_r2: 'Outer radius',
@@ -218,6 +230,10 @@ const I18N = {
     need_group: 'This design needs RideScreen 3.0 (Android) or RideScreen 1.4 (iPhone), or later.', need_fonts: 'This design needs RideScreen 3.1 (Android) or RideScreen 1.5 (iPhone), or later.',
   },
   it: {
+    shape_wide: 'Orizzontale', shape_tall: 'Verticale', make_tall: 'Crea versione verticale', delete_tall: 'Rimuovi la versione verticale', tall_uses_wide: 'Su un display verticale questo design si vede intero, al centro. Puoi creare una versione verticale partendo da questo.', need_tall: 'La versione verticale si vede da RideScreen 3.2 (Android). Le app precedenti mostrano quella orizzontale.', need_bike: 'Questo design richiede RideScreen 3.2 (Android), o successivi. I dati della moto arrivano da un adattatore OBD, e non tutte le moto li danno.', warn_top: 'una parte finisce nella fascia in alto, dove escono gli avvisi', top_zone_label: 'Qui escono gli avvisi dell’app',
+    b_tyre_front_bar: 'Pneumatico anteriore (bar)', b_tyre_rear_bar: 'Pneumatico posteriore (bar)', b_tyre_front_c: 'Pneumatico anteriore (°C)', b_tyre_rear_c: 'Pneumatico posteriore (°C)', b_odo_km: 'Distanza totale', b_bike_trip_km: 'Parziale', b_fuel_pct: 'Benzina (%)',
+    b_range_km: 'Autonomia', b_service_km: 'Distanza al prossimo tagliando', b_engine_min: 'Tempo dall’avvio del motore', b_engine_hours: 'Ore motore', b_live_l100: 'Consumo ora (stimato)', b_ride_l100: 'Consumo di questa uscita (stimato)', b_avg_l100: 'Consumo medio',
+    b_wheel_a: 'Velocità di ogni ruota (A)', b_wheel_b: 'Velocità di ogni ruota (B)', b_bike_coolant_c: 'Refrigerante · Dati della moto', b_bike_engine_c: 'Temperatura del motore', b_bike_module_c: 'Temperatura dell’aria', b_bike_volt: 'Tensione · Dati della moto', b_bike_map_kpa: 'Pressione di aspirazione',
     add_ticks: 'Scala', type_ticks: 'Scala', scale_speed: 'Velocità', scale_rpm: 'Giri', f_scale: 'Segui la scala della moto',
     f_scale_hint: 'Il massimo dipende dall\'impostazione di scala di ogni moto (Impostazioni ▸ Dashboard), come nei design di serie.',
     f_every: 'Numero ogni', f_tick: 'Tacche', f_minor: 'Tacche piccole', f_minorPer: 'Piccole tra due', f_r1: 'Raggio interno',
@@ -285,6 +301,10 @@ const I18N = {
     need_group: 'Questo design richiede RideScreen 3.0 (Android) o RideScreen 1.4 (iPhone), o successivi.', need_fonts: 'Questo design richiede RideScreen 3.1 (Android) o RideScreen 1.5 (iPhone), o successivi.',
   },
   el: {
+    shape_wide: 'Οριζόντια', shape_tall: 'Κατακόρυφα', make_tall: 'Δημιουργία κατακόρυφης έκδοσης', delete_tall: 'Αφαίρεση κατακόρυφης έκδοσης', tall_uses_wide: 'Σε κατακόρυφη οθόνη αυτό το σχέδιο φαίνεται ολόκληρο, στο κέντρο. Μπορείς να δημιουργήσεις κατακόρυφη έκδοση από αυτό.', need_tall: 'Η κατακόρυφη έκδοση φαίνεται από το RideScreen 3.2 (Android). Οι παλιότερες εφαρμογές δείχνουν την οριζόντια.', need_bike: 'Αυτό το σχέδιο χρειάζεται RideScreen 3.2 (Android) ή νεότερο. Τα δεδομένα της μοτοσικλέτας έρχονται από προσαρμογέα OBD και δεν τα δίνουν όλες οι μοτοσικλέτες.', warn_top: 'μέρος του βρίσκεται στην επάνω λωρίδα, όπου βγαίνουν οι ειδοποιήσεις', top_zone_label: 'Εδώ βγαίνουν οι ειδοποιήσεις',
+    b_tyre_front_bar: 'Μπροστινό ελαστικό (bar)', b_tyre_rear_bar: 'Πίσω ελαστικό (bar)', b_tyre_front_c: 'Μπροστινό ελαστικό (°C)', b_tyre_rear_c: 'Πίσω ελαστικό (°C)', b_odo_km: 'Συνολική απόσταση', b_bike_trip_km: 'Μερική απόσταση', b_fuel_pct: 'Βενζίνη (%)',
+    b_range_km: 'Αυτονομία', b_service_km: 'Απόσταση ως το επόμενο σέρβις', b_engine_min: 'Χρόνος από την εκκίνηση του κινητήρα', b_engine_hours: 'Ώρες κινητήρα', b_live_l100: 'Κατανάλωση τώρα (εκτίμηση)', b_ride_l100: 'Κατανάλωση σε αυτή τη βόλτα (εκτίμηση)', b_avg_l100: 'Μέση κατανάλωση',
+    b_wheel_a: 'Ταχύτητα κάθε τροχού (A)', b_wheel_b: 'Ταχύτητα κάθε τροχού (B)', b_bike_coolant_c: 'Ψυκτικό · Δεδομένα μοτοσικλέτας', b_bike_engine_c: 'Θερμοκρασία κινητήρα', b_bike_module_c: 'Θερμοκρασία αέρα', b_bike_volt: 'Τάση · Δεδομένα μοτοσικλέτας', b_bike_map_kpa: 'Πίεση εισαγωγής',
     add_ticks: 'Κλίμακα', type_ticks: 'Κλίμακα', scale_speed: 'Ταχύτητα', scale_rpm: 'Στροφές', f_scale: 'Ακολούθησε την κλίμακα της μοτοσικλέτας',
     f_scale_hint: 'Το μέγιστο το ορίζει η ρύθμιση κλίμακας κάθε μοτοσικλέτας (Ρυθμίσεις ▸ Dashboard), όπως στα έτοιμα dashboards.',
     f_every: 'Αριθμός κάθε', f_tick: 'Χαραγές', f_minor: 'Μικρές χαραγές', f_minorPer: 'Μικρές ανά δύο', f_r1: 'Εσωτερική ακτίνα',
@@ -354,6 +374,10 @@ const I18N = {
     need_group: 'Αυτό το σχέδιο χρειάζεται RideScreen 3.0 (Android) ή RideScreen 1.4 (iPhone), ή νεότερο.', need_fonts: 'Αυτό το σχέδιο χρειάζεται RideScreen 3.1 (Android) ή RideScreen 1.5 (iPhone), ή νεότερο.',
   },
   ru: {
+    shape_wide: 'Горизонтально', shape_tall: 'Вертикально', make_tall: 'Создать вертикальную версию', delete_tall: 'Удалить вертикальную версию', tall_uses_wide: 'На вертикальном дисплее этот дизайн виден целиком, по центру. На его основе можно создать вертикальную версию.', need_tall: 'Вертикальная версия видна начиная с RideScreen 3.2 (Android). Более старые приложения показывают горизонтальную.', need_bike: 'Для этого дизайна нужен RideScreen 3.2 (Android) или новее. Данные мотоцикла приходят через адаптер OBD, и их дают не все мотоциклы.', warn_top: 'часть попадает в верхнюю полосу, где появляются уведомления', top_zone_label: 'Здесь появляются уведомления',
+    b_tyre_front_bar: 'Переднее колесо (bar)', b_tyre_rear_bar: 'Заднее колесо (bar)', b_tyre_front_c: 'Переднее колесо (°C)', b_tyre_rear_c: 'Заднее колесо (°C)', b_odo_km: 'Общий пробег', b_bike_trip_km: 'Суточный пробег', b_fuel_pct: 'Топливо (%)',
+    b_range_km: 'Запас хода', b_service_km: 'Расстояние до следующего ТО', b_engine_min: 'Время с запуска двигателя', b_engine_hours: 'Моточасы', b_live_l100: 'Расход сейчас (оценка)', b_ride_l100: 'Расход за эту поездку (оценка)', b_avg_l100: 'Средний расход',
+    b_wheel_a: 'Скорость каждого колеса (A)', b_wheel_b: 'Скорость каждого колеса (B)', b_bike_coolant_c: 'Охлаждающая жидкость · Данные мотоцикла', b_bike_engine_c: 'Температура двигателя', b_bike_module_c: 'Температура воздуха', b_bike_volt: 'Напряжение · Данные мотоцикла', b_bike_map_kpa: 'Давление на впуске',
     add_ticks: 'Шкала', type_ticks: 'Шкала', scale_speed: 'Скорость', scale_rpm: 'Обороты', f_scale: 'Следовать шкале мотоцикла',
     f_scale_hint: 'Максимум берётся из настройки шкалы каждого мотоцикла (Настройки ▸ Dashboard), как в стандартных дашбордах.',
     f_every: 'Числа через каждые', f_tick: 'Метки', f_minor: 'Мелкие метки', f_minorPer: 'Мелких между двумя', f_r1: 'Внутренний радиус',
@@ -419,6 +443,10 @@ const I18N = {
     need_group: 'Нужен RideScreen 3.0 (Android) или RideScreen 1.4 (iPhone) либо новее.', need_fonts: 'Нужен RideScreen 3.1 (Android) или RideScreen 1.5 (iPhone) либо новее.',
   },
   de: {
+    shape_wide: 'Querformat', shape_tall: 'Hochformat', make_tall: 'Hochformat-Version erstellen', delete_tall: 'Hochformat-Version entfernen', tall_uses_wide: 'Auf einem Hochformat-Display erscheint dieses Design ganz, in der Mitte. Du kannst daraus eine Hochformat-Version erstellen.', need_tall: 'Die Hochformat-Version ist ab RideScreen 3.2 (Android) zu sehen. Ältere Apps zeigen die Querformat-Version.', need_bike: 'Dieses Design braucht RideScreen 3.2 (Android) oder neuer. Die Motorraddaten kommen über einen OBD-Adapter, und nicht jedes Motorrad liefert sie.', warn_top: 'ein Teil liegt im oberen Streifen, wo die Hinweise erscheinen', top_zone_label: 'Hier erscheinen die Hinweise der App',
+    b_tyre_front_bar: 'Vorderreifen (bar)', b_tyre_rear_bar: 'Hinterreifen (bar)', b_tyre_front_c: 'Vorderreifen (°C)', b_tyre_rear_c: 'Hinterreifen (°C)', b_odo_km: 'Gesamtstrecke', b_bike_trip_km: 'Tageskilometer', b_fuel_pct: 'Benzin (%)',
+    b_range_km: 'Reichweite', b_service_km: 'Strecke bis zur nächsten Inspektion', b_engine_min: 'Zeit seit dem Motorstart', b_engine_hours: 'Motorstunden', b_live_l100: 'Verbrauch jetzt (geschätzt)', b_ride_l100: 'Verbrauch dieser Fahrt (geschätzt)', b_avg_l100: 'Durchschnittsverbrauch',
+    b_wheel_a: 'Tempo je Rad (A)', b_wheel_b: 'Tempo je Rad (B)', b_bike_coolant_c: 'Kühlmittel · Motorraddaten', b_bike_engine_c: 'Motortemperatur', b_bike_module_c: 'Lufttemperatur', b_bike_volt: 'Spannung · Motorraddaten', b_bike_map_kpa: 'Ansaugdruck',
     add_ticks: 'Skala', type_ticks: 'Skala', scale_speed: 'Tempo', scale_rpm: 'Drehzahl', f_scale: 'Der Skala des Motorrads folgen',
     f_scale_hint: 'Das Maximum kommt aus der Skala-Einstellung jedes Motorrads (Einstellungen ▸ Dashboard), wie bei den Serien-Designs.',
     f_every: 'Zahl alle', f_tick: 'Striche', f_minor: 'Kleine Striche', f_minorPer: 'Kleine zwischen je zwei', f_r1: 'Innenradius',
@@ -487,6 +515,10 @@ const I18N = {
     need_group: 'Dieses Design braucht RideScreen 3.0 (Android) oder RideScreen 1.4 (iPhone) oder neuer.', need_fonts: 'Dieses Design braucht RideScreen 3.1 (Android) oder RideScreen 1.5 (iPhone) oder neuer.',
   },
   fr: {
+    shape_wide: 'Horizontal', shape_tall: 'Vertical', make_tall: 'Créer une version verticale', delete_tall: 'Supprimer la version verticale', tall_uses_wide: 'Sur un écran vertical, ce design s’affiche en entier, au centre. Tu peux créer une version verticale à partir de lui.', need_tall: 'La version verticale est visible à partir de RideScreen 3.2 (Android). Les apps plus anciennes montrent l’horizontale.', need_bike: 'Ce design nécessite RideScreen 3.2 (Android), ou ultérieur. Les données de la moto passent par un adaptateur OBD, et toutes les motos ne les donnent pas.', warn_top: 'une partie se trouve dans la bande du haut, où sortent les avis', top_zone_label: 'Les avis de l’app sortent ici',
+    b_tyre_front_bar: 'Pneu avant (bar)', b_tyre_rear_bar: 'Pneu arrière (bar)', b_tyre_front_c: 'Pneu avant (°C)', b_tyre_rear_c: 'Pneu arrière (°C)', b_odo_km: 'Distance totale', b_bike_trip_km: 'Partiel', b_fuel_pct: 'Essence (%)',
+    b_range_km: 'Autonomie', b_service_km: 'Distance avant le prochain entretien', b_engine_min: 'Temps depuis le démarrage du moteur', b_engine_hours: 'Heures moteur', b_live_l100: 'Conso actuelle (estimée)', b_ride_l100: 'Conso de cette sortie (estimée)', b_avg_l100: 'Conso moyenne',
+    b_wheel_a: 'Vitesse de chaque roue (A)', b_wheel_b: 'Vitesse de chaque roue (B)', b_bike_coolant_c: 'Liquide de refroidissement · Données de la moto', b_bike_engine_c: 'Température du moteur', b_bike_module_c: 'Température de l’air', b_bike_volt: 'Tension · Données de la moto', b_bike_map_kpa: 'Pression d’admission',
     add_ticks: 'Échelle', type_ticks: 'Échelle', scale_speed: 'Vitesse', scale_rpm: 'Régime', f_scale: 'Suivre l\'échelle de la moto',
     f_scale_hint: 'Le maximum vient du réglage d\'échelle de chaque moto (Réglages ▸ Dashboard), comme dans les designs de série.',
     f_every: 'Un chiffre tous les', f_tick: 'Graduations', f_minor: 'Petites graduations', f_minorPer: 'Petites entre deux', f_r1: 'Rayon intérieur',
@@ -554,6 +586,10 @@ const I18N = {
     need_group: 'Ce design nécessite RideScreen 3.0 (Android) ou RideScreen 1.4 (iPhone), ou plus récent.', need_fonts: 'Ce design nécessite RideScreen 3.1 (Android) ou RideScreen 1.5 (iPhone), ou plus récent.',
   },
   pt: {
+    shape_wide: 'Horizontal', shape_tall: 'Vertical', make_tall: 'Criar versão vertical', delete_tall: 'Remover a versão vertical', tall_uses_wide: 'Num painel vertical este design aparece inteiro, ao centro. Podes criar uma versão vertical a partir dele.', need_tall: 'A versão vertical vê-se a partir do RideScreen 3.2 (Android). As apps anteriores mostram a horizontal.', need_bike: 'Este design precisa do RideScreen 3.2 (Android), ou posterior. Os dados da mota chegam por um adaptador OBD, e nem todas as motas os dão.', warn_top: 'uma parte fica na faixa de cima, onde aparecem os avisos', top_zone_label: 'Aqui aparecem os avisos da app',
+    b_tyre_front_bar: 'Pneu dianteiro (bar)', b_tyre_rear_bar: 'Pneu traseiro (bar)', b_tyre_front_c: 'Pneu dianteiro (°C)', b_tyre_rear_c: 'Pneu traseiro (°C)', b_odo_km: 'Distância total', b_bike_trip_km: 'Parcial', b_fuel_pct: 'Gasolina (%)',
+    b_range_km: 'Autonomia', b_service_km: 'Distância até à próxima revisão', b_engine_min: 'Tempo desde o arranque do motor', b_engine_hours: 'Horas de motor', b_live_l100: 'Consumo atual (estimado)', b_ride_l100: 'Consumo nesta saída (estimado)', b_avg_l100: 'Consumo médio',
+    b_wheel_a: 'Velocidade de cada roda (A)', b_wheel_b: 'Velocidade de cada roda (B)', b_bike_coolant_c: 'Refrigerante · Dados da mota', b_bike_engine_c: 'Temperatura do motor', b_bike_module_c: 'Temperatura do ar', b_bike_volt: 'Tensão · Dados da mota', b_bike_map_kpa: 'Pressão de admissão',
     add_ticks: 'Escala', type_ticks: 'Escala', scale_speed: 'Velocidade', scale_rpm: 'Rotações', f_scale: 'Seguir a escala da mota',
     f_scale_hint: 'O máximo vem da definição de escala de cada mota (Definições ▸ Dashboard), como nos designs de série.', f_every: 'Número a cada',
     f_tick: 'Marcas', f_minor: 'Marcas pequenas', f_minorPer: 'Pequenas entre cada duas', f_r1: 'Raio interior', f_r2: 'Raio exterior',
@@ -618,6 +654,10 @@ const I18N = {
     need_group: 'Este design precisa do RideScreen 3.0 (Android) ou do RideScreen 1.4 (iPhone), ou posterior.', need_fonts: 'Este design precisa do RideScreen 3.1 (Android) ou do RideScreen 1.5 (iPhone), ou posterior.',
   },
   th: {
+    shape_wide: 'แนวนอน', shape_tall: 'แนวตั้ง', make_tall: 'สร้างเวอร์ชันแนวตั้ง', delete_tall: 'ลบเวอร์ชันแนวตั้ง', tall_uses_wide: 'บนหน้าจอแนวตั้ง ดีไซน์นี้จะแสดงทั้งภาพอยู่ตรงกลาง คุณสร้างเวอร์ชันแนวตั้งจากดีไซน์นี้ได้', need_tall: 'เวอร์ชันแนวตั้งแสดงได้ตั้งแต่ RideScreen 3.2 (Android) แอปรุ่นเก่ากว่าจะแสดงแบบแนวนอน', need_bike: 'ดีไซน์นี้ต้องใช้ RideScreen 3.2 (Android) ขึ้นไป ข้อมูลรถมาทางอะแดปเตอร์ OBD และรถบางรุ่นไม่ส่งข้อมูลนี้', warn_top: 'บางส่วนอยู่ในแถบด้านบนซึ่งเป็นที่แสดงการแจ้งเตือน', top_zone_label: 'การแจ้งเตือนของแอปแสดงที่นี่',
+    b_tyre_front_bar: 'ยางหน้า (bar)', b_tyre_rear_bar: 'ยางหลัง (bar)', b_tyre_front_c: 'ยางหน้า (°C)', b_tyre_rear_c: 'ยางหลัง (°C)', b_odo_km: 'ระยะทางรวม', b_bike_trip_km: 'ระยะทริป', b_fuel_pct: 'น้ำมัน (%)',
+    b_range_km: 'ระยะที่วิ่งได้', b_service_km: 'ระยะถึงเช็กระยะครั้งถัดไป', b_engine_min: 'เวลาตั้งแต่สตาร์ตเครื่อง', b_engine_hours: 'ชั่วโมงเครื่องยนต์', b_live_l100: 'อัตราสิ้นเปลืองตอนนี้ (ประมาณ)', b_ride_l100: 'อัตราสิ้นเปลืองทริปนี้ (ประมาณ)', b_avg_l100: 'อัตราสิ้นเปลืองเฉลี่ย',
+    b_wheel_a: 'ความเร็วแต่ละล้อ (A)', b_wheel_b: 'ความเร็วแต่ละล้อ (B)', b_bike_coolant_c: 'น้ำหล่อเย็น · ข้อมูลรถ', b_bike_engine_c: 'อุณหภูมิเครื่องยนต์', b_bike_module_c: 'อุณหภูมิอากาศ', b_bike_volt: 'แรงดันไฟ · ข้อมูลรถ', b_bike_map_kpa: 'แรงดันไอดี',
     add_ticks: 'สเกล', type_ticks: 'สเกล', scale_speed: 'ความเร็ว', scale_rpm: 'รอบเครื่อง', f_scale: 'ตามสเกลของรถ',
     f_scale_hint: 'ค่าสูงสุดมาจากการตั้งสเกลของรถแต่ละคัน (การตั้งค่า ▸ Dashboard) เหมือนแดชบอร์ดมาตรฐาน', f_every: 'ตัวเลขทุก', f_tick: 'ขีด',
     f_minor: 'ขีดเล็ก', f_minorPer: 'ขีดเล็กระหว่างขีดใหญ่', f_r1: 'รัศมีใน', f_r2: 'รัศมีนอก',
@@ -677,6 +717,10 @@ const I18N = {
     need_group: 'ดีไซน์นี้ต้องใช้ RideScreen 3.0 (Android) หรือ RideScreen 1.4 (iPhone) ขึ้นไป', need_fonts: 'ดีไซน์นี้ต้องใช้ RideScreen 3.1 (Android) หรือ RideScreen 1.5 (iPhone) ขึ้นไป',
   },
   uk: {
+    shape_wide: 'Горизонтально', shape_tall: 'Вертикально', make_tall: 'Створити вертикальну версію', delete_tall: 'Видалити вертикальну версію', tall_uses_wide: 'На вертикальному дисплеї цей дизайн видно повністю, по центру. На його основі можна створити вертикальну версію.', need_tall: 'Вертикальну версію видно починаючи з RideScreen 3.2 (Android). Старіші застосунки показують горизонтальну.', need_bike: 'Для цього дизайну потрібен RideScreen 3.2 (Android) або новіший. Дані мотоцикла надходять через адаптер OBD, і їх дають не всі мотоцикли.', warn_top: 'частина потрапляє у верхню смугу, де з’являються сповіщення', top_zone_label: 'Тут з’являються сповіщення',
+    b_tyre_front_bar: 'Переднє колесо (bar)', b_tyre_rear_bar: 'Заднє колесо (bar)', b_tyre_front_c: 'Переднє колесо (°C)', b_tyre_rear_c: 'Заднє колесо (°C)', b_odo_km: 'Загальний пробіг', b_bike_trip_km: 'Добовий пробіг', b_fuel_pct: 'Пальне (%)',
+    b_range_km: 'Запас ходу', b_service_km: 'Відстань до наступного ТО', b_engine_min: 'Час від запуску двигуна', b_engine_hours: 'Мотогодини', b_live_l100: 'Витрата зараз (оцінка)', b_ride_l100: 'Витрата за цю поїздку (оцінка)', b_avg_l100: 'Середня витрата',
+    b_wheel_a: 'Швидкість кожного колеса (A)', b_wheel_b: 'Швидкість кожного колеса (B)', b_bike_coolant_c: 'Охолоджувальна рідина · Дані мотоцикла', b_bike_engine_c: 'Температура двигуна', b_bike_module_c: 'Температура повітря', b_bike_volt: 'Напруга · Дані мотоцикла', b_bike_map_kpa: 'Тиск на впуску',
     add_ticks: 'Шкала',
     type_ticks: 'Шкала',
     scale_speed: 'Швидкість',
@@ -902,6 +946,10 @@ const I18N = {
     need_group: 'Потрібен RideScreen 3.0 (Android) або RideScreen 1.4 (iPhone) чи новіший.', need_fonts: 'Потрібен RideScreen 3.1 (Android) або RideScreen 1.5 (iPhone) чи новіший.',
   },
   ms: {
+    shape_wide: 'Melintang', shape_tall: 'Menegak', make_tall: 'Cipta versi menegak', delete_tall: 'Buang versi menegak', tall_uses_wide: 'Pada paparan menegak, reka bentuk ini dipaparkan sepenuhnya di tengah. Anda boleh mencipta versi menegak daripadanya.', need_tall: 'Versi menegak boleh dilihat mulai RideScreen 3.2 (Android). Aplikasi yang lebih lama memaparkan versi melintang.', need_bike: 'Reka bentuk ini memerlukan RideScreen 3.2 (Android) atau lebih baharu. Data motosikal datang melalui penyesuai OBD, dan bukan semua motosikal memberikannya.', warn_top: 'sebahagiannya berada di jalur atas, tempat notis muncul', top_zone_label: 'Notis aplikasi muncul di sini',
+    b_tyre_front_bar: 'Tayar depan (bar)', b_tyre_rear_bar: 'Tayar belakang (bar)', b_tyre_front_c: 'Tayar depan (°C)', b_tyre_rear_c: 'Tayar belakang (°C)', b_odo_km: 'Jumlah jarak', b_bike_trip_km: 'Trip', b_fuel_pct: 'Petrol (%)',
+    b_range_km: 'Julat', b_service_km: 'Jarak ke servis seterusnya', b_engine_min: 'Masa sejak enjin dihidupkan', b_engine_hours: 'Jam enjin', b_live_l100: 'Penggunaan kini (anggaran)', b_ride_l100: 'Penggunaan perjalanan ini (anggaran)', b_avg_l100: 'Penggunaan purata',
+    b_wheel_a: 'Kelajuan setiap roda (A)', b_wheel_b: 'Kelajuan setiap roda (B)', b_bike_coolant_c: 'Penyejuk · Data motosikal', b_bike_engine_c: 'Suhu enjin', b_bike_module_c: 'Suhu udara', b_bike_volt: 'Voltan · Data motosikal', b_bike_map_kpa: 'Tekanan masukan',
     add_ticks: 'Skala', type_ticks: 'Skala', scale_speed: 'Kelajuan', scale_rpm: 'RPM',
     f_scale: 'Ikut skala motosikal', f_scale_hint: 'Nilai tertinggi datang daripada tetapan skala setiap motosikal (Tetapan ▸ Papan pemuka), seperti reka bentuk terbina dalam.',
     f_every: 'Nombor setiap', f_tick: 'Tanda', f_minor: 'Tanda kecil', f_minorPer: 'Tanda kecil di antara dua', f_r1: 'Jejari dalam', f_r2: 'Jejari luar',
@@ -972,6 +1020,10 @@ const I18N = {
     need_group: 'Reka bentuk ini perlukan RideScreen 3.0 (Android) atau RideScreen 1.4 (iPhone), atau lebih baharu.', need_fonts: 'Reka bentuk ini perlukan RideScreen 3.1 (Android) atau RideScreen 1.5 (iPhone), atau lebih baharu.',
   },
   zh: {
+    shape_wide: '横屏', shape_tall: '竖屏', make_tall: '创建竖屏版本', delete_tall: '移除竖屏版本', tall_uses_wide: '在竖屏仪表上，此设计会完整显示在中间。你可以由它创建竖屏版本。', need_tall: '竖屏版本需 RideScreen 3.2（Android）及以上才能显示；旧版应用显示横屏版本。', need_bike: '此设计需要 RideScreen 3.2（Android）或更高版本。车辆数据通过 OBD 适配器获取，并非所有摩托车都提供。', warn_top: '有一部分位于顶部区域，应用通知会显示在那里', top_zone_label: '应用通知显示在这里',
+    b_tyre_front_bar: '前轮胎 (bar)', b_tyre_rear_bar: '后轮胎 (bar)', b_tyre_front_c: '前轮胎 (°C)', b_tyre_rear_c: '后轮胎 (°C)', b_odo_km: '总里程', b_bike_trip_km: '小计里程', b_fuel_pct: '燃油 (%)',
+    b_range_km: '续航里程', b_service_km: '距下次保养里程', b_engine_min: '发动机启动后时间', b_engine_hours: '发动机工作小时', b_live_l100: '瞬时油耗（估算）', b_ride_l100: '本次骑行油耗（估算）', b_avg_l100: '平均油耗',
+    b_wheel_a: '各车轮速度 (A)', b_wheel_b: '各车轮速度 (B)', b_bike_coolant_c: '冷却液 · 摩托车数据', b_bike_engine_c: '发动机温度', b_bike_module_c: '空气温度', b_bike_volt: '电压 · 摩托车数据', b_bike_map_kpa: '进气压力',
     add_ticks: '刻度',
     type_ticks: '刻度',
     scale_speed: '速度',

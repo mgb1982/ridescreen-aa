@@ -20,6 +20,9 @@
   <section class="stage">
     <div class="canvas-wrap"><canvas id="cv" width="1600" height="832"></canvas></div>
     <div class="stage-bar">
+      <div class="seg shape" id="shape">
+        <button data-s="wide" class="on"><i></i></button><button data-s="tall"><i></i></button>
+      </div>
       <label class="check"><input type="checkbox" id="safe" checked> <span data-t="hidden_zone"></span></label>
       <span class="spacer"></span>
       <button id="btn-help" class="icon" data-title="help_title">?</button>
@@ -27,7 +30,7 @@
       <button id="btn-redo" class="icon" data-title="redo">↷</button>
     </div>
     <div id="day-banner" class="banner" hidden>
-      <span data-t="day_uses_night"></span> <button id="btn-make-day" class="small" data-t="make_day"></button>
+      <span></span> <button id="btn-make-day" class="small"></button>
     </div>
   </section>
 
