@@ -126,8 +126,8 @@ class GroupDashTest {
             try { DashPack.parse(pack(1, bad)); assertTrue("accepted in format 1", false) }
             catch (e: DashPack.Invalid) { assertTrue(e.message!!.contains("format")) }
         }
-        try { DashPack.parse(pack(3, text)); assertTrue("format 3 accepted", false) }
-        catch (e: DashPack.Invalid) { assertTrue(e.message!!.contains("unsupported format 3")) }
+        try { DashPack.parse(pack(4, text)); assertTrue("format 4 accepted", false) }
+        catch (e: DashPack.Invalid) { assertTrue(e.message!!.contains("unsupported format 4")) }
         try { DashPack.parse(pack(2, list.replace("\"rows\":4", "\"rows\":9"))); assertTrue("9 rows accepted", false) }
         catch (e: DashPack.Invalid) { assertTrue(e.message!!.contains("rows")) }
     }

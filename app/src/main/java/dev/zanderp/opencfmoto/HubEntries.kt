@@ -10,7 +10,7 @@ enum class HubItem {
     // Trips
     TRIPS_LIST, TRIP_NOW, MAP, TRAFFIC_LIGHTS, YEAR, TROPHIES, PASSPORT, LIVE, GROUP, PASSENGER, DASHCAM, HEART_RATE, CALIBRATE_LEAN,
     // Bike
-    GARAGE, PKE_BATTERY, PKE_LOCK, OBD, OBD_THROTTLE, CHRONO, MAINTENANCE, FUEL, CRASH,
+    GARAGE, PKE_BATTERY, PKE_LOCK, OBD, BIKE_DATA, OBD_THROTTLE, CHRONO, MAINTENANCE, FUEL, CRASH,
     // Bike, "More": what used to sit on Home (3.1)
     REMOTE_PAD, HANDLEBAR, CONNECT_MODE,
     // Routes (3.1; the others it lists are shared with Trips)
@@ -43,6 +43,7 @@ object HubEntries {
         HubSlot(HubItem.PKE_BATTERY),
         HubSlot(HubItem.PKE_LOCK),
         HubSlot(HubItem.OBD),
+        HubSlot(HubItem.BIKE_DATA),
         HubSlot(HubItem.OBD_THROTTLE),
         HubSlot(HubItem.CHRONO),
         HubSlot(HubItem.MAINTENANCE),

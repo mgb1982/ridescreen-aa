@@ -48,8 +48,11 @@ object DashPack {
     )
     /** Readings of a group ride, new in format 2: missing without an active group. */
     val GROUP_BINDS = setOf("group_count", "group_last_km", "group_first_km", "group_stop_km")
-    /** The newest format this app reads. Format 2 adds [GROUP_BINDS] and the "group_list" layer. */
-    const val FORMAT_MAX = 2
+    /** What the bike's own modules say ([BikeBox]), new in format 3: missing on a bike that doesn't. A test: names not agreed yet. */
+    val BIKE_BINDS = setOf("tyre_front_bar", "tyre_rear_bar", "tyre_front_c", "tyre_rear_c", "odo_km", "bike_trip_km", "fuel_pct", "range_km",
+        "service_km", "engine_min", "engine_hours", "live_l100", "ride_l100", "avg_l100", "wheel_a", "wheel_b", "bike_coolant_c", "bike_engine_c", "bike_module_c", "bike_volt", "bike_map_kpa")
+    /** The newest format this app reads. Format 2 adds [GROUP_BINDS] and the "group_list" layer; format 3, [BIKE_BINDS]. */
+    const val FORMAT_MAX = 3
     /** Added in 3.1 (same ids as the iPhone app and the web editor); older apps answer "unknown font". Built by [DashFonts]. */
     val FONTS_V31 = listOf(
         "dseg7-classic-bold", "dseg7-classic-bold-italic", "dseg14-classic-bold", "doto-black", "vt323", "press-start-2p",
@@ -489,6 +492,7 @@ object DashPack {
 
     private fun checkBind(b: String) {
         if (b in GROUP_BINDS) { if (parsingFormat < 2) throw Invalid("bind \"$b\" needs \"format\": 2"); return }
+        if (b in BIKE_BINDS) { if (parsingFormat < 3) throw Invalid("bind \"$b\" needs \"format\": 3"); return }
         if (b !in BINDS) throw Invalid("unknown bind \"$b\"")
     }
     private fun bind(l: JSONObject): String = l.optString("bind").also { checkBind(it) }

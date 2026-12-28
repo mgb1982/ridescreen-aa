@@ -310,6 +310,9 @@
             android:name=".BikeHubActivity"
             android:exported="false" />
         <activity
+            android:name=".BikeDataActivity"
+            android:exported="false" />
+        <activity
             android:name=".RoutesHubActivity"
             android:exported="false" />
         <activity

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bike_data_title">Datos de la moto (prueba)</string>
+    <string name="bike_data_sub">Lo que dice la propia moto, por el adaptador OBD</string>
+    <string name="bike_data_front">Rueda delantera</string>
+    <string name="bike_data_rear">Rueda trasera</string>
+    <string name="bike_data_fuel">Gasolina (por confirmar)</string>
+    <string name="bike_data_range">Autonomía (por confirmar)</string>
+    <string name="bike_data_odo">Total</string>
+    <string name="bike_data_trip">Parcial</string>
+    <string name="bike_data_bar">%1$.2f bar</string>
+    <string name="bike_data_degrees">%1$d °C</string>
+    <string name="bike_data_percent">%1$d %%</string>
+    <string name="bike_data_km">%1$.0f km</string>
+    <string name="bike_data_km1">%1$.1f km</string>
+    <string name="bike_data_age">Ruedas leídas hace %1$d s.</string>
+    <string name="bike_data_no_adapter">Elige antes tu adaptador en Moto ▸ Lector OBD: haz la prueba y pulsa «Usar este adaptador al proyectar».</string>
+    <string name="bike_data_not_reading">El adaptador solo se lee mientras la app está conectada a la moto.</string>
+    <string name="bike_data_waiting">Escuchando a la moto. Los primeros valores tardan hasta un minuto.</string>
+    <string name="bike_data_note">Visto solo en una Zontes 125X. La app se limita a escuchar: no envía nada a la moto.</string>
+    <string name="bike_data_raw">Tal como llega: %1$s</string>
+    <string name="bike_data_service">Kilómetros para la revisión (casi seguro)</string>
+    <string name="bike_data_engine_min">Desde que arrancó el motor</string>
+    <string name="bike_data_engine_hours">Horas de motor (por confirmar)</string>
+    <string name="bike_data_live">Consumo ahora (calculado)</string>
+    <string name="bike_data_ride">Consumo de esta salida (calculado)</string>
+    <string name="bike_data_avg">Consumo medio (por confirmar)</string>
+    <string name="bike_data_wheels">Ruedas, número sin escala (por confirmar)</string>
+    <string name="bike_data_coolant">Refrigerante</string>
+    <string name="bike_data_engine_c">Temperatura del motor (por confirmar)</string>
+    <string name="bike_data_air">Aire (por confirmar)</string>
+    <string name="bike_data_volt">Voltaje (por confirmar)</string>
+    <string name="bike_data_map">Presión de admisión (por confirmar)</string>
+    <string name="bike_data_l100">%1$.1f l/100 km</string>
+    <string name="bike_data_min">%1$.0f min</string>
+    <string name="bike_data_hours">%1$.1f h</string>
+    <string name="bike_data_degrees1">%1$.1f °C</string>
+    <string name="bike_data_volts">%1$.1f V</string>
+    <string name="bike_data_kpa">%1$.0f kPa</string>
+</resources>

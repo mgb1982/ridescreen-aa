@@ -19,4 +19,11 @@ internal object ObdPace {
         0x04, 0x45 -> round % 3 == 0
         else -> round % 10 == 0
     }
+
+    /** The same when the revs and the speed are being heard ([BikeFast]) and there is a round every few seconds. */
+    fun shouldCheck(pid: Int, round: Int): Boolean = when (pid) {
+        0x0C, 0x0D, 0x45, 0x42 -> true
+        0x04, 0x05 -> round % 2 == 0
+        else -> round % 10 == 0
+    }
 }
