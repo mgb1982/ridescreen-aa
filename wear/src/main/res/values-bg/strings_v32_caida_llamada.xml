@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">Телефонът се обади на контакта ти. Ако няма отговор, потърси помощ.</string>
+    <string name="crash_no_call">Телефонът не можа да се обади. Потърси помощ, ако имаш нужда.</string>
+</resources>

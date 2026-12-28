@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Test SMS\'i gönder</string>
     <string name="crash_test_sms_confirm">Test olarak işaretlenmiş gerçek bir SMS şuraya gönderilecek: %1$s</string>
     <string name="crash_disclaimer">Bu sertifikalı bir güvenlik cihazı değildir: kazayı kaçırabilir veya yanlış alarm verebilir. Mesajın kişilerini korkutmaması için onlara bundan bahset. SMS ücretleri paketine göre ücretlendirilir.</string>
-    <string name="crash_disclaimer_play">Bu sürümde (Google Play) uygulama SMS gönderemez: yalnızca alarm çalar. Bu sertifikalı bir güvenlik cihazı değildir.</string>
     <string name="crash_warn_contacts">En az bir kişi ekle</string>
     <string name="crash_warn_sms">SMS iznini ver (buraya dokun)</string>
     <string name="crash_warn_notif">Bildirim iznini ver (buraya dokun)</string>

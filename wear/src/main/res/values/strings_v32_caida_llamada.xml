@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">The phone has called your contact. If there is no answer, ask for help.</string>
+    <string name="crash_no_call">The phone could not call. Ask for help if you need it.</string>
+</resources>

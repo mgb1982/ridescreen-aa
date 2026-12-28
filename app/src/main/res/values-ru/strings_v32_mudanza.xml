@@ -15,7 +15,6 @@
     <string name="move_overlay">Показ поверх других приложений</string>
     <string name="move_done_uninstall">Удали «%1$s» — версию не из Google Play: когда установлены обе, подключение к мотоциклу может не работать.</string>
     <string name="move_uninstall">Удалить другую</string>
-    <string name="move_done_sms">Внимание: в версии из Google Play при обнаружении аварии звучит сигнал тревоги, но SMS не отправляются и звонки твоим контактам не делаются. Google этого не разрешает.</string>
     <string name="move_done_rest">Если пользуешься часами, установи на них версию из Google Play. Виджеты на главный экран нужно добавить заново.</string>
     <string name="move_finish">Готово</string>
     <string name="move_out_title">Перенести всё в RideScreen из Google Play?</string>

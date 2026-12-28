@@ -73,8 +73,10 @@ class CrashAlertActivity : AppCompatActivity() {
             typeface = android.graphics.Typeface.DEFAULT_BOLD
         }
         texts.addView(count)
+        val callee = CrashDetector.callee(this)
         info = TextView(this).apply {
-            text = CrashDetector.contacts(this@CrashAlertActivity).size.let { resources.getQuantityString(R.plurals.crash_alert_info, it, it) }
+            text = if (CrashDetector.callOnly) callee?.let { getString(R.string.crash_call_info, it) } ?: getString(R.string.crash_call_none)
+                else CrashDetector.contacts(this@CrashAlertActivity).size.let { resources.getQuantityString(R.plurals.crash_alert_info, it, it) }
             textSize = 16f; setTextColor(Color.WHITE); gravity = Gravity.CENTER
             setPadding(0, 0, 0, ((if (compact) 8 else 24) * dp).toInt())
         }
@@ -93,7 +95,8 @@ class CrashAlertActivity : AppCompatActivity() {
         }
         root.addView(okBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ((if (compact) 72 else 120) * dp).toInt()))
         sendBtn = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            text = getString(R.string.crash_send_now)
+            text = getString(if (CrashDetector.callOnly) R.string.crash_call_now else R.string.crash_send_now)
+            if (CrashDetector.callOnly && callee == null) visibility = android.view.View.GONE   // nobody to call
             setTextColor(Color.WHITE)
             setOnClickListener { CrashDetector.sendNow(this@CrashAlertActivity) }
         }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Podczas jazdy telefon wykrywa mocne uderzenie, po którym motocykl i telefon pozostają nieruchome. Wtedy przez 60 s brzmi alarm w telefonie, na ekranie motocykla i na zegarku. Jeśli nikt nie dotknie „Jestem OK”, aplikacja dzwoni do pierwszego kontaktu z listy z włączonym głośnikiem. Nigdy sama nie dzwoni na numery alarmowe.</string>
+    <string name="crash_call_disclaimer">Ta wersja (Google Play) nie wysyła SMS-ów: tylko dzwoni do pierwszego kontaktu. To nie jest certyfikowane urządzenie bezpieczeństwa: może nie wykryć upadku albo zgłosić fałszywy alarm. Uprzedź swój kontakt, żeby telefon od aplikacji go nie przestraszył.</string>
+    <string name="crash_call_info">Jeśli nie odpowiesz, aplikacja zadzwoni do: %1$s z włączonym głośnikiem.</string>
+    <string name="crash_call_none">Zabrzmi tylko alarm: brakuje kontaktu lub uprawnienia do dzwonienia.</string>
+    <string name="crash_call_text">Zadzwonimy do: %1$s za %2$d s</string>
+    <string name="crash_call_dash">Wypadek? Dzwonię do kontaktu za %1$d s</string>
+    <string name="crash_call_now">Zadzwoń teraz</string>
+    <string name="crash_calling">Aplikacja zadzwoniła do: %1$s. Jeśli nikt nie odbiera, wezwij pomoc.</string>
+    <string name="crash_call_failed">Nie udało się do nikogo zadzwonić. Wezwij pomoc, jeśli jej potrzebujesz.</string>
+    <string name="crash_call_sim">Symulacja: aplikacja zadzwoniłaby do: %1$s. Do nikogo nie zadzwoniono.</string>
+    <string name="move_done_call">Uwaga: w wersji z Google Play wykrywanie upadku nie wysyła SMS-ów. Włącza alarm i dzwoni do twojego pierwszego kontaktu.</string>
+    <string name="crash_call_name">Twoje imię</string>
+    <string name="crash_sms_why_title">Uprawnienie do powiadamiania SMS-em</string>
+    <string name="crash_sms_why">Jeśli będziesz mieć upadek i nie odpowiesz, aplikacja wyśle SMS z twoją lokalizacją do kontaktów, które tu wybierzesz, a po 5 minutach kolejny. Używa tego uprawnienia tylko do tego i nie czyta twoich wiadomości.</string>
+    <string name="crash_call_simulate">Zabrzmi alarm i ruszy odliczanie, także na ekranie motocykla i na zegarku. Do nikogo nie zadzwonimy.</string>
+</resources>

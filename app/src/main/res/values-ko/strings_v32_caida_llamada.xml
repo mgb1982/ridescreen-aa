@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">주행 중 휴대폰은 강한 충격이 발생한 뒤 오토바이와 휴대폰이 멈춰 있는지 감시합니다. 그러면 휴대폰, 계기판, 워치에서 60초 동안 경보음이 울립니다. 아무도 “괜찮아요”를 누르지 않으면 앱이 목록의 첫 번째 연락처에 스피커폰을 켠 채 전화합니다. 앱이 스스로 긴급 구조에 전화하는 일은 절대 없습니다.</string>
+    <string name="crash_call_disclaimer">이 버전(Google Play)은 문자를 보내지 않으며, 첫 번째 연락처에 전화만 합니다. 공인된 안전 장치가 아니므로 사고를 놓치거나 잘못 경보를 울릴 수 있습니다. 전화에 놀라지 않도록 연락처에 미리 알려 주세요.</string>
+    <string name="crash_call_info">응답하지 않으면 앱이 스피커폰을 켠 채 %1$s님에게 전화합니다.</string>
+    <string name="crash_call_none">경보음만 울립니다: 연락처가 없거나 전화 권한이 없습니다.</string>
+    <string name="crash_call_text">%2$d초 후 %1$s님에게 전화합니다</string>
+    <string name="crash_call_dash">넘어졌나요? %1$d초 후 연락처에 전화합니다</string>
+    <string name="crash_call_now">지금 전화</string>
+    <string name="crash_calling">앱이 %1$s님에게 전화했습니다. 받지 않으면 도움을 요청하세요.</string>
+    <string name="crash_call_failed">아무에게도 전화하지 못했습니다. 필요하면 도움을 요청하세요.</string>
+    <string name="crash_call_sim">시뮬레이션: 실제라면 %1$s님에게 전화했을 것입니다. 아무에게도 전화하지 않았습니다.</string>
+    <string name="move_done_call">주의: Google Play 버전의 충돌 감지는 문자를 보내지 않습니다. 경보음을 울리고 첫 번째 연락처에 전화합니다.</string>
+    <string name="crash_call_name">이름</string>
+    <string name="crash_sms_why_title">문자로 알리기 위한 권한</string>
+    <string name="crash_sms_why">사고가 났는데 응답하지 않으면 앱이 여기에서 선택한 연락처에 현재 위치를 문자로 보내고, 5분 후 다시 보냅니다. 이 권한은 그 용도로만 사용하며, 메시지를 읽지 않습니다.</string>
+    <string name="crash_call_simulate">계기판과 워치에서도 경보음이 울리고 카운트다운이 시작됩니다. 아무에게도 전화하지 않습니다.</string>
+</resources>

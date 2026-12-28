@@ -394,7 +394,7 @@ class MainActivity : AppCompatActivity() {
                 if (c.moveToFirst() && !c.getString(1).isNullOrBlank()) {
                     onContactPicked?.invoke(ArrivalNotice.Contact(c.getString(0).orEmpty(), c.getString(1)))
                     // GitHub build: ask for SMS now so the text can go out by itself while riding.
-                    if (CrashDetector.smsSupported && !CrashDetector.canSms(this)) {
+                    if (ArrivalNotice.textsByItself && !CrashDetector.canSms(this)) {
                         try { smsPermLauncher.launch(android.Manifest.permission.SEND_SMS) } catch (_: Exception) {}
                     }
                 }

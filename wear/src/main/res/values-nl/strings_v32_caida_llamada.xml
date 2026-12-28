@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">De telefoon heeft je contactpersoon gebeld. Geen antwoord? Vraag hulp.</string>
+    <string name="crash_no_call">De telefoon kon niet bellen. Vraag hulp als je die nodig hebt.</string>
+</resources>

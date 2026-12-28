@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Sen sürerken telefon, sert bir darbe ve ardından motosiklet ile telefonun hareketsiz kalması durumunu izler. Böyle bir durumda telefonda, göstergede ve saatte 60 sn alarm çalar. Kimse “İyiyim”e dokunmazsa uygulama, listedeki ilk kişiyi hoparlör açık olarak arar. Acil servisleri kendiliğinden asla aramaz.</string>
+    <string name="crash_call_disclaimer">Bu sürüm (Google Play) SMS göndermez: yalnızca ilk kişiyi arar. Bu sertifikalı bir güvenlik cihazı değildir: kazayı kaçırabilir veya yanlış alarm verebilir. Aramanın kişini korkutmaması için ona bundan bahset.</string>
+    <string name="crash_call_info">Yanıt vermezsen uygulama %1$s adlı kişiyi hoparlör açık olarak arayacak.</string>
+    <string name="crash_call_none">Yalnızca alarm çalar: kişi yok veya arama izni yok.</string>
+    <string name="crash_call_text">%2$d sn içinde aranacak: %1$s</string>
+    <string name="crash_call_dash">Düşme mi? Kişin %1$d sn içinde aranacak</string>
+    <string name="crash_call_now">Şimdi ara</string>
+    <string name="crash_calling">Uygulama %1$s adlı kişiyi aradı. Yanıt yoksa yardım iste.</string>
+    <string name="crash_call_failed">Kimse aranamadı. İhtiyacın varsa yardım iste.</string>
+    <string name="crash_call_sim">Simülasyon: %1$s adlı kişi aranacaktı. Kimse aranmadı.</string>
+    <string name="move_done_call">Dikkat: Google Play sürümünde kaza algılama SMS göndermez. Alarmı çalar ve ilk kişini arar.</string>
+    <string name="crash_call_name">Adın</string>
+    <string name="crash_sms_why_title">SMS ile haber verme izni</string>
+    <string name="crash_sms_why">Kaza geçirir ve yanıt vermezsen uygulama, burada seçtiğin kişilere konumunu içeren bir SMS, 5 dakika sonra da bir SMS daha gönderir. Bu izni yalnızca bunun için kullanır ve mesajlarını okumaz.</string>
+    <string name="crash_call_simulate">Alarm çalacak ve geri sayım başlayacak, göstergede ve saatte de. Kimse aranmayacak.</string>
+</resources>

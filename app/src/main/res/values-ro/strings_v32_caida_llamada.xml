@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Când conduci, telefonul urmărește un impact puternic urmat de moto și telefon care rămân nemișcate. Apoi sună o alarmă de 60 s pe telefon, pe bord și pe ceas. Dacă nimeni nu atinge „SUNT OK”, aplicația sună primul contact din listă, cu difuzorul pornit. Nu sună niciodată singură la serviciile de urgență.</string>
+    <string name="crash_call_disclaimer">Această versiune (Google Play) nu trimite SMS: doar sună primul contact. Nu este un dispozitiv de siguranță certificat: poate rata un accident sau poate da o alarmă falsă. Spune-i contactului tău, ca apelul să nu-l sperie.</string>
+    <string name="crash_call_info">Dacă nu răspunzi, aplicația va suna %1$s cu difuzorul pornit.</string>
+    <string name="crash_call_none">Sună doar alarma: lipsește un contact sau permisiunea de a suna.</string>
+    <string name="crash_call_text">Sunăm %1$s în %2$d s</string>
+    <string name="crash_call_dash">Cădere? Apelăm contactul tău în %1$d s</string>
+    <string name="crash_call_now">Sună acum</string>
+    <string name="crash_calling">Aplicația a sunat %1$s. Dacă nu răspunde, cere ajutor.</string>
+    <string name="crash_call_failed">Nu s-a putut suna nimeni. Cere ajutor dacă ai nevoie.</string>
+    <string name="crash_call_sim">Simulare: ar fi fost sunat %1$s. Nu a fost sunat nimeni.</string>
+    <string name="move_done_call">Atenție: în versiunea Google Play, detectarea accidentului nu trimite SMS. Pornește alarma și sună primul tău contact.</string>
+    <string name="crash_call_name">Numele tău</string>
+    <string name="crash_sms_why_title">Permisiune pentru alertare prin SMS</string>
+    <string name="crash_sms_why">Dacă ai un accident și nu răspunzi, aplicația trimite un SMS cu locația ta contactelor pe care le alegi aici și încă unul după 5 minute. Folosește această permisiune doar pentru asta și nu îți citește mesajele.</string>
+    <string name="crash_call_simulate">Alarma va suna și numărătoarea va porni, și pe bord și pe ceas. Nu va fi sunat nimeni.</string>
+</resources>

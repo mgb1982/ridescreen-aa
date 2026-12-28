@@ -16,7 +16,6 @@
     <string name="move_overlay">Display over other apps</string>
     <string name="move_done_uninstall">Uninstall \"%1$s\", the version from outside Google Play: with both installed, connecting to the bike can fail.</string>
     <string name="move_uninstall">Uninstall the other one</string>
-    <string name="move_done_sms">Please note: in the Google Play version, crash detection sounds the alarm but does not send SMS or call your contacts. Google does not allow it.</string>
     <string name="move_done_rest">If you use the watch app, install the Google Play version on it. Home screen widgets have to be added again.</string>
     <string name="move_finish">Done</string>
     <string name="move_out_title">Move everything to the RideScreen from Google Play?</string>

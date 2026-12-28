@@ -26,6 +26,8 @@ object DashOnMap {
         fun refresh()
         /** Something happened in the group ride: say it over the map for a few seconds. Any thread. */
         fun notice(text: String)
+        /** The crash alert over everything for [ms]; null takes it off at once. Any thread. */
+        fun alert(ms: Long, build: ((Int, Int) -> Bitmap)?)
     }
 
     /** The map on the dash right now, or null when the map is not what is projected. */
@@ -197,6 +199,27 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
     }
     private val hideBanner = Runnable { banner.visibility = View.GONE }
 
+    /** The whole dash, and no touch goes through it to the map. */
+    private val alertView = android.widget.ImageView(context).apply {
+        scaleType = android.widget.ImageView.ScaleType.FIT_XY
+        isClickable = true
+        visibility = View.GONE
+    }
+    private val hideAlert = Runnable { alertView.visibility = View.GONE; alertView.setImageDrawable(null) }
+
+    override fun alert(ms: Long, build: ((Int, Int) -> Bitmap)?) {
+        post {
+            removeCallbacks(hideAlert)
+            if (build == null) { hideAlert.run(); return@post }
+            if (width <= 0 || height <= 0) return@post
+            try {
+                alertView.setImageBitmap(build(width, height))
+                alertView.visibility = View.VISIBLE
+            } catch (e: Exception) { LogBus.log("[CRASH] no alert over the map: $e") } catch (_: OutOfMemoryError) {}
+            postDelayed(hideAlert, ms)
+        }
+    }
+
     /** Low on the left two thirds: clear of the corner the dash covers and of the turn card at the top. */
     override fun notice(text: String) {
         post {
@@ -233,6 +256,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
         addView(pane, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         addView(groupLine, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         addView(banner, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        addView(alertView, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         faceView.visibility = View.GONE
     }
 
@@ -248,6 +272,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
         DashOnMap.place = null
         removeCallbacks(tick)
         removeCallbacks(hideBanner)
+        removeCallbacks(hideAlert)
         stopRendering()
         face = null
         bufs.fill(null)

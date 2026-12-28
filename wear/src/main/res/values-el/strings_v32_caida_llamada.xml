@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">Το τηλέφωνο κάλεσε την επαφή σου. Αν δεν απαντήσει, ζήτησε βοήθεια.</string>
+    <string name="crash_no_call">Το τηλέφωνο δεν μπόρεσε να καλέσει. Ζήτησε βοήθεια αν χρειάζεσαι.</string>
+</resources>

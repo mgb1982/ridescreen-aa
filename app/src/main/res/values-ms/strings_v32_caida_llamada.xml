@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Semasa anda menunggang, telefon memantau hentakan kuat diikuti motosikal dan telefon tidak bergerak. Kemudian penggera selama 60 s berbunyi pada telefon, papan pemuka dan jam. Jika tiada sesiapa mengetik “Saya OK”, apl menelefon kenalan pertama dalam senarai dengan pembesar suara dihidupkan. Ia tidak pernah menelefon perkhidmatan kecemasan dengan sendiri.</string>
+    <string name="crash_call_disclaimer">Versi ini (Google Play) tidak menghantar SMS: ia hanya menelefon kenalan pertama. Ini bukan peranti keselamatan yang diperakui: ia boleh terlepas kemalangan atau menimbulkan penggera palsu. Beritahu kenalan anda supaya panggilan itu tidak menakutkan mereka.</string>
+    <string name="crash_call_info">Jika anda tidak menjawab, apl akan menelefon %1$s dengan pembesar suara dihidupkan.</string>
+    <string name="crash_call_none">Hanya penggera berbunyi: tiada kenalan, atau tiada kebenaran untuk menelefon.</string>
+    <string name="crash_call_text">Menelefon %1$s dalam %2$d s</string>
+    <string name="crash_call_dash">Kemalangan? Menelefon kenalan dalam %1$d s</string>
+    <string name="crash_call_now">Telefon sekarang</string>
+    <string name="crash_calling">Apl telah menelefon %1$s. Jika tiada jawapan, minta bantuan.</string>
+    <string name="crash_call_failed">Tiada sesiapa dapat dihubungi. Minta bantuan jika perlu.</string>
+    <string name="crash_call_sim">Simulasi: %1$s sepatutnya ditelefon. Tiada sesiapa ditelefon.</string>
+    <string name="move_done_call">Perhatian: dalam versi Google Play, pengesanan kemalangan tidak menghantar SMS. Ia membunyikan penggera dan menelefon kenalan pertama anda.</string>
+    <string name="crash_call_name">Nama anda</string>
+    <string name="crash_sms_why_title">Kebenaran untuk memaklumkan melalui SMS</string>
+    <string name="crash_sms_why">Jika anda kemalangan dan tidak menjawab, apl menghantar SMS berisi lokasi anda kepada kenalan yang anda pilih di sini, dan sekali lagi 5 minit kemudian. Ia menggunakan kebenaran ini hanya untuk itu, dan tidak membaca mesej anda.</string>
+    <string name="crash_call_simulate">Penggera akan berbunyi dan kiraan detik akan bermula, pada papan pemuka dan jam juga. Tiada sesiapa akan ditelefon.</string>
+</resources>

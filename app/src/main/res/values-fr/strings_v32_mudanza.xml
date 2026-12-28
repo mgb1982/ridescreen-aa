@@ -15,7 +15,6 @@
     <string name="move_overlay">Afficher par-dessus les autres applis</string>
     <string name="move_done_uninstall">Désinstalle \"%1$s\", la version hors Google Play : avec les deux en même temps, la connexion à la moto peut échouer.</string>
     <string name="move_uninstall">Désinstaller l’autre</string>
-    <string name="move_done_sms">Attention : dans la version Google Play, la détection de chute fait sonner l’alarme, mais n’envoie pas de SMS et n’appelle pas tes contacts. Google ne le permet pas.</string>
     <string name="move_done_rest">Si tu utilises la montre, installes-y la version Google Play. Les widgets de l’écran d’accueil sont à remettre.</string>
     <string name="move_finish">Terminé</string>
     <string name="move_out_title">Tout transférer vers la RideScreen de Google Play ?</string>

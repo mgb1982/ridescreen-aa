@@ -15,7 +15,6 @@
     <string name="move_overlay">Afișare peste alte aplicații</string>
     <string name="move_done_uninstall">Dezinstalează „%1$s”, versiunea din afara Google Play: cu amândouă deodată, conexiunea cu motocicleta poate da greș.</string>
     <string name="move_uninstall">Dezinstalează-o</string>
-    <string name="move_done_sms">Atenție: în versiunea din Google Play, detectarea accidentului pornește alarma, dar nu trimite SMS și nu îți sună contactele. Google nu permite asta.</string>
     <string name="move_done_rest">Dacă folosești ceasul, instalează pe el versiunea din Google Play. Widgeturile de pe ecranul de start trebuie puse din nou.</string>
     <string name="move_finish">Gata</string>
     <string name="move_out_title">Muți totul în RideScreen din Google Play?</string>

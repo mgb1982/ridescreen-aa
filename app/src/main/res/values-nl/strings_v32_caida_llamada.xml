@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Tijdens het rijden let de telefoon op een harde klap, gevolgd door de motor en de telefoon die stil blijven liggen. Dan klinkt er 60 s lang een alarm op de telefoon, op het dashboard en op het horloge. Als niemand op “Ik ben OK” tikt, belt de app de eerste contactpersoon van de lijst met de luidspreker aan. De app belt nooit zelf de hulpdiensten.</string>
+    <string name="crash_call_disclaimer">Deze versie (Google Play) verstuurt geen sms: ze belt alleen de eerste contactpersoon. Dit is geen gecertificeerd veiligheidsapparaat: het kan een val missen of een vals alarm geven. Vertel het aan uw contactpersoon, zodat het telefoontje die niet laat schrikken.</string>
+    <string name="crash_call_info">Als u niet reageert, belt de app %1$s met de luidspreker aan.</string>
+    <string name="crash_call_none">Alleen het alarm klinkt: er ontbreekt een contactpersoon of de toestemming om te bellen.</string>
+    <string name="crash_call_text">We bellen %1$s over %2$d s</string>
+    <string name="crash_call_dash">Gevallen? Contactpersoon bellen over %1$d s</string>
+    <string name="crash_call_now">Nu bellen</string>
+    <string name="crash_calling">De app heeft %1$s gebeld. Komt er geen antwoord, vraag dan hulp.</string>
+    <string name="crash_call_failed">Er kon niemand worden gebeld. Vraag hulp als u die nodig hebt.</string>
+    <string name="crash_call_sim">Simulatie: %1$s zou zijn gebeld. Er is niemand gebeld.</string>
+    <string name="move_done_call">Let op: in de Google Play-versie verstuurt de botsingdetectie geen sms. Ze laat het alarm afgaan en belt uw eerste contactpersoon.</string>
+    <string name="crash_call_name">Uw naam</string>
+    <string name="crash_sms_why_title">Toestemming om per sms te waarschuwen</string>
+    <string name="crash_sms_why">Als u valt en niet reageert, stuurt de app een sms met uw locatie naar de contactpersonen die u hier kiest, en 5 minuten later nog een. De app gebruikt deze toestemming alleen daarvoor en leest uw berichten niet.</string>
+    <string name="crash_call_simulate">Het alarm gaat af en het aftellen begint, ook op het dashboard en op het horloge. Er wordt niemand gebeld.</string>
+</resources>

@@ -31,7 +31,6 @@
     <string name="crash_test_sms">ส่ง SMS ทดสอบ</string>
     <string name="crash_test_sms_confirm">จะส่ง SMS จริงที่ระบุว่าเป็นข้อความทดสอบไปยัง: %1$s</string>
     <string name="crash_disclaimer">นี่ไม่ใช่อุปกรณ์ความปลอดภัยที่ผ่านการรับรอง ระบบอาจไม่ตรวจพบอุบัติเหตุหรือแจ้งเตือนผิดพลาด แจ้งผู้ติดต่อให้ทราบล่วงหน้าเพื่อไม่ให้ข้อความทำให้ตกใจ ค่า SMS เป็นไปตามแพ็กเกจของคุณ</string>
-    <string name="crash_disclaimer_play">ในเวอร์ชันนี้ (Google Play) แอปไม่สามารถส่ง SMS ได้ มีเพียงเสียงเตือนเท่านั้น นี่ไม่ใช่อุปกรณ์ความปลอดภัยที่ผ่านการรับรอง</string>
     <string name="crash_warn_contacts">เพิ่มผู้ติดต่ออย่างน้อยหนึ่งคน</string>
     <string name="crash_warn_sms">อนุญาต SMS (แตะที่นี่)</string>
     <string name="crash_warn_notif">อนุญาตการแจ้งเตือน (แตะที่นี่)</string>

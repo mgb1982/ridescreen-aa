@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">O telemóvel ligou ao teu contacto. Se não atender, pede ajuda.</string>
+    <string name="crash_no_call">O telemóvel não conseguiu ligar. Pede ajuda se precisares.</string>
+</resources>

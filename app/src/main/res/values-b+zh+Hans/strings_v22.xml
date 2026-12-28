@@ -34,7 +34,6 @@
     <string name="crash_test_sms">发送测试短信</string>
     <string name="crash_test_sms_confirm">将向以下联系人发送一条标记为测试的真实短信：%1$s</string>
     <string name="crash_disclaimer">这不是经过认证的安全设备：它可能漏检摔车，也可能误报。请提前告诉你的联系人，以免消息吓到他们。短信费用按你的套餐计算。</string>
-    <string name="crash_disclaimer_play">此版本（Google Play）的应用无法发送短信：只会响起警报。这不是经过认证的安全设备。</string>
     <string name="crash_warn_contacts">请至少添加一位联系人</string>
     <string name="crash_warn_sms">允许发送短信（点按此处）</string>
     <string name="crash_warn_notif">允许通知（点按此处）</string>

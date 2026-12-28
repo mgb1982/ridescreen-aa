@@ -41,6 +41,12 @@ object ArrivalNotice {
     const val VIA_SMS = "sms"
     const val VIA_WHATSAPP = "wa"
 
+    /**
+     * Only the build from GitHub sends this text on its own. On Google Play the SMS permission, if granted, is for the
+     * crash alert and nothing else: using it here would break what was declared.
+     */
+    val textsByItself: Boolean get() = BuildConfig.STORE == "github"
+
     data class Contact(val name: String, val number: String, val via: String = VIA_SMS)
 
     fun whatsAppInstalled(ctx: Context) = listOf("com.whatsapp", "com.whatsapp.w4b").any {
@@ -98,7 +104,7 @@ object ArrivalNotice {
         val who = c.name.ifBlank { c.number }
         // WhatsApp only opens the chat with the text written: that is not "sent", so it is not marked.
         if (c.via == VIA_WHATSAPP && openWhatsApp(activity, c, text)) { attempts.remove(slot); return }
-        if (c.via == VIA_SMS && CrashDetector.canSms(activity)) {
+        if (c.via == VIA_SMS && textsByItself && CrashDetector.canSms(activity)) {
             if (sendSms(activity, c, text, at, slot, who)) return
         }
         // The SMS app opening is not "sent" either (the rider may not tap Send): nothing is marked.

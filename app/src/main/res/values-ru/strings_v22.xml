@@ -31,7 +31,6 @@
     <string name="crash_test_sms">Отправить тестовое SMS</string>
     <string name="crash_test_sms_confirm">Настоящее SMS с пометкой теста будет отправлено: %1$s</string>
     <string name="crash_disclaimer">Это не сертифицированное устройство безопасности: авария может быть пропущена, а тревога может быть ложной. Предупреди контакты, чтобы сообщение их не напугало. SMS оплачиваются по тарифу твоего оператора.</string>
-    <string name="crash_disclaimer_play">В этой версии (Google Play) приложение не может отправлять SMS: звучит только сигнал тревоги. Это не сертифицированное устройство безопасности.</string>
     <string name="crash_warn_contacts">Добавь хотя бы один контакт</string>
     <string name="crash_warn_sms">Разрешить SMS (нажми здесь)</string>
     <string name="crash_warn_notif">Разрешить уведомления (нажми здесь)</string>

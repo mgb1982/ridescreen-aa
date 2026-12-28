@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Pendant que tu roules, le téléphone détecte un choc violent suivi d’une immobilité de la moto et du téléphone. Une alarme de 60 s retentit alors sur le téléphone, le tableau de bord et la montre. Si personne ne touche « Je vais bien », l’application appelle le premier contact de la liste avec le haut-parleur activé. Elle n’appelle jamais les secours de sa propre initiative.</string>
+    <string name="crash_call_disclaimer">Cette version (Google Play) n’envoie pas de SMS : elle appelle seulement le premier contact. Ce n’est pas un dispositif de sécurité certifié : il peut ne pas détecter une chute ou déclencher une fausse alerte. Préviens ton contact pour que l’appel ne l’inquiète pas.</string>
+    <string name="crash_call_info">Si tu ne réponds pas, l’application appellera %1$s avec le haut-parleur activé.</string>
+    <string name="crash_call_none">Seule l’alarme sonne : il manque un contact ou l’autorisation d’appeler.</string>
+    <string name="crash_call_text">Appel à %1$s dans %2$d s</string>
+    <string name="crash_call_dash">Chute ? Appel à ton contact dans %1$d s</string>
+    <string name="crash_call_now">Appel immédiat</string>
+    <string name="crash_calling">L’application a appelé %1$s. S’il n’y a pas de réponse, demande de l’aide.</string>
+    <string name="crash_call_failed">Impossible d’appeler qui que ce soit. Demande de l’aide si besoin.</string>
+    <string name="crash_call_sim">Simulation : %1$s aurait été appelé. Personne n’a été appelé.</string>
+    <string name="move_done_call">Attention : dans la version Google Play, la détection de chute n’envoie pas de SMS. Elle déclenche l’alarme et appelle ton premier contact.</string>
+    <string name="crash_call_name">Ton nom</string>
+    <string name="crash_sms_why_title">Autorisation d’alerter par SMS</string>
+    <string name="crash_sms_why">Si tu chutes et ne réponds pas, l’application envoie un SMS avec ta position aux contacts que tu choisis ici, puis un autre 5 minutes plus tard. Elle n’utilise cette autorisation que pour cela et ne lit pas tes messages.</string>
+    <string name="crash_call_simulate">L’alarme retentira et le compte à rebours commencera, également sur le tableau de bord et la montre. Personne ne sera appelé.</string>
+</resources>

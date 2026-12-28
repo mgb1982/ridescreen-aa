@@ -171,7 +171,7 @@ object QuickDestinations {
         label()
         // After choosing the person: how to tell them (SMS on its own, or WhatsApp with the text ready).
         fun chooseVia(c: ArrivalNotice.Contact) {
-            val sms = activity.getString(if (CrashDetector.smsSupported) R.string.arrive_via_sms_auto else R.string.arrive_via_sms_ready)
+            val sms = activity.getString(if (ArrivalNotice.textsByItself) R.string.arrive_via_sms_auto else R.string.arrive_via_sms_ready)
             if (!ArrivalNotice.whatsAppInstalled(activity)) { contact = c; label(); return }
             MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.arrive_via_title)

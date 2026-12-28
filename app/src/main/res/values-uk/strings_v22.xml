@@ -34,7 +34,6 @@
     <string name="crash_test_sms">Надіслати тестове SMS</string>
     <string name="crash_test_sms_confirm">Справжнє SMS із позначкою тесту буде надіслано: %1$s</string>
     <string name="crash_disclaimer">Це не сертифікований пристрій безпеки: він може не виявити падіння або подати хибну тривогу. Повідомте про нього контакти, щоб повідомлення їх не налякало. SMS оплачуються за тарифом вашого оператора.</string>
-    <string name="crash_disclaimer_play">У цій версії (Google Play) застосунок не може надсилати SMS: лише вмикає сигнал тривоги. Це не сертифікований пристрій безпеки.</string>
     <string name="crash_warn_contacts">Додайте принаймні один контакт</string>
     <string name="crash_warn_sms">Дозвольте SMS (торкніться тут)</string>
     <string name="crash_warn_notif">Дозвольте сповіщення (торкніться тут)</string>

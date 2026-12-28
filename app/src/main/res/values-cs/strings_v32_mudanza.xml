@@ -15,7 +15,6 @@
     <string name="move_overlay">Zobrazení přes ostatní aplikace</string>
     <string name="move_done_uninstall">Odinstaluj \"%1$s\", verzi mimo Google Play: když jsou obě najednou, připojení k motorce může selhat.</string>
     <string name="move_uninstall">Odinstalovat druhou</string>
-    <string name="move_done_sms">Pozor: ve verzi z Google Play spustí detekce nehody poplach, ale neposílá SMS ani nevolá tvým kontaktům. Google to nedovoluje.</string>
     <string name="move_done_rest">Pokud používáš hodinky, nainstaluj do nich verzi z Google Play. Widgety na ploše je potřeba přidat znovu.</string>
     <string name="move_finish">Hotovo</string>
     <string name="move_out_title">Přesunout vše do RideScreen z Google Play?</string>

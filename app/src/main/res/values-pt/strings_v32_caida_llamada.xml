@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Durante a condução, o telemóvel deteta um impacto forte seguido da imobilidade da mota e do telemóvel. Depois toca um alarme durante 60 s no telemóvel, no painel e no relógio. Se ninguém tocar em «Estou bem», a app liga ao primeiro contacto da lista com o altifalante ligado. Nunca liga por sua própria iniciativa para os serviços de emergência.</string>
+    <string name="crash_call_disclaimer">Esta versão (Google Play) não envia SMS: apenas liga ao primeiro contacto. Não é um dispositivo de segurança certificado: pode não detetar um acidente ou gerar um falso alarme. Avisa o teu contacto, para que a chamada não o assuste.</string>
+    <string name="crash_call_info">Se não responderes, a app vai ligar a %1$s com o altifalante ligado.</string>
+    <string name="crash_call_none">Só toca o alarme: falta um contacto ou a permissão para ligar.</string>
+    <string name="crash_call_text">Vamos ligar a %1$s dentro de %2$d s</string>
+    <string name="crash_call_dash">Queda? Chamada ao teu contacto em %1$d s</string>
+    <string name="crash_call_now">Ligar agora</string>
+    <string name="crash_calling">A app ligou a %1$s. Se não atender, pede ajuda.</string>
+    <string name="crash_call_failed">Não foi possível ligar a ninguém. Pede ajuda se precisares.</string>
+    <string name="crash_call_sim">Simulação: teria sido feita uma chamada para %1$s. Não se ligou a ninguém.</string>
+    <string name="move_done_call">Atenção: na versão da Google Play, a deteção de acidente não envia SMS. Faz tocar o alarme e liga ao teu primeiro contacto.</string>
+    <string name="crash_call_name">O teu nome</string>
+    <string name="crash_sms_why_title">Permissão para avisar por SMS</string>
+    <string name="crash_sms_why">Se tiveres um acidente e não responderes, a app envia um SMS com a tua localização aos contactos que escolheres aqui, e outro passados 5 minutos. Só usa esta permissão para isso e não lê as tuas mensagens.</string>
+    <string name="crash_call_simulate">O alarme vai tocar e a contagem decrescente começa, também no painel e no relógio. Não se vai ligar a ninguém.</string>
+</resources>

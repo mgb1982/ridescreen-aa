@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Während der Fahrt überwacht das Telefon, ob es einen heftigen Aufprall gibt und danach Motorrad und Telefon stillstehen. Dann ertönt 60 s lang ein Alarm auf dem Telefon, auf dem Display und auf der Uhr. Wenn niemand auf „Mir geht es gut“ tippt, ruft die App den ersten Kontakt der Liste mit eingeschaltetem Lautsprecher an. Sie ruft niemals von sich aus den Notdienst an.</string>
+    <string name="crash_call_disclaimer">Diese Version (Google Play) sendet keine SMS: Sie ruft nur den ersten Kontakt an. Dies ist kein zertifiziertes Sicherheitsgerät: Es kann einen Unfall übersehen oder einen Fehlalarm auslösen. Informiere deinen Kontakt, damit der Anruf ihn nicht erschreckt.</string>
+    <string name="crash_call_info">Wenn du nicht reagierst, ruft die App %1$s mit eingeschaltetem Lautsprecher an.</string>
+    <string name="crash_call_none">Es ertönt nur der Alarm: Es fehlt ein Kontakt oder die Berechtigung zum Anrufen.</string>
+    <string name="crash_call_text">Wir rufen %1$s in %2$d s an</string>
+    <string name="crash_call_dash">Sturz? Anruf bei deinem Kontakt in %1$d s</string>
+    <string name="crash_call_now">Jetzt anrufen</string>
+    <string name="crash_calling">Die App hat %1$s angerufen. Wenn sich niemand meldet, hol Hilfe.</string>
+    <string name="crash_call_failed">Es konnte niemand angerufen werden. Hol Hilfe, wenn du sie brauchst.</string>
+    <string name="crash_call_sim">Simulation: %1$s wäre angerufen worden. Es wurde niemand angerufen.</string>
+    <string name="move_done_call">Achtung: In der Google-Play-Version sendet die Unfallerkennung keine SMS. Sie löst den Alarm aus und ruft deinen ersten Kontakt an.</string>
+    <string name="crash_call_name">Dein Name</string>
+    <string name="crash_sms_why_title">Berechtigung zur Benachrichtigung per SMS</string>
+    <string name="crash_sms_why">Wenn du stürzt und nicht reagierst, sendet die App eine SMS mit deinem Standort an die Kontakte, die du hier auswählst, und 5 Minuten später eine weitere. Sie nutzt diese Berechtigung nur dafür und liest deine Nachrichten nicht.</string>
+    <string name="crash_call_simulate">Der Alarm ertönt und der Countdown startet, auch auf dem Display und auf der Uhr. Es wird niemand angerufen.</string>
+</resources>

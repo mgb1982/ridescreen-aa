@@ -15,7 +15,6 @@
     <string name="move_overlay">Paparkan di atas apl lain</string>
     <string name="move_done_uninstall">Nyahpasang “%1$s”, versi dari luar Google Play: jika kedua-duanya dipasang, sambungan ke motosikal mungkin gagal.</string>
     <string name="move_uninstall">Nyahpasang yang lain</string>
-    <string name="move_done_sms">Perhatian: dalam versi Google Play, pengesanan kemalangan membunyikan penggera, tetapi tidak menghantar SMS atau menelefon kenalan anda. Google tidak membenarkannya.</string>
     <string name="move_done_rest">Jika anda menggunakan jam tangan, pasang versi Google Play padanya. Widget skrin utama perlu ditambah semula.</string>
     <string name="move_finish">Selesai</string>
     <string name="move_out_title">Pindahkan semuanya ke RideScreen daripada Google Play?</string>

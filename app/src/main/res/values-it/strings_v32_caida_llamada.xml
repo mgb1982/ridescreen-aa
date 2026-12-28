@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_call_how">Mentre guidi, il telefono controlla se c’è un urto forte seguito dalla moto e dal telefono fermi. In quel caso suona un allarme di 60 s sul telefono, sul cruscotto e sull’orologio. Se nessuno tocca “Sto bene”, l’app chiama il primo contatto della lista in vivavoce. Non chiama mai da sola i servizi di emergenza.</string>
+    <string name="crash_call_disclaimer">Questa versione (Google Play) non invia SMS: chiama soltanto il primo contatto. Non è un dispositivo di sicurezza certificato: può non rilevare una caduta o dare un falso allarme. Avvisa il tuo contatto, così la chiamata non lo spaventa.</string>
+    <string name="crash_call_info">Se non rispondi, l’app chiamerà %1$s in vivavoce.</string>
+    <string name="crash_call_none">Suona solo l’allarme: manca un contatto o il permesso di chiamare.</string>
+    <string name="crash_call_text">Chiameremo %1$s tra %2$d s</string>
+    <string name="crash_call_dash">Caduta? Chiamata al tuo contatto tra %1$d s</string>
+    <string name="crash_call_now">Chiama ora</string>
+    <string name="crash_calling">L’app ha chiamato %1$s. Se non risponde, chiedi aiuto.</string>
+    <string name="crash_call_failed">Non è stato possibile chiamare nessuno. Chiedi aiuto se ne hai bisogno.</string>
+    <string name="crash_call_sim">Simulazione: sarebbe stato chiamato %1$s. Non è stato chiamato nessuno.</string>
+    <string name="move_done_call">Attenzione: nella versione di Google Play, il rilevamento cadute non invia SMS. Fa suonare l’allarme e chiama il tuo primo contatto.</string>
+    <string name="crash_call_name">Il tuo nome</string>
+    <string name="crash_sms_why_title">Permesso per avvisare via SMS</string>
+    <string name="crash_sms_why">Se cadi e non rispondi, l’app invia un SMS con la tua posizione ai contatti che scegli qui, e un altro dopo 5 minuti. Usa questo permesso solo per questo, e non legge i tuoi messaggi.</string>
+    <string name="crash_call_simulate">L’allarme suonerà e partirà il conto alla rovescia, anche sul cruscotto e sull’orologio. Non verrà chiamato nessuno.</string>
+</resources>

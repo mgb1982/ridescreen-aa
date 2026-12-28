@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_calling">Telefonul a sunat contactul tău. Dacă nu răspunde, cere ajutor.</string>
+    <string name="crash_no_call">Telefonul nu a putut suna. Cere ajutor dacă ai nevoie.</string>
+</resources>

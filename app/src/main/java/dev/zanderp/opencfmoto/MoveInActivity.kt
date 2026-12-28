@@ -176,7 +176,7 @@ class MoveInActivity : AppCompatActivity() {
                 open(Intent(Intent.ACTION_DELETE, Uri.fromParts("package", MoveRules.OUTSIDE, null)))
             }
         }
-        if (note.sms && !CrashDetector.smsSupported) text(getString(R.string.move_done_sms), R.color.status_busy)
+        if (note.sms && !CrashDetector.smsSupported) text(getString(R.string.move_done_call), R.color.status_busy)
         text(getString(R.string.move_done_rest))
         button(getString(R.string.move_finish), filled = missing.isEmpty() && other == null) {
             OtherCopy.moved(this)
