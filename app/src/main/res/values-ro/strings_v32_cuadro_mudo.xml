@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_silent_title">Bordul nu răspunde</string>
+    <string name="dash_silent_text">Așteaptă câteva secunde. Dacă nu își revine, oprește motocicleta, apoi oprește și pornește contactul.</string>
+</resources>

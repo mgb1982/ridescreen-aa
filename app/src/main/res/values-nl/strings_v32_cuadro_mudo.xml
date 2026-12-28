@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_silent_title">Het dashboard reageert niet</string>
+    <string name="dash_silent_text">Wacht een paar seconden. Komt het niet terug, zet de motor dan stil en zet het contact uit en weer aan.</string>
+</resources>

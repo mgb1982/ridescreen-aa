@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_silent_title">仪表没有响应</string>
+    <string name="dash_silent_text">请等几秒。如果没有恢复，请停车，关闭点火开关后再重新打开。</string>
+</resources>

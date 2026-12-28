@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dash_silent_title">Панель не відповідає</string>
+    <string name="dash_silent_text">Зачекайте кілька секунд. Якщо вона не відновиться, зупиніть мотоцикл, вимкніть запалювання й увімкніть його знову.</string>
+</resources>
