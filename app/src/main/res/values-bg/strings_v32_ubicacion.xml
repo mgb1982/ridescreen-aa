@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">За какво се използва местоположението ти</string>
+    <string name="location_why_store">Google ще ти каже, че приложението може да споделя местоположението ти.</string>
+    <string name="location_why_body">За да изчислява маршрути, да търси места, да дава имена на пътуванията ти, да показва дъжда или камерите за скорост, RideScreen прави заявки към услуги за карти и за времето. Изпраща им позицията или района, който им е необходим, и това, което търсиш, без името ти и без твой идентификатор. Като всеки уебсайт, те виждат твоя IP адрес.\n\nДругите хора виждат къде си само ако споделиш пътуването си на живо или се присъединиш към група.\n\nПриложението няма реклами и не продаваме данните ти.</string>
+</resources>

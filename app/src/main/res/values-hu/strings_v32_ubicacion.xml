@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">Mire használjuk a helyadataidat</string>
+    <string name="location_why_store">A Google közölni fogja veled, hogy az alkalmazás megoszthatja a tartózkodási helyedet.</string>
+    <string name="location_why_body">Az útvonalak kiszámításához, helyek kereséséhez, a túráid elnevezéséhez, az eső megjelenítéséhez és a traffipaxok mutatásához a RideScreen térkép- és időjárás-szolgáltatásokat kérdez le. Elküldi nekik a számukra szükséges pozíciót vagy területet és azt, amit keresel, a neved és a saját azonosítód nélkül. Mint bármelyik weboldal, látják az IP-címedet.\n\nMások csak akkor látják, hol vagy, ha élőben megosztod az utadat, vagy csatlakozol egy csoporthoz.\n\nAz alkalmazásban nincsenek hirdetések, és nem adjuk el az adataidat.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">Waarvoor je locatie wordt gebruikt</string>
+    <string name="location_why_store">Google zal je melden dat de app je locatie kan delen.</string>
+    <string name="location_why_body">Om routes te berekenen, plaatsen te zoeken, je ritten een naam te geven, regen te tonen of flitsers weer te geven, raadpleegt RideScreen kaart- en weerdiensten. De app stuurt ze de positie of het gebied dat ze nodig hebben en wat je zoekt, zonder je naam of een identificatiecode van jou. Zoals elke website zien ze je IP-adres.\n\nAndere mensen zien alleen waar je bent als je je rit live deelt of je bij een groep aansluit.\n\nDe app bevat geen reclame en we verkopen je gegevens niet.</string>
+</resources>

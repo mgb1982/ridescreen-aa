@@ -3,5 +3,5 @@
     <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
     <string name="location_why_title">What your location is used for</string>
     <string name="location_why_store">Google will tell you that the app may share your location.</string>
-    <string name="location_why_body">To work out routes, search for places, name your trips, show rain or show speed cameras, RideScreen asks map and weather services. It sends them the position or area they need and what you search for, without your name or anything that identifies you. Like any website, they see your IP address.\n\nOther people only see where you are if you share your live ride or join a group.\n\nThe app has no ads and we don\'t sell your data.</string>
+    <string name="location_why_body">To work out routes, search for places, name your trips, show rain or show speed cameras, RideScreen asks map and weather services. It sends them the position or area they need and what you search for, without your name or any identifier of yours. Like any website, they see your IP address.\n\nOther people only see where you are if you share your live ride or join a group.\n\nThe app has no ads and we don\'t sell your data.</string>
 </resources>

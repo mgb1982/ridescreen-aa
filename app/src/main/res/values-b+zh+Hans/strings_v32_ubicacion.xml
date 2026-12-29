@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">你的位置信息用来做什么</string>
+    <string name="location_why_store">Google 会提示你，此应用可能会分享你的位置信息。</string>
+    <string name="location_why_body">为了计算路线、搜索地点、给行程命名、查看降雨或显示测速摄像头，RideScreen 会向地图和天气服务发起查询。它只向这些服务发送它们所需的位置或区域以及你搜索的内容，不附带你的姓名或你的任何用户标识符。和任何网站一样，这些服务能看到你的 IP 地址。\n\n只有当你实时分享路线或加入车队时，其他人才能看到你在哪里。\n\n本应用没有广告，我们也不出售你的数据。</string>
+</resources>

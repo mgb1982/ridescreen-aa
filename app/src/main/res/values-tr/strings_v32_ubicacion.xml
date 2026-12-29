@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">Konumun ne için kullanılıyor</string>
+    <string name="location_why_store">Google sana uygulamanın konumunu paylaşabileceğini söyleyecek.</string>
+    <string name="location_why_body">RideScreen; rota hesaplamak, yer aramak, sürüşlerine ad vermek, yağmuru görmek veya radarları göstermek için harita ve hava durumu hizmetlerine başvurur. Onlara ihtiyaç duydukları konumu veya bölgeyi ve aradığın şeyi, adın ya da sana ait bir tanımlayıcı olmadan gönderir. Her web sitesi gibi onlar da IP adresini görür.\n\nDiğer kişiler nerede olduğunu yalnızca sürüşünü canlı paylaşırsan veya bir gruba katılırsan görür.\n\nUygulamada reklam yok ve verilerini satmıyoruz.</string>
+</resources>

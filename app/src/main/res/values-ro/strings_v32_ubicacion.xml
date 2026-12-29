@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">La ce este folosită locația ta</string>
+    <string name="location_why_store">Google îți va spune că aplicația poate partaja locația ta.</string>
+    <string name="location_why_body">Pentru a calcula trasee, a căuta locuri, a da nume curselor tale, a vedea ploaia sau a afișa radarele, RideScreen interoghează servicii de hărți și meteo. Le trimite poziția sau zona de care au nevoie și ceea ce cauți, fără numele tău sau vreun identificator al tău. Ca orice site web, ele văd adresa ta IP.\n\nAlte persoane văd unde ești numai dacă îți partajezi traseul în direct sau intri într-un grup.\n\nAplicația nu conține reclame și nu vindem datele tale.</string>
+</resources>

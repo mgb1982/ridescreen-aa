@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">K čemu se používá tvoje poloha</string>
+    <string name="location_why_store">Google ti sdělí, že aplikace může sdílet tvoji polohu.</string>
+    <string name="location_why_body">Aby mohla počítat trasy, vyhledávat místa, pojmenovávat tvé jízdy, ukazovat déšť nebo zobrazovat radary, se RideScreen dotazuje mapových služeb a služeb počasí. Posílá jim polohu nebo oblast, kterou potřebují, a to, co hledáš, bez tvého jména a bez tvého identifikátoru. Jako každý web vidí tvou IP adresu.\n\nOstatní lidé vidí, kde jsi, jen pokud sdílíš svou jízdu živě nebo se připojíš ke skupině.\n\nAplikace neobsahuje reklamy a tvoje údaje neprodáváme.</string>
+</resources>

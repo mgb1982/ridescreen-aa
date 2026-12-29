@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">Wofür dein Standort verwendet wird</string>
+    <string name="location_why_store">Google wird dir mitteilen, dass die App deinen Standort weitergeben kann.</string>
+    <string name="location_why_body">Um Routen zu berechnen, Orte zu suchen, deine Fahrten zu benennen, Regen anzuzeigen oder Blitzer einzublenden, fragt RideScreen Karten- und Wetterdienste ab. Die App sendet ihnen die Position oder das Gebiet, das sie benötigen, und das, wonach du suchst, ohne deinen Namen und ohne eine Kennung von dir. Wie jede Website sehen sie deine IP-Adresse.\n\nAndere Personen sehen nur dann, wo du bist, wenn du deine Fahrt live teilst oder einer Gruppe beitrittst.\n\nDie App enthält keine Werbung und wir verkaufen deine Daten nicht.</string>
+</resources>

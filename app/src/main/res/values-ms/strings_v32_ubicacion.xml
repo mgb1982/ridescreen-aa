@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">Kegunaan lokasi anda</string>
+    <string name="location_why_store">Google akan memberitahu anda bahawa aplikasi ini mungkin berkongsi lokasi anda.</string>
+    <string name="location_why_body">Untuk mengira laluan, mencari tempat, menamakan perjalanan anda, melihat hujan atau memaparkan kamera had laju, RideScreen membuat pertanyaan kepada perkhidmatan peta dan cuaca. Ia menghantar kepada mereka kedudukan atau kawasan yang mereka perlukan serta apa yang anda cari, tanpa nama anda atau pengecam anda. Seperti mana-mana laman web, mereka dapat melihat alamat IP anda.\n\nOrang lain hanya melihat di mana anda berada jika anda berkongsi perjalanan anda secara langsung atau menyertai kumpulan.\n\nAplikasi ini tiada iklan dan kami tidak menjual data anda.</string>
+</resources>

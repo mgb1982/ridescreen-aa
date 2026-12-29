@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">ตำแหน่งของคุณใช้ทำอะไร</string>
+    <string name="location_why_store">Google จะแจ้งคุณว่าแอปอาจแชร์ตำแหน่งของคุณ</string>
+    <string name="location_why_body">เพื่อคำนวณเส้นทาง ค้นหาสถานที่ ตั้งชื่อทริปของคุณ ดูฝน หรือแสดงกล้องจับความเร็ว RideScreen จะสอบถามข้อมูลจากบริการแผนที่และสภาพอากาศ โดยส่งตำแหน่งหรือพื้นที่ที่บริการเหล่านั้นจำเป็นต้องใช้ และสิ่งที่คุณค้นหาไปให้ โดยไม่มีชื่อของคุณหรือรหัสระบุตัวของคุณ บริการเหล่านั้นจะเห็นที่อยู่ IP ของคุณ เช่นเดียวกับเว็บไซต์ทั่วไป\n\nคนอื่นจะเห็นว่าคุณอยู่ที่ไหนก็ต่อเมื่อคุณแชร์การขับขี่แบบสดหรือเข้าร่วมกลุ่มเท่านั้น\n\nแอปนี้ไม่มีโฆษณา และเราไม่ขายข้อมูลของคุณ</string>
+</resources>

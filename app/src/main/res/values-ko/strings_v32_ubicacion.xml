@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">위치 정보를 사용하는 용도</string>
+    <string name="location_why_store">Google에서 이 앱이 사용자의 위치를 공유할 수 있다고 안내합니다.</string>
+    <string name="location_why_body">경로 계산, 장소 검색, 주행 기록 이름 지정, 비 확인, 단속 카메라 표시를 위해 RideScreen은 지도 및 날씨 서비스에 조회합니다. 이때 해당 서비스에 필요한 위치나 지역, 그리고 검색하는 내용을 보내며, 이름이나 사용자 식별자는 보내지 않습니다. 모든 웹사이트와 마찬가지로 해당 서비스는 IP 주소를 볼 수 있습니다.\n\n주행을 실시간으로 공유하거나 그룹에 참여하는 경우에만 다른 사람이 내 위치를 볼 수 있습니다.\n\n이 앱에는 광고가 없으며 사용자의 데이터를 판매하지 않습니다.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android asks for the location. location_why_store: only when installed from Google Play, on Android 14 or later. -->
+    <string name="location_why_title">Per a què s’utilitza la teva ubicació</string>
+    <string name="location_why_store">Google t’avisarà que l’app pot compartir la teva ubicació.</string>
+    <string name="location_why_body">Per calcular rutes, buscar llocs, posar nom als teus viatges, veure la pluja o mostrar radars, RideScreen consulta serveis de mapes i del temps. Els envia la posició o la zona que cal i el que busquis, sense el teu nom ni cap identificador teu. Com qualsevol web, veuen la teva adreça IP.\n\nLes altres persones només veuen on ets si comparteixes la teva ruta en directe o entres en un grup.\n\nL’app no porta publicitat i no venem les teves dades.</string>
+</resources>
