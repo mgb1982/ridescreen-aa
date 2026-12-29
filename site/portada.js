@@ -111,8 +111,8 @@ $("#muro").innerHTML=Object.keys(M).map(function(k){
 var B=[
  ["Zontes 125X",TXT.bike_125x],["Zontes 125M"],["Zontes 125V"],["Zontes 125D"],["Zontes 125E",TXT.bike_900],["Zontes 150X"],["Zontes 150V"],
  ["Zontes 350D",TXT.bike_350],["Zontes 350E",TXT.bike_350],["Zontes 350M",TXT.bike_both],["Zontes T350X",TXT.bike_t350x],
- ["Zontes 368G",TXT.bike_368g],["Zontes 368K"],["Zontes 368E"],["Zontes 368M",TXT.bike_368m],["Zontes 703F"],["Zontes 703T"],["Zontes 703RR"],
- ["Voge 800"],["Voge 900 DSX",TXT.bike_900],["Voge SR450X",TXT.bike_both],["Voge"],["CFMoto"],["Moto Morini"],["QJ Motor",TXT.bike_qj],["QJ Motor ATR 125",TXT.bike_900],["QJ Motor SRK 800 RR",TXT.bike_qj1],["QJ Motor MTX 125",TXT.bike_qj1],["QJ Motor Fort 4.2",TXT.bike_qj1],["QJ Motor SRT 300 DX",TXT.bike_ios1],["Benelli TRK 702",TXT.bike_trk702],["Benelli"],["Morbidelli"],["Rieju"],["GPX DZ2",TXT.bike_gpx],["GPX DZ3 Plus",TXT.bike_dz3],["RKS RZ 250 S",TXT.bike_ios1]
+ ["Zontes 368G",TXT.bike_368g],["Zontes 368K"],["Zontes 368E"],["Zontes 368M",TXT.bike_368m],["Zontes 703F",TXT.bike_900],["Zontes 703R",TXT.bike_ios1],["Zontes 703T"],["Zontes 703RR"],
+ ["Voge 800"],["Voge 900 DSX",TXT.bike_900],["Voge SR450X",TXT.bike_both],["Voge"],["CFMoto"],["CFMOTO 675SR-R",TXT.bike_ios1],["Moto Morini"],["QJ Motor",TXT.bike_qj],["QJ Motor ATR 125",TXT.bike_900],["QJ Motor SRK 800 RR",TXT.bike_qj1],["QJ Motor MTX 125",TXT.bike_qj1],["QJ Motor Fort 4.2",TXT.bike_qj1],["QJ Motor SRT 300 DX",TXT.bike_ios1],["Benelli TRK 702",TXT.bike_trk702],["Benelli"],["Morbidelli"],["Rieju"],["GPX DZ2",TXT.bike_gpx],["GPX DZ3 Plus",TXT.bike_dz3],["RKS RZ 250 S",TXT.bike_ios1]
 ];
 var ul=$("#lista"),q=$("#q"),dice=$("#dice"),GEN=TXT.bike_generic;
 function llano(s){return s.toLowerCase().replace(/[^a-z0-9]/g,"")}
@@ -120,6 +120,8 @@ B.forEach(function(b){var l=document.createElement("li");l.textContent=b[0];ul.a
 function busca(){
  var t=llano(q.value),r=[];
  $$("li",ul).forEach(function(l,n){var s=!!t&&llano(B[n][0]).indexOf(t)>-1;l.classList.toggle("si",s);if(s)r.push(B[n])});
+ /* "703R" is also inside "703RR": the exact name, or the only one that ends like that, wins */
+ if(r.length>1){var x=r.filter(function(b){return llano(b[0])===t});if(!x.length&&t.length>3)x=r.filter(function(b){return llano(b[0]).slice(-t.length)===t});if(x.length===1)r=x}
  ul.classList.toggle("filtra",!!t);
  dice.textContent=!t?TXT.bike_start:
   !r.length?TXT.bike_none:
