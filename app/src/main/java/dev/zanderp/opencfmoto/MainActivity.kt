@@ -2352,7 +2352,7 @@ class MainActivity : AppCompatActivity() {
      * App-info screen (guaranteed Force stop), then reconnect.
      */
     private fun promptCloseRival() {
-        val appName = RivalClient.firstLabel(this)
+        val appName = RivalClient.suspectLabel(this)
         val builder = com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
             .setTitle(R.string.main_rival_title)
             .setNegativeButton(R.string.crash_dialog_dismiss, null)
@@ -2362,8 +2362,8 @@ class MainActivity : AppCompatActivity() {
             builder.setMessage(getString(R.string.main_rival_msg_installed, appName))
                 .setPositiveButton(R.string.main_rival_close_retry) { _, _ ->
                     val killed = RivalClient.closeBestEffort(this)
-                    log(if (killed) "→ asked Android to close the official bike app ($appName); retrying…"
-                        else "→ couldn't auto-close the official bike app ($appName) — open its settings to Force stop.")
+                    log(if (killed) "→ asked Android to close the other apps that use the link (named: $appName); retrying…"
+                        else "→ couldn't auto-close $appName — open its settings to Force stop.")
                     connectLater(1500)
                 }
                 .setNeutralButton(R.string.setup_app_settings) { _, _ ->
@@ -2416,12 +2416,15 @@ class MainActivity : AppCompatActivity() {
         laterConnect = null
     }
 
-    /** Re-run the one-tap Connect for the saved bike (used after closing the rival app). */
+    /**
+     * Try again with the saved bike what was being started: the map with its route, or Android Auto (which clears the map
+     * session when it starts). Until 3.2 it was always Android Auto, also when the map was what had failed.
+     */
     private fun reconnectSavedBike() {
         val saved = BikeMemory.lastQr(this) ?: return
         ProjectionHolder.projection = null
         ensureLocationPermission()
-        startAaFlow(saved)
+        if (GpxSession.active) beginGpxProjection(toBike = true, restart = true) else startAaFlow(saved)
     }
 
     private fun bikeLabelText(): String {

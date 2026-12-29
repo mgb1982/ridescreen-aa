@@ -11,7 +11,7 @@ import android.net.Uri
 import android.provider.Settings
 
 /**
- * The official bike apps (CFMoto, Zontes Smart, Carbit Ride…). They bind the same mirroring-link ports the
+ * The official bike apps (CFMoto, Zontes Smart, Carbit Ride…) and the other copy of this app. They bind the same mirroring-link ports the
  * bike calls back on (10920-10922), so when one is running the bike connects to *it* instead of us and the
  * dash stays blank ([EasyConnProber] detects the failed bind and surfaces this). Until 14 Nov 2026 only the
  * CFMoto app was known, so a Zontes rider (Thailand, 150X) got a dialog about "CFMoto" whose buttons did
@@ -34,6 +34,10 @@ object RivalClient {
      * id is the one a third-party listing gives and is unverified (harmless if wrong: it just is never "installed").
      */
     val PACKAGES = listOf(
+        // The other copy of this app first: with both set to connect by themselves they start at the same moment
+        // (29 Dec 2026, 125X: two minutes without picture, and the notice blamed Zontes Smart).
+        MoveRules.PLAY,
+        MoveRules.OUTSIDE,
         "tayo.com.ZontesIntelligence",   // Zontes Smart (EU / Thailand build)
         "com.tayo.msbox",                // Zontes Smart (CN)
         PKG,                             // CFMoto
@@ -43,15 +47,32 @@ object RivalClient {
         "net.easyconn.easyride.wws",     // Carbit Ride (older unverified id, kept: harmless if absent)
     )
 
-    /** Names of the installed official apps, as the phone shows them ("Zontes Smart", "CFMOTO"…). */
-    fun installedLabels(ctx: Context): List<String> = installed(ctx).map { pkg ->
-        try {
-            ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(pkg, 0)).toString()
-        } catch (_: Exception) { pkg }
+    /** Names of the installed apps that may hold the link, as the phone shows them ("Zontes Smart", "CFMOTO"…). */
+    fun installedLabels(ctx: Context): List<String> = installed(ctx).map { label(ctx, it) }
+
+    private fun label(ctx: Context, pkg: String): String = try {
+        nameFor(pkg, ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(pkg, 0)).toString())
+    } catch (_: Exception) { pkg }
+
+    /** Both copies are called RideScreen: say which one it is. */
+    internal fun nameFor(pkg: String, label: String): String = when {
+        pkg == MoveRules.PLAY -> "$label (Google Play)"
+        pkg == MoveRules.OUTSIDE && label.startsWith("RideScreen") -> "$label (ridescreen.app)"
+        else -> label
     }
 
+    /** [PACKAGES] without this very app. */
+    internal fun others(own: String): List<String> = PACKAGES.filter { it != own }
+
     /** The known apps that are installed on this phone. */
-    fun installed(ctx: Context): List<String> = PACKAGES.filter { isInstalled(ctx, it) }
+    fun installed(ctx: Context): List<String> = others(ctx.packageName).filter { isInstalled(ctx, it) }
+
+    /** Android doesn't say who holds the ports: after the rider was sent to stop one app, the next notice names the next. */
+    @Volatile private var turn = 0
+
+    internal fun <T> pick(list: List<T>, turn: Int): T? = if (list.isEmpty()) null else list[turn % list.size]
+
+    private fun suspect(ctx: Context): String? = pick(installed(ctx), turn)
 
     fun isInstalled(ctx: Context): Boolean = installed(ctx).isNotEmpty()
 
@@ -61,15 +82,10 @@ object RivalClient {
         false
     }
 
-    /** The name the phone shows for the first installed official app, or null if none is installed. */
-    fun firstLabel(ctx: Context): String? {
-        val pkg = installed(ctx).firstOrNull() ?: return null
-        return try {
-            ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(pkg, 0)).toString()
-        } catch (_: Exception) { pkg }
-    }
+    /** The name of the app to close now, or null if none of the known ones is installed. */
+    fun suspectLabel(ctx: Context): String? = suspect(ctx)?.let { label(ctx, it) }
 
-    /** Best-effort kill of every installed official app's background process. Returns false if we couldn't even try. */
+    /** Best-effort kill of every installed one's background process. Returns false if we couldn't even try. */
     fun closeBestEffort(ctx: Context): Boolean = try {
         val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
         val found = installed(ctx)
@@ -79,12 +95,13 @@ object RivalClient {
         false
     }
 
-    /** Open the first installed official app's system App-info page so the user can hit the guaranteed Force stop button. */
+    /** Open the system App-info page of the app [suspectLabel] names, so the user can hit the guaranteed Force stop button. */
     fun openAppInfo(ctx: Context): Boolean = try {
-        val pkg = installed(ctx).firstOrNull() ?: return false
+        val pkg = suspect(ctx) ?: return false
         val i = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         ctx.startActivity(i)
+        turn++
         true
     } catch (_: Exception) {
         false
