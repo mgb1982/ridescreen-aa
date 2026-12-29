@@ -90,7 +90,7 @@ class CompanionActivity : AppCompatActivity() {
             if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.NEARBY_WIFI_DEVICES)
             add(Manifest.permission.ACCESS_FINE_LOCATION)
         }.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }
-        if (need.isEmpty()) then() else { afterPermission = then; askPerms.launch(need.toTypedArray()) }
+        if (need.isEmpty()) then() else { LocationWhy.before(this) { afterPermission = then; askPerms.launch(need.toTypedArray()) } }
     }
 
     private fun render() {

@@ -2,6 +2,7 @@
 // Part of RideScreen AA (fork of OpenCfMoto). Free software under the GNU AGPL v3 or later.
 package dev.zanderp.opencfmoto
 
+import android.Manifest
 import android.app.LocaleManager
 import android.content.Context
 import android.content.Intent
@@ -163,8 +164,12 @@ class MoveInActivity : AppCompatActivity() {
             if (missing.isNotEmpty()) button(getString(R.string.move_permissions), filled = true) {
                 // Refused twice, Android does not ask any more: its own screen is the only way.
                 if (asked && missing.none { shouldShowRequestPermissionRationale(it) }) open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
-                else permissions.launch(missing.toTypedArray())
-                asked = true
+                else {
+                    fun ask(perms: List<String>) { if (perms.isNotEmpty()) { asked = true; permissions.launch(perms.toTypedArray()) } }
+                    LocationWhy.before(this, later = {
+                        ask(missing - setOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+                    }) { ask(missing) }
+                }
             }
             if (background) button(getString(R.string.move_background)) { BackgroundLocationAsk.showFromSettings(this) }
             if (overlay) button(getString(R.string.move_overlay)) { open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))) }

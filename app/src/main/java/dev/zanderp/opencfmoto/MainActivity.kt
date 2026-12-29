@@ -1286,7 +1286,13 @@ class MainActivity : AppCompatActivity() {
         if (BikeLookout.askFirst(near, locationAllowed(), locationAnswered)) {
             logAutoConnectSkipOnce("asking for the location permission first: without it the phone doesn't say whether the bike is near")
             // This is also reached from under the question itself: asked twice, Android would drop one.
-            if (!locationAskedForAuto) { locationAskedForAuto = true; ensureLocationPermission() }
+            if (!locationAskedForAuto) {
+                locationAskedForAuto = true
+                ensureLocationPermission(
+                    later = { locationAnswered = true; maybeAutoConnect() },
+                    dropped = { locationAskedForAuto = false },
+                )
+            }
             return
         }
         // Locked from the app a moment ago with the dash still on, or importing from the bike's camera: not a new ride.
@@ -2935,14 +2941,16 @@ class MainActivity : AppCompatActivity() {
     private fun locationAllowed(): Boolean =
         ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
-    private fun ensureLocationPermission() {
+    private fun ensureLocationPermission(later: () -> Unit = {}, dropped: () -> Unit = {}) {
         // Some OEMs require fine location to associate via WifiNetworkSpecifier.
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
             != PackageManager.PERMISSION_GRANTED
         ) {
-            ActivityCompat.requestPermissions(
-                this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), REQ_LOCATION,
-            )
+            LocationWhy.before(this, later, dropped) {
+                ActivityCompat.requestPermissions(
+                    this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), REQ_LOCATION,
+                )
+            }
         }
     }
 

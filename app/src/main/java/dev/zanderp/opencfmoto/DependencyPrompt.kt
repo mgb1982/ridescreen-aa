@@ -248,8 +248,10 @@ object DependencyPrompt {
                 if (missing.isEmpty() || deadEnd) {
                     openAppSettings(activity)
                 } else {
-                    prefs.edit().putBoolean("asked", true).apply()
-                    ActivityCompat.requestPermissions(activity, missing.toTypedArray(), REQ_PERMS)
+                    LocationWhy.before(activity) {
+                        prefs.edit().putBoolean("asked", true).apply()
+                        ActivityCompat.requestPermissions(activity, missing.toTypedArray(), REQ_PERMS)
+                    }
                 }
             }
             Action.ENABLE_WIFI -> WifiGate.openWifiSettings(activity)

@@ -212,7 +212,10 @@ class CrashSettingsActivity : AppCompatActivity() {
         refresh()
     }
 
-    private fun requestNeeded() {
+    /** The location is explained first, and only while it is missing; the rest goes on from there. */
+    private fun requestNeeded() = LocationWhy.before(this) { requestNeededNow() }
+
+    private fun requestNeededNow() {
         val want = ArrayList<String>()
         if (!granted(Manifest.permission.ACCESS_FINE_LOCATION)) want += listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
         if (CrashDetector.smsSupported && !granted(Manifest.permission.SEND_SMS)) want += Manifest.permission.SEND_SMS

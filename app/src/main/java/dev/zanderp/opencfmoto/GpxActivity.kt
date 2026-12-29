@@ -1448,7 +1448,7 @@ class GpxActivity : AppCompatActivity() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
             != PackageManager.PERMISSION_GRANTED
         ) {
-            requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 41)
+            LocationWhy.before(this) { requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 41) }
         }
     }
 

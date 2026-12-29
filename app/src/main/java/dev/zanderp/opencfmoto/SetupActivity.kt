@@ -3,6 +3,7 @@
 // Part of OpenCfMoto. Free software under the GNU AGPL v3 or later; see LICENSE and NOTICE.
 package dev.zanderp.opencfmoto
 
+import android.Manifest
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.net.Uri
@@ -921,7 +922,9 @@ class SetupActivity : AppCompatActivity() {
     private fun requestMissingPermissions() {
         val missing = SetupHelper.missingPermissions(this)
         if (missing.isEmpty()) { refresh(); return }
-        ActivityCompat.requestPermissions(this, missing.toTypedArray(), REQ_PERMS)
+        fun ask(perms: List<String>) { if (perms.isNotEmpty()) ActivityCompat.requestPermissions(this, perms.toTypedArray(), REQ_PERMS) }
+        // "Not now" is about the location: the others are still asked for.
+        LocationWhy.before(this, later = { ask(missing - Manifest.permission.ACCESS_FINE_LOCATION) }) { ask(missing) }
     }
 
     override fun onRequestPermissionsResult(

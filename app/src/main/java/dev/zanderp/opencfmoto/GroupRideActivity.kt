@@ -297,7 +297,8 @@ class GroupRideActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) ask.add(Manifest.permission.POST_NOTIFICATIONS)
-        if (ask.isNotEmpty()) permission.launch(ask.toTypedArray())
+        fun launch(perms: List<String>) { if (perms.isNotEmpty()) permission.launch(perms.toTypedArray()) }
+        LocationWhy.before(this, later = { launch(ask - setOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }) { launch(ask) }
     }
 
     /** The group's code as a QR: the bare "XXXX-XXXX", black on white with the 4-module quiet zone, sharp pixels. */

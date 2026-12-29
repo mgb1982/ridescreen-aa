@@ -72,7 +72,9 @@ object LiveShare {
         // Without location the link would open and never show anything.
         if (!canLocate(activity)) {
             Toast.makeText(activity, R.string.live_need_location, Toast.LENGTH_LONG).show()
-            androidx.core.app.ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 4650)
+            LocationWhy.before(activity) {
+                androidx.core.app.ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 4650)
+            }
             return
         }
         val p = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
