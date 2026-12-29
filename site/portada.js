@@ -110,7 +110,7 @@ $("#muro").innerHTML=Object.keys(M).map(function(k){
 /* Compatibilidad: solo lo que ya dice la web actual */
 var B=[
  ["Zontes 125X",TXT.bike_125x],["Zontes 125M"],["Zontes 125V"],["Zontes 125D"],["Zontes 125E",TXT.bike_900],["Zontes 150X"],["Zontes 150V"],
- ["Zontes 350D",TXT.bike_350],["Zontes 350E",TXT.bike_350],["Zontes T350X",TXT.bike_t350x],
+ ["Zontes 350D",TXT.bike_350],["Zontes 350E",TXT.bike_350],["Zontes 350M",TXT.bike_both],["Zontes T350X",TXT.bike_t350x],
  ["Zontes 368G",TXT.bike_368g],["Zontes 368K"],["Zontes 368E"],["Zontes 368M",TXT.bike_368m],["Zontes 703F"],["Zontes 703T"],["Zontes 703RR"],
  ["Voge 800"],["Voge 900 DSX",TXT.bike_900],["Voge SR450X",TXT.bike_both],["Voge"],["CFMoto"],["Moto Morini"],["QJ Motor",TXT.bike_qj],["QJ Motor ATR 125",TXT.bike_900],["QJ Motor SRK 800 RR",TXT.bike_qj1],["QJ Motor MTX 125",TXT.bike_qj1],["QJ Motor SRT 300 DX",TXT.bike_ios1],["Benelli TRK 702",TXT.bike_trk702],["Benelli"],["Morbidelli"],["Rieju"],["GPX DZ2",TXT.bike_gpx],["GPX DZ3 Plus",TXT.bike_dz3],["RKS RZ 250 S",TXT.bike_ios1]
 ];
