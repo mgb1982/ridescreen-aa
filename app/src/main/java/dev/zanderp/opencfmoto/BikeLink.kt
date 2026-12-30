@@ -185,7 +185,8 @@ object BikeLink {
         }
         LogBus.log("→ restarting bike link on re-acquired Wi-Fi")
         say(Phase.PXC_CONNECTING, R.string.conn_detail_reconnecting, "reconnecting")
-        try { p.stop(keepLooking = bindIp != null) } catch (_: Exception) {}
+        // Every cut of the bike's Wi-Fi used to forget where the rider was going (368K, 30 Dec: nine cuts in eight minutes).
+        try { p.stop(keepLooking = bindIp != null, keepNavigation = true) } catch (_: Exception) {}
         bikeNetwork = network
         p2pBindIp = bindIp
         p2pGatewayIp = gatewayIp

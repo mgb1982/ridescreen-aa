@@ -378,7 +378,8 @@ class EasyConnProber(
      *   what it has found or will find is for the next [start]. Stopping it left a dash that takes its time (36 s, a 350E)
      *   with 17 s to open its port after every stop on the road.
      */
-    fun stop(keepLooking: Boolean = false) {
+    /** [keepNavigation]: the bike is only away for a moment, the map comes back with its destination and stops. */
+    fun stop(keepLooking: Boolean = false, keepNavigation: Boolean = false) {
         running = false
         if (!keepLooking) {
             offered = null
@@ -391,7 +392,7 @@ class EasyConnProber(
         yunmo = null
         // Only stop the pipeline if we created it; the shared Android Auto pipeline is owned
         // by AndroidAutoService and must outlive a bike disconnect.
-        if (ownsVideo) video?.stop()
+        if (ownsVideo) video?.stop(abandonNavigation = !keepNavigation)
         video = null; ownsVideo = false
         heartbeatThread?.interrupt(); heartbeatThread = null
         synchronized(pointers) { cancelPendingUp(); pointers.clear(); aaIdOf.clear() }

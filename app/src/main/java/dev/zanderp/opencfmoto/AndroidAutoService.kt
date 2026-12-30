@@ -394,7 +394,7 @@ class AndroidAutoService : Service() {
         LogBus.log("[GPX] bike gone > ${ParkPolicy.graceMs(sawStream) / 1000}s — letting the screen go; the map resumes when the bike is back")
         releaseScreenWake()
         PocketCover.hide("map parked")
-        try { BikeLink.prober?.stop() } catch (_: Exception) {}
+        try { BikeLink.prober?.stop(keepNavigation = true) } catch (_: Exception) {}
         ConnectionState.set(Phase.WAITING_FOR_BIKE, getString(R.string.status_resume_when_bike_back))
         updateNotification(getString(R.string.conn_waiting_for_bike), getString(R.string.notif_map_paused))
     }
@@ -999,6 +999,7 @@ class AndroidAutoService : Service() {
         AaStartTimers.clear()
         AaVideoBridge.onSteadyVideo = null
         try { BikeLink.prober?.stop() } catch (_: Exception) {}
+        GpxSession.abandonStaleNavigation("stopped")   // a parked map keeps its destination, and has no picture left to stop
         try { ProjectionHolder.projection?.stop() } catch (_: Exception) {}
         ProjectionHolder.projection = null
         try { ProjectionService.stop(applicationContext) } catch (_: Exception) {}
