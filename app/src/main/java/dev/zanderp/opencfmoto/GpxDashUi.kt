@@ -2643,6 +2643,10 @@ class GpxDashUi(
                 }
                 val fix = nav?.progress(loc.latitude, loc.longitude, loc.speed, alt, units)
                 val follows = navPeer?.let { GpxNavSync.passive(it) } == true
+                // Arriving counts from the last stop: a round trip has its destination next to where it set off.
+                if (liveMode == GpxSession.Mode.NAV_TO && dest != null && RoutePlan.stops.isNotEmpty()) {
+                    navStartDistM = maxOf(200.0, GpxNav.haversineM(loc.latitude, loc.longitude, dest.lat, dest.lon))
+                }
                 // The stops of a route to a destination: the map in charge takes them off the list as they are reached.
                 if (liveMode == GpxSession.Mode.NAV_TO && !follows) {
                     RoutePlan.advance(
