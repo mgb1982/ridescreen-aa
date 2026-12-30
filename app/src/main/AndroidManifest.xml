@@ -316,6 +316,23 @@
             android:name=".RoutesHubActivity"
             android:exported="false" />
         <activity
+            android:name=".RouteStopsActivity"
+            android:exported="false" />
+        <!-- "Share" from Google Maps, Apple Maps or Waze: only the text is read. -->
+        <activity
+            android:name=".ShareLinkActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="@string/link_share_label"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".ChronoActivity"
             android:exported="false" />
         <!-- Design gallery: the dash packs published on ridescreen.app. -->

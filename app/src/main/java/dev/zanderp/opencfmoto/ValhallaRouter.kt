@@ -36,7 +36,7 @@ object ValhallaRouter {
     ): List<OsrmRouter.Route> {
         val locations = JSONArray().apply {
             put(loc(fromLat, fromLon))
-            for (v in vias) put(loc(v.lat, v.lon))
+            for (v in vias) put(loc(v.lat, v.lon).apply { if (v.pass) put("type", "through") })
             put(loc(toLat, toLon))
         }
         // Motorcycle + hard motorway exclude ≈ Google "Avoid highways" (DN ok, A2 out).
@@ -177,7 +177,7 @@ object ValhallaRouter {
                 points = allPts,
                 distanceM = distKm * 1000.0,
                 durationSec = timeSec,
-                steps = allSteps,
+                steps = RouteStopRules.joinLegs(allSteps),
                 label = label,
             ),
             motorwayKm = motorwayKm,

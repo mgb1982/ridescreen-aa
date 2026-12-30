@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Ga met RideScreen</string>
+    <string name="stops_title">Stops</string>
+    <string name="stops_edit">Stops toevoegen of wijzigen</string>
+    <string name="stops_add">Stop toevoegen</string>
+    <string name="stops_pass">Doorrijden zonder te stoppen</string>
+    <string name="stops_pass_note">Onderweg, zonder melding</string>
+    <string name="stops_up">Eerder</string>
+    <string name="stops_down">Later</string>
+    <string name="stops_remove">Verwijderen</string>
+    <string name="stops_change">Deze stop wijzigen</string>
+    <string name="stops_skip">Overslaan</string>
+    <string name="stops_full">Er passen maximaal %1$d stops.</string>
+    <string name="stops_missing">Niet gevonden: %1$s. Je kunt hieronder zoeken.</string>
+    <string name="stop_generic">Stop %1$d</string>
+    <string name="bend_left">Scherpe bocht naar links</string>
+    <string name="bend_right">Scherpe bocht naar rechts</string>
+    <string name="bend_series">Scherpe bochten</string>
+    <string name="bend_switch">Waarschuwen voor scherpe bochten</string>
+    <string name="bend_switch_note">Met een ingestelde bestemming en afhankelijk van je snelheid. Zegt niet hoe hard je ze kunt nemen.</string>
+    <string name="link_searching">Plaats zoeken…</string>
+    <string name="link_choose">Kies een resultaat</string>
+    <string name="link_unreadable">Kon die link niet lezen</string>
+    <string name="link_network">Kon de korte link niet openen. Probeer de lange</string>
+    <string name="link_no_place">Deze link leidt naar geen enkele plek</string>
+    <string name="link_not_found">Ik kan die plaats niet vinden.</string>
+    <string name="link_search_failed">Zoeken mislukt. Controleer de verbinding.</string>
+    <string name="link_destination">Bestemming</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">RideScreen으로 가기</string>
+    <string name="stops_title">경유지</string>
+    <string name="stops_edit">경유지 추가 또는 변경</string>
+    <string name="stops_add">경유지 추가</string>
+    <string name="stops_pass">정차 없이 지나가기</string>
+    <string name="stops_pass_note">지나가는 곳, 알림 없음</string>
+    <string name="stops_up">앞으로</string>
+    <string name="stops_down">뒤로</string>
+    <string name="stops_remove">삭제</string>
+    <string name="stops_change">이 경유지 변경</string>
+    <string name="stops_skip">건너뛰기</string>
+    <string name="stops_full">경유지는 최대 %1$d곳까지 가능합니다.</string>
+    <string name="stops_missing">찾을 수 없음: %1$s. 아래에서 검색할 수 있습니다.</string>
+    <string name="stop_generic">정차 %1$d</string>
+    <string name="bend_left">왼쪽 급커브</string>
+    <string name="bend_right">오른쪽 급커브</string>
+    <string name="bend_series">연속 급커브</string>
+    <string name="bend_switch">급커브 알림</string>
+    <string name="bend_switch_note">목적지가 설정된 상태에서 주행 속도에 따라 알립니다. 어느 속도로 돌아야 하는지는 알려주지 않습니다.</string>
+    <string name="link_searching">검색 중…</string>
+    <string name="link_choose">결과를 선택하세요</string>
+    <string name="link_unreadable">링크를 읽을 수 없습니다</string>
+    <string name="link_network">짧은 링크를 열 수 없습니다. 긴 링크를 사용하세요</string>
+    <string name="link_no_place">이 링크에는 장소가 없습니다</string>
+    <string name="link_not_found">그 장소를 찾을 수 없습니다.</string>
+    <string name="link_search_failed">검색하지 못했습니다. 연결을 확인하세요.</string>
+    <string name="link_destination">목적지</string>
+</resources>

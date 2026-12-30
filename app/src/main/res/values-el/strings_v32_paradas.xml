@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Μετάβαση με το RideScreen</string>
+    <string name="stops_title">Στάσεις</string>
+    <string name="stops_edit">Προσθήκη ή αλλαγή στάσεων</string>
+    <string name="stops_add">Πρόσθεσε μια στάση</string>
+    <string name="stops_pass">Πέρασμα χωρίς στάση</string>
+    <string name="stops_pass_note">Καθ’ οδόν, χωρίς ειδοποίηση</string>
+    <string name="stops_up">Νωρίτερα</string>
+    <string name="stops_down">Αργότερα</string>
+    <string name="stops_remove">Αφαίρεση</string>
+    <string name="stops_change">Αλλαγή αυτής της στάσης</string>
+    <string name="stops_skip">Παράλειψη</string>
+    <string name="stops_full">Χωράνε έως %1$d στάσεις.</string>
+    <string name="stops_missing">Δεν βρέθηκε: %1$s. Μπορείς να το αναζητήσεις παρακάτω.</string>
+    <string name="stop_generic">Στάση %1$d</string>
+    <string name="bend_left">Απότομη στροφή αριστερά</string>
+    <string name="bend_right">Απότομη στροφή δεξιά</string>
+    <string name="bend_series">Απότομες στροφές</string>
+    <string name="bend_switch">Προειδοποίηση για απότομες στροφές</string>
+    <string name="bend_switch_note">Με ορισμένο προορισμό και ανάλογα με την ταχύτητά σου. Δεν λέει με τι ταχύτητα να τις πάρεις.</string>
+    <string name="link_searching">Αναζήτηση τοποθεσίας…</string>
+    <string name="link_choose">Διάλεξε ένα αποτέλεσμα</string>
+    <string name="link_unreadable">Δεν κατάλαβα αυτόν τον σύνδεσμο</string>
+    <string name="link_network">Δεν μπόρεσα να ανοίξω τον σύντομο σύνδεσμο. Δοκίμασε τον πλήρη</string>
+    <string name="link_no_place">Αυτός ο σύνδεσμος δεν οδηγεί σε κανένα μέρος</string>
+    <string name="link_not_found">Δεν βρίσκω αυτόν τον τόπο.</string>
+    <string name="link_search_failed">Η αναζήτηση απέτυχε. Έλεγξε τη σύνδεση.</string>
+    <string name="link_destination">Προορισμός</string>
+</resources>

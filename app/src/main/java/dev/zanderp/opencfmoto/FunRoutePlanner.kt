@@ -14,7 +14,8 @@ import kotlin.math.sqrt
  * Public OSRM has no "scenic" profile — we force character by routing through offset vias.
  */
 object FunRoutePlanner {
-    data class LatLon(val lat: Double, val lon: Double)
+    /** [pass]: a point between two others the route only goes through, with no turning round there. */
+    data class LatLon(val lat: Double, val lon: Double, val pass: Boolean = false)
 
     /**
      * Several via-lists that pull the A→B path off the direct corridor (left/right, near/far).

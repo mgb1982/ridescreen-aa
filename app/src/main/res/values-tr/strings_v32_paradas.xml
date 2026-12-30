@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">RideScreen ile git</string>
+    <string name="stops_title">Duraklar</string>
+    <string name="stops_edit">Durak ekle veya değiştir</string>
+    <string name="stops_add">Durak ekle</string>
+    <string name="stops_pass">Durmadan geç</string>
+    <string name="stops_pass_note">Yol üstü, bildirim yok</string>
+    <string name="stops_up">Öne al</string>
+    <string name="stops_down">Sonraya al</string>
+    <string name="stops_remove">Kaldır</string>
+    <string name="stops_change">Bu durağı değiştir</string>
+    <string name="stops_skip">Atla</string>
+    <string name="stops_full">En fazla %1$d durak eklenebilir.</string>
+    <string name="stops_missing">Bulunamadı: %1$s. Aşağıdan arayabilirsiniz.</string>
+    <string name="stop_generic">Durak %1$d</string>
+    <string name="bend_left">Sola keskin viraj</string>
+    <string name="bend_right">Sağa keskin viraj</string>
+    <string name="bend_series">Keskin virajlar</string>
+    <string name="bend_switch">Keskin virajlarda uyar</string>
+    <string name="bend_switch_note">Bir varış noktası belirlendiğinde ve hızınıza göre çalışır. Virajların hangi hızla alınacağını söylemez.</string>
+    <string name="link_searching">Yer aranıyor…</string>
+    <string name="link_choose">Bir sonuç seç</string>
+    <string name="link_unreadable">Bu bağlantı anlaşılamadı</string>
+    <string name="link_network">Kısa bağlantı açılamadı. Uzun olanı dene</string>
+    <string name="link_no_place">Bu bağlantı hiçbir yere götürmüyor</string>
+    <string name="link_not_found">O yeri bulamıyorum.</string>
+    <string name="link_search_failed">Arama başarısız oldu. Bağlantını kontrol et.</string>
+    <string name="link_destination">Hedef</string>
+</resources>

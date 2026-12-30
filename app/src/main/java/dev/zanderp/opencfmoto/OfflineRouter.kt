@@ -47,10 +47,11 @@ object OfflineRouter {
         toLon: Double,
         onResult: (OsrmRouter.Route) -> Unit,
         onError: (String) -> Unit,
+        vias: List<FunRoutePlanner.LatLon> = emptyList(),
     ) {
         kotlin.concurrent.thread(name = "route") {
             val route = try {
-                computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts = false).routes.firstOrNull()
+                computeWithStops(ctx, fromLat, fromLon, toLat, toLon, wantAlts = false, vias).routes.firstOrNull()
             } catch (e: Throwable) {
                 LogBus.log("[route] routeAsync failed: ${e.message}")
                 null
@@ -79,10 +80,11 @@ object OfflineRouter {
         toLon: Double,
         onResult: (RouteResult) -> Unit,
         onError: (String) -> Unit,
+        vias: List<FunRoutePlanner.LatLon> = emptyList(),
     ) {
         kotlin.concurrent.thread(name = "route-alts") {
             val result = try {
-                computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts = true)
+                computeWithStops(ctx, fromLat, fromLon, toLat, toLon, wantAlts = true, vias)
             } catch (e: Throwable) {
                 LogBus.log("[route] route-alts failed: ${e.message}")
                 null
@@ -251,28 +253,11 @@ object OfflineRouter {
         // Circuit = one there-and-back route, no Alt chips.
         if (merged.isEmpty()) {
             val start = FunRoutePlanner.LatLon(fromLat, fromLon)
-            val stops = listOf(start) + viaPoints + start
-            val legs = (0 until stops.size - 1).map { i ->
-                computeRoutes(ctx, stops[i].lat, stops[i].lon, stops[i + 1].lat, stops[i + 1].lon, wantAlts = false)
-            }
-            val legRoutes = legs.map { it.routes.firstOrNull() }
-            if (legRoutes.all { it != null && it.points.size >= 2 }) {
-                val rs = legRoutes.filterNotNull()
-                warning = legs.firstNotNullOfOrNull { it.warning }
-                avoidHonored = legs.all { it.avoidHonored }
-                merged.add(
-                    OsrmRouter.Route(
-                        points = rs.first().points + rs.drop(1).flatMap { it.points.drop(1) },
-                        distanceM = rs.sumOf { it.distanceM },
-                        durationSec = rs.sumOf { it.durationSec },
-                        steps = rs.flatMap { it.steps },
-                        straight = rs.any { it.straight },
-                        label = "Circuit",
-                    ),
-                )
-            } else {
-                warning = legs.firstNotNullOfOrNull { it.warning } ?: "Couldn't build there-and-back circuit"
-            }
+            val legs = legByLeg(ctx, listOf(start) + viaPoints + start)
+            warning = legs.warning
+            avoidHonored = legs.avoidHonored
+            if (legs.routes.isEmpty()) warning = warning ?: "Couldn't build there-and-back circuit"
+            else merged.add(legs.routes.first().withLabel("Circuit"))
         } else if (opts.wantsAvoids) {
             avoidHonored = usedAvoidEngine
             if (!usedAvoidEngine) {
@@ -286,6 +271,32 @@ object OfflineRouter {
             avoidHonored = avoidHonored,
             warning = warning,
         )
+    }
+
+    /** One route after another through [points], put together as one. No route when a leg has none. */
+    private fun legByLeg(ctx: Context, points: List<FunRoutePlanner.LatLon>): RouteResult {
+        val legs = points.zipWithNext { a, b -> computeRoutes(ctx, a.lat, a.lon, b.lat, b.lon, wantAlts = false) }
+        val rs = legs.mapNotNull { it.routes.firstOrNull()?.takeIf { r -> r.points.size >= 2 } }
+        val route = if (rs.size < legs.size) null else OsrmRouter.Route(
+            points = rs.first().points + rs.drop(1).flatMap { it.points.drop(1) },
+            distanceM = rs.sumOf { it.distanceM },
+            durationSec = rs.sumOf { it.durationSec },
+            steps = RouteStopRules.joinLegs(rs.flatMap { it.steps }),
+            straight = rs.any { it.straight },
+            label = rs.first().label,
+        )
+        return RouteResult(listOfNotNull(route), legs.all { it.avoidHonored }, legs.firstNotNullOfOrNull { it.warning })
+    }
+
+    /** The route to the destination through the rider's stops. The downloaded roads know nothing of stops: leg by leg. */
+    private fun computeWithStops(
+        ctx: Context, fromLat: Double, fromLon: Double, toLat: Double, toLon: Double, wantAlts: Boolean, vias: List<FunRoutePlanner.LatLon>,
+    ): RouteResult {
+        if (vias.isNotEmpty() && !hasValidatedInternet(ctx)) {
+            val legs = legByLeg(ctx, listOf(FunRoutePlanner.LatLon(fromLat, fromLon)) + vias + FunRoutePlanner.LatLon(toLat, toLon))
+            if (legs.routes.isNotEmpty()) return legs
+        }
+        return computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts, forcedVias = vias)
     }
 
     private fun computeRoutes(

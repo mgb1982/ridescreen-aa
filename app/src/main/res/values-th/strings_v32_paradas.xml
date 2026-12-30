@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">ไปด้วย RideScreen</string>
+    <string name="stops_title">จุดแวะ</string>
+    <string name="stops_edit">เพิ่มหรือเปลี่ยนจุดแวะ</string>
+    <string name="stops_add">เพิ่มจุดแวะ</string>
+    <string name="stops_pass">ผ่านโดยไม่แวะ</string>
+    <string name="stops_pass_note">ทางผ่าน ไม่แจ้งเตือน</string>
+    <string name="stops_up">เลื่อนขึ้น</string>
+    <string name="stops_down">เลื่อนลง</string>
+    <string name="stops_remove">ลบ</string>
+    <string name="stops_change">เปลี่ยนจุดแวะนี้</string>
+    <string name="stops_skip">ข้าม</string>
+    <string name="stops_full">ใส่จุดแวะได้สูงสุด %1$d จุด</string>
+    <string name="stops_missing">ไม่พบ: %1$s ค้นหาได้ที่ด้านล่าง</string>
+    <string name="stop_generic">จุดแวะ %1$d</string>
+    <string name="bend_left">โค้งหักศอกซ้าย</string>
+    <string name="bend_right">โค้งหักศอกขวา</string>
+    <string name="bend_series">โค้งหักศอกต่อเนื่อง</string>
+    <string name="bend_switch">เตือนโค้งหักศอก</string>
+    <string name="bend_switch_note">เตือนเมื่อตั้งจุดหมายไว้ ตามความเร็วที่คุณขับ ไม่ได้บอกว่าควรเข้าโค้งด้วยความเร็วเท่าใด</string>
+    <string name="link_searching">กำลังค้นหาสถานที่…</string>
+    <string name="link_choose">เลือกผลลัพธ์</string>
+    <string name="link_unreadable">ไม่เข้าใจลิงก์นั้น</string>
+    <string name="link_network">ไม่สามารถเปิดลิงก์แบบสั้นได้ ลองใช้แบบยาว</string>
+    <string name="link_no_place">ลิงก์นี้ไม่ได้ระบุสถานที่ใด ๆ</string>
+    <string name="link_not_found">ไม่พบสถานที่นั้น</string>
+    <string name="link_search_failed">ค้นหาไม่สำเร็จ ตรวจสอบการเชื่อมต่อ</string>
+    <string name="link_destination">ปลายทาง</string>
+</resources>

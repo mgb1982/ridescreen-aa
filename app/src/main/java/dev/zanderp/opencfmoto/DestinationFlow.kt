@@ -30,6 +30,12 @@ object DestinationFlow {
             Toast.makeText(activity, R.string.main_type_place, Toast.LENGTH_SHORT).show()
             return
         }
+        // A link of Google Maps, Apple Maps or Waze pasted in the box: the Routes tab reads it.
+        if (MapLink.token(text) != null) {
+            onAccepted()
+            RoutesHubActivity.openLink(activity, text)
+            return
+        }
         // Coordinates (e.g. Home kept from a search result) are a place already: no search.
         coords(text)?.let { (lat, lon) ->
             val name = (0 until SavedPlaces.COUNT).firstOrNull { SavedPlaces.query(activity, it).trim() == text }
@@ -73,7 +79,7 @@ object DestinationFlow {
         if (aaLive && !GpxSession.active) {
             NavApps.ensureChosen(activity) {
                 LogBus.log("[search] AA: a place picked on the phone")
-                NavLauncher.navigateLatLon(activity, place.lat, place.lon, place.name, LogBus::log)
+                NavLauncher.navigateLatLon(activity, place.lat, place.lon, place.name, RoutePlan.stopsTo(place), LogBus::log)
             }
             return
         }
@@ -138,7 +144,7 @@ object DestinationFlow {
                         val place = best.name.ifBlank { dest }
                         LogBus.log("[search] AA: resolved")
                         // By its coordinates: the name alone ("Calle Mayor 3") took Maps or Waze to another town.
-                        if (!NavLauncher.navigateLatLon(activity, best.lat, best.lon, place, LogBus::log)) {
+                        if (!NavLauncher.navigateLatLon(activity, best.lat, best.lon, place, log = LogBus::log)) {
                             NavLauncher.navigate(activity, dest, LogBus::log)
                         }
                     } else {

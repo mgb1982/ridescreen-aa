@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">用 RideScreen 前往</string>
+    <string name="stops_title">途经点</string>
+    <string name="stops_edit">添加或更改途经点</string>
+    <string name="stops_add">添加途经点</string>
+    <string name="stops_pass">途经不停</string>
+    <string name="stops_pass_note">仅路过，不提醒</string>
+    <string name="stops_up">前移</string>
+    <string name="stops_down">后移</string>
+    <string name="stops_remove">移除</string>
+    <string name="stops_change">更改此途经点</string>
+    <string name="stops_skip">跳过</string>
+    <string name="stops_full">最多可添加 %1$d 个途经点。</string>
+    <string name="stops_missing">找不到：%1$s。可在下方搜索。</string>
+    <string name="stop_generic">途经点 %1$d</string>
+    <string name="bend_left">向左急弯</string>
+    <string name="bend_right">向右急弯</string>
+    <string name="bend_series">连续急弯</string>
+    <string name="bend_switch">急弯提醒</string>
+    <string name="bend_switch_note">设置目的地后，根据你的车速提醒。不会提示应以多快的速度过弯。</string>
+    <string name="link_searching">正在查找地点…</string>
+    <string name="link_choose">请选择一个结果</string>
+    <string name="link_unreadable">无法识别这个链接</string>
+    <string name="link_network">无法打开短链接，请改用长链接试试</string>
+    <string name="link_no_place">这个链接没有指向任何地点</string>
+    <string name="link_not_found">找不到该地点。</string>
+    <string name="link_search_failed">搜索失败，请检查网络连接。</string>
+    <string name="link_destination">目的地</string>
+</resources>

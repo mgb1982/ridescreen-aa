@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Ir con RideScreen</string>
+    <string name="stops_title">Paradas</string>
+    <string name="stops_edit">Añadir o cambiar paradas</string>
+    <string name="stops_add">Añadir una parada</string>
+    <string name="stops_pass">Pasar sin parar</string>
+    <string name="stops_pass_note">De paso, sin aviso</string>
+    <string name="stops_up">Antes</string>
+    <string name="stops_down">Después</string>
+    <string name="stops_remove">Quitar</string>
+    <string name="stops_change">Cambiar esta parada</string>
+    <string name="stops_skip">Saltar</string>
+    <string name="stops_full">Caben hasta %1$d paradas.</string>
+    <string name="stops_missing">No encuentro: %1$s. Puedes buscarlo aquí abajo.</string>
+    <string name="stop_generic">Parada %1$d</string>
+    <string name="bend_left">Curva cerrada a la izquierda</string>
+    <string name="bend_right">Curva cerrada a la derecha</string>
+    <string name="bend_series">Curvas cerradas</string>
+    <string name="bend_switch">Avisar de las curvas cerradas</string>
+    <string name="bend_switch_note">Con un destino puesto y según la velocidad que lleves. No dice a qué velocidad tomarlas.</string>
+    <string name="link_searching">Buscando el lugar…</string>
+    <string name="link_choose">Elige un resultado</string>
+    <string name="link_unreadable">No he entendido ese enlace</string>
+    <string name="link_network">No he podido abrir el enlace corto. Prueba con el largo</string>
+    <string name="link_no_place">Ese enlace no lleva a ningún lugar</string>
+    <string name="link_not_found">No encuentro ese lugar.</string>
+    <string name="link_search_failed">No se pudo buscar. Revisa la conexión.</string>
+    <string name="link_destination">Destino</string>
+</resources>

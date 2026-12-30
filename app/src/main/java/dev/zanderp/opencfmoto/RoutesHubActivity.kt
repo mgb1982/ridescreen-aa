@@ -84,6 +84,56 @@ class RoutesHubActivity : AppCompatActivity() {
         onContactPicked = null
     }
 
+    private val stopsPick = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+        if (res.resultCode == RESULT_OK) RouteStopsActivity.take()?.let { DestinationFlow.goPlace(this, it) }
+        shown = ""
+        renderDestination()
+    }
+
+    /** A shared or pasted link being read, or what came of it, under the search box. */
+    private var linkNote: String? = null
+    private var linkPlaces: List<MapPlace> = emptyList()
+    private var linkSeq = 0
+
+    /** Once per link: neither a rotation nor coming back to the tab reads it again. */
+    private fun takeLink(intent: Intent?) {
+        val text = intent?.getStringExtra(EXTRA_LINK) ?: return
+        intent.removeExtra(EXTRA_LINK)
+        val seq = ++linkSeq
+        fun note(textId: Int, found: List<MapPlace> = emptyList()) {
+            linkNote = getString(textId)
+            linkPlaces = found
+            shown = ""
+            renderDestination()
+        }
+        if (MapLink.token(text) == null) { note(R.string.link_unreadable); return }
+        note(R.string.link_searching)
+        val here = DestinationFlow.lastKnownLatLon(this)
+        Thread({
+            val out = try { MapLinkOpener.open(text, here, getString(R.string.link_destination)) }
+                catch (e: Exception) { LogBus.log("[LINK] failed: ${e.javaClass.simpleName}"); MapLinkOpener.Outcome.Failed(R.string.link_unreadable) }
+            runOnUiThread {
+                if (seq != linkSeq || isFinishing || isDestroyed) return@runOnUiThread
+                when (out) {
+                    is MapLinkOpener.Outcome.Go -> { linkNote = null; shown = ""; renderDestination(); DestinationFlow.goPlace(this, out.place) }
+                    is MapLinkOpener.Outcome.Choose -> note(R.string.link_choose, out.places)
+                    is MapLinkOpener.Outcome.Stops -> { linkNote = null; shown = ""; renderDestination(); stopsPick.launch(RouteStopsActivity.intent(this, out.places, out.missing)) }
+                    is MapLinkOpener.Outcome.Failed -> note(out.textId)
+                }
+            }
+        }, "map-link").start()
+    }
+
+    private fun linkBox(card: LinearLayout) {
+        val text = linkNote ?: return
+        card.addView(label(text, 13f, R.font.archivo_semibold, R.color.brand_gold), matchWrap(top = 8))
+        for (p in linkPlaces) card.addView(resultRow(p) { chosen ->
+            linkNote = null; linkPlaces = emptyList(); shown = ""
+            renderDestination()
+            DestinationFlow.goPlace(this, chosen)
+        }, matchWrap(top = 6))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -118,12 +168,14 @@ class RoutesHubActivity : AppCompatActivity() {
         content.addView(destBox, matchWrap(bottom = 10))
         content.addView(entriesBox)
         focusSearch = intent?.getBooleanExtra(EXTRA_FOCUS_SEARCH, false) == true
+        takeLink(intent)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         if (intent.getBooleanExtra(EXTRA_FOCUS_SEARCH, false)) { focusSearch = true; shown = ""; renderDestination() }
+        takeLink(intent)
     }
 
     override fun onResume() {
@@ -139,6 +191,12 @@ class RoutesHubActivity : AppCompatActivity() {
         super.onPause()
     }
 
+    override fun onStop() {
+        // "I don't understand that link" is not there for ever.
+        if (linkPlaces.isEmpty() && linkNote != getString(R.string.link_searching)) linkNote = null
+        super.onStop()
+    }
+
     // ── destination card ─────────────────────────────────────────────────────────────────────────
 
     private fun activeDestination(): MapPlace? =
@@ -147,7 +205,7 @@ class RoutesHubActivity : AppCompatActivity() {
     private fun renderDestination() {
         val dest = activeDestination()
         val route = ActiveRoute.current?.takeIf { dest != null && it.name == dest.name }
-        val key = if (dest == null) "none" else "${dest.name}|${route?.revision ?: 0}|${RouteWeather.enabled(this)}|" +
+        val key = if (dest == null) "none" else "${dest.name}|${route?.revision ?: 0}|${RoutePlan.revision}|${RouteWeather.enabled(this)}|" +
             if (RouteWeather.enabled(this)) System.currentTimeMillis() / WEATHER_EVERY_MS else 0L   // drawn again to ask for the weather again
         if (key == shown) return
         shown = key
@@ -155,7 +213,8 @@ class RoutesHubActivity : AppCompatActivity() {
         weatherBox = null
         searchField = null
         val card = card()
-        if (dest == null) buildSearch(card) else buildActive(card, dest, route)
+        // With a destination set, what came of a link goes first: under the weather it would not be seen.
+        if (dest == null) { buildSearch(card); linkBox(card) } else { linkBox(card); buildActive(card, dest, route) }
         destBox.addView(card)
         if (focusSearch) {
             focusSearch = false
@@ -287,7 +346,8 @@ class RoutesHubActivity : AppCompatActivity() {
         liveSearch = Runnable {
             val q = field.text?.toString()?.trim().orEmpty()
             // Live suggestions on the dash while typing (only while our own map is on the bike), as Home did.
-            if (q.length >= 2 && GpxSession.active && DashRemote.isAvailable) DashRemote.submit(q, typing = true)
+            if (q.length >= 2 && MapLink.token(q) == null && GpxSession.active && DashRemote.isAvailable) DashRemote.submit(q, typing = true)
+            if (MapLink.token(q) != null) return@Runnable   // a pasted link: "Go" reads it
             searchOnPhone(q, results, goButton) { place ->
                 hideKeyboard()
                 field.setText("")
@@ -348,6 +408,7 @@ class RoutesHubActivity : AppCompatActivity() {
             setOnClickListener { clearDestination() }
         }, LinearLayout.LayoutParams(dp(44), dp(44)))
         card.addView(top)
+        if (!dest.isLoop) stopsRows(card, dest)
         if (RouteWeather.enabled(this)) {
             val box = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -360,6 +421,28 @@ class RoutesHubActivity : AppCompatActivity() {
             renderWeather()
         }
         card.addView(optionsRow(), matchWrap(top = 8))
+    }
+
+    /** The next stop, with a way to skip it, and the list of stops to change it. */
+    private fun stopsRows(card: LinearLayout, dest: MapPlace) {
+        RoutePlan.next?.let { next ->
+            val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+            row.addView(label("${next.number}. ${next.name.ifBlank { getString(R.string.stop_generic, next.number) }}", 13f, R.font.archivo_semibold, R.color.brand_gold)
+                .apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            row.addView(label(getString(R.string.stops_skip), 13f, R.font.archivo_semibold, R.color.text_primary).apply {
+                gravity = Gravity.CENTER
+                background = round(RideColors.of(this@RoutesHubActivity, R.color.surface_high), 12, 0)
+                setPadding(dp(14), dp(10), dp(14), dp(10))
+                isClickable = true
+                setOnClickListener { RoutePlan.skipNext(); shown = ""; renderDestination() }
+            })
+            card.addView(row, matchWrap(top = 6))
+        }
+        card.addView(label("＋  " + getString(R.string.stops_edit), 13f, R.font.archivo_semibold, R.color.text_primary).apply {
+            setPadding(0, dp(12), 0, dp(10))
+            isClickable = true
+            setOnClickListener { stopsPick.launch(RouteStopsActivity.intent(this@RoutesHubActivity, RoutePlan.stops + RouteStop.of(dest))) }
+        }, matchWrap())
     }
 
     /** The X: every live map drops the navigation; with none alive the session is simply ended. */
@@ -588,6 +671,15 @@ class RoutesHubActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_FOCUS_SEARCH = "focus_search"
+        private const val EXTRA_LINK = "map_link"
+
+        /** Reads a link of a map and goes there, or lists what it found. [newTask]: from another app. */
+        fun openLink(ctx: android.content.Context, text: String, newTask: Boolean = false) {
+            ctx.startActivity(Intent(ctx, RoutesHubActivity::class.java).putExtra(EXTRA_LINK, text).addFlags(
+                if (newTask) Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                else Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP,
+            ))
+        }
         private const val WEATHER_EVERY_MS = 15 * 60_000L
     }
 }

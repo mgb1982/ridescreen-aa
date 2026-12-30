@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Поехать с RideScreen</string>
+    <string name="stops_title">Остановки</string>
+    <string name="stops_edit">Добавить или изменить остановки</string>
+    <string name="stops_add">Добавить остановку</string>
+    <string name="stops_pass">Проехать без остановки</string>
+    <string name="stops_pass_note">Проездом, без уведомления</string>
+    <string name="stops_up">Раньше</string>
+    <string name="stops_down">Позже</string>
+    <string name="stops_remove">Убрать</string>
+    <string name="stops_change">Изменить эту остановку</string>
+    <string name="stops_skip">Пропустить</string>
+    <string name="stops_full">Можно добавить до %1$d остановок.</string>
+    <string name="stops_missing">Не найдено: %1$s. Можно поискать ниже.</string>
+    <string name="stop_generic">Остановка %1$d</string>
+    <string name="bend_left">Крутой поворот налево</string>
+    <string name="bend_right">Крутой поворот направо</string>
+    <string name="bend_series">Крутые повороты</string>
+    <string name="bend_switch">Предупреждать о крутых поворотах</string>
+    <string name="bend_switch_note">Когда задан пункт назначения, с учётом вашей скорости. Не подсказывает, с какой скоростью их проходить.</string>
+    <string name="link_searching">Ищем место…</string>
+    <string name="link_choose">Выбери результат</string>
+    <string name="link_unreadable">Не удалось распознать эту ссылку</string>
+    <string name="link_network">Не удалось открыть короткую ссылку. Попробуй длинную</string>
+    <string name="link_no_place">Эта ссылка не ведёт ни к какому месту</string>
+    <string name="link_not_found">Я не нахожу это место.</string>
+    <string name="link_search_failed">Поиск не удался. Проверь подключение.</string>
+    <string name="link_destination">Пункт назначения</string>
+</resources>

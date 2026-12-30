@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Тръгни с RideScreen</string>
+    <string name="stops_title">Спирки</string>
+    <string name="stops_edit">Добави или промени спирки</string>
+    <string name="stops_add">Добави спирка</string>
+    <string name="stops_pass">Мини без спиране</string>
+    <string name="stops_pass_note">По пътя, без известие</string>
+    <string name="stops_up">По-рано</string>
+    <string name="stops_down">По-късно</string>
+    <string name="stops_remove">Махни</string>
+    <string name="stops_change">Промени тази спирка</string>
+    <string name="stops_skip">Пропусни</string>
+    <string name="stops_full">Побират се до %1$d спирки.</string>
+    <string name="stops_missing">Не намирам: %1$s. Можеш да потърсиш по-долу.</string>
+    <string name="stop_generic">Спирка %1$d</string>
+    <string name="bend_left">Остър завой наляво</string>
+    <string name="bend_right">Остър завой надясно</string>
+    <string name="bend_series">Остри завои</string>
+    <string name="bend_switch">Предупреждавай за остри завои</string>
+    <string name="bend_switch_note">При зададена дестинация и според скоростта ти. Не казва с каква скорост да ги вземеш.</string>
+    <string name="link_searching">Търсене на мястото…</string>
+    <string name="link_choose">Избери резултат</string>
+    <string name="link_unreadable">Връзката не можа да се разчете</string>
+    <string name="link_network">Късата връзка не можа да се отвори. Пробвай дългата</string>
+    <string name="link_no_place">Тази връзка не води до никакво място</string>
+    <string name="link_not_found">Не намирам това място.</string>
+    <string name="link_search_failed">Търсенето не успя. Провери връзката.</string>
+    <string name="link_destination">Дестинация</string>
+</resources>

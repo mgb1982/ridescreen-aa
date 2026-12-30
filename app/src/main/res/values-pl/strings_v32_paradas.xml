@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Jedź z RideScreen</string>
+    <string name="stops_title">Przystanki</string>
+    <string name="stops_edit">Dodaj lub zmień przystanki</string>
+    <string name="stops_add">Dodaj przystanek</string>
+    <string name="stops_pass">Przejedź bez zatrzymywania</string>
+    <string name="stops_pass_note">Po drodze, bez powiadomienia</string>
+    <string name="stops_up">Wcześniej</string>
+    <string name="stops_down">Później</string>
+    <string name="stops_remove">Usuń</string>
+    <string name="stops_change">Zmień ten przystanek</string>
+    <string name="stops_skip">Pomiń</string>
+    <string name="stops_full">Zmieści się do %1$d przystanków.</string>
+    <string name="stops_missing">Nie znaleziono: %1$s. Możesz wyszukać poniżej.</string>
+    <string name="stop_generic">Przystanek %1$d</string>
+    <string name="bend_left">Ostry zakręt w lewo</string>
+    <string name="bend_right">Ostry zakręt w prawo</string>
+    <string name="bend_series">Ostre zakręty</string>
+    <string name="bend_switch">Ostrzegaj przed ostrymi zakrętami</string>
+    <string name="bend_switch_note">Gdy ustawisz cel, zależnie od twojej prędkości. Nie podaje, z jaką prędkością je pokonać.</string>
+    <string name="link_searching">Szukam miejsca…</string>
+    <string name="link_choose">Wybierz wynik</string>
+    <string name="link_unreadable">Nie udało się odczytać tego linku</string>
+    <string name="link_network">Nie udało się otworzyć krótkiego linku. Spróbuj długiego</string>
+    <string name="link_no_place">Ten link nie prowadzi do żadnego miejsca</string>
+    <string name="link_not_found">Nie mogę znaleźć tego miejsca.</string>
+    <string name="link_search_failed">Nie udało się wyszukać. Sprawdź połączenie.</string>
+    <string name="link_destination">Miejsce docelowe</string>
+</resources>

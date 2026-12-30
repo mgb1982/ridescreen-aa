@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Pergi dengan RideScreen</string>
+    <string name="stops_title">Hentian</string>
+    <string name="stops_edit">Tambah atau tukar hentian</string>
+    <string name="stops_add">Tambah hentian</string>
+    <string name="stops_pass">Lalu tanpa berhenti</string>
+    <string name="stops_pass_note">Sambil lalu, tanpa makluman</string>
+    <string name="stops_up">Awalkan</string>
+    <string name="stops_down">Lewatkan</string>
+    <string name="stops_remove">Buang</string>
+    <string name="stops_change">Tukar hentian ini</string>
+    <string name="stops_skip">Langkau</string>
+    <string name="stops_full">Muat sehingga %1$d hentian.</string>
+    <string name="stops_missing">Tidak ditemui: %1$s. Anda boleh mencarinya di bawah.</string>
+    <string name="stop_generic">Hentian %1$d</string>
+    <string name="bend_left">Selekoh tajam ke kiri</string>
+    <string name="bend_right">Selekoh tajam ke kanan</string>
+    <string name="bend_series">Selekoh tajam berturut-turut</string>
+    <string name="bend_switch">Beri amaran selekoh tajam</string>
+    <string name="bend_switch_note">Apabila destinasi ditetapkan, mengikut kelajuan anda. Ia tidak menyatakan kelajuan untuk mengambil selekoh.</string>
+    <string name="link_searching">Mencari tempat…</string>
+    <string name="link_choose">Pilih satu hasil</string>
+    <string name="link_unreadable">Pautan itu tidak difahami</string>
+    <string name="link_network">Pautan pendek tidak dapat dibuka. Cuba yang panjang</string>
+    <string name="link_no_place">Pautan itu tidak menuju ke mana-mana tempat</string>
+    <string name="link_not_found">Saya tidak jumpa tempat itu.</string>
+    <string name="link_search_failed">Carian gagal. Semak sambungan anda.</string>
+    <string name="link_destination">Destinasi</string>
+</resources>

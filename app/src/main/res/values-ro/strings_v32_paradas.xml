@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Mergi cu RideScreen</string>
+    <string name="stops_title">Opriri</string>
+    <string name="stops_edit">Adaugă sau schimbă opriri</string>
+    <string name="stops_add">Adaugă o oprire</string>
+    <string name="stops_pass">Treci fără să oprești</string>
+    <string name="stops_pass_note">În trecere, fără anunț</string>
+    <string name="stops_up">Mai devreme</string>
+    <string name="stops_down">Mai târziu</string>
+    <string name="stops_remove">Elimină</string>
+    <string name="stops_change">Schimbă această oprire</string>
+    <string name="stops_skip">Sari</string>
+    <string name="stops_full">Încap cel mult %1$d opriri.</string>
+    <string name="stops_missing">Nu am găsit: %1$s. Poți căuta mai jos.</string>
+    <string name="stop_generic">Oprire %1$d</string>
+    <string name="bend_left">Curbă strânsă la stânga</string>
+    <string name="bend_right">Curbă strânsă la dreapta</string>
+    <string name="bend_series">Curbe strânse</string>
+    <string name="bend_switch">Avertizează la curbe strânse</string>
+    <string name="bend_switch_note">Cu o destinație setată și în funcție de viteza ta. Nu spune cu ce viteză să le iei.</string>
+    <string name="link_searching">Se caută locul…</string>
+    <string name="link_choose">Alege un rezultat</string>
+    <string name="link_unreadable">Nu am înțeles acel link</string>
+    <string name="link_network">Nu am putut deschide linkul scurt. Încearcă-l pe cel lung</string>
+    <string name="link_no_place">Acest link nu duce la niciun loc</string>
+    <string name="link_not_found">Nu găsesc acel loc.</string>
+    <string name="link_search_failed">Căutarea a eșuat. Verifică conexiunea.</string>
+    <string name="link_destination">Destinație</string>
+</resources>

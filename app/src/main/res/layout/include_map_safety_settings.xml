@@ -36,6 +36,20 @@
         android:text="@string/map_safety_voice_slow"
         android:textColor="@color/text_primary" />
 
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/map_safety_bends"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/bend_switch"
+        android:textColor="@color/text_primary" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/bend_switch_note"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
     <TextView
         android:id="@+id/map_safety_tolerance_label"
         android:layout_width="match_parent"

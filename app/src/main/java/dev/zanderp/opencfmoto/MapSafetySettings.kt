@@ -19,6 +19,7 @@ object MapSafetySettings {
         switch(R.id.map_safety_enabled, SafetySettings.dataEnabledKey)
         switch(R.id.map_safety_voice_cameras, SafetySettings.cameraVoiceKey)
         switch(R.id.map_safety_voice_slow, SafetySettings.slowDownVoiceKey)
+        switch(R.id.map_safety_bends, SafetySettings.bendsKey)
 
         val tol = SpeedLimitTolerance.current(
             prefs.getDouble(SpeedLimitTolerance.percentKey), prefs.getDouble(SpeedLimitTolerance.minimumKey),

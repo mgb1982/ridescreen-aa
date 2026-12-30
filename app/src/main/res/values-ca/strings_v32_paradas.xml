@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Anar-hi amb RideScreen</string>
+    <string name="stops_title">Parades</string>
+    <string name="stops_edit">Afegeix o canvia parades</string>
+    <string name="stops_add">Afegeix una parada</string>
+    <string name="stops_pass">Passa sense parar</string>
+    <string name="stops_pass_note">De pas, sense avís</string>
+    <string name="stops_up">Abans</string>
+    <string name="stops_down">Després</string>
+    <string name="stops_remove">Treu</string>
+    <string name="stops_change">Canvia aquesta parada</string>
+    <string name="stops_skip">Salta</string>
+    <string name="stops_full">Hi caben fins a %1$d parades.</string>
+    <string name="stops_missing">No trobo: %1$s. Pots buscar-ho aquí sota.</string>
+    <string name="stop_generic">Parada %1$d</string>
+    <string name="bend_left">Revolt tancat a l\'esquerra</string>
+    <string name="bend_right">Revolt tancat a la dreta</string>
+    <string name="bend_series">Revolts tancats</string>
+    <string name="bend_switch">Avisa dels revolts tancats</string>
+    <string name="bend_switch_note">Amb una destinació posada i segons la velocitat que portis. No diu a quina velocitat agafar-los.</string>
+    <string name="link_searching">Cercant el lloc…</string>
+    <string name="link_choose">Tria un resultat</string>
+    <string name="link_unreadable">No he entès aquest enllaç</string>
+    <string name="link_network">No he pogut obrir l’enllaç curt. Prova amb el llarg</string>
+    <string name="link_no_place">Aquest enllaç no porta a cap lloc</string>
+    <string name="link_not_found">No trobo aquest lloc.</string>
+    <string name="link_search_failed">No s\'ha pogut cercar. Revisa la connexió.</string>
+    <string name="link_destination">Destí</string>
+</resources>

@@ -86,8 +86,8 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
         if (turn != null) {
             val d = turn.distanceFromRiderM
             // Heads-up further out at speed, execute nearer to the junction.
-            val prepareM = (speedMps * 14.0).coerceIn(150.0, 700.0)
-            val executeM = (speedMps * 1.6).coerceIn(25.0, 60.0)
+            val prepareM = prepareM(speedMps)
+            val executeM = executeM(speedMps)
             val phrase = turn.instr.takeIf { it.isNotBlank() } ?: MapPhrases.current().dirPhrase(turn.dir)
             when {
                 // At the junction: short, no distance — "turn right onto X" / "turn right".
@@ -136,6 +136,9 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
         speak("${GpxNav.joinRouteSpeak(dir).replaceFirstChar { it.uppercase() }}, $dist", logged = "back to the route: $dir, ${GpxNav.formatDistance(offTrackM, units)}")
     }
 
+    /** A prompt is being spoken or waiting. */
+    val speaking: Boolean get() = focus.busy
+
     /** Speaks a text of the app, in the voice's language (see [spokenTexts]). */
     fun say(textId: Int, vararg args: Any) =
         speak(spokenTexts(context).getString(textId, *args), logged = context.resources.getResourceEntryName(textId))
@@ -151,6 +154,17 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
             if (tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) ended(id)
         } catch (_: Exception) {
             ended(id)
+        }
+    }
+
+    companion object {
+        fun prepareM(speedMps: Float) = (speedMps * 14.0).coerceIn(150.0, 700.0)
+        fun executeM(speedMps: Float) = (speedMps * 1.6).coerceIn(25.0, 60.0)
+
+        /** Whether one of the two calls of a turn [distance] metres away comes within [seconds]. */
+        fun turnDue(distance: Double, speedMps: Float, seconds: Double): Boolean {
+            val soon = maxOf(0f, speedMps) * seconds
+            return listOf(prepareM(speedMps), executeM(speedMps)).any { distance > it - 1 && distance - it <= soon }
         }
     }
 
@@ -177,6 +191,7 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
  */
 class VoiceFocus {
     private val pending = HashSet<String>()
+    val busy: Boolean @Synchronized get() = pending.isNotEmpty()
 
     /** A prompt is about to be spoken. True when focus must be requested (nothing was pending). */
     @Synchronized fun begin(id: String): Boolean {

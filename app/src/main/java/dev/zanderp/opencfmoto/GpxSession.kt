@@ -40,6 +40,7 @@ object GpxSession {
 
     fun prepareShared(route: SharedRoute, rev: String?, displayName: String, overlays: List<MapPlace> = emptyList()) {
         ActiveRoute.clear()
+        RoutePlan.clear()
         gpxReversed = false
         mode = Mode.GPX
         trackFile = null
@@ -76,6 +77,7 @@ object GpxSession {
 
     fun prepareFreeRide(overlays: List<MapPlace> = emptyList()) {
         ActiveRoute.clear()
+        RoutePlan.clear()
         sharedRoute = null; sharedRev = null
         mode = Mode.FREE_RIDE
         trackFile = null
@@ -88,6 +90,7 @@ object GpxSession {
 
     fun prepareGpx(file: File, displayName: String, overlays: List<MapPlace> = emptyList(), reversed: Boolean = false) {
         ActiveRoute.clear()
+        RoutePlan.clear()
         gpxReversed = reversed
         sharedRoute = null; sharedRev = null
         mode = Mode.GPX
@@ -101,6 +104,7 @@ object GpxSession {
 
     fun prepareNavTo(place: MapPlace, overlays: List<MapPlace> = emptyList()) {
         ActiveRoute.clear()
+        RoutePlan.begin(place)
         sharedRoute = null; sharedRev = null
         mode = Mode.NAV_TO
         trackFile = null
@@ -113,6 +117,7 @@ object GpxSession {
 
     fun clear() {
         ActiveRoute.clear()
+        RoutePlan.clear()
         sharedRoute = null; sharedRev = null
         active = false
         mode = Mode.FREE_RIDE

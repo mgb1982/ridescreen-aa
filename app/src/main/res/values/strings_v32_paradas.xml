@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Go with RideScreen</string>
+    <string name="stops_title">Stops</string>
+    <string name="stops_edit">Add or change stops</string>
+    <string name="stops_add">Add a stop</string>
+    <string name="stops_pass">Ride through without stopping</string>
+    <string name="stops_pass_note">On the way, no notice</string>
+    <string name="stops_up">Earlier</string>
+    <string name="stops_down">Later</string>
+    <string name="stops_remove">Remove</string>
+    <string name="stops_change">Change this stop</string>
+    <string name="stops_skip">Skip</string>
+    <string name="stops_full">Up to %1$d stops fit.</string>
+    <string name="stops_missing">Not found: %1$s. You can search for it below.</string>
+    <string name="stop_generic">Stop %1$d</string>
+    <string name="bend_left">Sharp bend to the left</string>
+    <string name="bend_right">Sharp bend to the right</string>
+    <string name="bend_series">Sharp bends</string>
+    <string name="bend_switch">Warn about sharp bends</string>
+    <string name="bend_switch_note">With a destination set, and depending on your speed. It does not say how fast to take them.</string>
+    <string name="link_searching">Searching…</string>
+    <string name="link_choose">Pick a result</string>
+    <string name="link_unreadable">Could not read that link</string>
+    <string name="link_network">Could not open the short link. Try the long one</string>
+    <string name="link_no_place">That link has no place in it</string>
+    <string name="link_not_found">I can\'t find that place.</string>
+    <string name="link_search_failed">Search failed. Check your connection.</string>
+    <string name="link_destination">Destination</string>
+</resources>

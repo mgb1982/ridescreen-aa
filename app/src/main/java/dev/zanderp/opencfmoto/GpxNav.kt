@@ -351,6 +351,14 @@ class GpxNav(
         return null
     }
 
+    /** Metres of the route of the turns that are announced. Empty when the route came without its turns. */
+    fun turnAlongs(): List<Double> = steps.orEmpty().mapIndexedNotNull { i, s ->
+        cumDistM.getOrNull(stepIndex[i])?.takeIf {
+            s.maneuverType != "depart" && s.maneuverType != "arrive" && isDecision(s.maneuverType, s.modifier) &&
+                dirFor(s.maneuverType, s.modifier) !in setOf(TurnDir.STRAIGHT, TurnDir.CONTINUE)
+        }
+    }
+
     private val rounds = HashMap<Int, TurnShape.Round>()
 
     /** The roundabout of step [s]: the ring goes from its own point to that of the next step. Worked out once. */

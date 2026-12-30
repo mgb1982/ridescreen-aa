@@ -185,7 +185,7 @@ object OrsRouter {
             points = pts,
             distanceM = summary?.optDouble("distance", 0.0) ?: 0.0,
             durationSec = summary?.optDouble("duration", 0.0) ?: 0.0,
-            steps = parseSteps(props, pts),
+            steps = RouteStopRules.joinLegs(parseSteps(props, pts)),
             label = label,
         )
     }

@@ -2357,7 +2357,7 @@ class MainActivity : AppCompatActivity() {
      * force-stop another app, so offer a best-effort background kill and a one-tap jump to its
      * App-info screen (guaranteed Force stop), then reconnect.
      */
-    private fun promptCloseRival() {
+    private fun promptCloseRival() = showSafely("other app dialog") {
         val appName = RivalClient.suspectLabel(this)
         val builder = com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
             .setTitle(R.string.main_rival_title)
@@ -2389,7 +2389,7 @@ class MainActivity : AppCompatActivity() {
      * Always-on VPN with connection blocking prevents pinning sockets to bike Wi-Fi (EPERM).
      * Offer a shortcut into system VPN settings; the user must disable the kill-switch or VPN.
      */
-    private fun promptVpnKillSwitch() {
+    private fun promptVpnKillSwitch() = showSafely("VPN dialog") {
         com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
             .setTitle(R.string.vpn_dialog_title)
             .setMessage(R.string.vpn_dialog_message)

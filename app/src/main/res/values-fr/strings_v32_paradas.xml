@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Y aller avec RideScreen</string>
+    <string name="stops_title">Arrêts</string>
+    <string name="stops_edit">Ajouter ou modifier des arrêts</string>
+    <string name="stops_add">Ajouter un arrêt</string>
+    <string name="stops_pass">Passer sans s\'arrêter</string>
+    <string name="stops_pass_note">Au passage, sans annonce</string>
+    <string name="stops_up">Plus tôt</string>
+    <string name="stops_down">Plus tard</string>
+    <string name="stops_remove">Retirer</string>
+    <string name="stops_change">Modifier cet arrêt</string>
+    <string name="stops_skip">Passer</string>
+    <string name="stops_full">Jusqu\'à %1$d arrêts possibles.</string>
+    <string name="stops_missing">Introuvable : %1$s. Vous pouvez chercher ci-dessous.</string>
+    <string name="stop_generic">Arrêt %1$d</string>
+    <string name="bend_left">Virage serré à gauche</string>
+    <string name="bend_right">Virage serré à droite</string>
+    <string name="bend_series">Virages serrés</string>
+    <string name="bend_switch">Signaler les virages serrés</string>
+    <string name="bend_switch_note">Avec une destination définie et selon votre vitesse. N\'indique pas à quelle vitesse les prendre.</string>
+    <string name="link_searching">Recherche du lieu…</string>
+    <string name="link_choose">Choisissez un résultat</string>
+    <string name="link_unreadable">Je n\'ai pas compris ce lien</string>
+    <string name="link_network">Je n\'ai pas pu ouvrir le lien court. Essayez avec le lien long</string>
+    <string name="link_no_place">Ce lien ne mène à aucun lieu</string>
+    <string name="link_not_found">Je ne trouve pas ce lieu.</string>
+    <string name="link_search_failed">Recherche impossible. Vérifiez la connexion.</string>
+    <string name="link_destination">Destination</string>
+</resources>

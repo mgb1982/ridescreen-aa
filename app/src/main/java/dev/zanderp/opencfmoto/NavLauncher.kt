@@ -78,6 +78,8 @@ object NavLauncher {
         lat: Double,
         lon: Double,
         label: String? = null,
+        /** Only Google Maps takes stops on the way: with them it is asked even when Waze is the chosen one. */
+        stops: List<RouteStop> = emptyList(),
         log: (String) -> Unit,
     ): Boolean {
         val coord = String.format(java.util.Locale.US, "%.6f,%.6f", lat, lon)
@@ -86,7 +88,10 @@ object NavLauncher {
         } else {
             Uri.encode(coord)
         }
-        if (NavApps.current(context) == NavApps.WAZE) {
+        val through = if (stops.isEmpty()) "" else "&waypoints=" + Uri.encode(
+            stops.joinToString("|") { String.format(java.util.Locale.US, "%.6f,%.6f", it.lat, it.lon) },
+        )
+        if (stops.isEmpty() && NavApps.current(context) == NavApps.WAZE) {
             val waze = listOf(
                 Intent(Intent.ACTION_VIEW, Uri.parse("https://waze.com/ul?ll=$coord&navigate=yes")).setPackage(NavApps.WAZE_PKG),
                 Intent(Intent.ACTION_VIEW, Uri.parse("waze://?ll=$coord&navigate=yes")),
@@ -98,7 +103,7 @@ object NavLauncher {
             Intent(
                 Intent.ACTION_VIEW,
                 Uri.parse(
-                    "https://www.google.com/maps/dir/?api=1&destination=$coord" +
+                    "https://www.google.com/maps/dir/?api=1&destination=$coord$through" +
                         "&travelmode=driving&dir_action=navigate",
                 ),
             ).setPackage(MAPS_PKG),

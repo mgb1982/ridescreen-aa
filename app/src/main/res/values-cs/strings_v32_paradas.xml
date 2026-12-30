@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Jet s RideScreen</string>
+    <string name="stops_title">Zastávky</string>
+    <string name="stops_edit">Přidat nebo změnit zastávky</string>
+    <string name="stops_add">Přidej zastávku</string>
+    <string name="stops_pass">Projet bez zastavení</string>
+    <string name="stops_pass_note">Po cestě, bez upozornění</string>
+    <string name="stops_up">Dříve</string>
+    <string name="stops_down">Později</string>
+    <string name="stops_remove">Odebrat</string>
+    <string name="stops_change">Změnit tuto zastávku</string>
+    <string name="stops_skip">Přeskočit</string>
+    <string name="stops_full">Vejde se až %1$d zastávek.</string>
+    <string name="stops_missing">Nenalezeno: %1$s. Můžeš to vyhledat níže.</string>
+    <string name="stop_generic">Zastávka %1$d</string>
+    <string name="bend_left">Ostrá zatáčka vlevo</string>
+    <string name="bend_right">Ostrá zatáčka vpravo</string>
+    <string name="bend_series">Ostré zatáčky</string>
+    <string name="bend_switch">Upozorňovat na ostré zatáčky</string>
+    <string name="bend_switch_note">Se zadaným cílem a podle tvé rychlosti. Neříká, jakou rychlostí je projet.</string>
+    <string name="link_searching">Hledání místa…</string>
+    <string name="link_choose">Vyber výsledek</string>
+    <string name="link_unreadable">Tento odkaz se nepodařilo přečíst</string>
+    <string name="link_network">Krátký odkaz se nepodařilo otevřít. Zkus dlouhý</string>
+    <string name="link_no_place">Tento odkaz nevede na žádné místo</string>
+    <string name="link_not_found">Toto místo nemůžu najít.</string>
+    <string name="link_search_failed">Hledání se nezdařilo. Zkontroluj připojení.</string>
+    <string name="link_destination">Cíl</string>
+</resources>

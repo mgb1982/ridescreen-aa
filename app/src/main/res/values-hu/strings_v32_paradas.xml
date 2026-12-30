@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Indulás a RideScreennel</string>
+    <string name="stops_title">Megállók</string>
+    <string name="stops_edit">Megállók hozzáadása vagy módosítása</string>
+    <string name="stops_add">Megálló hozzáadása</string>
+    <string name="stops_pass">Áthaladás megállás nélkül</string>
+    <string name="stops_pass_note">Útközben, jelzés nélkül</string>
+    <string name="stops_up">Előrébb</string>
+    <string name="stops_down">Hátrébb</string>
+    <string name="stops_remove">Eltávolítás</string>
+    <string name="stops_change">Megálló módosítása</string>
+    <string name="stops_skip">Kihagyás</string>
+    <string name="stops_full">Legfeljebb %1$d megálló fér el.</string>
+    <string name="stops_missing">Nem található: %1$s. Lent rákereshetsz.</string>
+    <string name="stop_generic">Megálló %1$d</string>
+    <string name="bend_left">Éles kanyar balra</string>
+    <string name="bend_right">Éles kanyar jobbra</string>
+    <string name="bend_series">Éles kanyarok</string>
+    <string name="bend_switch">Figyelmeztetés éles kanyarokra</string>
+    <string name="bend_switch_note">Beállított úti cél esetén, a sebességedtől függően. Nem mondja meg, milyen gyorsan vedd be őket.</string>
+    <string name="link_searching">Keresés…</string>
+    <string name="link_choose">Válassz egy találatot</string>
+    <string name="link_unreadable">Ezt a linket nem értem</string>
+    <string name="link_network">A rövid linket nem sikerült megnyitni. Próbáld a hosszút</string>
+    <string name="link_no_place">Ez a link nem vezet semmilyen helyre</string>
+    <string name="link_not_found">Nem találom ezt a helyet.</string>
+    <string name="link_search_failed">A keresés nem sikerült. Ellenőrizd a kapcsolatot.</string>
+    <string name="link_destination">Cél</string>
+</resources>

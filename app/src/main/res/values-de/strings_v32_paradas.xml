@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Mit RideScreen fahren</string>
+    <string name="stops_title">Stopps</string>
+    <string name="stops_edit">Stopps hinzufügen oder ändern</string>
+    <string name="stops_add">Stopp hinzufügen</string>
+    <string name="stops_pass">Ohne Halt durchfahren</string>
+    <string name="stops_pass_note">Nur Durchfahrt, ohne Hinweis</string>
+    <string name="stops_up">Früher</string>
+    <string name="stops_down">Später</string>
+    <string name="stops_remove">Entfernen</string>
+    <string name="stops_change">Diesen Stopp ändern</string>
+    <string name="stops_skip">Auslassen</string>
+    <string name="stops_full">Bis zu %1$d Stopps möglich.</string>
+    <string name="stops_missing">Nicht gefunden: %1$s. Du kannst unten danach suchen.</string>
+    <string name="stop_generic">Stopp %1$d</string>
+    <string name="bend_left">Scharfe Linkskurve</string>
+    <string name="bend_right">Scharfe Rechtskurve</string>
+    <string name="bend_series">Scharfe Kurven</string>
+    <string name="bend_switch">Vor scharfen Kurven warnen</string>
+    <string name="bend_switch_note">Mit eingestelltem Ziel und je nach deiner Geschwindigkeit. Sagt nicht, wie schnell du sie fahren sollst.</string>
+    <string name="link_searching">Ort wird gesucht…</string>
+    <string name="link_choose">Wähle ein Ergebnis</string>
+    <string name="link_unreadable">Dieser Link wurde nicht verstanden</string>
+    <string name="link_network">Der Kurzlink konnte nicht geöffnet werden. Probiere den langen</string>
+    <string name="link_no_place">Dieser Link führt zu keinem Ort</string>
+    <string name="link_not_found">Ich finde diesen Ort nicht.</string>
+    <string name="link_search_failed">Suche fehlgeschlagen. Prüfe die Verbindung.</string>
+    <string name="link_destination">Ziel</string>
+</resources>

@@ -114,6 +114,8 @@ object SafetySettings {
     const val cameraVoiceKey = "dash.safety.voiceCameras"
     /** Off: the spoken "slow down" reminders (close to a camera, and when crossing the road limit). */
     const val slowDownVoiceKey = "dash.limit.voiceSlowDown"
+    /** Off: no card and no voice for the sharp bends of the route. */
+    const val bendsKey = "dash.safety.bends"
 
     /** `stored` is the saved value, null when nothing is saved: a switch defaults to on. */
     fun isOn(stored: Boolean?): Boolean = stored ?: true

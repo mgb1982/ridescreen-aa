@@ -152,7 +152,7 @@ object OsrmRouter {
             points = pts,
             distanceM = r0.optDouble("distance", 0.0),
             durationSec = r0.optDouble("duration", 0.0),
-            steps = parseSteps(r0),
+            steps = RouteStopRules.joinLegs(parseSteps(r0)),
             label = label,
         )
     }

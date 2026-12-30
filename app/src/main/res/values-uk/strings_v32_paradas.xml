@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Їхати з RideScreen</string>
+    <string name="stops_title">Зупинки</string>
+    <string name="stops_edit">Додати або змінити зупинки</string>
+    <string name="stops_add">Додати зупинку</string>
+    <string name="stops_pass">Проїхати без зупинки</string>
+    <string name="stops_pass_note">Проїздом, без сповіщення</string>
+    <string name="stops_up">Раніше</string>
+    <string name="stops_down">Пізніше</string>
+    <string name="stops_remove">Прибрати</string>
+    <string name="stops_change">Змінити цю зупинку</string>
+    <string name="stops_skip">Пропустити</string>
+    <string name="stops_full">Можна додати до %1$d зупинок.</string>
+    <string name="stops_missing">Не знайдено: %1$s. Можна пошукати нижче.</string>
+    <string name="stop_generic">Зупинка %1$d</string>
+    <string name="bend_left">Крутий поворот ліворуч</string>
+    <string name="bend_right">Крутий поворот праворуч</string>
+    <string name="bend_series">Круті повороти</string>
+    <string name="bend_switch">Попереджати про круті повороти</string>
+    <string name="bend_switch_note">Коли задано пункт призначення, з урахуванням вашої швидкості. Не підказує, з якою швидкістю їх проходити.</string>
+    <string name="link_searching">Пошук місця…</string>
+    <string name="link_choose">Виберіть результат</string>
+    <string name="link_unreadable">Не вдалося розпізнати це посилання</string>
+    <string name="link_network">Не вдалося відкрити коротке посилання. Спробуйте довге</string>
+    <string name="link_no_place">Це посилання не веде до жодного місця</string>
+    <string name="link_not_found">Не вдається знайти це місце.</string>
+    <string name="link_search_failed">Не вдалося виконати пошук. Перевірте з’єднання.</string>
+    <string name="link_destination">Пункт призначення</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_share_label">Vai con RideScreen</string>
+    <string name="stops_title">Soste</string>
+    <string name="stops_edit">Aggiungi o cambia soste</string>
+    <string name="stops_add">Aggiungi una sosta</string>
+    <string name="stops_pass">Passa senza fermarti</string>
+    <string name="stops_pass_note">Di passaggio, senza avviso</string>
+    <string name="stops_up">Prima</string>
+    <string name="stops_down">Dopo</string>
+    <string name="stops_remove">Rimuovi</string>
+    <string name="stops_change">Cambia questa sosta</string>
+    <string name="stops_skip">Salta</string>
+    <string name="stops_full">Puoi inserire fino a %1$d soste.</string>
+    <string name="stops_missing">Non trovo: %1$s. Puoi cercare qui sotto.</string>
+    <string name="stop_generic">Sosta %1$d</string>
+    <string name="bend_left">Curva stretta a sinistra</string>
+    <string name="bend_right">Curva stretta a destra</string>
+    <string name="bend_series">Curve strette</string>
+    <string name="bend_switch">Avvisa delle curve strette</string>
+    <string name="bend_switch_note">Con una destinazione impostata e in base alla tua velocità. Non indica a che velocità affrontarle.</string>
+    <string name="link_searching">Ricerca del luogo…</string>
+    <string name="link_choose">Scegli un risultato</string>
+    <string name="link_unreadable">Non ho capito quel link</string>
+    <string name="link_network">Non ho potuto aprire il link corto. Prova con quello lungo</string>
+    <string name="link_no_place">Questo link non porta a nessun luogo</string>
+    <string name="link_not_found">Non trovo quel luogo.</string>
+    <string name="link_search_failed">Ricerca non riuscita. Controlla la connessione.</string>
+    <string name="link_destination">Destinazione</string>
+</resources>
