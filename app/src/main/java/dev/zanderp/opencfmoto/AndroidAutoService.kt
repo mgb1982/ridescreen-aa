@@ -395,7 +395,7 @@ class AndroidAutoService : Service() {
         releaseScreenWake()
         PocketCover.hide("map parked")
         try { BikeLink.prober?.stop(keepNavigation = true) } catch (_: Exception) {}
-        ConnectionState.set(Phase.WAITING_FOR_BIKE, getString(R.string.status_resume_when_bike_back))
+        ConnectionState.set(Phase.WAITING_FOR_BIKE, getString(R.string.status_resume_when_bike_back), passing = true)
         updateNotification(getString(R.string.conn_waiting_for_bike), getString(R.string.notif_map_paused))
     }
 
@@ -418,7 +418,7 @@ class AndroidAutoService : Service() {
             if (sawStream) "[AA] bike Wi-Fi gone > ${GRACE_MS / 1000}s — parking Android Auto to save battery; watching for the bike"
             else "[AA] bike never linked in ${ParkPolicy.NEVER_LINKED_MS / 1000}s — parking Android Auto to save battery; watching for the bike",
         )
-        ConnectionState.set(Phase.WAITING_FOR_BIKE, getString(R.string.status_resume_when_bike_back))
+        ConnectionState.set(Phase.WAITING_FOR_BIKE, getString(R.string.status_resume_when_bike_back), passing = true)
         tearDownAaKeepService()
         updateNotification(
             getString(R.string.conn_waiting_for_bike),
