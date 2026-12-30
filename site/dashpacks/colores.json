@@ -99,5 +99,7 @@
  "taxi-vertical": ["#BFE0F2", "#1C1C22", "#1A1430", "#FFC81F"],
  "nevera-vertical": ["#A8E2D4", "#8A0F1F", "#123A42", "#FF6A80"],
  "mesa-del-capitan-vertical": ["#C98F55", "#2C1708", "#22100A", "#FFD56A"],
- "escaner-vertical": ["#DCE7F2", "#0A4FA8", "#07101F", "#35D8FF"]
+ "escaner-vertical": ["#DCE7F2", "#0A4FA8", "#07101F", "#35D8FF"],
+ "turno-rodillos": ["#8BB8BD", "#1B1712", "#0E222B", "#FFCF4A"],
+ "cincuenta-mil": ["#F6EACB", "#8D2A1C", "#2A060B", "#FFCF8A"]
 }

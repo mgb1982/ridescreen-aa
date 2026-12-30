@@ -421,6 +421,12 @@ SEED = {
     "escaner-vertical": {
         "es": "Solo para cuadros con pantalla vertical: en uno horizontal sale cortado. El puesto de un taller de carreras, con el mapa en el centro, dos neumáticos en el escáner y las revoluciones en una fila de luces. De día y de noche.",
         "platforms": ["android", "ios"]},
+    "turno-rodillos": {
+        "es": "El cuentakilómetros por dentro, para celebrar más de 50.000 descargas: una cuadrilla tira de la cuerda durante el primer kilómetro de cada viaje y, al llegar a 050000, hay fiesta. La velocidad va en tres rodillos gigantes y las revoluciones encienden la guirnalda. De día y de noche.",
+        "platforms": ["android", "ios"]},
+    "cincuenta-mil": {
+        "es": "Un velocímetro clásico para celebrar que RideScreen ha pasado de 50.000 descargas: en el primer kilómetro de cada viaje, los rodillos giran de 049999 a 050000. Las revoluciones encienden las bombillas de la esfera. De día y de noche.",
+        "platforms": ["android", "ios"]},
 }
 NEWEST = 12                   # designs in the "just arrived" row
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "groups": [
     {
       "id": "gauges",
@@ -912,6 +912,31 @@
       },
       "group": "gauges",
       "added": "2026-12-09"
+    },
+    {
+      "id": "cincuenta-mil",
+      "version": 1,
+      "name": {
+        "es": "Cincuenta mil",
+        "en": "Fifty Thousand",
+        "ca": "Cinquanta mil"
+      },
+      "description": {
+        "es": "Un velocímetro clásico para celebrar que RideScreen ha pasado de 50.000 descargas: en el primer kilómetro de cada viaje, los rodillos giran de 049999 a 050000. Las revoluciones encienden las bombillas de la esfera. De día y de noche.",
+        "en": "A classic speedometer to celebrate over 50,000 RideScreen downloads: along the first kilometre of every trip, the rollers turn from 049999 to 050000. The revs light the bulbs round the dial. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "cincuenta-mil.rsdash",
+      "size": 2667215,
+      "sha256": "727630334953fb6ad609045bd232533093a81437618a0962d4f1f04d4080c91c",
+      "preview": "cincuenta-mil-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "gauges",
+      "added": "2026-12-30"
     },
     {
       "id": "nueva-york",
@@ -3643,6 +3668,31 @@
       },
       "group": "festive",
       "added": "2026-12-07"
+    },
+    {
+      "id": "turno-rodillos",
+      "version": 1,
+      "name": {
+        "es": "El turno de los rodillos",
+        "en": "The Roller Shift",
+        "ca": "El torn dels corrons"
+      },
+      "description": {
+        "es": "El cuentakilómetros por dentro, para celebrar más de 50.000 descargas: una cuadrilla tira de la cuerda durante el primer kilómetro de cada viaje y, al llegar a 050000, hay fiesta. La velocidad va en tres rodillos gigantes y las revoluciones encienden la guirnalda. De día y de noche.",
+        "en": "Inside the odometer, to celebrate over 50,000 downloads: a crew pulls the rope along the first kilometre of every trip and, when it reaches 050000, they throw a party. The speed is on three giant rollers and the revs light the string of bulbs. Day and night."
+      },
+      "author": "RideScreen",
+      "file": "turno-rodillos.rsdash",
+      "size": 1808361,
+      "sha256": "4a5d0b511f0c4bcdc27bbe77091e2e6672f47b1db61bd88ca61a336514fdc4b9",
+      "preview": "turno-rodillos-noche.jpg",
+      "hasMap": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "group": "festive",
+      "added": "2026-12-30"
     },
     {
       "id": "taxi-vertical",
