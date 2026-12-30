@@ -113,9 +113,14 @@ object ObdProbeUi {
                 dialog.setCancelable(true)
                 dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE)?.isEnabled = true
                 if (res.failure == null && name != null) offerLive(activity, dialog, name)
-                else io.execute { ObdLive.start(app) }
+                else io.execute { resumeLive(app) }
             }
         }
+    }
+
+    /** The test stopped the live reader. With no ride on, starting it is connecting by itself ([OtherCopy.holdsBack]). */
+    private fun resumeLive(app: android.content.Context) {
+        if (AndroidAutoService.isRunning || !OtherCopy.holdsBack(app)) ObdLive.start(app)
     }
 
     /** After a good test: keep reading this adapter while projecting (or stop doing so). */
@@ -132,6 +137,6 @@ object ObdProbeUi {
             Toast.makeText(activity, activity.getString(if (on) R.string.obd_live_enabled else R.string.obd_live_disabled, name), Toast.LENGTH_LONG).show()
             label()
         }
-        dialog.setOnDismissListener { io.execute { ObdLive.start(app) } }
+        dialog.setOnDismissListener { io.execute { resumeLive(app) } }
     }
 }

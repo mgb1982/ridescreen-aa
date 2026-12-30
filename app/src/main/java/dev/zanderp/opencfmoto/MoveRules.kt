@@ -18,6 +18,13 @@ object MoveRules {
     const val ACTION = "dev.zanderp.opencfmoto.MOVE_TO_PLAY"
     const val PLAY_STORE = "com.android.vending"
 
+    /**
+     * With both copies on the phone they grab the same ports, bike and OBD adapter (dash without picture), so the
+     * Google Play one does not connect [byItself]. What the rider asks for, and getting it back after a drop, goes on.
+     */
+    fun standsBack(store: String, otherInstalled: Boolean, byItself: Boolean): Boolean =
+        byItself && store == "play" && otherInstalled
+
     /** Room left on the phone besides what is brought over. */
     const val SPARE_BYTES = 200L * 1024 * 1024
 

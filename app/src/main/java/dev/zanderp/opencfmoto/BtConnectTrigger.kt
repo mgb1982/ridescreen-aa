@@ -82,6 +82,8 @@ class BtConnectTrigger : BroadcastReceiver() {
             LogBus.log("→ BT trigger $mac ignored — no saved bike")
             return
         }
+        // Two copies installed: the other one answers to this same Bluetooth (a session already up was handled above).
+        if (OtherCopy.holdsBack(context)) return
         // Locked from the app a moment ago: this is the same parked bike, not a new ride.
         if (!LockHold.allowsAuto(context, LockHold.Trigger.BT_CONNECTED)) return
         // The dash's Bluetooth can be up with the bike off (and the phone may connect walking past).

@@ -3,6 +3,7 @@
     <string name="other_copy_title">Tu as une autre copie installée</string>
     <string name="other_copy_body">Ce téléphone a aussi \"%1$s\", la version hors Google Play. Avec les deux en même temps, la connexion à la moto peut échouer.\n\nPour récupérer tes motos, trajets et réglages :\n1. Ouvre l’autre et va dans Réglages ▸ %2$s ▸ %3$s.\n2. Ici, touche « %4$s » et choisis ce fichier.\n3. Désinstalle l’autre.\n\nSi tu utilises la montre, installe-y la version Google Play.</string>
     <string name="other_copy_ok">Compris</string>
+    <string name="other_copy_waits">Les deux versions de RideScreen sont installées. Celle-ci ne se connecte pas toute seule : touche Connecter ou désinstalle l’autre.</string>
     <string name="tv_how_pick">Assemble, dans l’ordre, les clips filmés pendant ce trajet (lunettes, caméra d’action, téléphone…), avec ton itinéraire, ta position, ta vitesse et l’heure en incrustation. Tu choisis les vidéos : l’app ne voit que celles que tu sélectionnes.</string>
     <string name="tv_pick_clips">Choisir des vidéos</string>
     <string name="tv_none_picked">Aucune des vidéos choisies n’a été filmée pendant ce trajet.</string>

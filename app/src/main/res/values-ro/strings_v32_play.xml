@@ -3,6 +3,7 @@
     <string name="other_copy_title">Ai altă copie instalată</string>
     <string name="other_copy_body">Pe acest telefon este instalată și \"%1$s\", versiunea din afara Google Play. Cu amândouă deodată, conexiunea cu motocicleta poate da greș.\n\nCa să-ți aduci motocicletele, traseele și setările:\n1. Deschide-o pe cealaltă și mergi la Setări ▸ %2$s ▸ %3$s.\n2. Aici, atinge „%4$s” și alege acel fișier.\n3. Dezinstalează-o pe cealaltă.\n\nDacă folosești ceasul, instalează pe el versiunea din Google Play.</string>
     <string name="other_copy_ok">Am înțeles</string>
+    <string name="other_copy_waits">Ai instalate ambele versiuni RideScreen. Aceasta nu se conectează singură: atinge Conectare sau dezinstaleaz-o pe cealaltă.</string>
     <string name="tv_how_pick">Pune în ordine clipurile filmate în timpul acestui traseu (ochelari, cameră de acțiune, telefon…), cu ruta, poziția, viteza și ora afișate deasupra. Tu alegi videoclipurile: aplicația le vede doar pe cele pe care le bifezi.</string>
     <string name="tv_pick_clips">Alege videoclipuri</string>
     <string name="tv_none_picked">Niciunul dintre videoclipurile alese nu este din intervalul orar al acestui traseu.</string>

@@ -3,6 +3,7 @@
     <string name="other_copy_title">다른 사본이 설치되어 있습니다</string>
     <string name="other_copy_body">이 휴대폰에는 Google Play 밖에서 받은 \"%1$s\"도 설치되어 있습니다. 두 앱이 함께 있으면 오토바이 연결이 실패할 수 있습니다.\n\n오토바이, 주행 기록, 설정을 옮기는 방법입니다.\n1. 다른 앱을 열고 설정 ▸ %2$s ▸ %3$s로 이동합니다.\n2. 이 앱에서 «%4$s»을(를) 누르고 그 파일을 선택합니다.\n3. 다른 앱을 삭제합니다.\n\n워치를 쓴다면 워치에도 Google Play 버전을 설치하세요.</string>
     <string name="other_copy_ok">확인</string>
+    <string name="other_copy_waits">RideScreen 두 버전이 모두 설치되어 있습니다. 이 버전은 자동으로 연결되지 않습니다. «Connect»을 누르거나 다른 버전을 삭제하세요.</string>
     <string name="tv_how_pick">이번 주행 중에 찍은 클립(스마트 글라스, 액션캠, 휴대폰 등)을 순서대로 이어 붙이고, 그 위에 경로, 위치, 속도, 시간을 표시합니다. 영상은 직접 고르세요. 앱은 선택한 영상만 볼 수 있습니다.</string>
     <string name="tv_pick_clips">영상 선택</string>
     <string name="tv_none_picked">선택한 영상 중 이번 주행 시간에 찍은 것이 없습니다.</string>
