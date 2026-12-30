@@ -10,7 +10,7 @@ Changes for the RideScreen AA fork. Version 2.4 is currently a preview line, not
 - **Stops:** routes to a destination take up to eight stops, added from Routes or on the way, with the next one to skip; numbered on the map and said when reached.
 - **Links:** share a place or a route from Google Maps, Apple Maps or Waze with RideScreen, or paste the link in the search box. Short links are followed only to Google and Apple.
 - **Sharp bends:** a notice on the map and by voice, with a destination set and depending on the speed. A switch, on at first.
-- **Connection:** many fixes when connecting and reconnecting; the picture has the right size from the first connection on dashes we know; a notice when the phone closes the app in the middle of a ride, with the way to go on. Zontes 703RR in the list of bikes.
+- **Connection:** many fixes when connecting and reconnecting; the destination and its stops are kept when the bike's Wi-Fi drops and comes back; the picture has the right size from the first connection on dashes we know; a notice when the phone closes the app in the middle of a ride, with the way to go on. Zontes 703RR in the list of bikes.
 - **Clock:** QJ and other bikes with the 37501 dash.
 - **Group rides:** rules before joining, hide or report a rider.
 - **Languages and name:** Malay; the app is now called RideScreen.
