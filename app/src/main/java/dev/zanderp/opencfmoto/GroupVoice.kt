@@ -46,12 +46,12 @@ object GroupVoice {
     enum class Problem { BUSY, MIC }
 
     /**
-     * No server while the feature is off (it used to point at a test server). Turning voice on must be a conscious
-     * decision: BEFORE setting [AVAILABLE] to true, (1) put the real server's URL here and (2) redesign the keys: today
-     * the room and the sealing key both derive from the same group code ([GroupVoiceCodec]), so whoever can name the
-     * room can also decrypt it. The room must come from one secret and the key from another.
+     * TRIAL BRANCH ONLY (ride of 31 Dec 2026): the test server. Never merge this into the release branches. Before a
+     * release, (1) put the real server's URL here and (2) redesign the keys: today the room and the sealing key both
+     * derive from the same group code ([GroupVoiceCodec]), so whoever can name the room can also decrypt it. The room
+     * must come from one secret and the key from another.
      */
-    private const val URL = ""
+    private const val URL = "https://ridescreen-telemetry-test.mgb1982.workers.dev/v2/voice/"
     private const val PREFS = "group_voice"
     private const val KEY_ON = "on"
     private const val RATE = 16_000
@@ -94,11 +94,8 @@ object GroupVoice {
     fun removeListener(l: () -> Unit) { listeners.remove(l) }
     private fun changed() { main.post { for (l in listeners) l() } }
 
-    /**
-     * Not in 3.0: the trial stays in the code, with no switch on the screen and never on, until its second protocol
-     * version and a real server. A switch left on by a test build counts as off.
-     */
-    const val AVAILABLE = false
+    /** True in this trial branch only; false in every release until the second protocol version and a real server. */
+    const val AVAILABLE = true
 
     fun isOn(ctx: Context): Boolean = AVAILABLE && prefs(ctx).getBoolean(KEY_ON, false)
     fun setOn(ctx: Context, on: Boolean) {
