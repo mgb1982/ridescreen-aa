@@ -102,6 +102,8 @@ object PkeUnlock {
         val pending: Boolean = false,
         /** The order went out but nothing came back to say it was done ([PkeReply.unconfirmed]). */
         val unconfirmed: Boolean = false,
+        /** Nothing was sent: the bike was already open ([unlockNeeded]). */
+        val leftAlone: Boolean = false,
     ) {
         /** Safe to tell the rider as done. */
         val done: Boolean get() = ok && !mismatch && !unconfirmed
@@ -287,21 +289,34 @@ object PkeUnlock {
         return t
     }
 
+    /**
+     * Pure: does "Unlock when connecting" have to send the order? Some bikes seem to beep or flash at a repeated one.
+     * A live RPM or the box saying "unlocked" mean no. The engine guessed from the voltage can be minutes old, so it
+     * only counts when the box does not say. With nothing known, send.
+     */
+    internal fun unlockNeeded(locked: Boolean?, rpmRunning: Boolean, voltageRunning: Boolean): Boolean =
+        !rpmRunning && (locked ?: !voltageRunning)
+
+    private fun leftAlone(why: String): Result {
+        log("unlock when connecting: not sent, $why")
+        return Result(false, null, Action.UNLOCK, leftAlone = true)
+    }
+
     // ── the send (blocking: call it off the main thread, same contract as PkeBattery.read)
 
-    fun send(ctx: Context, action: Action): Result {
+    fun send(ctx: Context, action: Action, onlyIfClosed: Boolean = false): Result {
         // Nothing but unlock while the bike moves: locking, the seat or the fuel cap in motion is never
         // wanted, nor locking with the engine running. Refused before anything is sent to the box.
         LockEndsTrip.refusalAtTap(ctx, action)?.let {
             log("${action.label} refused: ${refusedWhy(it)}")
             return Result(false, it, action)
         }
-        val res = sendRaw(ctx, action)
+        val res = sendRaw(ctx, action, onlyIfClosed)
         try { LockEndsTrip.after(ctx, action, res) } catch (e: Exception) { log("after-lock step failed: $e") }
         return res
     }
 
-    private fun sendRaw(ctx: Context, action: Action): Result {
+    private fun sendRaw(ctx: Context, action: Action, onlyIfClosed: Boolean): Result {
         val pke = PkeBattery.code(ctx)
         if (pke.length < 8) return Result(false, Failure.NO_CODE)
         val mcu = mcuId(ctx)
@@ -316,7 +331,11 @@ object PkeUnlock {
         }
         val adapter = ctx.getSystemService(BluetoothManager::class.java)?.adapter
         if (adapter == null || !adapter.isEnabled) return Result(false, Failure.BLUETOOTH_OFF)
-        log("sending '${action.label}' to the keyless box for PKE …${pke.takeLast(4)}")
+        // Read before taking the box: the OBD reader pauses while we hold it.
+        val rpmRunning = onlyIfClosed && ObdLive.engineRunning() == true
+        if (rpmRunning) return leftAlone("the engine is running (OBD)")
+        val voltageRunning = onlyIfClosed && PkeBattery.engineState(ctx) == true
+        log("${if (onlyIfClosed) "checking, then " else ""}sending '${action.label}' to the keyless box for PKE …${pke.takeLast(4)}")
         sending = true
         val t0 = SystemClock.elapsedRealtime()
         val link: Link
@@ -336,6 +355,14 @@ object PkeUnlock {
         }
         var handedOff = false
         try {
+            if (onlyIfClosed) {
+                // Same link, one read-only query; a box that does not answer costs a second.
+                val locked = readStateAt(link, pke, SystemClock.elapsedRealtime(), 0L, timeoutMs = 1_000L)
+                if (!unlockNeeded(locked, rpmRunning, voltageRunning)) {
+                    if (locked != null) PkeBattery.noteLocked(ctx, locked)
+                    return leftAlone(if (locked == false) "the bike is already unlocked" else "the engine is running (battery voltage)")
+                }
+            }
             val tChallenge = SystemClock.elapsedRealtime()
             val challengeReply = ask(link, pke, "*BT,$pke,10,008#".toByteArray(Charsets.US_ASCII), "008", 6_000)
                 ?: return Result(false, Failure.NO_CHALLENGE)
@@ -418,7 +445,7 @@ object PkeUnlock {
     }
 
     /** One read-only `001,7` on the command's link, [atMs] after the write. Null: no answer / link gone. */
-    private fun readStateAt(link: Link, pke: String, tWrite: Long, atMs: Long): Boolean? {
+    private fun readStateAt(link: Link, pke: String, tWrite: Long, atMs: Long, timeoutMs: Long = 2_000L): Boolean? {
         val wait = atMs - (SystemClock.elapsedRealtime() - tWrite)
         if (wait > 0) runCatching { Thread.sleep(wait) }
         if (!link.alive) return null
@@ -427,7 +454,7 @@ object PkeUnlock {
         val ok = writeBytes(link, bytes)
         log("→ ${masked(String(bytes, Charsets.US_ASCII), pke)}${if (ok) "" else " (write refused)"}")
         var locked: Boolean? = null
-        val until = SystemClock.elapsedRealtime() + 2_000
+        val until = SystemClock.elapsedRealtime() + timeoutMs
         while (ok && locked == null) {
             val left = until - SystemClock.elapsedRealtime()
             if (left <= 0) break
