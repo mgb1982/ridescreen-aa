@@ -168,7 +168,7 @@ class AaCompositor(private val log: (String) -> Unit) {
         override fun run() {
             val build = liveBuild ?: return
             windowCached = try { aaWindow() } catch (_: Exception) { false }
-            if (!linkIdle && canvasW > 0 && canvasH > 0 && windowSurface != EGL14.EGL_NO_SURFACE &&
+            if (showBuild == null && !linkIdle && canvasW > 0 && canvasH > 0 && windowSurface != EGL14.EGL_NO_SURFACE &&
                 cardUntil <= android.os.SystemClock.uptimeMillis()) {
                 // The dashboard fills the whole bike canvas: rider margins are for Android Auto, and
                 // the area outside them would otherwise stay black (a bar on top on the 125X).
@@ -183,6 +183,33 @@ class AaCompositor(private val log: (String) -> Unit) {
                 }
             }
             handler.postDelayed(this, LIVE_TICK_MS)
+        }
+    }
+
+    // "Lift-off" ([LiftOff]): like the live layer but in motion, over it and over Android Auto. A card (a crash alert)
+    // goes over it, and ends it.
+    @Volatile private var showBuild: ((Int, Int) -> Bitmap?)? = null
+    private val SHOW_TICK_MS = 42L
+
+    fun setShow(build: ((Int, Int) -> Bitmap?)?) {
+        handler.post {
+            handler.removeCallbacks(showTick)
+            val was = showBuild != null
+            showBuild = build
+            if (build != null) showTick.run()
+            else if (was) { cardKeep = false; liveForce = true; if (windowSurface != EGL14.EGL_NO_SURFACE) drawFrame() }
+        }
+    }
+
+    private val showTick = object : Runnable {
+        override fun run() {
+            val build = showBuild ?: return
+            val t0 = android.os.SystemClock.uptimeMillis()
+            if (cardUntil <= t0 && canvasW > 0 && canvasH > 0 && windowSurface != EGL14.EGL_NO_SURFACE) {
+                val bmp = try { build(canvasW, canvasH) } catch (e: Exception) { log("[LIFTOFF] draw failed: $e"); null }
+                if (bmp != null) { cardPending = bmp; cardKeep = true; cardFullCanvas = true; drawFrame() }
+            }
+            handler.postDelayed(this, (SHOW_TICK_MS - (android.os.SystemClock.uptimeMillis() - t0)).coerceAtLeast(8))
         }
     }
 
@@ -220,6 +247,7 @@ class AaCompositor(private val log: (String) -> Unit) {
     }
 
     private fun presentCard(bmp: Bitmap, w: Int, h: Int, ms: Long) {
+        if (showBuild != null) LiftOff.stop("a notice")
         cardPending = bmp
         cardKeep = false
         cardFullCanvas = false
@@ -683,6 +711,7 @@ class AaCompositor(private val log: (String) -> Unit) {
         hasContent = true
         // Custom dashboard on the dash: the frame stays latched (decoder keeps flowing) but isn't drawn,
         // unless the dashboard has an Android Auto window (then it is drawn at the usual frame cap).
+        if (showBuild != null) return
         if (liveBuild != null && cardUntil <= android.os.SystemClock.uptimeMillis() && !windowOn()) return
         // Throttle live frames to the power-mode cap. A too-soon frame is kept (texture already
         // latched above) and drawn by the keep-alive tick, so we cap the rate without losing motion.
@@ -748,7 +777,7 @@ class AaCompositor(private val log: (String) -> Unit) {
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT)
 
         // Welcome / goodbye card: replaces the AA frame on the bike output while it lasts.
-        if (target === windowSurface && (cardUntil > android.os.SystemClock.uptimeMillis() || liveBuild != null)) {
+        if (target === windowSurface && (cardUntil > android.os.SystemClock.uptimeMillis() || liveBuild != null || showBuild != null)) {
             drawCard(0, 0, canvasW, canvasH)
             if (cardUntil <= android.os.SystemClock.uptimeMillis() && liveBuild != null && hasContent && windowOn()) drawAaWindow(0, 0, canvasW, canvasH)
             EGLExt.eglPresentationTimeANDROID(eglDisplay, target, System.nanoTime())
@@ -761,7 +790,7 @@ class AaCompositor(private val log: (String) -> Unit) {
         if (target === previewSurface) {
             val now = android.os.SystemClock.uptimeMillis()
             val mirror = previewW > 0 && previewH > 0 && canvasW > 0 && canvasH > 0 && cardTex != 0 && cardProg != 0 &&
-                (cardUntil > now || liveBuild != null)
+                (cardUntil > now || liveBuild != null || showBuild != null)
             previewMirror = mirror
             if (mirror) {
                 val r = AaWindowLayout.fit(AaWindowLayout.Box(0, 0, previewW, previewH), canvasW, canvasH)
@@ -837,7 +866,7 @@ class AaCompositor(private val log: (String) -> Unit) {
         return if (src != null) MirrorHit(true, src.first, src.second) else MirrorHit(false, cx, cy)
     }
 
-    private fun windowOn(): Boolean = windowCached && liveBuild != null
+    private fun windowOn(): Boolean = windowCached && liveBuild != null && showBuild == null
 
     /** Where the Android Auto picture goes in the dashboard's window: zoomed so its shortcut bar is cut off. */
     private fun windowPlacement(win: AaWindowLayout.Box): AaWindowLayout.Placement {

@@ -13,6 +13,8 @@ enum class HubItem {
     GARAGE, PKE_BATTERY, PKE_LOCK, OBD, BIKE_DATA, OBD_THROTTLE, CHRONO, MAINTENANCE, FUEL, CRASH,
     // Bike, "More": what used to sit on Home (3.1)
     REMOTE_PAD, HANDLEBAR, CONNECT_MODE,
+    // The film before setting off (3.2)
+    LIFTOFF,
     // Routes (3.1; the others it lists are shared with Trips)
     ROUTES_MY, PLANNER, IMPORT_GPX,
 }
@@ -40,6 +42,7 @@ object HubEntries {
 
     fun bike(): List<HubSlot> = listOf(
         HubSlot(HubItem.GARAGE),
+        HubSlot(HubItem.LIFTOFF),
         HubSlot(HubItem.PKE_BATTERY),
         HubSlot(HubItem.PKE_LOCK),
         HubSlot(HubItem.OBD),

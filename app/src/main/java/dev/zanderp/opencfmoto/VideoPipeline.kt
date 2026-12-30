@@ -388,12 +388,15 @@ class VideoPipeline(
                 "fit=$fit power=${power.fps}fps")
             try { DashCards.onDashReady(context, this) } catch (e: Exception) { log("[CARD] welcome failed: $e") }
             try { DashboardMode.onDashReady(context, this) } catch (e: Exception) { log("[DASHBOARD] start failed: $e") }
+            LiftOff.onDashReady(context)
         }
     }
 
     /** v2.4: show a card on the dash instead of Android Auto for [ms] (null build = nothing). */
     fun showCard(ms: Long, build: (Int, Int) -> android.graphics.Bitmap?) { aaCompositor?.showCard(ms, build) }
     fun clearCard() { aaCompositor?.clearCard() }
+    /** "Lift-off" ([LiftOff]) instead of Android Auto and of the dashboard; null puts them back. */
+    fun setShow(build: ((Int, Int) -> android.graphics.Bitmap?)?) { aaCompositor?.setShow(build) }
 
     /** v2.4: custom dashboard instead of Android Auto until switched off with null. */
     fun setLiveLayer(build: ((Int, Int) -> android.graphics.Bitmap?)?, sig: (() -> Any?)? = null, window: (() -> Boolean)? = null) {
@@ -625,6 +628,7 @@ class VideoPipeline(
             presentation = pres
             liveMap = this
             DashboardMode.onMapReady(context)
+            LiftOff.onDashReady(context)
             // Screen + FGS wake so phone sleep / background doesn't stall VirtualDisplay.
             AppHttp.ensureCellularUplink()
             AndroidAutoService.setGpxScreenWake(context, true)

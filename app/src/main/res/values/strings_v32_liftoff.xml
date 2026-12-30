@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lo_title">Lift-off</string>
+    <string name="lo_sub">A film on the dash before you set off</string>
+    <string name="lo_about">Your bike, the Earth from space and a dive to where you are, on the dash and with sound. With a destination set, it also flies over the route. Only with the bike stopped: it ends as soon as you move off.</string>
+    <string name="lo_go">Launch</string>
+    <string name="lo_stop">Stop</string>
+    <string name="lo_sound">Sound</string>
+    <string name="lo_voice">Voice</string>
+    <string name="lo_auto">By itself when the bike connects</string>
+    <string name="lo_wait">Getting it ready: %1$d %%</string>
+    <string name="lo_moving">Only with the bike stopped</string>
+    <string name="lo_no_place">The phone does not know where it is yet. Open the map for a moment and try again.</string>
+    <string name="lo_phone_only">Nothing is connected: it plays here, on the phone.</string>
+    <string name="lo_on_dash">It plays on the dash and here at once.</string>
+    <string name="lo_ready">ALL SET</string>
+    <string name="lo_end">LET\'S RIDE</string>
+    <string name="lo_team">%1$d RIDERS</string>
+    <string name="lo_altitude">ALTITUDE</string>
+    <string name="lo_tyres">TYRES</string>
+    <string name="lo_range">RANGE</string>
+    <string name="lo_fuel">FUEL</string>
+    <string name="lo_engine">ENGINE</string>
+    <string name="lo_battery">BATTERY</string>
+    <string name="lo_outside">OUTSIDE</string>
+    <string name="lo_place">POSITION</string>
+    <string name="lo_phone">PHONE</string>
+    <string name="lo_dash">DASH</string>
+    <string name="lo_say_tyres">Tyres, %1$s at the front and %2$s at the rear.</string>
+    <string name="lo_say_range">Range, %1$d kilometres.</string>
+    <string name="lo_say_range_mi">Range, %1$d miles.</string>
+    <string name="lo_say_team">You are %1$d in the group.</string>
+    <string name="lo_say_ready">All set.</string>
+    <string name="lo_say_go">Let\'s ride.</string>
+</resources>
