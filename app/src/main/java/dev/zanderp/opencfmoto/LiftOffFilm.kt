@@ -17,7 +17,11 @@ import org.maplibre.android.snapshotter.MapSnapshotter
  * diving from space to a street would show grey squares while its tiles come; this way it never does, and it is the same
  * over Android Auto, where there is no map of ours to move. Main thread, except [frame].
  */
-internal class LiftOffFilm(private val ctx: Context, val w: Int, val h: Int, private val style: String, val cams: List<LiftOffPlan.Cam>) {
+internal class LiftOffFilm(private val ctx: Context, val w: Int, val h: Int, private val style: String, val cams: List<LiftOffPlan.Cam>, val fps: Int = LiftOffPlan.FPS, private val store: LiftOffStore? = null) {
+    /** The welcome's: first every other picture, enough to be seen, and then the ones between. */
+    private val order: IntArray = LiftOffPlan.order(cams.size, store != null)
+    /** How many make a film that can be seen. */
+    val enough: Int = if (store != null) (cams.size + 1) / 2 else cams.size
     private val shots = arrayOfNulls<ByteArray>(cams.size)
     private var snapper: MapSnapshotter? = null
     private val pack = Executors.newSingleThreadExecutor { r -> Thread(r, "liftoff-film").apply { isDaemon = true } }
@@ -33,13 +37,28 @@ internal class LiftOffFilm(private val ctx: Context, val w: Int, val h: Int, pri
     val pace: Double get() = if (done == 0) 1000.0 else (SystemClock.elapsedRealtime() - startedAt).toDouble() / done
 
     fun start() {
+        val s = store
+        if (s == null) { film(); return }
+        // The one made here another day will do.
+        pack.execute {
+            val old = try { s.load(this) } catch (_: Exception) { null } catch (_: OutOfMemoryError) { null }
+            if (old != null) {
+                for (i in shots.indices) shots[i] = old[i]
+                startedAt = SystemClock.elapsedRealtime()
+                done = cams.size
+                LogBus.log("[LIFTOFF] film of ${cams.size} pictures kept from before")
+            } else main.post { if (!cancelled) film() }
+        }
+    }
+
+    private fun film() {
         AppHttp.ensureCellularUplink()
         try {
             org.maplibre.android.MapLibre.getInstance(ctx.applicationContext)
             try { org.maplibre.android.module.http.HttpRequestUtil.setOkHttpClient(AppHttp.mapLibreOkHttpClient()) } catch (_: Exception) {}
             startedAt = SystemClock.elapsedRealtime()
             snapper = MapSnapshotter(ctx.applicationContext, MapSnapshotter.Options(w, h).withPixelRatio(1f).withLogo(false).withAttribution(false)
-                .withStyleBuilder(org.maplibre.android.maps.Style.Builder().fromJson(style)).withCameraPosition(position(cams[0])))
+                .withStyleBuilder(org.maplibre.android.maps.Style.Builder().fromJson(style)).withCameraPosition(position(cams[order[0]])))
             shoot(0)
         } catch (e: Exception) { fail(e.toString()) }
     }
@@ -53,10 +72,12 @@ internal class LiftOffFilm(private val ctx: Context, val w: Int, val h: Int, pri
         if (i >= cams.size) {
             LogBus.log("[LIFTOFF] film of ${cams.size} pictures ready, ${pace.toInt()} ms each, ${shots.sumOf { it?.size ?: 0 } / 1024} KB")
             snapper = null
+            val to = store
+            if (to != null) pack.execute { try { to.save(this, shots) } catch (e: Exception) { LogBus.log("[LIFTOFF] film not kept: $e") } }
             return
         }
         try {
-            s.setCameraPosition(position(cams[i]))
+            s.setCameraPosition(position(cams[order[i]]))
             s.start({ shot ->
                 if (cancelled) return@start
                 val bmp = shot.bitmap
@@ -64,7 +85,7 @@ internal class LiftOffFilm(private val ctx: Context, val w: Int, val h: Int, pri
                     try {
                         val out = ByteArrayOutputStream(64 * 1024)
                         bmp.compress(Bitmap.CompressFormat.JPEG, 86, out)
-                        shots[i] = out.toByteArray()
+                        shots[order[i]] = out.toByteArray()
                         done = i + 1
                     } catch (e: Throwable) { failed = true }
                 }
@@ -94,7 +115,7 @@ internal class LiftOffFilm(private val ctx: Context, val w: Int, val h: Int, pri
 
     /** The picture [i], or the latest one there is before it; null when there is none at all. Any thread. */
     @Synchronized fun frame(i: Int): Bitmap? {
-        var k = minOf(i, cams.size - 1, done - 1)
+        var k = minOf(i, cams.size - 1)
         while (k >= 0 && shots[k] == null) k--
         if (k < 0) return null
         if (k == heldAt) return held

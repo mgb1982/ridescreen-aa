@@ -1116,6 +1116,7 @@ class MainActivity : AppCompatActivity() {
         if (ProjectionHolder.projection == null) MirrorOrientationLock.clear(this)
         try { AndroidAutoService.regainForegroundTypes(this) } catch (_: Exception) {}
         try { if (!ClosedByPhone.maybeExplain(this)) BackgroundLocationAsk.maybeAsk(this) } catch (_: Exception) {}
+        LiftOff.expectSoon(this)
         renderQuickDestinations()
         renderDashCard(redrawPreview = true)
         renderGroupCard()
@@ -3300,6 +3301,7 @@ class MainActivity : AppCompatActivity() {
             applyProfile(saved)
             if (!WifiGate.ensureEnabledOrPrompt(this)) return
             ConnectionState.set(Phase.JOINING_WIFI, BikeMemory.lastBikeName(this) ?: saved.ssid)
+            LiftOff.expect(this)
             AndroidAutoService.startForMap(this) {
                 try {
                     joinWifi(saved, gateOnAaSteady = false)

@@ -628,7 +628,7 @@ class VideoPipeline(
             presentation = pres
             liveMap = this
             DashboardMode.onMapReady(context)
-            LiftOff.onDashReady(context)
+            if (lastPullMs > 0L) LiftOff.onMapSeen(context)   // the dash is asking already, as it mostly is
             // Screen + FGS wake so phone sleep / background doesn't stall VirtualDisplay.
             AppHttp.ensureCellularUplink()
             AndroidAutoService.setGpxScreenWake(context, true)
@@ -1008,6 +1008,8 @@ class VideoPipeline(
         loss.onReattach(now, wasPulling)
         lastPullMs = now
         if (linkPaused) resumeAfterIdleLink("bike attached")
+        // The map was there first, drawn for nobody: now somebody sees it.
+        if (liveMap === this) LiftOff.onMapSeen(context)
         frameQueue.clear()
         awaitKeyframe = true
         try {

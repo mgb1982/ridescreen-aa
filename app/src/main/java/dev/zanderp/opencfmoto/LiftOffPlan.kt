@@ -33,6 +33,16 @@ internal object LiftOffPlan {
     const val WORDS_MS = 2_700L
     const val OUT_MS = 700L
 
+    // The welcome: the globe with the hour's greeting and the weather, and a shorter fall. Fewer pictures, to have them sooner.
+    const val HELLO_FPS = 14
+    /** The greeting is on for this long at least, and while the film is not ready, up to [HELLO_MAX_MS]. */
+    const val HELLO_MS = 3_600L
+    const val HELLO_MAX_MS = 15_000L
+    const val HELLO_DIVE_MS = 4_200L
+    const val HELLO_ORBIT_MS = 3_400L
+    /** Degrees a second the Earth turns under the greeting. */
+    const val HELLO_SPIN = 9.0
+
     /** Zoom where the film takes over from the globe. */
     const val FROM_ZOOM = 2.6
     const val GROUND_ZOOM = 16.4
@@ -43,16 +53,20 @@ internal object LiftOffPlan {
     /** From this speed the bike is not stopped: no film, and one that is playing ends at once. */
     const val MOVING_KMH = 5.0
 
-    enum class Part { BOOT, CHECK, TEAM, GLOBE, FILM, OUT, DONE }
+    enum class Part { HELLO, BOOT, CHECK, TEAM, GLOBE, FILM, OUT, DONE }
     class At(val part: Part, val ms: Long, val length: Long) { val share: Float get() = (ms.toFloat() / length).coerceIn(0f, 1f) }
 
-    class Times(team: Boolean, filmMs: Long?) {
-        private val parts = buildList {
-            add(Part.BOOT to BOOT_MS); add(Part.CHECK to CHECK_MS)
-            if (team) add(Part.TEAM to TEAM_MS)
+    class Times(team: Boolean, filmMs: Long?, hello: Boolean = false) {
+        /** How long the greeting is on. It can grow while it is the greeting that is on. */
+        @Volatile var helloMs: Long = HELLO_MS
+        private val rest = buildList {
+            if (!hello) { add(Part.BOOT to BOOT_MS); add(Part.CHECK to CHECK_MS) }
+            if (team && !hello) add(Part.TEAM to TEAM_MS)
             add(Part.GLOBE to GLOBE_MS); add(Part.FILM to (filmMs ?: PLAIN_END_MS)); add(Part.OUT to OUT_MS)
         }
-        val total: Long = parts.sumOf { it.second }
+        private val greets = hello
+        private val parts: List<Pair<Part, Long>> get() = if (greets) listOf(Part.HELLO to helloMs) + rest else rest
+        val total: Long get() = parts.sumOf { it.second }
         fun start(part: Part): Long {
             var at = 0L
             for ((p, ms) in parts) { if (p == part) return at; at += ms }
@@ -145,8 +159,8 @@ internal object LiftOffPlan {
         (ln(MPP0 * cos(Math.toRadians(lat)) * frames * 24 / lengthM.coerceAtLeast(1.0)) / ln(2.0)).coerceIn(8.0, 14.2)
 
     /** Every picture of the film. [route] from the bike to where it is going, already found [flyable]; it is flown backwards. */
-    fun cameras(rider: Spot, heading: Double, route: List<Spot>?): List<Cam> {
-        fun n(ms: Long) = (ms * FPS / 1000).toInt()
+    fun cameras(rider: Spot, heading: Double, route: List<Spot>?, hello: Boolean = false): List<Cam> {
+        fun n(ms: Long) = (ms * (if (hello) HELLO_FPS else FPS) / 1000).toInt()
         val out = ArrayList<Cam>()
         val fly = if (route == null) null else n(FLY_MS).let { k ->
             // From the destination to the bike, with the corners of the road taken away: a plane, not a car.
@@ -161,8 +175,8 @@ internal object LiftOffPlan {
         val length = route?.zipWithNext()?.sumOf { (a, b) -> metres(a, b) } ?: 0.0
         val mid = if (fly == null) GROUND_ZOOM else flyZoom(length, n(FLY_MS), rider.lat)
         val first = fly?.first() ?: rider
-        val course0 = if (fly == null) heading else course(fly[0], fly[fly.size / 8])
-        val dive = n(DIVE_MS)
+        val course0 = if (hello) heading - 120 else if (fly == null) heading else course(fly[0], fly[fly.size / 8])
+        val dive = n(if (hello) HELLO_DIVE_MS else DIVE_MS)
         for (i in 0 until dive) {
             val t = i.toDouble() / dive
             val e = 0.35 * t + 0.65 * ease(t)
@@ -187,7 +201,7 @@ internal object LiftOffPlan {
                 out += Cam(mix(from.lat, rider.lat, ease(t * 2)), mix(from.lon, rider.lon, ease(t * 2)), mix(mid, GROUND_ZOOM, ease(t)), out.last().bearing, TILT, t > 0.4)
             }
         }
-        val k = n(ORBIT_MS)
+        val k = n(if (hello) HELLO_ORBIT_MS else ORBIT_MS)
         // Round the bike, to end looking where it looks.
         for (i in 0 until k) {
             val t = (i + 1.0) / k
@@ -213,14 +227,21 @@ internal object LiftOffPlan {
         return cams.mapIndexed { i, c -> c.copy(bearing = ((soft[i] % 360) + 360) % 360) }
     }
 
+    /** The welcome is for setting off: not on the way back from a cut in the middle of a ride. */
+    fun greets(kmh: Double?, riddenM: Double?, sinceLastMs: Long?): Boolean =
+        !moving(kmh) && (riddenM ?: 0.0) < 300 && (sinceLastMs == null || sinceLastMs > 10 * 60_000L)
+
     fun short(deg: Double): Double = ((deg % 360) + 540) % 360 - 180
 
+    /** In which order the pictures are made: one after another, or [sketch]: every other one first. */
+    fun order(n: Int, sketch: Boolean): IntArray = if (!sketch) IntArray(n) { it } else ((0 until n step 2) + (1 until n step 2)).toIntArray()
+
     /** Whether the film can start: by the time its first filmed picture is due, will the rest keep ahead of the eye? */
-    fun ready(done: Int, all: Int, msPerFrame: Double, untilFilmMs: Long): Boolean {
+    fun ready(done: Int, all: Int, msPerFrame: Double, untilFilmMs: Long, fps: Int = FPS): Boolean {
         if (done >= all) return true
         if (done < 12) return false
         val needed = (all - done) * msPerFrame * 1.25
-        return needed <= untilFilmMs + all * 1000.0 / FPS * 0.5
+        return needed <= untilFilmMs + all * 1000.0 / fps * 0.5
     }
 
     /** Softens the last figures of the altimeter: 30.580 km, 4.010 km, 312 km, 9,4 km, 812 m. */
