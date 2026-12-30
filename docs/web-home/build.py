@@ -170,6 +170,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
           <a class="btn" data-apk href="{APK}">{DOWN}<span><span class="largo">{e("cta_android_pre")}</span>{e("cta_android")}<small>{e("cta_android_sub")}</small></span></a>
           {badge}
         </div>
+        <p class="cifra">{e("downloads")}</p>
       </div>
       <div class="cuadro">
         <div class="bisel"><img id="cara" src="{root}img/hero/costa-sunset-mapa-dia.webp" width="1600" height="832" decoding="sync" fetchpriority="high" alt="{html.escape(t["dash_alt_day"].replace("{name}", first))}"></div>
