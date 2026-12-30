@@ -202,9 +202,9 @@ object BikeLink {
         }
     }
 
-    /** The status line in the rider's language; the log keeps [english]. */
+    /** The status line in the rider's language; the log keeps [english]. It gives way to the bike's name once connected. */
     private fun say(phase: Phase, text: Int, english: String) =
-        ConnectionState.set(phase, appContext?.getString(text) ?: english, english)
+        ConnectionState.set(phase, appContext?.getString(text) ?: english, english, passing = true)
 
     private fun fail(cause: Cause, text: Int) = ConnectionState.fail(cause, appContext?.getString(text) ?: cause.id)
 }
