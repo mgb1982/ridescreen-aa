@@ -8,6 +8,7 @@
     <string name="lo_sound">So</string>
     <string name="lo_voice">Veu</string>
     <string name="lo_auto">Sola, en connectar la moto</string>
+    <string name="lo_hello">Benvinguda curta amb el temps, al mapa de RideScreen</string>
     <string name="lo_wait">Preparant-la: %1$d %%</string>
     <string name="lo_moving">Només amb la moto parada</string>
     <string name="lo_no_place">El mòbil encara no sap on és. Obre el mapa un moment i torna-ho a provar.</string>

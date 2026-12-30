@@ -195,6 +195,19 @@ object DashCards {
     /** Cached outside temperature in °C (at most one hour old), or null: lets the dashboard show it without its own request. */
     fun cachedTempC(ctx: Context): Int? = wx(ctx)?.takeIf { tempIsCurrent(it.at, System.currentTimeMillis()) }?.temp
 
+    /** The weather in words for the welcome over the map ([LiftOff]); null without a forecast of the last hours. */
+    internal fun skyInWords(ctx: Context): LiftOffInfo.Sky? = wx(ctx)?.let { f ->
+        val (icon, words) = skyEmojiText(ctx, f.code)
+        val degrees = if (Fmt.imperial(ctx)) Math.round(f.temp * 9 / 5.0 + 32).toInt() else f.temp
+        LiftOffInfo.Sky("$degrees°", icon, words, if (f.rainSoon >= 60) ctx.getString(R.string.dc_rain_soon, f.rainSoon) else null)
+    }
+
+    /** "Good morning" and the others, by the clock. */
+    internal fun greeting(ctx: Context): String {
+        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        return ctx.getString(when { hour < 6 || hour >= 21 -> R.string.dc_good_evening; hour < 14 -> R.string.dc_good_morning; else -> R.string.dc_good_afternoon })
+    }
+
     fun refreshWeather(ctx: Context) {
         val now = System.currentTimeMillis()
         if (now - lastWxAt < WX_EVERY_MS) return

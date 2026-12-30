@@ -13,6 +13,7 @@ Changes for the RideScreen AA fork. Version 2.4 is currently a preview line, not
 - **Connection:** many fixes when connecting and reconnecting; the destination and its stops are kept when the bike's Wi-Fi drops and comes back; the picture has the right size from the first connection on dashes we know; a notice when the phone closes the app in the middle of a ride, with the way to go on. Zontes 703RR in the list of bikes.
 - **Clock:** QJ and other bikes with the 37501 dash.
 - **Group rides:** rules before joining, hide or report a rider.
+- **Lift-off and welcome (trial):** a film on the dash before setting off, from space down to the bike and over the route, with the group; and a short welcome with the weather when the bike connects with our own map. Only with the bike stopped. Each has its switch in Bike ▸ Lift-off.
 - **Languages and name:** Malay; the app is now called RideScreen.
 
 ## 3.1

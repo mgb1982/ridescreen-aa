@@ -29,7 +29,12 @@ internal class LiftOffInfo(
     val riders: List<Rider>, val more: Int,
     val rider: LiftOffPlan.Spot, val groundM: Double?, val route: String?,
     val speedMax: Int, val rpmMax: Int, val speedUnit: String, val nowMs: Long,
+    /** The welcome instead of the whole film: how it greets. */
+    val hello: String? = null,
+    /** Asked again while it is on: it may come in the meantime. */
+    val sky: () -> Sky? = { null },
 ) {
+    class Sky(val temp: String, val icon: String, val words: String, val rain: String?)
     class Rider(val name: String, val initials: String, val colour: Int, val photo: Bitmap?)
 }
 
@@ -66,10 +71,11 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
         floor = AaWindowLayout.visibleBottom(cw, ch).toFloat()
         val at = times.at(ms)
         when (at.part) {
+            Part.HELLO -> { c.drawColor(Color.BLACK); hello(c, at.ms) }
             Part.BOOT -> { c.drawColor(Color.BLACK); ground(c, ms, at.share); boot(c, at.ms) }
             Part.CHECK -> { c.drawColor(Color.BLACK); ground(c, ms, 1f); check(c, at.ms, at.length) }
             Part.TEAM -> { c.drawColor(Color.BLACK); ground(c, ms, 1f - at.share * at.share); team(c, at.ms, at.length) }
-            Part.GLOBE -> { c.drawColor(Color.BLACK); globe(c, at.share.toDouble()) }
+            Part.GLOBE -> { c.drawColor(Color.BLACK); globe(c, at.share.toDouble()); if (info.hello != null) greeting(c, 1f, LiftOffPlan.ease(at.share / 0.22).toFloat()) }
             Part.FILM -> filmed(c, at.ms, at.length)
             Part.OUT -> flash(c, 1f - at.share)
             Part.DONE -> return false
@@ -302,6 +308,62 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
         }
     }
 
+    // ---- the welcome
+
+    private var skyAt = -10_000L
+    private var skyNow: LiftOffInfo.Sky? = null
+    /** Since when the weather is there: it comes in by itself, late or not. */
+    private var skyFrom = -1L
+
+    private fun hello(c: Canvas, ms: Long) {
+        globe(c, 0.0, helloMs = ms)
+        if (ms - skyAt > 500) { skyAt = ms; skyNow = info.sky(); if (skyNow != null && skyFrom < 0) skyFrom = ms }
+        greeting(c, LiftOffPlan.out((ms - 350) / 700.0).toFloat(), 0f, if (skyFrom < 0) 0f else LiftOffPlan.out((ms - maxOf(skyFrom, 700L)) / 700.0).toFloat())
+    }
+
+    /** Who and what the weather is like, at the sides of the globe (over and under it on a portrait dash); [away] = they leave. */
+    private fun greeting(c: Canvas, come: Float, away: Float, comeSky: Float = 1f) {
+        val a = come * (1 - away)
+        val b = comeSky * (1 - away)
+        val out = 70 * k
+        val side = if (tall) w - 48 * k else w / 2 - 150 * k - 24 * k
+        val name = info.name.uppercase()
+        if (a > 0f) {
+            val x = if (tall) cx else 24 * k - ((1 - come) + away) * out
+            val y = if (tall) h * 0.12f else cy - 8 * k
+            pen(semi, 22 * k, GOLD, a); fit(info.hello.orEmpty(), side); put(c, info.hello.orEmpty(), x, y - 34 * k)
+            pen(black, 40 * k, WHITE, a)
+            // A long name goes in two lines, at a space.
+            val cut = if (text.measureText(name) <= side) -1 else name.indices.filter { name[it] == ' ' }.minByOrNull { abs(it - name.length / 2) } ?: -1
+            if (cut < 0) { fit(name, side); put(c, name, x, y + 6 * k) }
+            else { val (n1, n2) = name.substring(0, cut) to name.substring(cut + 1)
+                fit(if (text.measureText(n1) > text.measureText(n2)) n1 else n2, side); put(c, n1, x, y + 6 * k); put(c, n2, x, y + 6 * k + text.textSize * 1.08f) }
+        }
+        val s = skyNow ?: return
+        if (b <= 0f) return
+        val x = if (tall) cx else w - 24 * k + ((1 - comeSky) + away) * out
+        val y = if (tall) h * 0.80f else cy - 8 * k
+        pen(black, 66 * k, WHITE, b); put(c, s.temp, x, y, true)
+        val words = "${s.icon} ${s.words}"
+        pen(semi, 24 * k, WHITE, b); fit(words, side); put(c, words, x, y + 36 * k, true)
+        if (s.rain != null) { pen(semi, 19 * k, GOLD, b); rows(s.rain, side).forEachIndexed { i, r -> put(c, r, x, y + (66 + 24 * i) * k, true) } }
+    }
+
+    /** From [x] to the right, or up to [x] when [right]; centred on a portrait dash. */
+    private fun put(c: Canvas, s: String, x: Float, y: Float, right: Boolean = false) {
+        c.drawText(s, if (tall) x - text.measureText(s) / 2 else if (right) x - text.measureText(s) else x, y, text)
+    }
+
+    /** [s] in lines no wider than [max], three at most. */
+    private fun rows(s: String, max: Float): List<String> {
+        val out = ArrayList<String>()
+        for (word in s.split(' ')) {
+            val more = if (out.isEmpty()) word else out.last() + " " + word
+            if (out.isEmpty() || (text.measureText(more) > max && out.size < 3)) out += word else out[out.size - 1] = more
+        }
+        return out
+    }
+
     // ---- space
 
     private fun sky(c: Canvas, drift: Float, alpha: Float) {
@@ -314,18 +376,21 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
     }
 
     /** [under] = it only shows through the first pictures of the film, which put their own altitude and place. */
-    private fun globe(c: Canvas, t: Double, under: Boolean = false) {
+    private fun globe(c: Canvas, t: Double, under: Boolean = false, helloMs: Long = -1) {
         val spin = LiftOffPlan.out(t / 0.80)
         val lat = LiftOffPlan.mix(8.0, info.rider.lat, LiftOffPlan.ease(t / 0.75))
-        val lon = info.rider.lon - 215 * (1 - spin)
+        // Under the greeting it turns slowly by itself, and the fall begins from wherever it has got to.
+        val turned = if (info.hello == null) 0.0 else (if (helloMs >= 0) helloMs else times.helloMs) / 1000.0 * LiftOffPlan.HELLO_SPIN
+        val lon = info.rider.lon - (215 - turned) * (1 - spin)
+        val grown = if (helloMs >= 0) LiftOffPlan.out(helloMs / 1_100.0) else if (info.hello != null) 1.0 else LiftOffPlan.out(t / 0.25)
         val small = (if (tall) 120 else 136) * k.toDouble()
         val big = LiftOffPlan.radiusAt(LiftOffPlan.FROM_ZOOM, info.rider.lat) * ch() / MAP_H()
         val near = LiftOffPlan.ease((t - 0.42) / 0.58)
-        val r = (small * (big / small).pow(near) * (0.55 + 0.45 * LiftOffPlan.out(t / 0.25))).toFloat()
+        val r = (small * (big / small).pow(near) * (0.55 + 0.45 * grown)).toFloat()
         val x = cx
         // It comes to the middle of the canvas, where the film has it.
         val y = LiftOffPlan.mix(cy.toDouble(), h / 2.0, near).toFloat()
-        sky(c, t.toFloat(), (1 - near * 0.8).toFloat())
+        sky(c, t.toFloat() + turned.toFloat() / 60, (1 - near * 0.8).toFloat())
         for ((g, q) in AIR) {
             fill.alpha = 255; fill.shader = RadialGradient(x, y, r * g, intArrayOf(0, argb((q * 255).toInt(), 60, 160, 255), 0), floatArrayOf(0.985f / g, 1f / g, 1f), Shader.TileMode.CLAMP)
             c.drawCircle(x, y, r * g, fill)
@@ -337,10 +402,10 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
             box.set(0f, 0f, w, h)
             c.drawBitmap(b, null, box, picture)
         } else { fill.color = 0xFF0A2038.toInt(); c.drawCircle(x, y, r, fill) }
-        if (under) return
+        if (under || helloMs >= 0) return
         val p = LiftOffPlan.seen(info.rider.lat, info.rider.lon, lat, lon)
         if (p.third > 0.15) beacon(c, x + (p.first * r).toFloat(), y - (p.second * r).toFloat(), t * LiftOffPlan.GLOBE_MS / 1000, 1f, ((p.third - 0.15) * 3).coerceIn(0.0, 1.0).toFloat())
-        altimeter(c, LiftOffPlan.altitude(LiftOffPlan.EARTH_M / r, h.toInt()), LiftOffPlan.out(t / 0.2).toFloat())
+        altimeter(c, LiftOffPlan.altitude(LiftOffPlan.EARTH_M / r, h.toInt()), LiftOffPlan.out((t - if (info.hello != null) 0.2 else 0.0) / 0.2).toFloat())   // once the greeting has gone
     }
 
     private fun beacon(c: Canvas, x: Float, y: Float, sec: Double, flat: Float, alpha: Float) {
@@ -362,7 +427,7 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
     private fun filmed(c: Canvas, ms: Long, length: Long) {
         c.drawColor(Color.BLACK)
         val f = film
-        val i = (ms * LiftOffPlan.FPS / 1000).toInt()
+        val i = (ms * (f?.fps ?: LiftOffPlan.FPS) / 1000).toInt()
         val pic = f?.frame(i)
         val words = ms - (length - LiftOffPlan.WORDS_MS)
         if (pic == null || f == null) {
@@ -379,7 +444,7 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
         fill.alpha = 255; fill.shader = RadialGradient(cx, h / 2, maxOf(w, h) * 0.62f, intArrayOf(0, 0, 0xD0000000.toInt()), floatArrayOf(0f, 0.52f, 1f), Shader.TileMode.CLAMP)
         c.drawRect(0f, 0f, w, h, fill); fill.shader = null
         val next = f.cams[minOf(i + 1, f.cams.size - 1)]
-        val rush = ((next.zoom - cam.zoom) * LiftOffPlan.FPS / 3.6).coerceIn(0.0, 1.0).toFloat()
+        val rush = ((next.zoom - cam.zoom) * f.fps / 3.6).coerceIn(0.0, 1.0).toFloat()
         if (rush > 0.15f) streaks(c, ms, rush)
         if (cam.onRider && cam.zoom > 9) {
             val flat = cos(cam.tilt * PI / 180).toFloat()
@@ -392,7 +457,7 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
             fill.alpha = 255; fill.shader = LinearGradient(0f, under - 110 * k, 0f, h, intArrayOf(0, 0xE0000000.toInt()), null, Shader.TileMode.CLAMP)
             c.drawRect(0f, under - 110 * k, w, h, fill); fill.shader = null
             stamp(c, ctx.getString(R.string.lo_end), cx, under - 6 * k, 58 * k, words, 1f)
-            val sub = info.route ?: info.name
+            val sub = info.route ?: if (info.hello != null) skyNow?.let { "${it.temp} · ${it.icon} ${it.words}" } ?: info.name else info.name
             pen(semi, 24 * k, WHITE, LiftOffPlan.out((words - 500) / 400.0).toFloat()); fit(sub, w * 0.8f)
             middle(c, sub, cx, floor - 13 * k)
         }

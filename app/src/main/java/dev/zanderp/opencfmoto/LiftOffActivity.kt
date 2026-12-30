@@ -14,9 +14,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
-import androidx.core.location.LocationManagerCompat
 import androidx.core.view.ViewCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -58,6 +56,7 @@ class LiftOffActivity : AppCompatActivity() {
         rest.addView(switch(R.string.lo_sound, LiftOff.soundOn(this)) { LiftOff.setSound(this, it) })
         rest.addView(switch(R.string.lo_voice, LiftOff.voiceOn(this)) { LiftOff.setVoice(this, it) })
         rest.addView(switch(R.string.lo_auto, LiftOff.autoOn(this)) { LiftOff.setAuto(this, it) })
+        rest.addView(switch(R.string.lo_hello, LiftOff.helloOn(this)) { LiftOff.setHello(this, it) })
         scroll = ScrollView(this).apply { addView(rest) }
         page.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(page)
@@ -68,20 +67,7 @@ class LiftOffActivity : AppCompatActivity() {
     }
 
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) { super.onConfigurationChanged(newConfig); arrange() }
-    override fun onResume() { super.onResume(); LiftOff.onChange = { paint() }; paint(); place() }
-    /** Where the phone is, asked for if nobody else has lately; then the film gets going. */
-    private fun place() {
-        LiftOff.warm(this)
-        if (RideExtras.lastLocation(this, 60_000L) != null) return
-        if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) return
-        val lm = getSystemService(LOCATION_SERVICE) as? android.location.LocationManager ?: return
-        for (p in listOf(android.location.LocationManager.NETWORK_PROVIDER, android.location.LocationManager.GPS_PROVIDER)) try {
-            if (lm.isProviderEnabled(p)) LocationManagerCompat.getCurrentLocation(lm, p, null as android.os.CancellationSignal?, ContextCompat.getMainExecutor(this)) { l ->
-                if (l != null && !isFinishing && !isDestroyed) LiftOff.warm(this)
-            }
-        } catch (_: Exception) {}
-    }
-
+    override fun onResume() { super.onResume(); LiftOff.onChange = { paint() }; paint(); LiftOff.locate(this) { if (!isFinishing && !isDestroyed) LiftOff.warm(this) } }
     override fun onPause() { LiftOff.onChange = null; super.onPause() }
     override fun onDestroy() {
         // Only for the phone's own screen: on the dash it goes on without this one.

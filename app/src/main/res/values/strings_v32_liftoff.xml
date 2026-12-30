@@ -8,6 +8,7 @@
     <string name="lo_sound">Sound</string>
     <string name="lo_voice">Voice</string>
     <string name="lo_auto">By itself when the bike connects</string>
+    <string name="lo_hello">Short welcome with the weather, on the RideScreen map</string>
     <string name="lo_wait">Getting it ready: %1$d %%</string>
     <string name="lo_moving">Only with the bike stopped</string>
     <string name="lo_no_place">The phone does not know where it is yet. Open the map for a moment and try again.</string>

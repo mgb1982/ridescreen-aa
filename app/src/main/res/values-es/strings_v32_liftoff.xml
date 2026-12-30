@@ -8,6 +8,7 @@
     <string name="lo_sound">Sonido</string>
     <string name="lo_voice">Voz</string>
     <string name="lo_auto">Sola, al conectar la moto</string>
+    <string name="lo_hello">Bienvenida corta con el tiempo, en el mapa de RideScreen</string>
     <string name="lo_wait">Preparándola: %1$d %%</string>
     <string name="lo_moving">Solo con la moto parada</string>
     <string name="lo_no_place">El móvil aún no sabe dónde está. Abre el mapa un momento y vuelve a probar.</string>

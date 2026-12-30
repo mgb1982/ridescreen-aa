@@ -10,6 +10,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.view.View
+import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
 
 /**
  * "Lift-off" from beginning to end: asks for the film, waits until it can be played without a stop, and plays it on the
@@ -57,6 +59,9 @@ object LiftOff {
     /** By itself once the bike connects. Off at first. */
     fun autoOn(ctx: Context) = prefs(ctx).getBoolean("auto", false)
     fun setAuto(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("auto", on).apply()
+    /** The welcome when the bike connects with the RideScreen map: the short one, with the weather. On at first. */
+    fun helloOn(ctx: Context) = prefs(ctx).getBoolean("hello", true)
+    fun setHello(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("hello", on).apply()
 
     /** 0..100 while [State.PREPARING]. */
     val percent: Int get() = film?.let { it.done * 100 / it.cams.size } ?: 0
@@ -82,17 +87,116 @@ object LiftOff {
         }
     }
 
+    // ---- the welcome over the map
+
+    private var lastHelloAt = 0L
+    /** The one that is on is the welcome. */
+    private var greeting = false
+    private fun ridden(): Double? = try { TripLogger.current?.takeIf { it.recording }?.snapshot()?.distanceMeters } catch (_: Exception) { null }
+    private fun greets(app: Context): Boolean =
+        LiftOffPlan.greets(speed(app), ridden(), if (lastHelloAt == 0L) null else SystemClock.elapsedRealtime() - lastHelloAt)
+
+    /** The map is on its way to the bike: what the welcome needs gets ready while they connect. */
+    fun expect(ctx: Context) {
+        val app = ctx.applicationContext
+        if (!helloOn(app) || autoOn(app) || state != State.IDLE || !greets(app)) return
+        try { DashCards.refreshWeather(app) } catch (_: Exception) {}
+        locate(app) { if (state == State.IDLE && greets(app)) RideExtras.lastLocation(app, PLACE_AGE_MS)?.let {
+            val (w, h) = size(app)
+            val before = kept?.film
+            if (filmFor(app, it, w, h, hello = true).first !== before) LogBus.log("[LIFTOFF] the welcome's film gets made meanwhile, ${w}x$h")
+        } }
+    }
+
+    /** The app is open and the bike will show the map: a good moment to have the welcome ready, if nothing else is going on. */
+    fun expectSoon(ctx: Context) {
+        val app = ctx.applicationContext
+        if (ConnectMode.load(app) != ConnectMode.MAP || BikeMemory.lastQr(app) == null) return
+        main.postDelayed({ if (!ConnectionState.phase.inUse && state == State.IDLE) expect(app) }, 2_500)
+    }
+
+    /** The dash has begun to ask for the map's picture: again and again in one ride, so it is only the first that counts. */
+    fun onMapSeen(ctx: Context) {
+        val app = ctx.applicationContext
+        main.post {
+            if (autoOn(app)) { onDashReady(app); return@post }
+            if (!helloOn(app) || state != State.IDLE || !greets(app)) return@post
+            lastHelloAt = SystemClock.elapsedRealtime()
+            greet(app, lastHelloAt)
+        }
+    }
+
+    /** As soon as the map is there and the place known; if that takes long, the map is worth more than a greeting. */
+    private fun greet(app: Context, since: Long) {
+        if (state != State.IDLE || LiftOffPlan.moving(speed(app))) return
+        val fix = RideExtras.lastLocation(app, PLACE_AGE_MS)
+        if (fix != null && DashOnMap.live && SystemClock.elapsedRealtime() - since > 500) { hello(app, fix); return }
+        if (SystemClock.elapsedRealtime() - since < 8_000) main.postDelayed({ greet(app, since) }, 250)
+        else LogBus.log("[LIFTOFF] no welcome: ${if (fix == null) "the place is not known" else "no map on the dash"}")
+    }
+
+    private fun hello(app: Context, fix: android.location.Location) {
+        val id = ++job
+        val (w, h) = size(app)
+        val f = filmFor(app, fix, w, h, hello = true).first
+        film = f
+        greeting = true
+        state = State.PREPARING
+        onChange?.invoke()
+        Thread({
+            val rider = LiftOffPlan.Spot(fix.latitude, fix.longitude)
+            val info = LiftOffInfo(name = bikeName(app), photo = photo(app), checks = emptyList(), riders = emptyList(), more = 0, rider = rider,
+                groundM = if (fix.hasAltitude()) fix.altitude else null, route = null, speedMax = 0, rpmMax = 0, speedUnit = "", nowMs = System.currentTimeMillis(),
+                hello = DashCards.greeting(app).uppercase(), sky = { DashCards.skyInWords(app) })
+            val globe = LiftOffGlobe.load(app)
+            val whole = LiftOffScene(app, info, globe, f, LiftOffPlan.Times(false, f.cams.size * 1000L / f.fps, hello = true))
+            val bare = LiftOffScene(app, info, globe, null, LiftOffPlan.Times(false, null, hello = true))
+            main.post { if (id == job && state == State.PREPARING) { play(app, id, whole, null, info); hold(id, whole, bare) } }
+        }, "liftoff").start()
+    }
+
+    /** The greeting stays until the fall can be seen without a stop, and without a film it goes on to its end. */
+    private fun hold(id: Int, whole: LiftOffScene, bare: LiftOffScene) {
+        if (id != job || state != State.PLAYING) return
+        val f = film ?: return
+        val left = whole.times.helloMs - now
+        if (left <= 0) return
+        if (left < 500 && !LiftOffPlan.ready(f.done, f.enough, f.pace, LiftOffPlan.GLOBE_MS, f.fps / 2)) {
+            if (f.failed || now > LiftOffPlan.HELLO_MAX_MS) {
+                LogBus.log("[LIFTOFF] the welcome goes without the film: ${f.done} of ${f.cams.size}")
+                f.cancel()
+                bare.times.helloMs = whole.times.helloMs
+                scene = bare
+                return
+            }
+            whole.times.helloMs = now + 700
+        }
+        main.postDelayed({ hold(id, whole, bare) }, 100)
+    }
+
+    /** Asks the phone where it is unless it has known lately; [then] on the main thread, once or more. */
+    fun locate(ctx: Context, then: () -> Unit) {
+        val app = ctx.applicationContext
+        then()
+        if (RideExtras.lastLocation(app, 60_000L) != null) return
+        if (ContextCompat.checkSelfPermission(app, android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) return
+        val lm = app.getSystemService(Context.LOCATION_SERVICE) as? android.location.LocationManager ?: return
+        for (p in listOf(android.location.LocationManager.NETWORK_PROVIDER, android.location.LocationManager.GPS_PROVIDER)) try {
+            if (lm.isProviderEnabled(p)) LocationManagerCompat.getCurrentLocation(lm, p, null as android.os.CancellationSignal?, ContextCompat.getMainExecutor(app)) { l -> if (l != null) then() }
+        } catch (_: Exception) {}
+    }
+
     /** The film for where the rider is: the last one if it still does, even half made, or a new one that starts right now. */
-    private fun filmFor(app: Context, fix: android.location.Location, w: Int, h: Int): Pair<LiftOffFilm, List<LiftOffPlan.Spot>?> {
+    private fun filmFor(app: Context, fix: android.location.Location, w: Int, h: Int, hello: Boolean = false): Pair<LiftOffFilm, List<LiftOffPlan.Spot>?> {
         val rider = LiftOffPlan.Spot(fix.latitude, fix.longitude)
         val route = ActiveRoute.current
-        val line = route?.points?.map { LiftOffPlan.Spot(it.lat, it.lon) }?.let(::thin)?.takeIf { LiftOffPlan.flyable(rider, it) }
-        val key = "$w|$h|${if (line == null) -1 else route.revision}"
+        val line = if (hello) null else route?.points?.map { LiftOffPlan.Spot(it.lat, it.lon) }?.let(::thin)?.takeIf { LiftOffPlan.flyable(rider, it) }
+        val key = "$w|$h|${if (hello) "hello" else if (line == null || route == null) "-1" else route.revision.toString()}"
         val old = kept
         if (old != null && old.key == key && LiftOffPlan.metres(old.at, rider) < SAME_PLACE_M && !old.film.failed && !old.film.cancelled) return (old.film to line)
         old?.film?.cancel()
         val heading = if (fix.hasBearing()) fix.bearing.toDouble() else 20.0
-        val f = LiftOffFilm(app, w, h, LiftOffStyle.json(line), LiftOffPlan.cameras(rider, heading, line))
+        val f = LiftOffFilm(app, w, h, LiftOffStyle.json(line), LiftOffPlan.cameras(rider, heading, line, hello), if (hello) LiftOffPlan.HELLO_FPS else LiftOffPlan.FPS, if (hello) LiftOffStore(app, rider) else null)
         f.start()
         kept = Kept(rider, key, f)
         return f to line
@@ -115,6 +219,7 @@ object LiftOff {
 
     fun launch(ctx: Context): Answer {
         val app = ctx.applicationContext
+        if (greeting) stop("the whole film is wanted")
         if (state != State.IDLE) return Answer.BUSY
         if (LiftOffPlan.moving(speed(app))) return Answer.MOVING
         val fix = RideExtras.lastLocation(app, PLACE_AGE_MS) ?: return Answer.NO_PLACE
@@ -166,7 +271,7 @@ object LiftOff {
         scene = s
         startedAt = SystemClock.uptimeMillis() + 120
         state = State.PLAYING
-        LogBus.log("[LIFTOFF] playing, ${s.times.total / 1000} s")
+        LogBus.log("[LIFTOFF] playing${if (greeting) " the welcome" else ""}, ${s.times.total / 1000} s, ${film?.let { "${it.done} of ${it.cams.size} pictures, ${it.pace.toInt()} ms each" }}")
         DashOnMap.host?.show(true)
         AaVideoBridge.pipeline?.setShow { w, h -> picture(w, h) }
         if (tune != null) sound = LiftOffSound.play(app, tune)
@@ -196,6 +301,7 @@ object LiftOff {
         job++
         if (state == State.PREPARING) film?.cancel()
         state = State.IDLE
+        greeting = false
         DashOnMap.host?.show(false)
         AaVideoBridge.pipeline?.setShow(null)
         scene = null
@@ -231,10 +337,11 @@ object LiftOff {
         return if (step == 1) line else line.filterIndexed { i, _ -> i % step == 0 || i == line.size - 1 }
     }
 
-    private fun gather(ctx: Context, rider: LiftOffPlan.Spot, ground: Double?, route: ActiveRoute.Snapshot?): LiftOffInfo {
-        val bike = try { BikeMemory.selected(ctx) } catch (_: Exception) { null }
-        val photo = try {
-            bike?.photoPath?.let { path ->
+    private fun bikeName(ctx: Context): String = (try { BikeMemory.selected(ctx)?.name } catch (_: Exception) { null }).orEmpty().ifBlank { "RideScreen" }
+
+    private fun photo(ctx: Context): Bitmap? =
+        try {
+            BikeMemory.selected(ctx)?.photoPath?.let { path ->
                 val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 BitmapFactory.decodeFile(path, o)
                 var s = 1
@@ -245,6 +352,9 @@ object LiftOff {
                 }
             }
         } catch (_: Exception) { null } catch (_: OutOfMemoryError) { null }
+
+    private fun gather(ctx: Context, rider: LiftOffPlan.Spot, ground: Double?, route: ActiveRoute.Snapshot?): LiftOffInfo {
+        val photo = photo(ctx)
         val d = try { DashboardMode.collect(ctx) } catch (_: Exception) { null }
         val miles = Fmt.imperial(ctx)
         val v = d?.bike?.let { if (miles) it.inMiles() else it }
@@ -267,7 +377,7 @@ object LiftOff {
             LiftOffInfo.Rider(m.member.name.ifBlank { m.initials }, m.initials, GroupMark.colourOf(m.colourIndex), face)
         }
         return LiftOffInfo(
-            name = bike?.name.orEmpty().ifBlank { "RideScreen" }, photo = photo, checks = checks, riders = riders, more = if (riders.isEmpty()) 0 else all.size - riders.size,
+            name = bikeName(ctx), photo = photo, checks = checks, riders = riders, more = if (riders.isEmpty()) 0 else all.size - riders.size,
             rider = rider, groundM = ground, route = route?.let { ActiveRoute.summaryText(it.distanceM, it.durationSec, miles) },
             speedMax = DashboardMode.speedMax(ctx), rpmMax = DashboardMode.rpmMax(ctx), speedUnit = FmtCore.speedUnit(miles), nowMs = System.currentTimeMillis(),
         )
