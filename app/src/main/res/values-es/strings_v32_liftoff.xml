@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lo_title">Despegue</string>
+    <string name="lo_sub">Una película en el cuadro antes de salir</string>
+    <string name="lo_about">Tu moto, la Tierra desde el espacio y una caída hasta donde estás, en el cuadro y con sonido. Con un destino puesto, también sobrevuela la ruta. Solo con la moto parada: se quita en cuanto arrancas.</string>
+    <string name="lo_go">Lanzar</string>
+    <string name="lo_stop">Parar</string>
+    <string name="lo_sound">Sonido</string>
+    <string name="lo_voice">Voz</string>
+    <string name="lo_auto">Sola, al conectar la moto</string>
+    <string name="lo_wait">Preparándola: %1$d %%</string>
+    <string name="lo_moving">Solo con la moto parada</string>
+    <string name="lo_no_place">El móvil aún no sabe dónde está. Abre el mapa un momento y vuelve a probar.</string>
+    <string name="lo_phone_only">No hay nada conectado: se ve aquí, en el móvil.</string>
+    <string name="lo_on_dash">Se ve en el cuadro y aquí a la vez.</string>
+    <string name="lo_ready">TODO LISTO</string>
+    <string name="lo_end">A RODAR</string>
+    <string name="lo_team">%1$d MOTORISTAS</string>
+    <string name="lo_altitude">ALTITUD</string>
+    <string name="lo_tyres">NEUMÁTICOS</string>
+    <string name="lo_range">AUTONOMÍA</string>
+    <string name="lo_fuel">GASOLINA</string>
+    <string name="lo_engine">MOTOR</string>
+    <string name="lo_battery">BATERÍA</string>
+    <string name="lo_outside">FUERA</string>
+    <string name="lo_place">POSICIÓN</string>
+    <string name="lo_phone">MÓVIL</string>
+    <string name="lo_dash">CUADRO</string>
+    <string name="lo_say_tyres">Neumáticos: %1$s delante y %2$s detrás.</string>
+    <string name="lo_say_range">Autonomía: %1$d kilómetros.</string>
+    <string name="lo_say_range_mi">Autonomía: %1$d millas.</string>
+    <string name="lo_say_team">Sois %1$d en el grupo.</string>
+    <string name="lo_say_ready">Todo listo.</string>
+    <string name="lo_say_go">A rodar.</string>
+</resources>

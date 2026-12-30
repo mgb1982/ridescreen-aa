@@ -2506,7 +2506,10 @@ class MainActivity : AppCompatActivity() {
             // action=8 + ssid ZT5G… + pwd + mac, 20 Oct 2026) never formed a P2P group, then joined
             // its SoftAP in 3 s.
             // Once Wi‑Fi Direct has worked for this dash, go straight there next time.
-            if (!isDirect && qr.pwd.isNotEmpty() && remembered != "P2P") {
+            // "Force Wi‑Fi Direct" is the rider's word and is tried first when there is an address to call: it was ignored
+            // here (368K, 30 Dec: forced, and still on the access point that kept dropping).
+            val forced = transport == WifiTransport.P2P && !qr.mac.isNullOrBlank()
+            if (!isDirect && qr.pwd.isNotEmpty() && remembered != "P2P" && !forced) {
                 log(
                     "→ QR says P2P-only; SSID '${qr.ssid}' is not DIRECT-* and has a password — " +
                         "joining SoftAP first (skip Wi‑Fi Direct)",

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lo_title">Enlairament</string>
+    <string name="lo_sub">Una pel·lícula al quadre abans de sortir</string>
+    <string name="lo_about">La teva moto, la Terra des de l\'espai i una caiguda fins on ets, al quadre i amb so. Amb una destinació posada, també sobrevola la ruta. Només amb la moto parada: es treu tan bon punt arrenques.</string>
+    <string name="lo_go">Llança-la</string>
+    <string name="lo_stop">Atura-la</string>
+    <string name="lo_sound">So</string>
+    <string name="lo_voice">Veu</string>
+    <string name="lo_auto">Sola, en connectar la moto</string>
+    <string name="lo_wait">Preparant-la: %1$d %%</string>
+    <string name="lo_moving">Només amb la moto parada</string>
+    <string name="lo_no_place">El mòbil encara no sap on és. Obre el mapa un moment i torna-ho a provar.</string>
+    <string name="lo_phone_only">No hi ha res connectat: es veu aquí, al mòbil.</string>
+    <string name="lo_on_dash">Es veu al quadre i aquí alhora.</string>
+    <string name="lo_ready">TOT A PUNT</string>
+    <string name="lo_end">SOM-HI</string>
+    <string name="lo_team">%1$d MOTORISTES</string>
+    <string name="lo_altitude">ALTITUD</string>
+    <string name="lo_tyres">PNEUMÀTICS</string>
+    <string name="lo_range">AUTONOMIA</string>
+    <string name="lo_fuel">GASOLINA</string>
+    <string name="lo_engine">MOTOR</string>
+    <string name="lo_battery">BATERIA</string>
+    <string name="lo_outside">FORA</string>
+    <string name="lo_place">POSICIÓ</string>
+    <string name="lo_phone">MÒBIL</string>
+    <string name="lo_dash">QUADRE</string>
+    <string name="lo_say_tyres">Pneumàtics: %1$s davant i %2$s darrere.</string>
+    <string name="lo_say_range">Autonomia: %1$d quilòmetres.</string>
+    <string name="lo_say_range_mi">Autonomia: %1$d milles.</string>
+    <string name="lo_say_team">Sou %1$d al grup.</string>
+    <string name="lo_say_ready">Tot a punt.</string>
+    <string name="lo_say_go">Som-hi.</string>
+</resources>

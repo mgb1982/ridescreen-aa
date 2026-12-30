@@ -28,6 +28,8 @@ object DashOnMap {
         fun notice(text: String)
         /** The crash alert over everything for [ms]; null takes it off at once. Any thread. */
         fun alert(ms: Long, build: ((Int, Int) -> Bitmap)?)
+        /** "Lift-off" ([LiftOff]) over the map, or the map again. Any thread. */
+        fun show(on: Boolean)
     }
 
     /** The map on the dash right now, or null when the map is not what is projected. */
@@ -205,12 +207,19 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
         isClickable = true
         visibility = View.GONE
     }
+    /** Under the alert, over everything else; a touch ends it. */
+    private val showView = LiftOffView(context).apply { visibility = View.GONE; setOnClickListener { LiftOff.stop("touched") } }
+    override fun show(on: Boolean) {
+        post { showView.visibility = if (on) View.VISIBLE else View.GONE; if (on) showView.invalidate() }
+    }
+
     private val hideAlert = Runnable { alertView.visibility = View.GONE; alertView.setImageDrawable(null) }
 
     override fun alert(ms: Long, build: ((Int, Int) -> Bitmap)?) {
         post {
             removeCallbacks(hideAlert)
             if (build == null) { hideAlert.run(); return@post }
+            LiftOff.stop("crash alert")
             if (width <= 0 || height <= 0) return@post
             try {
                 alertView.setImageBitmap(build(width, height))
@@ -256,6 +265,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
         addView(pane, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         addView(groupLine, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         addView(banner, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        addView(showView, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         addView(alertView, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         faceView.visibility = View.GONE
     }
