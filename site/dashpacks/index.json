@@ -3734,8 +3734,8 @@
       },
       "author": "RideScreen",
       "file": "nevera-vertical.rsdash",
-      "size": 845279,
-      "sha256": "94393fb0a3c670a5beedd15d54e343faae71ca738fa64739fa966bad745c9d0d",
+      "size": 816806,
+      "sha256": "f9503f46b192e2a7a8a3a7ff7314c1175b919a5261b5c31abb242a963a565600",
       "preview": "nevera-vertical-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -3759,8 +3759,8 @@
       },
       "author": "RideScreen",
       "file": "mesa-del-capitan-vertical.rsdash",
-      "size": 1324844,
-      "sha256": "8c925499a82f59e9e6d56326c5380c2264f5ff06d380522e11cc1eefffaf4b89",
+      "size": 1315731,
+      "sha256": "3fd06050b21993bcdf0291c19717cd97472e763417bc14ae5d985f80f4d163fc",
       "preview": "mesa-del-capitan-vertical-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -3859,8 +3859,8 @@
       },
       "author": "RideScreen",
       "file": "cosmonauta-vertical.rsdash",
-      "size": 1430947,
-      "sha256": "5388b8984dcc64bd1b3ea471f6c538c2bebdc04a98f095daad5aa175d525b6b6",
+      "size": 1430071,
+      "sha256": "ba0da2f5435666c38000eb5a7fd3157f94791e100b4bb86c51a639c0e16c47c4",
       "preview": "cosmonauta-vertical-noche.jpg",
       "hasMap": false,
       "platforms": [
