@@ -3709,8 +3709,8 @@
       },
       "author": "RideScreen",
       "file": "taxi-vertical.rsdash",
-      "size": 392902,
-      "sha256": "1f5aff230e1232f248bfe126d0aea82a13b5e9f4fcfccd7cd9b30cb4db76e8d3",
+      "size": 370835,
+      "sha256": "88688b544d1d5f6e7f301a05f35a700ccb7546a9476369c63921bb61ee750bb4",
       "preview": "taxi-vertical-noche.jpg",
       "hasMap": true,
       "platforms": [
@@ -3784,8 +3784,8 @@
       },
       "author": "RideScreen",
       "file": "escaner-vertical.rsdash",
-      "size": 450220,
-      "sha256": "ea08be75716b0a3b29514bceab79cfc7db23d686734847dd582c16e3a8a2b7a7",
+      "size": 436457,
+      "sha256": "fcf2040895005cdab2085b30b6370a88a9243a6bda8ec92b0489373a19a29422",
       "preview": "escaner-vertical-noche.jpg",
       "hasMap": true,
       "platforms": [
