@@ -73,7 +73,8 @@ class LiftOffPlanTest {
         c.zipWithNext().forEachIndexed { i, (a, b) ->
             assertTrue("turn at $i: ${turn(a, b)}", turn(a, b) < 9)
             assertTrue("slide at $i: ${slide(a, b)}", slide(a, b) < 60)
-            assertTrue("zoom at $i", abs(b.zoom - a.zoom) < 0.3)
+            // By the second and not by the picture: the film has fewer of them now, and what goes between two is drawn.
+            assertTrue("zoom at $i: ${b.zoom - a.zoom}", abs(b.zoom - a.zoom) * LiftOffPlan.FPS < 6)
         }
     }
 
