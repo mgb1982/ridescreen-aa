@@ -5,39 +5,38 @@ import android.content.DialogInterface
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
+import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.doOnNextLayout
+import androidx.core.widget.NestedScrollView
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
- * Home ▸ dashboard card ▸ "Style": a bottom sheet with a large preview of the current style, the list of
- * styles (current one ticked), the accent colour and the Auto / Day / Night palette. It writes through the
- * same [DashboardMode] setters as the old picker in Settings ▸ Dashboard, which already push the change to
- * the dash when it is showing ([DashboardMode.setDesign] re-applies the saver; the live layer reads the rest).
+ * Home ▸ dashboard card ▸ "Style", and Settings ▸ Dashboard: the same screen as in the iPhone app. A large preview of the
+ * current design stays on top; under it, the rider's designs, the ones of the app, the scale of the dials and, for a
+ * built-in design, its picture and its colour. It writes through the same [DashboardMode] setters as Settings ▸ Dashboard,
+ * which already push the change to the dash when it is showing ([DashboardMode.setDesign] re-applies the saver; the live
+ * layer reads the rest).
  */
 class DashStyleSheet : BottomSheetDialogFragment() {
     private lateinit var previewView: ImageView
-    private lateinit var listView: LinearLayout
-    private lateinit var accentsView: LinearLayout
-    private lateinit var bgView: LinearLayout
     private var previewKey = ""
     private lateinit var pickBackground: androidx.activity.result.ActivityResultLauncher<PickVisualMediaRequest>
     private lateinit var pickPack: androidx.activity.result.ActivityResultLauncher<Array<String>>
-    private lateinit var packsView: LinearLayout
     private var rootView: View? = null
 
     /** Registered here, not in a click: the picker's result can arrive after the sheet was recreated. */
@@ -90,33 +89,64 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         }, "dash-bg-import").start()
     }
 
+    /** Lying down, or on a wide screen: the picture on one side and the lists on the other. */
+    private fun sideBySide(): Boolean = resources.configuration.let { it.screenWidthDp >= 600 && it.screenWidthDp > it.screenHeightDp }
+
+    private fun arrange(v: View) {
+        val side = sideBySide()
+        val full = ViewGroup.LayoutParams.MATCH_PARENT
+        (v as LinearLayout).orientation = if (side) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+        v.findViewById<View>(R.id.style_sheet_pinned).layoutParams =
+            if (side) LinearLayout.LayoutParams(0, full, 1f) else LinearLayout.LayoutParams(full, ViewGroup.LayoutParams.WRAP_CONTENT)
+        v.findViewById<View>(R.id.style_sheet_scroll).layoutParams =
+            if (side) LinearLayout.LayoutParams(0, full, 1f) else LinearLayout.LayoutParams(full, 0, 1f)
+    }
+
+    /** The phone turned with the sheet open: Home isn't made again for that, so neither is the sheet. */
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val v = rootView ?: return
+        arrange(v)
+        widen()
+        previewKey = ""
+        render(v)
+    }
+
+    private var usualWidth = 0
+
+    /** Side by side it takes the whole width: the two halves need it. */
+    private fun widen() {
+        val b = (dialog as? com.google.android.material.bottomsheet.BottomSheetDialog)?.behavior ?: return
+        if (usualWidth == 0) usualWidth = b.maxWidth
+        b.maxWidth = if (sideBySide()) -1 else usualWidth
+        rootView?.requestLayout()
+    }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val v = inflater.inflate(R.layout.sheet_dash_style, container, false)
+        val ctx = requireContext()
+        val density = resources.displayMetrics.density
         previewView = v.findViewById(R.id.style_sheet_preview)
-        setupSwipe(v)
-        listView = v.findViewById(R.id.style_sheet_list)
-        accentsView = v.findViewById(R.id.style_sheet_accents)
-        bgView = v.findViewById(R.id.style_sheet_bg)
-        packsView = v.findViewById(R.id.style_sheet_packs)
         rootView = v
-        for ((id, t) in listOf(
-            R.id.style_sheet_theme_auto to DashboardMode.Theme.AUTO,
-            R.id.style_sheet_theme_day to DashboardMode.Theme.LIGHT,
-            R.id.style_sheet_theme_night to DashboardMode.Theme.DARK,
-        )) v.findViewById<MaterialButton>(id).setOnClickListener {
-            DashboardMode.setTheme(requireContext(), t)   // the live layer reads it on its next tick
-            render(v)
+        arrange(v)
+        setupSwipe(v)
+        v.findViewById<View>(R.id.style_sheet_done).setOnClickListener { dismissAllowingStateLoss() }
+        // Rounded, with a thin edge, and dark discs under the arrows: seen over a light design and over a dark one.
+        v.findViewById<View>(R.id.style_sheet_frame).apply {
+            background = GradientDrawable().apply { cornerRadius = 14 * density; setColor(Color.BLACK) }
+            foreground = GradientDrawable().apply { cornerRadius = 14 * density; setColor(Color.TRANSPARENT); setStroke(density.toInt().coerceAtLeast(1), RideColors.of(ctx, R.color.outline)) }
+            clipToOutline = true
         }
-        // v2.5 · Fields, card order and scale live in Settings ▸ Dashboard: link there from Home.
-        // Opened from that screen already (its Background button), the link would only loop back: hide it.
-        v.findViewById<MaterialButton>(R.id.style_sheet_more).apply {
-            if (activity is ControlsActivity) visibility = View.GONE
-            else setOnClickListener {
-                startActivity(android.content.Intent(requireContext(), ControlsActivity::class.java)
-                    .putExtra(SettingsSection.EXTRA, SettingsSection.DASHBOARD.key))
-                dismissAllowingStateLoss()
+        for (id in intArrayOf(R.id.style_sheet_prev, R.id.style_sheet_next)) v.findViewById<View>(id).background = InsetDrawable(
+            GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(0x73000000) }, (7 * density).toInt())
+        v.findViewById<TextView>(R.id.style_sheet_original).apply {
+            background = GradientDrawable().apply {
+                cornerRadius = 14 * density; setColor(RideColors.of(ctx, R.color.surface_high)); setStroke(density.toInt().coerceAtLeast(1), RideColors.of(ctx, R.color.outline))
             }
+            compoundDrawablesRelative[0]?.mutate()?.setTint(RideColors.of(ctx, R.color.text_primary))
+            setOnClickListener { DashboardMode.setDesign(ctx, DashboardMode.design(ctx)); render(v) }
         }
+        DashOwnPacks.ensureAsync(ctx) { rootView?.let { render(it) } }
         render(v)
         return v
     }
@@ -161,176 +191,194 @@ class DashStyleSheet : BottomSheetDialogFragment() {
 
     private fun render(root: View) {
         val ctx = requireContext()
-        val density = resources.displayMetrics.density
-        fun dp(n: Int) = (n * density).toInt()
-
-        run {
-            val list = DashStyleChoices.list(ctx)
-            val i = DashStyleChoices.currentIndex(ctx, list)
-            root.findViewById<TextView>(R.id.style_sheet_caption).text = DashStyleChoices.name(ctx, list[i])
-        }
-        // Style list (no built-in row is ticked while an imported design is in use)
         val active = DashboardMode.activePack(ctx)
-        listView.removeAllViews()
-        for (row0 in DashStyleRows.rows(DashboardMode.Design.entries, DashboardMode.design(ctx))) {
-            val row = if (active != null) DashStyleRows.Row(row0.item, false) else row0
-            val item = TextView(ctx).apply {
-                text = DashStyleRows.label(designName(row.item), row.selected)
-                textSize = 16f
-                setTextColor(ContextCompat.getColor(ctx, R.color.text_primary))
-                if (row.selected) setTypeface(typeface, android.graphics.Typeface.BOLD)
-                gravity = Gravity.CENTER_VERTICAL
-                minHeight = dp(48)
-                setPadding(dp(12), dp(4), dp(12), dp(4))
-                background = GradientDrawable().apply {
-                    cornerRadius = dp(12).toFloat()
-                    setColor(RideColors.of(ctx, if (row.selected) R.color.surface_high else R.color.surface))
-                }
-                isClickable = true
-                isFocusable = true
-                setOnClickListener {
-                    DashboardMode.setDesign(ctx, row.item)
-                    render(root)
-                }
-            }
-            listView.addView(item, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
+        val own = active != null && DashOwnPacks.isOwn(active.pack.id)
+        val name = active?.let { DashPackUi.name(ctx, it) } ?: designName(DashboardMode.design(ctx))
+        root.findViewById<TextView>(R.id.style_sheet_caption).text = getString(R.string.style_in_use, name)
+        // The built-in design used before stays saved underneath: this is the same as choosing it in the list.
+        root.findViewById<View>(R.id.style_sheet_original).visibility = if (active != null && !own) View.VISIBLE else View.GONE
+
+        val scroll = root.findViewById<NestedScrollView>(R.id.style_sheet_scroll)
+        val host = root.findViewById<LinearLayout>(R.id.style_sheet_list)
+        val was = layoutTitle?.takeIf { it.isLaidOut }?.top
+        host.removeAllViews()
+        val list = RideList(ctx, host)
+        val themes = listOf(DashboardMode.Theme.AUTO to R.string.controls_auto, DashboardMode.Theme.LIGHT to R.string.controls_day, DashboardMode.Theme.DARK to R.string.controls_night)
+        list.segments(root.findViewById(R.id.style_sheet_theme), themes.map { (t, text) -> getString(text) to (t == DashboardMode.theme(ctx)) }) {
+            DashboardMode.setTheme(ctx, themes[it].first)   // the live layer reads it on its next tick
+            render(root)
         }
-
-        // Imported designs: their rows, Import…, and Share / Delete for the one in use.
-        DashPackUi.renderSection(this, packsView, active, onChanged = { render(root) }, onImport = { pickPack.launch(arrayOf("*/*")) })
-        // An imported design paints itself: the accent and the picture don't apply to it.
-        val ownLook = if (active == null) View.VISIBLE else View.GONE
-        root.findViewById<View>(R.id.style_sheet_accent_title).visibility = ownLook
-        root.findViewById<View>(R.id.style_sheet_accent_scroll).visibility = ownLook
-        bgView.visibility = ownLook
-
-        // Accent swatches (same presets as the old accent dialog; 0 = the style's own colour)
-        accentsView.removeAllViews()
-        val current = DashboardMode.accent(ctx)
-        val ink = ContextCompat.getColor(ctx, R.color.text_secondary)
-        for (color in DashLayout.ACCENT_PRESETS) {
-            val selected = color == current
-            val swatch = View(ctx).apply {
-                background = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setColor(if (color == 0) Color.TRANSPARENT else color)
-                    setStroke(dp(if (selected) 3 else 1), if (selected) ContextCompat.getColor(ctx, R.color.text_primary) else ink)
-                }
-                contentDescription = if (color == 0) getString(R.string.controls_dash_accent_style) else null
-                isClickable = true
-                setOnClickListener {
-                    DashboardMode.setAccent(ctx, color)
-                    render(root)
-                }
-            }
-            val cell = LinearLayout(ctx).apply {
-                orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER_HORIZONTAL
-                setPadding(dp(4), dp(4), dp(4), dp(4))
-            }
-            cell.addView(swatch, LinearLayout.LayoutParams(dp(40), dp(40)))
-            if (color == 0) cell.addView(TextView(ctx).apply {
-                text = getString(R.string.controls_dash_accent_style)
-                textSize = 11f
-                gravity = Gravity.CENTER
-                maxWidth = dp(64)
-                setTextColor(ink)
+        if (active == null) testValues(list, root)
+        imported(list, root, active)
+        layouts(list, root, active)
+        scales(list, root)
+        if (active != null) {
+            list.newCard()
+            list.add(list.row(getString(R.string.style_own_look), start = list.icon(R.drawable.ic_line_info, list.primary)).also { it.plain() })
+            if (!own) list.add(list.row(getString(R.string.dash_pack_edit), color = list.accent) { DashEditorActivity.open(ctx, active.pack.id) })
+        } else {
+            background(list, root)
+            if (DashboardMode.design(ctx) != DashboardMode.Design.MAP) accents(list, root)
+        }
+        // v2.5 · Fields and card order live in Settings ▸ Dashboard: link there from Home.
+        // Opened from that screen already, the link would only loop back: left out.
+        if (activity !is ControlsActivity) {
+            list.newCard()
+            list.add(list.row(getString(R.string.dash_style_more), end = list.icon(R.drawable.ic_line_chevron, list.secondary, 20)) {
+                startActivity(android.content.Intent(ctx, ControlsActivity::class.java).putExtra(SettingsSection.EXTRA, SettingsSection.DASHBOARD.key))
+                dismissAllowingStateLoss()
             })
-            accentsView.addView(cell)
         }
-
-        // Palette buttons
-        val onColor = RideColors.of(ctx, R.color.brand_orange)
-        val onText = RideColors.of(ctx, R.color.on_brand)
-        val offColor = RideColors.of(ctx, R.color.surface_high)
-        val offText = ContextCompat.getColor(ctx, R.color.text_primary)
-        val theme = DashboardMode.theme(ctx)
-        for ((id, t) in listOf(
-            R.id.style_sheet_theme_auto to DashboardMode.Theme.AUTO,
-            R.id.style_sheet_theme_day to DashboardMode.Theme.LIGHT,
-            R.id.style_sheet_theme_night to DashboardMode.Theme.DARK,
-        )) {
-            val btn = root.findViewById<MaterialButton>(id)
-            val on = t == theme
-            btn.backgroundTintList = ColorStateList.valueOf(if (on) onColor else offColor)
-            btn.setTextColor(if (on) onText else offText)
-        }
-
-        renderBackground(ctx) { dp(it) }
-        renderSample(root)
+        // What the finger has just touched stays where it was: the sections above it come and go with the design.
+        val title = layoutTitle
+        if (was != null && title != null && scroll.scrollY > 0) title.doOnNextLayout { scroll.post { scroll.scrollBy(0, title.top - was) } }
         drawPreview(ctx)
     }
 
-    /** "Background": Original / Image…, and with a picture: Fill / Fit, the veil and Remove. */
-    private fun renderBackground(ctx: Context, dp: (Int) -> Int) {
-        bgView.removeAllViews()
-        val ink = ContextCompat.getColor(ctx, R.color.text_secondary)
-        val onColor = RideColors.of(ctx, R.color.brand_orange)
-        val onText = RideColors.of(ctx, R.color.on_brand)
-        val offColor = RideColors.of(ctx, R.color.surface_high)
-        val offText = ContextCompat.getColor(ctx, R.color.text_primary)
-        val image = DashboardMode.bgMode(ctx) == DashBackground.Mode.IMAGE
-        fun button(label: Int, on: Boolean, click: () -> Unit) = MaterialButton(ctx).apply {
-            setText(label)
-            isAllCaps = false
-            backgroundTintList = ColorStateList.valueOf(if (on) onColor else offColor)
-            setTextColor(if (on) onText else offText)
-            setOnClickListener { click() }
-        }
-        fun row(vararg views: View) = LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            views.forEachIndexed { i, v ->
-                addView(v, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i > 0) marginStart = dp(8) })
+    /** The caption of the app's own designs: what is kept in its place on the screen when the list changes. */
+    private var layoutTitle: TextView? = null
+
+    /** A sentence and not a name: in the ordinary weight. */
+    private fun LinearLayout.plain() {
+        ((getChildAt(1) as LinearLayout).getChildAt(0) as TextView).apply { textSize = 14f; typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.archivo_regular) }
+        (getChildAt(0).layoutParams as LinearLayout.LayoutParams).gravity = Gravity.TOP
+    }
+
+    private fun imported(list: RideList, root: View, active: DashPackStore.Installed?) {
+        val ctx = requireContext()
+        list.caption(R.string.dash_packs_title)
+        val packs = DashOwnPacks.imported(ctx)
+        for (inst in packs) {
+            val today = DashPackUi.availableToday(inst)
+            val more = ImageButton(ctx).apply {
+                setImageResource(R.drawable.ic_line_more); imageTintList = ColorStateList.valueOf(list.accent)
+                contentDescription = getString(R.string.style_options)
+                layoutParams = LinearLayout.LayoutParams(list.dp(48), list.dp(48))
+                background = null; list.ripple(this)
+                setOnClickListener { options(it, root, inst) }
             }
+            list.add(list.row(
+                DashPackUi.name(ctx, inst), listOf(inst.pack.author, "v" + inst.pack.version).filter { it.isNotEmpty() }.joinToString(" · "),
+                warning = inst.pack.window?.takeIf { !today }?.let { getString(R.string.dash_pack_unavailable, DashPackUi.windowText(it)) },
+                selected = active?.pack?.id == inst.pack.id, dim = !today, end = more,
+                click = if (today) ({ DashboardMode.setPack(ctx, inst.pack.id); render(root) }) else null,
+            ))
         }
-        bgView.addView(TextView(ctx).apply {
-            setText(R.string.dash_bg_title); textSize = 13f; setTextColor(ink)
+        list.add(LinearLayout(ctx).apply {
+            addView(list.action(R.drawable.ic_line_plus, R.string.dash_pack_create) { DashEditorActivity.open(ctx) })
+            addView(View(ctx), LinearLayout.LayoutParams(0, 1, 1f))
+            addView(list.action(R.drawable.ic_line_import, R.string.dash_pack_import) { pickPack.launch(arrayOf("*/*")) })
         })
-        bgView.addView(TextView(ctx).apply {
-            setText(R.string.dash_bg_hint); textSize = 11f; setTextColor(ink)
-        })
-        bgView.addView(row(
-            button(R.string.dash_bg_original, !image) {
-                DashboardMode.clearBgImage(ctx)
-                rootView?.let { render(it) }
-            },
-            button(R.string.dash_bg_image, image) {
-                pickBackground.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            },
-        ), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        if (!image) return
-        val fit = DashboardMode.bgFit(ctx)
-        bgView.addView(row(
-            button(R.string.dash_bg_fill, fit == DashBackground.Fit.FILL) {
-                DashboardMode.setBgFit(ctx, DashBackground.Fit.FILL); rootView?.let { render(it) }
-            },
-            button(R.string.dash_bg_fit, fit == DashBackground.Fit.FIT) {
-                DashboardMode.setBgFit(ctx, DashBackground.Fit.FIT); rootView?.let { render(it) }
-            },
-        ), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        val veil = DashboardMode.bgVeil(ctx)
-        val label = TextView(ctx).apply {
-            text = getString(R.string.dash_bg_veil, veil); textSize = 13f; setTextColor(ink)
+        val tile = list.icon(R.drawable.ic_line_grid, list.accent, 40).apply {
+            setPadding(list.dp(8), list.dp(8), list.dp(8), list.dp(8)); background = list.rounded(RideColors.of(ctx, R.color.surface), 10)
         }
-        bgView.addView(label, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
-        bgView.addView(SeekBar(ctx).apply {
-            max = DashBackground.VEIL_MAX
-            progress = veil
-            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
-                    if (fromUser) label.text = getString(R.string.dash_bg_veil, DashBackground.clampVeil(progress))
+        list.add(list.row(getString(R.string.gallery_title), getString(R.string.style_gallery_note), start = tile, end = list.icon(R.drawable.ic_line_chevron, list.secondary, 20)) { DashGalleryActivity.open(ctx) }, indent = 66)
+        list.note(if (packs.isEmpty()) R.string.dash_packs_hint else R.string.style_packs_note)
+    }
+
+    /** Edit, Share and Delete of one of the rider's designs, in use or not. */
+    private fun options(at: View, root: View, inst: DashPackStore.Installed) {
+        val ctx = requireContext()
+        PopupMenu(ctx, at, Gravity.END).apply {
+            menu.add(0, 1, 0, R.string.dash_pack_edit); menu.add(0, 2, 1, R.string.dash_pack_share); menu.add(0, 3, 2, R.string.dash_pack_delete)
+            setOnMenuItemClickListener {
+                when (it.itemId) {
+                    1 -> DashEditorActivity.open(ctx, inst.pack.id)
+                    2 -> DashPackUi.share(ctx, inst)
+                    else -> MaterialAlertDialogBuilder(ctx)
+                        .setMessage(getString(R.string.dash_pack_delete_confirm, DashPackUi.name(ctx, inst)))
+                        .setPositiveButton(R.string.dash_pack_delete) { _, _ ->
+                            if (DashboardMode.packId(ctx) == inst.pack.id) DashboardMode.setDesign(ctx, DashboardMode.design(ctx))   // back to the built-in design
+                            DashPackStore.delete(ctx, inst.pack.id)
+                            DashboardMode.packsChanged()
+                            render(root)
+                        }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
                 }
-                override fun onStartTrackingTouch(seekBar: SeekBar) {}
-                override fun onStopTrackingTouch(seekBar: SeekBar) {
-                    DashboardMode.setBgVeil(ctx, seekBar.progress)
-                    drawPreview(ctx)
-                }
+                true
+            }
+        }.show()
+    }
+
+    /** The designs of the app: ours that come as packs first, then the built-in ones (none is ticked while a pack is in use). */
+    private fun layouts(list: RideList, root: View, active: DashPackStore.Installed?) {
+        val ctx = requireContext()
+        layoutTitle = list.caption(R.string.style_layout)
+        for (inst in DashOwnPacks.offered(ctx)) list.add(list.row(DashPackUi.name(ctx, inst), selected = active?.pack?.id == inst.pack.id) {
+            DashboardMode.setPack(ctx, inst.pack.id); render(root)
+        })
+        for (r in DashStyleRows.rows(DashboardMode.Design.entries, DashboardMode.design(ctx))) list.add(list.row(designName(r.item), selected = r.selected && active == null) {
+            DashboardMode.setDesign(ctx, r.item); render(root)
+        })
+    }
+
+    /** Where the speed dial and the rev counter end, for this bike. */
+    private fun scales(list: RideList, root: View) {
+        val ctx = requireContext()
+        val mi = Fmt.imperial(ctx)
+        fun choice(title: Int, options: List<Int>, now: Int, text: (Int) -> String, set: (Int) -> Unit) {
+            val value = LinearLayout(ctx).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(list.words(text(now), 16f, list.accent, false)); addView(list.icon(R.drawable.ic_line_updown, list.accent, 20))
+            }
+            list.add(list.row(getString(title), end = value) {
+                PopupMenu(ctx, value, Gravity.END).apply {
+                    options.forEachIndexed { i, o -> menu.add(1, i, i, text(o)).isChecked = o == now }
+                    menu.setGroupCheckable(1, true, true)
+                    setOnMenuItemClickListener { set(options[it.itemId]); render(root); true }
+                }.show()
             })
-        }, LinearLayout.LayoutParams(-1, -2))
-        bgView.addView(button(R.string.dash_bg_remove, false) {
-            DashboardMode.clearBgImage(ctx)
-            rootView?.let { render(it) }
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        }
+        list.caption(R.string.controls_dash_scale)
+        choice(R.string.controls_dash_scale_speed, DashboardMode.SPEED_MAX_OPTIONS, DashboardMode.speedMax(ctx), { "${FmtCore.speedScale(it, mi)} ${FmtCore.speedUnit(mi)}" }) { DashboardMode.setSpeedMax(ctx, it) }
+        choice(R.string.controls_dash_scale_rpm, DashboardMode.RPM_MAX_OPTIONS, DashboardMode.rpmMax(ctx), { Fmt.rpm(it) }) { DashboardMode.setRpmMax(ctx, it) }
+        list.note(R.string.style_scale_note)
+    }
+
+    private fun accents(list: RideList, root: View) {
+        val ctx = requireContext()
+        list.caption(R.string.controls_dash_accent)
+        val row = LinearLayout(ctx).apply { setPadding(list.dp(8), list.dp(6), list.dp(8), list.dp(2)) }
+        val current = DashboardMode.accent(ctx)
+        // Same presets as the old accent dialog; 0 = the style's own colour.
+        for (color in DashLayout.ACCENT_PRESETS) row.addView(android.widget.FrameLayout(ctx).apply {
+            if (color == current) background = InsetDrawable(GradientDrawable().apply { shape = GradientDrawable.OVAL; setStroke(list.dp(3), list.primary) }, list.dp(2))
+            addView(ImageView(ctx).apply {
+                background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(if (color == 0) list.accent else color) }
+                if (color == 0) { setImageResource(R.drawable.ic_line_dash); imageTintList = ColorStateList.valueOf(RideColors.of(ctx, R.color.on_brand)); scaleType = ImageView.ScaleType.CENTER_INSIDE; setPadding(list.dp(7), list.dp(7), list.dp(7), list.dp(7)) }
+            }, android.widget.FrameLayout.LayoutParams(list.dp(34), list.dp(34), Gravity.CENTER))
+            contentDescription = if (color == 0) getString(R.string.controls_dash_accent_style) else "#%06X".format(color and 0xFFFFFF)
+            isSelected = color == current; isClickable = true; isFocusable = true
+            setOnClickListener { DashboardMode.setAccent(ctx, color); render(root) }
+        }, LinearLayout.LayoutParams(list.dp(48), list.dp(48)))
+        list.add(LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(android.widget.HorizontalScrollView(ctx).apply { isHorizontalScrollBarEnabled = false; addView(row) })
+            addView(list.words(getString(R.string.style_red_note), 13f, list.secondary, false).apply { setPadding(list.dp(14), 0, list.dp(14), list.dp(12)) })
+        })
+    }
+
+    /** "Background": Original / Image…, and with a picture: Fill / Fit, the veil and Remove. */
+    private fun background(list: RideList, root: View) {
+        val ctx = requireContext()
+        val image = DashboardMode.bgMode(ctx) == DashBackground.Mode.IMAGE
+        list.caption(R.string.dash_bg_title)
+        list.add(list.row(getString(R.string.dash_bg_original), selected = !image) { DashboardMode.clearBgImage(ctx); render(root) })
+        list.add(list.row(getString(R.string.dash_bg_image), selected = image) {
+            pickBackground.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        })
+        if (image) {
+            val fits = listOf(DashBackground.Fit.FILL to R.string.dash_bg_fill, DashBackground.Fit.FIT to R.string.dash_bg_fit)
+            val strip = LinearLayout(ctx)
+            list.segments(strip, fits.map { (f, text) -> getString(text) to (f == DashboardMode.bgFit(ctx)) }) { DashboardMode.setBgFit(ctx, fits[it].first); render(root) }
+            strip.background = list.rounded(RideColors.of(ctx, R.color.surface), 10)
+            list.add(LinearLayout(ctx).apply { setPadding(list.dp(14), list.dp(10), list.dp(14), list.dp(10)); addView(strip, LinearLayout.LayoutParams(-1, -2)) })
+            var veil = DashboardMode.bgVeil(ctx)
+            list.add(list.slider("", DashBackground.VEIL_MAX, veil, { getString(R.string.dash_bg_veil, DashBackground.clampVeil(it)) }, stop = { DashboardMode.setBgVeil(ctx, veil); drawPreview(ctx) }) { veil = it })
+            list.add(list.row(getString(R.string.dash_bg_remove), color = list.danger) { DashboardMode.clearBgImage(ctx); render(root) })
+        }
+        list.note(R.string.dash_bg_hint)
     }
 
     // Sample values for the preview (like the iPhone app's sliders); they only change the picture, not the bike.
@@ -338,37 +386,21 @@ class DashStyleSheet : BottomSheetDialogFragment() {
     private var sampleRpm = 6400.0
     private var sampleCoolant = 94.0
     private var sampleVolt = 14.1
-    private var sampleBuilt = false
 
-    private fun renderSample(root: View) {
-        if (sampleBuilt) return
-        sampleBuilt = true
+    private fun testValues(list: RideList, root: View) {
         val ctx = requireContext()
-        val host = root.findViewById<LinearLayout>(R.id.style_sheet_sample)
-        val ink = ContextCompat.getColor(ctx, R.color.text_secondary)
-        host.addView(TextView(ctx).apply { setText(R.string.dash_sample_title); textSize = 13f; setTextColor(ink) })
-        fun slider(label: Int, min: Double, max: Double, step: Double, get: () -> Double, set: (Double) -> Unit, fmt: (Double) -> String) {
-            val title = TextView(ctx).apply { textSize = 12f; setTextColor(ink) }
-            fun caption() { title.text = getString(label, fmt(get())) }
-            caption()
-            host.addView(title)
-            host.addView(SeekBar(ctx).apply {
-                this.max = ((max - min) / step).toInt()
-                progress = ((get() - min) / step).toInt()
-                setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                    override fun onProgressChanged(seekBar: SeekBar, p: Int, fromUser: Boolean) {
-                        if (!fromUser) return
-                        set(min + p * step); caption(); drawPreview(ctx)
-                    }
-                    override fun onStartTrackingTouch(seekBar: SeekBar) {}
-                    override fun onStopTrackingTouch(seekBar: SeekBar) {}
-                })
-            })
-        }
-        slider(R.string.dash_sample_speed, 0.0, 240.0, 1.0, { sampleSpeed }, { sampleSpeed = it }) { "%.0f".format(it) }
-        slider(R.string.dash_sample_rpm, 0.0, 14000.0, 100.0, { sampleRpm }, { sampleRpm = it }) { "%.0f".format(it) }
-        slider(R.string.dash_sample_coolant, 40.0, 130.0, 1.0, { sampleCoolant }, { sampleCoolant = it }) { "%.0f".format(it) }
-        slider(R.string.dash_sample_volt, 10.0, 15.0, 0.1, { sampleVolt }, { sampleVolt = it }) { "%.1f".format(it) }
+        list.caption(R.string.style_test)
+        fun slider(label: Int, min: Double, max: Double, step: Double, now: Double, unit: String, digits: Int, set: (Double) -> Unit) = list.add(
+            list.slider(getString(label), ((max - min) / step).toInt(), Math.round((now - min) / step).toInt(), { Fmt.decimal(min + it * step, digits) + " " + unit }) { set(min + it * step); drawPreview(ctx) })
+        slider(R.string.style_test_speed, 0.0, 240.0, 1.0, sampleSpeed, "km/h", 0) { sampleSpeed = it }
+        slider(R.string.style_test_rpm, 0.0, 14000.0, 100.0, sampleRpm, "rpm", 0) { sampleRpm = it }
+        slider(R.string.style_test_coolant, 40.0, 130.0, 1.0, sampleCoolant, "°C", 0) { sampleCoolant = it }
+        slider(R.string.style_test_volts, 10.0, 15.0, 0.1, sampleVolt, "V", 1) { sampleVolt = it }
+        list.add(list.row(getString(R.string.style_test_reset), color = list.accent) {
+            sampleSpeed = 87.0; sampleRpm = 6400.0; sampleCoolant = 94.0; sampleVolt = 14.1
+            render(root)
+        })
+        list.note(R.string.style_test_note)
     }
 
     /** Full height, so the pinned preview and the list below both fit. */
@@ -376,6 +408,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
         super.onStart()
         (dialog as? com.google.android.material.bottomsheet.BottomSheetDialog)?.let { d ->
             d.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.let { it.layoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT }
+            widen()
             d.behavior.skipCollapsed = true
             d.behavior.state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
         }
@@ -388,10 +421,11 @@ class DashStyleSheet : BottomSheetDialogFragment() {
     private fun drawPreview(ctx: Context) {
         val design = DashboardMode.design(ctx)
         val (pw, ph) = DashboardMode.previewSize(ctx)
-        // A portrait dash: not taller than this, or the list of settings under it would not be seen.
-        previewView.maxHeight = if (TallLayout.isTall(pw, ph)) (300 * resources.displayMetrics.density).toInt() else Int.MAX_VALUE
+        // Never more than its share of the height, or the lists under it would not be seen.
+        val room = resources.displayMetrics.heightPixels * 45 / 100
+        previewView.maxHeight = if (TallLayout.isTall(pw, ph)) minOf((300 * resources.displayMetrics.density).toInt(), room) else room
         val key = DashStyleRows.previewKey(design.id, DashboardMode.isLight(ctx), DashboardMode.accent(ctx), pw, ph,
-            DashboardMode.background(ctx).key() + "|" + DashboardMode.packKey(ctx) + "|$sampleSpeed|$sampleRpm|$sampleCoolant|$sampleVolt")
+            DashboardMode.background(ctx).key() + "|" + DashboardMode.packKey(ctx) + "|${DashboardMode.speedMax(ctx)}|${DashboardMode.rpmMax(ctx)}|$sampleSpeed|$sampleRpm|$sampleCoolant|$sampleVolt")
         if (key == previewKey) return
         previewKey = key
         val app = ctx.applicationContext
@@ -416,6 +450,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
 
     override fun onDestroyView() {
         rootView = null
+        layoutTitle = null
         super.onDestroyView()
     }
 

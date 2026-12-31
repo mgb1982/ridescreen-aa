@@ -6,7 +6,7 @@ import android.content.Context
 
 /**
  * The designs a swipe goes through, for the Style sheet and for the preview on Home: the imported ones that can be
- * used today, then the built-in ones. One place, so both have the same order and apply the choice the same way.
+ * used today, then the ones of the app ([DashOwnPacks] and the built-in ones). One place, so both have the same order and apply the choice the same way.
  */
 internal object DashStyleChoices {
     sealed class Choice {
@@ -15,8 +15,8 @@ internal object DashStyleChoices {
     }
 
     fun list(ctx: Context): List<Choice> = DashStyleRows.swipeOrder(
-        DashPackStore.list(ctx).filter { DashPackUi.availableToday(it) }.map { Choice.Imported(it) },
-        DashboardMode.Design.entries.map { Choice.Builtin(it) },
+        DashOwnPacks.imported(ctx).filter { DashPackUi.availableToday(it) }.map { Choice.Imported(it) },
+        DashOwnPacks.offered(ctx).map { Choice.Imported(it) } + DashboardMode.Design.entries.map { Choice.Builtin(it) },
     )
 
     fun currentIndex(ctx: Context, list: List<Choice>): Int {

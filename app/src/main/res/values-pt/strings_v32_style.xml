@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Estilo do painel</string>
+    <string name="style_done">Feito</string>
+    <string name="style_in_use">Design em uso: %1$s</string>
+    <string name="style_swipe">Desliza para mudar de design</string>
+    <string name="style_original">Voltar ao design original</string>
+    <string name="style_packs_note">Os designs fora das suas datas aparecem a cinzento e não se podem escolher.</string>
+    <string name="style_layout">Design</string>
+    <string name="style_scale_note">Até onde vão o velocímetro e o conta-rotações no painel. Aplica-se aos designs incluídos e aos importados cujos mostradores seguem a escala da mota.</string>
+    <string name="style_own_look">Este design tem o seu próprio aspeto: a cor de destaque, a imagem de fundo, os campos e o tamanho do texto não se aplicam.</string>
+    <string name="style_options">Opções do design</string>
+    <string name="style_test">Valores de teste</string>
+    <string name="style_test_note">Move os cursores para ver como ficam as cores, o destaque e as barras (por exemplo a zona vermelha de rotações ou o aviso de temperatura). Estes valores de teste não são guardados: só alteram esta pré-visualização; o painel usa os dados reais.</string>
+    <string name="style_test_reset">Valores predefinidos</string>
+    <string name="style_gallery_note">Transfere designs de ridescreen.app</string>
+    <string name="style_red_note">A zona vermelha mantém-se sempre vermelha.</string>
+    <string name="style_test_speed">Velocidade</string>
+    <string name="style_test_rpm">Rotações</string>
+    <string name="style_test_coolant">Temperatura do motor</string>
+    <string name="style_test_volts">Bateria da mota</string>
+</resources>

@@ -58,6 +58,8 @@ class OpenCfMotoApp : Application() {
         ConnectSound.init(this)
         ConnectWidget.init(this)
         DashReport.init(this)
+        // The designs that come as packs: put in place once, when the app has settled.
+        android.os.Handler(mainLooper).postDelayed({ DashOwnPacks.ensureAsync(this) }, 8_000)
         ControlWidget.init(this)
         try {
             AnonymousTelemetry.onAppStart(this)

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Стиль дисплея</string>
+    <string name="style_done">Готово</string>
+    <string name="style_in_use">Используемый дизайн: %1$s</string>
+    <string name="style_swipe">Смахни, чтобы сменить дизайн</string>
+    <string name="style_original">Вернуться к исходному дизайну</string>
+    <string name="style_packs_note">Дизайны вне своих дат показаны серым, и выбрать их нельзя.</string>
+    <string name="style_layout">Дизайн</string>
+    <string name="style_scale_note">До какого значения доходят спидометр и тахометр на дисплее. Действует для встроенных дизайнов и для импортированных, у которых приборы следуют шкале мотоцикла.</string>
+    <string name="style_own_look">У этого дизайна свой внешний вид: акцентный цвет, фоновое изображение, поля и размер текста не применяются.</string>
+    <string name="style_options">Параметры дизайна</string>
+    <string name="style_test">Тестовые значения</string>
+    <string name="style_test_note">Двигай ползунки, чтобы увидеть, как выглядят цвета, акцент и шкалы (например, красная зона оборотов или предупреждение о температуре). Эти тестовые значения не сохраняются: они меняют только предпросмотр; дисплей использует реальные данные.</string>
+    <string name="style_test_reset">Значения по умолчанию</string>
+    <string name="style_gallery_note">Скачайте дизайны с ridescreen.app</string>
+    <string name="style_red_note">Красная зона всегда остаётся красной.</string>
+    <string name="style_test_speed">Скорость</string>
+    <string name="style_test_rpm">Обороты</string>
+    <string name="style_test_coolant">Температура двигателя</string>
+    <string name="style_test_volts">Батарея мотоцикла</string>
+</resources>

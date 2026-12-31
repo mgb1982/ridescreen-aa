@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">A műszerfal stílusa</string>
+    <string name="style_done">Kész</string>
+    <string name="style_in_use">Használt kialakítás: %1$s</string>
+    <string name="style_swipe">Húzd az ujjad a dizájn váltásához</string>
+    <string name="style_original">Vissza az eredeti kialakításhoz</string>
+    <string name="style_packs_note">A saját időszakukon kívüli dizájnok szürkék, és nem választhatók.</string>
+    <string name="style_layout">Elrendezés</string>
+    <string name="style_scale_note">Meddig terjed a sebességmérő és a fordulatszámmérő a műszerfalon. A beépített dizájnokra és azokra az importált dizájnokra érvényes, amelyek műszerei követik a motor skáláját.</string>
+    <string name="style_own_look">Ennek a dizájnnak saját megjelenése van: a kiemelőszín, a háttérkép, a mezők és a szövegméret nem érvényes rá.</string>
+    <string name="style_options">Dizájn beállításai</string>
+    <string name="style_test">Tesztértékek</string>
+    <string name="style_test_note">Mozgasd a csúszkákat, hogy lásd, hogyan néznek ki a színek, a kiemelés és a sávok (például a piros fordulatszám-zóna vagy a hőmérséklet-figyelmeztetés). Ezek a tesztértékek nem mentődnek: csak ezt az előnézetet változtatják; a műszerfal a valós adatokat használja.</string>
+    <string name="style_test_reset">Alapértékek</string>
+    <string name="style_gallery_note">Dizájnok letöltése a ridescreen.app oldalról</string>
+    <string name="style_red_note">A piros zóna mindig piros marad.</string>
+    <string name="style_test_speed">Sebesség</string>
+    <string name="style_test_rpm">Fordulatszám</string>
+    <string name="style_test_coolant">Motorhőmérséklet</string>
+    <string name="style_test_volts">Motor akkumulátora</string>
+</resources>

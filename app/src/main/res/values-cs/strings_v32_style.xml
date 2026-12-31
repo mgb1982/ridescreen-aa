@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Styl displeje</string>
+    <string name="style_done">Hotovo</string>
+    <string name="style_in_use">Používaný vzhled: %1$s</string>
+    <string name="style_swipe">Přejetím změníš vzor</string>
+    <string name="style_original">Zpět na původní vzhled</string>
+    <string name="style_packs_note">Vzory mimo své období jsou zašedlé a nelze je vybrat.</string>
+    <string name="style_layout">Vzor</string>
+    <string name="style_scale_note">Do jaké hodnoty sahá tachometr a otáčkoměr na displeji. Platí pro vestavěné vzory i pro importované, jejichž budíky sledují stupnici motorky.</string>
+    <string name="style_own_look">Tento vzor má vlastní vzhled: barva zvýraznění, obrázek na pozadí, pole a velikost textu se nepoužijí.</string>
+    <string name="style_options">Možnosti vzoru</string>
+    <string name="style_test">Zkušební hodnoty</string>
+    <string name="style_test_note">Posouváním jezdců uvidíš, jak vypadají barvy, zvýraznění a ukazatele (například červená zóna otáček nebo varování teploty). Tyto zkušební hodnoty se neukládají: mění jen tento náhled; displej používá skutečná data.</string>
+    <string name="style_test_reset">Výchozí hodnoty</string>
+    <string name="style_gallery_note">Stáhněte vzory z ridescreen.app</string>
+    <string name="style_red_note">Červená zóna zůstává vždy červená.</string>
+    <string name="style_test_speed">Rychlost</string>
+    <string name="style_test_rpm">Otáčky</string>
+    <string name="style_test_coolant">Teplota motoru</string>
+    <string name="style_test_volts">Baterie motorky</string>
+</resources>

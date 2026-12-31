@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Στυλ ταμπλό</string>
+    <string name="style_done">Έγινε</string>
+    <string name="style_in_use">Σχέδιο σε χρήση: %1$s</string>
+    <string name="style_swipe">Σύρε για να αλλάξεις σχέδιο</string>
+    <string name="style_original">Επιστροφή στο αρχικό σχέδιο</string>
+    <string name="style_packs_note">Τα σχέδια εκτός των ημερομηνιών τους εμφανίζονται γκρίζα και δεν μπορούν να επιλεγούν.</string>
+    <string name="style_layout">Σχέδιο</string>
+    <string name="style_scale_note">Μέχρι πού φτάνουν το ταχύμετρο και το στροφόμετρο στο ταμπλό. Ισχύει για τα ενσωματωμένα σχέδια και για τα εισαγόμενα, των οποίων τα όργανα ακολουθούν την κλίμακα της μοτοσικλέτας.</string>
+    <string name="style_own_look">Αυτό το σχέδιο έχει δική του εμφάνιση: το χρώμα έμφασης, η εικόνα φόντου, τα πεδία και το μέγεθος κειμένου δεν εφαρμόζονται.</string>
+    <string name="style_options">Επιλογές σχεδίου</string>
+    <string name="style_test">Τιμές δοκιμής</string>
+    <string name="style_test_note">Μετακίνησε τους δείκτες για να δεις πώς φαίνονται τα χρώματα, το κύριο χρώμα και οι μπάρες (για παράδειγμα η κόκκινη ζώνη στροφών ή η προειδοποίηση θερμοκρασίας). Αυτές οι τιμές δοκιμής δεν αποθηκεύονται: αλλάζουν μόνο αυτή την προεπισκόπηση· το ταμπλό χρησιμοποιεί τα πραγματικά δεδομένα.</string>
+    <string name="style_test_reset">Προεπιλεγμένες τιμές</string>
+    <string name="style_gallery_note">Λήψη σχεδίων από το ridescreen.app</string>
+    <string name="style_red_note">Η κόκκινη ζώνη μένει πάντα κόκκινη.</string>
+    <string name="style_test_speed">Ταχύτητα</string>
+    <string name="style_test_rpm">Στροφές</string>
+    <string name="style_test_coolant">Θερμοκρασία κινητήρα</string>
+    <string name="style_test_volts">Μπαταρία μοτοσικλέτας</string>
+</resources>

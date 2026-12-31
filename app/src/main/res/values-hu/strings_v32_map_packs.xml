@@ -23,12 +23,6 @@
     <string name="dash_editor_leave_yes">Kilépés</string>
     <string name="dash_style_prev">Előző terv</string>
     <string name="dash_style_next">Következő terv</string>
-    <string name="dash_style_swipe_hint">húzd a váltáshoz</string>
-    <string name="dash_sample_title">Példaértékek (csak előnézethez)</string>
-    <string name="dash_sample_speed">Sebesség: %1$s km/h</string>
-    <string name="dash_sample_rpm">Fordulatszám: %1$s</string>
-    <string name="dash_sample_coolant">Hőmérséklet: %1$s °C</string>
-    <string name="dash_sample_volt">Feszültség: %1$s V</string>
     <string name="wait_aa_title">Várakozás az Android Autóra…</string>
     <string name="wait_aa_hint">Nyisd meg az Android Autót a telefonon. Ha nem indul el, állítsd le, és csatlakozz újra.</string>
     <string name="map_dash_navigation_finished">A navigáció befejeződött</string>

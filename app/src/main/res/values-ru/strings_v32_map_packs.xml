@@ -23,12 +23,6 @@
     <string name="dash_editor_leave_yes">Выйти</string>
     <string name="dash_style_prev">Предыдущий дизайн</string>
     <string name="dash_style_next">Следующий дизайн</string>
-    <string name="dash_style_swipe_hint">проведи, чтобы сменить</string>
-    <string name="dash_sample_title">Примеры значений (только для просмотра)</string>
-    <string name="dash_sample_speed">Скорость: %1$s km/h</string>
-    <string name="dash_sample_rpm">Обороты: %1$s</string>
-    <string name="dash_sample_coolant">Температура: %1$s °C</string>
-    <string name="dash_sample_volt">Напряжение: %1$s V</string>
     <string name="wait_aa_title">Ожидание Android Auto…</string>
     <string name="wait_aa_hint">Открой Android Auto на телефоне. Если он не запускается, останови и подключись снова.</string>
     <string name="map_dash_navigation_finished">Навигация завершена</string>

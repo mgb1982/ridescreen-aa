@@ -71,9 +71,10 @@ object DashPackStore {
     /**
      * [external]: the file came from outside (a chat, the files app), not from the editor or the app's own assets:
      * with [replace] false it doesn't replace an installed one, the group ride design included (a group can share its own).
+     * [keepOriginal]: the file itself stays too, to be shared or edited.
      */
     @Synchronized
-    fun importFile(ctx: Context, zipFile: File, external: Boolean = false, replace: Boolean = true): Result {
+    fun importFile(ctx: Context, zipFile: File, external: Boolean = false, replace: Boolean = true, keepOriginal: Boolean = true): Result {
         val root = dir(ctx).apply { mkdirs() }
         cleanLeftovers(root)
         val staging = File(root, ".staging-${System.nanoTime()}")
@@ -125,7 +126,7 @@ object DashPackStore {
             }
             val target = File(root, pack.id)
             if (external && !replace) get(ctx, pack.id)?.let { return Result.Failed("already installed", it) }
-            zipFile.copyTo(File(staging, ORIGINAL), overwrite = true)
+            if (keepOriginal) zipFile.copyTo(File(staging, ORIGINAL), overwrite = true)
             val replaced = target.exists()
             // The new one goes in first and the old one is removed after: rename the old aside, the new into place,
             // delete the old; if the new can't be put in place the old comes back.

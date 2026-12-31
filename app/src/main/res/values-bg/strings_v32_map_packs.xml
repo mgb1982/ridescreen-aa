@@ -23,12 +23,6 @@
     <string name="dash_editor_leave_yes">Излез</string>
     <string name="dash_style_prev">Предишен дизайн</string>
     <string name="dash_style_next">Следващ дизайн</string>
-    <string name="dash_style_swipe_hint">плъзнете за смяна</string>
-    <string name="dash_sample_title">Примерни стойности (само за преглед)</string>
-    <string name="dash_sample_speed">Скорост: %1$s km/h</string>
-    <string name="dash_sample_rpm">Обороти: %1$s</string>
-    <string name="dash_sample_coolant">Температура: %1$s °C</string>
-    <string name="dash_sample_volt">Напрежение: %1$s V</string>
     <string name="wait_aa_title">Изчакване на Android Auto…</string>
     <string name="wait_aa_hint">Отворете Android Auto на телефона. Ако не стартира, спрете и свържете отново.</string>
     <string name="map_dash_navigation_finished">Навигацията приключи</string>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Estil del quadre</string>
+    <string name="style_done">Fet</string>
+    <string name="style_in_use">Disseny en ús: %1$s</string>
+    <string name="style_swipe">Llisca per canviar de disseny</string>
+    <string name="style_original">Tornar al disseny original</string>
+    <string name="style_packs_note">Els dissenys fora de les seves dates apareixen en gris i no es poden triar.</string>
+    <string name="style_layout">Disseny</string>
+    <string name="style_scale_note">Fins on arriben el velocímetre i el comptarevolucions al quadre. Val per als dissenys inclosos i per als importats les esferes dels quals segueixen l\'escala de la moto.</string>
+    <string name="style_own_look">Aquest disseny porta el seu propi aspecte: el color d\'accent, la imatge de fons, els camps i la mida del text no s\'apliquen.</string>
+    <string name="style_options">Opcions del disseny</string>
+    <string name="style_test">Valors de prova</string>
+    <string name="style_test_note">Mou els lliscadors per veure com queden els colors, l\'accent i les barres (per exemple la zona vermella de revolucions o l\'avís de temperatura). Aquests valors de prova no es guarden: només canvien aquesta vista prèvia; el quadre fa servir les dades reals.</string>
+    <string name="style_test_reset">Valors per defecte</string>
+    <string name="style_gallery_note">Descarrega dissenys des de ridescreen.app</string>
+    <string name="style_red_note">La zona vermella sempre continua en vermell.</string>
+    <string name="style_test_speed">Velocitat</string>
+    <string name="style_test_rpm">Revolucions</string>
+    <string name="style_test_coolant">Temperatura del motor</string>
+    <string name="style_test_volts">Bateria de la moto</string>
+</resources>

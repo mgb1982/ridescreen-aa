@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">สไตล์ของหน้าปัด</string>
+    <string name="style_done">เสร็จสิ้น</string>
+    <string name="style_in_use">ดีไซน์ที่ใช้อยู่: %1$s</string>
+    <string name="style_swipe">ปัดเพื่อเปลี่ยนรูปแบบ</string>
+    <string name="style_original">กลับไปใช้ดีไซน์เดิม</string>
+    <string name="style_packs_note">ดีไซน์ที่อยู่นอกช่วงวันที่จะเป็นสีเทาและเลือกไม่ได้</string>
+    <string name="style_layout">การจัดวาง</string>
+    <string name="style_scale_note">ค่าสูงสุดของมาตรวัดความเร็วและมาตรวัดรอบบนแดชบอร์ด ใช้กับดีไซน์ในแอปและดีไซน์ที่นำเข้าซึ่งหน้าปัดตามสเกลของมอเตอร์ไซค์</string>
+    <string name="style_own_look">ดีไซน์นี้มีหน้าตาเป็นของตัวเอง: สีเน้น รูปพื้นหลัง ช่องข้อมูล และขนาดตัวอักษรจึงไม่มีผล</string>
+    <string name="style_options">ตัวเลือกของดีไซน์</string>
+    <string name="style_test">ค่าทดสอบ</string>
+    <string name="style_test_note">เลื่อนแถบเพื่อดูสี สีเน้น และแถบต่าง ๆ (เช่น โซนสีแดงของรอบเครื่อง หรือการแจ้งเตือนอุณหภูมิ) จะเปลี่ยนเฉพาะตัวอย่างนี้ หน้าปัดใช้ข้อมูลจริง</string>
+    <string name="style_test_reset">ค่าเริ่มต้น</string>
+    <string name="style_gallery_note">ดาวน์โหลดดีไซน์จาก ridescreen.app</string>
+    <string name="style_red_note">โซนสีแดงจะยังคงเป็นสีแดงเสมอ</string>
+    <string name="style_test_speed">ความเร็ว</string>
+    <string name="style_test_rpm">รอบเครื่อง</string>
+    <string name="style_test_coolant">อุณหภูมิเครื่องยนต์</string>
+    <string name="style_test_volts">แบตเตอรี่รถ</string>
+</resources>

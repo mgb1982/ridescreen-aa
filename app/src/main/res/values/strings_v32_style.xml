@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Dashboard style</string>
+    <string name="style_done">Done</string>
+    <string name="style_in_use">Design in use: %1$s</string>
+    <string name="style_swipe">Swipe to change design</string>
+    <string name="style_original">Back to the original design</string>
+    <string name="style_packs_note">Designs outside their dates are greyed out and can\'t be chosen.</string>
+    <string name="style_layout">Layout</string>
+    <string name="style_scale_note">Top of the speedometer and the rev counter on the dash. It applies to the built-in designs and to imported designs whose dials follow the bike\'s scale.</string>
+    <string name="style_own_look">This design has its own look: the accent colour, background picture, fields and text size don\'t apply.</string>
+    <string name="style_options">Design options</string>
+    <string name="style_test">Test values</string>
+    <string name="style_test_note">Move the sliders to see how the colours, the accent and the bars look (for example the red rev zone or the temperature warning). These test values are not saved: they only change this preview; the dash uses the real data.</string>
+    <string name="style_test_reset">Default values</string>
+    <string name="style_gallery_note">Download designs from ridescreen.app</string>
+    <string name="style_red_note">The red zone always stays red.</string>
+    <string name="style_test_speed">Speed</string>
+    <string name="style_test_rpm">Revs</string>
+    <string name="style_test_coolant">Engine temperature</string>
+    <string name="style_test_volts">Bike battery</string>
+</resources>

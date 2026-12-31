@@ -23,12 +23,6 @@
     <string name="dash_editor_leave_yes">ออก</string>
     <string name="dash_style_prev">ดีไซน์ก่อนหน้า</string>
     <string name="dash_style_next">ดีไซน์ถัดไป</string>
-    <string name="dash_style_swipe_hint">ปัดเพื่อเปลี่ยน</string>
-    <string name="dash_sample_title">ค่าตัวอย่าง (สำหรับดูตัวอย่างเท่านั้น)</string>
-    <string name="dash_sample_speed">ความเร็ว: %1$s km/h</string>
-    <string name="dash_sample_rpm">รอบเครื่อง: %1$s</string>
-    <string name="dash_sample_coolant">อุณหภูมิน้ำหล่อเย็น: %1$s °C</string>
-    <string name="dash_sample_volt">แรงดันไฟ: %1$s V</string>
     <string name="wait_aa_title">กำลังรอ Android Auto…</string>
     <string name="wait_aa_hint">เปิด Android Auto บนโทรศัพท์ หากไม่เริ่มทำงาน ให้หยุดแล้วเชื่อมต่อใหม่</string>
     <string name="map_dash_navigation_finished">สิ้นสุดการนำทาง</string>

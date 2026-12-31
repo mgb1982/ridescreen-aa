@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Stile del cruscotto</string>
+    <string name="style_done">Fatto</string>
+    <string name="style_in_use">Design in uso: %1$s</string>
+    <string name="style_swipe">Scorri per cambiare layout</string>
+    <string name="style_original">Torna al design originale</string>
+    <string name="style_packs_note">I design fuori dalle loro date sono in grigio e non si possono scegliere.</string>
+    <string name="style_layout">Layout</string>
+    <string name="style_scale_note">Fino a dove arrivano il tachimetro e il contagiri sul dashboard. Vale per i design inclusi e per quelli importati i cui quadranti seguono la scala della moto.</string>
+    <string name="style_own_look">Questo design ha un aspetto proprio: colore di accento, immagine di sfondo, campi e dimensione del testo non si applicano.</string>
+    <string name="style_options">Opzioni del design</string>
+    <string name="style_test">Valori di prova</string>
+    <string name="style_test_note">Muovi i cursori per vedere come appaiono i colori, l\'accento e le barre (per esempio la zona rossa dei giri o l\'avviso di temperatura). Cambiano solo questa anteprima; il cruscotto usa i dati reali.</string>
+    <string name="style_test_reset">Valori predefiniti</string>
+    <string name="style_gallery_note">Scarica design da ridescreen.app</string>
+    <string name="style_red_note">La zona rossa resta sempre rossa.</string>
+    <string name="style_test_speed">Velocità</string>
+    <string name="style_test_rpm">Giri</string>
+    <string name="style_test_coolant">Temperatura motore</string>
+    <string name="style_test_volts">Batteria moto</string>
+</resources>

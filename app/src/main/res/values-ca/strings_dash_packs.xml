@@ -22,12 +22,6 @@
     <string name="dash_editor_leave_yes">Surt</string>
     <string name="dash_style_prev">Disseny anterior</string>
     <string name="dash_style_next">Disseny següent</string>
-    <string name="dash_style_swipe_hint">llisca per canviar</string>
-    <string name="dash_sample_title">Valors d\'exemple (només per a la previsualització)</string>
-    <string name="dash_sample_speed">Velocitat: %1$s km/h</string>
-    <string name="dash_sample_rpm">Revolucions: %1$s</string>
-    <string name="dash_sample_coolant">Temperatura: %1$s °C</string>
-    <string name="dash_sample_volt">Voltatge: %1$s V</string>
     <string name="wait_aa_title">Esperant Android Auto…</string>
     <string name="wait_aa_hint">Obre Android Auto al mòbil. Si no arrenca, atura i torna a connectar.</string>
 </resources>

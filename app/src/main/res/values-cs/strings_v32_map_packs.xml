@@ -23,12 +23,6 @@
     <string name="dash_editor_leave_yes">Opustit</string>
     <string name="dash_style_prev">Předchozí vzhled</string>
     <string name="dash_style_next">Další vzhled</string>
-    <string name="dash_style_swipe_hint">přejetím změníte</string>
-    <string name="dash_sample_title">Ukázkové hodnoty (jen pro náhled)</string>
-    <string name="dash_sample_speed">Rychlost: %1$s km/h</string>
-    <string name="dash_sample_rpm">Otáčky: %1$s</string>
-    <string name="dash_sample_coolant">Teplota: %1$s °C</string>
-    <string name="dash_sample_volt">Napětí: %1$s V</string>
     <string name="wait_aa_title">Čekání na Android Auto…</string>
     <string name="wait_aa_hint">Otevřete Android Auto v telefonu. Pokud se nespustí, zastavte a připojte znovu.</string>
     <string name="map_dash_navigation_finished">Navigace dokončena</string>

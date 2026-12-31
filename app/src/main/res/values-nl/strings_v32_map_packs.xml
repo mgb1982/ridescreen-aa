@@ -23,12 +23,6 @@
     <string name="dash_editor_leave_yes">Verlaten</string>
     <string name="dash_style_prev">Vorig ontwerp</string>
     <string name="dash_style_next">Volgend ontwerp</string>
-    <string name="dash_style_swipe_hint">veeg om te wisselen</string>
-    <string name="dash_sample_title">Voorbeeldwaarden (alleen voor het voorbeeld)</string>
-    <string name="dash_sample_speed">Snelheid: %1$s km/h</string>
-    <string name="dash_sample_rpm">Toerental: %1$s</string>
-    <string name="dash_sample_coolant">Koelvloeistof: %1$s °C</string>
-    <string name="dash_sample_volt">Spanning: %1$s V</string>
     <string name="wait_aa_title">Wachten op Android Auto…</string>
     <string name="wait_aa_hint">Open Android Auto op de telefoon. Als het niet start, stop dan en maak opnieuw verbinding.</string>
     <string name="map_dash_navigation_finished">Navigatie beëindigd</string>

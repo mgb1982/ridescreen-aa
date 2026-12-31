@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Style du tableau de bord</string>
+    <string name="style_done">Fait</string>
+    <string name="style_in_use">Design utilisé : %1$s</string>
+    <string name="style_swipe">Balayez pour changer de design</string>
+    <string name="style_original">Revenir au design d\'origine</string>
+    <string name="style_packs_note">Les designs hors de leurs dates sont grisés et ne peuvent pas être choisis.</string>
+    <string name="style_layout">Design</string>
+    <string name="style_scale_note">Jusqu\'où vont le compteur et le compte-tours sur le tableau de bord. S\'applique aux designs intégrés et aux designs importés dont les cadrans suivent l\'échelle de la moto.</string>
+    <string name="style_own_look">Ce design a son propre aspect : la couleur d\'accent, l\'image de fond, les champs et la taille du texte ne s\'appliquent pas.</string>
+    <string name="style_options">Options du design</string>
+    <string name="style_test">Valeurs de test</string>
+    <string name="style_test_note">Déplacez les curseurs pour voir le rendu des couleurs, de la couleur principale et des barres (par exemple la zone rouge du régime ou l\'alerte de température). Ces valeurs de test ne sont pas sauvegardées : elles ne changent que cet aperçu ; le tableau de bord utilise les données réelles.</string>
+    <string name="style_test_reset">Valeurs par défaut</string>
+    <string name="style_gallery_note">Télécharger des designs depuis ridescreen.app</string>
+    <string name="style_red_note">La zone rouge reste toujours rouge.</string>
+    <string name="style_test_speed">Vitesse</string>
+    <string name="style_test_rpm">Régime</string>
+    <string name="style_test_coolant">Température du moteur</string>
+    <string name="style_test_volts">Batterie de la moto</string>
+</resources>
