@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Gösterge stili</string>
+    <string name="style_done">Bitti</string>
+    <string name="style_in_use">Kullanılan tasarım: %1$s</string>
+    <string name="style_swipe">Tasarımı değiştirmek için kaydır</string>
+    <string name="style_original">Özgün tasarıma dön</string>
+    <string name="style_packs_note">Tarihleri dışındaki tasarımlar gri görünür ve seçilemez.</string>
+    <string name="style_layout">Tasarım</string>
+    <string name="style_scale_note">Göstergedeki hız göstergesi ve devir göstergesinin ulaştığı en yüksek değer. Yerleşik tasarımlar ve kadranları motorun ölçeğini izleyen içe aktarılmış tasarımlar için geçerlidir.</string>
+    <string name="style_own_look">Bu tasarımın kendi görünümü vardır: vurgu rengi, arka plan resmi, alanlar ve metin boyutu uygulanmaz.</string>
+    <string name="style_options">Tasarım seçenekleri</string>
+    <string name="style_test">Test değerleri</string>
+    <string name="style_test_note">Renklerin, vurgunun ve çubukların (örneğin kırmızı devir bölgesi veya sıcaklık uyarısı) nasıl göründüğünü görmek için kaydırıcıları oynat. Bu test değerleri kaydedilmez: yalnızca bu ön izlemeyi değiştirir; gösterge gerçek verileri kullanır.</string>
+    <string name="style_test_reset">Varsayılan değerler</string>
+    <string name="style_gallery_note">ridescreen.app\'ten tasarım indir</string>
+    <string name="style_red_note">Kırmızı bölge her zaman kırmızı kalır.</string>
+    <string name="style_test_speed">Hız</string>
+    <string name="style_test_rpm">Devir</string>
+    <string name="style_test_coolant">Motor sıcaklığı</string>
+    <string name="style_test_volts">Motosiklet aküsü</string>
+</resources>

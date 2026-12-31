@@ -28,7 +28,9 @@ internal class LiftOffGlobe private constructor(private val tex: IntArray, priva
         val sx = sun.first.toFloat(); val sy = sun.second.toFloat(); val sz = sun.third.toFloat()
         val turn = ((lon0 + 540) % 360 / 360).toFloat()
         val top = side - 1
-        for (y in 0 until bh) {
+        // Every row by itself, in as many hands as the phone has: it is drawn while the dash waits.
+        val buf = buf
+        java.util.stream.IntStream.range(0, bh).parallel().forEach { y ->
             val dy = (cy - y) / radius
             var at = y * bw
             for (x in 0 until bw) {
@@ -66,6 +68,15 @@ internal class LiftOffGlobe private constructor(private val tex: IntArray, priva
         for (i in buf.indices) { val p = buf[i]; buf[i] = (p and 0xFF00FF00.toInt()) or (p and 0xFF shl 16) or (p ushr 16 and 0xFF) }
         out.copyPixelsFromBuffer(java.nio.IntBuffer.wrap(buf))
         return out
+    }
+
+    /** Drawn a few times for nobody: the first ones take the phone many times longer, and on the dash they would be leaps. */
+    fun warm(bw: Int, bh: Int) {
+        val until = android.os.SystemClock.elapsedRealtime() + 1_500
+        for (i in 0 until 40) {
+            if (android.os.SystemClock.elapsedRealtime() > until) break
+            draw(bw, bh, bw / 2f, bh / 2f, bh * (0.3f + i * 0.035f), i * 2.0 - 30, i * 9.0, -20.0, 40.0)
+        }
     }
 
     private fun mix(a: Float, b: Float, t: Float) = a + (b - a) * t

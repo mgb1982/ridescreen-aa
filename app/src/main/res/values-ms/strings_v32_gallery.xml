@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gallery_title">Galeri reka bentuk</string>
-    <string name="gallery_open">Galeri…</string>
     <string name="gallery_search_hint">Nama atau pencipta</string>
     <string name="gallery_with_map">Dengan peta</string>
     <string name="gallery_all">Semua</string>

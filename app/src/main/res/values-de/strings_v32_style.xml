@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Display-Stil</string>
+    <string name="style_done">Fertig</string>
+    <string name="style_in_use">Verwendetes Design: %1$s</string>
+    <string name="style_swipe">Wischen, um das Design zu wechseln</string>
+    <string name="style_original">Zurück zum ursprünglichen Design</string>
+    <string name="style_packs_note">Designs außerhalb ihres Zeitraums sind ausgegraut und nicht wählbar.</string>
+    <string name="style_layout">Design</string>
+    <string name="style_scale_note">Bis wohin Tacho und Drehzahlmesser auf dem Display reichen. Gilt für die eingebauten Designs und für importierte, deren Anzeigen der Skala des Motorrads folgen.</string>
+    <string name="style_own_look">Dieses Design bringt sein eigenes Aussehen mit: Akzentfarbe, Hintergrundbild, Felder und Textgröße gelten nicht.</string>
+    <string name="style_options">Design-Optionen</string>
+    <string name="style_test">Testwerte</string>
+    <string name="style_test_note">Bewege die Regler, um zu sehen, wie Farben, Akzent und Balken aussehen (z. B. der rote Drehzahlbereich oder die Temperaturwarnung). Diese Testwerte werden nicht gespeichert: Sie ändern nur diese Vorschau; das Display nutzt die echten Daten.</string>
+    <string name="style_test_reset">Standardwerte</string>
+    <string name="style_gallery_note">Designs von ridescreen.app laden</string>
+    <string name="style_red_note">Der rote Bereich bleibt immer rot.</string>
+    <string name="style_test_speed">Geschwindigkeit</string>
+    <string name="style_test_rpm">Drehzahl</string>
+    <string name="style_test_coolant">Motortemperatur</string>
+    <string name="style_test_volts">Motorradbatterie</string>
+</resources>

@@ -30,6 +30,8 @@ object DashOnMap {
         fun alert(ms: Long, build: ((Int, Int) -> Bitmap)?)
         /** "Lift-off" ([LiftOff]) over the map, or the map again. Any thread. */
         fun show(on: Boolean)
+        /** Paint the next picture of it. Any thread. */
+        fun showNext()
     }
 
     /** The map on the dash right now, or null when the map is not what is projected. */
@@ -83,7 +85,7 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
                 if (whole) { lastSig = null; postDelayed(this, WHOLE_TICK_MS); return }
                 // 3.2 · the signature and the picture are made off the main thread (they read the phone's location,
                 // the trip, the group and decode pictures); here only the next job is asked for, never two at once.
-                if (!busy) {
+                if (!busy && !LiftOff.covers) {
                     busy = true
                     request(app, w, h, gen, lastSig, SystemClock.uptimeMillis() - lastAt >= FORCE_MS)
                 }
@@ -208,9 +210,16 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
         visibility = View.GONE
     }
     /** Under the alert, over everything else; a touch ends it. */
-    private val showView = LiftOffView(context).apply { visibility = View.GONE; setOnClickListener { LiftOff.stop("touched") } }
+    private val showView = LiftOffView(context, asked = true).apply { visibility = View.GONE; setOnClickListener { LiftOff.stop("touched") } }
+    override fun showNext() { showView.postInvalidate(); post { rest() } }
     override fun show(on: Boolean) {
-        post { showView.visibility = if (on) View.VISIBLE else View.GONE; if (on) showView.invalidate() }
+        post { showView.visibility = if (on) View.VISIBLE else View.GONE; if (on) showView.invalidate(); rest() }
+    }
+    /** Everything that "Lift-off" covers. While it does, none of it is painted (see [LiftOff.covers]). */
+    private val under = FrameLayout(context)
+    private fun rest() {
+        val v = if (LiftOff.covers && showView.visibility == View.VISIBLE) View.INVISIBLE else View.VISIBLE
+        if (under.visibility != v) under.visibility = v
     }
 
     private val hideAlert = Runnable { alertView.visibility = View.GONE; alertView.setImageDrawable(null) }
@@ -261,10 +270,11 @@ class DashOnMapLayer(context: Context, private val pane: View) : FrameLayout(con
     }
 
     init {
-        addView(faceView, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        addView(pane, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        addView(groupLine, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        addView(banner, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        under.addView(faceView, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        under.addView(pane, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        under.addView(groupLine, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        under.addView(banner, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        addView(under, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         addView(showView, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         addView(alertView, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         faceView.visibility = View.GONE

@@ -1728,14 +1728,18 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.dash_card_sub).text = "$designName · $modeName · $hint"
         findViewById<TextView>(R.id.dash_card_style_name).text = designName
         ViewCompat.setStateDescription(img, designName)
-        // One entry point: the dashboard settings (style, show / hide on the dash, open at connect).
+        // The picture opens the dashboard settings (show / hide on the dash, open at connect, fields); "Style", the designs
+        // straight away, as in the iPhone app. Each leads to the other.
         val open = View.OnClickListener {
             startActivity(
                 Intent(this, ControlsActivity::class.java)
                     .putExtra(SettingsSection.EXTRA, SettingsSection.DASHBOARD.key),
             )
         }
-        findViewById<View>(R.id.dash_card_options).setOnClickListener(open)
+        findViewById<View>(R.id.dash_card_options).setOnClickListener {
+            if (!supportFragmentManager.isStateSaved && supportFragmentManager.findFragmentByTag(DashStyleSheet.TAG) == null)
+                DashStyleSheet().show(supportFragmentManager, DashStyleSheet.TAG)
+        }
         img.setOnClickListener(open)
         card.visibility = View.VISIBLE
     }

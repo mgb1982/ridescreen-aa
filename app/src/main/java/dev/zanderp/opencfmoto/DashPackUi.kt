@@ -4,17 +4,7 @@ package dev.zanderp.opencfmoto
 
 import android.content.Context
 import android.content.Intent
-import android.content.res.ColorStateList
-import android.graphics.drawable.GradientDrawable
-import android.view.Gravity
-import android.widget.LinearLayout
-import android.widget.TextView
-import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import androidx.fragment.app.Fragment
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -78,88 +68,5 @@ object DashPackUi {
                 } catch (_: Exception) {}
             }
         }, "dash-pack-share").start()
-    }
-
-    /** The "Imported designs" part of the style sheet. */
-    fun renderSection(
-        f: Fragment, host: LinearLayout, active: DashPackStore.Installed?,
-        onChanged: () -> Unit, onImport: () -> Unit,
-    ) {
-        val ctx = f.requireContext()
-        val density = ctx.resources.displayMetrics.density
-        fun dp(n: Int) = (n * density).toInt()
-        host.removeAllViews()
-        val ink = ContextCompat.getColor(ctx, R.color.text_secondary)
-        val primary = ContextCompat.getColor(ctx, R.color.text_primary)
-        host.addView(TextView(ctx).apply {
-            setText(R.string.dash_packs_title); textSize = 13f; setTextColor(ink)
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        val packs = DashPackStore.list(ctx)
-        if (packs.isEmpty()) host.addView(TextView(ctx).apply {
-            setText(R.string.dash_packs_hint); textSize = 11f; setTextColor(ink)
-        })
-        for (inst in packs) {
-            val selected = active?.pack?.id == inst.pack.id
-            val available = availableToday(inst)
-            val label = buildString {
-                append(DashStyleRows.label(name(ctx, inst), selected))
-                if (inst.pack.author.isNotEmpty()) append("  ·  ").append(inst.pack.author)
-                inst.pack.window?.let { if (!available) append("\n").append(ctx.getString(R.string.dash_pack_unavailable, windowText(it))) }
-            }
-            host.addView(TextView(ctx).apply {
-                text = label
-                textSize = 16f
-                setTextColor(if (available) primary else ink)
-                if (selected) setTypeface(typeface, android.graphics.Typeface.BOLD)
-                gravity = Gravity.CENTER_VERTICAL
-                minHeight = dp(48)
-                setPadding(dp(12), dp(4), dp(12), dp(4))
-                background = GradientDrawable().apply {
-                    cornerRadius = dp(12).toFloat()
-                    setColor(RideColors.of(ctx, if (selected) R.color.surface_high else R.color.surface))
-                }
-                isClickable = true
-                setOnClickListener {
-                    if (!available) {
-                        Toast.makeText(ctx, ctx.getString(R.string.dash_pack_unavailable, inst.pack.window?.let(::windowText) ?: ""), Toast.LENGTH_SHORT).show()
-                    } else {
-                        DashboardMode.setPack(ctx, inst.pack.id)
-                        onChanged()
-                    }
-                }
-            }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
-        }
-        val offColor = RideColors.of(ctx, R.color.surface_high)
-        fun button(label: Int, click: () -> Unit) = MaterialButton(ctx).apply {
-            setText(label); isAllCaps = false
-            backgroundTintList = ColorStateList.valueOf(offColor)
-            setTextColor(primary)
-            setOnClickListener { click() }
-        }
-        fun addRow(buttons: List<MaterialButton>) {
-            val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
-            buttons.forEachIndexed { i, b -> row.addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i > 0) marginStart = dp(8) }) }
-            host.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        }
-        addRow(listOf(button(R.string.gallery_open) { DashGalleryActivity.open(ctx) }))
-        addRow(listOf(button(R.string.dash_pack_create) { DashEditorActivity.open(ctx) }, button(R.string.dash_pack_import) { onImport() }))
-        if (active != null) {
-            val buttons = mutableListOf<MaterialButton>()
-            buttons += button(R.string.dash_pack_edit) { DashEditorActivity.open(ctx, active.pack.id) }
-            buttons += button(R.string.dash_pack_share) { share(ctx, active) }
-            buttons += button(R.string.dash_pack_delete) {
-                MaterialAlertDialogBuilder(ctx)
-                    .setMessage(ctx.getString(R.string.dash_pack_delete_confirm, name(ctx, active)))
-                    .setPositiveButton(R.string.dash_pack_delete) { _, _ ->
-                        DashboardMode.setDesign(ctx, DashboardMode.design(ctx))   // back to the built-in design
-                        DashPackStore.delete(ctx, active.pack.id)
-                        DashboardMode.packsChanged()
-                        onChanged()
-                    }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
-            }
-            addRow(buttons)
-        }
     }
 }

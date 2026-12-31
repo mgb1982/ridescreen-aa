@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">계기판 스타일</string>
+    <string name="style_done">완료</string>
+    <string name="style_in_use">사용 중인 디자인: %1$s</string>
+    <string name="style_swipe">스와이프하여 디자인 변경</string>
+    <string name="style_original">원래 디자인으로 돌아가기</string>
+    <string name="style_packs_note">기간이 아닌 디자인은 회색으로 표시되며 선택할 수 없습니다.</string>
+    <string name="style_layout">디자인</string>
+    <string name="style_scale_note">계기판에서 속도계와 회전계가 표시하는 최대값입니다. 기본 제공 디자인과, 계기가 오토바이 눈금을 따르는 가져온 디자인에 적용됩니다.</string>
+    <string name="style_own_look">이 디자인은 자체 모양을 사용하므로 강조 색상, 배경 이미지, 항목, 글자 크기는 적용되지 않습니다.</string>
+    <string name="style_options">디자인 옵션</string>
+    <string name="style_test">테스트 값</string>
+    <string name="style_test_note">슬라이더를 움직여 색상, 강조색, 막대(예: RPM 레드존이나 온도 경고)가 어떻게 보이는지 확인하세요. 이 테스트 값은 저장되지 않으며 미리보기만 바뀝니다. 계기판은 실제 데이터를 사용합니다.</string>
+    <string name="style_test_reset">기본값</string>
+    <string name="style_gallery_note">ridescreen.app에서 디자인 다운로드</string>
+    <string name="style_red_note">레드존은 항상 빨간색입니다.</string>
+    <string name="style_test_speed">속도</string>
+    <string name="style_test_rpm">RPM</string>
+    <string name="style_test_coolant">엔진 온도</string>
+    <string name="style_test_volts">오토바이 배터리</string>
+</resources>

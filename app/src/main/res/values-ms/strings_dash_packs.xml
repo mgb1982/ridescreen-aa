@@ -21,12 +21,6 @@
     <string name="dash_editor_leave_yes">Tinggalkan</string>
     <string name="dash_style_prev">Reka bentuk sebelumnya</string>
     <string name="dash_style_next">Reka bentuk seterusnya</string>
-    <string name="dash_style_swipe_hint">leret untuk tukar</string>
-    <string name="dash_sample_title">Nilai contoh (pratonton sahaja)</string>
-    <string name="dash_sample_speed">Kelajuan: %1$s km/h</string>
-    <string name="dash_sample_rpm">RPM: %1$s</string>
-    <string name="dash_sample_coolant">Penyejuk: %1$s °C</string>
-    <string name="dash_sample_volt">Voltan: %1$s V</string>
     <string name="wait_aa_title">Menunggu Android Auto…</string>
     <string name="wait_aa_hint">Buka Android Auto pada telefon. Jika tidak bermula, hentikan dan sambung semula.</string>
 </resources>

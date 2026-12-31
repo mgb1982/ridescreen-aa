@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Стил на таблото</string>
+    <string name="style_done">Готово</string>
+    <string name="style_in_use">Използван дизайн: %1$s</string>
+    <string name="style_swipe">Плъзни, за да смениш дизайна</string>
+    <string name="style_original">Назад към оригиналния дизайн</string>
+    <string name="style_packs_note">Дизайните извън периода си са посивени и не могат да се избират.</string>
+    <string name="style_layout">Дизайн</string>
+    <string name="style_scale_note">До колко стигат скоростомерът и оборотомерът на таблото. Важи за вградените дизайни и за импортираните, чиито циферблати следват скалата на мотора.</string>
+    <string name="style_own_look">Този дизайн има собствен вид: акцентният цвят, фоновата картина, полетата и размерът на текста не се прилагат.</string>
+    <string name="style_options">Опции на дизайна</string>
+    <string name="style_test">Тестови стойности</string>
+    <string name="style_test_note">Движи плъзгачите, за да видиш как изглеждат цветовете, акцентът и лентите (например червената зона на оборотите или предупреждението за температура). Тестовите стойности не се запазват: променят само този преглед; таблото използва реалните данни.</string>
+    <string name="style_test_reset">Стойности по подразбиране</string>
+    <string name="style_gallery_note">Изтегли дизайни от ridescreen.app</string>
+    <string name="style_red_note">Червената зона винаги остава червена.</string>
+    <string name="style_test_speed">Скорост</string>
+    <string name="style_test_rpm">Обороти</string>
+    <string name="style_test_coolant">Температура на двигателя</string>
+    <string name="style_test_volts">Батерия на мотора</string>
+</resources>

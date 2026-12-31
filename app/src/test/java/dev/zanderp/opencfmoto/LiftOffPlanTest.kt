@@ -55,7 +55,7 @@ class LiftOffPlanTest {
 
     @Test fun withoutARouteItFallsOnTheBikeAndEndsLookingWhereItLooks() {
         val c = LiftOffPlan.cameras(home, 73.0, null)
-        assertEquals(LiftOffPlan.filmMs(false) * LiftOffPlan.FPS / 1000, c.size.toLong())
+        assertEquals(LiftOffPlan.filmMs(false) * LiftOffPlan.FPS / 1000.0, c.size.toDouble(), 3.0)   // each stretch is rounded down
         assertEquals(LiftOffPlan.FROM_ZOOM, c.first().zoom, 1e-6)
         assertEquals(0.0, c.first().tilt, 1e-6)
         assertTrue(c.all { it.onRider && it.lat == home.lat })
@@ -66,7 +66,7 @@ class LiftOffPlanTest {
     @Test fun withARouteItFliesItBackToTheBikeWithoutJumps() {
         assertTrue(LiftOffPlan.flyable(home, road))
         val c = LiftOffPlan.cameras(home, 0.0, road)
-        assertEquals(LiftOffPlan.filmMs(true) * LiftOffPlan.FPS / 1000, c.size.toLong())
+        assertEquals(LiftOffPlan.filmMs(true) * LiftOffPlan.FPS / 1000.0, c.size.toDouble(), 3.0)
         val atEnd = c[(LiftOffPlan.DIVE_MS * LiftOffPlan.FPS / 1000).toInt()]
         assertTrue(LiftOffPlan.metres(Spot(atEnd.lat, atEnd.lon), road.last()) < 500)
         assertTrue(LiftOffPlan.metres(Spot(c.last().lat, c.last().lon), home) < 1)
@@ -122,6 +122,38 @@ class LiftOffPlanTest {
             assertEquals(4, dir.listFiles()!!.size)
             assertEquals(6, LiftOffStore(dir, Spot(46.0, 0.0), now + 70_000).load(800, 416, 14, 3)!![0][0].toInt())
         } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun aPictureIsMovedAsTheCameraMoves() {
+        val a = Cam(41.39, 2.17, 10.0, 90.0, 0.0, true)
+        val closer = LiftOffPlan.moved(a, a.copy(zoom = 11.0, bearing = 100.0))
+        assertEquals(2.0, closer[0], 1e-9); assertEquals(-10.0, closer[1], 1e-9); assertEquals(0.0, closer[2], 1e-9); assertEquals(0.0, closer[3], 1e-9)
+        // Looking east and going east, what was in the middle goes down the picture.
+        val east = LiftOffPlan.moved(a, a.copy(lon = 2.18))
+        assertEquals(0.0, east[2], 1e-6); assertTrue("${east[3]}", east[3] > 5)
+        val mid = LiftOffPlan.between(listOf(a, a.copy(zoom = 12.0, bearing = 350.0)), 0.5)
+        assertEquals(11.0, mid.zoom, 1e-9); assertEquals(40.0, mid.bearing, 1e-9)
+        assertEquals(12.0, LiftOffPlan.between(listOf(a, a.copy(zoom = 12.0)), 7.0).zoom, 1e-9)
+    }
+
+    @Test fun itTurnsSlowlyEnoughForADash() {
+        // Fifteen pictures a second: no more than some five degrees from one to the next.
+        for (way in listOf(0.0, 73.0, 180.0, 190.0, 330.0)) for (c in listOf(LiftOffPlan.cameras(home, way, null) to LiftOffPlan.FPS, LiftOffPlan.cameras(home, way, null, true) to LiftOffPlan.HELLO_FPS)) {
+            for ((a, b) in c.first.zipWithNext()) assertTrue("$way ${turn(a, b)}", turn(a, b) * c.second / 15 < 2.5)
+            assertEquals("the globe has north up", 0.0, LiftOffPlan.short(c.first.first().bearing), 0.5)
+            assertEquals(way, c.first.last().bearing.let { if (way == 0.0) LiftOffPlan.short(it) else it }, 0.5)
+        }
+        assertTrue(LiftOffPlan.helloTurn(LiftOffPlan.HELLO_MAX_MS) < LiftOffPlan.SPIN - 50)
+    }
+
+    @Test fun itDoesNotBrakeBetweenTheGlobeAndTheMap() {
+        val step = 0.01
+        for (i in 0 until 100) assertTrue(LiftOffPlan.near((i + 1) * step) >= LiftOffPlan.near(i * step))
+        assertEquals(1.0, LiftOffPlan.near(1.0), 1e-9)
+        val last = (1 - LiftOffPlan.near(1 - step)) / step   // of the way there, in all of its time
+        val zooms = last * Math.log(658.0 / 118) / Math.log(2.0) / (LiftOffPlan.GLOBE_MS / 1000.0)
+        val c = LiftOffPlan.cameras(home, 73.0, null, true)
+        assertEquals((c[1].zoom - c[0].zoom) * LiftOffPlan.HELLO_FPS, zooms, 0.15)
     }
 
     @Test fun shortOrFarRoutesAreNotFlown() {

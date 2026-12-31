@@ -3,6 +3,7 @@
 package dev.zanderp.opencfmoto
 
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -17,13 +18,13 @@ import kotlin.math.sqrt
  * camera and its sums, with no Android types, so that they can be tested. Drawn by [LiftOffScene].
  */
 internal object LiftOffPlan {
-    /** Pictures a second of the filmed part. */
-    const val FPS = 20
+    /** Pictures a second of the filmed part. A dash takes 12 to 15: what goes between two of them is drawn ([between]). */
+    const val FPS = 12
     const val BOOT_MS = 1_700L
     const val CHECK_MS = 5_600L
     const val TEAM_MS = 2_800L
     const val GLOBE_MS = 4_600L
-    const val DIVE_MS = 4_600L
+    const val DIVE_MS = 6_400L
     const val FLY_MS = 5_000L
     const val DROP_MS = 2_200L
     const val ORBIT_MS = 4_400L
@@ -34,14 +35,16 @@ internal object LiftOffPlan {
     const val OUT_MS = 700L
 
     // The welcome: the globe with the hour's greeting and the weather, and a shorter fall. Fewer pictures, to have them sooner.
-    const val HELLO_FPS = 14
+    const val HELLO_FPS = 10
     /** The greeting is on for this long at least, and while the film is not ready, up to [HELLO_MAX_MS]. */
-    const val HELLO_MS = 3_600L
+    const val HELLO_MS = 3_200L
     const val HELLO_MAX_MS = 15_000L
-    const val HELLO_DIVE_MS = 4_200L
+    const val HELLO_DIVE_MS = 6_000L
     const val HELLO_ORBIT_MS = 3_400L
-    /** Degrees a second the Earth turns under the greeting. */
-    const val HELLO_SPIN = 9.0
+    /** How far the Earth has still to turn when it comes on: slowly, or on a dash it goes by leaps. */
+    const val SPIN = 150.0
+    /** What it turns under the greeting, always a little less, so that it can be on for long. */
+    fun helloTurn(ms: Long): Double = 95 * (1 - Math.exp(-ms / 11_000.0))
 
     /** Zoom where the film takes over from the globe. */
     const val FROM_ZOOM = 2.6
@@ -90,6 +93,8 @@ internal object LiftOffPlan {
     /** Goes past its end and comes back: things that land. */
     fun land(x: Double): Double { val t = x.coerceIn(0.0, 1.0) - 1; return 1 + 2.4 * t * t * t + 1.4 * t * t }
     fun mix(a: Double, b: Double, t: Double) = a + (b - a) * t
+    /** How much of the way to the Earth: from standing still to the speed the film begins with, so that it does not brake between them. */
+    fun near(t: Double): Double { val u = ((t - 0.42) / 0.58).coerceIn(0.0, 1.0); return ease(u) + 0.82 * u * u * (u - 1) }
 
     // ---- globe
 
@@ -175,16 +180,16 @@ internal object LiftOffPlan {
         val length = route?.zipWithNext()?.sumOf { (a, b) -> metres(a, b) } ?: 0.0
         val mid = if (fly == null) GROUND_ZOOM else flyZoom(length, n(FLY_MS), rider.lat)
         val first = fly?.first() ?: rider
-        val course0 = if (hello) heading - 120 else if (fly == null) heading else course(fly[0], fly[fly.size / 8])
+        val course0 = if (fly == null) short(heading).let { it - (if (it < 0) -1 else 1) * (40 + abs(it) / 9) } else short(course(fly[0], fly[fly.size / 8]))
         val dive = n(if (hello) HELLO_DIVE_MS else DIVE_MS)
         for (i in 0 until dive) {
             val t = i.toDouble() / dive
             val e = 0.35 * t + 0.65 * ease(t)
             val z = mix(FROM_ZOOM, mid, e)
-            // The place is reached while the whole country is still in sight: then it does not look like a jump.
+            // It begins like the globe, north up, and turns as it falls. The place is reached while the whole country is still in sight: then it does not look like a jump.
             val p = ease(((z - FROM_ZOOM) / 3.2))
             val down = ease((z - (mid - 5.5)) / 5.0)
-            out += Cam(mix(rider.lat, first.lat, p), mix(rider.lon, first.lon, p), z, course0 - 130 * (1 - ease(t)), TILT * down, fly == null)
+            out += Cam(mix(rider.lat, first.lat, p), mix(rider.lon, first.lon, p), z, course0 * ease(t), TILT * down, fly == null)
         }
         if (fly != null) {
             val k = n(FLY_MS)
@@ -202,7 +207,7 @@ internal object LiftOffPlan {
             }
         }
         val k = n(if (hello) HELLO_ORBIT_MS else ORBIT_MS)
-        // Round the bike, to end looking where it looks.
+        // A walk round the bike, to end looking where it looks.
         for (i in 0 until k) {
             val t = (i + 1.0) / k
             out += Cam(rider.lat, rider.lon, mix(GROUND_ZOOM, GROUND_ZOOM + 0.7, ease(t)), Double.NaN, TILT, true)
@@ -210,13 +215,13 @@ internal object LiftOffPlan {
         return turned(out, out.size - k, heading)
     }
 
-    /** Bearings without jumps: the short way round each time, softened, and the last [from].. a whole turn that ends at [heading]. */
+    /** Bearings without jumps: the short way round each time, softened, and the last [from].. a walk round that ends at [heading]. */
     private fun turned(cams: List<Cam>, from: Int, heading: Double): List<Cam> {
         val b = DoubleArray(cams.size)
         for (i in 0 until from) b[i] = if (i == 0) cams[0].bearing else b[i - 1] + short(cams[i].bearing - b[i - 1])
         val start = b[from - 1]
         var turn = short(heading - start)
-        if (turn < 90) turn += 360
+        if (Math.abs(turn) < 40) turn = if (turn < 0) -40.0 else 40.0
         for (i in from until cams.size) b[i] = start + turn * (0.25 * (i - from + 1.0) / (cams.size - from) + 0.75 * ease((i - from + 1.0) / (cams.size - from)))
         val soft = DoubleArray(b.size) { i ->
             val w = minOf(9, i, b.size - 1 - i)
@@ -232,6 +237,26 @@ internal object LiftOffPlan {
         !moving(kmh) && (riddenM ?: 0.0) < 300 && (sinceLastMs == null || sinceLastMs > 10 * 60_000L)
 
     fun short(deg: Double): Double = ((deg % 360) + 540) % 360 - 180
+
+    /** The camera between two pictures of [cams]. */
+    fun between(cams: List<Cam>, x: Double): Cam {
+        val i = Math.floor(x).toInt().coerceIn(0, cams.size - 1)
+        val a = cams[i]; val b = cams[minOf(i + 1, cams.size - 1)]
+        val t = (x - i).coerceIn(0.0, 1.0)
+        return Cam(mix(a.lat, b.lat, t), mix(a.lon, b.lon, t), mix(a.zoom, b.zoom, t), a.bearing + short(b.bearing - a.bearing) * t, mix(a.tilt, b.tilt, t), a.onRider)
+    }
+
+    /**
+     * How a picture taken from [from] has to be moved to look as if taken from [to], nearly: size, turn in degrees, and
+     * right and down in pixels of a map with its scale. Exact looking straight down, good near the middle when tilted.
+     */
+    fun moved(from: Cam, to: Cam): DoubleArray {
+        val mpp = metresPerPixel(to.zoom, to.lat)
+        val east = (from.lon - to.lon) * 111_195 * cos(Math.toRadians(to.lat)) / mpp
+        val north = (from.lat - to.lat) * 111_195 / mpp
+        val b = Math.toRadians(to.bearing)
+        return doubleArrayOf(2.0.pow(to.zoom - from.zoom), -short(to.bearing - from.bearing), east * cos(b) - north * sin(b), -(east * sin(b) + north * cos(b)) * cos(Math.toRadians(to.tilt)))
+    }
 
     /** In which order the pictures are made: one after another, or [sketch]: every other one first. */
     fun order(n: Int, sketch: Boolean): IntArray = if (!sketch) IntArray(n) { it } else ((0 until n step 2) + (1 until n step 2)).toIntArray()

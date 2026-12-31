@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Line icon set (v2.4): 24 dp grid, 1.8 stroke, round caps. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M9 9 L6.5 9 C5.4 9 4.5 9.9 4.5 11 L4.5 18 C4.5 19.1 5.4 20 6.5 20 L17.5 20 C18.6 20 19.5 19.1 19.5 18 L19.5 11 C19.5 9.9 18.6 9 17.5 9 L15 9 M12 3.5 L12 15 M8.8 11.9 L12 15 L15.2 11.9"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

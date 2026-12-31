@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Gaya papan pemuka</string>
+    <string name="style_done">Selesai</string>
+    <string name="style_in_use">Reka bentuk digunakan: %1$s</string>
+    <string name="style_swipe">Leret untuk tukar reka bentuk</string>
+    <string name="style_original">Kembali ke reka bentuk asal</string>
+    <string name="style_packs_note">Reka bentuk di luar tarikhnya dipaparkan kelabu dan tidak boleh dipilih.</string>
+    <string name="style_layout">Reka bentuk</string>
+    <string name="style_scale_note">Had atas spidometer dan pembilang rpm pada papan pemuka. Ia terpakai pada reka bentuk terbina dalam dan reka bentuk diimport yang dailnya mengikut skala motor.</string>
+    <string name="style_own_look">Reka bentuk ini mempunyai rupanya sendiri: warna aksen, gambar latar, medan dan saiz teks tidak digunakan.</string>
+    <string name="style_options">Pilihan reka bentuk</string>
+    <string name="style_test">Nilai ujian</string>
+    <string name="style_test_note">Gerakkan peluncur untuk melihat rupa warna, aksen dan bar (contohnya zon merah rpm atau amaran suhu). Nilai ujian ini tidak disimpan: ia hanya mengubah pratonton ini; papan pemuka menggunakan data sebenar.</string>
+    <string name="style_test_reset">Nilai lalai</string>
+    <string name="style_gallery_note">Muat turun reka bentuk dari ridescreen.app</string>
+    <string name="style_red_note">Zon merah sentiasa kekal merah.</string>
+    <string name="style_test_speed">Kelajuan</string>
+    <string name="style_test_rpm">Putaran enjin</string>
+    <string name="style_test_coolant">Suhu enjin</string>
+    <string name="style_test_volts">Bateri motosikal</string>
+</resources>

@@ -23,12 +23,6 @@
     <string name="dash_editor_leave_yes">Έξοδος</string>
     <string name="dash_style_prev">Προηγούμενο σχέδιο</string>
     <string name="dash_style_next">Επόμενο σχέδιο</string>
-    <string name="dash_style_swipe_hint">σύρε για αλλαγή</string>
-    <string name="dash_sample_title">Δείγματα τιμών (μόνο για προεπισκόπηση)</string>
-    <string name="dash_sample_speed">Ταχύτητα: %1$s km/h</string>
-    <string name="dash_sample_rpm">Στροφές: %1$s</string>
-    <string name="dash_sample_coolant">Θερμοκρασία: %1$s °C</string>
-    <string name="dash_sample_volt">Τάση: %1$s V</string>
     <string name="wait_aa_title">Αναμονή για το Android Auto…</string>
     <string name="wait_aa_hint">Άνοιξε το Android Auto στο τηλέφωνο. Αν δεν ξεκινά, σταμάτα και συνδέσου ξανά.</string>
     <string name="map_dash_navigation_finished">Η πλοήγηση ολοκληρώθηκε</string>

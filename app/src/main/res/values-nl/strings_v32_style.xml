@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Dashboardstijl</string>
+    <string name="style_done">Klaar</string>
+    <string name="style_in_use">Ontwerp in gebruik: %1$s</string>
+    <string name="style_swipe">Veeg om van ontwerp te wisselen</string>
+    <string name="style_original">Terug naar het oorspronkelijke ontwerp</string>
+    <string name="style_packs_note">Ontwerpen buiten hun periode zijn grijs en kunnen niet worden gekozen.</string>
+    <string name="style_layout">Ontwerp</string>
+    <string name="style_scale_note">Tot waar de snelheidsmeter en de toerenteller op het dashboard reiken. Geldt voor de ingebouwde ontwerpen en voor geïmporteerde ontwerpen waarvan de meters de schaal van de motor volgen.</string>
+    <string name="style_own_look">Dit ontwerp heeft een eigen uiterlijk: accentkleur, achtergrondafbeelding, velden en tekstgrootte gelden niet.</string>
+    <string name="style_options">Ontwerpopties</string>
+    <string name="style_test">Testwaarden</string>
+    <string name="style_test_note">Beweeg de schuifregelaars om te zien hoe de kleuren, de accentkleur en de balken eruitzien (bijvoorbeeld de rode toerentalzone of de temperatuurwaarschuwing). Deze testwaarden worden niet opgeslagen: ze veranderen alleen dit voorbeeld; het dashboard gebruikt de echte gegevens.</string>
+    <string name="style_test_reset">Standaardwaarden</string>
+    <string name="style_gallery_note">Download ontwerpen van ridescreen.app</string>
+    <string name="style_red_note">De rode zone blijft altijd rood.</string>
+    <string name="style_test_speed">Snelheid</string>
+    <string name="style_test_rpm">Toerental</string>
+    <string name="style_test_coolant">Motortemperatuur</string>
+    <string name="style_test_volts">Motorbatterij</string>
+</resources>

@@ -2,7 +2,6 @@
 <!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
 <resources>
     <string name="gallery_title">Galleria di design</string>
-    <string name="gallery_open">Galleria…</string>
     <string name="gallery_search_hint">Nome o autore</string>
     <string name="gallery_with_map">Con mappa</string>
     <string name="gallery_all">Tutto</string>

@@ -2,7 +2,6 @@
 <!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
 <resources>
     <string name="gallery_title">仪表设计库</string>
-    <string name="gallery_open">设计库…</string>
     <string name="gallery_search_hint">名称或作者</string>
     <string name="gallery_with_map">带地图</string>
     <string name="gallery_all">全部</string>

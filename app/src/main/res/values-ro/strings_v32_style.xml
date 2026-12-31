@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Stilul bordului</string>
+    <string name="style_done">Gata</string>
+    <string name="style_in_use">Design folosit: %1$s</string>
+    <string name="style_swipe">Glisează pentru a schimba designul</string>
+    <string name="style_original">Înapoi la designul original</string>
+    <string name="style_packs_note">Designurile în afara datelor lor apar în gri și nu pot fi alese.</string>
+    <string name="style_layout">Design</string>
+    <string name="style_scale_note">Până unde merg vitezometrul și turometrul pe bord. Se aplică designurilor integrate și celor importate ale căror cadrane urmează scala motocicletei.</string>
+    <string name="style_own_look">Acest design are aspectul său propriu: culoarea de accent, imaginea de fundal, câmpurile și dimensiunea textului nu se aplică.</string>
+    <string name="style_options">Opțiuni design</string>
+    <string name="style_test">Valori de test</string>
+    <string name="style_test_note">Mută cursoarele pentru a vedea cum arată culorile, accentul și barele (de exemplu zona roșie a turației sau avertizarea de temperatură). Aceste valori de test nu se salvează: schimbă doar această previzualizare; bordul folosește datele reale.</string>
+    <string name="style_test_reset">Valori implicite</string>
+    <string name="style_gallery_note">Descarcă designuri de pe ridescreen.app</string>
+    <string name="style_red_note">Zona roșie rămâne mereu roșie.</string>
+    <string name="style_test_speed">Viteză</string>
+    <string name="style_test_rpm">Turație</string>
+    <string name="style_test_coolant">Temperatura motorului</string>
+    <string name="style_test_volts">Bateria motocicletei</string>
+</resources>

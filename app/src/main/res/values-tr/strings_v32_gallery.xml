@@ -2,7 +2,6 @@
 <!-- 3.2 · Design gallery. Source: Spanish. Other languages: AI translation, no native review. -->
 <resources>
     <string name="gallery_title">Tasarım galerisi</string>
-    <string name="gallery_open">Galeri…</string>
     <string name="gallery_search_hint">Ad veya yapan</string>
     <string name="gallery_with_map">Haritalı</string>
     <string name="gallery_all">Tümü</string>

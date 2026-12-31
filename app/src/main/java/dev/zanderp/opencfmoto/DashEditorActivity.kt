@@ -201,7 +201,7 @@ class DashEditorActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun listPacks(): String = JSONArray().apply {
-            for (p in DashPackStore.list(applicationContext)) put(JSONObject().put("id", p.pack.id).put("name", DashPackUi.name(applicationContext, p)))
+            for (p in DashOwnPacks.imported(applicationContext)) put(JSONObject().put("id", p.pack.id).put("name", DashPackUi.name(applicationContext, p)))
         }.toString()
 
         /** The installed pack's original file, base64; empty when there is none. */

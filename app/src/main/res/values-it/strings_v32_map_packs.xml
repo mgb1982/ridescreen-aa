@@ -23,12 +23,6 @@
     <string name="dash_editor_leave_yes">Esci</string>
     <string name="dash_style_prev">Design precedente</string>
     <string name="dash_style_next">Design successivo</string>
-    <string name="dash_style_swipe_hint">scorri per cambiare</string>
-    <string name="dash_sample_title">Valori di esempio (solo anteprima)</string>
-    <string name="dash_sample_speed">Velocità: %1$s km/h</string>
-    <string name="dash_sample_rpm">Giri motore: %1$s</string>
-    <string name="dash_sample_coolant">Temperatura: %1$s °C</string>
-    <string name="dash_sample_volt">Tensione: %1$s V</string>
     <string name="wait_aa_title">In attesa di Android Auto…</string>
     <string name="wait_aa_hint">Apri Android Auto sul telefono. Se non parte, ferma e collega di nuovo.</string>
     <string name="map_dash_navigation_finished">Navigazione terminata</string>

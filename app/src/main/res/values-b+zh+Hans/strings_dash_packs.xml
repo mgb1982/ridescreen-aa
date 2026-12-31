@@ -21,12 +21,6 @@
     <string name="dash_editor_leave_yes">退出</string>
     <string name="dash_style_prev">上一个样式</string>
     <string name="dash_style_next">下一个样式</string>
-    <string name="dash_style_swipe_hint">滑动切换</string>
-    <string name="dash_sample_title">示例数值（仅用于预览）</string>
-    <string name="dash_sample_speed">速度：%1$s km/h</string>
-    <string name="dash_sample_rpm">转速：%1$s</string>
-    <string name="dash_sample_coolant">水温：%1$s °C</string>
-    <string name="dash_sample_volt">电压：%1$s V</string>
     <string name="wait_aa_title">正在等待 Android Auto…</string>
     <string name="wait_aa_hint">在手机上打开 Android Auto。如果没有启动，请停止后重新连接。</string>
 </resources>

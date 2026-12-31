@@ -23,12 +23,6 @@
     <string name="dash_editor_leave_yes">Çık</string>
     <string name="dash_style_prev">Önceki tasarım</string>
     <string name="dash_style_next">Sonraki tasarım</string>
-    <string name="dash_style_swipe_hint">değiştirmek için kaydır</string>
-    <string name="dash_sample_title">Örnek değerler (yalnızca önizleme için)</string>
-    <string name="dash_sample_speed">Hız: %1$s km/h</string>
-    <string name="dash_sample_rpm">Devir: %1$s</string>
-    <string name="dash_sample_coolant">Su sıcaklığı: %1$s °C</string>
-    <string name="dash_sample_volt">Voltaj: %1$s V</string>
     <string name="wait_aa_title">Android Auto bekleniyor…</string>
     <string name="wait_aa_hint">Telefonda Android Auto’yu aç. Başlamazsa durdur ve yeniden bağlan.</string>
     <string name="map_dash_navigation_finished">Navigasyon bitti</string>

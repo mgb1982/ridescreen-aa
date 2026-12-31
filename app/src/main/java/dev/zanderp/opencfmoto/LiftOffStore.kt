@@ -48,7 +48,7 @@ internal class LiftOffStore(private val dir: File, private val at: LiftOffPlan.S
 
     private companion object {
         /** Goes up when the film's look or its camera changes. */
-        const val FORMAT = 0x4C4F0001
+        const val FORMAT = 0x4C4F0002
         const val PLACES = 4
         const val NEAR_M = 80.0
         /** Streets change, slowly. */

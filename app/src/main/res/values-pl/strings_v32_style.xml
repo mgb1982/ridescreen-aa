@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">Styl ekranu motocykla</string>
+    <string name="style_done">Zamknij</string>
+    <string name="style_in_use">Używany projekt: %1$s</string>
+    <string name="style_swipe">Przesuń, aby zmienić projekt</string>
+    <string name="style_original">Wróć do oryginalnego projektu</string>
+    <string name="style_packs_note">Projekty poza swoim okresem są wyszarzone i nie można ich wybrać.</string>
+    <string name="style_layout">Układ</string>
+    <string name="style_scale_note">Do jakiej wartości sięgają prędkościomierz i obrotomierz na ekranie motocykla. Dotyczy wbudowanych projektów oraz zaimportowanych, których zegary podążają za skalą motocykla.</string>
+    <string name="style_own_look">Ten projekt ma własny wygląd: kolor akcentu, obraz tła, pola i rozmiar tekstu nie mają zastosowania.</string>
+    <string name="style_options">Opcje projektu</string>
+    <string name="style_test">Wartości testowe</string>
+    <string name="style_test_note">Przesuwaj suwaki, aby zobaczyć, jak wyglądają kolory, akcent i paski (np. czerwona strefa obrotów lub ostrzeżenie o temperaturze). Te wartości testowe nie są zapisywane: zmieniają tylko ten podgląd; ekran motocykla używa prawdziwych danych.</string>
+    <string name="style_test_reset">Wartości domyślne</string>
+    <string name="style_gallery_note">Pobierz projekty z ridescreen.app</string>
+    <string name="style_red_note">Czerwona strefa zawsze pozostaje czerwona.</string>
+    <string name="style_test_speed">Prędkość</string>
+    <string name="style_test_rpm">Obroty</string>
+    <string name="style_test_coolant">Temperatura silnika</string>
+    <string name="style_test_volts">Bateria motocykla</string>
+</resources>

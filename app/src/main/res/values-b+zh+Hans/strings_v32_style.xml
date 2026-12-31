@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.2 · "Dashboard style", with the words of the iPhone app. Other languages than es/ca/en: AI translation, no native review. -->
+<resources>
+    <string name="style_title">仪表样式</string>
+    <string name="style_done">完成</string>
+    <string name="style_in_use">当前样式： %1$s</string>
+    <string name="style_swipe">滑动切换样式</string>
+    <string name="style_original">恢复原始样式</string>
+    <string name="style_packs_note">不在有效日期内的样式会显示为灰色，无法选择。</string>
+    <string name="style_layout">布局</string>
+    <string name="style_scale_note">仪表上速度表和转速表的最大刻度。适用于内置样式，以及表盘跟随摩托车刻度的导入样式。</string>
+    <string name="style_own_look">此样式自带外观：强调色、背景图片、数据项和文字大小均不会生效。</string>
+    <string name="style_options">样式选项</string>
+    <string name="style_test">测试数值</string>
+    <string name="style_test_note">拖动滑块，查看颜色、强调色和进度条的效果（例如转速红区或温度警告）。这些测试数值不会保存：只会改变此预览；仪表使用的是真实数据。</string>
+    <string name="style_test_reset">默认值</string>
+    <string name="style_gallery_note">从 ridescreen.app 下载样式</string>
+    <string name="style_red_note">红区始终保持红色。</string>
+    <string name="style_test_speed">速度</string>
+    <string name="style_test_rpm">转速</string>
+    <string name="style_test_coolant">发动机温度</string>
+    <string name="style_test_volts">摩托车电池</string>
+</resources>
