@@ -29,6 +29,8 @@ object LiftOff {
 
     private const val PREFS = "liftoff"
     private const val WAIT_MS = 120_000L
+    /** Painted at least this often on a dash that does not ask. */
+    const val SLOWEST_MS = 250L
     /** An older place may be another town: better none. */
     const val PLACE_AGE_MS = 10 * 60_000L
     /** No new picture in all this time: there is no internet, or as good as none. */
@@ -66,6 +68,11 @@ object LiftOff {
     /** 0..100 while [State.PREPARING]. */
     val percent: Int get() = film?.let { it.done * 100 / it.cams.size } ?: 0
     val now: Long get() = SystemClock.uptimeMillis() - startedAt
+    /**
+     * It covers the whole dash, and not about to end: what is under it rests. Each step of the map would be one more picture
+     * for the dash to take, the same as the one before.
+     */
+    val covers: Boolean get() = state == State.PLAYING && (scene?.times?.at(now + 1_200)?.part ?: LiftOffPlan.Part.DONE) < LiftOffPlan.Part.OUT
 
     /** The size of the dash that is connected, or that of the bike in use. */
     private fun size(ctx: Context): Pair<Int, Int> {
@@ -148,7 +155,7 @@ object LiftOff {
             val info = LiftOffInfo(name = bikeName(app), photo = photo(app), checks = emptyList(), riders = emptyList(), more = 0, rider = rider,
                 groundM = if (fix.hasAltitude()) fix.altitude else null, route = null, speedMax = 0, rpmMax = 0, speedUnit = "", nowMs = System.currentTimeMillis(),
                 hello = DashCards.greeting(app).uppercase(), sky = { DashCards.skyInWords(app) })
-            val globe = LiftOffGlobe.load(app)
+            val globe = LiftOffGlobe.load(app)?.apply { warm(f.w / 2, f.h / 2) }
             val whole = LiftOffScene(app, info, globe, f, LiftOffPlan.Times(false, f.cams.size * 1000L / f.fps, hello = true))
             val bare = LiftOffScene(app, info, globe, null, LiftOffPlan.Times(false, null, hello = true))
             main.post { if (id == job && state == State.PREPARING) { play(app, id, whole, null, info); hold(id, whole, bare) } }
@@ -236,7 +243,7 @@ object LiftOff {
         Thread({
             // The photo, the globe and the sound take their time: not on the main thread.
             val info = gather(app, rider, if (fix.hasAltitude()) fix.altitude else null, if (line == null) null else route)
-            val globe = LiftOffGlobe.load(app)
+            val globe = LiftOffGlobe.load(app)?.apply { warm(f.w / 2, f.h / 2) }
             fun build(withFilm: Boolean): LiftOffScene {
                 val times = LiftOffPlan.Times(info.riders.isNotEmpty(), if (withFilm) f.cams.size * 1000L / LiftOffPlan.FPS else null)
                 return LiftOffScene(app, info, globe, if (withFilm) f else null, times)
@@ -312,6 +319,13 @@ object LiftOff {
         voice = null
         if (v != null) main.postDelayed({ v.shutdown() }, if (why == "end") 2_500 else 0)
         onChange?.invoke()
+    }
+
+    /** The dash has asked for a picture: the next one is painted now, for when it asks again. Any thread. */
+    fun onAsked() {
+        if (state != State.PLAYING) return
+        DashOnMap.host?.showNext()
+        AaVideoBridge.pipeline?.showNext()
     }
 
     /** Draws the moment it is now; false when there is nothing (more) to show. Any thread. */
@@ -397,10 +411,16 @@ object LiftOff {
     }
 }
 
-/** "Lift-off" as a view: over the map on the dash, and in the phone's screen. */
-class LiftOffView(context: Context, private val onOver: (() -> Unit)? = null) : View(context) {
+/**
+ * "Lift-off" as a view: over the map on the dash, and in the phone's screen. On the dash ([asked]) it is painted each time
+ * the dash asks for a picture: painted oftener, the ones it has no time for pile up and are thrown away, and it goes by leaps.
+ */
+class LiftOffView(context: Context, private val asked: Boolean = false) : View(context) {
+    private val again = Runnable { invalidate() }
     override fun onDraw(canvas: Canvas) {
-        if (LiftOff.draw(canvas, width, height)) postInvalidateDelayed(FRAME_MS) else onOver?.invoke()
+        // One at a time: each picture asked for would leave one more on its way, and they add up.
+        removeCallbacks(again)
+        if (LiftOff.draw(canvas, width, height)) postDelayed(again, if (asked) LiftOff.SLOWEST_MS else FRAME_MS)
     }
     private companion object { const val FRAME_MS = 32L }
 }

@@ -18,7 +18,9 @@ import dev.zanderp.opencfmoto.LiftOffPlan.Part
 import java.util.Random
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.ceil
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.pow
 import kotlin.math.sin
 
@@ -47,6 +49,9 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
     private val semi = font(R.font.archivo_semibold)
     private val mono = font(R.font.share_tech_mono)
     private val sun = LiftOffPlan.sunAt(info.nowMs)
+    /** It ends melting into the map and not with a flash: the welcome is seen every day, and at night a white dash dazzles. */
+    private val soft = info.hello != null || LiftOffPlan.seen(sun.first, sun.second, info.rider.lat, info.rider.lon).third < 0.05
+    private var filmMs = 1L
     private val stars = Random(7).let { r -> FloatArray(130 * 3) { r.nextFloat() } }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
@@ -76,8 +81,8 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
             Part.CHECK -> { c.drawColor(Color.BLACK); ground(c, ms, 1f); check(c, at.ms, at.length) }
             Part.TEAM -> { c.drawColor(Color.BLACK); ground(c, ms, 1f - at.share * at.share); team(c, at.ms, at.length) }
             Part.GLOBE -> { c.drawColor(Color.BLACK); globe(c, at.share.toDouble()); if (info.hello != null) greeting(c, 1f, LiftOffPlan.ease(at.share / 0.22).toFloat()) }
-            Part.FILM -> filmed(c, at.ms, at.length)
-            Part.OUT -> flash(c, 1f - at.share)
+            Part.FILM -> { filmMs = at.length; filmed(c, at.ms, at.length) }
+            Part.OUT -> if (soft) { c.saveLayerAlpha(0f, 0f, w, h, ((1f - at.share) * 255).toInt()); filmed(c, filmMs - 1, filmMs); c.restore() } else flash(c, 1f - at.share)
             Part.DONE -> return false
         }
         return true
@@ -375,18 +380,19 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
         }
     }
 
-    /** [under] = it only shows through the first pictures of the film, which put their own altitude and place. */
-    private fun globe(c: Canvas, t: Double, under: Boolean = false, helloMs: Long = -1) {
-        val spin = LiftOffPlan.out(t / 0.80)
+    /** [under] = it only shows through the first pictures of the film, at their zoom: they put their own altitude and place. */
+    private fun globe(c: Canvas, t: Double, under: Double? = null, helloMs: Long = -1) {
+        val spin = LiftOffPlan.ease(t / 0.86)
         val lat = LiftOffPlan.mix(8.0, info.rider.lat, LiftOffPlan.ease(t / 0.75))
         // Under the greeting it turns slowly by itself, and the fall begins from wherever it has got to.
-        val turned = if (info.hello == null) 0.0 else (if (helloMs >= 0) helloMs else times.helloMs) / 1000.0 * LiftOffPlan.HELLO_SPIN
-        val lon = info.rider.lon - (215 - turned) * (1 - spin)
+        val turned = if (info.hello == null) 0.0 else LiftOffPlan.helloTurn(if (helloMs >= 0) helloMs else times.helloMs)
+        val lon = info.rider.lon - (LiftOffPlan.SPIN - turned) * (1 - spin)
         val grown = if (helloMs >= 0) LiftOffPlan.out(helloMs / 1_100.0) else if (info.hello != null) 1.0 else LiftOffPlan.out(t / 0.25)
         val small = (if (tall) 120 else 136) * k.toDouble()
         val big = LiftOffPlan.radiusAt(LiftOffPlan.FROM_ZOOM, info.rider.lat) * ch() / MAP_H()
         val near = LiftOffPlan.ease((t - 0.42) / 0.58)
-        val r = (small * (big / small).pow(near) * (0.55 + 0.45 * grown)).toFloat()
+        fun size(t: Double) = (small * (big / small).pow(LiftOffPlan.near(t)) * (0.55 + 0.45 * grown) * 2.0.pow((under ?: LiftOffPlan.FROM_ZOOM) - LiftOffPlan.FROM_ZOOM)).toFloat()
+        val r = size(t)
         val x = cx
         // It comes to the middle of the canvas, where the film has it.
         val y = LiftOffPlan.mix(cy.toDouble(), h / 2.0, near).toFloat()
@@ -399,10 +405,17 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
         val g = globe
         if (g != null) {
             val b = g.draw((w / 2).toInt(), (h / 2).toInt(), x / 2, y / 2, r / 2, lat, lon, sun.first, sun.second)
-            box.set(0f, 0f, w, h)
-            c.drawBitmap(b, null, box, picture)
+            // As far as it grows while the shutter is open: see [smeared].
+            val to = if (helloMs >= 0 || under != null) 1f else size(t + SHUTTER_MS / LiftOffPlan.GLOBE_MS) / r
+            val n = shots(c, (to - 1) * w / 2)
+            for (j in 0 until n) {
+                val q = 1 + (to - 1) * j / n
+                box.set(x - x * q, y - y * q, x + (w - x) * q, y + (h - y) * q)
+                picture.alpha = 255 / (j + 1); c.drawBitmap(b, null, box, picture)
+            }
+            picture.alpha = 255
         } else { fill.color = 0xFF0A2038.toInt(); c.drawCircle(x, y, r, fill) }
-        if (under || helloMs >= 0) return
+        if (under != null || helloMs >= 0) return
         val p = LiftOffPlan.seen(info.rider.lat, info.rider.lon, lat, lon)
         if (p.third > 0.15) beacon(c, x + (p.first * r).toFloat(), y - (p.second * r).toFloat(), t * LiftOffPlan.GLOBE_MS / 1000, 1f, ((p.third - 0.15) * 3).coerceIn(0.0, 1.0).toFloat())
         altimeter(c, LiftOffPlan.altitude(LiftOffPlan.EARTH_M / r, h.toInt()), LiftOffPlan.out((t - if (info.hello != null) 0.2 else 0.0) / 0.2).toFloat())   // once the greeting has gone
@@ -427,19 +440,24 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
     private fun filmed(c: Canvas, ms: Long, length: Long) {
         c.drawColor(Color.BLACK)
         val f = film
-        val i = (ms * (f?.fps ?: LiftOffPlan.FPS) / 1000).toInt()
-        val pic = f?.frame(i)
+        val x = ms * (f?.fps ?: LiftOffPlan.FPS) / 1000.0
+        val i = x.toInt()
+        val at = f?.before(i) ?: -1
+        val pic = if (at < 0) null else f?.picture(at)
         val words = ms - (length - LiftOffPlan.WORDS_MS)
         if (pic == null || f == null) {
             sky(c, 1f + ms / 9_000f, 1f)
             stamp(c, ctx.getString(R.string.lo_end), cx, cy, 78 * k, ms, 1f)
             return
         }
-        val cam = f.cams[minOf(i, f.cams.size - 1)]
+        val cam = LiftOffPlan.between(f.cams, x)
         val join = (ms / 380f).coerceIn(0f, 1f)
-        if (join < 1f) globe(c, 1.0, under = true)
-        box.set(0f, 0f, w, h)
-        picture.alpha = (join * 255).toInt(); c.drawBitmap(pic, null, box, picture); picture.alpha = 255
+        if (join < 1f) globe(c, 1.0, under = cam.zoom)
+        smeared(c, pic, f.cams[at], x, f, join)
+        // Walking round the bike the buildings turn, and no picture can be bent into the next: one goes into the other.
+        val after = f.cams.getOrNull(at + 1)
+        if (join >= 1f && at == i && after != null && cam.tilt > 30 && abs(after.zoom - f.cams[at].zoom) < 0.05 && f.before(at + 1) == at + 1)
+            f.picture(at + 1)?.let { put(c, it, after, cam, f, (x - i).toFloat().coerceIn(0f, 1f)) }
         // Darker edges: the eye goes to the middle.
         fill.alpha = 255; fill.shader = RadialGradient(cx, h / 2, maxOf(w, h) * 0.62f, intArrayOf(0, 0, 0xD0000000.toInt()), floatArrayOf(0f, 0.52f, 1f), Shader.TileMode.CLAMP)
         c.drawRect(0f, 0f, w, h, fill); fill.shader = null
@@ -464,8 +482,35 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
         // © of the map, as it asks.
         pen(mono, 10 * k, MUTED, 0.75f); c.drawText("© OpenStreetMap", 8 * k, 14 * k, text)
         val end = (ms - (length - 130)) / 130f
-        if (end > 0) flash(c, end)
+        if (end > 0 && !soft) flash(c, end)
     }
+
+    private val bend = android.graphics.Matrix()
+
+    /** A picture of the film taken from [from], as it looks from [to]: the dash gets something new every time it asks. */
+    private fun put(c: Canvas, b: Bitmap, from: LiftOffPlan.Cam, to: LiftOffPlan.Cam, f: LiftOffFilm, alpha: Float) {
+        val (size, turn, right, down) = LiftOffPlan.moved(from, to)
+        val s = h / f.h
+        bend.setTranslate(-b.width / 2f, -b.height / 2f)
+        bend.postScale(w / b.width, h / b.height / cos(from.tilt * PI / 180).toFloat())
+        bend.postRotate(turn.toFloat())
+        bend.postScale(size.toFloat(), size.toFloat() * cos(to.tilt * PI / 180).toFloat())
+        bend.postTranslate(w / 2 + right.toFloat() * s, h / 2 + down.toFloat() * s)
+        picture.alpha = (alpha * 255).toInt(); c.drawBitmap(b, bend, picture); picture.alpha = 255
+    }
+
+    /**
+     * What goes by while a camera's shutter is open, as in the cinema: a dash takes 10 to 15 pictures a second, and
+     * sharp ones at that pace look like leaps. The faster it goes, the more of them are laid one over another.
+     */
+    private fun smeared(c: Canvas, b: Bitmap, from: LiftOffPlan.Cam, x: Double, f: LiftOffFilm, alpha: Float) {
+        val span = SHUTTER_MS * f.fps / 1000
+        val m = LiftOffPlan.moved(LiftOffPlan.between(f.cams, x), LiftOffPlan.between(f.cams, x + span))
+        val n = shots(c, ((abs(m[0] - 1) + abs(m[1]) * PI / 180) * w / 2 + hypot(m[2], m[3])).toFloat())
+        for (j in 0 until n) put(c, b, from, LiftOffPlan.between(f.cams, x + span * j / n), f, alpha / (j + 1))
+    }
+    /** Over Android Auto the canvas is drawn by hand, without the graphics chip: fewer there. */
+    private fun shots(c: Canvas, px: Float): Int = ceil(abs(px) / (5 * k)).toInt().coerceIn(1, if (c.isHardwareAccelerated) 9 else 4)
 
     private fun streaks(c: Canvas, ms: Long, rush: Float) {
         for (i in 0 until 46) {
@@ -533,6 +578,8 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
     private fun alphaOf(color: Int, a: Float) = (color and 0xFFFFFF) or ((a.coerceIn(0f, 1f) * 255).toInt() shl 24)
 
     companion object {
+        /** Half of the time between two pictures of a dash: what cinema cameras do. */
+        const val SHUTTER_MS = 36.0
         /** From one check to the next. */
         const val CHECK_STEP = 420L
         const val MAX_CHECKS = 6

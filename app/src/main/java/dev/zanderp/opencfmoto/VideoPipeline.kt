@@ -236,7 +236,7 @@ class VideoPipeline(
                 AppSettings.repeatFrame100(context),
                 VideoPrefs.power(context) == PowerMode.SAVER,
                 iframeSec,
-            )
+            ).let { if (ownMap) maxOf(it, MapVideoTuning.REPEAT_US) else it }
             var intraRefresh = false
             fun baseFormat() = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h).apply {
                 setInteger(MediaFormat.KEY_COLOR_FORMAT, colorFmt)
@@ -312,7 +312,7 @@ class VideoPipeline(
             }
             inputSurface = c.createInputSurface()
             c.start()
-            codec = c
+            codec = c; inputHeld = false
             baseBitrate = bitrate; currentBitrate = bitrate
             encoderW = w; encoderH = h
             val outFmt = try { c.outputFormat.toString() } catch (_: Exception) { "?" }
@@ -397,6 +397,7 @@ class VideoPipeline(
     fun clearCard() { aaCompositor?.clearCard() }
     /** "Lift-off" ([LiftOff]) instead of Android Auto and of the dashboard; null puts them back. */
     fun setShow(build: ((Int, Int) -> android.graphics.Bitmap?)?) { aaCompositor?.setShow(build) }
+    fun showNext() { aaCompositor?.showNext() }
 
     /** v2.4: custom dashboard instead of Android Auto until switched off with null. */
     fun setLiveLayer(build: ((Int, Int) -> android.graphics.Bitmap?)?, sig: (() -> Any?)? = null, window: (() -> Boolean)? = null) {
@@ -779,6 +780,7 @@ class VideoPipeline(
         // picture and restart from a fresh keyframe right away.
         // A2: while nobody pulls, output is discarded (not queued, not counted as drops).
         val queued = out != null && !linkPaused && frameQueue.offerLast(out)
+        paceInput()
         val nowMs = System.currentTimeMillis()
         val kind = if (queued) null else LossPolicy.classify(
             linkPaused, linkKnownDown(), if (lastPullMs > 0L) nowMs - lastPullMs else 0L, lossSplitOn,
@@ -977,11 +979,28 @@ class VideoPipeline(
         }
     }
 
+    private var inputHeld = false
+
+    /**
+     * "Lift-off" at the dash's own pace. One picture is painted for each that is asked for, but some are waiting from before
+     * and the encoder repeats the last one now and then: they add up until the queue overflows, which is a leap of a second.
+     * With a few waiting it is given none until they are gone: a leap of a third, once.
+     */
+    @Synchronized private fun paceInput() {
+        val n = frameQueue.size
+        val hold = LiftOff.state == LiftOff.State.PLAYING && (n >= 4 || (inputHeld && n > 1))
+        if (hold == inputHeld) return
+        inputHeld = hold
+        try { codec?.setParameters(android.os.Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_SUSPEND, if (hold) 1 else 0) }) } catch (_: Exception) {}
+    }
+
     /** Called by the data socket on each REQ_RV_DATA_NEXT(114). Returns one access unit. */
     fun pollFrame(timeoutMs: Long): ByteArray? {
         lastPullMs = System.currentTimeMillis()
         if (linkPaused) resumeAfterIdleLink("frame request")
+        LiftOff.onAsked()
         val f = try { frameQueue.pollFirst(timeoutMs, TimeUnit.MILLISECONDS) } catch (e: InterruptedException) { null }
+        paceInput()
         if (f != null) {
             val ms = loss.onServed(System.currentTimeMillis())
             if (ms != null && lossSplitOn) log("[VIDEO] dash re-attached: picture back after $ms ms (keyframe first)")

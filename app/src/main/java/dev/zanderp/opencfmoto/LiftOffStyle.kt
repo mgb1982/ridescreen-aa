@@ -23,13 +23,13 @@ internal object LiftOffStyle {
         val minor = isOneOf("class", "minor", "service", "tertiary")
         val main = isOneOf("class", "secondary", "primary", "trunk")
         val fast = isOneOf("class", "motorway")
-        line(layers, "minor", "transportation", "#2d6d8c", minor, stops(12 to 0.5, 14 to 1.2, 17 to 5.0), from = 12.0, alpha = 0.9)
-        line(layers, "main-glow", "transportation", "#e08a2c", main, stops(6 to 1.5, 12 to 5.0, 17 to 20.0), blur = 6.0, alpha = 0.35, from = 6.0)
-        line(layers, "main", "transportation", "#ffc06a", main, stops(6 to 0.4, 12 to 1.4, 17 to 6.0), from = 6.0)
-        line(layers, "fast-glow", "transportation", "#ff8a1f", fast, stops(3 to 2.5, 10 to 7.0, 17 to 30.0), blur = 8.0, alpha = 0.55, from = 3.0)
-        line(layers, "fast", "transportation", "#ffe0a8", fast, stops(3 to 0.5, 10 to 1.8, 17 to 8.0), from = 3.0)
+        line(layers, "minor", "transportation", "#2d6d8c", minor, stops(12 to 0.5, 14 to 1.2, 17 to 5.0), from = 12.0, alpha = fade(0.9, 12.0))
+        line(layers, "main-glow", "transportation", "#e08a2c", main, stops(6 to 1.5, 12 to 5.0, 17 to 20.0), blur = 6.0, alpha = byRoad(0.35), from = 6.0)
+        line(layers, "main", "transportation", "#ffc06a", main, stops(6 to 0.4, 12 to 1.4, 17 to 6.0), alpha = byRoad(1.0), from = 6.0)
+        line(layers, "fast-glow", "transportation", "#ff8a1f", fast, stops(3 to 2.5, 10 to 7.0, 17 to 30.0), blur = 8.0, alpha = fade(0.55, 4.0), from = 3.0)
+        line(layers, "fast", "transportation", "#ffe0a8", fast, stops(3 to 0.5, 10 to 1.8, 17 to 8.0), alpha = fade(1.0, 4.0), from = 3.0)
         // Where people live, seen from far away.
-        layers.put(circle("city", isOneOf("class", "city"), stops(2 to 3.0, 6 to 14.0, 9 to 46.0), "#ffb45e", 0.55, 2.0, 11.0))
+        layers.put(circle("city", isOneOf("class", "city"), stops(2 to 3.0, 6 to 14.0, 9 to 46.0), "#ffb45e", fade(0.55, 3.0), 2.0, 11.0))
         layers.put(circle("town", isOneOf("class", "town"), stops(5 to 2.0, 9 to 16.0), "#ffb45e", 0.4, 5.0, 11.5))
         if (route != null) {
             line(layers, "route-halo", null, "#00d2ff", null, stops(3 to 7.0, 10 to 18.0, 17 to 46.0), blur = 14.0, alpha = 0.55)
@@ -43,7 +43,7 @@ internal object LiftOffStyle {
                     .put("fill-extrusion-height", JSONArray(HEIGHT))
                     .put("fill-extrusion-base", JSONArray("""["coalesce",["get","render_min_height"],0]"""))
                     .put("fill-extrusion-vertical-gradient", true)
-                    .put("fill-extrusion-opacity", 0.86)),
+                    .put("fill-extrusion-opacity", fade(0.86, 13.0))),
         )
         val sources = JSONObject().put(SRC, JSONObject().put("type", "vector").put("url", TILES))
         if (route != null) {
@@ -74,6 +74,16 @@ internal object LiftOffStyle {
     private fun stops(vararg at: Pair<Int, Double>): JSONArray =
         JSONArray().put("interpolate").put(JSONArray().put("exponential").put(1.4)).put(JSONArray().put("zoom")).apply { for ((z, v) in at) put(z).put(v) }
 
+    /** What the map has from zoom [from] on comes in little by little, not all of it in one picture. */
+    private fun fade(alpha: Double, from: Double): JSONArray =
+        JSONArray("""["interpolate",["linear"],["zoom"],$from,0,${from + 0.9},$alpha]""")
+
+    /** The same for the roads, which are not all in the map from the same zoom: trunk 5, primary 7, secondary 9. */
+    private fun byRoad(alpha: Double): JSONArray {
+        fun of(primary: Double, secondary: Double) = """["match",["get","class"],"trunk",$alpha,"primary",$primary,$secondary]"""
+        return JSONArray("""["interpolate",["linear"],["zoom"],6,0,6.9,${of(0.0, 0.0)},7,${of(0.0, 0.0)},7.9,${of(alpha, 0.0)},9,${of(alpha, 0.0)},9.9,$alpha]""")
+    }
+
     private fun isOneOf(key: String, vararg values: String): JSONArray =
         JSONArray().put("in").put(JSONArray().put("get").put(key)).put(JSONArray().put("literal").put(JSONArray(values.toList())))
 
@@ -83,14 +93,14 @@ internal object LiftOffStyle {
     }
 
     /** [layer] null: the route. */
-    private fun line(out: JSONArray, id: String, layer: String?, color: String, filter: JSONArray?, width: JSONArray, blur: Double = 0.0, alpha: Double = 1.0, from: Double? = null) {
+    private fun line(out: JSONArray, id: String, layer: String?, color: String, filter: JSONArray?, width: JSONArray, blur: Double = 0.0, alpha: Any = 1.0, from: Double? = null) {
         out.put(JSONObject().put("id", id).put("type", "line").put("source", if (layer == null) "route" else SRC)
             .apply { if (layer != null) put("source-layer", layer); if (filter != null) put("filter", filter); if (from != null) put("minzoom", from) }
             .put("layout", JSONObject().put("line-cap", "round").put("line-join", "round"))
             .put("paint", JSONObject().put("line-color", color).put("line-width", width).put("line-blur", blur).put("line-opacity", alpha)))
     }
 
-    private fun circle(id: String, filter: JSONArray, radius: JSONArray, color: String, alpha: Double, from: Double, to: Double): JSONObject =
+    private fun circle(id: String, filter: JSONArray, radius: JSONArray, color: String, alpha: Any, from: Double, to: Double): JSONObject =
         JSONObject().put("id", id).put("type", "circle").put("source", SRC).put("source-layer", "place").put("filter", filter).put("minzoom", from).put("maxzoom", to)
             .put("paint", JSONObject().put("circle-color", color).put("circle-radius", radius).put("circle-blur", 1.0).put("circle-opacity", alpha))
 }

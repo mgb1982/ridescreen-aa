@@ -110,19 +110,18 @@ internal class LiftOffFilm(private val ctx: Context, val w: Int, val h: Int, pri
 
     // ---- playing: the dash and the phone ask for about the same picture at about the same time
 
-    private var heldAt = -1
-    private var held: Bitmap? = null
+    /** The last few taken out of their boxes. */
+    private val open = LinkedHashMap<Int, Bitmap>()
 
-    /** The picture [i], or the latest one there is before it; null when there is none at all. Any thread. */
-    @Synchronized fun frame(i: Int): Bitmap? {
-        var k = minOf(i, cams.size - 1)
-        while (k >= 0 && shots[k] == null) k--
-        if (k < 0) return null
-        if (k == heldAt) return held
-        val data = shots[k] ?: return held
-        val b = BitmapFactory.decodeByteArray(data, 0, data.size, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.RGB_565 }) ?: return held
-        heldAt = k
-        held = b
+    /** Which picture there is at [i] or, the latest, before it; -1 when there is none at all. */
+    fun before(i: Int): Int { var k = minOf(i, cams.size - 1); while (k >= 0 && shots[k] == null) k--; return k }
+
+    @Synchronized fun picture(k: Int): Bitmap? {
+        open[k]?.let { return it }
+        val data = shots.getOrNull(k) ?: return null
+        val b = BitmapFactory.decodeByteArray(data, 0, data.size, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.RGB_565 }) ?: return null
+        while (open.size >= 3) open.remove(open.keys.first())
+        open[k] = b
         return b
     }
 }

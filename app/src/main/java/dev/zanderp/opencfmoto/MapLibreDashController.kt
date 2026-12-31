@@ -304,7 +304,7 @@ class MapLibreDashController(
             val s = shown
             val now = android.os.SystemClock.uptimeMillis()
             if (!glideOn || t == null || s == null || now - t.at > Glide.STALE_MS) { glideOn = false; return }
-            place(Glide.step(s, t, speedMs, now), glideZoom, glideHeadingUp, jump = false)
+            if (!LiftOff.covers) place(Glide.step(s, t, speedMs, now), glideZoom, glideHeadingUp, jump = false)
             mapView.postDelayed(this, Glide.TICK_MS)
         }
     }

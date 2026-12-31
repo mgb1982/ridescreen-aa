@@ -431,7 +431,7 @@ class DashMapController(
             val now = android.os.SystemClock.uptimeMillis()
             if (!glideOn || t == null || s == null || now - t.at > Glide.STALE_MS) { glideOn = false; return }
             val step = Glide.step(s, t, speedMs, now)
-            place(step.lat, step.lon, step.bearing, glideZoom, glideHeadingUp, moving = true)
+            if (!LiftOff.covers) place(step.lat, step.lon, step.bearing, glideZoom, glideHeadingUp, moving = true)
             map.postDelayed(this, Glide.TICK_MS)
         }
     }

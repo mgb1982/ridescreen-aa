@@ -19,6 +19,11 @@ object MapVideoTuning {
     const val MIN_BITRATE = 1_200_000
     /** Pictures per second handed to the encoder; the dash pulled 12.9 on average (7.5 to 24.8). */
     const val MAX_FPS = 15f
+    /**
+     * How long the encoder waits before it repeats the last picture. The dash takes one every 70 to 135 ms (125X, 30 Dec 2026):
+     * at 100 ms repeats went in between the pictures of "Lift-off" and one in four that reached the dash was not new.
+     */
+    const val REPEAT_US = 250_000L
 
     fun bitrate(baseBitrate: Int): Int =
         if (baseBitrate <= MIN_BITRATE) baseBitrate else maxOf(MIN_BITRATE, (baseBitrate * BITRATE_FACTOR).toInt())

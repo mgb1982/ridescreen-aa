@@ -189,7 +189,7 @@ class AaCompositor(private val log: (String) -> Unit) {
     // "Lift-off" ([LiftOff]): like the live layer but in motion, over it and over Android Auto. A card (a crash alert)
     // goes over it, and ends it.
     @Volatile private var showBuild: ((Int, Int) -> Bitmap?)? = null
-    private val SHOW_TICK_MS = 42L
+    fun showNext() { if (showBuild != null) handler.post { handler.removeCallbacks(showTick); showTick.run() } }
 
     fun setShow(build: ((Int, Int) -> Bitmap?)?) {
         handler.post {
@@ -209,7 +209,7 @@ class AaCompositor(private val log: (String) -> Unit) {
                 val bmp = try { build(canvasW, canvasH) } catch (e: Exception) { log("[LIFTOFF] draw failed: $e"); null }
                 if (bmp != null) { cardPending = bmp; cardKeep = true; cardFullCanvas = true; drawFrame() }
             }
-            handler.postDelayed(this, (SHOW_TICK_MS - (android.os.SystemClock.uptimeMillis() - t0)).coerceAtLeast(8))
+            handler.postDelayed(this, LiftOff.SLOWEST_MS)   // unless the dash asks before
         }
     }
 
