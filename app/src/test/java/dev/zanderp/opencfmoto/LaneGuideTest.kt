@@ -95,6 +95,19 @@ class LaneGuideTest {
         assertTrue(box.toList().toString(), box[0] in 0.2f..0.4f && box[1] in 0f..0.05f && box[2] in 0.95f..1f && box[3] in 0.95f..1f)
     }
 
+    /** Where people drive on the left they turn round by the right, in the file's lanes and in the router's. */
+    @Test fun theLaneToTurnRoundFollowsTheSideOfTheRoad() {
+        val mine = LaneChoice.lanes("through|right;reverse", TurnDir.UTURN)!!
+        assertEquals(listOf(0 to no), laneArrows(mine[0], TurnDir.UTURN, leftHand = true))
+        assertEquals(listOf(90 to no, 180 to yes), laneArrows(mine[1], TurnDir.UTURN, leftHand = true))
+        assertEquals(listOf(-180 to yes), laneArrows(LaneChoice.lanes("reverse|through", TurnDir.UTURN)!![0], TurnDir.UTURN, leftHand = false))
+        // The router does not say which arrow of the lane is the good one: the turn's own, and only then those of its side.
+        val router = OsrmRouter.Lane(true, listOf("uturn", "right"))
+        assertEquals(listOf(180 to no, 90 to yes), laneArrows(router, TurnDir.RIGHT, leftHand = true))
+        assertEquals(listOf(90 to no, 180 to yes), laneArrows(router, TurnDir.UTURN, leftHand = true))
+        assertEquals(listOf(0 to no, 45 to yes), laneArrows(OsrmRouter.Lane(true, listOf("straight", "slight right")), TurnDir.EXIT_RIGHT, leftHand = false))
+    }
+
     // The junction of a turn
 
     /** A route that rides north for 400 m and turns right (east) for 200 m, with its corner at 41.5, 2.0. */

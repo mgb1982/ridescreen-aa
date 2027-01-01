@@ -270,11 +270,16 @@ class DashLabActivity : Activity() {
                 }
                 // ...and under them the turns, a row of lanes and the speed cameras.
                 val all = GpxNav.TurnDir.entries.filter { it != GpxNav.TurnDir.ROUNDABOUT && it != GpxNav.TurnDir.ARRIVE }
-                val more = Bitmap.createBitmap(n * 8, n * 4, Bitmap.Config.ARGB_8888); val m = android.graphics.Canvas(more); m.drawColor(0xFF1C2420.toInt())
+                val more = Bitmap.createBitmap(n * 8, n * 5, Bitmap.Config.ARGB_8888); val m = android.graphics.Canvas(more); m.drawColor(0xFF1C2420.toInt())
                 all.forEachIndexed { i, d -> ManeuverIcon(d).apply { setBounds(i % 8 * n + 12, i / 8 * n + 12, i % 8 * n + n - 12, i / 8 * n + n - 12); draw(m) } }
                 val lane = { ok: Boolean, arrows: List<String> -> OsrmRouter.Lane(ok, arrows) }
-                LaneRow(listOf(lane(false, listOf("left")), lane(false, listOf("straight")), lane(true, listOf("straight", "slight right")), lane(true, listOf("right"))), GpxNav.TurnDir.EXIT_RIGHT, n)
+                LaneRow(listOf(lane(false, listOf("left")), lane(false, listOf("straight")), lane(true, listOf("straight", "slight right")), lane(true, listOf("right"))), GpxNav.TurnDir.EXIT_RIGHT, n, leftHand = false)
                     .apply { setBounds(0, n * 2, intrinsicWidth, n * 2 + intrinsicHeight); draw(m) }
+                // The lane to turn round: by the left, and by the right where people drive on the left.
+                LaneRow(listOf(lane(true, listOf("uturn", "left")), lane(false, listOf("straight"))), GpxNav.TurnDir.UTURN, n, leftHand = false)
+                    .apply { setBounds(0, n * 7 / 2, intrinsicWidth, n * 7 / 2 + intrinsicHeight); draw(m) }
+                LaneRow(listOf(lane(false, listOf("straight")), lane(true, listOf("uturn", "right"))), GpxNav.TurnDir.UTURN, n, leftHand = true)
+                    .apply { setBounds(n * 3, n * 7 / 2, n * 3 + intrinsicWidth, n * 7 / 2 + intrinsicHeight); draw(m) }
                 SpeedCamera.Kind.entries.forEachIndexed { i, k -> m.drawBitmap(CameraIcon.bitmap(k, n * 0.36f), (4 + i) * n + 6f, n * 2f + 6f, null) }
                 File(out, "giros.png").outputStream().use { more.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 File(out, "iconos.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
