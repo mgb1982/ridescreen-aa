@@ -45,4 +45,10 @@ class FeatureWordsTest {
         "handlebar" to "handlebar_buttons|settings_handlebar", "mirror" to "screen_mirroring", "backup" to "backup_save", "logs" to "share_logs|view_logs", "key" to "quick_key|keyless_lock",
         "petrol" to "fuel_stations", "destination" to "search_destination", "themes" to "design_gallery|app_colors|map_theme|dash_style|theme_presets", "wifi direct" to "wifi_transport",
     )))
+
+    /** As it is written alone; the option says it in another case ("mýtnému", "διοδίων"). Seen on the iPhone on 1 Jan 2027. */
+    @Test fun tollsInCzechAndGreek() {
+        for (q in listOf("mýto", "mýtné")) assertEquals("", misses("values-cs", mapOf(q to "route_opt_tolls|avoid_tolls")))
+        assertEquals("", misses("values-el", mapOf("διόδια" to "route_opt_tolls|avoid_tolls")))
+    }
 }

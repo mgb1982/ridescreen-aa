@@ -431,7 +431,10 @@
 "route_opt_tolls": [
 "sin peajes",
 "autopista de pago",
-"no toll roads"
+"no toll roads",
+"mýto",
+"mýtné",
+"διόδια"
 ],
 "route_opt_highways": [
 "sin autopistas",
@@ -1735,7 +1738,10 @@
 "avoid_tolls": [
 "sin peajes",
 "autopista de pago",
-"no tolls"
+"no tolls",
+"mýto",
+"mýtné",
+"διόδια"
 ],
 "avoid_highways": [
 "sin autopistas",

@@ -33,6 +33,10 @@ internal object DashPackBudget {
 
     fun mayRetry(failedAt: Long?, now: Long): Boolean = failedAt == null || now - failedAt >= RETRY_MS || now < failedAt
 
+    /** Whose pictures stay decoded, two designs at most: the one on the dash and, of [recent] (latest first), the last looked at. */
+    fun keep(onDash: String?, recent: List<String>): List<String> =
+        if (onDash == null) recent.take(2) else listOf(onDash) + recent.filter { it != onDash }.take(1)
+
     /** Copies in cache/share older than this go when another one is shared (the one just shared never does). */
     const val SHARE_KEEP_MS = 60L * 60 * 1000
 

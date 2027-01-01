@@ -244,6 +244,8 @@ object DashPackStore {
     fun trimMemory() { synchronized(bitmaps) { bitmaps.clear(); failedAt.clear() } }
 
     private val recent = ArrayList<String>()
+    /** The design the dash is drawing ([Installed.stamp]): looking at others does not throw its pictures away. */
+    @Volatile var onDash: String? = null
     /** Pictures that failed to decode, and when: tried again after [DashPackBudget.RETRY_MS], not remembered for ever. */
     private val failedAt = HashMap<String, Long>()
 
@@ -256,7 +258,8 @@ object DashPackStore {
             if (!DashPackBudget.mayRetry(failedAt[key], now)) return null
             // The pack on the dash and the one being looked at in the list: drop the pictures of any other.
             if (recent.firstOrNull() != inst.stamp) { recent.remove(inst.stamp); recent.add(0, inst.stamp); while (recent.size > 2) recent.removeAt(2) }
-            val other = bitmaps.keys.filter { k -> recent.none { k.startsWith("$it/") } }
+            val keep = DashPackBudget.keep(onDash, recent)
+            val other = bitmaps.keys.filter { k -> keep.none { k.startsWith("$it/") } }
             other.forEach { bitmaps.remove(it) }   // not recycled: another thread may still draw with it
             var bmp: Bitmap? = null
             val lowMemory = try { bmp = decode(inst, name); false } catch (_: OutOfMemoryError) { true }

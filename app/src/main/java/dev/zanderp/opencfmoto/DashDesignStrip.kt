@@ -6,6 +6,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.os.SystemClock
 import android.text.TextUtils
 import android.util.LruCache
 import android.view.View
@@ -34,7 +35,7 @@ internal class DashDesignStrip(private val activity: AppCompatActivity, private 
 
     fun refresh() {
         val list = DashStyleChoices.list(activity)
-        val look = "${DashboardMode.isLight(activity)}|${DashboardMode.accent(activity)}|${DashboardMode.background(activity).key()}|${DashPhone.adapterConfigured(activity)}|${DashboardMode.visibleFields(activity).sorted()}|${DashboardMode.previewSize(activity)}"
+        val look = "${DashboardMode.isLight(activity)}|${DashboardMode.accent(activity)}|${DashboardMode.background(activity).key()}|${DashPhone.adapterConfigured(activity)}|${DashboardMode.visibleFields(activity).sorted()}|${DashboardMode.cardOrder(activity)}|${DashboardMode.previewSize(activity)}"
         val keys = list.map { id(it) + "|" + look }
         if (keys.joinToString() != shown) {
             shown = keys.joinToString()
@@ -97,7 +98,7 @@ internal class DashDesignStrip(private val activity: AppCompatActivity, private 
         view.post { view.smoothScrollTo(at.left - (view.width - at.width) / 2, 0) }
     }
 
-    /** One at a time and off the main thread, from the one in use outwards. */
+    /** One at a time and off the main thread. They are drawn with the same brush as the dash: with the bike on, it goes first. */
     private fun load() {
         val mine = ++turn
         val left = items.filter { item -> made.get(item.key)?.also { item.picture.setImageBitmap(it) } == null }
@@ -107,6 +108,7 @@ internal class DashDesignStrip(private val activity: AppCompatActivity, private 
         val scale = minOf(dp(WIDTH).toFloat() / w, dp(WIDTH).toFloat() * 416 / 800 / h)
         Thread({
             for (item in left) {
+                if (DashHubActivity.dashUp) SystemClock.sleep(LET_THROUGH_MS)
                 if (mine != turn) return@Thread
                 val small = try {
                     val pack = (item.choice as? DashStyleChoices.Choice.Imported)?.inst
@@ -120,9 +122,13 @@ internal class DashDesignStrip(private val activity: AppCompatActivity, private 
         }, "dash-strip").start()
     }
 
-    private companion object {
-        const val WIDTH = 148
-        /** Kept between visits to the tab: about 12 MB at most. */
-        val made = object : LruCache<String, Bitmap>(12 * 1024 * 1024) { override fun sizeOf(key: String, value: Bitmap) = value.byteCount }
+    companion object {
+        private const val WIDTH = 148
+        private const val LET_THROUGH_MS = 600L
+        /** Kept between visits to the tab: some 550 KB each on a sharp screen, so all of ours and a dozen more fit. */
+        private val made = object : LruCache<String, Bitmap>(20 * 1024 * 1024) { override fun sizeOf(key: String, value: Bitmap) = value.byteCount }
+
+        /** Memory warning ([MemWatch]). */
+        fun trimMemory() = made.evictAll()
     }
 }

@@ -26,7 +26,7 @@ class DashHubActivity : HubActivity() {
     private lateinit var picture: DashPicture
     private lateinit var strip: DashDesignStrip
 
-    override fun groups() = HubEntries.dash(live = AaVideoBridge.pipeline != null || DashOnMap.live)
+    override fun groups() = HubEntries.dash(live = dashUp)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,9 +81,23 @@ class DashHubActivity : HubActivity() {
         super.onResume()
         if (MenuLayout.classic(this)) { HubHooks.openHome(this); finish(); return }   // there is no such tab in the classic menus
         show()
+        seen = state()
+        card.postDelayed(watch, WATCH_MS)
     }
 
+    /** The bike came or went with the tab open: what it shows, and the entry for the dash, change with it. */
+    private var seen = ""
+    private val watch = object : Runnable {
+        override fun run() {
+            val now = state()
+            if (now != seen) { seen = now; render(); show() }
+            card.postDelayed(this, WATCH_MS)
+        }
+    }
+    private fun state() = "$dashUp|${ConnectionState.phase == Phase.MIRRORING}|${ProjectionHolder.projection != null}|${ConnectMode.load(this)}"
+
     override fun onPause() {
+        card.removeCallbacks(watch)
         strip.stop()
         super.onPause()
     }
@@ -99,5 +113,10 @@ class DashHubActivity : HubActivity() {
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
-    private companion object { const val DESIGN = 1 }
+    companion object {
+        private const val DESIGN = 1
+        private const val WATCH_MS = 1_500L
+        /** Something of ours is on the bike. */
+        val dashUp: Boolean get() = AaVideoBridge.pipeline != null || DashOnMap.live
+    }
 }

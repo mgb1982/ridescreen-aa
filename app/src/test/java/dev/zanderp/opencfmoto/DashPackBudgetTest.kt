@@ -42,4 +42,14 @@ class DashPackBudgetTest {
         assertFalse(DashPackBudget.staleShare(now - 10 * 60_000, now, isJustShared = false))
         assertEquals(3_600_000L, DashPackBudget.SHARE_KEEP_MS)
     }
+
+    @Test
+    fun theDesignOnTheDashKeepsItsPicturesWhileOthersAreLookedAt() {
+        // Nothing on the dash: the last two looked at.
+        assertEquals(listOf("c", "b"), DashPackBudget.keep(null, listOf("c", "b", "a")))
+        // One after another go by in the list of designs: the one on the dash never goes, and there are never more than two.
+        assertEquals(listOf("a", "c"), DashPackBudget.keep("a", listOf("c", "b")))
+        assertEquals(listOf("a", "b"), DashPackBudget.keep("a", listOf("a", "b")))
+        assertEquals(listOf("a"), DashPackBudget.keep("a", listOf("a")))
+    }
 }
