@@ -97,10 +97,9 @@ object RoadNotices {
         private fun goAround(
             closed: OsrmRouter.Route, all: List<OsrmRouter.Route>, list: List<RoadEvent>, now: Long, around: (List<FunRoutePlanner.LatLon>) -> OsrmRouter.Route?,
         ): List<OsrmRouter.Route> {
-            val points = RoadDetour.around(closed).ifEmpty { return all }
-            val way = runCatching { around(points) }.onFailure { LogBus.log("[road] no way around: ${it.javaClass.simpleName}") }.getOrNull() ?: return all
-            val seen = RoadDetour.withEvents(listOf(way), list, now).first()
-            if (!RoadDetour.worthIt(seen, closed)) { LogBus.log("[road] the way around is not worth it (${seen.durationSec.toInt()} s, closed=${RoadDetour.blocked(seen)})"); return all }
+            val seen = runCatching { RoadDetour.find(closed, list, now, around) }.onFailure { LogBus.log("[road] no way around: ${it.javaClass.simpleName}") }.getOrNull() ?: return all
+            fun size(r: OsrmRouter.Route) = "${(r.distanceM / 1000).toInt()} km ${(r.durationSec / 60).toInt()} min"
+            if (!RoadDetour.worthIt(seen, closed)) { LogBus.log("[road] the way around is not worth it (${size(seen)} for ${size(closed)}, closed=${RoadDetour.blocked(seen)})"); return all }
             val led = seen.copy(label = closed.label, notices = (seen.notices ?: OsrmRouter.Notices()).copy(avoided = closed.notices?.events?.firstOrNull { it.blocks }))
             return listOf(led) + all.map { if (it === closed) it.withLabel("Alt") else it }.take(3)
         }

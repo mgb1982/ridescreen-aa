@@ -73,7 +73,7 @@ function dgtKind(causes, cause, management) {
 }
 
 /**
- * Reads forwards only, each search from where the last one ended: the list is 2 MB long and a Worker has 10 ms. The order of
+ * Reads forwards only, each search from where the last one ended: the list is 2 MB long. The order of
  * the elements is the one of the schema: validity, cause, lanes, road, place (the end of the stretch comes before its start),
  * side, vehicles and measure.
  */
@@ -110,10 +110,14 @@ export function dgt(xml, now) {
     const read = new Reader(record);
     const validity = read.upTo("</sit:validity>");
     const since = seconds(between(validity, "overallStartTime>", "<"));
-    const until = seconds(between(validity, "overallEndTime>", "<"));
+    let until = seconds(between(validity, "overallEndTime>", "<"));
     if (until !== undefined && until * 1000 < now) continue;
     if (since !== undefined && since * 1000 > now + 86_400_000) continue;
     const causes = read.upTo("</sit:cause>");
+    // The tow trucks and the emergency beacons of cars tell of a vehicle that has stopped. The DGT takes each one off after an
+    // hour and does not say so: with its end written, it also goes when the list is not read for a while,
+    // and nobody who would get there later is told.
+    if (until === undefined && since !== undefined && causes.includes(">vehicleStuck<") && record.startsWith('xsi:type="sit:GenericSituationRecord"')) until = since + 3600;
     const cause = between(causes, "causeType>", "<");
 
     const lanes = read.upTo("roadName>");

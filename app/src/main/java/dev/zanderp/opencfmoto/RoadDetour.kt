@@ -63,9 +63,29 @@ object RoadDetour {
         return FunRoutePlanner.LatLon(a.latitude + (b.latitude - a.latitude) * t, a.longitude + (b.longitude - a.longitude) * t)
     }
 
-    /** The way around is worth it: open, and not a tour of the province. */
+    /**
+     * The way around is worth it: open, and not a tour of the province. Little more time or little more road, either of the two:
+     * each router counts the minutes its own way, and the same road takes a third longer in one than in the other.
+     */
     fun worthIt(around: OsrmRouter.Route, closed: OsrmRouter.Route): Boolean =
-        !around.straight && !blocked(around) && around.durationSec <= closed.durationSec + maxOf(25 * 60.0, closed.durationSec * 0.6)
+        !around.straight && !blocked(around) && (around.durationSec <= closed.durationSec + maxOf(25 * 60.0, closed.durationSec * 0.6) ||
+            around.distanceM <= closed.distanceM + maxOf(15_000.0, closed.distanceM * 0.6))
+
+    /**
+     * The way around that [ask] gives, with what the lists tell of it. It may leave the closed road by a junction halfway and use
+     * the rest: then that piece is left out too and it is asked again, twice at most. Null when there is none.
+     */
+    fun find(closed: OsrmRouter.Route, events: List<RoadEvent>, nowMs: Long, ask: (List<FunRoutePlanner.LatLon>) -> OsrmRouter.Route?): OsrmRouter.Route? {
+        var points = around(closed)
+        var way: OsrmRouter.Route? = null
+        for (turn in 1..3) {
+            if (points.isEmpty()) return way
+            way = withEvents(listOf(ask(points) ?: return way), events, nowMs).first()
+            if (!blocked(way)) return way
+            points = around(way).let { if (it.isEmpty()) it else points + it }
+        }
+        return way
+    }
 
     private const val WORTH_S = 120.0
     private const val END_M = 300.0

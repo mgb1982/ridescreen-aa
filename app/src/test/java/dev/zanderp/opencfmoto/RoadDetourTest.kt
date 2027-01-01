@@ -61,9 +61,41 @@ class RoadDetourTest {
     @Test fun `a way around that is a tour is not worth it`() {
         val closed = road(0.0, 900.0, notices = OsrmRouter.Notices(events = listOf(ahead(5_000.0, 7_000.0))))
         assertTrue(RoadDetour.worthIt(road(3.0, 2_000.0), closed))
-        assertFalse(RoadDetour.worthIt(road(3.0, 3_000.0), closed))
+        assertTrue(RoadDetour.worthIt(road(3.0, 3_000.0), closed)) // a slow router, for a road as long
+        assertFalse(RoadDetour.worthIt(road(25.0, 3_000.0), closed))
         assertFalse(RoadDetour.worthIt(closed, closed))
         assertFalse(RoadDetour.worthIt(road(3.0, 900.0).copy(straight = true), closed))
+    }
+
+    /** The same twenty kilometres by the N-340, leaving it from kilometre [off] to [on] by a lane two to the north. */
+    private fun leaving(off: Double, on: Double): OsrmRouter.Route {
+        fun piece(from: Double, to: Double, north: Double) = (0..((to - from) * 20).toInt()).map { i ->
+            val x = from + i / 20.0
+            GpxPoint(41.0 + north * Math.sin(Math.PI * (x - from) / (to - from)) * perKm, 2.0 + x * east)
+        }
+        val legs = listOf("N-340" to piece(0.0, off, 0.0), "Camino" to piece(off, on, 2.0), "N-340" to piece(on, 20.0, 0.0))
+        fun length(p: List<GpxPoint>) = p.zipWithNext { a, b -> GpxNav.haversineM(a.lat, a.lon, b.lat, b.lon) }.sum()
+        return OsrmRouter.Route(legs.flatMap { it.second }, legs.sumOf { length(it.second) }, 1_000.0, legs.map { (name, pts) ->
+            OsrmRouter.RouteStep(maneuverType = "turn", modifier = null, roadName = name, maneuverLat = pts[0].lat, maneuverLon = pts[0].lon, distanceM = length(pts), exit = null, lanes = null, durationSec = 300.0)
+        })
+    }
+
+    @Test fun `a way around that takes the end of the closed road is asked again`() {
+        // The A-8005 of Sevilla, 1 January 2027: a junction halfway along what is closed.
+        val event = RoadEvent(id = "e", kind = RoadEvent.Kind.WORKS, closed = true, road = "N-340", line = listOf(SafetyPoint(41.0, 2.0 + 5 * east), SafetyPoint(41.0, 2.0 + 9 * east)), both = true)
+        val closed = RoadDetour.withEvents(listOf(road(0.0, 900.0, lanes = "N-340")), listOf(event), 0L).first()
+        assertTrue(RoadDetour.blocked(closed))
+        val asked = ArrayList<List<Double>>()
+        fun ask(vararg ways: OsrmRouter.Route) = { p: List<FunRoutePlanner.LatLon> -> asked += p.map { (it.lon - 2.0) / east }; ways[minOf(asked.size, ways.size) - 1] }
+        val way = RoadDetour.find(closed, listOf(event), 0L, ask(leaving(4.5, 8.2), leaving(4.0, 10.0)))!!
+        assertFalse(RoadDetour.blocked(way))
+        assertEquals(2, asked.size)
+        assertEquals(asked[0], asked[1].take(asked[0].size)) // what was known, and the piece it used
+        assertTrue(asked[1].drop(asked[0].size).let { new -> new.isNotEmpty() && new.all { it in 8.2..9.0 } })
+        // One that never leaves it: three times and no more.
+        asked.clear()
+        assertTrue(RoadDetour.blocked(RoadDetour.find(closed, listOf(event), 0L, ask(leaving(4.5, 8.2)))!!))
+        assertEquals(3, asked.size)
     }
 
     @Test fun `each event is drawn where it begins`() {
