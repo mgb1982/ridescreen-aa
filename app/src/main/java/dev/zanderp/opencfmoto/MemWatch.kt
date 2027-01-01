@@ -50,5 +50,6 @@ object MemWatch {
         if (!release) return
         try { DashboardRenderer.trimMemory() } catch (_: Exception) {}
         try { DashPackStore.trimMemory() } catch (_: Exception) {}
+        try { DashDesignStrip.trimMemory() } catch (_: Exception) {}
     }
 }

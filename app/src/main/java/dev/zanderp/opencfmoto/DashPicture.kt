@@ -45,7 +45,7 @@ internal class DashPicture(
     fun refresh() {
         val c = activity
         val design = DashboardMode.design(c)
-        val now = "${design.id}|${DashboardMode.isLight(c)}|${DashboardMode.accent(c)}|${DashboardMode.visibleFields(c).sorted()}|${DashboardMode.cardOrder(c)}|${DashPhone.adapterConfigured(c)}|${DashboardMode.background(c).key()}|${DashboardMode.packKey(c)}|${DashboardMode.previewSize(c)}"
+        val now = "${design.id}|${DashboardMode.isLight(c)}|${DashboardMode.accent(c)}|${DashboardMode.visibleFields(c).sorted()}|${DashboardMode.cardOrder(c)}|${DashPhone.adapterConfigured(c)}|${DashboardMode.background(c).key()}|${DashboardMode.packKey(c)}|${DashboardMode.previewSize(c)}|${MenuLayout.classic(c)}"
         if (now == key) return
         key = now
         val (w, h) = DashboardMode.previewSize(c)

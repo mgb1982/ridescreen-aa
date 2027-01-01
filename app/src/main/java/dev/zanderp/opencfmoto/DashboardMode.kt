@@ -571,6 +571,7 @@ object DashboardMode {
 
     private fun render(ctx: Context, w: Int, h: Int): android.graphics.Bitmap {
         val pack = activePack(ctx)
+        DashPackStore.onDash = pack?.on(w, h)?.stamp
         val face = ChronoController.overlay(  // 0-100 timer countdown/result on top, only while it is active
             ctx,
             DashboardRenderer.render(

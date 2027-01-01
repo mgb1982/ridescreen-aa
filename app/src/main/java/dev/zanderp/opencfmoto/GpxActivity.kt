@@ -1241,12 +1241,13 @@ class GpxActivity : AppCompatActivity() {
         show(R.id.gpx_settings_title, false)   // it is the title of the screen, or of a part of it
         show(R.id.gpx_intro, part == null || part == MapPart.MAP)
         show(R.id.gpx_footer, part == null || part == MapPart.MAP || part == MapPart.OFFLINE)
-        part?.let { findViewById<TextView>(R.id.gpx_title).setText(it.title) }
+        findViewById<TextView>(R.id.gpx_title).setText(part?.title ?: R.string.gpx_map)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        showPart(MapPart.fromKey(intent.getStringExtra(MapPart.EXTRA)))   // it was showing another part, maybe without the tracks
         handleOpenIntent(intent)
     }
 
