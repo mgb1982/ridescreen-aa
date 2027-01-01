@@ -217,12 +217,43 @@ class LaneGuideTest {
 
     /** All the lanes of the file that goes in the app are ones this version can read and draw, and the places where people ride have some. */
     @Test fun theFileOfTheApp() {
-        assertTrue("${file.count}", file.count > 10_000)
+        assertTrue("${file.count}", file.count > 400_000)
         for (text in file.values) if (text != "?") {
             assertTrue(text, text.split('|').size in 2..8)
             assertTrue(text, LaneChoice.readable(text))
         }
-        for ((lat, lon) in listOf(40.4168 to -3.7038, 41.39 to 2.16, 39.47 to -0.376)) assertTrue("$lat", file.around(listOf(SafetyPoint(lat, lon))).count > 20)
+        val right = listOf(40.4168 to -3.7038, 41.39 to 2.16, 39.47 to -0.376, 41.9028 to 12.4964, 48.8566 to 2.3522, 52.52 to 13.405, 52.2297 to 21.0122, 37.9838 to 23.7275, -34.6037 to -58.3816, -23.5505 to -46.6333)
+        val left = listOf(13.7563 to 100.5018, 3.139 to 101.6869, 51.5074 to -0.1278)
+        for ((lat, lon) in right + left) {
+            val p = SafetyPoint(lat, lon)
+            assertTrue("$lat", file.around(listOf(p)).count > 20)
+            assertTrue("$lat", file.around(listOf(p)).near(p).all { it.leftHand == ((lat to lon) in left) })
+        }
+    }
+
+    /**
+     * With RS_LANE_ROUTES=<files of routes of OSRM, separated by commas>, a list of {"ruta": route}: the lanes of OSRM, taken away and looked up.
+     * Almost all of the ones that both have must be the same.
+     */
+    @Test fun onManyRealRoutes() {
+        for (path in System.getenv("RS_LANE_ROUTES")?.split(',') ?: return) {
+            fun told(l: List<OsrmRouter.Lane>?) = l?.takeIf { x -> x.size in 2..8 && x.any { it.valid } && x.any { !it.valid } }?.map { it.valid }
+            var same = 0; var other = 0; var missing = 0; var ours = 0; var longest = 0L
+            val seen = HashSet<List<Any?>>()
+            val routes = org.json.JSONArray(File(path).readText())
+            for (i in 0 until routes.length()) {
+                val r = OsrmRouter.parseRoute(routes.getJSONObject(i).getJSONObject("ruta"), "")
+                val t0 = System.nanoTime()
+                val mine = LaneGuide.fill(r.copy(steps = r.steps.map { it.copy(lanes = null) }), file).steps
+                longest = maxOf(longest, (System.nanoTime() - t0) / 1_000_000)
+                for ((a, b) in r.steps.zip(mine)) if (GpxNav.isDecision(a.maneuverType, a.modifier) && seen.add(listOf<Any?>(a.maneuverLat, a.maneuverLon, a.maneuverType, a.modifier))) {
+                    val said = told(a.lanes); val found = told(b.lanes)
+                    if (said == null && found != null) ours++ else if (said != null && found == null) missing++ else if (said != found) other++ else if (said != null) same++
+                }
+            }
+            println("LANES ${File(path).name}: ${routes.length()} routes, same $same, other $other, missing $missing, only ours $ours, longest $longest ms")
+            assertTrue("$same $other", same > 15 * other)
+        }
     }
 
     private fun text(name: String) = javaClass.getResource("/nav/$name.json")!!.readText()

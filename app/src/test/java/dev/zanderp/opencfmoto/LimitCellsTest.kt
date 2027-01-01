@@ -45,6 +45,69 @@ class LimitCellsTest {
         assertTrue(tile.cameras.isEmpty())
     }
 
+    @Test
+    fun spainIsAtTheTopAndEveryOtherCountryInItsFolder() {
+        assertEquals("IT", LimitCells.folder("it"))
+        for (other in listOf(null, "ES", "es", "", "ITA", "..", "1T")) assertNull(LimitCells.folder(other))
+    }
+
+    /** The rider's country first and then Spain's; a country without files is asked about once a day. */
+    @Test
+    fun theCellsOfTheRidersCountryComeFirstAndThenSpains() {
+        val line = RouteCodec.encodeLine(listOf(41.371 to 2.151, 41.372 to 2.152)).replace("\\", "\\\\")
+        fun road(id: Int) = """{"format":1,"ways":[[$id,"primary","50",null,null,null,null,"$line"]]}"""
+        val index = """{"format":1,"cell":0.05,"cells":["827_43"]}"""
+        val files = hashMapOf("index.json" to index, "827_43.json" to road(1), "IT/index.json" to index, "IT/827_43.json" to road(2))
+        val asked = ArrayList<String>()
+        var down = false
+        val all = LimitCountries({ asked.add(it); if (down) throw OsmError.Http(503, null); files[it] })
+        val area = box(41.36, 2.151, 41.39, 2.195)
+        fun id(country: String?, now: Double) = all.tile(area, country, now)?.ways?.single()?.id
+
+        assertEquals(2L, id("IT", 0.0))
+        assertEquals(1L, id(null, 0.0))
+        assertEquals(1L, id("ES", 0.0))
+        assertTrue(all.tile(area, "IT", 0.0)!!.camerasMissing)
+        assertEquals(1L, id("LA", 0.0))          // no files there: Spain's
+        asked.clear()
+        assertEquals(1L, id("LA", 80_000.0))
+        assertEquals(2L, id("IT", 80_000.0))
+        assertTrue(asked.isEmpty())
+        // The next day the indexes are asked for again; if the site does not answer, the ones held still serve.
+        down = true
+        assertEquals(2L, id("IT", 90_000.0))
+        assertEquals(listOf("IT/index.json"), asked)
+        assertNull(all.tile(box(45.0, 9.0, 45.03, 9.04), "IT", 90_000.0))
+    }
+
+    /** A big city's cell is not kept along with others as big: the phone also holds the map and the picture. */
+    @Test
+    fun theCellsKeptAreCountedByWhatTheyWeigh() {
+        val half = LimitCountries.MAX_POINTS / 2 + 10
+        fun file(id: Int, lat: Double, points: Int) =
+            """{"format":1,"ways":[[$id,"primary","50",null,null,null,null,"${RouteCodec.encodeLine((0 until points).map { lat + it * 1e-7 to 9.1 }).replace("\\", "\\\\")}"]]}"""
+        val files = hashMapOf(
+            "IT/index.json" to """{"format":1,"cell":0.25,"cells":["180_36","181_36","182_36"]}""", "IT/180_36.json" to file(1, 45.1, half),
+            "IT/181_36.json" to file(2, 45.3, half), "IT/182_36.json" to file(3, 45.6, 5),
+        )
+        val all = LimitCountries({ files[it] })
+        fun ask(lat: Double) = all.tile(box(lat - 0.02, 9.08, lat + 0.02, 9.12), "IT", 0.0)!!.ways.map { it.id }
+        assertEquals(listOf(1L), ask(45.1))
+        assertEquals(listOf(3L), ask(45.6))
+        assertEquals(setOf("IT/180_36", "IT/182_36"), all.kept)
+        assertEquals(listOf(2L), ask(45.3))
+        assertEquals(setOf("IT/182_36", "IT/181_36"), all.kept)
+    }
+
+    @Test
+    fun aCountryThatCannotBeHadIsSaidSoUnlessSpainCoversTheArea() {
+        val none = LimitCountries({ if (it.startsWith("IT/")) throw OsmError.Http(503, null) else null })
+        try {
+            none.tile(box(45.0, 9.0, 45.03, 9.04), "IT", 0.0)
+            org.junit.Assert.fail("the failure has to come out")
+        } catch (_: OsmError) {}
+    }
+
     @Test(expected = OsmError::class)
     fun anotherFormatIsRefused() { LimitCells.ways("""{"format":2,"ways":[]}""") }
 

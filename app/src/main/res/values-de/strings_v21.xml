@@ -19,7 +19,6 @@
     <string name="fuel_loading">Preise werden geladen …</string>
     <string name="fuel_no_location">Noch kein Standort: Erlaube RideScreen den Standortzugriff und aktiviere GPS.</string>
     <string name="fuel_offline">Preise konnten nicht geladen werden. Prüfe die Verbindung und versuche es erneut.</string>
-    <string name="fuel_only_spain">Kraftstoffpreise sind derzeit nur in Spanien verfügbar.</string>
     <string name="fuel_none">Keine Tankstellen mit 95 Oktan im Umkreis von %1$d km.</string>
     <string name="fuel_subtitle">Benzin 95 · im Umkreis von %1$d km · Ministeriumspreise um %2$s · tippen zum Navigieren</string>
     <string name="fuel_cheapest">am günstigsten</string>

@@ -19,7 +19,6 @@
     <string name="fuel_loading">Mendapatkan harga…</string>
     <string name="fuel_no_location">Belum ada lokasi: benarkan lokasi untuk RideScreen dan hidupkan GPS.</string>
     <string name="fuel_offline">Tidak dapat mendapatkan harga. Semak sambungan anda dan cuba lagi.</string>
-    <string name="fuel_only_spain">Harga petrol hanya tersedia di Sepanyol buat masa ini.</string>
     <string name="fuel_none">Tiada stesen dengan 95 dalam lingkungan %1$d km.</string>
     <string name="fuel_subtitle">Petrol 95 · dalam lingkungan %1$d km · harga Kementerian pada %2$s · ketik untuk navigasi</string>
     <string name="fuel_cheapest">termurah</string>

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fuel_subtitle_day">Gasolina 95 · num raio de %1$d km · preços do Ministério de %2$s · toca para navegar</string>
+    <string name="fuel_no_prices">Sem preços nesta zona. Estas são as mais próximas.</string>
+    <string name="fuel_station">Bomba de gasolina</string>
 </resources>

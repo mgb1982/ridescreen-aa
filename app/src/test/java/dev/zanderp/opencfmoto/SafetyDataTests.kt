@@ -184,6 +184,11 @@ class SafetyDataTests {
         assertTrue(q.contains("out geom"))
         assertFalse(q.contains("surveillance"))
         assertTrue(q.contains("(41.0,2.0,41.1,2.1)"))
+        // The cameras alone: the same, without the roads that only have a limit.
+        val cameras = OsmSpeedCameraProvider.tileQuery(box, roadLimits = false)
+        assertFalse(cameras.contains("[\"maxspeed"))
+        assertTrue(cameras.contains(";(way(bn.cams)[\"highway\"];)->.roads;"))
+        assertTrue(cameras.endsWith(q.substringAfter(")->.roads;")))
     }
 
     // MARK: Bounding box
@@ -460,28 +465,47 @@ class SafetyDataTests {
         var tileFails: Throwable? = null,
         startTime: Double = 1_000.0,
         var catalogAnswer: () -> CameraCatalogResponse = { CameraCatalogResponse.Missing },
+        /** Countries with cells of our own (ISO codes): their tiles bring roads and no cameras. */
+        val ownLimits: Set<String> = emptySet(),
     ) {
         var time = startTime
         var tileFetches = 0
         var catalogFetches = 0
         var lookups = 0
+        var limitFetches = 0
+        var cameraFetches = 0
+        var camerasFail: Throwable? = null
+        /** Runs the geocoder's answers; by default at once. */
+        var lookup: (Runnable) -> Unit = { it.run() }
         val shown = ArrayList<List<SpeedCamera>>()
         val logs = ArrayList<String>()
         val service: SafetyDataService = SafetyDataService(
             prefs = prefs, tileDirectory = tileDir, catalogDirectory = catalogDir,
             executor = { it.run() }, deliver = { it.run() },
-            tileFetch = { box ->
+            tileFetch = { box, country ->
                 tileFetches++
                 tileFails?.let { throw it }
-                OsmSafetyTile(box, listOf(SpeedCamera(SpeedCamera.Kind.FIXED, 41.001, 2.0, 50.0, null)), emptyList(), emptyList(), 1_000.0)
+                if (country in ownLimits) own(box) else OsmSafetyTile(box, listOf(SpeedCamera(SpeedCamera.Kind.FIXED, 41.001, 2.0, 50.0, null)), emptyList(), emptyList(), 1_000.0)
             },
             catalogFetch = { _, _ -> catalogFetches++; catalogAnswer() },
             countryLookup = { _, _ -> lookups++; country },
+            countryExecutor = { lookup(it) },
+            limitFetch = { box, country -> limitFetches++; if (country in ownLimits) own(box) else null },
+            cameraFetch = { box ->
+                cameraFetches++
+                camerasFail?.let { throw it }
+                OsmSafetyTile(box, listOf(SpeedCamera(SpeedCamera.Kind.FIXED, 41.002, 2.0, 70.0, null)), emptyList(), emptyList(), 1_000.0)
+            },
             clock = { time },
         ).also { s ->
             s.onCameras = { cams, _ -> shown.add(cams) }
             s.log = { logs.add(it) }
         }
+
+        private fun own(box: OsmSpeedCameraProvider.BBox) = OsmSafetyTile(
+            box, emptyList(), emptyList(),
+            listOf(RoadWay.of(1, listOf(SafetyPoint(40.99, 2.0), SafetyPoint(41.01, 2.0)), 90.0, 90.0)!!), 1_000.0, camerasMissing = true,
+        )
 
         /** One GPS fix at `at` (seconds), riding north at 50 km/h. */
         fun fix(at: Double, position: SafetyPoint = SafetyPoint(41.0, 2.0)): SafetyFixResult {
@@ -530,6 +554,73 @@ class SafetyDataTests {
         unknown.service.active = true
         unknown.fix(1_000.0)
         assertTrue(unknown.shown.all { it.isEmpty() })
+    }
+
+    /** Our own limits bring no cameras: where the country has no catalogue, the area's are asked of Overpass. */
+    @Test
+    fun testOwnLimitsInACountryWithoutACatalogueKeepTheLiveCameras() {
+        val dir = tempDir()
+        try {
+            val italy = Rig(country = "IT", ownLimits = setOf("IT"), prefs = MemorySafetyPrefs(), catalogDir = dir)
+            KnownCountryStore.save(KnownCountry("IT", 41.0, 2.0, 1_000.0), italy.prefs)
+            val rig = Rig(country = "IT", ownLimits = setOf("IT"), prefs = italy.prefs, catalogDir = dir)
+            rig.camerasFail = OsmError.Http(504, null)
+            rig.service.active = true
+            assertEquals(90.0, rig.fix(1_000.0).let { rig.fix(1_001.0).limit?.limitKmh ?: -1.0 }, 0.0)   // the limits do not wait for them
+            assertEquals(1, rig.cameraFetches)                                       // and a failure is not asked over and over
+            assertTrue(rig.service.tile!!.camerasMissing)
+            rig.camerasFail = null
+            rig.fix(1_000.0 + 200)
+            assertEquals(2, rig.cameraFetches)
+            assertEquals(listOf(70.0), rig.shown.last().map { it.speedLimitKmh })
+            rig.fix(1_000.0 + 300)
+            assertEquals(2, rig.cameraFetches)                                       // they are there already
+            // The next area comes without its cameras yet: the ones shown stay meanwhile.
+            rig.camerasFail = OsmError.Http(504, null)
+            rig.fix(1_000.0 + 400, SafetyPoint(41.03, 2.0))
+            assertEquals(3, rig.cameraFetches)
+            assertEquals(1, rig.shown.last().size)
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun testOwnLimitsWithACatalogueAskForNoCameras() {
+        val dir = tempDir()
+        try {
+            val rig = Rig(ownLimits = setOf("ES"), catalogDir = dir, catalogAnswer = {
+                CameraCatalogResponse.Fresh(rondaDelMig.toByteArray(Charsets.UTF_8), "\"abc\"")
+            })
+            KnownCountryStore.save(KnownCountry("ES", 41.0, 2.0, 1_000.0), rig.prefs)
+            rig.service.active = true
+            rig.fix(1_000.0)
+            rig.fix(1_100.0)
+            assertEquals(0, rig.cameraFetches)
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
+    /** The first area may be asked for before the country is known: its own limits are looked for once more, and once only. */
+    @Test
+    fun testTheCountrysLimitsAreLookedAtWhenItIsTold() {
+        val waiting = ArrayList<Runnable>()
+        val rig = Rig(country = "IT", ownLimits = setOf("IT"))
+        rig.lookup = { waiting.add(it) }
+        rig.service.active = true
+        rig.fix(1_000.0)
+        assertEquals(0, rig.service.tile!!.ways.size)
+        assertEquals(0, rig.limitFetches)
+        waiting.forEach { it.run() }
+        rig.fix(1_001.0)
+        assertEquals(1, rig.limitFetches)
+        assertEquals(1, rig.service.tile!!.ways.size)
+        assertEquals(1, rig.service.tile!!.cameras.size)                             // what Overpass had brought stays
+        assertEquals(90.0, rig.fix(1_002.0).limit?.limitKmh ?: -1.0, 0.0)
+        assertEquals(1, rig.limitFetches)
+        assertEquals(1, rig.tileFetches)                                             // and Overpass is not asked again
+        assertEquals(0, rig.cameraFetches)
     }
 
     @Test

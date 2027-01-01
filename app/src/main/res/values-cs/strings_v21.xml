@@ -19,7 +19,6 @@
     <string name="fuel_loading">Načítání cen…</string>
     <string name="fuel_no_location">Zatím žádná poloha: povolte RideScreen přístup k poloze a zapněte GPS.</string>
     <string name="fuel_offline">Ceny se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
-    <string name="fuel_only_spain">Ceny pohonných hmot jsou zatím dostupné jen ve Španělsku.</string>
     <string name="fuel_none">Žádné čerpací stanice s 95 v okruhu %1$d km.</string>
     <string name="fuel_subtitle">Benzín 95 · v okruhu %1$d km · ministerské ceny k %2$s · klepnutím spustíte navigaci</string>
     <string name="fuel_cheapest">nejlevnější</string>

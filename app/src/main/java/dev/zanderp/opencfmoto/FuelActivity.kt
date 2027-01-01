@@ -41,6 +41,7 @@ class FuelActivity : AppCompatActivity() {
     private lateinit var list: LinearLayout
     private lateinit var sub: TextView
     private lateinit var progress: ProgressBar
+    private lateinit var sortBar: View
     private lateinit var btnCheap: MaterialButton
     private lateinit var btnNear: MaterialButton
     private lateinit var errBox: LinearLayout
@@ -74,6 +75,7 @@ class FuelActivity : AppCompatActivity() {
         bar.addView(btnCheap, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(6) })
         bar.addView(btnNear, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         root.addView(bar)
+        sortBar = bar
         styleSortButtons()
         errBox = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -154,12 +156,15 @@ class FuelActivity : AppCompatActivity() {
         if (isFinishing || isDestroyed || io.isShutdown) return
         sub.setText(R.string.fuel_loading)
         try { io.execute {
-            val r = try { FuelStations.near(here) } catch (e: Exception) { null }
+            val r = try { FuelStations.near(here) { SafetyDataAndroid.countryCode(applicationContext, here.latitude, here.longitude) } } catch (e: Exception) { null }
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (r == null) { fail(getString(R.string.fuel_offline)); return@runOnUiThread }
                 result = r
-                LogBus.log("[FUEL] ${r.stations.size} stations within ${r.radiusKm} km (source ${r.sourceTime})")
+                LogBus.log(
+                    if (r.withoutPrices) "[FUEL] no prices here: ${r.stations.size} stations of the map"
+                    else "[FUEL] ${r.stations.size} stations within ${r.radiusKm} km (source ${r.sourceTime})",
+                )
                 render()
             }
         } } catch (_: java.util.concurrent.RejectedExecutionException) {}
@@ -197,18 +202,38 @@ class FuelActivity : AppCompatActivity() {
         errBox.visibility = View.GONE
         styleSortButtons()
         list.removeAllViews()
-        if (r.outsideSpain) { sub.setText(R.string.fuel_only_spain); return }
+        sortBar.visibility = if (r.withoutPrices) View.GONE else View.VISIBLE   // by distance, the only way there is
+        sub.setTextColor(RideColors.of(this, R.color.text_secondary))
         if (r.stations.isEmpty()) { sub.text = getString(R.string.fuel_none, r.radiusKm); return }
+        if (r.withoutPrices) {
+            sub.setText(R.string.fuel_no_prices)
+            r.stations.take(15).forEach { list.addView(card(it, false)) }
+            credit(r.credit)
+            return
+        }
         val now = System.currentTimeMillis()
         val old = FuelStations.olderThanToday(r.sourceTime, now)
-        // Last night's prices just after midnight are fine; over a day old, something is wrong and it has to be seen.
-        val stuck = old != null && now - old > 24 * 60 * 60_000L
+        // The day is said whenever it is not today's. Italy publishes every morning the prices of the day before, three
+        // days old after a holiday; older than four, something is wrong and it has to be seen.
+        val stuck = old != null && now - old > 4 * 24 * 60 * 60_000L
         sub.setTextColor(RideColors.of(this, if (stuck) R.color.brand_gold else R.color.text_secondary))
         sub.text = if (old != null) getString(R.string.fuel_subtitle_day, r.radiusKm, dayAndTime(old))
             else getString(R.string.fuel_subtitle, r.radiusKm, r.sourceTime.substringAfter(' ').substringBeforeLast(':').ifBlank { r.sourceTime })
-        val cheapest = r.stations.minOf { it.price }
+        val cheapest = r.stations.mapNotNull { it.price }.minOrNull()
         val shown = (if (byDistance) r.stations.sortedBy { it.distanceM } else r.stations).take(15)
         shown.forEach { list.addView(card(it, it.price == cheapest)) }
+        credit(r.credit)
+    }
+
+    /** Whose data they are, under the list. */
+    private fun credit(text: String) {
+        if (text.isBlank()) return
+        list.addView(TextView(this).apply {
+            this.text = text
+            textSize = 11f
+            setTextColor(RideColors.of(context, R.color.text_secondary))
+            setPadding(dp(4), dp(14), dp(4), dp(14))
+        })
     }
 
     /** "9 Dec, 13:12", in the rider's language and the Ministry's time, as the hour alone is. */
@@ -230,7 +255,8 @@ class FuelActivity : AppCompatActivity() {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.addView(TextView(this).apply {
-            text = if (cheapest) "${s.brand.ifBlank { "—" }}  · ${getString(R.string.fuel_cheapest)}" else s.brand.ifBlank { "—" }
+            val name = s.brand.ifBlank { getString(R.string.fuel_station) }
+            text = if (cheapest) "$name  · ${getString(R.string.fuel_cheapest)}" else name
             textSize = 16f
             setTextColor(ContextCompat.getColor(context, R.color.text_primary))
             typeface = android.graphics.Typeface.DEFAULT_BOLD
@@ -246,15 +272,16 @@ class FuelActivity : AppCompatActivity() {
             setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
         })
         row.addView(col, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        val away = Parking.distanceText(this, (s.distanceM / 10).toInt() * 10)
         val right = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.END }
         right.addView(TextView(this).apply {
-            text = String.format(Locale.getDefault(), "%.3f €", s.price)
+            text = s.price?.let { String.format(Locale.getDefault(), "%.3f €", it) } ?: away
             textSize = 20f
             setTextColor(gold)
             typeface = ResourcesCompat.getFont(context, R.font.archivo_black)
         })
-        right.addView(TextView(this).apply {
-            text = Parking.distanceText(context, (s.distanceM / 10).toInt() * 10)
+        if (s.price != null) right.addView(TextView(this).apply {
+            text = away
             textSize = 13f
             gravity = Gravity.END
             setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
@@ -269,8 +296,8 @@ class FuelActivity : AppCompatActivity() {
      * ask Waze or Google Maps every time (when both are installed), then start turn-by-turn.
      */
     private fun navigate(s: FuelStations.Station) {
+        val name = s.brand.ifBlank { s.address }.ifBlank { s.town }.ifBlank { getString(R.string.fuel_station) }
         if (DestinationFlow.ownMapOnBike) {
-            val name = s.brand.ifBlank { s.address }.ifBlank { s.town }
             LogBus.log("[FUEL] station → own map")
             DestinationFlow.goPlace(this, MapPlace(name, s.lat, s.lon, subtitle = s.address))
             Toast.makeText(this, "→ $name", Toast.LENGTH_SHORT).show()
@@ -278,7 +305,7 @@ class FuelActivity : AppCompatActivity() {
             return
         }
         val go = {
-            if (!NavLauncher.navigateLatLon(this, s.lat, s.lon, s.brand) { LogBus.log(it) }) {
+            if (!NavLauncher.navigateLatLon(this, s.lat, s.lon, name) { LogBus.log(it) }) {
                 Toast.makeText(this, R.string.open_failed, Toast.LENGTH_SHORT).show()
             }
         }

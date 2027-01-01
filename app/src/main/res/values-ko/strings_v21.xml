@@ -19,7 +19,6 @@
     <string name="fuel_loading">가격을 가져오는 중…</string>
     <string name="fuel_no_location">아직 위치가 없습니다: RideScreen에 위치 권한을 허용하고 GPS를 켜세요.</string>
     <string name="fuel_offline">가격을 가져올 수 없습니다. 연결을 확인한 뒤 다시 시도하세요.</string>
-    <string name="fuel_only_spain">현재 연료 가격은 스페인에서만 제공됩니다.</string>
     <string name="fuel_none">%1$d km 이내에 휘발유 95를 판매하는 주유소가 없습니다.</string>
     <string name="fuel_subtitle">휘발유 95 · %1$d km 이내 · 스페인 정부 공시 가격 (%2$s) · 눌러서 길 안내</string>
     <string name="fuel_cheapest">최저가</string>

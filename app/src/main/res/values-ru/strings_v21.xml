@@ -19,7 +19,6 @@
     <string name="fuel_loading">Загрузка цен…</string>
     <string name="fuel_no_location">Местоположение не определено: разреши RideScreen доступ к нему и включи GPS.</string>
     <string name="fuel_offline">Не удалось получить цены. Проверь подключение и попробуй ещё раз.</string>
-    <string name="fuel_only_spain">Пока цены на топливо доступны только в Испании.</string>
     <string name="fuel_none">Нет заправок с бензином 95 в радиусе %1$d км.</string>
     <string name="fuel_subtitle">Бензин 95 · радиус %1$d км · цены министерства на %2$s · нажми для навигации</string>
     <string name="fuel_cheapest">самая дешёвая</string>

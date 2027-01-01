@@ -20,33 +20,31 @@ import java.util.concurrent.Executors
 
 /** The two downloads of the safety data, over [AppHttp] (so they go out through the phone's data on bike Wi-Fi). */
 object SafetyNetwork {
-    /** Fetches and parses one area (Overpass POST). Blocking: call it off the main thread. */
-    fun fetchTile(box: OsmSpeedCameraProvider.BBox, now: Double = SafetyClock.nowSeconds()): OsmSafetyTile {
-        try { ownTile(box, now)?.let { return it } } catch (e: Exception) { LogBus.log("[SAFETY] our own limits: ${e.message ?: e.javaClass.simpleName}") }
+    private val ownLimits = LimitCountries({ get(it) }) { LogBus.log("[SAFETY] $it") }
+
+    /**
+     * Fetches and parses one area: our own cells of [country] where there are, or else Overpass. Blocking: call it off
+     * the main thread, and always from the same one.
+     */
+    fun fetchTile(box: OsmSpeedCameraProvider.BBox, country: String?, now: Double = SafetyClock.nowSeconds()): OsmSafetyTile {
+        try { ownLimits.tile(box, country, now)?.let { return it } } catch (e: Exception) { LogBus.log("[SAFETY] our own limits: ${e.message ?: e.javaClass.simpleName}") }
+        return overpass(OsmSpeedCameraProvider.tileQuery(box), box, now)
+    }
+
+    /** The area from our own cells alone, or null where there are none. On the thread of [fetchTile]. */
+    fun ownLimits(box: OsmSpeedCameraProvider.BBox, country: String?, now: Double = SafetyClock.nowSeconds()): OsmSafetyTile? =
+        ownLimits.tile(box, country, now)
+
+    /** The cameras and sections of an area from Overpass, without the roads. Any thread. */
+    fun fetchCameras(box: OsmSpeedCameraProvider.BBox, now: Double = SafetyClock.nowSeconds()): OsmSafetyTile =
+        overpass(OsmSpeedCameraProvider.tileQuery(box, roadLimits = false), box, now)
+
+    private fun overpass(query: String, box: OsmSpeedCameraProvider.BBox, now: Double): OsmSafetyTile {
         var first: Throwable? = null
         for (url in OsmSpeedCameraProvider.overpassURLs) {
-            try { return fetchTile(url, box, now) } catch (e: Exception) { if (first == null) first = e }
+            try { return ask(url, query, box, now) } catch (e: Exception) { if (first == null) first = e }
         }
         throw first ?: OsmError.Invalid()   // the main server's reason is the one that decides the wait
-    }
-
-    private var limitIndex: LimitCells.Index? = null
-    private var limitIndexAt = Double.NEGATIVE_INFINITY
-    private val limitCells = object : LinkedHashMap<String, List<RoadWay>>(16, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<RoadWay>>?) = size > 8
-    }
-
-    /** The area from our own cells ([LimitCells]); null where we publish none. Called from one thread only. */
-    private fun ownTile(box: OsmSpeedCameraProvider.BBox, now: Double): OsmSafetyTile? {
-        if (now - limitIndexAt > (if (limitIndex == null) 600.0 else 86_400.0)) {
-            limitIndexAt = now
-            limitIndex = get("index.json")?.let { LimitCells.index(it) }
-            limitCells.clear()
-            LogBus.log("[SAFETY] our own limits: ${limitIndex?.cells?.size ?: 0} cells published")
-        }
-        val names = limitIndex?.covering(box).orEmpty()
-        if (names.isEmpty()) return null
-        return LimitCells.tile(box, names.map { n -> limitCells[n] ?: LimitCells.ways(get("$n.json") ?: throw OsmError.Invalid()).also { limitCells[n] = it } }, now)
     }
 
     /** A file of [LimitCells.baseURL], or null when it is not there. */
@@ -62,8 +60,8 @@ object SafetyNetwork {
         }
     }
 
-    private fun fetchTile(url: String, box: OsmSpeedCameraProvider.BBox, now: Double): OsmSafetyTile {
-        val body = OsmSpeedCameraProvider.postBody(OsmSpeedCameraProvider.tileQuery(box))
+    private fun ask(url: String, query: String, box: OsmSpeedCameraProvider.BBox, now: Double): OsmSafetyTile {
+        val body = OsmSpeedCameraProvider.postBody(query)
         val conn = open(url, SafetyHTTP.requestTimeoutMs).apply {
             requestMethod = "POST"
             doOutput = true
@@ -164,13 +162,18 @@ object SafetyDataAndroid {
         val app = context.applicationContext
         val network: Executor = Executors.newSingleThreadExecutor { r -> Thread(r, "safety-data").apply { isDaemon = true } }
         val lookup: Executor = Executors.newSingleThreadExecutor { r -> Thread(r, "safety-country").apply { isDaemon = true } }
+        // On its own: a slow Overpass must not hold back the limits, which come from our site.
+        val cameras: Executor = Executors.newSingleThreadExecutor { r -> Thread(r, "safety-cameras").apply { isDaemon = true } }
         val service = SafetyDataService(
             prefs = prefs(app),
             tileDirectory = app.cacheDir,
             catalogDirectory = File(app.filesDir, "camera-catalog"),
             executor = network,
             deliver = { handler.post(it) },
-            tileFetch = { SafetyNetwork.fetchTile(it) },
+            tileFetch = { box, country -> SafetyNetwork.fetchTile(box, country) },
+            limitFetch = { box, country -> SafetyNetwork.ownLimits(box, country) },
+            cameraFetch = { SafetyNetwork.fetchCameras(it) },
+            cameraExecutor = cameras,
             catalogFetch = { url, etag -> SafetyNetwork.fetchCatalog(url, etag) },
             countryLookup = { lat, lon -> countryCode(app, lat, lon) },
             countryExecutor = lookup,
@@ -181,7 +184,7 @@ object SafetyDataAndroid {
 
     /** ISO country code of a position from the system geocoder; null when there is none (fails closed). */
     @Suppress("DEPRECATION")
-    private fun countryCode(context: Context, latitude: Double, longitude: Double): String? {
+    internal fun countryCode(context: Context, latitude: Double, longitude: Double): String? {
         if (!Geocoder.isPresent()) return null
         return Geocoder(context, Locale.ROOT).getFromLocation(latitude, longitude, 1)?.firstOrNull()?.countryCode
     }

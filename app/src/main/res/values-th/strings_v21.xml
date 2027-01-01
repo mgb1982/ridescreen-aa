@@ -19,7 +19,6 @@
     <string name="fuel_loading">กำลังโหลดราคา…</string>
     <string name="fuel_no_location">ยังไม่มีตำแหน่ง อนุญาตการเข้าถึงตำแหน่งให้ RideScreen และเปิด GPS</string>
     <string name="fuel_offline">ดึงราคาไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
-    <string name="fuel_only_spain">ขณะนี้มีราคาน้ำมันเฉพาะในสเปนเท่านั้น</string>
     <string name="fuel_none">ไม่มีสถานีบริการน้ำมันเบนซิน 95 ภายในระยะ %1$d km</string>
     <string name="fuel_subtitle">เบนซิน 95 · ภายใน %1$d km · ราคาจากกระทรวง ณ %2$s · แตะเพื่อนำทาง</string>
     <string name="fuel_cheapest">ถูกที่สุด</string>

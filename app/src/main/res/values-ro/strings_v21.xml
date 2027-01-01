@@ -19,7 +19,6 @@
     <string name="fuel_loading">Se iau prețurile…</string>
     <string name="fuel_no_location">Încă nu există locație: permite accesul la locație pentru RideScreen și pornește GPS-ul.</string>
     <string name="fuel_offline">Nu s-au putut lua prețurile. Verifică conexiunea și încearcă din nou.</string>
-    <string name="fuel_only_spain">Prețurile la carburant sunt disponibile deocamdată doar în Spania.</string>
     <string name="fuel_none">Nicio benzinărie cu 95 în %1$d km.</string>
     <string name="fuel_subtitle">Benzină 95 · în %1$d km · prețuri ale Ministerului la %2$s · atinge pentru navigare</string>
     <string name="fuel_cheapest">cel mai ieftin</string>

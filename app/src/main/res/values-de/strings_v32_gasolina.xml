@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fuel_subtitle_day">Benzin 95 · im Umkreis von %1$d km · Ministeriumspreise vom %2$s · tippen zum Navigieren</string>
+    <string name="fuel_no_prices">Keine Preise in dieser Gegend. Das sind die nächsten.</string>
+    <string name="fuel_station">Tankstelle</string>
 </resources>

@@ -32,11 +32,17 @@ class SafetyDataService(
     private val executor: Executor,
     /** Runs a block on the thread the callbacks must come on. */
     private val deliver: (Runnable) -> Unit,
-    private val tileFetch: (OsmSpeedCameraProvider.BBox) -> OsmSafetyTile,
+    /** An area, for a rider in that country (ISO code, null while it is not known). */
+    private val tileFetch: (box: OsmSpeedCameraProvider.BBox, country: String?) -> OsmSafetyTile,
     private val catalogFetch: (url: String, etag: String?) -> CameraCatalogResponse,
     /** ISO country code at a position, or null; blocking, called on [countryExecutor]. */
     private val countryLookup: (latitude: Double, longitude: Double) -> String?,
     private val countryExecutor: Executor = executor,
+    /** Our own limits alone for an area, or null where the country has none; on [executor], like [tileFetch]. */
+    private val limitFetch: (box: OsmSpeedCameraProvider.BBox, country: String) -> OsmSafetyTile? = { _, _ -> null },
+    /** The cameras of an area alone, for a country without a catalogue; on [cameraExecutor]. */
+    private val cameraFetch: ((box: OsmSpeedCameraProvider.BBox) -> OsmSafetyTile)? = null,
+    private val cameraExecutor: Executor = executor,
     private val clock: () -> Double = SafetyClock::nowSeconds,
 ) {
     /** Lines for the app log; the "[SAFETY]" prefix is added here. */
@@ -76,6 +82,10 @@ class SafetyDataService(
     private val tileBackoff = SafetyBackoff()
     private var tileInFlight = false
     private var tileGeneration = 0
+    /** The country whose own limits were last looked for (see [LimitCells.folder]). */
+    private var limitsAskedFor: String? = null
+    private val cameraBackoff = SafetyBackoff()
+    private var camerasInFlight = false
     private val country = CameraCountryState(KnownCountryStore.load(prefs))
     private var lastCoordinate: SafetyPoint? = null
     /** Speed cameras and average-speed sections may be shown here (false until the country is known). */
@@ -127,7 +137,8 @@ class SafetyDataService(
     private fun installWays(source: OsmSafetyTile) {
         executor.execute {
             val ready = matcher.prepare(source.ways)
-            deliver(Runnable { if (tile === source) matcher.install(ready) })
+            // By its roads: the cameras of the area may have come meanwhile, and that is another tile object.
+            deliver(Runnable { if (tile?.ways === source.ways) matcher.install(ready) })
         }
     }
 
@@ -231,6 +242,8 @@ class SafetyDataService(
         val section = sectionTracker.update(position, heading, speed, if (camerasAllowed) shownSections else emptyList(), now, routeReaches, estimated)
         logSection(section)
         startRefreshIfNeeded(position, heading, speed, now)
+        lookAtTheCountrysLimits()
+        fetchMissingCameras(now)
         return SafetyFixResult(limit, section)
     }
 
@@ -391,9 +404,11 @@ class SafetyDataService(
         tileGeneration++
         val generation = tileGeneration
         tileInFlight = true
+        val code = country.known?.code
+        limitsAskedFor = LimitCells.folder(code)
         executor.execute {
             val started = System.nanoTime()
-            val result: Result<OsmSafetyTile> = try { Result.success(tileFetch(box)) } catch (t: Throwable) { Result.failure(t) }
+            val result: Result<OsmSafetyTile> = try { Result.success(tileFetch(box, code)) } catch (t: Throwable) { Result.failure(t) }
             val ms = (System.nanoTime() - started) / 1_000_000
             deliver(Runnable { tileFinished(result, ms, generation) })
         }
@@ -413,13 +428,79 @@ class SafetyDataService(
             return
         }
         tileBackoff.success()
-        val fresh = merged.value ?: return
+        var fresh = merged.value ?: return
+        val held = tile
+        // Where there is no catalogue the cameras come later, from Overpass: until then, those of the area before.
+        if (fresh.camerasMissing && held != null && !hasCatalogue()) fresh = fresh.copy(cameras = held.cameras, sections = held.sections)
         tile = fresh
         installWays(fresh)
         say("tile ok: ${fresh.cameras.size} cameras, ${fresh.sections.size} sections, ${fresh.ways.size} ways in $ms ms")
         publishCameras()
         val dir = tileDirectory
         if (dir != null) executor.execute { SafetyTileStore.save(fresh, dir) }
+    }
+
+    private fun hasCatalogue(): Boolean = catalog != null && catalog?.country == country.known?.code?.uppercase(Locale.ROOT)
+
+    /**
+     * The area may have been asked for before the country was known, or on the other side of a border: its own limits
+     * are looked for once more when the country turns out to be another. Overpass is not asked again for this.
+     */
+    private fun lookAtTheCountrysLimits() {
+        val held = tile
+        val code = country.known?.code ?: return
+        val folder = LimitCells.folder(code) ?: return   // Spain's are always looked at
+        if (held == null || tileInFlight || folder == limitsAskedFor) return
+        limitsAskedFor = folder
+        executor.execute {
+            val own = try { limitFetch(held.box, code) } catch (_: Exception) { null }
+            if (own != null) deliver(Runnable {
+                val now = tile
+                if (now != null && now.ways === held.ways) {
+                    val better = now.copy(ways = own.ways)
+                    tile = better
+                    installWays(better)
+                    say("limits of $folder: ${own.ways.size} ways")
+                }
+            })
+        }
+    }
+
+    /**
+     * Our own cells bring the roads only. The cameras are the country's catalogue; where it has none, the ones of the
+     * area are asked of Overpass, as they come with the roads where we have no cells.
+     */
+    private fun fetchMissingCameras(now: Double) {
+        val fetch = cameraFetch ?: return
+        val held = tile ?: return
+        if (!held.camerasMissing || !camerasAllowed || camerasInFlight || catalogBusy || hasCatalogue() || !cameraBackoff.canAttempt(now)) return
+        val code = country.known?.code ?: return
+        if (CameraCatalogStore.lastCheck(code, prefs) == null) return   // it may have one: not answered yet
+        camerasInFlight = true
+        cameraExecutor.execute {
+            val result = try { Result.success(fetch(held.box)) } catch (t: Throwable) { Result.failure(t) }
+            deliver(Runnable { camerasFinished(result, held) })
+        }
+    }
+
+    private fun camerasFinished(result: Result<OsmSafetyTile>, asked: OsmSafetyTile) {
+        camerasInFlight = false
+        val error = result.exceptionOrNull()
+        if (error != null) {
+            cameraBackoff.failure(error, clock())
+            say("cameras of the area failed (${describe(error)}); keeping the ones before")
+            return
+        }
+        cameraBackoff.success()
+        val found = result.getOrThrow()
+        val held = tile
+        if (held == null || held.box != asked.box) return   // the rider is in another area already
+        val whole = held.copy(cameras = found.cameras, sections = found.sections, camerasMissing = false)
+        tile = whole
+        say("cameras of the area: ${found.cameras.size}, ${found.sections.size} sections")
+        if (!switchedOff) publishCameras()
+        val dir = tileDirectory
+        if (dir != null) executor.execute { SafetyTileStore.save(whole, dir) }
     }
 
     private fun describe(error: Throwable): String = when (error) {

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fuel_subtitle_day">Gasoline 95 · within %1$d km · Ministry prices from %2$s · tap to navigate</string>
+    <string name="fuel_no_prices">No prices in this area. These are the nearest ones.</string>
+    <string name="fuel_station">Petrol station</string>
 </resources>

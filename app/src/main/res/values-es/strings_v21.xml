@@ -19,7 +19,6 @@
     <string name="fuel_loading">Consultando precios…</string>
     <string name="fuel_no_location">Aún no hay ubicación: permite la ubicación a RideScreen y activa el GPS.</string>
     <string name="fuel_offline">No se han podido consultar los precios. Revisa la conexión y vuelve a intentarlo.</string>
-    <string name="fuel_only_spain">De momento los precios solo están disponibles en España.</string>
     <string name="fuel_none">No hay gasolineras con SP95 a menos de %1$d km.</string>
     <string name="fuel_subtitle">Gasolina 95 · a menos de %1$d km · precios del Ministerio a las %2$s · toca para ir</string>
     <string name="fuel_cheapest">la más barata</string>

@@ -25,4 +25,15 @@ class FuelStationsTest {
         assertNull(FuelStations.olderThanToday("", spain("2026-12-26T12:00:00")))
         assertNull(FuelStations.olderThanToday("mañana", spain("2026-12-26T12:00:00")))
     }
+
+    @Test
+    fun stationsWithoutAPrice() {
+        fun station(price: Double?) = FuelStations.Station(41.9, 12.5, price, "Q8", "", "", "", 300f)
+        assertEquals(true, FuelStations.Result(listOf(station(null)), 20, "").withoutPrices)
+        assertEquals(false, FuelStations.Result(listOf(station(1.5), station(null)), 20, "").withoutPrices)
+        assertEquals(false, FuelStations.Result(emptyList(), 20, "").withoutPrices)
+        // What the map's server is told: about a kilometre.
+        assertEquals(41.89, FuelStations.rough(41.8902), 1e-9)
+        assertEquals(-3.7, FuelStations.rough(-3.7038), 1e-9)
+    }
 }

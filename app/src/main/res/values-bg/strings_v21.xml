@@ -19,7 +19,6 @@
     <string name="fuel_loading">Зареждане на цените…</string>
     <string name="fuel_no_location">Още няма местоположение: разрешете достъп до местоположението за RideScreen и включете GPS.</string>
     <string name="fuel_offline">Цените не можаха да се заредят. Проверете връзката и опитайте отново.</string>
-    <string name="fuel_only_spain">Цените на горивата са налични засега само в Испания.</string>
     <string name="fuel_none">Няма станции с 95 в радиус %1$d км.</string>
     <string name="fuel_subtitle">Бензин 95 · в радиус %1$d км · цени от Министерството към %2$s · докоснете за навигация</string>
     <string name="fuel_cheapest">най-евтина</string>

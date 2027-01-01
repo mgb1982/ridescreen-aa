@@ -19,7 +19,6 @@
     <string name="fuel_loading">A obter preços…</string>
     <string name="fuel_no_location">Ainda não há localização: permite o acesso à localização no RideScreen e ativa o GPS.</string>
     <string name="fuel_offline">Não foi possível obter os preços. Verifica a ligação e tenta novamente.</string>
-    <string name="fuel_only_spain">Por enquanto, os preços dos combustíveis só estão disponíveis em Espanha.</string>
     <string name="fuel_none">Não há postos com gasolina 95 num raio de %1$d km.</string>
     <string name="fuel_subtitle">Gasolina 95 · num raio de %1$d km · preços do Ministério em %2$s · toca para navegar</string>
     <string name="fuel_cheapest">mais barato</string>

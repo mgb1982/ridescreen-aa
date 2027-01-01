@@ -19,7 +19,6 @@
     <string name="fuel_loading">Consultant preus…</string>
     <string name="fuel_no_location">Encara no hi ha ubicació: permet la ubicació a RideScreen i activa el GPS.</string>
     <string name="fuel_offline">No s\'han pogut consultar els preus. Revisa la connexió i torna-ho a provar.</string>
-    <string name="fuel_only_spain">De moment els preus només estan disponibles a Espanya.</string>
     <string name="fuel_none">No hi ha benzineres amb SP95 a menys de %1$d km.</string>
     <string name="fuel_subtitle">Benzina 95 · a menys de %1$d km · preus del Ministeri a les %2$s · toca per anar-hi</string>
     <string name="fuel_cheapest">la més barata</string>

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fuel_subtitle_day">เบนซิน 95 · ภายใน %1$d km · ราคาจากกระทรวง เมื่อ %2$s · แตะเพื่อนำทาง</string>
+    <string name="fuel_no_prices">ไม่มีข้อมูลราคาในพื้นที่นี้ นี่คือปั๊มที่ใกล้ที่สุด</string>
+    <string name="fuel_station">ปั๊มน้ำมัน</string>
 </resources>
