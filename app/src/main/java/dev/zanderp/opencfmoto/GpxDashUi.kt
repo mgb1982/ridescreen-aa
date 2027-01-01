@@ -1018,7 +1018,12 @@ class GpxDashUi(
                 routes.forEachIndexed { i, r ->
                     val sel = i == idx
                     val eta = GpxNav.tripSeconds(r.distanceM, r.durationSec)
-                    val tag = r.label.ifBlank { if (i == 0) context.getString(R.string.map_dash_route_fast) else context.getString(R.string.map_dash_route_alt) }
+                    // The routers name them in English.
+                    val tag = when {
+                        r.label == "Fast" || r.label.isBlank() && i == 0 -> context.getString(R.string.map_dash_route_fast)
+                        r.label == "Alt" || r.label.isBlank() -> context.getString(R.string.map_dash_route_alt)
+                        else -> r.label
+                    }
                     val label = "${if (RoadDetour.blocked(r)) "⛔ " else ""}$tag · ${GpxNav.formatArrival(eta)} · ${GpxNav.formatDistance(r.distanceM, units)}"
                     val chip = TextView(context).apply {
                         text = if (sel) "★ $label" else label
@@ -2846,12 +2851,19 @@ class GpxDashUi(
                     "⚠ ${if (n.metres >= 50) "${MapSafetyText.distance(n.metres, units)} · " else ""}${RoadEventText.name(context, n.ahead)}"
                 })).joinToString("\n")
                 chipSafety?.let { c ->
-                    // Across the top of the dash it shares the row with the turn: what that one leaves.
+                    // Across the top of the dash it shares the row with the turn: in what that one leaves, or under it when the
+                    // name of an exit takes it all.
                     val turn = root.findViewById<View>(R.id.gpx_hud)
-                    if (root.width > root.height && !DashOnMap.windowed && turn?.visibility == View.VISIBLE) {
+                    val at = c.layoutParams as? ViewGroup.MarginLayoutParams
+                    if (root.width > root.height && !DashOnMap.windowed && turn != null && turn.height > 0 && at != null) {
                         val d = root.resources.displayMetrics.density
-                        val side = (c.layoutParams as? ViewGroup.MarginLayoutParams)?.rightMargin ?: 0
-                        c.maxWidth = (root.width - side - turn.right - (12 * d).toInt()).coerceIn((170 * d).toInt(), (320 * d).toInt())
+                        val turning = turn.visibility == View.VISIBLE
+                        val left = root.width - at.rightMargin - (12 * d).toInt() - if (turning) turn.right else 0
+                        val under = turning && left < 190 * d
+                        // Under it, clear of the arrow in the middle.
+                        c.maxWidth = (if (under) root.width / 2 - at.rightMargin - (30 * d).toInt() else left).coerceIn((170 * d).toInt(), (320 * d).toInt())
+                        val top = if (under) turn.bottom + (8 * d).toInt() else turn.top
+                        if (at.topMargin != top) { at.topMargin = top; c.layoutParams = at }
                     }
                     c.text = card
                     c.visibility = if (card.isNotEmpty()) View.VISIBLE else View.GONE
@@ -2901,7 +2913,8 @@ class GpxDashUi(
                 }
                 // What there is on the way, aloud: once the map has finished saying where it goes, and away from a turn.
                 val roadTurn = prog?.upcomingTurn?.distanceFromRiderM?.let { GpxVoice.turnDue(it, loc.speed, ROAD_TURN_GAP_S) } == true
-                if (roadM != null && road.hasNews() && !voiceLocal.speaking && !roadTurn) road.news(roadM)?.let { n ->
+                // While another way is being looked for, the closed road waits: with one, it is told once, as gone around.
+                if (roadM != null && road.hasNews() && !voiceLocal.speaking && !roadTurn && !osrmBusy) road.news(roadM)?.let { n ->
                     if (voiceOn) RoadEventText.aloud(spokenTexts(context), n, roadM, units)?.let { voiceLocal.speak(it, logged = "on the route: ${n.events.size}${if (n.avoided != null) ", goes around a closed road" else ""}") }
                 }
                 roadNear?.let { n ->
