@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Табло</string>
+    <string name="menus_where">Накъде?</string>
+    <string name="menus_change">Промени какво се показва</string>
+    <string name="menus_see">Какво се показва</string>
+    <string name="menus_map_screen">Карта и екран</string>
+    <string name="menus_on_connect">При свързване</string>
+    <string name="menus_current">Показва се сега</string>
+    <string name="menus_mirror">Waze и други приложения на таблото</string>
+    <string name="menus_mirror_sub">Екранът на телефона, такъв какъвто е</string>
+    <string name="menus_designs">Всички дизайни</string>
+    <string name="menus_view">Виж таблото на живо</string>
+    <string name="menus_view_sub">Това, което показва моторът, на телефона и с бутоните</string>
+    <string name="menus_connection">Връзка с мотора</string>
+    <string name="menus_connection_sub">Автоматично свързване, колко да чака, запис на карането</string>
+    <string name="menus_trouble">Ако не се свързва добре</string>
+    <string name="menus_more_route">Още опции за маршрута</string>
+    <string name="menus_paste">Постави линк от Google Maps или Waze</string>
+    <string name="menus_people">С други хора</string>
+    <string name="menus_city">Град</string>
+    <string name="menus_stats">Статистики</string>
+    <string name="menus_videos">Видеа</string>
+    <string name="menus_recording">Наклон и пулс</string>
+    <string name="menus_engine">Данни от двигателя</string>
+    <string name="menus_handlebar">Бутони на кормилото</string>
+    <string name="menus_parked">Къде е паркиран</string>
+    <string name="menus_parked_none">Все още няма запазено място</string>
+    <string name="menus_warnings">Известия и безопасност</string>
+    <string name="menus_phone">Облик и телефон</string>
+    <string name="menus_classic">Класически менюта</string>
+    <string name="menus_classic_sub">Връща предишните раздели и настройки</string>
+    <string name="menus_report">Изпрати доклада</string>
+    <string name="menus_report_sub">Сподели логовете, за да можем да помогнем</string>
+    <string name="menus_labs">Тестове и диагностика</string>
+    <string name="menus_notice_title">Подредихме менютата</string>
+    <string name="menus_notice_body">Това, което се вижда на мотора, вече е в Табло. С лупата ще намериш всичко останало.</string>
+    <string name="menus_notice_keep">Разбрах</string>
+    <string name="menus_notice_back">Върни предишните</string>
+</resources>

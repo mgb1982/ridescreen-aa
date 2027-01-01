@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Papan pemuka</string>
+    <string name="menus_where">Hendak ke mana?</string>
+    <string name="menus_change">Tukar apa yang dipaparkan</string>
+    <string name="menus_see">Apa yang dipaparkan</string>
+    <string name="menus_map_screen">Peta dan skrin</string>
+    <string name="menus_on_connect">Semasa menyambung</string>
+    <string name="menus_current">Dipaparkan sekarang</string>
+    <string name="menus_mirror">Waze dan app lain di papan pemuka</string>
+    <string name="menus_mirror_sub">Skrin telefon, seperti sedia ada</string>
+    <string name="menus_designs">Semua reka bentuk</string>
+    <string name="menus_view">Lihat papan pemuka secara langsung</string>
+    <string name="menus_view_sub">Apa yang dipaparkan motor, pada telefon dan dengan alat kawalan</string>
+    <string name="menus_connection">Sambungan ke motor</string>
+    <string name="menus_connection_sub">Sambung automatik, tempoh menunggu, rakam perjalanan</string>
+    <string name="menus_trouble">Jika sambungan tidak lancar</string>
+    <string name="menus_more_route">Lagi pilihan laluan</string>
+    <string name="menus_paste">Tampal pautan Google Maps atau Waze</string>
+    <string name="menus_people">Bersama orang lain</string>
+    <string name="menus_city">Bandar</string>
+    <string name="menus_stats">Statistik</string>
+    <string name="menus_videos">Video</string>
+    <string name="menus_recording">Sudut condong dan denyutan jantung</string>
+    <string name="menus_engine">Data enjin</string>
+    <string name="menus_handlebar">Butang hendal</string>
+    <string name="menus_parked">Tempat ia diparkir</string>
+    <string name="menus_parked_none">Belum ada tempat yang disimpan</string>
+    <string name="menus_warnings">Amaran &amp; keselamatan</string>
+    <string name="menus_phone">Rupa dan telefon</string>
+    <string name="menus_classic">Menu klasik</string>
+    <string name="menus_classic_sub">Kembali ke tab dan tetapan sebelum ini</string>
+    <string name="menus_report">Hantar laporan</string>
+    <string name="menus_report_sub">Kongsi log supaya kami dapat membantu anda</string>
+    <string name="menus_labs">Ujian dan diagnostik</string>
+    <string name="menus_notice_title">Kami telah menyusun semula menu</string>
+    <string name="menus_notice_body">Apa yang dipaparkan pada motor kini berada di Papan pemuka. Gunakan kanta pembesar untuk mencari yang lain.</string>
+    <string name="menus_notice_keep">Faham</string>
+    <string name="menus_notice_back">Kembali ke menu lama</string>
+</resources>

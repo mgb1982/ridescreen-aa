@@ -1,3 +1,5 @@
 # Keep text files with LF in the repository on every OS (Windows checkouts included).
 * text=auto eol=lf
 *.bat text eol=crlf
+# Data that begins with a line of text: its bytes are never to be changed.
+*.dat binary

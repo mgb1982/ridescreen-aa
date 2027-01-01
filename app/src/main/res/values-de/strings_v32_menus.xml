@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Display</string>
+    <string name="menus_where">Wohin soll es gehen?</string>
+    <string name="menus_change">Anzeige ändern</string>
+    <string name="menus_see">Was angezeigt wird</string>
+    <string name="menus_map_screen">Karte und Bildschirm</string>
+    <string name="menus_on_connect">Beim Verbinden</string>
+    <string name="menus_current">Aktuell</string>
+    <string name="menus_mirror">Waze und andere Apps im Display</string>
+    <string name="menus_mirror_sub">Der Handybildschirm, so wie er ist</string>
+    <string name="menus_designs">Alle Designs</string>
+    <string name="menus_view">Display live ansehen</string>
+    <string name="menus_view_sub">Was das Motorrad zeigt, auf dem Handy und mit dem Pad</string>
+    <string name="menus_connection">Verbindung zum Motorrad</string>
+    <string name="menus_connection_sub">Automatisch verbinden, Wartezeit, Fahrt aufzeichnen</string>
+    <string name="menus_trouble">Wenn die Verbindung nicht klappt</string>
+    <string name="menus_more_route">Weitere Routenoptionen</string>
+    <string name="menus_paste">Google-Maps- oder Waze-Link einfügen</string>
+    <string name="menus_people">Mit anderen</string>
+    <string name="menus_city">Stadt</string>
+    <string name="menus_stats">Statistiken</string>
+    <string name="menus_videos">Videos</string>
+    <string name="menus_recording">Schräglage und Puls</string>
+    <string name="menus_engine">Motordaten</string>
+    <string name="menus_handlebar">Lenkerknöpfe</string>
+    <string name="menus_parked">Wo es geparkt ist</string>
+    <string name="menus_parked_none">Noch kein Ort gespeichert</string>
+    <string name="menus_warnings">Hinweise und Sicherheit</string>
+    <string name="menus_phone">Aussehen und Handy</string>
+    <string name="menus_classic">Klassische Menüs</string>
+    <string name="menus_classic_sub">Zurück zu den bisherigen Tabs und Einstellungen</string>
+    <string name="menus_report">Bericht senden</string>
+    <string name="menus_report_sub">Teile die Protokolle, damit wir dir helfen können</string>
+    <string name="menus_labs">Tests und Diagnose</string>
+    <string name="menus_notice_title">Wir haben die Menüs aufgeräumt</string>
+    <string name="menus_notice_body">Was auf dem Motorrad angezeigt wird, findest du jetzt unter Display. Mit der Lupe findest du alles andere.</string>
+    <string name="menus_notice_keep">Verstanden</string>
+    <string name="menus_notice_back">Zurück zu den alten</string>
+</resources>

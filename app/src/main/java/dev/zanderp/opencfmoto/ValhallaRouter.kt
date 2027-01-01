@@ -232,8 +232,9 @@ object ValhallaRouter {
         17 -> "on ramp" to "straight" // RampStraight
         18 -> "on ramp" to "right"
         19 -> "on ramp" to "left"
-        20 -> "off ramp" to "right" // ExitRight
-        21 -> "off ramp" to "left"
+        // An exit leaves the road at a slant, and is drawn so: with "right" it had the arrow of a street corner.
+        20 -> "off ramp" to "slight right" // ExitRight
+        21 -> "off ramp" to "slight left"
         22 -> "continue" to "straight" // StayStraight
         23 -> "fork" to "right" // StayRight
         24 -> "fork" to "left"

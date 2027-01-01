@@ -3,6 +3,7 @@
     <string name="other_copy_title">你还装着另一个版本</string>
     <string name="other_copy_body">这部手机上还装有“%1$s”，也就是 Google Play 之外的版本。两个同时装着，与摩托车的连接可能会失败。\n\n想把摩托车、行程和设置迁过来：\n1. 打开另一个应用，进入 设置 ▸ %2$s ▸ %3$s。\n2. 回到这里，点按“%4$s”，选择那个文件。\n3. 卸载另一个应用。\n\n如果你用手表，请在手表上安装 Google Play 版本。</string>
     <string name="other_copy_ok">知道了</string>
+    <string name="other_copy_waits">你装了两个版本的 RideScreen。这个版本不会自动连接：请点按“连接”，或卸载另一个。</string>
     <string name="tv_how_pick">把你这趟骑行中拍的片段（眼镜、运动相机、手机……）按顺序拼起来，并在画面上叠加路线、位置、速度和时间。视频由你自己选，应用只能看到你选中的。</string>
     <string name="tv_pick_clips">选择视频</string>
     <string name="tv_none_picked">你选的视频都不在这次行程的时间段内。</string>

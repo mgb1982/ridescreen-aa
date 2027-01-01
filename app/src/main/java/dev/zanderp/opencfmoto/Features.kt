@@ -14,7 +14,7 @@ internal enum class To(val screen: Class<out Activity>?) {
     PASSENGER(CompanionActivity::class.java), GARAGE(GarageActivity::class.java), LIFTOFF(LiftOffActivity::class.java), BIKE_DATA(BikeDataActivity::class.java),
     CHRONO(ChronoActivity::class.java), MAINTENANCE(MaintenanceActivity::class.java), FUEL(FuelActivity::class.java), CRASH(CrashSettingsActivity::class.java),
     BLACK_BOX(BlackBoxActivity::class.java), ABOUT(AboutActivity::class.java), FIT(ScreenFitActivity::class.java), THEME(ThemeActivity::class.java),
-    MARGINS(ScreenMarginsActivity::class.java), BUTTONS(ButtonMappingActivity::class.java), GALLERY(DashGalleryActivity::class.java),
+    MARGINS(ScreenMarginsActivity::class.java), BUTTONS(ButtonMappingActivity::class.java), GALLERY(DashGalleryActivity::class.java), DASHTAB(DashHubActivity::class.java),
 }
 
 /** What has to be there for the option to be seen. */
@@ -30,11 +30,13 @@ internal enum class Need(val text: Int) {
 internal class F(
     val id: String, val title: Int, val sub: Int, val path: IntArray, val to: To,
     val section: SettingsSection? = null, val view: Int = 0, val row: Int = 0, val need: Need? = null,
+    /** Of the map screen, which the new menus open by parts. */ val part: MapPart? = null,
 )
 
 /**
  * Every option of the app, for its search ([FeatureSearchActivity]). Anything new goes here too, with its words: a test
- * (FeaturesTest) fails if a button or a switch of the settings is missing.
+ * (FeaturesTest) fails if a button or a switch of the settings is missing. The ways are those of the classic menus;
+ * [FeatureWays] has the ones of 3.2.
  */
 internal object Features {
     private fun path(vararg r: Int) = r
@@ -157,6 +159,7 @@ internal object Features {
         F("pad_fullscreen", R.string.controls_fullscreen, 0, path(R.string.tab_bike, R.string.controls_controls), To.CONTROLS, view = R.id.btn_pad_fullscreen),
         F("pad_volume", R.string.controls_volume, 0, path(R.string.tab_bike, R.string.controls_controls), To.CONTROLS, view = R.id.seek_volume),
         F("connect_mode", R.string.rt_connect_mode, 0, path(R.string.tab_bike), To.BIKE, row = R.string.rt_connect_mode),
+        F("classic_menus", R.string.menus_classic, R.string.menus_classic_sub, path(R.string.tab_settings), To.SETTINGS, row = R.string.menus_classic),
         F("help_menu", R.string.settings_help, R.string.settings_help_sub, path(R.string.tab_settings), To.SETTINGS, row = R.string.settings_help),
         F("settings_connection", R.string.settings_sec_connection, R.string.settings_sec_connection_sub, path(R.string.tab_settings), To.SETUP, section = SettingsSection.CONNECTION),
         F("settings_display", R.string.settings_sec_display, R.string.settings_sec_display_sub, path(R.string.tab_settings), To.SETUP, section = SettingsSection.DISPLAY),

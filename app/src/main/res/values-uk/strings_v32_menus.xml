@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Панель</string>
+    <string name="menus_where">Куди їдемо?</string>
+    <string name="menus_change">Змінити вміст панелі</string>
+    <string name="menus_see">Що показано</string>
+    <string name="menus_map_screen">Карта та екран</string>
+    <string name="menus_on_connect">Під час під’єднання</string>
+    <string name="menus_current">Зараз на панелі</string>
+    <string name="menus_mirror">Waze та інші програми на панелі</string>
+    <string name="menus_mirror_sub">Екран телефона як є</string>
+    <string name="menus_designs">Усі дизайни</string>
+    <string name="menus_view">Дивитися панель наживо</string>
+    <string name="menus_view_sub">Те, що показує мотоцикл, на телефоні та з пультом</string>
+    <string name="menus_connection">Під’єднання до мотоцикла</string>
+    <string name="menus_connection_sub">Автопід’єднання, час очікування, запис поїздки</string>
+    <string name="menus_trouble">Якщо погано під’єднується</string>
+    <string name="menus_more_route">Інші параметри маршруту</string>
+    <string name="menus_paste">Вставити посилання Google Maps або Waze</string>
+    <string name="menus_people">Разом з іншими</string>
+    <string name="menus_city">Місто</string>
+    <string name="menus_stats">Статистика</string>
+    <string name="menus_videos">Відео</string>
+    <string name="menus_recording">Нахил і пульс</string>
+    <string name="menus_engine">Дані двигуна</string>
+    <string name="menus_handlebar">Кнопки керма</string>
+    <string name="menus_parked">Де припаркований мотоцикл</string>
+    <string name="menus_parked_none">Ще немає збереженого місця</string>
+    <string name="menus_warnings">Сповіщення та безпека</string>
+    <string name="menus_phone">Вигляд і телефон</string>
+    <string name="menus_classic">Класичне меню</string>
+    <string name="menus_classic_sub">Повернути попередні вкладки й налаштування</string>
+    <string name="menus_report">Надіслати звіт</string>
+    <string name="menus_report_sub">Поділіться журналами, щоб ми могли вам допомогти</string>
+    <string name="menus_labs">Тести та діагностика</string>
+    <string name="menus_notice_title">Ми впорядкували меню</string>
+    <string name="menus_notice_body">Те, що видно на мотоциклі, тепер на вкладці «Панель». Усе інше знайдете за допомогою лупи.</string>
+    <string name="menus_notice_keep">Зрозуміло</string>
+    <string name="menus_notice_back">Повернути попереднє</string>
+</resources>

@@ -90,6 +90,10 @@ Open Database License (ODbL). OpenFreeMap styles/tiles: see openfreemap.org term
 Valhalla routing (avoid highways/tolls fallback): public instance at
 valhalla1.openstreetmap.de — please be polite with request volume.
 
+app/src/main/assets/lanes/junctions.dat (the lanes at junctions, Spain for now) is a database
+derived from OpenStreetMap: © OpenStreetMap contributors, available under the ODbL 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/), in the same form the app uses it.
+
 --------------------------------------------------------------------------------
 Trademarks
 --------------------------------------------------------------------------------

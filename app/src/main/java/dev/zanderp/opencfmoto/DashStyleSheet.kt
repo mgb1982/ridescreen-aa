@@ -457,6 +457,7 @@ class DashStyleSheet : BottomSheetDialogFragment() {
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
         (activity as? MainActivity)?.refreshDashCard()
+        (activity as? DashHubActivity)?.show()
     }
 
     companion object {

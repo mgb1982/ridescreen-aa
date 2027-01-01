@@ -29,6 +29,20 @@ object OtherCopy {
         } catch (_: Exception) { null }
     }
 
+    @Volatile private var saidStandsBack = false
+
+    /** Asked before anything that would connect by itself ([MoveRules.standsBack]); says why once in the log. */
+    fun holdsBack(ctx: Context): Boolean {
+        // A disabled copy grabs nothing.
+        val other = installed(ctx) != null && runCatching { ctx.packageManager.getApplicationInfo(OTHER, 0).enabled }.getOrDefault(true)
+        if (!MoveRules.standsBack(BuildConfig.STORE, other, byItself = true)) return false
+        if (!saidStandsBack) {
+            saidStandsBack = true
+            LogBus.log("[APP] not connecting by itself: $OTHER is installed too — tap Connect or uninstall it")
+        }
+        return true
+    }
+
     /** Everything was brought from the other copy: from now on this one is newer, so the notice only asks to uninstall that one. */
     fun moved(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(MOVED, true).apply()
 

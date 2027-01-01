@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">계기판</string>
+    <string name="menus_where">어디로 갈까요?</string>
+    <string name="menus_change">표시 내용 바꾸기</string>
+    <string name="menus_see">표시 내용</string>
+    <string name="menus_map_screen">지도와 화면</string>
+    <string name="menus_on_connect">연결할 때</string>
+    <string name="menus_current">지금 표시 중</string>
+    <string name="menus_mirror">계기판에서 Waze와 다른 앱 보기</string>
+    <string name="menus_mirror_sub">휴대폰 화면 그대로</string>
+    <string name="menus_designs">모든 디자인</string>
+    <string name="menus_view">계기판 실시간 보기</string>
+    <string name="menus_view_sub">바이크에 표시되는 화면을 휴대폰에서 보고 패드로 조작</string>
+    <string name="menus_connection">오토바이 연결</string>
+    <string name="menus_connection_sub">자동 연결, 대기 시간, 주행 기록</string>
+    <string name="menus_trouble">연결이 잘 안 될 때</string>
+    <string name="menus_more_route">경로 옵션 더보기</string>
+    <string name="menus_paste">Google Maps 또는 Waze 링크 붙여넣기</string>
+    <string name="menus_people">함께 타기</string>
+    <string name="menus_city">도심</string>
+    <string name="menus_stats">통계</string>
+    <string name="menus_videos">동영상</string>
+    <string name="menus_recording">기울기와 심박수</string>
+    <string name="menus_engine">엔진 데이터</string>
+    <string name="menus_handlebar">핸들바 버튼</string>
+    <string name="menus_parked">주차한 위치</string>
+    <string name="menus_parked_none">아직 저장된 위치가 없습니다</string>
+    <string name="menus_warnings">알림과 안전</string>
+    <string name="menus_phone">화면 스타일과 휴대폰</string>
+    <string name="menus_classic">기존 메뉴</string>
+    <string name="menus_classic_sub">이전 탭과 설정으로 돌아갑니다</string>
+    <string name="menus_report">보고서 보내기</string>
+    <string name="menus_report_sub">도움을 드릴 수 있도록 로그를 공유해 주세요</string>
+    <string name="menus_labs">테스트 및 진단</string>
+    <string name="menus_notice_title">메뉴를 정리했습니다</string>
+    <string name="menus_notice_body">오토바이에 표시되는 항목은 이제 계기판 탭에 있습니다. 나머지는 돋보기로 찾을 수 있습니다.</string>
+    <string name="menus_notice_keep">확인</string>
+    <string name="menus_notice_back">이전 메뉴로 돌아가기</string>
+</resources>

@@ -64,6 +64,12 @@ object DestinationFlow {
         GpxActivity.startSearch(activity, text)
     }
 
+    /** Every live map drops the navigation; with none alive the session is simply ended. */
+    fun clear() {
+        if (!GpxNavSync.finishAll()) GpxSession.finishToFreeRide()
+        ActiveRoute.clear()
+    }
+
     /**
      * A place already chosen on the phone (a search result, or coordinates): our map on the bike takes it straight
      * away; with Android Auto live it goes to the chosen navigation app by its coordinates; otherwise the Map hub

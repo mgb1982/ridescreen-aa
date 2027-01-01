@@ -227,7 +227,7 @@ class GpxDashUi(
             laneView.visibility = if (lanes != null) View.VISIBLE else View.GONE
             if (turn != null && lanes != null && (laneView.compoundDrawables[0] as? LaneRow)?.lanes !== lanes) {
                 laneView.text = ""
-                laneView.setCompoundDrawablesWithIntrinsicBounds(LaneRow(lanes, turn.dir, (laneView.textSize * if (projected && !DashOnMap.windowed) 2.8f else 2f).toInt()), null, null, null)
+                laneView.setCompoundDrawablesWithIntrinsicBounds(LaneRow(lanes, turn.dir, (laneView.textSize * if (projected && !DashOnMap.windowed) 2.8f else 2f).toInt(), DrivingSide.isLeft(context)), null, null, null)
             }
             // In a design's rectangle, or beside the lanes on an upright dash, there is only room for the turn itself.
             val next = turn?.then?.takeIf { turn.distanceFromRiderM <= 1_000.0 && !DashOnMap.windowed && (lanes == null || root.width > root.height) }

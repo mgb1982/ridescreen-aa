@@ -249,7 +249,9 @@ object DashboardMode {
     fun previewSize(ctx: Context): Pair<Int, Int> =
         VideoPrefs.detectedPanelSize(ctx)?.takeIf { (w, h) -> w in 200..2000 && h in 200..2000 && TallLayout.isTall(w, h) } ?: (800 to 416)
 
-    fun preview(ctx: Context, design: Design, width: Int, height: Int, sample: Sample? = null): android.graphics.Bitmap {
+    fun preview(
+        ctx: Context, design: Design, width: Int, height: Int, sample: Sample? = null, pack: DashPackStore.Installed? = activePack(ctx),
+    ): android.graphics.Bitmap {
         // A rider without an adapter sees the phone layout (what their bike will show); the others, the OBD one.
         val noObd = !DashPhone.adapterConfigured(ctx)
         val data = if (noObd) sampleNoObd(speedKmh = sample?.speedKmh ?: 24.0) else sampleObd(sample = sample)
@@ -258,7 +260,7 @@ object DashboardMode {
         // 2.5: the rider's own fields, order and colour, so the picker shows what the bike will.
         return DashboardRenderer.render(
             ctx, width, height, data, isLight(ctx), design, visibleFields(ctx), standalone = true,
-            cardOrder = cardOrder(ctx), accent = accent(ctx), bg = background(ctx), pack = activePack(ctx),
+            cardOrder = cardOrder(ctx), accent = accent(ctx), bg = background(ctx), pack = pack,
         )
     }
 

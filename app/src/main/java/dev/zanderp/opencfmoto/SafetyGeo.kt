@@ -132,11 +132,38 @@ class RoutePath private constructor(
     fun cumulativeMeters(index: Int): Double = cumulative[index]
 
     /** Closest point of the route to `p`. */
-    fun project(p: SafetyPoint): Projection {
-        var bestSegment = 0
+    fun project(p: SafetyPoint): Projection = project(p, 0..coordinates.size - 2)
+
+    /** The same, looking only at the line from `fromMeters` to `toMeters` from its start (to the ends of the segments they fall on). */
+    fun project(p: SafetyPoint, fromMeters: Double, toMeters: Double): Projection = segmentAt(fromMeters).let { project(p, it..max(it, segmentAt(toMeters))) }
+
+    /** The segment with the point `along` metres from the start (the first or the last one outside the line). */
+    private fun segmentAt(along: Double): Int {
+        var lo = 0
+        var hi = coordinates.size - 1
+        while (hi - lo > 1) {
+            val mid = (lo + hi) / 2
+            if (cumulative[mid] <= along) lo = mid else hi = mid
+        }
+        return lo
+    }
+
+    /** The point `along` metres from the start; null outside the line. */
+    fun pointAt(along: Double): SafetyPoint? {
+        if (along < 0 || along > lengthMeters) return null
+        val i = segmentAt(along)
+        val length = cumulative[i + 1] - cumulative[i]
+        val t = if (length > 0) (along - cumulative[i]) / length else 0.0
+        val a = coordinates[i]
+        val b = coordinates[i + 1]
+        return SafetyPoint(a.latitude + (b.latitude - a.latitude) * t, a.longitude + (b.longitude - a.longitude) * t)
+    }
+
+    private fun project(p: SafetyPoint, segments: IntRange): Projection {
+        var bestSegment = segments.first
         var bestT = 0.0
         var bestDist = Double.POSITIVE_INFINITY
-        for (i in 0 until coordinates.size - 1) {
+        for (i in segments) {
             val a = coordinates[i]
             val b = coordinates[i + 1]
             val c = cosines[i]

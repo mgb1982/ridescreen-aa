@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Displej</string>
+    <string name="menus_where">Kam pojedeme?</string>
+    <string name="menus_change">Změnit, co se zobrazuje</string>
+    <string name="menus_see">Co se zobrazuje</string>
+    <string name="menus_map_screen">Mapa a displej</string>
+    <string name="menus_on_connect">Při připojení</string>
+    <string name="menus_current">Právě zobrazeno</string>
+    <string name="menus_mirror">Waze a jiné aplikace na displeji</string>
+    <string name="menus_mirror_sub">Displej telefonu tak, jak je</string>
+    <string name="menus_designs">Všechny vzhledy</string>
+    <string name="menus_view">Zobrazit displej živě</string>
+    <string name="menus_view_sub">Co ukazuje motorka, v telefonu a s ovladačem</string>
+    <string name="menus_connection">Připojení k motorce</string>
+    <string name="menus_connection_sub">Automatické připojení, jak dlouho čekat, nahrávání jízdy</string>
+    <string name="menus_trouble">Když se nepřipojuje dobře</string>
+    <string name="menus_more_route">Další možnosti trasy</string>
+    <string name="menus_paste">Vložit odkaz z Google Maps nebo Waze</string>
+    <string name="menus_people">S dalšími lidmi</string>
+    <string name="menus_city">Město</string>
+    <string name="menus_stats">Statistiky</string>
+    <string name="menus_videos">Videa</string>
+    <string name="menus_recording">Náklon a tep</string>
+    <string name="menus_engine">Data motoru</string>
+    <string name="menus_handlebar">Tlačítka na řídítkách</string>
+    <string name="menus_parked">Kde je zaparkovaná</string>
+    <string name="menus_parked_none">Zatím není uložené žádné místo</string>
+    <string name="menus_warnings">Upozornění a bezpečnost</string>
+    <string name="menus_phone">Vzhled a telefon</string>
+    <string name="menus_classic">Klasické nabídky</string>
+    <string name="menus_classic_sub">Vrátí dřívější karty a nastavení</string>
+    <string name="menus_report">Odeslat hlášení</string>
+    <string name="menus_report_sub">Sdílejte záznamy, abychom vám mohli pomoct</string>
+    <string name="menus_labs">Testy a diagnostika</string>
+    <string name="menus_notice_title">Uspořádali jsme nabídky</string>
+    <string name="menus_notice_body">Co se zobrazuje na motorce, je teď v části Displej. Všechno ostatní najdeš pomocí lupy.</string>
+    <string name="menus_notice_keep">Rozumím</string>
+    <string name="menus_notice_back">Vrátit původní</string>
+</resources>
