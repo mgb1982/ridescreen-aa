@@ -30,7 +30,8 @@ internal object FeatureMatch {
      * one word too many must not leave the rider with an empty page.
      */
     fun <T> find(query: String, among: List<T>, entry: (T) -> Entry): List<T> {
-        fun by(q: String) = among.map { it to score(q, entry(it)) }.filter { it.second > 0 }
+        // As it is written first: a letter is only forgiven when there is nothing else ("comprar" is not "compartir").
+        fun by(q: String) = listOf(false, true).firstNotNullOfOrNull { loose -> among.map { it to score(q, entry(it), loose) }.filter { it.second > 0 }.ifEmpty { null } }.orEmpty()
         val all = by(query)
         if (all.isNotEmpty()) return all.sortedByDescending { it.second }.map { it.first }
         val asked = tokens(query).filterNot { it in SMALL || it.length < 3 && it[0].isAscii() }.distinct()
@@ -41,15 +42,15 @@ internal object FeatureMatch {
     }
 
     /** 0 = not it; the higher the better. */
-    fun score(query: String, e: Entry): Int {
+    fun score(query: String, e: Entry, loose: Boolean = true): Int {
         val asked = tokens(query).filterNot { it in SMALL && tokens(query).size > 1 }
         if (asked.isEmpty()) return 0
         var total = 0
         for (q in asked) {
             val best = maxOf(
-                best(q, e.title) * 4,
-                (e.words.maxOfOrNull { best(q, it) } ?: 0) * 3,
-                best(q, e.text),
+                best(q, e.title, loose) * 4,
+                (e.words.maxOfOrNull { best(q, it, loose) } ?: 0) * 3,
+                best(q, e.text, loose),
             )
             if (best == 0) return 0
             total += best
@@ -61,13 +62,13 @@ internal object FeatureMatch {
         return total * 10 / asked.size + maxOf(0, 9 - e.title.size)
     }
 
-    private fun best(q: String, among: List<String>): Int = among.maxOfOrNull { w ->
+    private fun best(q: String, among: List<String>, loose: Boolean): Int = among.maxOfOrNull { w ->
         when {
             w == q -> 30
             w.startsWith(q) -> 24
             // Without spaces between its words (Chinese) it may be anywhere.
             !q[0].isAscii() && w.contains(q) -> 22
-            q.length >= 5 && near(q, w) -> 12
+            loose && q.length >= 5 && near(q, w) -> 12
             q.length >= 4 && w.length >= q.length + 2 && w.contains(q) -> 8
             else -> 0
         }
@@ -100,5 +101,5 @@ internal object FeatureMatch {
     private val WIFI = Regex("wi[-‑– ]fi")
     private val CUTS = Regex("[^\\p{L}\\p{N}]+")
     /** Words that say nothing, in the languages that have them short. */
-    private val SMALL = setOf("de", "del", "la", "el", "los", "las", "en", "a", "al", "y", "o", "un", "una", "para", "por", "con", "the", "of", "to", "in", "on", "and", "for", "my", "mi", "di", "da", "do", "il", "le", "les", "der", "die", "das", "und", "et", "i", "e", "amb", "per", "donde", "esta", "estan", "que", "como", "lo", "se", "es", "hay", "quiero", "poner", "cambiar", "where", "is", "how", "what", "change", "set", "dove", "come", "ou", "est", "comment", "wo", "ist", "wie", "onde", "fica", "com")
+    private val SMALL = setOf("sin", "sense", "without", "senza", "sans", "ohne", "sem", "de", "del", "la", "el", "los", "las", "en", "a", "al", "y", "o", "un", "una", "para", "por", "con", "the", "of", "to", "in", "on", "and", "for", "my", "mi", "di", "da", "do", "il", "le", "les", "der", "die", "das", "und", "et", "i", "e", "amb", "per", "donde", "esta", "estan", "que", "como", "lo", "se", "es", "hay", "quiero", "poner", "cambiar", "where", "is", "how", "what", "change", "set", "dove", "come", "ou", "est", "comment", "wo", "ist", "wie", "onde", "fica", "com")
 }

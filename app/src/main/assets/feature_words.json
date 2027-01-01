@@ -170,7 +170,14 @@
 "grabaciones",
 "history",
 "past rides",
-"logbook"
+"logbook",
+"borrar viaje",
+"exportar viaje",
+"compartir viaje",
+"mis viajes",
+"delete ride",
+"export ride",
+"share ride"
 ],
 "map_hub": [
 "navegador",
@@ -689,7 +696,13 @@
 "temperatura",
 "por qué no salen los datos",
 "adaptador",
-"vgate"
+"vgate",
+"avería",
+"averías",
+"luz del motor",
+"código de error",
+"fault",
+"engine light"
 ],
 "obd_live": [
 "usar obd mientras proyecta",
@@ -954,7 +967,14 @@
 "apoyar",
 "donate",
 "coffee",
-"tip"
+"tip",
+"comprar",
+"pagar",
+"precio",
+"gratis",
+"price",
+"buy",
+"free"
 ],
 "install_android_auto": [
 "bajar android auto",
@@ -1855,7 +1875,11 @@
 "bug",
 "not working",
 "contact",
-"enviar informe"
+"enviar informe",
+"mensaje",
+"mensajes",
+"soporte",
+"support"
 ],
 "view_logs": [
 "ver registros",

@@ -43,6 +43,11 @@ class FeatureMatchTest {
         assertEquals(emptyList<FeatureMatch.Entry>(), some("gasolina"))
         assertEquals(listOf(film), some("intro"))
     }
+    @Test fun aLetterIsOnlyForgivenWhenThereIsNothingElse() {
+        val share = FeatureMatch.Entry("Compartir registros", emptyList(), ""); val buy = FeatureMatch.Entry("Apoyar la app", listOf("comprar"), "")
+        assertEquals(listOf(buy), FeatureMatch.find("comprar", listOf(share, buy)) { it })
+        assertEquals(listOf(share), FeatureMatch.find("compatir", listOf(share, buy)) { it })
+    }
     @Test fun lettersOfTheirOwn() {
         assertTrue(FeatureMatch.score("glosnosc", FeatureMatch.Entry("Głośność", emptyList(), "")) > 0)
         assertTrue(FeatureMatch.score("strasse", FeatureMatch.Entry("Straße", emptyList(), "")) > 0)

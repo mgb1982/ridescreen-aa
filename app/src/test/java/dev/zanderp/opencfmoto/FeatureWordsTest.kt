@@ -38,7 +38,7 @@ class FeatureWordsTest {
         "curvas" to "bend_warning|route_opt_fun|curvy_route", "peajes" to "route_opt_tolls|avoid_tolls", "modo noche" to "map_theme|map_theme_map|dash_day_night", "wifi direct" to "wifi_transport",
         "version" to "about|check_update", "unir viajes" to "merge_trips", "gpx" to "pick_gpx_file|import_gpx|open_gpx_map|import_ride_gpx|project_gpx", "pegar maps" to "search_destination",
         "sms" to "crash_test_sms|crash_detection|crash_contacts|crash_enable", "caida" to "crash_detection|crash_enable", "reloj" to "settings_watch|watch_guide|set_dash_clock|watch_turn_haptics", "grupo" to "group_ride|group_create", "mapas sin conexion" to "offline_around_me|download_gpx_maps|offline_detail|offline_radius|offline_manage|offline_around_gpx",
-        "manilar" to "handlebar_buttons|settings_handlebar", "pantalla completa" to "pad_fullscreen|fit_to_dash|screen_mirroring",
+        "historial" to "saved_trips", "borrar viaje" to "saved_trips|delete_trip", "exportar viaje" to "saved_trips|export_trip", "averia" to "obd_reader|fault_codes", "comprar" to "donate", "soporte" to "report_problem", "manilar" to "handlebar_buttons|settings_handlebar", "pantalla completa" to "pad_fullscreen|fit_to_dash|screen_mirroring",
     )))
 
     @Test fun inEnglish() = assertEquals("", misses("values", mapOf(
