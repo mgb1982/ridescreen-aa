@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Cuadro</string>
+    <string name="menus_where">¿A dónde vamos?</string>
+    <string name="menus_change">Cambiar lo que se ve</string>
+    <string name="menus_see">Qué se ve</string>
+    <string name="menus_map_screen">Mapa y pantalla</string>
+    <string name="menus_on_connect">Al conectar</string>
+    <string name="menus_current">Puesto ahora</string>
+    <string name="menus_mirror">Waze y otras apps en el cuadro</string>
+    <string name="menus_mirror_sub">La pantalla del móvil, tal cual</string>
+    <string name="menus_designs">Todos los diseños</string>
+    <string name="menus_view">Ver el cuadro en directo</string>
+    <string name="menus_view_sub">Lo que enseña la moto, en el móvil y con el mando</string>
+    <string name="menus_connection">Conexión con la moto</string>
+    <string name="menus_connection_sub">Conectar sola, cuánto espera, grabar el viaje</string>
+    <string name="menus_trouble">Si no conecta bien</string>
+    <string name="menus_more_route">Más opciones de ruta</string>
+    <string name="menus_paste">Pegar un enlace de Google Maps o Waze</string>
+    <string name="menus_people">Con más gente</string>
+    <string name="menus_city">Ciudad</string>
+    <string name="menus_stats">Estadísticas</string>
+    <string name="menus_videos">Vídeos</string>
+    <string name="menus_recording">Inclinación y pulso</string>
+    <string name="menus_engine">Datos del motor</string>
+    <string name="menus_handlebar">Botones del manillar</string>
+    <string name="menus_parked">Dónde está aparcada</string>
+    <string name="menus_parked_none">Todavía no hay ningún sitio guardado</string>
+    <string name="menus_warnings">Avisos y seguridad</string>
+    <string name="menus_phone">Aspecto y móvil</string>
+    <string name="menus_classic">Menús clásicos</string>
+    <string name="menus_classic_sub">Vuelve a las pestañas y los ajustes de antes</string>
+    <string name="menus_report">Enviar informe</string>
+    <string name="menus_report_sub">Comparte los registros para que podamos ayudarte</string>
+    <string name="menus_labs">Pruebas y diagnóstico</string>
+    <string name="menus_notice_title">Hemos ordenado los menús</string>
+    <string name="menus_notice_body">Lo que se ve en la moto está ahora en Cuadro. Con la lupa encuentras todo lo demás.</string>
+    <string name="menus_notice_keep">Entendido</string>
+    <string name="menus_notice_back">Volver a los de antes</string>
+</resources>

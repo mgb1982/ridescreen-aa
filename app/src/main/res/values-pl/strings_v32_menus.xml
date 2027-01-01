@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Ekran</string>
+    <string name="menus_where">Dokąd jedziemy?</string>
+    <string name="menus_change">Zmień, co widać</string>
+    <string name="menus_see">Co widać</string>
+    <string name="menus_map_screen">Mapa i ekran</string>
+    <string name="menus_on_connect">Po połączeniu</string>
+    <string name="menus_current">Teraz widoczne</string>
+    <string name="menus_mirror">Waze i inne apki na ekranie</string>
+    <string name="menus_mirror_sub">Ekran telefonu, taki jaki jest</string>
+    <string name="menus_designs">Wszystkie wyglądy</string>
+    <string name="menus_view">Zobacz ekran na żywo</string>
+    <string name="menus_view_sub">To, co pokazuje motocykl, na telefonie i z padem</string>
+    <string name="menus_connection">Połączenie z motocyklem</string>
+    <string name="menus_connection_sub">Automatyczne łączenie, czas oczekiwania, nagrywanie trasy</string>
+    <string name="menus_trouble">Jeśli źle się łączy</string>
+    <string name="menus_more_route">Więcej opcji trasy</string>
+    <string name="menus_paste">Wklej link z Google Maps lub Waze</string>
+    <string name="menus_people">Z innymi</string>
+    <string name="menus_city">Miasto</string>
+    <string name="menus_stats">Statystyki</string>
+    <string name="menus_videos">Filmy</string>
+    <string name="menus_recording">Pochylenie i tętno</string>
+    <string name="menus_engine">Dane silnika</string>
+    <string name="menus_handlebar">Przyciski na kierownicy</string>
+    <string name="menus_parked">Gdzie jest zaparkowany</string>
+    <string name="menus_parked_none">Nie zapisano jeszcze żadnego miejsca</string>
+    <string name="menus_warnings">Powiadomienia i bezpieczeństwo</string>
+    <string name="menus_phone">Wygląd i telefon</string>
+    <string name="menus_classic">Klasyczne menu</string>
+    <string name="menus_classic_sub">Wróć do poprzednich kart i ustawień</string>
+    <string name="menus_report">Wyślij raport</string>
+    <string name="menus_report_sub">Udostępnij logi, abyśmy mogli ci pomóc</string>
+    <string name="menus_labs">Testy i diagnostyka</string>
+    <string name="menus_notice_title">Uporządkowaliśmy menu</string>
+    <string name="menus_notice_body">To, co widać na motocyklu, jest teraz w zakładce Ekran. Resztę znajdziesz dzięki lupie.</string>
+    <string name="menus_notice_keep">Rozumiem</string>
+    <string name="menus_notice_back">Wróć do poprzednich</string>
+</resources>

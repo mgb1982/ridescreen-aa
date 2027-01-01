@@ -16,6 +16,7 @@
         android:paddingBottom="24dp">
 
         <TextView
+            android:id="@+id/gpx_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -25,6 +26,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/gpx_intro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -36,6 +38,7 @@
 
         <!-- ===== Ride ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/gpx_card_ride"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -77,6 +80,7 @@
 
         <!-- ===== Search / POI ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/gpx_card_search"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -141,6 +145,7 @@
 
         <!-- ===== Favorites & history ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/gpx_card_places"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -188,6 +193,7 @@
 
         <!-- ===== GPX track ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/gpx_card_track"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -275,6 +281,7 @@
 
         <!-- ===== Map settings ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/gpx_card_settings"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -286,6 +293,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/gpx_settings_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.08"
@@ -293,6 +301,12 @@
                     android:textAllCaps="true"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
+
+                <LinearLayout
+                    android:id="@+id/gpx_box_look"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -385,6 +399,14 @@
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:visibility="gone" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gpx_box_voice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -509,6 +531,14 @@
                     android:layout_height="0dp"
                     android:visibility="gone" />
 
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gpx_box_look2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/switch_pocket_dim"
                     android:layout_width="match_parent"
@@ -626,7 +656,23 @@
                     android:layout_height="0dp"
                     android:visibility="gone" />
 
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gpx_box_safety"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
                 <include layout="@layout/include_map_safety_settings" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/gpx_box_route"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -879,11 +925,14 @@
                         android:layout_weight="1"
                         android:text="@string/gpx_100_km" />
                 </LinearLayout>
+                </LinearLayout>
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <!-- ===== Offline maps ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/gpx_card_offline"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -1050,6 +1099,7 @@
 
         <!-- ===== Routing ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/gpx_card_routing"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -1141,6 +1191,7 @@
 
         <!-- ===== Extras ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/gpx_card_extras"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -1239,6 +1290,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <TextView
+            android:id="@+id/gpx_footer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"

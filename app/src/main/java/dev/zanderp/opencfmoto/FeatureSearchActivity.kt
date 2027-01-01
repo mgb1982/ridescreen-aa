@@ -84,7 +84,7 @@ class FeatureSearchActivity : AppCompatActivity() {
 
     private fun build(): List<Row> {
         val words = try { org.json.JSONObject(assets.open("feature_words.json").bufferedReader().use { it.readText() }) } catch (_: Exception) { org.json.JSONObject() }
-        return Features.all.filter(::here).map { f ->
+        return FeatureWays.all(MenuLayout.classic(this)).filter(::here).map { f ->
             fun say(r: Int) = HubEntries.cleanTitle(FeatureMatch.plain(getString(r)))
             val title = say(f.title)
             val sub = if (f.sub == 0) "" else getString(f.sub).let { if ('%' in it) "" else it.lineSequence().first().trim() }

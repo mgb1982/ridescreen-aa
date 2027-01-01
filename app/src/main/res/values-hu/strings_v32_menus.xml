@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Műszerfal</string>
+    <string name="menus_where">Hová megyünk?</string>
+    <string name="menus_change">A megjelenítés módosítása</string>
+    <string name="menus_see">Mi látszik</string>
+    <string name="menus_map_screen">Térkép és kijelző</string>
+    <string name="menus_on_connect">Csatlakozáskor</string>
+    <string name="menus_current">Most látható</string>
+    <string name="menus_mirror">Waze és más appok a műszerfalon</string>
+    <string name="menus_mirror_sub">A telefon képernyője, ahogy van</string>
+    <string name="menus_designs">Minden kinézet</string>
+    <string name="menus_view">Műszerfal megtekintése élőben</string>
+    <string name="menus_view_sub">Amit a motor mutat, a telefonon és a paddal</string>
+    <string name="menus_connection">Kapcsolat a motorral</string>
+    <string name="menus_connection_sub">Automatikus csatlakozás, várakozási idő, út rögzítése</string>
+    <string name="menus_trouble">Ha nem csatlakozik rendesen</string>
+    <string name="menus_more_route">További útvonalbeállítások</string>
+    <string name="menus_paste">Google Maps- vagy Waze-link beillesztése</string>
+    <string name="menus_people">Másokkal együtt</string>
+    <string name="menus_city">Város</string>
+    <string name="menus_stats">Statisztikák</string>
+    <string name="menus_videos">Videók</string>
+    <string name="menus_recording">Dőlésszög és pulzus</string>
+    <string name="menus_engine">Motoradatok</string>
+    <string name="menus_handlebar">Kormánygombok</string>
+    <string name="menus_parked">Hol parkol</string>
+    <string name="menus_parked_none">Még nincs mentett hely</string>
+    <string name="menus_warnings">Értesítések és biztonság</string>
+    <string name="menus_phone">Megjelenés és telefon</string>
+    <string name="menus_classic">Klasszikus menük</string>
+    <string name="menus_classic_sub">Vissza a korábbi lapokhoz és beállításokhoz</string>
+    <string name="menus_report">Jelentés küldése</string>
+    <string name="menus_report_sub">Oszd meg a naplókat, hogy segíthessünk</string>
+    <string name="menus_labs">Tesztek és diagnosztika</string>
+    <string name="menus_notice_title">Rendbe tettük a menüket</string>
+    <string name="menus_notice_body">Ami a motoron látszik, mostantól a Műszerfal lapon van. Minden mást a nagyítóval találsz meg.</string>
+    <string name="menus_notice_keep">Értem</string>
+    <string name="menus_notice_back">Vissza a régiekhez</string>
+</resources>

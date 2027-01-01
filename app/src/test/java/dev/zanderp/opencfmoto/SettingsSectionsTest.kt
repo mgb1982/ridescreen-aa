@@ -28,6 +28,19 @@ class SettingsSectionsTest {
         }
     }
 
+    /** The pages of 3.2 have all the cards of the classic sections they take the place of. */
+    @Test fun everyBlockIsInThePagesOfTheNewMenus() {
+        val kept = setOf(SettingsSection.DASHBOARD, SettingsSection.HANDLEBAR, SettingsSection.PRIVACY)
+        val pages = SettingsSection.entries.filter { !it.classic } + kept
+        val there = pages.flatMap { SettingsSections.blocksFor(it) }.toSet()
+        assertEquals(SettingsBlock.entries.filter { it.section != null }.toSet(), there)
+        for (p in pages) for (b in SettingsSections.blocksFor(p)) assertEquals("$p $b", p.host, b.host)
+        // The card that is four things: each in one page.
+        val extras = listOf(SettingsSection.ON_CONNECT, SettingsSection.RAIN, SettingsSection.WRIST).flatMap { SettingsSections.extrasFor(it) }
+        assertEquals(RideExtra.entries.toList(), extras.sorted())
+        assertEquals(RideExtra.entries.toSet(), SettingsSections.extrasFor(SettingsSection.ROUTE))
+    }
+
     @Test fun keysAreUniqueAndRoundTrip() {
         assertEquals(SettingsSection.entries.size, SettingsSection.entries.map { it.key }.toSet().size)
         for (s in SettingsSection.entries) assertEquals(s, SettingsSection.fromKey(s.key))

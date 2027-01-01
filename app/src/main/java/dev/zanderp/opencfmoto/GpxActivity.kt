@@ -221,9 +221,11 @@ class GpxActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_gpx)
+        showPart(MapPart.fromKey(intent?.getStringExtra(MapPart.EXTRA)))
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.gpx_activity_root)) { v, insets ->
             val b = insets.getInsets(SafeInsets.BARS)
-            v.setPadding(b.left + 16, b.top + 16, b.right + 16, b.bottom + 16)
+            val side = (16 * resources.displayMetrics.density).toInt()
+            v.setPadding(b.left + side, b.top, b.right + side, b.bottom + side)
             insets
         }
         GpxOsmdroid.configure(this)
@@ -1228,6 +1230,20 @@ class GpxActivity : AppCompatActivity() {
         })
     }
 
+    /** The new menus open this screen by parts; what they have elsewhere is left out of the rest of it too. */
+    private fun showPart(part: MapPart?) {
+        if (part == null && MenuLayout.classic(this)) return
+        val boxes = part?.boxes ?: (MapPart.MAP.boxes + MapPart.ROUTES.boxes)
+        fun show(id: Int, on: Boolean) { findViewById<View>(id).visibility = if (on) View.VISIBLE else View.GONE }
+        for (id in MapPart.entries.flatMap { it.boxes }) show(id, id in boxes)
+        val settings = listOf(R.id.gpx_box_look, R.id.gpx_box_look2, R.id.gpx_box_voice, R.id.gpx_box_safety, R.id.gpx_box_route)
+        show(R.id.gpx_card_settings, settings.any { it in boxes })
+        show(R.id.gpx_settings_title, false)   // it is the title of the screen, or of a part of it
+        show(R.id.gpx_intro, part == null || part == MapPart.MAP)
+        show(R.id.gpx_footer, part == null || part == MapPart.MAP || part == MapPart.OFFLINE)
+        part?.let { findViewById<TextView>(R.id.gpx_title).setText(it.title) }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -1529,8 +1545,9 @@ class GpxActivity : AppCompatActivity() {
             R.id.gpx_offline_radius_50,
         )
 
-        fun start(ctx: Context) {
-            ctx.startActivity(Intent(ctx, GpxActivity::class.java))
+        /** [part]: only that part of the screen ([MapPart]); null: the whole of it. */
+        internal fun start(ctx: Context, part: MapPart? = null) {
+            ctx.startActivity(Intent(ctx, GpxActivity::class.java).apply { part?.let { putExtra(MapPart.EXTRA, it.key) } })
         }
 
         fun startSearch(ctx: Context, query: String) {

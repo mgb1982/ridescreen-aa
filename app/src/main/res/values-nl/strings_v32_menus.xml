@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Dashboard</string>
+    <string name="menus_where">Waar gaan we heen?</string>
+    <string name="menus_change">Wijzig wat je ziet</string>
+    <string name="menus_see">Wat je ziet</string>
+    <string name="menus_map_screen">Kaart en scherm</string>
+    <string name="menus_on_connect">Bij het verbinden</string>
+    <string name="menus_current">Nu actief</string>
+    <string name="menus_mirror">Waze en andere apps op het dashboard</string>
+    <string name="menus_mirror_sub">Het telefoonscherm, precies zoals het is</string>
+    <string name="menus_designs">Alle ontwerpen</string>
+    <string name="menus_view">Dashboard live bekijken</string>
+    <string name="menus_view_sub">Wat de motor laat zien, op je telefoon en met de pad</string>
+    <string name="menus_connection">Verbinding met de motor</string>
+    <string name="menus_connection_sub">Automatisch verbinden, wachttijd, rit opnemen</string>
+    <string name="menus_trouble">Als verbinden niet goed gaat</string>
+    <string name="menus_more_route">Meer route-opties</string>
+    <string name="menus_paste">Google Maps- of Waze-link plakken</string>
+    <string name="menus_people">Met meer mensen</string>
+    <string name="menus_city">Stad</string>
+    <string name="menus_stats">Statistieken</string>
+    <string name="menus_videos">Video’s</string>
+    <string name="menus_recording">Kantelhoek en hartslag</string>
+    <string name="menus_engine">Motorgegevens</string>
+    <string name="menus_handlebar">Stuurknoppen</string>
+    <string name="menus_parked">Waar hij geparkeerd staat</string>
+    <string name="menus_parked_none">Nog geen plek opgeslagen</string>
+    <string name="menus_warnings">Meldingen en veiligheid</string>
+    <string name="menus_phone">Uiterlijk en telefoon</string>
+    <string name="menus_classic">Klassieke menu’s</string>
+    <string name="menus_classic_sub">Terug naar de vorige tabbladen en instellingen</string>
+    <string name="menus_report">Rapport verzenden</string>
+    <string name="menus_report_sub">Deel de logs zodat we je kunnen helpen</string>
+    <string name="menus_labs">Tests en diagnostiek</string>
+    <string name="menus_notice_title">We hebben de menu’s opgeruimd</string>
+    <string name="menus_notice_body">Wat je op de motor ziet, staat nu in Dashboard. Met het vergrootglas vind je al het andere.</string>
+    <string name="menus_notice_keep">Begrepen</string>
+    <string name="menus_notice_back">Terug naar de oude</string>
+</resources>

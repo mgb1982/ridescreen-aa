@@ -211,12 +211,22 @@
 
             <!-- Pulled up over the hero here, not on the card: a child's negative margin is clipped by this box. -->
             <LinearLayout
+                android:id="@+id/home_box"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-62dp"
                 android:orientation="vertical"
                 android:paddingHorizontal="16dp"
                 android:paddingBottom="16dp">
+
+                <!-- "Where to?" ([HomeDestination]), over the picture of the bike; not in the classic menus. -->
+                <LinearLayout
+                    android:id="@+id/home_dest"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone" />
 
                 <!-- The dash, big: the preview of the chosen design (800:416, what the bike shows), where it is
                      used, and Style / Dash view. Filled in by MainActivity.renderDashCard(). It overlaps the hero. -->
@@ -291,6 +301,62 @@
                             android:minHeight="44dp"
                             android:text="@string/cuadro_title"
                             android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- "The menus have moved": once, with the way back. -->
+                <LinearLayout
+                    android:id="@+id/menus_notice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_stat_tile"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/archivo_semibold"
+                        android:text="@string/menus_notice_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/menus_notice_body"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/menus_notice_back"
+                            style="@style/Widget.OpenCfMoto.Segment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="5dp"
+                            android:layout_weight="1"
+                            android:minHeight="44dp"
+                            android:text="@string/menus_notice_back" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/menus_notice_keep"
+                            style="@style/Widget.OpenCfMoto.Segment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:minHeight="44dp"
+                            android:text="@string/menus_notice_keep" />
                     </LinearLayout>
                 </LinearLayout>
 

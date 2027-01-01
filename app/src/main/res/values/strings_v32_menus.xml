@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Dash</string>
+    <string name="menus_where">Where to?</string>
+    <string name="menus_change">Change what it shows</string>
+    <string name="menus_see">What it shows</string>
+    <string name="menus_map_screen">Map and screen</string>
+    <string name="menus_on_connect">When connecting</string>
+    <string name="menus_current">Showing now</string>
+    <string name="menus_mirror">Waze and other apps on the dash</string>
+    <string name="menus_mirror_sub">The phone\'s screen, as it is</string>
+    <string name="menus_designs">All the designs</string>
+    <string name="menus_view">See the dash live</string>
+    <string name="menus_view_sub">What the bike shows, on the phone, with the remote</string>
+    <string name="menus_connection">Connection to the bike</string>
+    <string name="menus_connection_sub">Connect by itself, how long it waits, record the ride</string>
+    <string name="menus_trouble">If it doesn\'t connect well</string>
+    <string name="menus_more_route">More route options</string>
+    <string name="menus_paste">Paste a Google Maps or Waze link</string>
+    <string name="menus_people">With other people</string>
+    <string name="menus_city">City</string>
+    <string name="menus_stats">Statistics</string>
+    <string name="menus_videos">Videos</string>
+    <string name="menus_recording">Lean angle and heart rate</string>
+    <string name="menus_engine">Engine data</string>
+    <string name="menus_handlebar">Handlebar buttons</string>
+    <string name="menus_parked">Where it is parked</string>
+    <string name="menus_parked_none">No place saved yet</string>
+    <string name="menus_warnings">Alerts and safety</string>
+    <string name="menus_phone">Look and phone</string>
+    <string name="menus_classic">Classic menus</string>
+    <string name="menus_classic_sub">Go back to the previous tabs and settings</string>
+    <string name="menus_report">Send report</string>
+    <string name="menus_report_sub">Share the logs so we can help you</string>
+    <string name="menus_labs">Tests and diagnostics</string>
+    <string name="menus_notice_title">We have tidied up the menus</string>
+    <string name="menus_notice_body">What you see on the bike is now in Dash. Use the magnifier to find everything else.</string>
+    <string name="menus_notice_keep">Got it</string>
+    <string name="menus_notice_back">Go back to the old ones</string>
+</resources>

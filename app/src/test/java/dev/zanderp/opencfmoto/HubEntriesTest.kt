@@ -8,7 +8,30 @@ import org.junit.Test
 
 class HubEntriesTest {
     @Test fun tabsAreInTheAgreedOrder() {
-        assertEquals(listOf(NavTab.HOME, NavTab.TRIPS, NavTab.ROUTES, NavTab.BIKE), NavTab.values().toList())
+        assertEquals(listOf(NavTab.HOME, NavTab.DASH, NavTab.ROUTES, NavTab.TRIPS, NavTab.BIKE), NavTab.values().toList())
+        assertEquals(listOf(NavTab.HOME, NavTab.TRIPS, NavTab.ROUTES, NavTab.BIKE), NavTab.classic)
+    }
+
+    private fun now() = (HubEntries.dash(true) + HubEntries.routesNow(true) + HubEntries.tripsNow() + HubEntries.bikeNow(true) + HubEntries.gear(location = true, support = true))
+        .flatMap { it.slots }.map { it.item }
+
+    /** In the menus of 3.2 each thing has one home, and nothing of the classic ones is lost. */
+    @Test fun eachThingHasOneHome() {
+        val now = now()
+        assertEquals(now.size, now.toSet().size)
+        // What the two big entries of before are now: the map by its parts, and what Connect shows.
+        val split = setOf(HubItem.MAP, HubItem.CONNECT_MODE, HubItem.IMPORT_GPX)
+        val before = (HubEntries.trips(true) + HubEntries.bike() + HubEntries.routes(true)).map { it.item }.toSet()
+        assertEquals(emptySet<HubItem>(), before - split - now.toSet())
+        assertEquals("entries that no menu has", HubItem.values().toSet() - split, now.toSet())
+    }
+
+    @Test fun theNewMenusHideWhatIsNotThere() {
+        val off = HubEntries.routesNow(false).flatMap { it.slots }.map { it.item }
+        assertFalse(HubItem.LIVE in off || HubItem.GROUP in off)
+        assertFalse(HubEntries.dash(false).flatMap { it.slots }.any { it.item == HubItem.DESIGN_NOW })
+        assertFalse(HubEntries.bikeNow(false).flatMap { it.slots }.single { it.item == HubItem.PARKED }.enabled)
+        assertFalse(HubEntries.gear(location = false, support = false).flatMap { it.slots }.any { it.item == HubItem.LOCATION || it.item == HubItem.SUPPORT })
     }
 
     @Test fun routesHubListsItsCardsAndHidesLiveAndGroupWithoutServer() {

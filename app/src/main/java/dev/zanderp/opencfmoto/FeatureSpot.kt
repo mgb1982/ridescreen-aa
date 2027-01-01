@@ -53,6 +53,7 @@ internal object FeatureSpot {
             else -> f.to.screen?.let { c ->
                 from.startActivity(Intent(from, c).apply {
                     if (f.section != null) putExtra(SettingsSection.EXTRA, f.section.key)
+                    if (f.part != null) putExtra(MapPart.EXTRA, f.part.key)
                     if (f.to == To.STYLE) { putExtra(SettingsSection.EXTRA, SettingsSection.DASHBOARD.key); putExtra(ControlsActivity.EXTRA_OPEN_STYLE_PICKER, true) }
                     if (f.id == "search_destination") putExtra(RoutesHubActivity.EXTRA_FOCUS_SEARCH, true)
                 })

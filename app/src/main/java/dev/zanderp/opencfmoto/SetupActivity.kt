@@ -137,7 +137,10 @@ class SetupActivity : AppCompatActivity() {
         dpiDesc = findViewById(R.id.dpi_desc)
         themeDesc = findViewById(R.id.theme_desc)
         // App colours: first row of the display card (the picker is ThemeActivity).
-        ((findViewById<android.view.ViewGroup>(R.id.card_theme).getChildAt(0)) as? android.widget.LinearLayout)?.addView(ThemeActivity.entry(this), 0)
+        val appColours = ThemeActivity.entry(this)
+        ((findViewById<android.view.ViewGroup>(R.id.card_theme).getChildAt(0)) as? android.widget.LinearLayout)?.addView(appColours, 0)
+        // "Screen fit" is about the bike: the app's own colours are in the gear.
+        if (SettingsSection.fromKey(intent.getStringExtra(SettingsSection.EXTRA)) == SettingsSection.FIT) appColours.visibility = android.view.View.GONE
         nonTouchDesc = findViewById(R.id.nontouch_desc)
         forceTouchDesc = findViewById(R.id.forcetouch_desc)
         profileDesc = findViewById(R.id.profile_desc)
@@ -401,13 +404,22 @@ class SetupActivity : AppCompatActivity() {
             findViewById<android.view.View>(id).visibility =
                 if (SettingsSections.visible(block, section)) android.view.View.VISIBLE else android.view.View.GONE
         }
+        val extras = SettingsSections.extrasFor(section)
+        fun part(id: Int, on: Boolean) { findViewById<android.view.View>(id).visibility = if (on) android.view.View.VISIBLE else android.view.View.GONE }
+        part(R.id.route_title, extras.size == RideExtra.entries.size)
+        part(R.id.route_box_log, RideExtra.LOG in extras)
+        part(R.id.btn_crash_settings, extras.size == RideExtra.entries.size)
+        part(R.id.route_box_parking, RideExtra.PARKING in extras)
+        part(R.id.route_box_rain, RideExtra.RAIN in extras)
+        part(R.id.route_box_turns, RideExtra.TURNS in extras)
         // The reset buttons only make sense inside Advanced (or the legacy full screen).
         if (section == null) return
         findViewById<TextView>(R.id.setup_title).setText(section.titleRes)
         findViewById<android.view.View>(R.id.setup_subtitle).visibility = android.view.View.GONE
         findViewById<android.view.View>(R.id.setup_done_btn).visibility = android.view.View.GONE
         findViewById<android.view.View>(R.id.adv_notice).visibility =
-            if (section == SettingsSection.ADVANCED) android.view.View.VISIBLE else android.view.View.GONE
+            if (section == SettingsSection.ADVANCED || section == SettingsSection.LABS) android.view.View.VISIBLE
+            else android.view.View.GONE
     }
 
     /**

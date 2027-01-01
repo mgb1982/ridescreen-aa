@@ -24,7 +24,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -62,6 +61,7 @@ class RoutesHubActivity : AppCompatActivity() {
     }
     private lateinit var destBox: LinearLayout
     private lateinit var entriesBox: LinearLayout
+    private lateinit var headBox: LinearLayout
 
     private var onContactPicked: ((ArrivalNotice.Contact) -> Unit)? = null
     private val calendarPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { shown = ""; renderDestination() }
@@ -124,6 +124,13 @@ class RoutesHubActivity : AppCompatActivity() {
         }, "map-link").start()
     }
 
+    /** What was copied in Google Maps, Apple Maps or Waze: the clipboard is only read on this tap. */
+    private fun pasteLink() {
+        val clip = try { (getSystemService(CLIPBOARD_SERVICE) as? android.content.ClipboardManager)?.primaryClip } catch (_: Exception) { null }
+        val text = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString().orEmpty()
+        openLink(this, text.take(8_000).ifBlank { "-" })
+    }
+
     private fun linkBox(card: LinearLayout) {
         val text = linkNote ?: return
         card.addView(label(text, 13f, R.font.archivo_semibold, R.color.brand_gold), matchWrap(top = 8))
@@ -155,14 +162,8 @@ class RoutesHubActivity : AppCompatActivity() {
             v.setPadding(b.left, b.top, b.right, b.bottom)
             insets
         }
-        BottomNav.bind(this, NavTab.ROUTES)
-        content.addView(TextView(this).apply {
-            setText(R.string.tab_routes)
-            textSize = 30f
-            setTextColor(color(R.color.text_primary))
-            typeface = ResourcesCompat.getFont(this@RoutesHubActivity, R.font.archivo_black)
-            setPadding(0, 0, 0, dp(12))
-        })
+        headBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        content.addView(headBox)
         destBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         entriesBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         content.addView(destBox, matchWrap(bottom = 10))
@@ -181,9 +182,20 @@ class RoutesHubActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         shown = ""
+        BottomNav.bind(this, NavTab.ROUTES)   // the menus may have been changed in the gear
+        headBox.removeAllViews()
+        headBox.addView(if (MenuLayout.classic(this)) title() else HubViews.head(this, R.string.tab_routes))
         renderEntries()
         ui.removeCallbacks(ticker)
         ui.post(ticker)
+    }
+
+    private fun title() = TextView(this).apply {
+        setText(R.string.tab_routes)
+        textSize = 30f
+        setTextColor(color(R.color.text_primary))
+        typeface = ResourcesCompat.getFont(this@RoutesHubActivity, R.font.archivo_black)
+        setPadding(0, 0, 0, dp(12))
     }
 
     override fun onPause() {
@@ -215,6 +227,8 @@ class RoutesHubActivity : AppCompatActivity() {
         val card = card()
         // With a destination set, what came of a link goes first: under the weather it would not be seen.
         if (dest == null) { buildSearch(card); linkBox(card) } else { linkBox(card); buildActive(card, dest, route) }
+        // The route options are also there before choosing where to go; in the classic menus, only with a destination.
+        if (dest != null || !MenuLayout.classic(this)) card.addView(optionsRow(), matchWrap(top = if (dest == null) 4 else 8))
         destBox.addView(card)
         if (focusSearch) {
             focusSearch = false
@@ -373,6 +387,16 @@ class RoutesHubActivity : AppCompatActivity() {
             isHorizontalScrollBarEnabled = false
             addView(chips)
         }, matchWrap(top = 8))
+        if (!MenuLayout.classic(this)) card.addView(label(getString(R.string.menus_paste), 13f, R.font.archivo_semibold, R.color.brand_gold).apply {
+            setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_line_import, 0, 0, 0)
+            androidx.core.widget.TextViewCompat.setCompoundDrawableTintList(this, android.content.res.ColorStateList.valueOf(RideColors.of(this@RoutesHubActivity, R.color.brand_gold)))
+            compoundDrawablePadding = dp(8)
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(10), 0, dp(6))
+            isClickable = true
+            isFocusable = true
+            setOnClickListener { pasteLink() }
+        }, matchWrap())
         QuickDestinations.render(this, chips, navigate = { d -> DestinationFlow.go(this, d) }, askCalendar = {
             try { calendarPerm.launch(android.Manifest.permission.READ_CALENDAR) } catch (_: Exception) {}
         }, pickContact = { then ->
@@ -420,7 +444,6 @@ class RoutesHubActivity : AppCompatActivity() {
             if (route == null) weatherState = WeatherState.Loading else loadWeather(route)
             renderWeather()
         }
-        card.addView(optionsRow(), matchWrap(top = 8))
     }
 
     /** The next stop, with a way to skip it, and the list of stops to change it. */
@@ -447,8 +470,7 @@ class RoutesHubActivity : AppCompatActivity() {
 
     /** The X: every live map drops the navigation; with none alive the session is simply ended. */
     private fun clearDestination() {
-        if (!GpxNavSync.finishAll()) GpxSession.finishToFreeRide()
-        ActiveRoute.clear()
+        DestinationFlow.clear()
         shown = ""
         renderDestination()
     }
@@ -533,6 +555,8 @@ class RoutesHubActivity : AppCompatActivity() {
 
     // ── route options (the preferences the map already has) ──────────────────────────────────────
 
+    private var optionsOpen = false
+
     private fun optionsRow(): View {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
@@ -540,6 +564,7 @@ class RoutesHubActivity : AppCompatActivity() {
         head.setPadding(0, dp(10), 0, dp(10))
         head.setOnClickListener {
             val open = body.visibility != View.VISIBLE
+            optionsOpen = open
             body.visibility = if (open) View.VISIBLE else View.GONE
             head.text = (if (open) "▾  " else "▸  ") + getString(R.string.rt_options)
         }
@@ -562,7 +587,18 @@ class RoutesHubActivity : AppCompatActivity() {
         toggle(R.string.rt_opt_highways, { MapPrefs.avoidHighways(this) }, { MapPrefs.setAvoidHighways(this, it) }, true)
         if (RoadNotices.available) toggle(R.string.road_title, { MapPrefs.roadNotices(this) }, { MapPrefs.setRoadNotices(this, it) }, true)
         toggle(R.string.rt_opt_weather, { RouteWeather.enabled(this) }, { RouteWeather.setEnabled(this, it) }, false)
+        if (!MenuLayout.classic(this)) {
+            fun more(title: Int, part: MapPart) = body.addView(label(getString(title) + "  ›", 14f, R.font.archivo_semibold, R.color.brand_gold).apply {
+                setPadding(0, dp(12), 0, dp(12))
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { GpxActivity.start(this@RoutesHubActivity, part) }
+            })
+            more(R.string.menus_more_route, MapPart.ROUTE)
+            more(R.string.map_safety_settings_title, MapPart.SAFETY)
+        }
         box.addView(body)
+        if (optionsOpen) head.performClick()
         return box
     }
 
@@ -570,6 +606,13 @@ class RoutesHubActivity : AppCompatActivity() {
 
     private fun renderEntries() {
         entriesBox.removeAllViews()
+        if (!MenuLayout.classic(this)) {
+            for (g in HubEntries.routesNow(LiveShare.available && GroupRide.available)) {
+                if (g.title != 0) entriesBox.addView(HubViews.title(this, g.title))
+                entriesBox.addView(HubViews.group(this, g.slots) { renderEntries() })
+            }
+            return
+        }
         for (slot in HubEntries.routes(LiveShare.available && GroupRide.available)) entriesBox.addView(entry(slot.item))
     }
 
@@ -627,19 +670,7 @@ class RoutesHubActivity : AppCompatActivity() {
     }
 
     /** Fast / Fun set the route mode the map uses; Round trip opens the map hub's circuit, as its own button does. */
-    private fun showPlanner() {
-        val items = arrayOf(getString(R.string.rt_plan_fast), getString(R.string.rt_plan_fun), getString(R.string.rt_plan_circuit))
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.rt_planner)
-            .setItems(items) { _, i ->
-                when (i) {
-                    0 -> { MapPrefs.setRouteMode(this, RouteMode.FAST); GpxActivity.start(this) }
-                    1 -> { MapPrefs.setRouteMode(this, RouteMode.FUN); GpxActivity.start(this) }
-                    else -> GpxActivity.startCircuit(this)
-                }
-            }
-            .show()
-    }
+    private fun showPlanner() = HubRows.planner(this)
 
     // ── small view helpers ───────────────────────────────────────────────────────────────────────
 

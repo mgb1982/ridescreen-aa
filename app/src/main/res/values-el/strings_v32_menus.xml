@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Ταμπλό</string>
+    <string name="menus_where">Πού πάμε;</string>
+    <string name="menus_change">Άλλαξε τι δείχνει</string>
+    <string name="menus_see">Τι δείχνει</string>
+    <string name="menus_map_screen">Χάρτης και οθόνη</string>
+    <string name="menus_on_connect">Κατά τη σύνδεση</string>
+    <string name="menus_current">Σε χρήση τώρα</string>
+    <string name="menus_mirror">Waze και άλλες εφαρμογές στο ταμπλό</string>
+    <string name="menus_mirror_sub">Η οθόνη του κινητού, όπως είναι</string>
+    <string name="menus_designs">Όλα τα σχέδια</string>
+    <string name="menus_view">Δες το ταμπλό ζωντανά</string>
+    <string name="menus_view_sub">Ό,τι δείχνει η μοτοσικλέτα, στο κινητό και με το χειριστήριο</string>
+    <string name="menus_connection">Σύνδεση με τη μοτοσικλέτα</string>
+    <string name="menus_connection_sub">Αυτόματη σύνδεση, χρόνος αναμονής, εγγραφή διαδρομής</string>
+    <string name="menus_trouble">Αν δεν συνδέεται καλά</string>
+    <string name="menus_more_route">Περισσότερες επιλογές διαδρομής</string>
+    <string name="menus_paste">Επικόλληση συνδέσμου Google Maps ή Waze</string>
+    <string name="menus_people">Με άλλους</string>
+    <string name="menus_city">Πόλη</string>
+    <string name="menus_stats">Στατιστικά</string>
+    <string name="menus_videos">Βίντεο</string>
+    <string name="menus_recording">Κλίση και παλμοί</string>
+    <string name="menus_engine">Δεδομένα κινητήρα</string>
+    <string name="menus_handlebar">Κουμπιά τιμονιού</string>
+    <string name="menus_parked">Πού είναι παρκαρισμένη</string>
+    <string name="menus_parked_none">Δεν έχει αποθηκευτεί ακόμα θέση</string>
+    <string name="menus_warnings">Ειδοποιήσεις και ασφάλεια</string>
+    <string name="menus_phone">Εμφάνιση και κινητό</string>
+    <string name="menus_classic">Κλασικά μενού</string>
+    <string name="menus_classic_sub">Επιστροφή στις προηγούμενες καρτέλες και ρυθμίσεις</string>
+    <string name="menus_report">Αποστολή αναφοράς</string>
+    <string name="menus_report_sub">Κοινοποίησε τα αρχεία καταγραφής για να σε βοηθήσουμε</string>
+    <string name="menus_labs">Δοκιμές και διαγνωστικά</string>
+    <string name="menus_notice_title">Τακτοποιήσαμε τα μενού</string>
+    <string name="menus_notice_body">Ό,τι φαίνεται στη μοτοσικλέτα είναι τώρα στο Ταμπλό. Με τον φακό βρίσκεις όλα τα υπόλοιπα.</string>
+    <string name="menus_notice_keep">Κατάλαβα</string>
+    <string name="menus_notice_back">Επιστροφή στα παλιά</string>
+</resources>

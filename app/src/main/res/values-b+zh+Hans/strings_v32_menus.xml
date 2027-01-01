@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">仪表</string>
+    <string name="menus_where">去哪里？</string>
+    <string name="menus_change">更改显示内容</string>
+    <string name="menus_see">显示内容</string>
+    <string name="menus_map_screen">地图与屏幕</string>
+    <string name="menus_on_connect">连接时</string>
+    <string name="menus_current">当前显示</string>
+    <string name="menus_mirror">在仪表上用 Waze 等应用</string>
+    <string name="menus_mirror_sub">原样显示手机屏幕</string>
+    <string name="menus_designs">全部设计</string>
+    <string name="menus_view">实时查看仪表</string>
+    <string name="menus_view_sub">摩托车上显示的内容，在手机上查看并用遥控操作</string>
+    <string name="menus_connection">与摩托车的连接</string>
+    <string name="menus_connection_sub">自动连接、等待时长、记录骑行</string>
+    <string name="menus_trouble">如果连接不顺</string>
+    <string name="menus_more_route">更多路线选项</string>
+    <string name="menus_paste">粘贴 Google Maps 或 Waze 链接</string>
+    <string name="menus_people">与他人同行</string>
+    <string name="menus_city">城市</string>
+    <string name="menus_stats">统计</string>
+    <string name="menus_videos">视频</string>
+    <string name="menus_recording">倾角和心率</string>
+    <string name="menus_engine">发动机数据</string>
+    <string name="menus_handlebar">车把按键</string>
+    <string name="menus_parked">停车位置</string>
+    <string name="menus_parked_none">尚未保存任何位置</string>
+    <string name="menus_warnings">提醒与安全</string>
+    <string name="menus_phone">外观与手机</string>
+    <string name="menus_classic">经典菜单</string>
+    <string name="menus_classic_sub">恢复以前的标签页和设置</string>
+    <string name="menus_report">发送报告</string>
+    <string name="menus_report_sub">分享日志，方便我们帮你</string>
+    <string name="menus_labs">测试与诊断</string>
+    <string name="menus_notice_title">我们重新整理了菜单</string>
+    <string name="menus_notice_body">摩托车上显示的内容现在位于“仪表”。其他功能可用放大镜查找。</string>
+    <string name="menus_notice_keep">知道了</string>
+    <string name="menus_notice_back">恢复以前的菜单</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Cruscotto</string>
+    <string name="menus_where">Dove andiamo?</string>
+    <string name="menus_change">Cambia cosa si vede</string>
+    <string name="menus_see">Cosa si vede</string>
+    <string name="menus_map_screen">Mappa e schermo</string>
+    <string name="menus_on_connect">Alla connessione</string>
+    <string name="menus_current">In uso</string>
+    <string name="menus_mirror">Waze e altre app sul cruscotto</string>
+    <string name="menus_mirror_sub">Lo schermo del telefono, così com’è</string>
+    <string name="menus_designs">Tutti i design</string>
+    <string name="menus_view">Guarda il cruscotto in diretta</string>
+    <string name="menus_view_sub">Quello che mostra la moto, sul telefono e con il pad</string>
+    <string name="menus_connection">Connessione alla moto</string>
+    <string name="menus_connection_sub">Collegamento automatico, quanto attende, registrazione del viaggio</string>
+    <string name="menus_trouble">Se non si collega bene</string>
+    <string name="menus_more_route">Altre opzioni del percorso</string>
+    <string name="menus_paste">Incolla un link di Google Maps o Waze</string>
+    <string name="menus_people">Con altre persone</string>
+    <string name="menus_city">Città</string>
+    <string name="menus_stats">Statistiche</string>
+    <string name="menus_videos">Video</string>
+    <string name="menus_recording">Inclinazione e battito cardiaco</string>
+    <string name="menus_engine">Dati del motore</string>
+    <string name="menus_handlebar">Pulsanti del manubrio</string>
+    <string name="menus_parked">Dov’è parcheggiata</string>
+    <string name="menus_parked_none">Nessun luogo salvato per ora</string>
+    <string name="menus_warnings">Avvisi e sicurezza</string>
+    <string name="menus_phone">Aspetto e telefono</string>
+    <string name="menus_classic">Menu classici</string>
+    <string name="menus_classic_sub">Torna alle schede e alle impostazioni di prima</string>
+    <string name="menus_report">Invia rapporto</string>
+    <string name="menus_report_sub">Condividi i log così possiamo aiutarti</string>
+    <string name="menus_labs">Test e diagnostica</string>
+    <string name="menus_notice_title">Abbiamo riordinato i menu</string>
+    <string name="menus_notice_body">Quello che si vede sulla moto ora è in Cruscotto. Con la lente trovi tutto il resto.</string>
+    <string name="menus_notice_keep">Ho capito</string>
+    <string name="menus_notice_back">Torna a quelli di prima</string>
+</resources>

@@ -315,6 +315,9 @@
             android:name=".BikeHubActivity"
             android:exported="false" />
         <activity
+            android:name=".DashHubActivity"
+            android:exported="false" />
+        <activity
             android:name=".LiftOffActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false" />

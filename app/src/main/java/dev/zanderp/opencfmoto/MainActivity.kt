@@ -853,8 +853,6 @@ class MainActivity : AppCompatActivity() {
         (findViewById<View>(R.id.btn_controls_more) as? MaterialButton)?.setIconResource(R.drawable.ic_tune)
         (findViewById<View>(R.id.btn_setup) as? MaterialButton)?.setIconResource(R.drawable.ic_settings)
         setupHomeTiles()
-        setupQuickRow()
-        setupPreviewSwipe()
 
         // All components (bike PXC, Android Auto receiver, video pipeline — including those
         // running in the foreground service) log through LogBus; mirror it into the view.
@@ -969,8 +967,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // 2.6 menus: "Cuadro" (picture of the dash) and "Mando" (D-pad) are the same screen, Mando unfolded or not.
-        findViewById<View>(R.id.btn_hud_view).setOnClickListener { HudViewActivity.start(this, openControls = false) }
+        // 2.6 menus: "Cuadro" (picture of the dash, in renderDashCard) and "Mando" (D-pad) are the same screen, Mando unfolded or not.
         findViewById<View>(R.id.btn_controls).setOnClickListener { HudViewActivity.start(this, openControls = true) }
         findViewById<Button>(R.id.btn_navigate).setOnClickListener { navigateToTyped() }
         val destField = findViewById<android.widget.EditText>(R.id.et_destination)
@@ -1021,7 +1018,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btn_setup).setOnClickListener { SetupActivity.start(this) }
         // Menus: tapping the bike header opens the Garage; Help lives in Settings (first row); tabs at the bottom.
         findViewById<View>(R.id.hero_card).setOnClickListener { GarageActivity.start(this) }
-        BottomNav.bind(this, NavTab.HOME)
+        renderMenus()
         findViewById<View>(R.id.btn_home_settings)?.setOnClickListener { startActivity(BottomNav.settingsIntent(this)) }
         findViewById<View>(R.id.btn_home_search)?.setOnClickListener { FeatureSearchActivity.start(this) }
         HubHooks.stopEverything = { stopEverything() }
@@ -1127,6 +1124,8 @@ class MainActivity : AppCompatActivity() {
         try { if (!ClosedByPhone.maybeExplain(this)) BackgroundLocationAsk.maybeAsk(this) } catch (_: Exception) {}
         LiftOff.expectSoon(this)
         renderQuickDestinations()
+        if (HubHooks.parkedPending) { HubHooks.parkedPending = false; Parking.get(this)?.let { showParkedOptions(it) } }
+        renderMenus()
         renderDashCard(redrawPreview = true)
         renderGroupCard()
         // Back from the app's permission page / Bluetooth / Wi‑Fi settings: carry on with Connect.
@@ -1492,6 +1491,7 @@ class MainActivity : AppCompatActivity() {
     private val todayTicker = object : Runnable {
         override fun run() {
             renderToday()
+            if (menusShown == false) homeDestination.refresh()
             // Manel (22 Oct): "Leído hace 0 s" never moved — the card was only redrawn right after a read.
             renderPkeCard()
             // Live speed on the card while projecting: refresh every second then.
@@ -1690,8 +1690,6 @@ class MainActivity : AppCompatActivity() {
      */
     // ── 2.6: dashboard card on Home
 
-    private var dashCardKey = ""
-
     /**
      * The Home dashboard card: preview of the chosen style (drawn offline with sample data, so it works with
      * the bike off), a button to show / hide it on the dash, and one to pick the style. Disconnected, the
@@ -1700,33 +1698,49 @@ class MainActivity : AppCompatActivity() {
     /** Called by the style sheet when it closes (also after a rotation: the sheet looks the live Activity up itself). */
     fun refreshDashCard() = renderDashCard(redrawPreview = true)
 
+    private val dashPicture by lazy {
+        val img = findViewById<ImageView>(R.id.dash_card_preview)
+        DashPicture(this, img, resize = { tall ->
+            (img.layoutParams as? androidx.constraintlayout.widget.ConstraintLayout.LayoutParams)?.let { lp ->
+                // A portrait dash gets a square box (a lower one in the new menus, where it has to be seen whole): at the
+                // full width it would fill the whole screen.
+                val low = tall && !MenuLayout.classic(this)
+                lp.dimensionRatio = if (low) null else if (tall) "1:1" else "800:416"
+                lp.height = if (low) (180 * resources.displayMetrics.density).toInt() else 0
+                img.layoutParams = lp
+            }
+        }, onStep = { renderDashCard() })
+    }
+
     private fun renderDashCard(redrawPreview: Boolean = false) {
         val card = findViewById<View?>(R.id.dash_card) ?: return
         val connected = AaVideoBridge.pipeline != null && ConnectionState.phase == Phase.STREAMING
-        val design = DashboardMode.design(this)
-        val key = "${design.id}|${DashboardMode.isLight(this)}|${DashboardMode.accent(this)}|${DashboardMode.visibleFields(this).sorted()}|${DashboardMode.cardOrder(this)}|${DashPhone.adapterConfigured(this)}|${DashboardMode.background(this).key()}|${DashboardMode.packKey(this)}|${DashboardMode.previewSize(this)}"
         val img = findViewById<ImageView>(R.id.dash_card_preview)
-        // 3.1: the picture is drawn at the dash's own 800x416 (or the size of a portrait dash) and shown at the full width of the card, with round corners.
-        if (img.clipToOutline.not()) {
-            img.clipToOutline = true
-            img.outlineProvider = object : android.view.ViewOutlineProvider() {
-                override fun getOutline(v: View, o: android.graphics.Outline) {
-                    o.setRoundRect(0, 0, v.width, v.height, 14 * resources.displayMetrics.density)
-                }
-            }
+        if (redrawPreview) dashPicture.refresh()
+        val designName = dashPicture.name()
+        findViewById<TextView>(R.id.dash_card_style_name).text = designName
+        ViewCompat.setStateDescription(img, designName)
+        card.visibility = View.VISIBLE
+        val sub = findViewById<TextView>(R.id.dash_card_sub)
+        val style = findViewById<Button>(R.id.dash_card_options)
+        val view = findViewById<Button>(R.id.btn_hud_view)
+        val classic = MenuLayout.classic(this)
+        (view.layoutParams as android.view.ViewGroup.MarginLayoutParams).marginStart = if (classic) (5 * resources.displayMetrics.density).toInt() else 0
+        view.requestLayout()
+        if (!classic) {
+            // 3.2: what the dash shows is changed in its own tab; here, the swipe and the way there.
+            val toDash = View.OnClickListener { BottomNav.open(this, NavTab.HOME, NavTab.DASH) }
+            sub.text = "$designName · ${getString(R.string.style_swipe)}"
+            style.visibility = View.GONE
+            view.setText(R.string.menus_change)
+            view.setOnClickListener(toDash)
+            img.setOnClickListener(toDash)
+            return
         }
-        if (redrawPreview && key != dashCardKey) {
-            dashCardKey = key
-            val (pw, ph) = DashboardMode.previewSize(this)
-            // A portrait dash gets a square box: at the full width it would fill the whole screen.
-            (img.layoutParams as? androidx.constraintlayout.widget.ConstraintLayout.LayoutParams)?.let { lp ->
-                val ratio = if (TallLayout.isTall(pw, ph)) "1:1" else "800:416"
-                if (lp.dimensionRatio != ratio) { lp.dimensionRatio = ratio; img.layoutParams = lp }
-            }
-            requestPreview(PreviewJob(design, pw, ph))
-        }
+        style.visibility = View.VISIBLE
+        view.setText(R.string.cuadro_title)
+        view.setOnClickListener { HudViewActivity.start(this, openControls = false) }
         val on = DashboardMode.wanted && connected
-        val designName = DashboardMode.activePack(this)?.let { DashPackUi.name(this, it) } ?: getString(DashStyleSheet.designLabelRes(design))
         // "design · mode · hint", like the iPhone's line under the picture.
         val modeName = getString(if (ConnectMode.load(this) == ConnectMode.MAP) R.string.connect_mode_map else R.string.connect_mode_aa)
         val hint = getString(when {
@@ -1734,100 +1748,44 @@ class MainActivity : AppCompatActivity() {
             connected -> R.string.hn_hint_ready
             else -> R.string.hn_hint_off
         })
-        findViewById<TextView>(R.id.dash_card_sub).text = "$designName · $modeName · $hint"
-        findViewById<TextView>(R.id.dash_card_style_name).text = designName
-        ViewCompat.setStateDescription(img, designName)
+        sub.text = "$designName · $modeName · $hint"
         // The picture opens the dashboard settings (show / hide on the dash, open at connect, fields); "Style", the designs
         // straight away, as in the iPhone app. Each leads to the other.
-        val open = View.OnClickListener {
+        style.setOnClickListener {
+            if (!supportFragmentManager.isStateSaved && supportFragmentManager.findFragmentByTag(DashStyleSheet.TAG) == null)
+                DashStyleSheet().show(supportFragmentManager, DashStyleSheet.TAG)
+        }
+        img.setOnClickListener {
             startActivity(
                 Intent(this, ControlsActivity::class.java)
                     .putExtra(SettingsSection.EXTRA, SettingsSection.DASHBOARD.key),
             )
         }
-        findViewById<View>(R.id.dash_card_options).setOnClickListener {
-            if (!supportFragmentManager.isStateSaved && supportFragmentManager.findFragmentByTag(DashStyleSheet.TAG) == null)
-                DashStyleSheet().show(supportFragmentManager, DashStyleSheet.TAG)
+    }
+
+    // ── 3.2: the menus in use ([MenuLayout]) ─────────────────────────────────────────────────────
+
+    private val homeDestination by lazy { HomeDestination(this, findViewById(R.id.home_dest)) }
+    private var menusShown: Boolean? = null
+
+    /** On every resume: the menus can be changed in the gear. */
+    private fun renderMenus() {
+        val classic = MenuLayout.classic(this)
+        if (menusShown != classic) {
+            menusShown = classic
+            BottomNav.bind(this, NavTab.HOME)
+            setupQuickRow()
         }
-        img.setOnClickListener(open)
-        card.visibility = View.VISIBLE
-    }
-
-    // ── 3.2: swiping over the preview changes the design ─────────────────────────────────────────
-
-    private class PreviewJob(val design: DashboardMode.Design, val width: Int, val height: Int)
-    private val previews = NewestJob<PreviewJob>()
-    private val previewSlide by lazy { DashPreviewSlide(findViewById(R.id.dash_card_preview)) }
-
-    /** Draws the preview off the main thread, one at a time: only the last design asked for is shown. */
-    private fun requestPreview(request: PreviewJob) {
-        if (!previews.offer(request)) return
-        val app = applicationContext
-        Thread({
-            while (true) {
-                val job = previews.take() ?: break
-                val bmp = try { DashboardMode.preview(app, job.value.design, job.value.width, job.value.height) } catch (_: Throwable) { null }
-                runOnUiThread {
-                    if (isDestroyed || !previews.isLatest(job)) return@runOnUiThread
-                    if (bmp == null) dashCardKey = ""   // not drawn: try again the next time the card is refreshed
-                    previewSlide.show(bmp)
-                }
-            }
-        }, "dash-card-preview").start()
-    }
-
-    /** The next (1) or previous (-1) design, like the swipe in the Style sheet: saved at once, and on the dash if it is up. */
-    private fun stepDashStyle(delta: Int) {
-        if (!DashStyleChoices.step(this, delta)) { previewSlide.release(); return }
-        previewSlide.leave(delta)
-        dashCardKey = ""   // always draw: the old picture is on its way out
-        renderDashCard(redrawPreview = true)
-    }
-
-    /**
-     * Swipe over the preview. The view keeps its own touch handling (the tap that opens the settings) and the page
-     * its scroll until the finger is clearly going sideways; from then on the gesture is ours alone.
-     */
-    @android.annotation.SuppressLint("ClickableViewAccessibility")
-    private fun setupPreviewSwipe() {
-        val img = findViewById<ImageView?>(R.id.dash_card_preview) ?: return
-        val swipe = SwipeGesture(
-            slop = android.view.ViewConfiguration.get(this).scaledTouchSlop.toFloat(),
-            min = 40 * resources.displayMetrics.density,
-        )
-        img.setOnTouchListener { v, e ->
-            when (e.actionMasked) {
-                android.view.MotionEvent.ACTION_DOWN -> { swipe.down(e.rawX, e.rawY); false }
-                android.view.MotionEvent.ACTION_MOVE -> {
-                    if (swipe.move(e.rawX, e.rawY)) {
-                        v.parent.requestDisallowInterceptTouchEvent(true)
-                        // It is no longer a tap: the view drops its pressed state and its click.
-                        val cancel = android.view.MotionEvent.obtain(e).apply { action = android.view.MotionEvent.ACTION_CANCEL }
-                        v.onTouchEvent(cancel)
-                        cancel.recycle()
-                    }
-                    if (swipe.horizontal) previewSlide.drag(swipe.dx(e.rawX))
-                    swipe.horizontal
-                }
-                android.view.MotionEvent.ACTION_UP -> {
-                    val ours = swipe.horizontal
-                    if (ours) {
-                        v.parent.requestDisallowInterceptTouchEvent(false)
-                        val delta = swipe.up(e.rawX, e.rawY)
-                        if (delta != 0) stepDashStyle(delta) else previewSlide.release()
-                    }
-                    ours
-                }
-                android.view.MotionEvent.ACTION_CANCEL -> {
-                    val ours = swipe.horizontal
-                    if (ours) previewSlide.release()
-                    ours
-                }
-                else -> swipe.horizontal
-            }
+        findViewById<View>(R.id.home_dest).visibility = if (classic) View.GONE else View.VISIBLE
+        if (!classic) homeDestination.refresh()
+        val notice = findViewById<View>(R.id.menus_notice)
+        notice.visibility = if (MenuLayout.noticeDue(this)) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.menus_notice_keep).setOnClickListener { MenuLayout.noticeSeen(this); notice.visibility = View.GONE }
+        findViewById<View>(R.id.menus_notice_back).setOnClickListener {
+            MenuLayout.setClassic(this, true)
+            renderMenus()
+            renderDashCard(redrawPreview = true)
         }
-        ViewCompat.addAccessibilityAction(img, getString(R.string.hn32_style_next)) { _, _ -> stepDashStyle(1); true }
-        ViewCompat.addAccessibilityAction(img, getString(R.string.hn32_style_prev)) { _, _ -> stepDashStyle(-1); true }
     }
 
     /**
@@ -1848,6 +1806,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupQuickRow() {
         val row = findViewById<LinearLayout?>(R.id.quick_row) ?: return
         row.removeAllViews()
+        quick.clear()
         val dp = resources.displayMetrics.density
         fun slot(id: String, iconRes: Int, badgeRes: Int? = null, onClick: () -> Unit) {
             val box = LinearLayout(this).apply {
@@ -1892,6 +1851,12 @@ class MainActivity : AppCompatActivity() {
         slot("key", R.drawable.ic_line_lock) { openPkeSheet() }
         slot("park", R.drawable.ic_line_camera) { takeParkingPhoto(thenStop = true) }
         slot("group", R.drawable.ic_line_people) { GroupRideActivity.start(this) }
+        if (!MenuLayout.classic(this)) {
+            // What Connect shows is chosen in the Dash tab. Opening the ride starts recording it, and there it is stopped.
+            slot("record", R.drawable.ic_line_watch) { TripActivity.start(this) }
+            renderQuickRow()
+            return
+        }
         slot("mode", R.drawable.ic_line_nav, R.drawable.ic_line_swap) { switchConnectMode() }
         quick["mode"]?.box?.let {
             it.contentDescription = getString(R.string.rt_connect_mode)
@@ -1929,6 +1894,11 @@ class MainActivity : AppCompatActivity() {
         set("park", R.string.hn_quick_park, accent)
         set("group", R.string.hn_quick_group, if (GroupRide.active) live else accent)
         quick["group"]?.box?.visibility = if (GroupRide.available) View.VISIBLE else View.GONE
+        quick["record"]?.let { s ->
+            val recording = TripLogger.current?.recording == true
+            set("record", R.string.hn_quick_record, if (recording) live else accent)
+            ViewCompat.setStateDescription(s.box, if (recording) getString(R.string.hn32_recording_cd) else null)
+        }
         // Read every time: it can also be changed in the Bike tab. The short "Map" because the full name doesn't fit at 360 dp.
         val map = ConnectMode.load(this) == ConnectMode.MAP
         set("mode", if (map) R.string.gpx_map else R.string.connect_mode_aa, accent)
@@ -1960,19 +1930,37 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    /** The header is 280dp, or taller when its texts need it (large system font), so the status never covers the title. */
+    /**
+     * The header is 280dp, or taller when its texts need it (large system font), so the status never covers the title. On a
+     * low screen, with "Where to?" above it, the picture of the dash would be cut: then the name of the bike and what comes
+     * after it go up over the photo, which stays the size it is, for as long as there is room under the top bar.
+     */
     private fun fitHero() {
         val hero = findViewById<View?>(R.id.hero_card) ?: return
         val top = findViewById<View?>(R.id.hero_top) ?: return
         val block = findViewById<View?>(R.id.hero_block) ?: return
+        val box = findViewById<View?>(R.id.home_box) ?: return
+        val scroll = findViewById<View?>(R.id.main_scroll) ?: return
+        val picture = findViewById<View?>(R.id.dash_card_preview) ?: return
         val density = resources.displayMetrics.density
+        fun dp(v: Int) = (v * density).toInt()
+        val blockAt = block.layoutParams as android.view.ViewGroup.MarginLayoutParams
+        val boxAt = box.layoutParams as android.view.ViewGroup.MarginLayoutParams
+        val below = blockAt.bottomMargin
+        val over = boxAt.topMargin
         val fit = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-            val below = (block.layoutParams as android.view.ViewGroup.MarginLayoutParams).bottomMargin
-            val want = maxOf((280 * density).toInt(), top.height + (6 * density).toInt() + block.height + below)
-            if (hero.layoutParams.height != want) hero.post { hero.layoutParams = hero.layoutParams.apply { height = want } }
+            val texts = top.height + dp(6) + block.height + below
+            val want = maxOf(dp(280), texts)
+            val end = android.graphics.Rect().also { it.set(0, 0, picture.width, picture.height); (box as android.view.ViewGroup).offsetDescendantRectToMyCoords(picture, it) }.bottom
+            val up = if (MenuLayout.classic(this) || picture.height == 0) 0 else (want + over + end + dp(10) - scroll.height).coerceIn(0, want - texts)
+            if (hero.layoutParams.height == want && boxAt.topMargin == over - up) return@OnLayoutChangeListener
+            hero.post {
+                hero.layoutParams = hero.layoutParams.apply { height = want }
+                block.layoutParams = blockAt.apply { bottomMargin = below + up }
+                box.layoutParams = boxAt.apply { topMargin = over - up }
+            }
         }
-        top.addOnLayoutChangeListener(fit)
-        block.addOnLayoutChangeListener(fit)
+        for (v in listOf(top, block, box, scroll)) v.addOnLayoutChangeListener(fit)
     }
 
     private fun renderHomeMode(phase: Phase) {

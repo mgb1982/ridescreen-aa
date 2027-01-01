@@ -1853,6 +1853,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/route_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/extras_section"
@@ -1862,6 +1863,12 @@
                     android:letterSpacing="0.08" />
 
                 <!-- Log trips (moved here in v2.1: it drives Trips, records, trophies, heat map, maintenance km) -->
+                <LinearLayout
+                    android:id="@+id/route_box_log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -1906,12 +1913,20 @@
                 </LinearLayout>
 
 
+                </LinearLayout>
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_crash_settings"
                     style="@style/Widget.OpenCfMoto.Button.Pill"
                     android:layout_width="match_parent"
                     android:layout_marginTop="10dp"
                     android:text="@string/crash_entry" />
+
+                <LinearLayout
+                    android:id="@+id/route_box_parking"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -1956,6 +1971,14 @@
                         android:text="@string/res_off" />
                 </LinearLayout>
 
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/route_box_rain"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -1999,6 +2022,14 @@
                         android:text="@string/res_off" />
                 </LinearLayout>
 
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/route_box_turns"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -2041,6 +2072,8 @@
                         android:layout_weight="1"
                         android:text="@string/res_off" />
                 </LinearLayout>
+                </LinearLayout>
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Gösterge</string>
+    <string name="menus_where">Nereye gidiyoruz?</string>
+    <string name="menus_change">Gösterileni değiştir</string>
+    <string name="menus_see">Neler gösteriliyor</string>
+    <string name="menus_map_screen">Harita ve ekran</string>
+    <string name="menus_on_connect">Bağlanırken</string>
+    <string name="menus_current">Şu an gösterilen</string>
+    <string name="menus_mirror">Waze ve diğer uygulamalar göstergede</string>
+    <string name="menus_mirror_sub">Telefon ekranı, olduğu gibi</string>
+    <string name="menus_designs">Tüm tasarımlar</string>
+    <string name="menus_view">Göstergeyi canlı izle</string>
+    <string name="menus_view_sub">Motorun gösterdiği, telefonda ve tuş takımıyla</string>
+    <string name="menus_connection">Motosiklet bağlantısı</string>
+    <string name="menus_connection_sub">Otomatik bağlanma, bekleme süresi, sürüş kaydı</string>
+    <string name="menus_trouble">İyi bağlanmıyorsa</string>
+    <string name="menus_more_route">Diğer rota seçenekleri</string>
+    <string name="menus_paste">Google Maps veya Waze bağlantısı yapıştır</string>
+    <string name="menus_people">Başkalarıyla</string>
+    <string name="menus_city">Şehir</string>
+    <string name="menus_stats">İstatistikler</string>
+    <string name="menus_videos">Videolar</string>
+    <string name="menus_recording">Yatış açısı ve kalp atış hızı</string>
+    <string name="menus_engine">Motor verileri</string>
+    <string name="menus_handlebar">Gidon tuşları</string>
+    <string name="menus_parked">Nereye park edildi</string>
+    <string name="menus_parked_none">Henüz kayıtlı bir yer yok</string>
+    <string name="menus_warnings">Uyarılar ve güvenlik</string>
+    <string name="menus_phone">Görünüm ve telefon</string>
+    <string name="menus_classic">Klasik menüler</string>
+    <string name="menus_classic_sub">Önceki sekmelere ve ayarlara dön</string>
+    <string name="menus_report">Raporu gönder</string>
+    <string name="menus_report_sub">Sana yardım edebilmemiz için logları paylaş</string>
+    <string name="menus_labs">Testler ve teşhis</string>
+    <string name="menus_notice_title">Menüleri düzenledik</string>
+    <string name="menus_notice_body">Motosiklette görünenler artık Gösterge sekmesinde. Geri kalan her şeyi büyüteçle bulabilirsin.</string>
+    <string name="menus_notice_keep">Anladım</string>
+    <string name="menus_notice_back">Eskilere dön</string>
+</resources>

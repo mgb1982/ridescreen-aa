@@ -25,7 +25,7 @@ class FeaturesTest {
     @Test fun eachOneHasItsWay() {
         for (f in Features.all) {
             assertTrue(f.id, f.path.isNotEmpty())
-if (f.to == To.SETUP) assertEquals(f.id, SettingsHost.SETUP, f.section?.host)
+            if (f.to == To.SETUP) assertEquals(f.id, SettingsHost.SETUP, f.section?.host)
             if (f.to == To.CONTROLS && f.section != null) assertEquals(f.id, SettingsHost.CONTROLS, f.section.host)
         }
     }
@@ -62,7 +62,72 @@ if (f.to == To.SETUP) assertEquals(f.id, SettingsHost.SETUP, f.section?.host)
     )
 
     @Test fun everyRowOfTheTabsIsThere() {
-        for (screen in listOf("BikeHubActivity", "TripsHubActivity")) for (m in Regex("""HubItem\.(\w+) -> HubRow\([^\n]*?R\.string\.(\w+)""").findAll(File("$main$screen.kt").readText()))
-            assertTrue("$screen ${m.groupValues[1]}", "R.string.${m.groupValues[2]}," in source)
+        val before = (HubEntries.trips(true) + HubEntries.bike()).map { it.item.name }
+        val rows = Regex("""HubItem\.(\w+) -> HubRow\(\s*[^\n]*?\n?[^\n]*?R\.string\.(\w+)""").findAll(File(main + "HubRows.kt").readText()).associate { it.groupValues[1] to it.groupValues[2] }
+        for (item in before) assertTrue(item, "R.string.${rows[item]}," in source)
+    }
+
+    // ── the ways of the menus of 3.2 ([FeatureWays]) ──
+
+    private val now = FeatureWays.all(classic = false)
+    private fun xml(screen: String) = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File("src/main/res/layout/$screen.xml")).documentElement
+    /** The card, or the part of one, that has the view: its id, from the closest outwards. */
+    private fun holders(e: Element, view: String, above: List<String> = emptyList()): List<String>? {
+        val here = if (id(e).isEmpty()) above else listOf(id(e)) + above
+        if (id(e) == view) return here
+        for (i in 0 until e.childNodes.length) (e.childNodes.item(i) as? Element)?.let { c -> holders(c, view, here)?.let { return it } }
+        return null
+    }
+    private val names = R.id::class.java.fields.associate { it.getInt(null) to it.name }
+
+    @Test fun nothingIsLostOnTheWay() {
+        assertEquals(listOf("avoid_highways", "avoid_tolls", "connect_mode_quick", "settings_advanced", "settings_route"), (Features.all.map { it.id } - now.map { it.id }.toSet()).sorted())
+        for (id in Features.asked) assertTrue(id, now.any { it.id == id })
+        assertEquals(Features.all, FeatureWays.all(classic = true))
+    }
+
+    /** No way starts at, or goes through, something that the new menus do not have. */
+    @Test fun theNewWaysExist() {
+        val old = setOf(R.string.settings_sec_connection, R.string.settings_sec_display, R.string.settings_sec_dashboard, R.string.settings_sec_handlebar,
+            R.string.settings_sec_route, R.string.settings_sec_advanced, R.string.hub_map, R.string.cuadro_title, R.string.home_dash_title)
+        for (f in now) {
+            assertTrue(f.id, f.path.none { it in old })
+            if (f.to == To.MAP) assertTrue(f.id, f.part != null)
+            if (f.section != null) assertTrue(f.id + " " + f.section, !f.section.classic || f.section in setOf(SettingsSection.DASHBOARD, SettingsSection.HANDLEBAR, SettingsSection.PRIVACY))
+        }
+        for (tab in listOf(R.string.tab_trips, R.string.tab_bike, R.string.tab_routes, R.string.tab_dash, R.string.tab_settings)) assertTrue(now.any { it.path[0] == tab })
+    }
+
+    /** The page that the search opens has the option it is to light up. */
+    @Test fun eachOptionIsInThePageItLeadsTo() {
+        val setup = xml("activity_setup"); val gpx = xml("activity_gpx"); val safety = xml("include_map_safety_settings")
+        val cards = Regex("""SettingsBlock\.(\w+) to R\.id\.(\w+),""").findAll(File(main + "SetupActivity.kt").readText()).associate { it.groupValues[2] to SettingsBlock.valueOf(it.groupValues[1]) }
+        val extra = mapOf("route_box_log" to RideExtra.LOG, "route_box_parking" to RideExtra.PARKING, "route_box_rain" to RideExtra.RAIN, "route_box_turns" to RideExtra.TURNS)
+        var seen = 0
+        for (f in now) {
+            val view = names[f.view] ?: continue
+            if (f.to == To.SETUP) {
+                val at = holders(setup, view)!!
+                val block = at.firstNotNullOf { cards[it] }
+                assertTrue("${f.id}: $block is not in ${f.section}", block in SettingsSections.blocksFor(f.section!!))
+                at.firstNotNullOfOrNull { extra[it] }?.let { assertTrue("${f.id}: $it", it in SettingsSections.extrasFor(f.section)) }
+                seen++
+            }
+            if (f.to == To.MAP) {
+                val at = holders(gpx, view) ?: holders(safety, view)!! + "gpx_box_safety"
+                val boxes = f.part!!.boxes.map { names[it] }
+                assertTrue("${f.id}: $at is not in ${f.part}", at.any { it in boxes })
+                seen++
+            }
+        }
+        assertTrue("$seen", seen > 60)
+    }
+
+    /** The parts of the map screen are all of it. */
+    @Test fun theMapPartsAreAllOfTheScreen() {
+        val parts = MapPart.entries.flatMap { it.boxes }.map { names[it] }
+        assertEquals(parts.size, parts.toSet().size)
+        val there = Regex("@\\+id/(gpx_(?:box|card)_\\w+)").findAll(File("src/main/res/layout/activity_gpx.xml").readText()).map { it.groupValues[1] }.toSet()
+        assertEquals(there - "gpx_card_settings", parts.toSet())
     }
 }

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">หน้าปัด</string>
+    <string name="menus_where">จะไปที่ไหน?</string>
+    <string name="menus_change">เปลี่ยนสิ่งที่แสดง</string>
+    <string name="menus_see">สิ่งที่แสดง</string>
+    <string name="menus_map_screen">แผนที่และหน้าจอ</string>
+    <string name="menus_on_connect">เมื่อเชื่อมต่อ</string>
+    <string name="menus_current">กำลังแสดงอยู่</string>
+    <string name="menus_mirror">Waze และแอปอื่นบนหน้าปัด</string>
+    <string name="menus_mirror_sub">หน้าจอโทรศัพท์ตามที่เห็น</string>
+    <string name="menus_designs">ดีไซน์ทั้งหมด</string>
+    <string name="menus_view">ดูหน้าปัดแบบเรียลไทม์</string>
+    <string name="menus_view_sub">สิ่งที่รถแสดง ดูบนโทรศัพท์และควบคุมด้วยแป้น</string>
+    <string name="menus_connection">การเชื่อมต่อกับรถ</string>
+    <string name="menus_connection_sub">เชื่อมต่ออัตโนมัติ เวลารอ บันทึกการขับ</string>
+    <string name="menus_trouble">ถ้าเชื่อมต่อได้ไม่ดี</string>
+    <string name="menus_more_route">ตัวเลือกเส้นทางเพิ่มเติม</string>
+    <string name="menus_paste">วางลิงก์ Google Maps หรือ Waze</string>
+    <string name="menus_people">ร่วมกับคนอื่น</string>
+    <string name="menus_city">ในเมือง</string>
+    <string name="menus_stats">สถิติ</string>
+    <string name="menus_videos">วิดีโอ</string>
+    <string name="menus_recording">มุมเอียงและชีพจร</string>
+    <string name="menus_engine">ข้อมูลเครื่องยนต์</string>
+    <string name="menus_handlebar">ปุ่มบนแฮนด์</string>
+    <string name="menus_parked">จอดรถไว้ที่ไหน</string>
+    <string name="menus_parked_none">ยังไม่มีตำแหน่งที่บันทึกไว้</string>
+    <string name="menus_warnings">การแจ้งเตือนและความปลอดภัย</string>
+    <string name="menus_phone">รูปลักษณ์และโทรศัพท์</string>
+    <string name="menus_classic">เมนูแบบเดิม</string>
+    <string name="menus_classic_sub">กลับไปใช้แท็บและการตั้งค่าแบบก่อนหน้า</string>
+    <string name="menus_report">ส่งรายงาน</string>
+    <string name="menus_report_sub">แชร์บันทึกเพื่อให้เราช่วยคุณได้</string>
+    <string name="menus_labs">การทดสอบและการวินิจฉัย</string>
+    <string name="menus_notice_title">เราจัดระเบียบเมนูใหม่แล้ว</string>
+    <string name="menus_notice_body">สิ่งที่แสดงบนรถอยู่ในแท็บหน้าปัดแล้ว ใช้แว่นขยายเพื่อค้นหาอย่างอื่นทั้งหมด</string>
+    <string name="menus_notice_keep">เข้าใจแล้ว</string>
+    <string name="menus_notice_back">กลับไปใช้แบบเดิม</string>
+</resources>

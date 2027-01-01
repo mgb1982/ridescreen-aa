@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Painel</string>
+    <string name="menus_where">Para onde vamos?</string>
+    <string name="menus_change">Mudar o que se vê</string>
+    <string name="menus_see">O que se vê</string>
+    <string name="menus_map_screen">Mapa e ecrã</string>
+    <string name="menus_on_connect">Ao ligar</string>
+    <string name="menus_current">Em uso</string>
+    <string name="menus_mirror">Waze e outras apps no painel</string>
+    <string name="menus_mirror_sub">O ecrã do telemóvel, tal e qual</string>
+    <string name="menus_designs">Todos os designs</string>
+    <string name="menus_view">Ver o painel em direto</string>
+    <string name="menus_view_sub">O que a mota mostra, no telemóvel e com o pad</string>
+    <string name="menus_connection">Ligação à mota</string>
+    <string name="menus_connection_sub">Ligar sozinha, quanto tempo espera, gravar a viagem</string>
+    <string name="menus_trouble">Se não ligar bem</string>
+    <string name="menus_more_route">Mais opções de rota</string>
+    <string name="menus_paste">Colar uma ligação do Google Maps ou Waze</string>
+    <string name="menus_people">Com mais pessoas</string>
+    <string name="menus_city">Cidade</string>
+    <string name="menus_stats">Estatísticas</string>
+    <string name="menus_videos">Vídeos</string>
+    <string name="menus_recording">Inclinação e ritmo cardíaco</string>
+    <string name="menus_engine">Dados do motor</string>
+    <string name="menus_handlebar">Botões do guiador</string>
+    <string name="menus_parked">Onde está estacionada</string>
+    <string name="menus_parked_none">Ainda não há nenhum local guardado</string>
+    <string name="menus_warnings">Avisos e segurança</string>
+    <string name="menus_phone">Aspeto e telemóvel</string>
+    <string name="menus_classic">Menus clássicos</string>
+    <string name="menus_classic_sub">Volta aos separadores e às definições de antes</string>
+    <string name="menus_report">Enviar relatório</string>
+    <string name="menus_report_sub">Partilha os registos para podermos ajudar-te</string>
+    <string name="menus_labs">Testes e diagnóstico</string>
+    <string name="menus_notice_title">Arrumámos os menus</string>
+    <string name="menus_notice_body">O que se vê na mota está agora em Painel. Com a lupa encontras tudo o resto.</string>
+    <string name="menus_notice_keep">Percebi</string>
+    <string name="menus_notice_back">Voltar aos de antes</string>
+</resources>

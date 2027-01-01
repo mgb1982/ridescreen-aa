@@ -218,7 +218,13 @@ class ControlsActivity : AppCompatActivity() {
             findViewById<View>(id).visibility = if (SettingsSections.visible(block, section)) View.VISIBLE else View.GONE
         }
         if (section == null) return // "Mando": search + D-pad only
-        findViewById<TextView>(R.id.controls_title).setText(section.titleRes)
+        // The page is called what its entry is called ([HubRows]).
+        val classic = MenuLayout.classic(this)
+        findViewById<TextView>(R.id.controls_title).setText(when {
+            !classic && section == SettingsSection.DASHBOARD -> R.string.home_dash_options
+            !classic && section == SettingsSection.HANDLEBAR -> R.string.menus_handlebar
+            else -> section.titleRes
+        })
         findViewById<View>(R.id.controls_subtitle).visibility = View.GONE
     }
 

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Quadre</string>
+    <string name="menus_where">On anem?</string>
+    <string name="menus_change">Canvia el que es veu</string>
+    <string name="menus_see">Què es veu</string>
+    <string name="menus_map_screen">Mapa i pantalla</string>
+    <string name="menus_on_connect">En connectar</string>
+    <string name="menus_current">Posat ara</string>
+    <string name="menus_mirror">Waze i altres apps al quadre</string>
+    <string name="menus_mirror_sub">La pantalla del mòbil, tal qual</string>
+    <string name="menus_designs">Tots els dissenys</string>
+    <string name="menus_view">Veure el quadre en directe</string>
+    <string name="menus_view_sub">El que mostra la moto, al mòbil i amb el comandament</string>
+    <string name="menus_connection">Connexió amb la moto</string>
+    <string name="menus_connection_sub">Connectar sola, quant espera, gravar el viatge</string>
+    <string name="menus_trouble">Si no connecta bé</string>
+    <string name="menus_more_route">Més opcions de ruta</string>
+    <string name="menus_paste">Enganxar un enllaç de Google Maps o Waze</string>
+    <string name="menus_people">Amb més gent</string>
+    <string name="menus_city">Ciutat</string>
+    <string name="menus_stats">Estadístiques</string>
+    <string name="menus_videos">Vídeos</string>
+    <string name="menus_recording">Inclinació i pols</string>
+    <string name="menus_engine">Dades del motor</string>
+    <string name="menus_handlebar">Botons del manillar</string>
+    <string name="menus_parked">On està aparcada</string>
+    <string name="menus_parked_none">Encara no hi ha cap lloc desat</string>
+    <string name="menus_warnings">Avisos i seguretat</string>
+    <string name="menus_phone">Aspecte i mòbil</string>
+    <string name="menus_classic">Menús clàssics</string>
+    <string name="menus_classic_sub">Torna a les pestanyes i els ajustos d’abans</string>
+    <string name="menus_report">Enviar informe</string>
+    <string name="menus_report_sub">Comparteix els registres perquè et puguem ajudar</string>
+    <string name="menus_labs">Proves i diagnòstic</string>
+    <string name="menus_notice_title">Hem endreçat els menús</string>
+    <string name="menus_notice_body">El que es veu a la moto ara és a Quadre. Amb la lupa trobes tota la resta.</string>
+    <string name="menus_notice_keep">Entesos</string>
+    <string name="menus_notice_back">Tornar als d’abans</string>
+</resources>

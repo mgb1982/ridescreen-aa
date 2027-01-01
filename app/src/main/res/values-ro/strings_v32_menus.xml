@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The menus of 3.2: five tabs, and the classic ones for whoever prefers them (MenuLayout). Same words as the iPhone app. -->
+<resources>
+    <string name="tab_dash">Bord</string>
+    <string name="menus_where">Încotro mergem?</string>
+    <string name="menus_change">Schimbă ce se vede</string>
+    <string name="menus_see">Ce se vede</string>
+    <string name="menus_map_screen">Hartă și ecran</string>
+    <string name="menus_on_connect">La conectare</string>
+    <string name="menus_current">Afișat acum</string>
+    <string name="menus_mirror">Waze și alte aplicații pe bord</string>
+    <string name="menus_mirror_sub">Ecranul telefonului, așa cum este</string>
+    <string name="menus_designs">Toate designurile</string>
+    <string name="menus_view">Vezi bordul în direct</string>
+    <string name="menus_view_sub">Ce arată motocicleta, pe telefon și cu padul</string>
+    <string name="menus_connection">Conexiunea cu motocicleta</string>
+    <string name="menus_connection_sub">Conectare automată, cât așteaptă, înregistrarea traseului</string>
+    <string name="menus_trouble">Dacă nu se conectează bine</string>
+    <string name="menus_more_route">Mai multe opțiuni de traseu</string>
+    <string name="menus_paste">Lipește un link Google Maps sau Waze</string>
+    <string name="menus_people">Cu mai mulți</string>
+    <string name="menus_city">Oraș</string>
+    <string name="menus_stats">Statistici</string>
+    <string name="menus_videos">Videoclipuri</string>
+    <string name="menus_recording">Înclinare și ritm cardiac</string>
+    <string name="menus_engine">Date motor</string>
+    <string name="menus_handlebar">Butoane ghidon</string>
+    <string name="menus_parked">Unde e parcată</string>
+    <string name="menus_parked_none">Încă nu e salvat niciun loc</string>
+    <string name="menus_warnings">Alerte și siguranță</string>
+    <string name="menus_phone">Aspect și telefon</string>
+    <string name="menus_classic">Meniuri clasice</string>
+    <string name="menus_classic_sub">Revino la filele și setările de dinainte</string>
+    <string name="menus_report">Trimite raportul</string>
+    <string name="menus_report_sub">Partajează jurnalele ca să te putem ajuta</string>
+    <string name="menus_labs">Teste și diagnostic</string>
+    <string name="menus_notice_title">Am ordonat meniurile</string>
+    <string name="menus_notice_body">Ce se vede pe motocicletă este acum în Bord. Cu lupa găsești tot restul.</string>
+    <string name="menus_notice_keep">Am înțeles</string>
+    <string name="menus_notice_back">Înapoi la cele vechi</string>
+</resources>
