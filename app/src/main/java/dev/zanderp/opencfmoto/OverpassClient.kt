@@ -73,16 +73,18 @@ object OverpassClient {
         lon: Double,
         radiusM: Int = 6_000,
         maxResults: Int = 30,
+        enough: Int = 1,
     ): List<MapPlace> {
         val key = tag.substringBefore('=').trim()
         val value = tag.substringAfter('=', "").trim()
         if (key.isEmpty() || value.isEmpty()) return emptyList()
         // Widen the search if the immediate area comes up empty (e.g. fuel out on the open road).
+        var found = emptyList<MapPlace>()
         for (r in intArrayOf(radiusM, radiusM * 3, radiusM * 8)) {
-            val found = queryNearby(key, value, lat, lon, r, maxResults)
-            if (found.isNotEmpty()) return found
+            found = queryNearby(key, value, lat, lon, r, maxResults)
+            if (found.size >= enough) break
         }
-        return emptyList()
+        return found
     }
 
     private fun queryNearby(
@@ -101,7 +103,7 @@ object OverpassClient {
             );
             out center ${maxResults * 2};
         """.trimIndent()
-        val els = post(q).optJSONArray("elements") ?: return emptyList()
+        val els = postToAny(q).optJSONArray("elements") ?: return emptyList()
         val scored = ArrayList<Pair<MapPlace, Double>>(els.length())
         for (i in 0 until els.length()) {
             val o = els.getJSONObject(i)
@@ -374,6 +376,17 @@ object OverpassClient {
         // Overpass fair-use: keep the request rate modest from a single client.
         AppHttp.throttle("overpass-api.de", 1_000)
         return JSONObject(AppHttp.postForm(ENDPOINT, body))
+    }
+
+    /** [post], and the other public servers when the main one does not answer as it should. */
+    private fun postToAny(query: String): JSONObject {
+        var first: Exception? = null
+        for (url in OsmSpeedCameraProvider.overpassURLs) {
+            try {
+                return if (url == ENDPOINT) post(query) else JSONObject(AppHttp.postForm(url, "data=" + AppHttp.encode(query)))
+            } catch (e: Exception) { if (first == null) first = e }
+        }
+        throw first ?: java.io.IOException("no server")
     }
 
     /** Rough metres between two lat/lon — used by tests / callers. */

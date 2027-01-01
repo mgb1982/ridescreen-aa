@@ -19,7 +19,6 @@
     <string name="fuel_loading">Φόρτωση τιμών…</string>
     <string name="fuel_no_location">Δεν υπάρχει τοποθεσία: επίτρεψε την τοποθεσία στο RideScreen και ενεργοποίησε το GPS.</string>
     <string name="fuel_offline">Δεν ήταν δυνατή η λήψη τιμών. Έλεγξε τη σύνδεση και δοκίμασε ξανά.</string>
-    <string name="fuel_only_spain">Οι τιμές καυσίμων είναι προς το παρόν διαθέσιμες μόνο στην Ισπανία.</string>
     <string name="fuel_none">Δεν υπάρχουν πρατήρια με 95 σε ακτίνα %1$d km.</string>
     <string name="fuel_subtitle">Βενζίνη 95 · σε ακτίνα %1$d km · τιμές υπουργείου στις %2$s · πάτησε για πλοήγηση</string>
     <string name="fuel_cheapest">φθηνότερο</string>

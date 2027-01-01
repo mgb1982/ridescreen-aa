@@ -19,7 +19,6 @@
     <string name="fuel_loading">Pobieram ceny…</string>
     <string name="fuel_no_location">Brak lokalizacji: zezwól RideScreen na lokalizację i włącz GPS.</string>
     <string name="fuel_offline">Nie udało się pobrać cen. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="fuel_only_spain">Ceny paliw są na razie dostępne tylko w Hiszpanii.</string>
     <string name="fuel_none">Brak stacji z benzyną 95 w promieniu %1$d km.</string>
     <string name="fuel_subtitle">Benzyna 95 · w promieniu %1$d km · ceny z Ministerstwa w %2$s · dotknij, aby nawigować</string>
     <string name="fuel_cheapest">najtańsza</string>

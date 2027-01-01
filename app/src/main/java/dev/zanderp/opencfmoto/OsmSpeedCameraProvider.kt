@@ -37,6 +37,11 @@ data class OsmSafetyTile(
     val sections: List<SpeedSection>,
     val ways: List<RoadWay>,
     val fetchedAt: Double,
+    /**
+     * The roads are from our own cells ([LimitCells]), which carry no cameras: those are the country's catalogue or,
+     * where there is none, they have still to be asked for.
+     */
+    val camerasMissing: Boolean = false,
 )
 
 /**
@@ -82,20 +87,24 @@ object OsmSpeedCameraProvider {
      * One query for everything the dash needs in an area: cameras (nodes tagged `highway=speed_camera` or with
      * an `enforcement` tag), enforcement relations (average-speed sections and their devices), and the roads
      * with a `maxspeed` (plus the roads that carry a camera, to tell which way "forward" is), with geometry.
+     * Without [roadLimits], only the cameras and the roads that carry them.
      */
-    fun tileQuery(box: BBox): String {
+    fun tileQuery(box: BBox, roadLimits: Boolean = true): String {
         val bbox = "(${plain(box.south)},${plain(box.west)},${plain(box.north)},${plain(box.east)})"
         val enforcement = "[\"enforcement\"~\"^(maxspeed|average_speed|traffic_signals)$\"]"
         // Driveable roads only: footpaths and tracks would make the answer several times bigger for nothing.
         val roads = "[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|" +
             "living_street|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$\"]"
+        val limits = if (!roadLimits) emptyList() else listOf(
+            "way", roads, "[\"maxspeed\"]", bbox, ";",
+            "way", roads, "[\"maxspeed:forward\"]", bbox, ";",
+            "way", roads, "[\"maxspeed:backward\"]", bbox, ";",
+        )
         val parts = listOf(
             "[out:json][timeout:40];",
             "(node[\"highway\"=\"speed_camera\"]", bbox, ";node", enforcement, bbox, ";)->.cams;",
             "relation[\"type\"=\"enforcement\"]", enforcement, bbox, "->.rels;",
-            "(way", roads, "[\"maxspeed\"]", bbox, ";",
-            "way", roads, "[\"maxspeed:forward\"]", bbox, ";",
-            "way", roads, "[\"maxspeed:backward\"]", bbox, ";",
+            "(", *limits.toTypedArray(),
             "way(bn.cams)[\"highway\"];)->.roads;",
             ".cams out body;.rels out geom;.roads out geom;",
         )

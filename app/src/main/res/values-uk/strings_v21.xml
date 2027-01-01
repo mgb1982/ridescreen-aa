@@ -19,7 +19,6 @@
     <string name="fuel_loading">Завантаження цін…</string>
     <string name="fuel_no_location">Місцезнаходження поки невідоме: дозвольте RideScreen доступ до геолокації й увімкніть GPS.</string>
     <string name="fuel_offline">Не вдалося отримати ціни. Перевірте з’єднання та спробуйте ще раз.</string>
-    <string name="fuel_only_spain">Поки що ціни на пальне доступні лише в Іспанії.</string>
     <string name="fuel_none">Немає заправок із бензином 95 у радіусі %1$d км.</string>
     <string name="fuel_subtitle">Бензин 95 · у радіусі %1$d км · ціни Міністерства станом на %2$s · торкніться, щоб їхати</string>
     <string name="fuel_cheapest">найдешевша</string>

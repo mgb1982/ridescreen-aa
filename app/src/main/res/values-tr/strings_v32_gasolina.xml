@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fuel_subtitle_day">Benzin 95 · %1$d km içinde · %2$s tarihli Bakanlık fiyatları · navigasyon için dokun</string>
+    <string name="fuel_no_prices">Bu bölgede fiyat yok. En yakın istasyonlar bunlar.</string>
+    <string name="fuel_station">Benzin istasyonu</string>
 </resources>

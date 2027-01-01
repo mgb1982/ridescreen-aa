@@ -19,7 +19,6 @@
     <string name="fuel_loading">Recupero dei prezzi…</string>
     <string name="fuel_no_location">Ancora nessuna posizione: consenti la posizione a RideScreen e attiva il GPS.</string>
     <string name="fuel_offline">Impossibile ottenere i prezzi. Controlla la connessione e riprova.</string>
-    <string name="fuel_only_spain">Per ora i prezzi dei carburanti sono disponibili solo in Spagna.</string>
     <string name="fuel_none">Nessun distributore con la 95 entro %1$d km.</string>
     <string name="fuel_subtitle">Benzina 95 · entro %1$d km · prezzi del Ministero alle %2$s · tocca per navigare</string>
     <string name="fuel_cheapest">più economica</string>

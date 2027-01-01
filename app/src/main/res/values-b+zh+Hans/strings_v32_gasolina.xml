@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fuel_subtitle_day">95 号汽油 · %1$d km 内 · 西班牙政府 %2$s 公布的油价 · 点按导航</string>
+    <string name="fuel_no_prices">此地区没有油价信息。以下是离你最近的加油站。</string>
+    <string name="fuel_station">加油站</string>
 </resources>

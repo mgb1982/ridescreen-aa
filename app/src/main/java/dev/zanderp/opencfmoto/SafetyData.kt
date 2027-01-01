@@ -264,6 +264,7 @@ object SafetyTileStore {
             put("north", tile.box.north)
             put("east", tile.box.east)
             put("fetchedAt", tile.fetchedAt)
+            if (tile.camerasMissing) put("camerasMissing", true)
             put("cameras", cameras)
             put("sections", sections)
             put("ways", ways)
@@ -359,7 +360,7 @@ object SafetyTileStore {
             if (!ok) continue
             ways.add(RoadWay.of(id, coordinates, forward, backward, allowsForward, allowsBackward) ?: continue)
         }
-        return OsmSafetyTile(OsmSpeedCameraProvider.BBox(south, west, north, east), cameras, sections, ways, fetchedAt)
+        return OsmSafetyTile(OsmSpeedCameraProvider.BBox(south, west, north, east), cameras, sections, ways, fetchedAt, dto.optBoolean("camerasMissing"))
     }
 }
 

@@ -19,7 +19,6 @@
     <string name="fuel_loading">Prijzen ophalen…</string>
     <string name="fuel_no_location">Nog geen locatie: sta locatie toe voor RideScreen en zet GPS aan.</string>
     <string name="fuel_offline">De prijzen konden niet worden opgehaald. Controleer uw verbinding en probeer het opnieuw.</string>
-    <string name="fuel_only_spain">Brandstofprijzen zijn voorlopig alleen in Spanje beschikbaar.</string>
     <string name="fuel_none">Geen tankstations met 95 binnen %1$d km.</string>
     <string name="fuel_subtitle">Benzine 95 · binnen %1$d km · ministerieprijzen op %2$s · tik om te navigeren</string>
     <string name="fuel_cheapest">goedkoopste</string>

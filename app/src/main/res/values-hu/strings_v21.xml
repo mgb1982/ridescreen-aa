@@ -19,7 +19,6 @@
     <string name="fuel_loading">Árak lekérése…</string>
     <string name="fuel_no_location">Még nincs helymeghatározás: engedélyezd a helyzetadatokat a RideScreennek, és kapcsold be a GPS-t.</string>
     <string name="fuel_offline">Nem sikerült lekérni az árakat. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
-    <string name="fuel_only_spain">Az üzemanyagárak egyelőre csak Spanyolországban érhetők el.</string>
     <string name="fuel_none">Nincs 95-ös kínálatú kút %1$d km-en belül.</string>
     <string name="fuel_subtitle">Benzin 95 · %1$d km-en belül · minisztériumi árak: %2$s · koppints a navigáláshoz</string>
     <string name="fuel_cheapest">legolcsóbb</string>

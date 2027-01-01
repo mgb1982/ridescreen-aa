@@ -19,7 +19,6 @@
     <string name="fuel_loading">Récupération des prix…</string>
     <string name="fuel_no_location">Position indisponible : autorise l’accès à la localisation pour RideScreen et active le GPS.</string>
     <string name="fuel_offline">Impossible de récupérer les prix. Vérifie ta connexion et réessaie.</string>
-    <string name="fuel_only_spain">Pour le moment, les prix du carburant sont disponibles uniquement en Espagne.</string>
     <string name="fuel_none">Aucune station proposant du SP95 dans un rayon de %1$d km.</string>
     <string name="fuel_subtitle">Essence 95 · dans un rayon de %1$d km · prix du ministère à %2$s · toucher pour lancer la navigation</string>
     <string name="fuel_cheapest">la moins chère</string>

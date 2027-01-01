@@ -246,6 +246,11 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
 
 ## v3.0 additions
 
+- **Petrol stations without a price.** Where we publish no prices, *Nearby petrol stations* shows the nearest ones of
+  OpenStreetMap: from files of ours on `ridescreen.app/data/stations/` where there are (the server sees which area of about
+  50 km and which country you ask for, and your IP address), or else from the public Overpass service, which receives your
+  position rounded to about 1 km. Neither receives an ID. Only when you open that screen. The country comes from the phone's
+  own geocoder (see *Country* below).
 - **Speed cameras, average-speed sections and speed limits.** On by default; you can turn it off in the map
   options (*Cameras and speed limit*). While it is on and the phone knows where you are, the app downloads the
   speed cameras, average-speed sections and road speed limits around you, and asks again as you move. It asks,

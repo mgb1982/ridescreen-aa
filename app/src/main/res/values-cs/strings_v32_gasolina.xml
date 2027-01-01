@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fuel_subtitle_day">Benzín 95 · v okruhu %1$d km · ministerské ceny z %2$s · klepnutím spustíte navigaci</string>
+    <string name="fuel_no_prices">V této oblasti nejsou ceny. Toto jsou nejbližší.</string>
+    <string name="fuel_station">Čerpací stanice</string>
 </resources>

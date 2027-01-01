@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fuel_subtitle_day">Бензин 95 · в радиус %1$d км · цени на Министерството от %2$s · докоснете за навигация</string>
+    <string name="fuel_no_prices">Няма цени за този район. Това са най-близките.</string>
+    <string name="fuel_station">Бензиностанция</string>
 </resources>

@@ -19,7 +19,6 @@
     <string name="fuel_loading">Fiyatlar alınıyor…</string>
     <string name="fuel_no_location">Henüz konum yok: RideScreen için konuma izin ver ve GPS\'i aç.</string>
     <string name="fuel_offline">Fiyatlar alınamadı. Bağlantını kontrol edip tekrar dene.</string>
-    <string name="fuel_only_spain">Akaryakıt fiyatları şimdilik yalnızca İspanya\'da mevcut.</string>
     <string name="fuel_none">%1$d km içinde 95 satan istasyon yok.</string>
     <string name="fuel_subtitle">Benzin 95 · %1$d km içinde · %2$s tarihli Bakanlık fiyatları · navigasyon için dokun</string>
     <string name="fuel_cheapest">en ucuz</string>
