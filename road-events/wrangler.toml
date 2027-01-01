@@ -9,6 +9,15 @@ preview_urls = false
 [triggers]
 crons = ["* * * * *"]
 
+# In Madrid: public servers of here may answer only inside the European Union (the Ministry of the fuel prices does, see
+# fuel-source/). It counts for fetch and not for the crons, so the cron calls its own fetch.
+[placement]
+region = "gcp:europe-southwest1"
+
+[[services]]
+binding = "SELF"
+service = "ridescreen-road-events"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "ridescreen-road-events"

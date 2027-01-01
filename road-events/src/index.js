@@ -16,16 +16,30 @@ export const SOURCES = [
   { name: "madrid", url: "https://datos.madrid.es/egob/catalogo/202087-0-trafico-intensidad.xml", sign: "<pms>", read: madrid },
 ];
 
+/** Only this Worker can ask with this name: whatever comes from outside brings the one it was called by. */
+const ITSELF = "itself.internal";
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const { hostname, pathname } = new URL(request.url);
     if (pathname === "/events" && request.method === "GET") return events(env);
-    return new Response("not found\n", { status: 404 });
+    const source = hostname === ITSELF && SOURCES.find((s) => pathname === "/" + s.name);
+    if (!source) return new Response("not found\n", { status: 404 });
+    try {
+      await refresh(source, env, Date.now());
+      return new Response("read\n");
+    } catch (e) {
+      return new Response(`${e.message}\n`, { status: 502 });
+    }
   },
 
+  // A scheduled call runs anywhere in the world, and some public servers only answer from nearby. So it asks itself: the
+  // call that comes in by fetch does run where [placement] says (wrangler.toml).
   async scheduled(event, env) {
     const source = SOURCES[new Date(event.scheduledTime).getUTCMinutes() % 5];
-    if (source) await refresh(source, env, Date.now());
+    if (!source) return;
+    const answer = await env.SELF.fetch(`https://${ITSELF}/${source.name}`, { method: "POST" });
+    if (!answer.ok) throw new Error((await answer.text()).trim());
   },
 };
 

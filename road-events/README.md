@@ -50,5 +50,7 @@ They need nothing installed (Node 24 or later). `test/data/` holds a few real no
 ## To deploy it, when it is decided
 
 1. `wrangler d1 create ridescreen-road-events`, and its id in `wrangler.toml`.
-2. `npm run deploy`. Look at the CPU time of the minute of the DGT: the free plan of Workers allows 10 ms.
-3. The address, in the `ROAD_EVENTS_URL` repository variable, for the app.
+2. `npm run deploy`. It needs the paid plan of Workers: reading the list of the DGT takes some 10 to 20 ms of CPU, and the free
+   one allows 10.
+3. After five minutes, `GET /events` has to bring the four sources, each with its `at`. One that is missing did not answer.
+4. The address, in the `ROAD_EVENTS_URL` repository variable, for the app.

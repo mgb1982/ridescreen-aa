@@ -8,6 +8,7 @@ let env, asked, answers;
 
 beforeEach(() => {
   env = { DB: testDb() };
+  env.SELF = { fetch: (url, init) => worker.fetch(new Request(url, init), env) };
   asked = [];
   answers = [];
   globalThis.fetch = async (url) => {
@@ -51,6 +52,16 @@ test("each source in its minute, and one to rest", async () => {
     await worker.scheduled({ scheduledTime: Date.UTC(2027, 0, 1, 12, minute) }, env).catch(() => {});
   }
   assert.deepEqual(asked, SOURCES.map((s) => s.url));
+});
+
+test("a source that does not answer is told as a failure of the cron", async () => {
+  answers = [new Response("", { status: 403 })];
+  await assert.rejects(worker.scheduled({ scheduledTime: Date.UTC(2027, 0, 1, 12, 0) }, env), /dgt: HTTP 403/);
+});
+
+test("from outside nobody can make it read", async () => {
+  for (const s of SOURCES) assert.equal((await worker.fetch(new Request(`https://x/${s.name}`, { method: "POST" }), env)).status, 404);
+  assert.deepEqual(asked, []);
 });
 
 test("anything else", async () => {
