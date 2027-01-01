@@ -24,6 +24,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -169,6 +171,7 @@ class RoutesHubActivity : AppCompatActivity() {
         content.addView(destBox, matchWrap(bottom = 10))
         content.addView(entriesBox)
         focusSearch = intent?.getBooleanExtra(EXTRA_FOCUS_SEARCH, false) == true
+        optionsOpen = intent?.getBooleanExtra(EXTRA_OPTIONS, false) == true
         takeLink(intent)
     }
 
@@ -176,6 +179,7 @@ class RoutesHubActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         if (intent.getBooleanExtra(EXTRA_FOCUS_SEARCH, false)) { focusSearch = true; shown = ""; renderDestination() }
+        if (intent.getBooleanExtra(EXTRA_OPTIONS, false)) { optionsOpen = true; shown = ""; renderDestination() }
         takeLink(intent)
     }
 
@@ -234,7 +238,8 @@ class RoutesHubActivity : AppCompatActivity() {
             focusSearch = false
             searchField?.let { f ->
                 f.requestFocus()
-                f.post { (getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager)?.showSoftInput(f, InputMethodManager.SHOW_IMPLICIT) }
+                // Waits for the window to have the focus; asked for earlier, the keyboard did not come.
+                WindowCompat.getInsetsController(window, f).show(WindowInsetsCompat.Type.ime())
             }
         }
     }
@@ -703,6 +708,8 @@ class RoutesHubActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_FOCUS_SEARCH = "focus_search"
+        /** With the route options unfolded: the search takes to one of them. */
+        const val EXTRA_OPTIONS = "route_options"
         private const val EXTRA_LINK = "map_link"
 
         /** Reads a link of a map and goes there, or lists what it found. [newTask]: from another app. */

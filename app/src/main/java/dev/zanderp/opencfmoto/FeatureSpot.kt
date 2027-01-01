@@ -55,6 +55,7 @@ internal object FeatureSpot {
                     if (f.section != null) putExtra(SettingsSection.EXTRA, f.section.key)
                     if (f.part != null) putExtra(MapPart.EXTRA, f.part.key)
                     if (f.to == To.STYLE) { putExtra(SettingsSection.EXTRA, SettingsSection.DASHBOARD.key); putExtra(ControlsActivity.EXTRA_OPEN_STYLE_PICKER, true) }
+                    if (f.to == To.ROUTES && R.string.rt_options in f.path) putExtra(RoutesHubActivity.EXTRA_OPTIONS, true)
                     if (f.id == "search_destination") putExtra(RoutesHubActivity.EXTRA_FOCUS_SEARCH, true)
                 })
             }
