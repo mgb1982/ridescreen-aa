@@ -1,7 +1,7 @@
 name = "ridescreen-road-events"
 main = "src/index.js"
 compatibility_date = "2026-09-01"
-# Not deployed yet, and no workflow deploys it. Its address goes in the ROAD_EVENTS_URL repository variable, read by the app.
+# Deployed by .github/workflows/road-events.yml. Its address goes in the ROAD_EVENTS_URL repository variable, read by the app.
 workers_dev = true
 preview_urls = false
 
@@ -21,5 +21,5 @@ service = "ridescreen-road-events"
 [[d1_databases]]
 binding = "DB"
 database_name = "ridescreen-road-events"
-database_id = "to be filled in on the first deploy"
+database_id = "filled in by the workflow"
 migrations_dir = "migrations"

@@ -57,7 +57,7 @@ android {
             ?: ""
         buildConfigField("String", "TELEMETRY_URL", "\"$telemetryUrl\"")
 
-        // Our list of closures and works (road-events/, not deployed yet). Empty: the routes are the ones of always and the
+        // Our list of closures and works (road-events/). Empty: the routes are the ones of always and the
         // switch does not show. -ProadEventsUrl=… or the ROAD_EVENTS_URL env var.
         val roadEventsUrl = (project.findProperty("roadEventsUrl") as String?)
             ?: System.getenv("ROAD_EVENTS_URL")

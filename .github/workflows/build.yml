@@ -91,6 +91,7 @@ jobs:
         shell: bash
         env:
           TELEMETRY_URL: ${{ vars.TELEMETRY_URL }}
+          ROAD_EVENTS_URL: ${{ vars.ROAD_EVENTS_URL }}
         run: |
           set +e
           # Keep prerelease builds unminified and arm64-only for Android 16 device compatibility.

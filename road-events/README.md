@@ -4,7 +4,7 @@ A Worker for the map of RideScreen: the closures, works, accidents and jams that
 list. Apart from `telemetry/` and from `fuel-source/` on purpose: it has its own database and can be switched off without
 touching anything else.
 
-**Not deployed yet, and no workflow does it.**
+Deployed by `.github/workflows/road-events.yml`.
 
 It costs nothing: every source is free and there is no key. `GET /events` gives the whole list and the app looks for what is on
 its route, so nobody has to tell where they are going. It keeps the last reading of each source and nothing else: no
@@ -47,10 +47,8 @@ The Basque Country publishes its incidents without telling when they end, so the
 
 They need nothing installed (Node 24 or later). `test/data/` holds a few real notices of 1 January 2027.
 
-## To deploy it, when it is decided
+## To deploy it
 
-1. `wrangler d1 create ridescreen-road-events`, and its id in `wrangler.toml`.
-2. `npm run deploy`. It needs the paid plan of Workers: reading the list of the DGT takes some 10 to 20 ms of CPU, and the free
-   one allows 10.
-3. After five minutes, `GET /events` has to bring the four sources, each with its `at`. One that is missing did not answer.
-4. The address, in the `ROAD_EVENTS_URL` repository variable, for the app.
+The workflow does it on a push that touches this folder, with the D1 database `ridescreen-road-events`, which has to exist. It needs the
+paid plan of Workers: reading the list of the DGT takes some 10 to 20 ms of CPU, and the free one allows 10. After five minutes,
+`GET /events` has to bring the four sources, each with its `at`. One that is missing did not answer.
