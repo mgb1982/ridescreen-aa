@@ -1,6 +1,6 @@
 # OpenCfMoto — Privacy & Permissions
 
-_Last updated: 2026-12-28 (the fall detector can call your first emergency contact)_
+_Last updated: 2027-01-01 (fuel prices in Italy)_
 
 > **RideScreen AA** is a fork of OpenCfMoto maintained by Manel (GitHub: mgb1982). Everything
 > below applies to it; the only difference is **who receives the anonymous reports** — since
@@ -217,8 +217,10 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
   coordinates (about 1 m precision, only for the few junctions shown, then cached on the phone); the
   request carries no ID, but those junctions are places where you stop. These name lookups happen only
   when you open the *Your traffic lights* screen.
-- **Fuel prices (Spain).** The app downloads petrol prices from `ridescreen.app/fuel/`, a set of ~25 km
-  tiles generated every hour from the Ministry's open data. It asks only for the tile(s) around you, so
+- **Fuel prices (Spain and Italy).** The app downloads petrol prices from `ridescreen.app/fuel/`, a set of ~25 km
+  tiles generated from open data of Spain's Ministry for the Ecological Transition (every hour) and of Italy's
+  [Ministero delle Imprese e del Made in Italy](https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti)
+  (once a day, [IODL 2.0](https://www.dati.gov.it/iodl/2.0/)). It asks only for the tile(s) around you, so
   the server can see roughly which area you are in (and your IP address, like any website), but no ID
   and no exact position.
 - **Routes and place search.** When you plan a route or navigate to a place from the map, the start and
