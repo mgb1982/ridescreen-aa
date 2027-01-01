@@ -19,7 +19,7 @@ least a day old, and "t" says which day they are from.
   fuel/italy.json of the live site, which holds them all. Older than KEEP_DAYS, Italy is left without prices.
 - It never stops the deploy: whatever goes wrong here, the site and Spain's prices go out as always.
 """
-import datetime, json, math, os, statistics, sys, time, urllib.request
+import datetime, json, math, os, re, statistics, sys, time, urllib.request
 
 LIVE = os.environ.get("FUEL_BASE", "https://ridescreen.app/fuel/") + "italy.json"
 FILES = "https://www.mimit.gov.it/images/exportCSV/"
@@ -45,7 +45,7 @@ def number(text):
 
 
 def clean(text, most):
-    return " ".join(text.split())[:most].strip()
+    return " ".join(re.sub(r"(?i)\bgestori\.prezzibenzina\.it\b", " ", text).split())[:most].strip()   # someone's web address in 112
 
 
 def station(columns):

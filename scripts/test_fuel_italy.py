@@ -19,7 +19,7 @@ def rows(data):
 
 
 class ItalyTests(unittest.TestCase):
-    milan = "1|Someone|Q8|Stradale|Name|VIA  ROMA\t1|MILANO|MI|45.47|9.19"
+    milan = "1|Someone|Q8|Stradale|Name|gestori.prezzibenzina.it VIA  ROMA\t1|MILANO|MI|45.47|9.19"
 
     def test_the_row_is_the_one_the_released_apps_read(self):
         data = built([self.milan], ["1|Benzina|2.100|0|29/12/2026 10:30:06", "1|Benzina|1.8456|1|29/12/2026 10:30:05",
