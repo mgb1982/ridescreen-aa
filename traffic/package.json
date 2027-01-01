@@ -1,0 +1,12 @@
+{
+  "name": "ridescreen-traffic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "deploy": "wrangler d1 migrations apply ridescreen-traffic --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

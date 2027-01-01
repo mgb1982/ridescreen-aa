@@ -1,0 +1,85 @@
+<pms>
+  <fecha_hora>01/01/2027 12:50:07</fecha_hora>
+  <pm>
+    <idelem>4763</idelem>
+    <descripcion>SEPULVEDA Ø98 O-E(BERLANAS-PALMIPEDO)</descripcion>
+    <accesoAsociado>240104</accesoAsociado>
+    <intensidad>180</intensidad>
+    <ocupacion>51</ocupacion>
+    <carga>55</carga>
+    <nivelServicio>2</nivelServicio>
+    <intensidadSat>2400</intensidadSat>
+    <error>N</error>
+    <subarea>170018</subarea>
+    <st_x>436448,726607281</st_x>
+    <st_y>4472837,3542256</st_y>
+  </pm>
+  <pm>
+    <idelem>4772</idelem>
+    <descripcion>(TACTICO) VILLASANDINO Ø41 E-O (PARODIA-VILLAMMANIN)</descripcion>
+    <accesoAsociado>241902</accesoAsociado>
+    <intensidad>180</intensidad>
+    <ocupacion>93</ocupacion>
+    <carga>94</carga>
+    <nivelServicio>3</nivelServicio>
+    <intensidadSat>1500</intensidadSat>
+    <error>N</error>
+    <subarea>170043</subarea>
+    <st_x>436092,756108665</st_x>
+    <st_y>4473056,44753655</st_y>
+  </pm>
+  <pm>
+    <idelem>10289</idelem>
+    <descripcion>MANOJO ROSAS, 58 N-S(SOTO PARRAL-BOHEMIOS)</descripcion>
+    <accesoAsociado>0</accesoAsociado>
+    <intensidad>60</intensidad>
+    <ocupacion>67</ocupacion>
+    <carga>68</carga>
+    <nivelServicio>2</nivelServicio>
+    <intensidadSat>1500</intensidadSat>
+    <error>N</error>
+    <subarea>0000</subarea>
+    <st_x>440806,97627348</st_x>
+    <st_y>4467572,37291261</st_y>
+  </pm>
+  <pm>
+    <idelem>6656</idelem>
+    <descripcion />
+    <intensidad>0</intensidad>
+    <ocupacion>0</ocupacion>
+    <carga>0</carga>
+    <nivelServicio>-1</nivelServicio>
+    <velocidad>0</velocidad>
+    <error />
+    <st_x>443918,394545558</st_x>
+    <st_y>4477435,35803101</st_y>
+  </pm>
+  <pm>
+    <idelem>3409</idelem>
+    <descripcion>SEPULVEDA N-S (CEBREROS - C. FCO.J.JIMENEZ)</descripcion>
+    <accesoAsociado>240102</accesoAsociado>
+    <intensidad>0</intensidad>
+    <ocupacion>0</ocupacion>
+    <carga>0</carga>
+    <nivelServicio>0</nivelServicio>
+    <intensidadSat>3000</intensidadSat>
+    <error>N</error>
+    <subarea>170018</subarea>
+    <st_x>436004,103195086</st_x>
+    <st_y>4472588,47356732</st_y>
+  </pm>
+  <pm>
+    <idelem>4739</idelem>
+    <descripcion>CJAL. FCO. J. JIMENEZ nº 126 E-O (BERLANAS-SEPULVEDA)</descripcion>
+    <accesoAsociado>240101</accesoAsociado>
+    <intensidad>60</intensidad>
+    <ocupacion>2</ocupacion>
+    <carga>6</carga>
+    <nivelServicio>0</nivelServicio>
+    <intensidadSat>1500</intensidadSat>
+    <error>N</error>
+    <subarea>170018</subarea>
+    <st_x>436039,137988103</st_x>
+    <st_y>4472395,05226989</st_y>
+  </pm>
+</pms>

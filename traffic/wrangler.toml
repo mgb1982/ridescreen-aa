@@ -1,0 +1,29 @@
+name = "ridescreen-traffic"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+# Not deployed yet, and no workflow deploys it. Its address goes in the TRAFFIC_URL repository variable, read by the app.
+workers_dev = true
+preview_urls = false
+
+# One source each minute, in turn: each one is read every five minutes (src/index.js, SOURCES).
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+# Requests to HERE a month. Its free allowance is 5,000: this stays below it, so the bill is 0 euros. "0" turns it off.
+HERE_MONTHLY_LIMIT = "4500"
+
+# The key of HERE is a secret, never here: wrangler secret put HERE_API_KEY
+# Without it there are no routes with traffic, and the closures go on working.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ridescreen-traffic"
+database_id = "to be filled in on the first deploy"
+migrations_dir = "migrations"
+
+# The same address cannot use up the routes of everybody else.
+[[ratelimits]]
+name = "PER_ADDRESS"
+namespace_id = "3201"
+simple = { limit = 10, period = 60 }
