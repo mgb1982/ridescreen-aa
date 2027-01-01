@@ -217,15 +217,15 @@ class GpxDashUi(
             laneView.visibility = if (lanes != null) View.VISIBLE else View.GONE
             if (turn != null && lanes != null && (laneView.compoundDrawables[0] as? LaneRow)?.lanes !== lanes) {
                 laneView.text = ""
-                laneView.setCompoundDrawablesWithIntrinsicBounds(LaneRow(lanes, turn.dir, (laneView.textSize * 1.9f).toInt()), null, null, null)
+                laneView.setCompoundDrawablesWithIntrinsicBounds(LaneRow(lanes, turn.dir, (laneView.textSize * if (projected && !DashOnMap.windowed) 2.8f else 2f).toInt()), null, null, null)
             }
-            // In a design's rectangle there is only room for the turn itself.
-            val next = turn?.then?.takeIf { turn.distanceFromRiderM <= 1_000.0 && !DashOnMap.windowed }
+            // In a design's rectangle, or beside the lanes on an upright dash, there is only room for the turn itself.
+            val next = turn?.then?.takeIf { turn.distanceFromRiderM <= 1_000.0 && !DashOnMap.windowed && (lanes == null || root.width > root.height) }
             nextView.visibility = if (next != null) View.VISIBLE else View.GONE
             if (next != null && next != nextShown) {
                 nextShown = next
                 nextView.text = MapPhrases.current().then
-                val size = (nextView.textSize * 2.1f).toInt()
+                val size = (nextView.textSize * if (projected) 2.9f else 2.1f).toInt()
                 nextView.setCompoundDrawables(null, null, null, ManeuverIcon.of(context, next.dir, next.round, next.uturnToRight)?.apply { setBounds(0, 0, size, size) })
             }
         }
@@ -2538,6 +2538,7 @@ class GpxDashUi(
                     else if (prog.atEnd && onWayToEnd) {
                         onWayToEnd = false
                         log("[GPX] end of the track")
+                        GpxSession.routeRidden()
                         if (voiceOn) voiceLocal.say(R.string.map_dash_voice_destination_reached)
                     }
                 }
@@ -3037,7 +3038,12 @@ class GpxDashUi(
             val metricSp = if (windowed) 20f else if (projected) 26f else 32f
             val leftSp = if (windowed) 22f else if (projected) 30f else 38f
             val cueSp = if (windowed) 15f else if (projected) 18f else 22f
-            val cueDistSp = if (windowed) 26f else if (projected) 30f else 36f
+            val cueDistSp = if (windowed) 26f else if (projected) 38f else 36f
+            // On the dash the arrow is read at a glance and from a metre away.
+            root.findViewById<View>(R.id.gpx_cue_icon)?.let { v ->
+                val side = ((if (projected && !windowed) 88 else 64) * d).toInt()
+                if (v.layoutParams.width != side) v.layoutParams = v.layoutParams.apply { width = side; height = side }
+            }
             val fabEnd = if (projected) (6 * d).toInt() + insetR else (12 * d).toInt() + insetR
             val speedBottom = if (projected) {
                 // Clear the metrics card (~72dp) + gap so the gauge sits above TIME/ARRIVE/LEFT.

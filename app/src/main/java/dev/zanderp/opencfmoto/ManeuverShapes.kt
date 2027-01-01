@@ -31,7 +31,7 @@ class ManeuverShape(val way: String, val rest: String?, val head: FloatArray) {
             // The road goes straight on and the exit leaves it.
             GpxNav.TurnDir.EXIT_RIGHT -> arrow("M 0.3 0.95 L 0.3 0.74 Q 0.3 0.58 0.44 0.47", 0.9f, 0.13f, 53f, rest = "M 0.3 0.55 L 0.3 0.05")
             // One comes in from the left and joins the road that runs at the right.
-            GpxNav.TurnDir.MERGE_RIGHT -> arrow("M 0.2 0.95 L 0.2 0.84 Q 0.2 0.72 0.38 0.62 Q 0.62 0.5 0.62 0.36", 0.62f, 0.04f, 0f, rest = "M 0.62 0.95 L 0.62 0.64")
+            GpxNav.TurnDir.MERGE_RIGHT -> arrow("M 0.18 0.95 L 0.18 0.86 Q 0.18 0.75 0.36 0.64 Q 0.66 0.46 0.66 0.34", 0.66f, 0.04f, 0f, rest = "M 0.66 0.95 L 0.66 0.5")
             else -> null
         }
 

@@ -93,9 +93,10 @@ class LaneRow(val lanes: List<OsrmRouter.Lane>, private val turn: GpxNav.TurnDir
             // Of a lane that is good for the turn and for going on, the arrow of the turn is the bright one.
             val mine = dirs.filter { side(it) == side(turn) }.ifEmpty { dirs }
             val pad = (cell * 0.19f).toInt()
-            for (d in dirs.sortedBy { it in mine }) ManeuverIcon(d).apply {
-                alpha = if (lane.valid && d in mine) 255 else 105
-                setBounds(x.toInt() + pad, bounds.top + (h / 2).toInt() - cell / 2 + pad, x.toInt() + cell - pad, bounds.top + (h / 2).toInt() + cell / 2 - pad)
+            val top = bounds.top + (h / 2).toInt() - cell / 2
+            for (d in dirs.sortedBy { it in mine }) ManeuverIcon(d).also {
+                it.alpha = if (lane.valid && d in mine) 255 else 105
+                it.setBounds(x.toInt() + pad, top + pad, x.toInt() + cell - pad, top + cell - pad)
             }.draw(canvas)
         }
     }

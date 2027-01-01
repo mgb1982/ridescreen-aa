@@ -227,7 +227,7 @@ class DashLabActivity : Activity() {
             // navto:41.3751/2.1491/40 asks for the route there and rides along its own line for 40 s, with a picture every 5.
             s.startsWith("navto:") -> {
                 down()
-                val (toLat, toLon, secs) = s.removePrefix("navto:").split("/")
+                val (toLat, toLon, secs) = s.removePrefix("navto:").split("/"); val fast = s.split("/").getOrNull(3)?.toFloat() ?: 9f
                 val road = OsrmRouter.route(lat, lon, toLat.toDouble(), toLon.toDouble()).points
                 main.post { GpxSession.prepareNavTo(MapPlace(name = "Lab", lat = toLat.toDouble(), lon = toLon.toDouble())) }; Thread.sleep(300)
                 ui { vp = VideoPipeline(applicationContext, dashW, dashH, LogBus::log).also { it.start() } }
@@ -240,10 +240,15 @@ class DashLabActivity : Activity() {
                 while (SystemClock.elapsedRealtime() < end && i < road.lastIndex) {
                     val to = road[i + 1]
                     val m = GpxNav.haversineM(lat, lon, to.lat, to.lon)
-                    if (m > 1) ride(m / 9.0, GpxNav.bearingDeg(lat, lon, to.lat, to.lon), 9f)
+                    if (m > 1) ride(m / fast, GpxNav.bearingDeg(lat, lon, to.lat, to.lon), fast)
                     i++; lat = to.lat; lon = to.lon
                     if (SystemClock.elapsedRealtime() > end - secs.toLong() * 1000 + 8_000 + shots * 5_000) shot("navto-${++shots}")
                 }
+            }
+            // stray:90/12 leaves the route at that course for so many seconds, with a picture every 3: how soon the new one comes.
+            s == "panel" -> dash(true)
+            s.startsWith("stray:") -> s.removePrefix("stray:").split("/").let { (deg, secs) ->
+                for (k in 1..secs.toInt() / 3) { ride(3.0, deg.toFloat(), 12f); shot("stray-$k") }
             }
             s.startsWith("nav") -> {
                 down()

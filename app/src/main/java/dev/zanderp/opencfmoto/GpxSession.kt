@@ -85,6 +85,9 @@ object GpxSession {
      */
     val hasRoute: Boolean get() = active && mode != Mode.FREE_RIDE && System.currentTimeMillis() - chosenAtMs in 0..ROUTE_KEEP_MS
 
+    /** Ridden to its end: the next time the bike is connected it starts without it. */
+    fun routeRidden() { chosenAtMs = 0L }
+
     private const val ROUTE_KEEP_MS = 12 * 3_600_000L
 
     fun prepareFreeRide(overlays: List<MapPlace> = emptyList()) {
