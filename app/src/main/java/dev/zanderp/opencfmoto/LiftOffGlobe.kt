@@ -70,6 +70,9 @@ internal class LiftOffGlobe private constructor(private val tex: IntArray, priva
         return out
     }
 
+    /** Another one of the same world, to be drawn on by another thread. */
+    fun twin() = LiftOffGlobe(tex, side)
+
     /** Drawn a few times for nobody: the first ones take the phone many times longer, and on the dash they would be leaps. */
     fun warm(bw: Int, bh: Int) {
         val until = android.os.SystemClock.elapsedRealtime() + 1_500

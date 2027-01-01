@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Поиск в приложении</string>
+    <string name="fs_hint">Что ищешь?</string>
+    <string name="fs_recent">Недавние</string>
+    <string name="fs_asked">Чаще всего ищут</string>
+    <string name="fs_none">Ничего с таким названием. Попробуй другое слово.</string>
+    <string name="fs_need_bike">Только с подключённым мотоциклом</string>
+    <string name="fs_need_dest">Только с заданным пунктом назначения</string>
+    <string name="fs_need_group">Только в группе</string>
+    <string name="fs_need_gpx">Только с открытым GPX</string>
+    <string name="fs_need_parked">Только с сохранённым местом парковки</string>
+    <string name="fs_need_ride">В каждой сохранённой поездке</string>
+    <string name="fs_need_obd">Нужен адаптер OBD</string>
+    <string name="fs_need_saved_bike">У каждого сохранённого мотоцикла</string>
+</resources>

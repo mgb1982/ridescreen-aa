@@ -207,6 +207,8 @@ class MainActivity : AppCompatActivity() {
             beginGpxProjection(toBike = true, restart = true)
             return
         }
+        // A map left prepared would take the dash instead of Android Auto.
+        GpxSession.clear()
         startAaFlow(qr)
     }
 
@@ -946,7 +948,6 @@ class MainActivity : AppCompatActivity() {
                 log("→ Connect: reusing saved bike '${BikeMemory.lastBikeName(this)}' (no scan needed)")
                 PxcHandshake.resetResyncBudget()
                 ProjectionHolder.projection = null
-                GpxSession.clear()
                 ensureLocationPermission()
                 PkeUnlockUi.unlockWithConnect(applicationContext)
                 startConnect(saved)
@@ -1022,6 +1023,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.hero_card).setOnClickListener { GarageActivity.start(this) }
         BottomNav.bind(this, NavTab.HOME)
         findViewById<View>(R.id.btn_home_settings)?.setOnClickListener { startActivity(BottomNav.settingsIntent(this)) }
+        findViewById<View>(R.id.btn_home_search)?.setOnClickListener { FeatureSearchActivity.start(this) }
         HubHooks.stopEverything = { stopEverything() }
         findViewById<View>(R.id.btn_trips_list).setOnClickListener { TripsListActivity.start(this) }
         findViewById<View>(R.id.brand_title).setOnClickListener { AboutActivity.start(this) }
@@ -1112,6 +1114,12 @@ class MainActivity : AppCompatActivity() {
         if (HubHooks.helpPending) {
             HubHooks.helpPending = false
             HelpMenu.show(this, shareLogs = { shareLog() }, reportProblem = { reportProblem() }, extras = helpExtras())
+        }
+        HubHooks.helpItem.takeIf { it != 0 }?.let { t ->
+            HubHooks.helpItem = 0
+            if (!HelpMenu.run(this, t, shareLogs = { shareLog() }, reportProblem = { reportProblem() }, extras = helpExtras())) {
+                HelpMenu.show(this, shareLogs = { shareLog() }, reportProblem = { reportProblem() }, extras = helpExtras())
+            }
         }
         // Mirror ended while we were away (Stop, bike gone for 20 min, a crash): never leave the phone stuck in landscape.
         if (ProjectionHolder.projection == null) MirrorOrientationLock.clear(this)

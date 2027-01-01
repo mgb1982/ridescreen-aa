@@ -15,6 +15,8 @@ Changes for the RideScreen AA fork. Version 2.4 is currently a preview line, not
 - **Clock:** QJ and other bikes with the 37501 dash.
 - **Group rides:** rules before joining, hide or report a rider.
 - **Lift-off and welcome (trial):** a film on the dash before setting off, from space down to the bike and over the route, with the group; and a short welcome with the weather when the bike connects with our own map. Only with the bike stopped. Each has its switch in Bike ▸ Lift-off.
+- **Search:** a magnifying glass on Home, Trips, Bike, Settings and Help finds any option of the app by its name or by what people call it, says where it is and takes you there.
+- **Lift-off and welcome, smooth:** made into video on the phone before it is shown; the dash used to get 5 to 9 pictures a second, now all it asks for. A GPX opened before connecting stays on the map.
 - **Designs:** nine more come with the app, the same as on the iPhone (Stock, Sprint, Air mail, Chronograph, Carbon GT, Neon District, Arcade); "Dashboard style" is now one screen, laid out as on the iPhone, with the scale of the dials in it.
 - **Languages and name:** Malay; the app is now called RideScreen.
 

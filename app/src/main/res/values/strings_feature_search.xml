@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Find in the app</string>
+    <string name="fs_hint">What are you looking for?</string>
+    <string name="fs_recent">Recent</string>
+    <string name="fs_asked">Most searched</string>
+    <string name="fs_none">Nothing by that name. Try another word.</string>
+    <string name="fs_need_bike">Only with the bike connected</string>
+    <string name="fs_need_dest">Only with a destination set</string>
+    <string name="fs_need_group">Only inside a group</string>
+    <string name="fs_need_gpx">Only with a GPX open</string>
+    <string name="fs_need_parked">Only with a parking spot saved</string>
+    <string name="fs_need_ride">On each saved ride</string>
+    <string name="fs_need_obd">Needs an OBD adapter</string>
+    <string name="fs_need_saved_bike">On each saved bike</string>
+</resources>

@@ -32,6 +32,7 @@ class OpenCfMotoApp : Application() {
         SearchKeyGuard.install(this)
         RideThemeStore.install(this)
         AppVisibility.init(this)
+        FeatureSpot.watch(this)
         // Throwable: a failure while loading the group classes is an Error, and it must never keep the app from opening.
         try { GroupRide.init(this) } catch (e: Throwable) { LogBus.log("[GROUP] init failed: $e") }
         try { LiveShare.restore(this) } catch (e: Throwable) { LogBus.log("[LIVE] restore failed: $e") }

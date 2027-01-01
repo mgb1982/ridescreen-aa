@@ -66,6 +66,7 @@ class SettingsHubActivity : AppCompatActivity() {
             insets
         }
         val list = findViewById<LinearLayout>(R.id.hub_list)
+        findViewById<TextView>(R.id.settings_search).setOnClickListener { FeatureSearchActivity.start(this) }
         // First row: Help (it used to be the "?" icon on Home). Home owns the callbacks, so it shows the menu.
         val help = LayoutInflater.from(this).inflate(R.layout.row_settings_section, list, false)
         help.findViewById<TextView>(R.id.row_icon).text = "❓"

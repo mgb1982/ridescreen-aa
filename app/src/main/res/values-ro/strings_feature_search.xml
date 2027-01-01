@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Caută în aplicație</string>
+    <string name="fs_hint">Ce cauți?</string>
+    <string name="fs_recent">Recente</string>
+    <string name="fs_asked">Cele mai căutate</string>
+    <string name="fs_none">Nimic cu acest nume. Încearcă alt cuvânt.</string>
+    <string name="fs_need_bike">Doar cu motocicleta conectată</string>
+    <string name="fs_need_dest">Doar cu o destinație setată</string>
+    <string name="fs_need_group">Doar într-un grup</string>
+    <string name="fs_need_gpx">Doar cu un GPX deschis</string>
+    <string name="fs_need_parked">Doar cu un loc de parcare salvat</string>
+    <string name="fs_need_ride">La fiecare călătorie salvată</string>
+    <string name="fs_need_obd">Necesită un adaptor OBD</string>
+    <string name="fs_need_saved_bike">La fiecare motocicletă salvată</string>
+</resources>

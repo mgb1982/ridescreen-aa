@@ -222,6 +222,11 @@
         <activity
             android:name=".TrophiesActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".FeatureSearchActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateVisible" />
         <activity
             android:name=".FuelActivity"
             android:exported="false" />

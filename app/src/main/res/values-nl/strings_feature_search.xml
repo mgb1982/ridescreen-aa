@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Zoeken in de app</string>
+    <string name="fs_hint">Wat zoek je?</string>
+    <string name="fs_recent">Recent</string>
+    <string name="fs_asked">Meest gezocht</string>
+    <string name="fs_none">Niets met die naam. Probeer een ander woord.</string>
+    <string name="fs_need_bike">Alleen met de motor verbonden</string>
+    <string name="fs_need_dest">Alleen met een ingestelde bestemming</string>
+    <string name="fs_need_group">Alleen in een groep</string>
+    <string name="fs_need_gpx">Alleen met een geopende GPX</string>
+    <string name="fs_need_parked">Alleen met een opgeslagen parkeerplek</string>
+    <string name="fs_need_ride">Bij elke opgeslagen rit</string>
+    <string name="fs_need_obd">Heeft een OBD-adapter nodig</string>
+    <string name="fs_need_saved_bike">Bij elke opgeslagen motor</string>
+</resources>

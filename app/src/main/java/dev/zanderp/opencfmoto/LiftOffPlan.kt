@@ -18,8 +18,8 @@ import kotlin.math.sqrt
  * camera and its sums, with no Android types, so that they can be tested. Drawn by [LiftOffScene].
  */
 internal object LiftOffPlan {
-    /** Pictures a second of the filmed part. A dash takes 12 to 15: what goes between two of them is drawn ([between]). */
-    const val FPS = 12
+    /** Pictures a second of the filmed part, and of the reel for the dash ([LiftOffReel]): what one of them takes at most. */
+    const val FPS = 15
     const val BOOT_MS = 1_700L
     const val CHECK_MS = 5_600L
     const val TEAM_MS = 2_800L
@@ -34,8 +34,8 @@ internal object LiftOffPlan {
     const val WORDS_MS = 2_700L
     const val OUT_MS = 700L
 
-    // The welcome: the globe with the hour's greeting and the weather, and a shorter fall. Fewer pictures, to have them sooner.
-    const val HELLO_FPS = 10
+    // The welcome: the globe with the hour's greeting and the weather, and a shorter fall.
+    const val HELLO_FPS = 15
     /** The greeting is on for this long at least, and while the film is not ready, up to [HELLO_MAX_MS]. */
     const val HELLO_MS = 3_200L
     const val HELLO_MAX_MS = 15_000L
@@ -161,7 +161,7 @@ internal object LiftOffPlan {
 
     /** The zoom at which flying [lengthM] in [frames] pictures can still be followed by eye. */
     fun flyZoom(lengthM: Double, frames: Int, lat: Double): Double =
-        (ln(MPP0 * cos(Math.toRadians(lat)) * frames * 24 / lengthM.coerceAtLeast(1.0)) / ln(2.0)).coerceIn(8.0, 14.2)
+        (ln(MPP0 * cos(Math.toRadians(lat)) * frames * (288.0 / FPS) / lengthM.coerceAtLeast(1.0)) / ln(2.0)).coerceIn(8.0, 14.2)
 
     /** Every picture of the film. [route] from the bike to where it is going, already found [flyable]; it is flown backwards. */
     fun cameras(rider: Spot, heading: Double, route: List<Spot>?, hello: Boolean = false): List<Cam> {

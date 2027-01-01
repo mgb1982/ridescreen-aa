@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">앱에서 찾기</string>
+    <string name="fs_hint">무엇을 찾으세요?</string>
+    <string name="fs_recent">최근</string>
+    <string name="fs_asked">많이 찾는 항목</string>
+    <string name="fs_none">해당 이름이 없습니다. 다른 단어로 찾아보세요.</string>
+    <string name="fs_need_bike">오토바이가 연결된 경우에만</string>
+    <string name="fs_need_dest">목적지가 설정된 경우에만</string>
+    <string name="fs_need_group">그룹 안에서만</string>
+    <string name="fs_need_gpx">GPX가 열린 경우에만</string>
+    <string name="fs_need_parked">주차 위치가 저장된 경우에만</string>
+    <string name="fs_need_ride">저장된 각 주행에서</string>
+    <string name="fs_need_obd">OBD 어댑터가 필요합니다</string>
+    <string name="fs_need_saved_bike">저장된 각 오토바이에서</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">在应用中查找</string>
+    <string name="fs_hint">你在找什么？</string>
+    <string name="fs_recent">最近</string>
+    <string name="fs_asked">大家最常找的</string>
+    <string name="fs_none">没有这个名称的功能，换个词试试。</string>
+    <string name="fs_need_bike">仅在连接摩托车时</string>
+    <string name="fs_need_dest">仅在设置目的地后</string>
+    <string name="fs_need_group">仅在群组内</string>
+    <string name="fs_need_gpx">仅在打开 GPX 后</string>
+    <string name="fs_need_parked">仅在保存停车位置后</string>
+    <string name="fs_need_ride">在每个已保存的行程中</string>
+    <string name="fs_need_obd">需要 OBD 适配器</string>
+    <string name="fs_need_saved_bike">在每辆已保存的摩托车中</string>
+</resources>

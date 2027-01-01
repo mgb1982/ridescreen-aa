@@ -981,6 +981,16 @@ class VideoPipeline(
 
     private var inputHeld = false
 
+    /** What comes next can only begin with a whole picture: what the dash has had meanwhile was not made by this encoder. */
+    private fun freshStart() {
+        awaitKeyframe = true
+        frameQueue.clear()
+        try { codec?.setParameters(android.os.Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) }) } catch (_: Exception) {}
+    }
+
+    /** "Lift-off" was cut short: back to the picture of always. Any thread. */
+    fun afterReel() { paceInput(); freshStart() }
+
     /**
      * "Lift-off" at the dash's own pace. One picture is painted for each that is asked for, but some are waiting from before
      * and the encoder repeats the last one now and then: they add up until the queue overflows, which is a leap of a second.
@@ -988,7 +998,8 @@ class VideoPipeline(
      */
     @Synchronized private fun paceInput() {
         val n = frameQueue.size
-        val hold = LiftOff.state == LiftOff.State.PLAYING && (n >= 4 || (inputHeld && n > 1))
+        // While the dash gets the reel, nobody sees what is painted here.
+        val hold = LiftOff.state == LiftOff.State.PLAYING && (LiftOff.reel?.let { !it.feed.handing } ?: (n >= 4 || (inputHeld && n > 1)))
         if (hold == inputHeld) return
         inputHeld = hold
         try { codec?.setParameters(android.os.Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_SUSPEND, if (hold) 1 else 0) }) } catch (_: Exception) {}
@@ -998,6 +1009,17 @@ class VideoPipeline(
     fun pollFrame(timeoutMs: Long): ByteArray? {
         lastPullMs = System.currentTimeMillis()
         if (linkPaused) resumeAfterIdleLink("frame request")
+        LiftOff.reel?.let { r ->
+            if (r.server !== this) { r.server = this; frameQueue.clear(); paceInput() }
+            val u = r.feed.next(timeoutMs)
+            // First what comes next is painted, and only then does the encoder go on: the other way round, the bare map
+            // was on the dash for two pictures, a flash in the night.
+            if (r.step < 1 && r.feed.ending) { r.step = 1; LiftOff.onReelEnding() }
+            if (r.step < 2 && r.feed.handing) { r.step = 2; paceInput(); freshStart(); LiftOff.onAsked() }
+            if (u != null) return u
+            if (!r.feed.over) return null
+            LiftOff.onReelOver(context, r)
+        }
         LiftOff.onAsked()
         val f = try { frameQueue.pollFirst(timeoutMs, TimeUnit.MILLISECONDS) } catch (e: InterruptedException) { null }
         paceInput()

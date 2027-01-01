@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Uygulamada ara</string>
+    <string name="fs_hint">Ne arıyorsun?</string>
+    <string name="fs_recent">Son aramalar</string>
+    <string name="fs_asked">En çok arananlar</string>
+    <string name="fs_none">Bu adla bir şey yok. Başka bir kelime dene.</string>
+    <string name="fs_need_bike">Yalnızca motosiklet bağlıyken</string>
+    <string name="fs_need_dest">Yalnızca bir varış noktası seçiliyken</string>
+    <string name="fs_need_group">Yalnızca bir grup içindeyken</string>
+    <string name="fs_need_gpx">Yalnızca bir GPX açıkken</string>
+    <string name="fs_need_parked">Yalnızca park yeri kayıtlıyken</string>
+    <string name="fs_need_ride">Kayıtlı her sürüşte</string>
+    <string name="fs_need_obd">OBD adaptörü gerekir</string>
+    <string name="fs_need_saved_bike">Kayıtlı her motosiklette</string>
+</resources>

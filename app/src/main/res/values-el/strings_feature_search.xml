@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Αναζήτηση στην εφαρμογή</string>
+    <string name="fs_hint">Τι ψάχνεις;</string>
+    <string name="fs_recent">Πρόσφατα</string>
+    <string name="fs_asked">Οι πιο συχνές αναζητήσεις</string>
+    <string name="fs_none">Τίποτα με αυτό το όνομα. Δοκίμασε άλλη λέξη.</string>
+    <string name="fs_need_bike">Μόνο με συνδεδεμένη μοτοσικλέτα</string>
+    <string name="fs_need_dest">Μόνο με ορισμένο προορισμό</string>
+    <string name="fs_need_group">Μόνο μέσα σε ομάδα</string>
+    <string name="fs_need_gpx">Μόνο με ανοιχτό GPX</string>
+    <string name="fs_need_parked">Μόνο με αποθηκευμένη θέση στάθμευσης</string>
+    <string name="fs_need_ride">Σε κάθε αποθηκευμένη διαδρομή</string>
+    <string name="fs_need_obd">Χρειάζεται προσαρμογέα OBD</string>
+    <string name="fs_need_saved_bike">Σε κάθε αποθηκευμένη μοτοσικλέτα</string>
+</resources>

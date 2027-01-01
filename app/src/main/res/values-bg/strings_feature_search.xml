@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Търсене в приложението</string>
+    <string name="fs_hint">Какво търсиш?</string>
+    <string name="fs_recent">Последни</string>
+    <string name="fs_asked">Най-търсени</string>
+    <string name="fs_none">Няма нищо с това име. Опитай с друга дума.</string>
+    <string name="fs_need_bike">Само при свързан мотор</string>
+    <string name="fs_need_dest">Само при зададена дестинация</string>
+    <string name="fs_need_group">Само в група</string>
+    <string name="fs_need_gpx">Само при отворен GPX</string>
+    <string name="fs_need_parked">Само при запазено място за паркиране</string>
+    <string name="fs_need_ride">Във всяко запазено пътуване</string>
+    <string name="fs_need_obd">Нужен е OBD адаптер</string>
+    <string name="fs_need_saved_bike">При всеки запазен мотор</string>
+</resources>

@@ -138,8 +138,21 @@ class GpxActivity : AppCompatActivity() {
             if (kept != null) dest.delete()
             runOnUiThread {
                 showRoute(kept ?: dest, track, nav, entry, name)
+                choose()
             }
         }
+    }
+
+    /**
+     * The route on this screen is also what the dash will show when the bike connects, with no more buttons to press. A route
+     * only picked from the list ([picked]) does not take the place of a destination; nor does any with the bike connected.
+     */
+    private fun choose(picked: Boolean = false) {
+        val file = cachedFile ?: return
+        if (ConnectionState.phase.inUse || ConnectMode.load(this) != ConnectMode.MAP) return
+        if (picked && GpxSession.hasRoute && GpxSession.mode != GpxSession.Mode.GPX) return
+        GpxSession.prepareGpx(file, displayName, overlays(), reversed)
+        LogBus.log("[GPX] ready for when the bike connects: ${GpxSession.logName}")
     }
 
     /** The route chosen (just imported, or picked from "My routes") becomes the one the buttons act on. */
@@ -1233,6 +1246,7 @@ class GpxActivity : AppCompatActivity() {
                     if (reversed && t != null) kotlin.concurrent.thread(name = "gpx-reverse", isDaemon = true) { runCatching { GpxTrackCache.warmReversed(t) } }
                     currentEntry?.let { e -> GpxLibrary.setReversed(this@GpxActivity, e.id, reversed); currentEntry = e.copy(reversed = reversed) }
                     renderRoutes()
+                    choose(picked = true)
                 }
             })
         }
@@ -1294,6 +1308,7 @@ class GpxActivity : AppCompatActivity() {
                     Toast.makeText(this, R.string.gpx_invalid, Toast.LENGTH_LONG).show()
                 } else {
                     showRoute(file, track, nav, e, e.name)
+                    choose(picked = true)
                 }
             }
         }

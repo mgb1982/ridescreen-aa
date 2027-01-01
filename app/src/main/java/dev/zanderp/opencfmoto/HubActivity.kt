@@ -26,6 +26,8 @@ object HubHooks {
     @Volatile var stopEverything: (() -> Unit)? = null
     /** Settings ▸ Help asked for the Help menu: MainActivity (which owns its callbacks) shows it on resume. */
     @Volatile var helpPending: Boolean = false
+    /** The entry of the Help menu that the search found (its title): done on resume. 0: none. */
+    @Volatile var helpItem: Int = 0
     /** Cuadro asked for Mirror: MainActivity starts it (same screen-capture flow) on resume. */
     @Volatile var mirrorPending: Boolean = false
 
@@ -84,13 +86,24 @@ abstract class HubActivity : AppCompatActivity() {
 
     protected fun render() {
         list.removeAllViews()
-        list.addView(TextView(this).apply {
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, 0, 0, dp(14)) }
+        head.addView(TextView(this).apply {
             text = getString(titleRes)
             textSize = 28f
             setTextColor(color(R.color.text_primary))
             typeface = ResourcesCompat.getFont(this@HubActivity, R.font.archivo_black)
-            setPadding(0, 0, 0, dp(14))
-        })
+        }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        head.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_search)
+            setColorFilter(color(R.color.text_primary))
+            setBackgroundResource(R.drawable.bg_round_glass)
+            setPadding(dp(11), dp(11), dp(11), dp(11))
+            contentDescription = getString(R.string.fs_title)
+            isClickable = true
+            isFocusable = true
+            setOnClickListener { FeatureSearchActivity.start(this@HubActivity) }
+        }, LinearLayout.LayoutParams(dp(44), dp(44)))
+        list.addView(head)
         for (slot in slots()) list.addView(row(slot))
     }
 

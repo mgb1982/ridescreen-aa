@@ -51,7 +51,9 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
     private val sun = LiftOffPlan.sunAt(info.nowMs)
     /** It ends melting into the map and not with a flash: the welcome is seen every day, and at night a white dash dazzles. */
     private val soft = info.hello != null || LiftOffPlan.seen(sun.first, sun.second, info.rider.lat, info.rider.lon).third < 0.05
-    private var filmMs = 1L
+    private val filmMs: Long get() = times.start(Part.OUT) - times.start(Part.FILM)
+    /** The same film, to be painted by another thread. */
+    fun twin() = LiftOffScene(ctx, info, globe?.twin(), film, times)
     private val stars = Random(7).let { r -> FloatArray(130 * 3) { r.nextFloat() } }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
@@ -81,7 +83,7 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
             Part.CHECK -> { c.drawColor(Color.BLACK); ground(c, ms, 1f); check(c, at.ms, at.length) }
             Part.TEAM -> { c.drawColor(Color.BLACK); ground(c, ms, 1f - at.share * at.share); team(c, at.ms, at.length) }
             Part.GLOBE -> { c.drawColor(Color.BLACK); globe(c, at.share.toDouble()); if (info.hello != null) greeting(c, 1f, LiftOffPlan.ease(at.share / 0.22).toFloat()) }
-            Part.FILM -> { filmMs = at.length; filmed(c, at.ms, at.length) }
+            Part.FILM -> filmed(c, at.ms, at.length)
             Part.OUT -> if (soft) { c.saveLayerAlpha(0f, 0f, w, h, ((1f - at.share) * 255).toInt()); filmed(c, filmMs - 1, filmMs); c.restore() } else flash(c, 1f - at.share)
             Part.DONE -> return false
         }
@@ -316,9 +318,11 @@ internal class LiftOffScene(private val ctx: Context, private val info: LiftOffI
     // ---- the welcome
 
     private var skyAt = -10_000L
-    private var skyNow: LiftOffInfo.Sky? = null
+    @Volatile private var skyNow: LiftOffInfo.Sky? = null
     /** Since when the weather is there: it comes in by itself, late or not. */
     private var skyFrom = -1L
+    /** What the weather is called in [o], which said it first: this one goes on from there. */
+    fun sameSky(o: LiftOffScene) { skyNow = o.skyNow }
 
     private fun hello(c: Canvas, ms: Long) {
         globe(c, 0.0, helloMs = ms)

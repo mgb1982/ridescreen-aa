@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">ค้นหาในแอป</string>
+    <string name="fs_hint">กำลังหาอะไรอยู่</string>
+    <string name="fs_recent">ล่าสุด</string>
+    <string name="fs_asked">ที่ค้นหาบ่อยที่สุด</string>
+    <string name="fs_none">ไม่พบชื่อนี้ ลองใช้คำอื่น</string>
+    <string name="fs_need_bike">เฉพาะเมื่อเชื่อมต่อรถแล้ว</string>
+    <string name="fs_need_dest">เฉพาะเมื่อตั้งจุดหมายแล้ว</string>
+    <string name="fs_need_group">เฉพาะในกลุ่ม</string>
+    <string name="fs_need_gpx">เฉพาะเมื่อเปิดไฟล์ GPX</string>
+    <string name="fs_need_parked">เฉพาะเมื่อบันทึกที่จอดรถไว้</string>
+    <string name="fs_need_ride">ในทุกทริปที่บันทึกไว้</string>
+    <string name="fs_need_obd">ต้องใช้อะแดปเตอร์ OBD</string>
+    <string name="fs_need_saved_bike">ในรถทุกคันที่บันทึกไว้</string>
+</resources>
