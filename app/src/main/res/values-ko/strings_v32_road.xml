@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">도로 통제 및 공사</string>
+    <string name="road_note">출발할 때와 주행 중에 통제 도로, 공사, 사고, 정체를 알려 주고, 통제 구간이 있으면 다른 길을 찾습니다. 스페인에서만 제공됩니다. 데이터: DGT, Servei Català de Trànsit, Ajuntament de Barcelona, Ayuntamiento de Madrid. 도착 시간에는 교통 상황이 반영되지 않습니다.</string>
+    <string name="road_closed">도로 통제</string>
+    <string name="road_works">도로 공사</string>
+    <string name="road_accident">교통사고</string>
+    <string name="road_jam">정체</string>
+    <string name="road_hazard">도로 위 위험</string>
+    <string name="road_snow">눈 또는 빙판</string>
+    <string name="road_weather">악천후</string>
+    <string name="road_event_on">%2$s %1$s</string>
+    <string name="road_event_at">%2$s 앞 %1$s</string>
+    <string name="road_voice_start">경로상 안내: %1$s</string>
+    <string name="road_voice_ahead">주의하세요. %1$s</string>
+    <string name="road_avoided">다른 길로 안내합니다: %1$s 통제</string>
+    <string name="road_avoided_unnamed">다른 길로 안내합니다: 통제된 도로가 있습니다</string>
+    <plurals name="road_more">
+        <item quantity="other">외 알림 %d건</item>
+    </plurals>
+</resources>

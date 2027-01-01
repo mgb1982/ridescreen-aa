@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Перекриття та ремонт</string>
+    <string name="road_note">На старті та в дорозі попереджає про перекриті дороги, ремонт, аварії та затори, а в разі перекриття шукає інший шлях. Лише в Іспанії. Дані: DGT, Servei Català de Trànsit, Ajuntament de Barcelona і Ayuntamiento de Madrid. Час прибуття не враховує затори.</string>
+    <string name="road_closed">Дорогу перекрито</string>
+    <string name="road_works">Дорожні роботи</string>
+    <string name="road_accident">Аварія</string>
+    <string name="road_jam">Затор</string>
+    <string name="road_hazard">Небезпека на дорозі</string>
+    <string name="road_snow">Сніг або лід</string>
+    <string name="road_weather">Погана погода</string>
+    <string name="road_event_on">%1$s на %2$s</string>
+    <string name="road_event_at">%1$s, через %2$s</string>
+    <string name="road_voice_start">На вашому маршруті: %1$s</string>
+    <string name="road_voice_ahead">Увага. %1$s</string>
+    <string name="road_avoided">Їдемо іншою дорогою: перекрито на %1$s</string>
+    <string name="road_avoided_unnamed">Їдемо іншою дорогою: одну з доріг перекрито</string>
+    <plurals name="road_more">
+        <item quantity="one">і ще %d попередження</item>
+        <item quantity="few">і ще %d попередження</item>
+        <item quantity="many">і ще %d попереджень</item>
+        <item quantity="other">і ще %d попередження</item>
+    </plurals>
+</resources>

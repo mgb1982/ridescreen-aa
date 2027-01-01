@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Lezárások és útmunkák</string>
+    <string name="road_note">Induláskor és útközben figyelmeztet a lezárt utakra, útmunkákra, balesetekre és torlódásokra, és lezárás esetén másik utat keres. Csak Spanyolországban. Adatok: DGT, Servei Català de Trànsit, Ajuntament de Barcelona és Ayuntamiento de Madrid. Az érkezési idő nem számol a forgalommal.</string>
+    <string name="road_closed">Lezárt út</string>
+    <string name="road_works">Útmunka</string>
+    <string name="road_accident">Baleset</string>
+    <string name="road_jam">Torlódás</string>
+    <string name="road_hazard">Veszély az úton</string>
+    <string name="road_snow">Hó vagy jég</string>
+    <string name="road_weather">Rossz idő</string>
+    <string name="road_event_on">%1$s itt: %2$s</string>
+    <string name="road_event_at">%1$s, %2$s múlva</string>
+    <string name="road_voice_start">Az útvonaladon: %1$s</string>
+    <string name="road_voice_ahead">Figyelem. %1$s</string>
+    <string name="road_avoided">Másfelé mész: lezárták ezt: %1$s</string>
+    <string name="road_avoided_unnamed">Másfelé mész: egy út le van zárva</string>
+    <plurals name="road_more">
+        <item quantity="one">és még %d figyelmeztetés</item>
+        <item quantity="other">és még %d figyelmeztetés</item>
+    </plurals>
+</resources>

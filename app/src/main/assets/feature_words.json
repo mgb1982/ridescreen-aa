@@ -1718,6 +1718,18 @@
 "nacionales",
 "no motorways"
 ],
+"road_notices": [
+"retenciones",
+"atascos",
+"carretera cortada",
+"obras",
+"accidentes",
+"incidencias",
+"embús",
+"traffic jam",
+"roadworks",
+"road closed"
+],
 "curvy_route": [
 "curvas",
 "carretera de montaña",

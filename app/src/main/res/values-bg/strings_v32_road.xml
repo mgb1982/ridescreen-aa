@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Затворени пътища и ремонти</string>
+    <string name="road_note">При тръгване и по пътя те предупреждава за затворени пътища, ремонти, катастрофи и задръствания и търси друг път, ако нещо е затворено. Само в Испания. Данни: DGT, Servei Català de Trànsit, Ajuntament de Barcelona и Ayuntamiento de Madrid. Часът на пристигане не отчита трафика.</string>
+    <string name="road_closed">Затворен път</string>
+    <string name="road_works">Ремонт на пътя</string>
+    <string name="road_accident">Катастрофа</string>
+    <string name="road_jam">Задръстване</string>
+    <string name="road_hazard">Опасност на пътя</string>
+    <string name="road_snow">Сняг или лед</string>
+    <string name="road_weather">Лошо време</string>
+    <string name="road_event_on">%1$s по %2$s</string>
+    <string name="road_event_at">%1$s, след %2$s</string>
+    <string name="road_voice_start">По маршрута ти: %1$s</string>
+    <string name="road_voice_ahead">Внимание. %1$s</string>
+    <string name="road_avoided">Минаваш по друг път: затворено е по %1$s</string>
+    <string name="road_avoided_unnamed">Минаваш по друг път: има затворен път</string>
+    <plurals name="road_more">
+        <item quantity="one">и още %d известие</item>
+        <item quantity="other">и още %d известия</item>
+    </plurals>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Afsluitingen en werkzaamheden</string>
+    <string name="road_note">Waarschuwt je bij vertrek en onderweg voor afgesloten wegen, werkzaamheden, ongelukken en files, en zoekt een andere weg als er iets is afgesloten. Alleen in Spanje. Gegevens: DGT, Servei Català de Trànsit, Ajuntament de Barcelona en Ayuntamiento de Madrid. De aankomsttijd houdt geen rekening met het verkeer.</string>
+    <string name="road_closed">Weg afgesloten</string>
+    <string name="road_works">Wegwerkzaamheden</string>
+    <string name="road_accident">Ongeluk</string>
+    <string name="road_jam">File</string>
+    <string name="road_hazard">Gevaar op de weg</string>
+    <string name="road_snow">Sneeuw of ijs</string>
+    <string name="road_weather">Slecht weer</string>
+    <string name="road_event_on">%1$s op %2$s</string>
+    <string name="road_event_at">%1$s, over %2$s</string>
+    <string name="road_voice_start">Op je route: %1$s</string>
+    <string name="road_voice_ahead">Let op. %1$s</string>
+    <string name="road_avoided">Je rijdt anders: %1$s is afgesloten</string>
+    <string name="road_avoided_unnamed">Je rijdt anders: er is een weg afgesloten</string>
+    <plurals name="road_more">
+        <item quantity="one">en nog %d melding</item>
+        <item quantity="other">en nog %d meldingen</item>
+    </plurals>
+</resources>

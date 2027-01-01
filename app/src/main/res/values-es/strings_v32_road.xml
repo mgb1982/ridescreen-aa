@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Closures and works on the route (v3.2): the switch, what there is on the road, and what is said of it. -->
+    <string name="road_title">Cortes y obras</string>
+    <string name="road_note">Te avisa al empezar la ruta y por el camino de carreteras cortadas, obras, accidentes y retenciones, y busca otro camino si hay un corte. Solo en España. Datos: DGT, Servei Català de Trànsit, Ajuntament de Barcelona y Ayuntamiento de Madrid. La hora de llegada no cuenta el tráfico.</string>
+    <string name="road_closed">Carretera cortada</string>
+    <string name="road_works">Obras</string>
+    <string name="road_accident">Accidente</string>
+    <string name="road_jam">Retenciones</string>
+    <string name="road_hazard">Peligro en la calzada</string>
+    <string name="road_snow">Nieve o hielo</string>
+    <string name="road_weather">Mal tiempo</string>
+    <string name="road_event_on">%1$s en %2$s</string>
+    <string name="road_event_at">%1$s, a %2$s</string>
+    <string name="road_voice_start">En tu ruta: %1$s</string>
+    <string name="road_voice_ahead">Atención. %1$s</string>
+    <string name="road_avoided">Vas por otro lado: hay un corte en %1$s</string>
+    <string name="road_avoided_unnamed">Vas por otro lado: hay una carretera cortada</string>
+    <!-- After the two first ones: "Roadworks on N-340, in 12 km. Accident on C-58, in 30 km, and 2 more notices". -->
+    <plurals name="road_more">
+        <item quantity="one">y %d aviso más</item>
+        <item quantity="many">y %d avisos más</item>
+        <item quantity="other">y %d avisos más</item>
+    </plurals>
+</resources>

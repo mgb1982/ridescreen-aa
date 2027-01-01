@@ -291,6 +291,7 @@ internal object Features {
         F("create_circuit", R.string.gpx_circuit, 0, path(R.string.tab_trips, R.string.hub_map, R.string.gpx_map_settings), To.MAP, view = R.id.gpx_hub_circuit),
         F("avoid_tolls", R.string.gpx_avoid_tolls, 0, path(R.string.tab_trips, R.string.hub_map, R.string.gpx_map_settings), To.MAP, view = R.id.gpx_avoid_tolls_on),
         F("avoid_highways", R.string.gpx_avoid_highways, 0, path(R.string.tab_trips, R.string.hub_map, R.string.gpx_map_settings), To.MAP, view = R.id.gpx_avoid_hwy_on),
+        F("road_notices", R.string.road_title, R.string.road_note, path(R.string.tab_trips, R.string.hub_map, R.string.gpx_map_settings), To.MAP, view = R.id.gpx_road_on),
         F("curvy_route", R.string.gpx_curvy_route, 0, path(R.string.tab_trips, R.string.hub_map, R.string.gpx_map_settings), To.MAP, view = R.id.gpx_curvy_on),
         F("circuit_length", R.string.gpx_fun_circuit_length, 0, path(R.string.tab_trips, R.string.hub_map, R.string.gpx_map_settings), To.MAP, view = R.id.gpx_circuit_30),
         F("offline_detail", R.string.gpx_detail, 0, path(R.string.tab_trips, R.string.hub_map, R.string.gpx_offline_maps), To.MAP, view = R.id.gpx_offline_detail_std),

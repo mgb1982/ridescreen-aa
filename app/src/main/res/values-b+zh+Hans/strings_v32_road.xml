@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">封路与施工</string>
+    <string name="road_note">出发时和行驶途中提醒你封路、施工、事故和拥堵，遇到封路会另找路线。仅限西班牙。数据来源：DGT, Servei Català de Trànsit, Ajuntament de Barcelona、Ayuntamiento de Madrid。到达时间未计入路况。</string>
+    <string name="road_closed">道路封闭</string>
+    <string name="road_works">道路施工</string>
+    <string name="road_accident">交通事故</string>
+    <string name="road_jam">车辆拥堵</string>
+    <string name="road_hazard">路面有危险</string>
+    <string name="road_snow">积雪或结冰</string>
+    <string name="road_weather">恶劣天气</string>
+    <string name="road_event_on">%2$s %1$s</string>
+    <string name="road_event_at">%1$s，前方 %2$s</string>
+    <string name="road_voice_start">你的路线上：%1$s</string>
+    <string name="road_voice_ahead">注意。%1$s</string>
+    <string name="road_avoided">已改走其他路线：%1$s 封闭</string>
+    <string name="road_avoided_unnamed">已改走其他路线：有道路封闭</string>
+    <plurals name="road_more">
+        <item quantity="other">另有 %d 条提醒</item>
+    </plurals>
+</resources>

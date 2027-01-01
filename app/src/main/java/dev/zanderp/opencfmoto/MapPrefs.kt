@@ -41,6 +41,7 @@ object MapPrefs {
     private const val KEY_AVOID_TOLLS = "avoid_tolls"
     private const val KEY_AVOID_HIGHWAYS = "avoid_highways"
     private const val KEY_CURVY_ROUTE = "curvy_route"
+    private const val KEY_ROAD_NOTICES = "road_notices"
     private const val KEY_CIRCUIT_KM = "fun_circuit_km"
 
     private fun prefs(ctx: Context) =
@@ -152,6 +153,13 @@ object MapPrefs {
 
     fun setCurvyRoute(ctx: Context, on: Boolean) {
         prefs(ctx).edit().putBoolean(KEY_CURVY_ROUTE, on).apply()
+    }
+
+    /** Notices of closures and works on the route, and a way around what is closed (on by default). */
+    fun roadNotices(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_ROAD_NOTICES, true)
+
+    fun setRoadNotices(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean(KEY_ROAD_NOTICES, on).apply()
     }
 
     /** Target length for Fun → Create circuit (km). Clamped 20–150. */

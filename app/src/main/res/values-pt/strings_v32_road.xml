@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Cortes e obras</string>
+    <string name="road_note">Ao iniciar a rota e pelo caminho, avisa-o de estradas cortadas, obras, acidentes e filas, e procura outro caminho se houver um corte. Só em Espanha. Dados: DGT, Servei Català de Trànsit, Ajuntament de Barcelona e Ayuntamiento de Madrid. A hora de chegada não conta com o trânsito.</string>
+    <string name="road_closed">Estrada cortada</string>
+    <string name="road_works">Obras</string>
+    <string name="road_accident">Acidente</string>
+    <string name="road_jam">Filas</string>
+    <string name="road_hazard">Perigo na via</string>
+    <string name="road_snow">Neve ou gelo</string>
+    <string name="road_weather">Mau tempo</string>
+    <string name="road_event_on">%1$s em %2$s</string>
+    <string name="road_event_at">%1$s, a %2$s</string>
+    <string name="road_voice_start">Na sua rota: %1$s</string>
+    <string name="road_voice_ahead">Atenção. %1$s</string>
+    <string name="road_avoided">Vai por outro caminho: estrada cortada, %1$s</string>
+    <string name="road_avoided_unnamed">Vai por outro caminho: há uma estrada cortada</string>
+    <plurals name="road_more">
+        <item quantity="one">e mais %d aviso</item>
+        <item quantity="many">e mais %d avisos</item>
+        <item quantity="other">e mais %d avisos</item>
+    </plurals>
+</resources>

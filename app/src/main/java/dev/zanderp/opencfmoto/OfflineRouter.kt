@@ -49,10 +49,14 @@ object OfflineRouter {
         onError: (String) -> Unit,
         vias: List<FunRoutePlanner.LatLon> = emptyList(),
         heading: Float? = null,
+        /** On the way already: the rider is at a junction, and waits less for the list of closures. */
+        riding: Boolean = false,
     ) {
         kotlin.concurrent.thread(name = "route") {
             val route = try {
-                computeWithStops(ctx, fromLat, fromLon, toLat, toLon, wantAlts = false, vias, heading).routes.firstOrNull()
+                withNotices(ctx, fromLat, fromLon, toLat, toLon, vias, heading, riding) {
+                    computeWithStops(ctx, fromLat, fromLon, toLat, toLon, wantAlts = false, vias, heading)
+                }.routes.firstOrNull()
             } catch (e: Throwable) {
                 LogBus.log("[route] routeAsync failed: ${e.message}")
                 null
@@ -85,13 +89,28 @@ object OfflineRouter {
     ) {
         kotlin.concurrent.thread(name = "route-alts") {
             val result = try {
-                computeWithStops(ctx, fromLat, fromLon, toLat, toLon, wantAlts = true, vias)
+                withNotices(ctx, fromLat, fromLon, toLat, toLon, vias, heading = null, riding = false) {
+                    computeWithStops(ctx, fromLat, fromLon, toLat, toLon, wantAlts = true, vias)
+                }
             } catch (e: Throwable) {
                 LogBus.log("[route] route-alts failed: ${e.message}")
                 null
             }
             if (result != null) onResult(result) else onError("Routing failed")
         }
+    }
+
+    /** [compute], with the list of closures asked for at the same time and put into its routes ([RoadNotices]). */
+    private fun withNotices(
+        ctx: Context, fromLat: Double, fromLon: Double, toLat: Double, toLon: Double, vias: List<FunRoutePlanner.LatLon>, heading: Float?, riding: Boolean,
+        compute: () -> RouteResult,
+    ): RouteResult {
+        val ask = if (hasValidatedInternet(ctx)) RoadNotices.ask(ctx, fromLat, fromLon, toLat, toLon) else null
+        val result = compute()
+        ask ?: return result
+        return result.copy(routes = ask.finish(result.routes, waitMs = if (riding) 1_500L else 3_000L) { closed ->
+            ValhallaRouter.routes(fromLat, fromLon, toLat, toLon, MapPrefs.routeOptions(ctx), vias = vias, label = "Fast", heading = heading, exclude = closed).firstOrNull()
+        })
     }
 
     /**

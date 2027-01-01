@@ -69,6 +69,8 @@ class GpxDashUi(
     /** The closest the map goes on the dash. */
     private val DASH_MAX_ZOOM = 16.6
     private val REROUTE_WAIT_MS = 15_000L
+    /** A notice of the road is long: this far from a turn (s), or the turn would cut it. */
+    private val ROAD_TURN_GAP_S = 10.0
     private val REROUTE_WAIT_MAX_MS = 60_000L
     private val THEME_LOOK_MS = 30_000L
     /** The speed on the map without a new GPS reading; the dashboards' is the same ([DashPhone]). */
@@ -137,6 +139,14 @@ class GpxDashUi(
         var bendToSay: SharpBendAlert.Warning? = null
         var stopNotice: String? = null
         var stopNoticeUntil = 0L
+        /** Closures, works, jams… on the route being ridden ([RoadNotices]). */
+        val road = RoadGuide { android.os.SystemClock.elapsedRealtime() }
+        var roadFor: GpxNav? = null
+        var roadNear: RoadGuide.Near? = null
+        var roadNotice: String? = null
+        var roadNoticeUntil = 0L
+        var cameraPins: List<MapRoadPin> = emptyList()
+        var roadPins: List<MapRoadPin> = emptyList()
         /** Taking a navigation another map started: do not tell it back. */
         var adopting = false
         voiceLocal.muted = { navPeer?.let { GpxNavSync.passive(it) } == true }
@@ -365,9 +375,23 @@ class GpxDashUi(
         refreshTitle()
         applyMapTheme()
 
-        fun applyRoadRoute(route: OsrmRouter.Route, name: String) {
+        fun drawPins(events: List<MapRoadPin>) {
+            roadPins = events
+            dashLocal.setCameras(cameraPins + events)
+        }
+        fun roadClear() {
+            road.clear(); roadFor = null; roadNear = null; roadNotice = null
+            if (roadPins.isNotEmpty()) drawPins(emptyList())
+        }
+        fun applyRoadRoute(route: OsrmRouter.Route, name: String, fresh: Boolean) {
             val nav = GpxNav(OsrmRouter.toTrack(name, route), route.steps)
             liveNav = nav
+            roadFor = nav
+            roadNear = null
+            if (RoadNotices.enabled(context) && !route.straight) {
+                road.take(route, fresh)
+                drawPins(RoadDetour.pins(route, road.events))
+            } else roadClear()
             ActiveRoute.set(name, route)
             RoutePlan.placed(route.points)
             // Without its turns (the rider's usual way, a straight line) the bends are the guidance already.
@@ -424,7 +448,7 @@ class GpxDashUi(
                             requestAgain?.invoke(lastLoc ?: from, reason)
                             return@post
                         }
-                        if (route.straight && (reason == "recalc" || reason == "stops") && (liveNav?.totalM ?: 0.0) > 0.0) {
+                        if (route.straight && reason != "start" && (liveNav?.totalM ?: 0.0) > 0.0) {
                             // Off the route with no network: the road already drawn is worth more than a straight line
                             // over the houses. Asked again later, each time less often.
                             rerouteWaitMs = (rerouteWaitMs * 2).coerceAtMost(REROUTE_WAIT_MAX_MS)
@@ -432,7 +456,7 @@ class GpxDashUi(
                             return@post
                         }
                         rerouteWaitMs = REROUTE_WAIT_MS
-                        applyRoadRoute(route, dest.name)
+                        applyRoadRoute(route, dest.name, fresh = reason == "start")
                         navPeer?.let { GpxNavSync.routed(it, route) }
                         statusView.text =
                             context.getString(R.string.map_dash_route_dist, GpxNav.formatDistance(route.distanceM, units))
@@ -460,6 +484,7 @@ class GpxDashUi(
                 },
                 vias = through.map { FunRoutePlanner.LatLon(it.lat, it.lon, it.pass) },
                 heading = if (from.hasBearing() && from.hasSpeed() && from.speed > 3f) from.bearing else null,
+                riding = reason != "start",
             )
         }
         requestAgain = { loc, why -> requestOsrm(loc, why) }
@@ -487,6 +512,7 @@ class GpxDashUi(
             navEngageElapsedRealtime = 0L
             dashLocal.clearRoutes()
             dashLocal.setDestination(null)
+            roadClear()
             maneuverRow.visibility = View.GONE
             laneView.visibility = View.GONE
             nextView.visibility = View.GONE
@@ -593,6 +619,7 @@ class GpxDashUi(
         val previewCard = root.findViewById<View>(R.id.gpx_preview_card)
         val previewName = root.findViewById<TextView>(R.id.gpx_preview_name)
         val previewMeta = root.findViewById<TextView>(R.id.gpx_preview_meta)
+        val previewNotices = root.findViewById<TextView>(R.id.gpx_preview_road)
         val previewAlts = root.findViewById<LinearLayout>(R.id.gpx_preview_alts)
         val searchInput = root.findViewById<EditText>(R.id.gpx_search_input)
         val searchStatus = root.findViewById<TextView>(R.id.gpx_search_status)
@@ -734,6 +761,12 @@ class GpxDashUi(
                 R.id.gpx_curvy_on to true,
                 R.id.gpx_curvy_off to false,
             )
+            root.findViewById<View>(R.id.gpx_road_box)?.visibility = if (RoadNotices.available) View.VISIBLE else View.GONE
+            highlight(
+                MapPrefs.roadNotices(context),
+                R.id.gpx_road_on to true,
+                R.id.gpx_road_off to false,
+            )
             val circuitKm = when (MapPrefs.funCircuitKm(context)) {
                 in 0..45 -> 30
                 in 46..80 -> 60
@@ -828,8 +861,18 @@ class GpxDashUi(
             main.removeCallbacks(recenter)
             main.postDelayed(recenter, 12_000L)
         }
+        /** What there is on the route previewed. Null: nothing yet, and the map as it was. */
+        fun previewRoad(route: OsrmRouter.Route?) {
+            val told = route?.notices
+            val text = told?.let { RoadEventText.line(context, it.events, it.avoided) }.orEmpty()
+            previewNotices.text = text
+            previewNotices.visibility = if (text.isEmpty()) View.GONE else View.VISIBLE
+            val pins = if (route != null) RoadDetour.pins(route, told?.events.orEmpty()) else road.route?.let { RoadDetour.pins(it, road.events) }.orEmpty()
+            if (pins.isNotEmpty() || roadPins.isNotEmpty()) drawPins(pins)
+        }
         fun cancelPreview() {
             inPreview = false
+            previewRoad(null)
             pinSetupOnly = false
             pendingPlace = null
             pendingRoute = null
@@ -843,6 +886,7 @@ class GpxDashUi(
         }
         fun startNavigationTo(place: MapPlace, adopted: OsrmRouter.Route? = null) {
             // The road of a preview is only for the place previewed and its stops: one picked elsewhere meanwhile has its own.
+            previewNotices.visibility = View.GONE
             val cached = adopted ?: pendingRoute?.takeIf { RoutePlan.same(pendingPlace, place) && pendingStops == RoutePlan.stopsTo(place) }
             inPreview = false
             pinSetupOnly = false
@@ -868,7 +912,7 @@ class GpxDashUi(
             // Reuse preview route immediately — do NOT wait on a second OSRM round-trip.
             if (cached != null && cached.points.size >= 2) {
                 osrmRequested = true
-                applyRoadRoute(cached, place.name)
+                applyRoadRoute(cached, place.name, fresh = true)
                 statusView.text =
                     context.getString(R.string.map_dash_route_dist, GpxNav.formatDistance(cached.distanceM, units))
                 lastLoc?.let { loc ->
@@ -884,6 +928,7 @@ class GpxDashUi(
                 }
             } else {
                 liveNav = null
+                roadClear()
                 osrmRequested = false
                 dashLocal.clearPreviewRoute()
                 dashLocal.clearRoutes()
@@ -919,7 +964,7 @@ class GpxDashUi(
             override fun adoptRoute(route: OsrmRouter.Route) = adopt {
                 val dest = liveDest
                 if (liveMode == GpxSession.Mode.NAV_TO && dest != null) {
-                    applyRoadRoute(route, dest.name)
+                    applyRoadRoute(route, dest.name, fresh = liveNav == null)
                     statusView.text =
                         context.getString(R.string.map_dash_route_dist, GpxNav.formatDistance(route.distanceM, units))
                     log("[GPX] route from the other map ${route.points.size} pts ${route.distanceM.toInt()}m (${if (projected) "dash" else "phone"})")
@@ -963,6 +1008,7 @@ class GpxDashUi(
                 append(GpxNav.formatArrival(etaSec))
                 if (place.subtitle.isNotBlank()) append(" · ").append(place.subtitle)
             }
+            previewRoad(route)
             // Chips: Google-style options with mode tag + ETA + distance.
             previewAlts.removeAllViews()
             if (routes.isEmpty()) {
@@ -973,7 +1019,7 @@ class GpxDashUi(
                     val sel = i == idx
                     val eta = GpxNav.tripSeconds(r.distanceM, r.durationSec)
                     val tag = r.label.ifBlank { if (i == 0) context.getString(R.string.map_dash_route_fast) else context.getString(R.string.map_dash_route_alt) }
-                    val label = "$tag · ${GpxNav.formatArrival(eta)} · ${GpxNav.formatDistance(r.distanceM, units)}"
+                    val label = "${if (RoadDetour.blocked(r)) "⛔ " else ""}$tag · ${GpxNav.formatArrival(eta)} · ${GpxNav.formatDistance(r.distanceM, units)}"
                     val chip = TextView(context).apply {
                         text = if (sel) "★ $label" else label
                         textSize = 13f
@@ -996,6 +1042,7 @@ class GpxDashUi(
         }
         fun showPinSetup(place: MapPlace) {
             pinSetupOnly = true
+            previewRoad(null)
             pendingPlace = place
             pendingRoute = null
             pendingRoutes = emptyList()
@@ -1025,6 +1072,7 @@ class GpxDashUi(
         fun previewPlace(place: MapPlace) {
             if (place.isLoop) { rebuildLoop?.invoke(); return }
             pinSetupOnly = false
+            previewRoad(null)
             pendingPlace = place
             pendingRoute = null
             pendingRoutes = emptyList()
@@ -1072,7 +1120,7 @@ class GpxDashUi(
                 onResult = { result ->
                     // The rider's own usual way there, from the stored trips; worked out off the main thread.
                     val offered = if (through.isNotEmpty()) result.routes else runCatching {
-                        LearnedRouteOffer.merge(context, result.routes, loc.latitude, loc.longitude, place.lat, place.lon)
+                        RoadNotices.withKnown(context, LearnedRouteOffer.merge(context, result.routes, loc.latitude, loc.longitude, place.lat, place.lon))
                     }.getOrElse { log("[GPX] usual route failed: ${it.javaClass.simpleName}"); result.routes }
                     main.post {
                         if (!isAlive() || released || pendingPlace != place || pinSetupOnly) return@post
@@ -2028,6 +2076,17 @@ class GpxDashUi(
             refreshSettingsLabels()
             pendingPlace?.let { previewPlace(it) }
         }
+        wireSeg(R.id.gpx_road_on) {
+            MapPrefs.setRoadNotices(context, true)
+            refreshSettingsLabels()
+            pendingPlace?.let { previewPlace(it) }
+        }
+        wireSeg(R.id.gpx_road_off) {
+            MapPrefs.setRoadNotices(context, false)
+            refreshSettingsLabels()
+            roadClear()
+            pendingPlace?.let { previewPlace(it) }
+        }
         wireSeg(R.id.gpx_circuit_30) {
             MapPrefs.setFunCircuitKm(context, 30)
             refreshSettingsLabels()
@@ -2082,6 +2141,7 @@ class GpxDashUi(
             dashLocal.setDestination(place)
             dashLocal.clearRoutes()
             previewName.text = place.name
+            previewRoad(null)
             previewMeta.text = if (loopKm > 0) context.getString(R.string.map_dash_building_loop, loopKm) else context.getString(R.string.map_dash_there_back_returning)
             refreshChrome()
             val onCircuitResult: (List<OsrmRouter.Route>) -> Unit = { routes ->
@@ -2687,7 +2747,7 @@ class GpxDashUi(
                 // Radares, tramos and the road limit from the safety data; off: the Overpass fallback below.
                 val sui = safety.onFix(loc, safety.routeFor(nav) { nav?.pointsRemain(0).orEmpty() })
                 chipSpeed.setTextColor(if (sui.over) 0xFFFF5252.toInt() else 0xFFFFFFFF.toInt())
-                sui.pins?.let { dashLocal.setCameras(it) }
+                sui.pins?.let { cameraPins = it; dashLocal.setCameras(it + roadPins) }
                 if (sui.active) {
                     wLimit.text = sui.limitText ?: "—"
                     chipLimit.text = sui.limitText.orEmpty()
@@ -2746,11 +2806,53 @@ class GpxDashUi(
                     bendToSay = bend.warning
                     if (!follows) log("[SAFETY] sharp bend in ${bend.warning.distance.toInt()} m, radius ${bend.warning.bend.radius.toInt()} m${if (bend.warning.series) ", several" else ""}")
                 }
+                // A track to follow has its closures too; the route to a destination brings them (applyRoadRoute).
+                if (liveMode == GpxSession.Mode.GPX && nav != null && roadFor !== nav && RoadNotices.enabled(context)) {
+                    roadFor = nav
+                    road.take(OsrmRouter.Route(nav.pointsRemain(0), nav.totalM, nav.totalM / 14.0, emptyList()), fresh = true)
+                }
+                // On the route, or about to set off: where the rider is along it.
+                val roadM = prog?.takeIf { it.offTrackM <= GpxNav.OFF_ROUTE_GUIDE_M }?.doneM
+                val near = roadM?.let { road.near(it, if (loc.hasSpeed()) loc.speed.toDouble() else 0.0) }
+                if (near == null) roadNear = null
+                else if (near.isNew) {
+                    roadNear = near
+                    if (!follows) log("[road] ${near.ahead.event.kind.tag}${if (near.ahead.blocks) ", closed" else ""} in ${near.metres.toInt()} m")
+                }
+                if (roadM != null && road.timeToLook()) road.route?.let { r ->
+                    RoadNotices.lookAgainAsync(context, r) { list ->
+                        main.post {
+                            if (!isAlive() || released || road.route !== r) return@post
+                            val closed = road.looked(list, roadM)
+                            if (!inPreview) drawPins(RoadDetour.pins(r, road.events))
+                            val to = liveDest
+                            if (closed && liveMode == GpxSession.Mode.NAV_TO && to != null && !to.isLoop && !osrmBusy && navPeer?.let { GpxNavSync.passive(it) } != true) {
+                                log("[road] a road ahead has been closed: looking for another way")
+                                requestOsrm(lastLoc ?: loc, "closed")
+                            }
+                        }
+                    }
+                }
+                // All of it when setting off, for a quarter of a minute; then, each one on getting near.
+                if (roadM != null) road.toShow(roadM)?.let { n ->
+                    roadNotice = RoadEventText.line(context, n.events, n.avoided, between = "\n")?.let { "⚠ $it" }
+                    roadNoticeUntil = android.os.SystemClock.elapsedRealtime() + 15_000L
+                }
+                if (android.os.SystemClock.elapsedRealtime() > roadNoticeUntil) roadNotice = null
                 val card = listOfNotNull(sui.card, bend?.warning?.let { w ->
                     val what = context.getString(bendText(w))
                     "${if (w.bend.right) "↱" else "↰"} ${MapSafetyText.distance(w.distance, units)} · $what"
-                }).joinToString("\n")
+                }, (roadNotice ?: near?.let { n ->
+                    "⚠ ${if (n.metres >= 50) "${MapSafetyText.distance(n.metres, units)} · " else ""}${RoadEventText.name(context, n.ahead)}"
+                })).joinToString("\n")
                 chipSafety?.let { c ->
+                    // Across the top of the dash it shares the row with the turn: what that one leaves.
+                    val turn = root.findViewById<View>(R.id.gpx_hud)
+                    if (root.width > root.height && !DashOnMap.windowed && turn?.visibility == View.VISIBLE) {
+                        val d = root.resources.displayMetrics.density
+                        val side = (c.layoutParams as? ViewGroup.MarginLayoutParams)?.rightMargin ?: 0
+                        c.maxWidth = (root.width - side - turn.right - (12 * d).toInt()).coerceIn((170 * d).toInt(), (320 * d).toInt())
+                    }
                     c.text = card
                     c.visibility = if (card.isNotEmpty()) View.VISIBLE else View.GONE
                 }
@@ -2795,6 +2897,17 @@ class GpxDashUi(
                     else if (!voiceLocal.speaking) {
                         bendToSay = null
                         if (voiceOn) voiceLocal.say(bendText(w))
+                    }
+                }
+                // What there is on the way, aloud: once the map has finished saying where it goes, and away from a turn.
+                val roadTurn = prog?.upcomingTurn?.distanceFromRiderM?.let { GpxVoice.turnDue(it, loc.speed, ROAD_TURN_GAP_S) } == true
+                if (roadM != null && road.hasNews() && !voiceLocal.speaking && !roadTurn) road.news(roadM)?.let { n ->
+                    if (voiceOn) RoadEventText.aloud(spokenTexts(context), n, roadM, units)?.let { voiceLocal.speak(it, logged = "on the route: ${n.events.size}${if (n.avoided != null) ", goes around a closed road" else ""}") }
+                }
+                roadNear?.let { n ->
+                    if (!voiceLocal.speaking && !roadTurn) {
+                        roadNear = null
+                        if (voiceOn && roadM != null) voiceLocal.speak(RoadEventText.ahead(spokenTexts(context), n.ahead, n.ahead.fromM - roadM, units), logged = "road: ${n.ahead.event.kind.tag}")
                     }
                 }
                 if (liveMode == GpxSession.Mode.NAV_TO && dest != null && !dest.isLoop && RoutePlan.waiting && !follows && !osrmBusy &&

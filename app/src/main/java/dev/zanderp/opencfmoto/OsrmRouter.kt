@@ -36,6 +36,14 @@ object OsrmRouter {
         val durationSec: Double = 0.0,
     )
 
+    /** What there is on a route right now ([RoadNotices]). */
+    data class Notices(
+        /** Closures, works, accidents and jams on the way, in order. */
+        val events: List<RoadEventAhead> = emptyList(),
+        /** The closed road that this route goes around. */
+        val avoided: RoadEventAhead? = null,
+    )
+
     data class Route(
         val points: List<GpxPoint>,
         val distanceM: Double,
@@ -45,6 +53,8 @@ object OsrmRouter {
         val label: String = "",
         /** Not a road: the straight line shown when no router answered. */
         val straight: Boolean = false,
+        /** Null when nobody has looked at it. */
+        val notices: Notices? = null,
     ) {
         fun withLabel(label: String): Route = copy(label = label)
     }

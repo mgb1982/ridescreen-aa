@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Closures and works on the route (v3.2): the switch, what there is on the road, and what is said of it. -->
+    <string name="road_title">Closures and roadworks</string>
+    <string name="road_note">When you set off and along the way it tells you about closed roads, works, accidents and queues, and it looks for another way around what is closed. Only in Spain. Data: DGT, Servei Català de Trànsit, Ajuntament de Barcelona and Ayuntamiento de Madrid. The arrival time does not count the traffic.</string>
+    <string name="road_closed">Road closed</string>
+    <string name="road_works">Roadworks</string>
+    <string name="road_accident">Accident</string>
+    <string name="road_jam">Queues</string>
+    <string name="road_hazard">Hazard on the road</string>
+    <string name="road_snow">Snow or ice</string>
+    <string name="road_weather">Bad weather</string>
+    <string name="road_event_on">%1$s on %2$s</string>
+    <string name="road_event_at">%1$s, in %2$s</string>
+    <string name="road_voice_start">On your route: %1$s</string>
+    <string name="road_voice_ahead">Watch out. %1$s</string>
+    <string name="road_avoided">Going another way: %1$s is closed</string>
+    <string name="road_avoided_unnamed">Going another way: a road is closed</string>
+    <!-- After the two first ones: "Roadworks on N-340, in 12 km. Accident on C-58, in 30 km, and 2 more notices". -->
+    <plurals name="road_more">
+        <item quantity="one">and %d more notice</item>
+        <item quantity="other">and %d more notices</item>
+    </plurals>
+</resources>

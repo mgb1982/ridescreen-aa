@@ -34,6 +34,8 @@ object ValhallaRouter {
         alternatives: Int = 0,
         label: String = "",
         heading: Float? = null,
+        /** Points of roads not to be used: closed ones. */
+        exclude: List<FunRoutePlanner.LatLon> = emptyList(),
     ): List<OsrmRouter.Route> {
         val locations = JSONArray().apply {
             put(loc(fromLat, fromLon).apply { heading?.let { put("heading", it.toInt().mod(360)).put("heading_tolerance", 60) } })
@@ -58,6 +60,7 @@ object ValhallaRouter {
             put("directions_options", JSONObject().put("units", "kilometers"))
             val alt = alternatives.coerceIn(0, 3)
             if (alt > 0) put("alternates", alt)
+            if (exclude.isNotEmpty()) put("exclude_locations", JSONArray().apply { exclude.forEach { put(loc(it.lat, it.lon)) } })
         }
         LogBus.log(
             "[route] Valhalla profile=$profile avoidHwy=${options.avoidHighways} " +

@@ -1,10 +1,10 @@
 {
-  "name": "ridescreen-traffic",
+  "name": "ridescreen-road-events",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "deploy": "wrangler d1 migrations apply ridescreen-traffic --remote && wrangler deploy"
+    "deploy": "wrangler d1 migrations apply ridescreen-road-events --remote && wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "4.177.0"

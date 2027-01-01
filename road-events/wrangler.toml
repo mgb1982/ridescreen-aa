@@ -1,0 +1,16 @@
+name = "ridescreen-road-events"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+# Not deployed yet, and no workflow deploys it. Its address goes in the ROAD_EVENTS_URL repository variable, read by the app.
+workers_dev = true
+preview_urls = false
+
+# One source each minute, in turn: each one is read every five minutes (src/index.js, SOURCES).
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ridescreen-road-events"
+database_id = "to be filled in on the first deploy"
+migrations_dir = "migrations"

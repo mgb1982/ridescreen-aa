@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Sperrungen und Baustellen</string>
+    <string name="road_note">Warnt dich beim Start und unterwegs vor gesperrten Straßen, Baustellen, Unfällen und Staus und sucht bei einer Sperrung einen anderen Weg. Nur in Spanien. Daten: DGT, Servei Català de Trànsit, Ajuntament de Barcelona und Ayuntamiento de Madrid. Die Ankunftszeit berücksichtigt den Verkehr nicht.</string>
+    <string name="road_closed">Straße gesperrt</string>
+    <string name="road_works">Baustelle</string>
+    <string name="road_accident">Unfall</string>
+    <string name="road_jam">Stau</string>
+    <string name="road_hazard">Gefahr auf der Fahrbahn</string>
+    <string name="road_snow">Schnee oder Eis</string>
+    <string name="road_weather">Unwetter</string>
+    <string name="road_event_on">%1$s auf %2$s</string>
+    <string name="road_event_at">%1$s, in %2$s</string>
+    <string name="road_voice_start">Auf deiner Route: %1$s</string>
+    <string name="road_voice_ahead">Achtung. %1$s</string>
+    <string name="road_avoided">Du fährst anders: %1$s ist gesperrt</string>
+    <string name="road_avoided_unnamed">Du fährst anders: Eine Straße ist gesperrt</string>
+    <plurals name="road_more">
+        <item quantity="one">und %d weitere Meldung</item>
+        <item quantity="other">und %d weitere Meldungen</item>
+    </plurals>
+</resources>

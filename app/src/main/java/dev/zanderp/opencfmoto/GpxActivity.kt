@@ -477,6 +477,15 @@ class GpxActivity : AppCompatActivity() {
             MapPrefs.setCurvyRoute(this, false)
             refreshSettingsUi()
         }
+        findViewById<View>(R.id.gpx_road_box).visibility = if (RoadNotices.available) View.VISIBLE else View.GONE
+        findViewById<MaterialButton>(R.id.gpx_road_on).setOnClickListener {
+            MapPrefs.setRoadNotices(this, true)
+            refreshSettingsUi()
+        }
+        findViewById<MaterialButton>(R.id.gpx_road_off).setOnClickListener {
+            MapPrefs.setRoadNotices(this, false)
+            refreshSettingsUi()
+        }
         findViewById<MaterialButton>(R.id.gpx_circuit_30).setOnClickListener {
             MapPrefs.setFunCircuitKm(this, 30)
             refreshSettingsUi()
@@ -594,6 +603,11 @@ class GpxActivity : AppCompatActivity() {
             MapPrefs.curvyRoute(this),
             R.id.gpx_curvy_on to true,
             R.id.gpx_curvy_off to false,
+        )
+        highlight(
+            MapPrefs.roadNotices(this),
+            R.id.gpx_road_on to true,
+            R.id.gpx_road_off to false,
         )
         highlight(
             nearestCircuitKm(MapPrefs.funCircuitKm(this)),

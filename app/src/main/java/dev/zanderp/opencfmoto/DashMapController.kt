@@ -103,7 +103,7 @@ class DashMapController(
     private var destMarker: Marker? = null
     private val pinMarkers = ArrayList<Marker>()
     private val cameraMarkers = ArrayList<Marker>()
-    private val cameraIcons = HashMap<SpeedCamera.Kind, Drawable>()
+    private val cameraIcons = HashMap<String, Drawable>()
     private val groupMarkers = ArrayList<Marker>()
     private var buildings3d = true
     private var lastBearing = 0f
@@ -315,7 +315,7 @@ class DashMapController(
     }
 
     /** Speed cameras, with the picture of each kind. */
-    fun setCameras(pins: List<MapCameraPin>) {
+    fun setCameras(pins: List<MapRoadPin>) {
         if (destroyed) return
         for (m in cameraMarkers) map.overlays.remove(m)
         cameraMarkers.clear()
@@ -323,7 +323,7 @@ class DashMapController(
             val mk = Marker(map).apply {
                 position = GeoPoint(p.lat, p.lon)
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                icon = cameraIcons.getOrPut(p.kind) { BitmapDrawable(context.resources, CameraIcon.bitmap(p.kind, dp(12f))) }
+                icon = cameraIcons.getOrPut(p.picture) { BitmapDrawable(context.resources, p.bitmap(dp(12f))) }
                 // Nothing to open on a tap.
                 setOnMarkerClickListener { _, _ -> true }
             }

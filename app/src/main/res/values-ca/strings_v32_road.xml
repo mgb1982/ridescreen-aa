@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Closures and works on the route (v3.2): the switch, what there is on the road, and what is said of it. -->
+    <string name="road_title">Talls i obres</string>
+    <string name="road_note">T’avisa en començar la ruta i pel camí de carreteres tallades, obres, accidents i retencions, i busca un altre camí si hi ha un tall. Només a Espanya. Dades: DGT, Servei Català de Trànsit, Ajuntament de Barcelona i Ayuntamiento de Madrid. L’hora d’arribada no compta el trànsit.</string>
+    <string name="road_closed">Carretera tallada</string>
+    <string name="road_works">Obres</string>
+    <string name="road_accident">Accident</string>
+    <string name="road_jam">Retencions</string>
+    <string name="road_hazard">Perill a la calçada</string>
+    <string name="road_snow">Neu o gel</string>
+    <string name="road_weather">Mal temps</string>
+    <string name="road_event_on">%1$s a %2$s</string>
+    <string name="road_event_at">%1$s, a %2$s</string>
+    <string name="road_voice_start">A la teva ruta: %1$s</string>
+    <string name="road_voice_ahead">Atenció. %1$s</string>
+    <string name="road_avoided">Vas per un altre costat: hi ha un tall a %1$s</string>
+    <string name="road_avoided_unnamed">Vas per un altre costat: hi ha una carretera tallada</string>
+    <!-- After the two first ones: "Roadworks on N-340, in 12 km. Accident on C-58, in 30 km, and 2 more notices". -->
+    <plurals name="road_more">
+        <item quantity="one">i %d avís més</item>
+        <item quantity="many">i %d avisos més</item>
+        <item quantity="other">i %d avisos més</item>
+    </plurals>
+</resources>

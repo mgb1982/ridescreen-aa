@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Zamknięcia i roboty</string>
+    <string name="road_note">Na starcie i po drodze ostrzega o zamkniętych drogach, robotach, wypadkach i korkach, a gdy coś jest zamknięte, szuka innej trasy. Tylko w Hiszpanii. Dane: DGT, Servei Català de Trànsit, Ajuntament de Barcelona i Ayuntamiento de Madrid. Godzina przyjazdu nie uwzględnia ruchu.</string>
+    <string name="road_closed">Droga zamknięta</string>
+    <string name="road_works">Roboty drogowe</string>
+    <string name="road_accident">Wypadek</string>
+    <string name="road_jam">Korki</string>
+    <string name="road_hazard">Niebezpieczeństwo na drodze</string>
+    <string name="road_snow">Śnieg lub lód</string>
+    <string name="road_weather">Zła pogoda</string>
+    <string name="road_event_on">%1$s na %2$s</string>
+    <string name="road_event_at">%1$s, za %2$s</string>
+    <string name="road_voice_start">Na twojej trasie: %1$s</string>
+    <string name="road_voice_ahead">Uwaga. %1$s</string>
+    <string name="road_avoided">Jedziesz inaczej: zamknięte na %1$s</string>
+    <string name="road_avoided_unnamed">Jedziesz inaczej: jedna z dróg jest zamknięta</string>
+    <plurals name="road_more">
+        <item quantity="one">i jeszcze %d ostrzeżenie</item>
+        <item quantity="few">i jeszcze %d ostrzeżenia</item>
+        <item quantity="many">i jeszcze %d ostrzeżeń</item>
+        <item quantity="other">i jeszcze %d ostrzeżenia</item>
+    </plurals>
+</resources>

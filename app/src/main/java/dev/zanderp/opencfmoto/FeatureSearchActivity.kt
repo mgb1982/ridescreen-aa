@@ -100,6 +100,7 @@ class FeatureSearchActivity : AppCompatActivity() {
         "check_update", "update_watch_app" -> BuildConfig.SELF_UPDATE
         "group_ride", "group_create", "group_join", "group_scan_qr", "group_voice", "group_share_code", "group_share_route", "group_profile", "group_leave" -> GroupRide.available
         "live_share" -> LiveShare.available
+        "road_notices" -> RoadNotices.available
         "crash_test_sms" -> CrashDetector.smsSupported
         "background_location" -> BackgroundLocationAsk.missing(this)
         "move_from_other_app" -> MoveInActivity.possible(this)

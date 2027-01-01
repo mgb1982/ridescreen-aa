@@ -69,7 +69,7 @@ class MapLibreDashController(
     private var meBearing = 0f
     private var dest: LatLng? = null
     private var pins: List<Pair<String, LatLng>> = emptyList()
-    private var cameraPins: List<MapCameraPin> = emptyList()
+    private var cameraPins: List<MapRoadPin> = emptyList()
     private class GroupPin(val ll: LatLng, val key: String, val bmp: Bitmap)
     private var groupPins: List<GroupPin> = emptyList()
     private val groupImages = HashSet<String>()
@@ -196,7 +196,7 @@ class MapLibreDashController(
         pushPins()
     }
 
-    fun setCameras(pins: List<MapCameraPin>) {
+    fun setCameras(pins: List<MapRoadPin>) {
         cameraPins = pins
         pushCameras()
     }
@@ -649,9 +649,12 @@ class MapLibreDashController(
         drawableToBitmap(R.drawable.ic_dest_pin)?.let { style.addImage(IMG_DEST, it) }
         // On the dash in its own pixels, as the arrow: read from a metre away.
         val r = if (onDash) (mapView.height / 30f).coerceIn(13f, 30f) else 12f * context.resources.displayMetrics.density
-        for (kind in SpeedCamera.Kind.entries) style.addImage(CameraIcon.key(kind), CameraIcon.bitmap(kind, r).also {
-            if (onDash) it.density = android.util.DisplayMetrics.DENSITY_DEFAULT
-        })
+        fun add(key: String, picture: Bitmap) {
+            if (onDash) picture.density = android.util.DisplayMetrics.DENSITY_DEFAULT
+            style.addImage(key, picture)
+        }
+        for (kind in SpeedCamera.Kind.entries) add(CameraIcon.key(kind), CameraIcon.bitmap(kind, r))
+        for (look in RoadEventIcon.Look.entries) add(look.key, RoadEventIcon.bitmap(look, r))
     }
 
     private fun drawableToBitmap(resId: Int, px: Int? = null): Bitmap? {
@@ -697,7 +700,7 @@ class MapLibreDashController(
         if (!styleReady) return
         val features = cameraPins.map { p ->
             Feature.fromGeometry(Point.fromLngLat(p.lon, p.lat)).also {
-                it.addStringProperty("img", CameraIcon.key(p.kind))
+                it.addStringProperty("img", p.picture)
             }
         }
         (style.getSource(SRC_CAMERAS) as? GeoJsonSource)
