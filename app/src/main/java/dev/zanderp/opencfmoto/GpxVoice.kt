@@ -85,7 +85,7 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
             val d = turn.distanceFromRiderM
             calls.update(turn.route, turn.index, turn.distanceAlongM, d, speedMps, turn.major, turn.exact, turn.once)?.let { call ->
                 val logged = if (call == TurnCalls.Call.NOW) "now" else "in ${GpxNav.roundedSpokenDistance(d, units)}"
-                speak(TurnCalls.phrase(call, turn, units, MapPhrases.current()), logged = "turn ${turn.dir} $logged")
+                speak(TurnCalls.phrase(call, turn, units, MapPhrases.current(), calls.told), logged = "turn ${turn.dir} $logged")
             }
         }
         val wpt = p.nextWaypoint

@@ -18,6 +18,9 @@ class TurnCalls {
     /** The last thing said about the turn that comes next. */
     var said: Call? = null
         private set
+    /** At the turn itself: it was told ahead, and with it the one that follows. */
+    var told = false
+        private set
 
     /**
      * One fix on the route: what to say now, if anything. [exact]: [index] names the turn. In a plain GPX the bends are found
@@ -31,7 +34,7 @@ class TurnCalls {
         if (said == Call.NOW || once && said == Call.AHEAD || !distance.isFinite()) return null
         val speed = speedMps.takeIf { it.isFinite() }?.coerceAtLeast(0f) ?: 0f
         val now = nowM(speed)
-        if (distance <= now) return Call.NOW.also { said = it }
+        if (distance <= now) return Call.NOW.also { told = said == Call.AHEAD; said = it }
         if (said == Call.AHEAD) return null
         val ahead = aheadM(speed)
         if (distance <= ahead) return if (distance - now >= maxOf(speed * GAP_S, 25.0)) Call.AHEAD.also { said = it } else null
@@ -52,8 +55,9 @@ class TurnCalls {
         fun nowM(speedMps: Float): Double = (speedMps * 4.0).coerceIn(30.0, 140.0)
 
         /** What is said. At the turn itself it is short: no street and no places, only the number of an exit. */
-        fun phrase(call: Call, turn: GpxNav.TurnCue, units: MapUnits, words: MapPhrases): String {
-            val next = turn.then?.let { words.andThen(it.instr) }.orEmpty()
+        fun phrase(call: Call, turn: GpxNav.TurnCue, units: MapUnits, words: MapPhrases, told: Boolean = false): String {
+            // The one that follows is said once: with the turn ahead, or at the turn if there was no time before.
+            val next = turn.then?.takeIf { call == Call.AHEAD || (call == Call.NOW && !told) }?.let { words.andThen(it.instr) }.orEmpty()
             val m = turn.distanceFromRiderM.let { if (call == Call.FAR) Math.round(it / 500) * 500.0 else it }   // "2 kilometres", not "1.9"
             return if (call == Call.NOW) (turn.instrNow.ifBlank { words.dirPhrase(turn.dir) } + next).replaceFirstChar { it.uppercase() }
             else words.inDistance(GpxNav.roundedSpokenDistance(m, units), turn.instr.ifBlank { words.dirPhrase(turn.dir) } + next)

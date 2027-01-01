@@ -21,7 +21,7 @@ class FeatureWordsTest {
         fun say(r: Int) = HubEntries.cleanTitle(FeatureMatch.plain(s.getValue(names.getValue(r))))
         val all = Features.all.map { f -> f.id to FeatureMatch.Entry(say(f.title), words[f.id].orEmpty(), (if (f.sub == 0) "" else say(f.sub).lineSequence().first()) + " " + f.path.joinToString(" ", transform = ::say)) }
         return asked.entries.joinToString("") { (q, want) ->
-            val first = all.map { it.first to FeatureMatch.score(q, it.second) }.filter { it.second > 0 }.sortedByDescending { it.second }.take(3).map { it.first }
+            val first = FeatureMatch.find(q, all) { it.second }.take(3).map { it.first }
             if (want.split('|').any { it in first }) "" else "\"$q\" → $first, not $want\n"
         }
     }

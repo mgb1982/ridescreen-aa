@@ -35,6 +35,19 @@ class FeatureMatchTest {
         assertFalse(FeatureMatch.near("radar", "rueda"))
     }
     @Test fun everyWordCounts() = assertEquals(emptyList<FeatureMatch.Entry>(), find("botones gasolina"))
+    @Test fun ratherTheMostOfItThanNothing() {
+        fun some(q: String) = FeatureMatch.find(q, all) { it }
+        assertEquals(listOf(handlebar), some("botones gasolina"))
+        assertEquals(listOf(limit), some("dónde está lo del límite de velocidad"))
+        assertEquals(listOf(limit), some("quitar limite velocidad"))
+        assertEquals(emptyList<FeatureMatch.Entry>(), some("gasolina"))
+        assertEquals(listOf(film), some("intro"))
+    }
+    @Test fun lettersOfTheirOwn() {
+        assertTrue(FeatureMatch.score("glosnosc", FeatureMatch.Entry("Głośność", emptyList(), "")) > 0)
+        assertTrue(FeatureMatch.score("strasse", FeatureMatch.Entry("Straße", emptyList(), "")) > 0)
+        assertTrue(FeatureMatch.score("isik", FeatureMatch.Entry("Işık", emptyList(), "")) > 0)
+    }
     @Test fun nothingTypedFindsNothing() = assertEquals(emptyList<FeatureMatch.Entry>(), find("  "))
     @Test fun withoutSpaces() = assertTrue(FeatureMatch.score("限速", FeatureMatch.Entry("语音限速提醒", emptyList(), "")) > 0)
 }

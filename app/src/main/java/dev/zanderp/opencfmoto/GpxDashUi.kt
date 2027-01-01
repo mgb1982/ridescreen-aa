@@ -305,6 +305,11 @@ class GpxDashUi(
         var groupShown = false
         var groupNear: List<Double> = emptyList()
         var zoomNow = 0.0
+        // The turn that comes next, and how much closer than by the speed the map is because of it.
+        var turnAheadM: Double? = null
+        var closer = 0.0
+        var closerAt = 0L
+        val routeBar = root.findViewById<View>(R.id.gpx_hud_bottom)
         fun refreshGroup() {
             seenGroupRev = GroupRide.revision
             val g = GroupRide.dashMarks()
@@ -336,7 +341,21 @@ class GpxDashUi(
             val bySpeed = if (dashLocal.ownStyle) z else z.coerceAtMost(DASH_MAX_ZOOM)
             // On the way somewhere the turn rules the zoom, unless a design next to the map tells the rest.
             val free = liveMode == GpxSession.Mode.FREE_RIDE || DashOnMap.windowed
-            if (groupNear.isEmpty() || !free) { zoomNow = 0.0; return bySpeed }
+            if (!free) {
+                // What is seen in front of the rider: over the bar, and under the card where it goes from side to side.
+                val cover = if (routeBar.visibility == View.VISIBLE && routeBar.height > 0) (mapHost.height - routeBar.top).coerceAtLeast(0) else 0
+                val card = if (TallLayout.isTall(root.width, root.height) && maneuverRow.visibility == View.VISIBLE) maneuverRow.bottom else 0
+                val ahead = (Glide.riderY(mapHost.height, cover) - card).toInt()
+                val to = GpxNav.turnZoom(z, turnAheadM, lastLoc?.latitude ?: 41.0, ahead, across).let { if (dashLocal.ownStyle) it else it.coerceAtMost(DASH_MAX_ZOOM) }
+                // Little by little, there and back.
+                val t = SystemClock.elapsedRealtime()
+                val share = if (closerAt == 0L) 1.0 else 1 - Math.exp(-(t - closerAt) / 6_000.0)
+                closerAt = t
+                closer += (maxOf(0.0, to - bySpeed) - closer) * share
+                zoomNow = 0.0
+                return bySpeed + closer
+            }
+            if (groupNear.isEmpty()) { zoomNow = 0.0; return bySpeed }
             val wanted = GpxNav.groupZoom(bySpeed, lastLoc?.latitude ?: 41.0, minOf(mapHost.width, mapHost.height), groupNear)
             // Little by little: a rider who joins or drops out must not make the map jump.
             zoomNow = if (zoomNow == 0.0) wanted else zoomNow + (wanted - zoomNow) * 0.3
@@ -2767,6 +2786,7 @@ class GpxDashUi(
                         context.getString(R.string.map_dash_hud_free_ride, GpxNav.formatSpeed(speedKmh, units), GpxNav.speedUnitLabel(units), GpxNav.formatSpeed(rideStats.avgKmh(), units))
                 }
                 if (speedGone) statusView.text = context.getString(R.string.map_dash_no_gps)
+                turnAheadM = prog?.takeIf { it.offTrackM < 40 }?.upcomingTurn?.takeIf { it.exact }?.distanceFromRiderM
                 applyProgress(prog, speedKmh, loc)
                 // After the turns, which are worth more: with one about to be said, or being said, the bend is only drawn or waits.
                 bendToSay?.let { w ->

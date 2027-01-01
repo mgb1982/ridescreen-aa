@@ -49,7 +49,7 @@ class GuidanceRideTest {
                 cues.lastOrNull()?.takeIf { it.index == c.index }?.let { assertEquals("at $at", c.distanceAlongM - at, c.distanceFromRiderM, 25.0) }
                 if (cues.lastOrNull()?.index != c.index) cues.add(c)
                 calls.update(c.route, c.index, c.distanceAlongM, c.distanceFromRiderM, v.toFloat(), c.major, c.exact, c.once)?.let {
-                    said.add(Said(it, c.index, at, c.distanceFromRiderM, TurnCalls.phrase(it, c, MapUnits.METRIC, words)))
+                    said.add(Said(it, c.index, at, c.distanceFromRiderM, TurnCalls.phrase(it, c, MapUnits.METRIC, words, calls.told)))
                 }
             }
             at += v; t += 1.0
@@ -83,6 +83,15 @@ class GuidanceRideTest {
         // The short one keeps the number and leaves out the places.
         assertTrue(said.any { Regex("""^Toma la salida \d+\w*(, y después .+)?$""").matches(it) })
         assertTrue(said.none { it.contains(Regex("""\b[A-Z]{1,3}-\d""")) })   // "A-42" is read "A minus 42"
+    }
+
+    @Test fun twoTurnsInARowAreToldTogetherAndOnlyOnce() {
+        val rides = listOf("bcn-terrassa", "girona-figueres", "madrid-toledo", "milano-bergamo").map { ride(osrm(it)) }
+        assertTrue(rides.any { r -> r.said.any { it.call == TurnCalls.Call.AHEAD && ", y después " in it.text } })
+        for (r in rides) for ((_, all) in r.said.groupBy { it.index }) {
+            assertTrue(all.map { it.text }.toString(), all.count { ", y después " in it.text } <= 1)
+            assertTrue(all.none { it.call == TurnCalls.Call.FAR && ", y después " in it.text })
+        }
     }
 
     @Test fun theArrivalTimeStaysPutWhenTheRideGoesAsPlanned() {

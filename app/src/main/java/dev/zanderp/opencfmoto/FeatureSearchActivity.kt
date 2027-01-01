@@ -118,9 +118,10 @@ class FeatureSearchActivity : AppCompatActivity() {
             Features.asked.filter { it !in seen }.mapNotNull { id -> rows.firstOrNull { it.f.id == id } }.forEach { list.addView(card(it)) }
             return
         }
-        val found = rows.map { it to FeatureMatch.score(q, it.entry) }.filter { it.second > 0 }.sortedByDescending { it.second }.take(MOST)
-        if (found.isEmpty()) { heading(R.string.fs_none); return }
-        found.forEach { list.addView(card(it.first)) }
+        val found = FeatureMatch.find(q, rows) { it.entry }.take(MOST)
+        // Never a page with no way out: Help, and telling us what is missing.
+        if (found.isEmpty()) { heading(R.string.fs_none); OUT.mapNotNull { id -> rows.firstOrNull { it.f.id == id } }.forEach { list.addView(card(it)) }; return }
+        found.forEach { list.addView(card(it)) }
     }
 
     private fun heading(text: Int) {
@@ -174,6 +175,7 @@ class FeatureSearchActivity : AppCompatActivity() {
     companion object {
         private const val PREFS = "feature_search"
         private const val MOST = 30
+        private val OUT = listOf("guide", "report_problem")
         fun start(ctx: Context) = ctx.startActivity(Intent(ctx, FeatureSearchActivity::class.java))
     }
 }

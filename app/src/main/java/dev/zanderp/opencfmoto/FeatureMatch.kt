@@ -20,8 +20,25 @@ internal object FeatureMatch {
 
     fun tokens(s: String): List<String> =
         Normalizer.normalize(s.lowercase(Locale.ROOT), Normalizer.Form.NFD).replace(MARKS, "")
+            // Letters that are not an accent over another one (Polish, Turkish, German).
+            .replace('ł', 'l').replace('ı', 'i').replace("ß", "ss")
             // Written in all ways, and one word for everybody.
             .replace(WIFI, "wifi").split(CUTS).filter { it.isNotEmpty() }
+
+    /**
+     * What is found, the best first. Everything typed has to be there; if nothing has it all, those that have the most of it:
+     * one word too many must not leave the rider with an empty page.
+     */
+    fun <T> find(query: String, among: List<T>, entry: (T) -> Entry): List<T> {
+        fun by(q: String) = among.map { it to score(q, entry(it)) }.filter { it.second > 0 }
+        val all = by(query)
+        if (all.isNotEmpty()) return all.sortedByDescending { it.second }.map { it.first }
+        val asked = tokens(query).filterNot { it in SMALL || it.length < 3 && it[0].isAscii() }.distinct()
+        if (asked.size < 2) return emptyList()
+        val some = asked.flatMap(::by).groupBy({ it.first }, { it.second })
+        val most = some.values.maxOfOrNull { it.size } ?: return emptyList()
+        return some.filterValues { it.size == most }.entries.sortedByDescending { it.value.sum() }.map { it.key }
+    }
 
     /** 0 = not it; the higher the better. */
     fun score(query: String, e: Entry): Int {
@@ -83,5 +100,5 @@ internal object FeatureMatch {
     private val WIFI = Regex("wi[-‑– ]fi")
     private val CUTS = Regex("[^\\p{L}\\p{N}]+")
     /** Words that say nothing, in the languages that have them short. */
-    private val SMALL = setOf("de", "del", "la", "el", "los", "las", "en", "a", "al", "y", "o", "un", "una", "para", "por", "con", "the", "of", "to", "in", "on", "and", "for", "my", "mi", "di", "da", "do", "il", "le", "les", "der", "die", "das", "und", "et", "i", "e", "amb", "per")
+    private val SMALL = setOf("de", "del", "la", "el", "los", "las", "en", "a", "al", "y", "o", "un", "una", "para", "por", "con", "the", "of", "to", "in", "on", "and", "for", "my", "mi", "di", "da", "do", "il", "le", "les", "der", "die", "das", "und", "et", "i", "e", "amb", "per", "donde", "esta", "estan", "que", "como", "lo", "se", "es", "hay", "quiero", "poner", "cambiar", "where", "is", "how", "what", "change", "set", "dove", "come", "ou", "est", "comment", "wo", "ist", "wie", "onde", "fica", "com")
 }

@@ -511,7 +511,8 @@ class GpxNav(
         for (n in s + 1..all.lastIndex) {
             val next = all[n]
             val gap = cumDistM[stepIndex[n]] - cumDistM[stepIndex[s]]
-            if (gap > THEN_M || next.maneuverType == "arrive") return null
+            val seconds = secondsFrom?.let { it[s] - it[n] } ?: (gap / THEN_MPS)
+            if (gap > THEN_MAX_M || (gap > THEN_MIN_M && seconds >= THEN_S) || next.maneuverType == "arrive") return null
             if (next.maneuverType == "depart" || next.maneuverType == "merge" || !isDecision(next.maneuverType, next.modifier)) continue
             val dir = dirFor(next.maneuverType, next.modifier, next.sign)
             if (dir == TurnDir.STRAIGHT || dir == TurnDir.CONTINUE) continue
@@ -559,7 +560,11 @@ class GpxNav(
         private val ONCE = setOf(TurnDir.MERGE_LEFT, TurnDir.MERGE_RIGHT, TurnDir.STRAIGHT, TurnDir.CONTINUE)
         private val BY_NUMBER = setOf("merge", "on ramp", "off ramp", "fork")
         /** A turn this near after another is said with it (m). */
-        private const val THEN_M = 150.0
+        /** Less than 10 s from one turn to the next, by the router's times: both are said at once. The same as on the iPhone. */
+        private const val THEN_S = 10.0
+        private const val THEN_MIN_M = 120.0
+        private const val THEN_MAX_M = 400.0
+        private const val THEN_MPS = 15.0
         /** With no time from the router, a usual pace; what this ride really takes comes from [RidePace]. */
         private const val CRUISE_MPS = 50.0 / 3.6
         private val routes = java.util.concurrent.atomic.AtomicInteger()
@@ -834,10 +839,20 @@ class GpxNav(
          */
         fun dashZoom(speedKmh: Float, lat: Double, widthPx: Int = 800): Double {
             val share = ((speedKmh - 20f) / 90f).coerceIn(0f, 1f).toDouble()
-            val across = 450.0 * Math.pow(4.0, share)
-            val perPixel = across / widthPx.coerceAtLeast(1)
-            return Math.log(156_543.034 * Math.cos(Math.toRadians(lat)) / perPixel) / Math.log(2.0)
+            return zoomAcross(450.0 * Math.pow(4.0, share), lat, widthPx)
         }
+
+        /**
+         * On the way to a turn the map comes closer, down to the zoom of low speed, with the turn always in sight: the way to
+         * it and a third more have to fit in the [aheadPx] in front of the rider. At 110 km/h an exit was a hair in a map of two
+         * kilometres. By the width of the dash, as first tried, the turn was off the top of a low one until 100 m before it.
+         */
+        fun turnZoom(speedZoom: Double, turnM: Double?, lat: Double, aheadPx: Int, widthPx: Int = 800): Double =
+            if (turnM == null || !turnM.isFinite() || turnM < 0 || aheadPx <= 0) speedZoom
+            else maxOf(speedZoom, minOf(dashZoom(0f, lat, widthPx), zoomAcross(maxOf(1.0, turnM) * 1.33, lat, aheadPx)))
+
+        private fun zoomAcross(meters: Double, lat: Double, widthPx: Int): Double =
+            Math.log(156_543.034 * Math.cos(Math.toRadians(lat)) / (meters / widthPx.coerceAtLeast(1))) / Math.log(2.0)
 
         /**
          * The dash zoom in a group ride: [speedZoom] opened until the [nearest] three riders within [GROUP_REACH_M] fit in
