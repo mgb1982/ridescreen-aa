@@ -15,6 +15,13 @@ import java.io.File
 import java.io.IOException
 
 class MoveRulesTest {
+    @Test fun `with both copies only the Play one stands back, and only from connecting by itself`() {
+        assertTrue(MoveRules.standsBack("play", otherInstalled = true, byItself = true))
+        assertFalse(MoveRules.standsBack("play", otherInstalled = true, byItself = false))
+        assertFalse(MoveRules.standsBack("play", otherInstalled = false, byItself = true))
+        assertFalse(MoveRules.standsBack("github", otherInstalled = true, byItself = true))
+    }
+
     @get:Rule val tmp = TemporaryFolder()
 
     private val outside = MoveRules.OUTSIDE

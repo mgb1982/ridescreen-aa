@@ -3,6 +3,7 @@
     <string name="other_copy_title">Tens una altra còpia instal·lada</string>
     <string name="other_copy_body">En aquest mòbil també hi ha \"%1$s\", la versió de fora de Google Play. Amb les dues alhora, la connexió amb la moto pot fallar.\n\nPer portar-hi motos, viatges i ajustaments:\n1. Obre l’altra i ves a Ajustaments ▸ %2$s ▸ %3$s.\n2. Aquí, toca «%4$s» i tria aquest fitxer.\n3. Desinstal·la l’altra.\n\nSi fas servir el rellotge, instal·la-hi la versió de Google Play.</string>
     <string name="other_copy_ok">Entesos</string>
+    <string name="other_copy_waits">Tens instal·lades les dues versions de RideScreen. Aquesta no es connecta sola: toca Connecta o desinstal·la l’altra.</string>
     <string name="tv_how_pick">Uneix en ordre els clips que has gravat durant aquest viatge (ulleres, càmera d’acció, mòbil…), amb la ruta, la posició, la velocitat i l’hora al damunt. Tu tries els vídeos: l’app només veu els que marquis.</string>
     <string name="tv_pick_clips">Tria vídeos</string>
     <string name="tv_none_picked">Cap dels vídeos triats és de l’hora d’aquest viatge.</string>

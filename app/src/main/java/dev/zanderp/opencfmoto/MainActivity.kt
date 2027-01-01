@@ -1136,6 +1136,8 @@ class MainActivity : AppCompatActivity() {
         }
         // Maintenance status only changes with rides / edits: once per resume, not every 5 s tick.
         renderMaint()
+        // Why this copy doesn't connect by itself, next to the button that does.
+        findViewById<View?>(R.id.other_copy_note)?.visibility = if (OtherCopy.holdsBack(this)) View.VISIBLE else View.GONE
         try { YearInReview.maybeNotify(this) } catch (_: Exception) {}
         // The active bike (and its name) may have changed in the Garage — reflect it on the label and
         // the Connect button.
@@ -1272,6 +1274,9 @@ class MainActivity : AppCompatActivity() {
             logAutoConnectSkipOnce("no bike paired")
             return
         }
+        // Before looking for the bike: the lookout can open a Wi-Fi Direct link of its own. Not latched, so it
+        // connects again once the other copy is gone.
+        if (OtherCopy.holdsBack(this)) return
         if (ConnectMode.load(this) == ConnectMode.ANDROID_AUTO && !SetupHelper.isAndroidAutoInstalled(this)) {
             logAutoConnectSkipOnce("Android Auto not installed")
             return

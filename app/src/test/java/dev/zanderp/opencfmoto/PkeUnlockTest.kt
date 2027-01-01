@@ -8,6 +8,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PkeUnlockTest {
+    @Test fun `unlock when connecting leaves an open bike alone`() {
+        assertFalse(PkeUnlock.unlockNeeded(locked = false, rpmRunning = false, voltageRunning = false))
+        assertFalse(PkeUnlock.unlockNeeded(locked = true, rpmRunning = true, voltageRunning = false))
+        assertFalse(PkeUnlock.unlockNeeded(locked = null, rpmRunning = false, voltageRunning = true))
+        // Locked, or nothing known: as before. A voltage read minutes ago does not outweigh the box.
+        assertTrue(PkeUnlock.unlockNeeded(locked = true, rpmRunning = false, voltageRunning = true))
+        assertTrue(PkeUnlock.unlockNeeded(locked = null, rpmRunning = false, voltageRunning = false))
+    }
+
     @Test
     fun mcuIdMustBeExactlyOneHexEncodedAesBlock() {
         assertTrue(PkeUnlock.isValidMcuId("0123456789ABCDEF0123456789ABCDEF"))

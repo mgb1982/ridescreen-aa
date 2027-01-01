@@ -883,6 +883,19 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <!-- Google Play build with the other copy installed: why nothing connects by itself (OtherCopy). -->
+    <TextView
+        android:id="@+id/other_copy_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:text="@string/other_copy_waits"
+        android:textColor="@color/status_busy"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
     <!-- Connect becomes Disconnect while linking or projecting. Pinned like a thumb button. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_connect"

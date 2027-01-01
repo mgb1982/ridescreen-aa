@@ -3,6 +3,7 @@
     <string name="other_copy_title">Van egy másik telepített példányod</string>
     <string name="other_copy_body">Ezen a telefonon ott van a(z) \"%1$s\" is, a Google Play-en kívüli verzió. Ha a kettő egyszerre van fent, a motorral való kapcsolat megszakadhat.\n\nA motorjaid, túráid és beállításaid átviteléhez:\n1. Nyisd meg a másikat, és menj ide: Beállítások ▸ %2$s ▸ %3$s.\n2. Itt koppints erre: „%4$s”, és válaszd ki azt a fájlt.\n3. Távolítsd el a másikat.\n\nHa használod az órát, telepítsd rá a Google Play-es verziót.</string>
     <string name="other_copy_ok">Értem</string>
+    <string name="other_copy_waits">A RideScreen mindkét verziója telepítve van. Ez magától nem csatlakozik: koppints a Csatlakozás gombra, vagy távolítsd el a másikat.</string>
     <string name="tv_how_pick">Időrendben összefűzi a túra alatt felvett klipeket (szemüveg, akciókamera, telefon…), az útvonaladdal, pozíciódal, sebességeddel és az idővel a képen. Te választod ki a videókat: az app csak azokat látja, amelyeket megjelölsz.</string>
     <string name="tv_pick_clips">Videók kiválasztása</string>
     <string name="tv_none_picked">A kiválasztott videók egyike sem ennek a túrának az idejéből való.</string>

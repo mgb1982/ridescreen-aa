@@ -153,16 +153,17 @@ object PkeUnlockUi {
 
     /**
      * One-step Connect: when the rider turned on "Unlock when connecting", a Connect tap also unlocks the
-     * bike, in parallel with the connection (it never delays or blocks it). Called only from an explicit
+     * bike unless it is already open ([PkeUnlock.unlockNeeded]), in parallel with the connection (it never delays or blocks it). Called only from an explicit
      * tap (the Connect button or the widget), never from auto-connect or the Bluetooth trigger: coming
      * into range must not open the bike.
      */
     fun unlockWithConnect(app: Context) {
         if (!PkeUnlock.unlockOnConnect(app)) return
         if (PkeBattery.code(app).length < 8 || !PkeUnlock.isValidMcuId(PkeUnlock.mcuId(app))) return
-        LogBus.log("[PKE-unlock] Connect tapped — unlocking the bike in parallel")
+        LogBus.log("[PKE-unlock] Connect tapped — unlocking the bike in parallel if it is locked")
         io.execute {
-            val res = PkeUnlock.send(app, PkeUnlock.Action.UNLOCK)
+            val res = PkeUnlock.send(app, PkeUnlock.Action.UNLOCK, onlyIfClosed = true)
+            if (res.leftAlone) return@execute
             main.post {
                 Toast.makeText(app, resultText(app, PkeUnlock.Action.UNLOCK, res), toastLength(res)).show()
             }
