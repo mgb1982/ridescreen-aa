@@ -13,7 +13,9 @@ import android.graphics.drawable.Drawable
 import kotlin.math.min
 
 /** The arrow of a turn (see [ManeuverShape]). [byTheRight] is only for the U-turn. */
-class ManeuverIcon(val dir: GpxNav.TurnDir, val byTheRight: Boolean = false) : Drawable() {
+class ManeuverIcon private constructor(shape: ManeuverShape?) : Drawable() {
+    constructor(dir: GpxNav.TurnDir, byTheRight: Boolean = false) : this(ManeuverShape.of(dir, byTheRight))
+
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE; style = Paint.Style.STROKE; strokeWidth = ManeuverShape.WAY_WIDTH; strokeCap = Paint.Cap.BUTT; strokeJoin = Paint.Join.ROUND
     }
@@ -24,7 +26,7 @@ class ManeuverIcon(val dir: GpxNav.TurnDir, val byTheRight: Boolean = false) : D
     private val head = Path()
 
     init {
-        ManeuverShape.of(dir, byTheRight)?.let { s ->
+        shape?.let { s ->
             trace(s.way, way)
             s.rest?.let { trace(it, other) }
             head.moveTo(s.head[0], s.head[1]); head.lineTo(s.head[2], s.head[3]); head.lineTo(s.head[4], s.head[5]); head.close()
@@ -36,6 +38,7 @@ class ManeuverIcon(val dir: GpxNav.TurnDir, val byTheRight: Boolean = false) : D
             'M' -> path.moveTo(v[0], v[1])
             'L' -> path.lineTo(v[0], v[1])
             'Q' -> path.quadTo(v[0], v[1], v[2], v[3])
+            'C' -> path.cubicTo(v[0], v[1], v[2], v[3], v[4], v[5])
         }
     }
 
@@ -56,6 +59,9 @@ class ManeuverIcon(val dir: GpxNav.TurnDir, val byTheRight: Boolean = false) : D
     @Deprecated("Deprecated in Java") override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 
     companion object {
+        /** One of the arrows of a lane ([ManeuverShape.lane]). */
+        fun lane(deg: Int): ManeuverIcon = ManeuverIcon(ManeuverShape.lane(deg))
+
         /** The icon of a turn, whichever it is: the one drawn here, the roundabout's own, or the flag of the destination. */
         fun of(context: Context, dir: GpxNav.TurnDir, round: TurnShape.Round?, uturnToRight: Boolean?): Drawable? {
             val left = DrivingSide.isLeft(context)
@@ -70,7 +76,8 @@ class ManeuverIcon(val dir: GpxNav.TurnDir, val byTheRight: Boolean = false) : D
 
 /**
  * The lanes of a turn, left to right, as painted on the road: the good ones framed and bright, the others dim. They were a
- * line of letters with only the good ones, which said "go to the right" but not how many lanes there were.
+ * line of letters with only the good ones, which said "go to the right" but not how many lanes there were. The arrows of one
+ * lane share their trunk, and the one to follow goes on top.
  */
 class LaneRow(val lanes: List<OsrmRouter.Lane>, private val turn: GpxNav.TurnDir, private val cell: Int) : Drawable() {
     private val frame = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFB74D.toInt(); style = Paint.Style.STROKE; strokeWidth = cell * 0.06f }
@@ -89,16 +96,32 @@ class LaneRow(val lanes: List<OsrmRouter.Lane>, private val turn: GpxNav.TurnDir
                 canvas.drawRoundRect(x + gap, bounds.top + gap, x + cell - gap, bounds.top + h - gap, r, r, ground)
                 canvas.drawRoundRect(x + gap, bounds.top + gap, x + cell - gap, bounds.top + h - gap, r, r, frame)
             }
-            val dirs = lane.indications.mapNotNull(GpxNav::laneDir).ifEmpty { listOf(GpxNav.TurnDir.STRAIGHT) }
+            val dirs = lane.indications.mapNotNull(GpxNav::laneDir).distinct().ifEmpty { listOf(GpxNav.TurnDir.STRAIGHT) }
             // Of a lane that is good for the turn and for going on, the arrow of the turn is the bright one.
-            val mine = dirs.filter { side(it) == side(turn) }.ifEmpty { dirs }
-            val pad = (cell * 0.19f).toInt()
-            val top = bounds.top + (h / 2).toInt() - cell / 2
-            for (d in dirs.sortedBy { it in mine }) ManeuverIcon(d).also {
+            val mine = lane.wanted?.let { w -> dirs.filter { it == GpxNav.laneDir(w) } } ?: dirs.filter { side(it) == side(turn) }.ifEmpty { dirs }
+            // As big as they fit (a turn on its own leaves the top empty), in the middle and with every trunk at the same height.
+            val box = ManeuverShape.bounds(dirs.map { ManeuverShape.lane(degrees(it)) })
+            val room = cell * 0.68f
+            val side = room * minOf(1.35f, 1 / (box[2] - box[0]), 1 / (1 - box[1]))
+            val left = x + cell / 2f - (box[0] + box[2]) / 2 * side
+            val foot = bounds.top + (h + room) / 2
+            for (d in dirs.sortedBy { it in mine }) ManeuverIcon.lane(degrees(d)).also {
                 it.alpha = if (lane.valid && d in mine) 255 else 105
-                it.setBounds(x.toInt() + pad, top + pad, x.toInt() + cell - pad, top + cell - pad)
+                it.setBounds(left.toInt(), (foot - side).toInt(), (left + side).toInt(), foot.toInt())
             }.draw(canvas)
         }
+    }
+
+    /** Clockwise from straight on, as [ManeuverShape.lane] wants them. */
+    private fun degrees(d: GpxNav.TurnDir): Int = when (d) {
+        GpxNav.TurnDir.SLIGHT_LEFT -> -45
+        GpxNav.TurnDir.LEFT -> -90
+        GpxNav.TurnDir.SHARP_LEFT -> -135
+        GpxNav.TurnDir.UTURN -> -180
+        GpxNav.TurnDir.SLIGHT_RIGHT -> 45
+        GpxNav.TurnDir.RIGHT -> 90
+        GpxNav.TurnDir.SHARP_RIGHT -> 135
+        else -> 0
     }
 
     private fun side(d: GpxNav.TurnDir): Int = when {

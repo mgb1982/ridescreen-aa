@@ -100,17 +100,18 @@ object OfflineRouter {
         }
     }
 
-    /** [compute], with the list of closures asked for at the same time and put into its routes ([RoadNotices]). */
+    /** [compute], with the list of closures asked for at the same time and put into its routes ([RoadNotices]), and the lanes ([LaneGuide]). */
     private fun withNotices(
         ctx: Context, fromLat: Double, fromLon: Double, toLat: Double, toLon: Double, vias: List<FunRoutePlanner.LatLon>, heading: Float?, riding: Boolean,
         compute: () -> RouteResult,
     ): RouteResult {
         val ask = if (hasValidatedInternet(ctx)) RoadNotices.ask(ctx, fromLat, fromLon, toLat, toLon) else null
+        LaneGuide.prepare(ctx)
         val result = compute()
-        ask ?: return result
-        return result.copy(routes = ask.finish(result.routes, waitMs = if (riding) 1_500L else 3_000L) { closed ->
+        val routes = ask?.finish(result.routes, waitMs = if (riding) 1_500L else 3_000L) { closed ->
             ValhallaRouter.routes(fromLat, fromLon, toLat, toLon, MapPrefs.routeOptions(ctx), vias = vias, label = "Fast", heading = heading, exclude = closed).firstOrNull()
-        })
+        } ?: result.routes
+        return result.copy(routes = LaneGuide.fill(ctx, routes, waitMs = if (riding) 500L else 2_000L))
     }
 
     /**
@@ -150,7 +151,7 @@ object OfflineRouter {
                 }
                 val chosen = best
                 if (chosen == null) onError(warning ?: "Couldn't build a circuit")
-                else onResult(listOf(chosen.withLabel("Circuit")))
+                else onResult(LaneGuide.fill(ctx, listOf(chosen.withLabel("Circuit"))))
             } catch (e: Exception) {
                 onError(e.message ?: "Circuit failed")
             }
@@ -180,7 +181,7 @@ object OfflineRouter {
                         "[route] circuit out-and-back ${out.routes.size} option(s)" +
                             (out.warning?.let { " warn=$it" } ?: ""),
                     )
-                    onResult(out.routes)
+                    onResult(LaneGuide.fill(ctx, out.routes))
                 }
             } catch (e: Exception) {
                 onError(e.message ?: "Circuit failed")

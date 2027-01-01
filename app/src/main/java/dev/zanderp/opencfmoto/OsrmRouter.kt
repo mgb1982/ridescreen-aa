@@ -13,8 +13,8 @@ import kotlin.concurrent.thread
  * Note: the public demo has no avoid-tolls / avoid-highway flags — those go through [OrsRouter].
  */
 object OsrmRouter {
-    /** One turn lane from OSRM intersections: which turns it allows + whether it's usable here. */
-    data class Lane(val valid: Boolean, val indications: List<String>)
+    /** One turn lane: which turns it allows + whether it's usable here. [wanted]: which of them is the one to follow, when it is known. */
+    data class Lane(val valid: Boolean, val indications: List<String>, val wanted: String? = null)
 
     /** A single guidance step: the maneuver to take and the road you travel afterwards. */
     data class RouteStep(

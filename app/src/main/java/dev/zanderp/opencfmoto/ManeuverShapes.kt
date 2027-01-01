@@ -9,7 +9,7 @@ import kotlin.math.sin
  * The arrows of the turns, in a square of side 1: the way to take ([way], with its [head]) and, where another road is the
  * whole point (an exit, a fork, a merge), that road, drawn thin and dim ([rest]). Until now a fork was a Y with both arms the
  * same and a merge an H, whichever the side (ride of 31 Dec 2026). The same drawings as in the iPhone app; those of the
- * roundabouts are in [RoundaboutIcon]. Plain text on purpose ("M x y L x y Q x y x y"): no Android here (unit-tested).
+ * roundabouts are in [RoundaboutIcon]. Plain text on purpose ("M x y L x y Q x y x y", "C" with three points): no Android here (unit-tested).
  */
 class ManeuverShape(val way: String, val rest: String?, val head: FloatArray) {
     companion object {
@@ -47,6 +47,29 @@ class ManeuverShape(val way: String, val rest: String?, val head: FloatArray) {
             return MIRRORED[dir]?.let { right(it)?.mirrored() } ?: right(dir)
         }
 
+        private val LANES = HashMap<Int, ManeuverShape>()
+
+        /**
+         * One of the arrows painted on a lane: 0 straight on, 45, 90 and 135 to the right, 180 back by the right; negative to the left.
+         * All of them leave the same trunk, so that those of one lane can be drawn on top of each other. As in the iPhone app.
+         */
+        fun lane(deg: Int): ManeuverShape = synchronized(LANES) { LANES.getOrPut(deg) { if (deg < 0) laneRight(-deg).mirrored() else laneRight(deg) } }
+
+        private fun laneRight(deg: Int): ManeuverShape = when (deg) {
+            0 -> arrow("M 0.5 0.97", 0.5f, 0.02f, 0f)
+            180 -> arrow("M 0.5 0.97 L 0.5 0.36 C 0.5 0.261 0.581 0.18 0.68 0.18 C 0.779 0.18 0.86 0.261 0.86 0.36", 0.86f, 0.76f, 180f)
+            else -> {
+                // Low enough to leave the head of the arrow that goes straight on in sight.
+                val tipY = if (deg < 60) 0.24f else if (deg > 100) 0.88f else 0.5f
+                val bend = if (deg < 60) 0.6f else if (deg > 100) 0.5f else 0.56f
+                val dx = sin(Math.toRadians(deg.toDouble())).toFloat(); val dy = -cos(Math.toRadians(deg.toDouble())).toFloat()
+                val x = LANE_TIP_X - dx * HEAD_LONG; val y = tipY - dy * HEAD_LONG
+                arrow("M 0.5 0.97 L 0.5 ${bend + 0.18f} C 0.5 $bend ${x - dx * 0.14f} ${y - dy * 0.14f} $x $y", LANE_TIP_X, tipY, deg.toFloat())
+            }
+        }
+
+        private const val LANE_TIP_X = 0.98f
+
         /** Up along [x], round the corner at [y] and out at [deg] (clockwise from straight on) for [out]. */
         private fun bend(x: Float, y: Float, deg: Float, out: Float): ManeuverShape {
             val dx = sin(Math.toRadians(deg.toDouble())).toFloat(); val dy = -cos(Math.toRadians(deg.toDouble())).toFloat()
@@ -64,6 +87,13 @@ class ManeuverShape(val way: String, val rest: String?, val head: FloatArray) {
             )
         }
 
+        /** The room that some drawings take together: left, top, right and bottom. By the ends of their lines and their heads. */
+        fun bounds(all: List<ManeuverShape>): FloatArray {
+            val xy = all.flatMap { s -> commands(s.way).flatMap { (_, v) -> v.takeLast(2) } + s.head.toList() }
+            val x = xy.filterIndexed { i, _ -> i % 2 == 0 }; val y = xy.filterIndexed { i, _ -> i % 2 == 1 }
+            return floatArrayOf(x.min(), y.min(), x.max(), y.max())
+        }
+
         /** The commands of a line, one by one: the letter and its numbers. */
         fun commands(line: String): List<Pair<Char, FloatArray>> {
             val out = ArrayList<Pair<Char, FloatArray>>()
@@ -71,7 +101,7 @@ class ManeuverShape(val way: String, val rest: String?, val head: FloatArray) {
             var i = 0
             while (i < parts.size) {
                 val c = parts[i][0]
-                val n = if (c == 'Q') 4 else 2
+                val n = when (c) { 'C' -> 6; 'Q' -> 4; else -> 2 }
                 out.add(c to FloatArray(n) { parts[i + 1 + it].toFloat() })
                 i += 1 + n
             }
