@@ -18,7 +18,7 @@ import org.json.JSONObject
 object ValhallaRouter {
     private const val ROUTE_URL = "https://valhalla1.openstreetmap.de/route"
 
-    private data class ParsedTrip(
+    internal data class ParsedTrip(
         val route: OsrmRouter.Route,
         val motorwayKm: Double,
         val tollKm: Double,
@@ -33,9 +33,12 @@ object ValhallaRouter {
         vias: List<FunRoutePlanner.LatLon> = emptyList(),
         alternatives: Int = 0,
         label: String = "",
+        heading: Float? = null,
+        /** Points of roads not to be used: closed ones. */
+        exclude: List<FunRoutePlanner.LatLon> = emptyList(),
     ): List<OsrmRouter.Route> {
         val locations = JSONArray().apply {
-            put(loc(fromLat, fromLon))
+            put(loc(fromLat, fromLon).apply { heading?.let { put("heading", it.toInt().mod(360)).put("heading_tolerance", 60) } })
             for (v in vias) put(loc(v.lat, v.lon).apply { if (v.pass) put("type", "through") })
             put(loc(toLat, toLon))
         }
@@ -57,6 +60,7 @@ object ValhallaRouter {
             put("directions_options", JSONObject().put("units", "kilometers"))
             val alt = alternatives.coerceIn(0, 3)
             if (alt > 0) put("alternates", alt)
+            if (exclude.isNotEmpty()) put("exclude_locations", JSONArray().apply { exclude.forEach { put(loc(it.lat, it.lon)) } })
         }
         LogBus.log(
             "[route] Valhalla profile=$profile avoidHwy=${options.avoidHighways} " +
@@ -114,7 +118,19 @@ object ValhallaRouter {
     private fun loc(lat: Double, lon: Double): JSONObject =
         JSONObject().put("lat", lat).put("lon", lon)
 
-    private fun parseTrip(trip: JSONObject, label: String): ParsedTrip? {
+    private fun texts(sign: JSONObject?, key: String): List<String> {
+        val a = sign?.optJSONArray(key) ?: return emptyList()
+        return (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optString("text")?.takeIf { t -> t.isNotBlank() } }
+    }
+
+    /** The sign of an exit or a junction: its number, the roads it leads to and the places; else the name of the exit. */
+    internal fun sign(maneuver: JSONObject): RoadSign? {
+        val s = maneuver.optJSONObject("sign") ?: return null
+        val to = texts(s, "exit_branch_elements") + texts(s, "exit_toward_elements")
+        return RoadSign.of(texts(s, "exit_number_elements").firstOrNull(), to.ifEmpty { texts(s, "exit_name_elements") })
+    }
+
+    internal fun parseTrip(trip: JSONObject, label: String): ParsedTrip? {
         val legs = trip.optJSONArray("legs") ?: return null
         if (legs.length() == 0) return null
         val allPts = ArrayList<GpxPoint>()
@@ -161,9 +177,12 @@ object ValhallaRouter {
                         maneuverLat = at.lat,
                         maneuverLon = at.lon,
                         distanceM = lenKm * 1000.0,
-                        exit = null,
+                        exit = m.optInt("roundabout_exit_count", 0).takeIf { it > 0 },
                         lanes = null,
                         uturnToRight = when (code) { 12 -> true; 13 -> false; else -> null },
+                        sign = sign(m),
+                        ref = road.split('/').firstOrNull(RoadSign::isRef),
+                        durationSec = m.optDouble("time", 0.0),
                     ),
                 )
             }
@@ -222,6 +241,8 @@ object ValhallaRouter {
         26 -> "roundabout" to null // RoundaboutEnter
         27 -> "exit roundabout" to null
         28, 29 -> "ferry" to null
+        37 -> "merge" to "right"
+        38 -> "merge" to "left"
         else -> "continue" to "straight"
     }
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Hledat v aplikaci</string>
+    <string name="fs_hint">Co hledáš?</string>
+    <string name="fs_recent">Poslední</string>
+    <string name="fs_asked">Nejhledanější</string>
+    <string name="fs_none">Nic s tímto názvem. Zkus jiné slovo.</string>
+    <string name="fs_need_bike">Jen s připojenou motorkou</string>
+    <string name="fs_need_dest">Jen s nastaveným cílem</string>
+    <string name="fs_need_group">Jen ve skupině</string>
+    <string name="fs_need_gpx">Jen s otevřeným GPX</string>
+    <string name="fs_need_parked">Jen s uloženým místem parkování</string>
+    <string name="fs_need_ride">U každé uložené jízdy</string>
+    <string name="fs_need_obd">Vyžaduje adaptér OBD</string>
+    <string name="fs_need_saved_bike">U každé uložené motorky</string>
+</resources>

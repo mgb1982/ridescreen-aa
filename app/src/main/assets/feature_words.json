@@ -1,0 +1,2004 @@
+{
+"connect": [
+"enlazar",
+"vincular",
+"empezar",
+"proyectar",
+"poner en la pantalla",
+"pair",
+"link",
+"start projecting",
+"cast to dash"
+],
+"stop_projection": [
+"desconectar",
+"parar",
+"cortar",
+"salir",
+"disconnect",
+"end",
+"quit projecting"
+],
+"dash_card": [
+"cuadro",
+"panel",
+"relojes",
+"pantalla de la moto",
+"velocímetro",
+"gauges",
+"cluster",
+"instrument panel",
+"speedometer"
+],
+"dash_style": [
+"estilo",
+"diseño",
+"tema de relojes",
+"aspecto",
+"skin",
+"look",
+"theme",
+"gauge design"
+],
+"dash_view": [
+"ver pantalla de la moto",
+"vista previa",
+"duplicado en el móvil",
+"preview",
+"see dash on phone",
+"live view",
+"zoom",
+"mapa más grande",
+"mapa grande",
+"acercar",
+"alejar"
+],
+"current_trip": [
+"ordenador de viaje",
+"cuentakilómetros",
+"velocidad media",
+"distancia recorrida",
+"parcial",
+"trip computer",
+"odometer",
+"average speed",
+"distance"
+],
+"park_photo": [
+"aparcar",
+"dónde dejé la moto",
+"foto del sitio",
+"recordar aparcamiento",
+"parking",
+"where is my bike",
+"remember spot"
+],
+"parked_walk": [
+"volver a la moto",
+"encontrar la moto",
+"andando",
+"find my bike",
+"walk back",
+"locate"
+],
+"parked_photo": [
+"ver foto del aparcamiento",
+"dónde aparqué",
+"parking picture",
+"where I parked"
+],
+"parked_delete": [
+"borrar aparcamiento",
+"olvidar sitio",
+"forget parking",
+"clear spot"
+],
+"quick_key": [
+"llave",
+"sin llaves",
+"keyless",
+"abrir asiento",
+"tapón gasolina",
+"key fob",
+"open seat",
+"fuel cap"
+],
+"connect_mode_quick": [
+"mapa propio o Android Auto",
+"waze",
+"google maps",
+"qué sale en la moto",
+"map or android auto"
+],
+"set_dash_clock": [
+"hora mal",
+"reloj adelantado",
+"atrasado",
+"poner en hora",
+"sincronizar hora",
+"wrong time",
+"clock sync",
+"set time"
+],
+"remote_pad": [
+"cruceta",
+"flechas",
+"mando en pantalla",
+"mover menú desde el móvil",
+"d-pad",
+"arrows",
+"on screen remote"
+],
+"view_android_auto": [
+"android auto en el móvil",
+"waze",
+"google maps",
+"android auto on phone"
+],
+"view_dashboard": [
+"relojes",
+"cuadro digital",
+"gauges",
+"digital cluster"
+],
+"view_map": [
+"mapa en el móvil",
+"navegador propio",
+"map preview",
+"built-in navigation",
+"zoom"
+],
+"screen_mirroring": [
+"duplicar móvil",
+"clonar pantalla",
+"ver el móvil en la moto",
+"screen mirroring",
+"TomTom",
+"cast phone screen",
+"duplicate",
+"clone",
+"ver el móvil tal cual",
+"duplicar pantalla",
+"waze",
+"spotify"
+],
+"saved_trips": [
+"historial",
+"rutas hechas",
+"mis salidas",
+"recorridos",
+"grabaciones",
+"history",
+"past rides",
+"logbook",
+"borrar viaje",
+"exportar viaje",
+"compartir viaje",
+"mis viajes",
+"delete ride",
+"export ride",
+"share ride"
+],
+"map_hub": [
+"navegador",
+"gps",
+"navegar",
+"ir a un sitio",
+"navigation",
+"go to"
+],
+"traffic_lights": [
+"semáforos",
+"tiempo parado en rojo",
+"rutas habituales",
+"red lights",
+"time stopped",
+"commute"
+],
+"green_wave": [
+"ola verde",
+"sincronización semáforos",
+"ciclo",
+"traffic light timing",
+"cycle"
+],
+"year_review": [
+"resumen anual",
+"estadísticas del año",
+"kilómetros del año",
+"yearly recap",
+"annual stats",
+"wrapped"
+],
+"trophies": [
+"logros",
+"medallas",
+"récords",
+"retos",
+"achievements",
+"badges",
+"records"
+],
+"mountain_passport": [
+"puertos de montaña",
+"sellos",
+"colección",
+"cimas",
+"mountain passes",
+"stamps",
+"summits"
+],
+"live_share": [
+"ubicación en directo",
+"compartir posición",
+"seguirme",
+"que me vean",
+"live location",
+"track me",
+"share position"
+],
+"group_ride": [
+"salida en grupo",
+"amigos",
+"quedada",
+"ver compañeros",
+"caravana",
+"group ride",
+"friends",
+"convoy",
+"buddies"
+],
+"passenger_mode": [
+"paquete",
+"acompañante",
+"copiloto",
+"segundo móvil",
+"música",
+"pillion",
+"co-rider",
+"second phone"
+],
+"camera_clips": [
+"cámara de la moto",
+"vídeos",
+"dashcam",
+"grabaciones",
+"bajar clips",
+"camera videos",
+"footage"
+],
+"heart_rate": [
+"pulsaciones",
+"corazón",
+"ritmo cardíaco",
+"reloj",
+"pulse",
+"bpm",
+"heartbeat",
+"watch"
+],
+"calibrate_lean": [
+"inclinación",
+"ángulo",
+"tumbada",
+"sensores",
+"calibrar",
+"lean angle",
+"tilt",
+"sensors"
+],
+"trips_year": [
+"resumen del año",
+"year recap"
+],
+"all_rides_map": [
+"mapa de todos los viajes",
+"por dónde he pasado",
+"all rides map",
+"where I've been"
+],
+"heatmap": [
+"mapa de calor",
+"zonas más frecuentes",
+"heatmap",
+"frequent roads"
+],
+"week_summary": [
+"resumen semanal",
+"kilómetros de la semana",
+"weekly stats"
+],
+"import_ride_gpx": [
+"cargar viaje",
+"traer recorrido",
+"archivo",
+"load ride file",
+"upload track"
+],
+"merge_trips": [
+"juntar viajes",
+"combinar",
+"unir rutas",
+"combine",
+"join rides"
+],
+"export_trip_gpx": [
+"descargar recorrido",
+"sacar archivo",
+"mandar a Strava",
+"download track",
+"export file"
+],
+"trip_video": [
+"vídeo de la ruta",
+"animación",
+"reel",
+"route video",
+"animation"
+],
+"delete_trip": [
+"borrar viaje",
+"eliminar ruta",
+"remove ride"
+],
+"trip_replay": [
+"repetir ruta",
+"ver recorrido",
+"animación",
+"replay ride",
+"playback"
+],
+"enable_trip_logging": [
+"activar grabación de viajes",
+"enable ride recording"
+],
+"start_trip": [
+"grabar viaje",
+"empezar a contar",
+"pausar",
+"record ride",
+"begin",
+"pause"
+],
+"reset_trip": [
+"poner a cero",
+"borrar parcial",
+"zero",
+"clear trip"
+],
+"search_destination": [
+"ir a",
+"navegar",
+"dirección",
+"calle",
+"llévame",
+"buscar sitio",
+"navigate to",
+"address",
+"take me",
+"find place",
+"destino",
+"poner un destino",
+"poner destino",
+"navegar a",
+"pegar enlace de maps",
+"pegar un sitio de google maps",
+"destination",
+"set destination",
+"paste link"
+],
+"saved_home_work": [
+"casa",
+"trabajo",
+"curro",
+"recientes",
+"atajos",
+"home",
+"work",
+"shortcuts",
+"favourites"
+],
+"arrival_notice": [
+"avisar al salir",
+"decir que voy",
+"whatsapp",
+"sms",
+"llego tarde",
+"notify on departure",
+"ETA message",
+"text family"
+],
+"stops": [
+"paradas",
+"waypoints",
+"añadir punto intermedio",
+"pasar por",
+"via",
+"add stop"
+],
+"route_options": [
+"preferencias de ruta",
+"route preferences"
+],
+"route_opt_fun": [
+"curvas",
+"carreteras divertidas",
+"revirado",
+"twisty",
+"curvy",
+"fun roads"
+],
+"route_opt_tolls": [
+"sin peajes",
+"autopista de pago",
+"no toll roads"
+],
+"route_opt_highways": [
+"sin autopistas",
+"sin autovías",
+"nacionales",
+"no motorways",
+"back roads"
+],
+"route_weather": [
+"tiempo",
+"lluvia",
+"previsión",
+"pronóstico",
+"meteo",
+"weather",
+"rain forecast"
+],
+"my_routes": [
+"rutas guardadas",
+"mis recorridos gpx",
+"saved routes",
+"library"
+],
+"route_planner": [
+"planificar",
+"ruta rápida",
+"divertida",
+"circular",
+"plan a ride",
+"fast",
+"fun",
+"loop"
+],
+"round_trip": [
+"vuelta",
+"ida y vuelta",
+"circuito",
+"dar un paseo sin destino",
+"loop ride",
+"circuit",
+"joyride"
+],
+"import_gpx": [
+"cargar gpx",
+"abrir archivo",
+"wikiloc",
+"ruta descargada",
+"load gpx",
+"open file"
+],
+"group_create": [
+"crear grupo",
+"montar quedada",
+"new group"
+],
+"group_join": [
+"unirse",
+"entrar con código",
+"join with code"
+],
+"group_scan_qr": [
+"escanear código de un amigo",
+"scan friend QR"
+],
+"group_voice": [
+"hablar",
+"walkie talkie",
+"intercomunicador",
+"voz",
+"talk",
+"intercom"
+],
+"group_share_code": [
+"invitar",
+"mandar código",
+"invite friends"
+],
+"group_share_route": [
+"compartir recorrido con el grupo",
+"misma ruta",
+"share route with riders"
+],
+"group_profile": [
+"apodo",
+"mi nombre",
+"foto en el mapa",
+"nickname",
+"avatar"
+],
+"group_leave": [
+"salir del grupo",
+"abandonar",
+"quit group"
+],
+"pax_as_passenger": [
+"soy el paquete",
+"acompañante",
+"I ride pillion"
+],
+"pax_as_rider": [
+"soy el conductor",
+"emparejar paquete",
+"visible",
+"I am the rider",
+"pair passenger"
+],
+"garage": [
+"mis motos",
+"vehículos",
+"cambiar de moto",
+"my bikes",
+"vehicles",
+"switch bike"
+],
+"add_bike_scan": [
+"nueva moto",
+"código QR",
+"emparejar",
+"new bike",
+"pair",
+"QR code"
+],
+"add_bike_manual": [
+"contraseña wifi",
+"sin QR",
+"a mano",
+"wifi password",
+"no QR"
+],
+"bike_rename": [
+"cambiar nombre de la moto",
+"rename bike"
+],
+"bike_photo": [
+"foto de mi moto",
+"imagen de inicio",
+"bike picture"
+],
+"bike_remove": [
+"borrar moto",
+"quitar",
+"olvidar",
+"delete bike",
+"forget"
+],
+"liftoff": [
+"despegue",
+"intro",
+"cohete",
+"bienvenida",
+"película",
+"animación de arranque",
+"intro movie",
+"rocket",
+"startup animation",
+"welcome"
+],
+"liftoff_play": [
+"lanzar despegue",
+"ver película",
+"play intro",
+"launch"
+],
+"liftoff_sound": [
+"sonido del despegue",
+"ruido",
+"música",
+"intro audio"
+],
+"liftoff_voice": [
+"voz de la cuenta atrás",
+"locutor",
+"countdown voice"
+],
+"liftoff_auto": [
+"despegue automático",
+"al conectar",
+"quitar intro",
+"auto play intro",
+"disable intro"
+],
+"liftoff_hello": [
+"saludo",
+"mensaje de bienvenida",
+"greeting",
+"bienvenida",
+"intro"
+],
+"keyless_battery": [
+"batería de la moto",
+"voltaje",
+"voltios",
+"caja sin llave",
+"bike battery voltage"
+],
+"keyless_lock": [
+"abrir la moto",
+"cerrar",
+"bloquear",
+"sin llaves",
+"mando",
+"lock",
+"unlock",
+"keyless",
+"fob",
+"qué contraseña",
+"pke"
+],
+"key_unlock": [
+"desbloquear",
+"quitar candado",
+"unlock bike"
+],
+"key_lock": [
+"bloquear",
+"cerrar moto",
+"lock bike"
+],
+"key_fuel_cap": [
+"tapón gasolina",
+"depósito",
+"repostar",
+"open tank cap"
+],
+"key_seat": [
+"abrir asiento",
+"sillín",
+"maletero bajo asiento",
+"open seat",
+"saddle"
+],
+"key_unlock_on_connect": [
+"desbloqueo automático",
+"abrir al llegar",
+"auto unlock"
+],
+"key_code": [
+"código de la llave",
+"número de serie",
+"contraseña bluetooth",
+"key code",
+"serial",
+"bluetooth password"
+],
+"key_device_key": [
+"clave del dispositivo",
+"escanear QR de la llave",
+"MCU",
+"device key",
+"scan key QR"
+],
+"obd_reader": [
+"adaptador obd2",
+"diagnosis",
+"revoluciones",
+"temperatura motor",
+"elm327",
+"obd2",
+"diagnostics",
+"rpm",
+"coolant",
+"temperatura",
+"por qué no salen los datos",
+"adaptador",
+"vgate",
+"avería",
+"averías",
+"luz del motor",
+"código de error",
+"fault",
+"engine light"
+],
+"obd_live": [
+"usar obd mientras proyecta",
+"datos en vivo",
+"live engine data"
+],
+"bike_data": [
+"presión de ruedas",
+"neumáticos",
+"gasolina",
+"autonomía",
+"kilómetros totales",
+"revisión",
+"tyre pressure",
+"TPMS",
+"fuel level",
+"range",
+"mileage",
+"service"
+],
+"throttle_reset": [
+"acelerador",
+"gas",
+"puño",
+"calibrar",
+"throttle calibration",
+"twist grip"
+],
+"chrono": [
+"0 a 100",
+"aceleración",
+"cronómetro",
+"sprint",
+"0-100",
+"acceleration timer",
+"stopwatch"
+],
+"chrono_arm": [
+"empezar a cronometrar",
+"medir aceleración",
+"start timing"
+],
+"chrono_clear": [
+"borrar tiempos",
+"récords",
+"clear times"
+],
+"maintenance": [
+"revisión",
+"taller",
+"aceite",
+"cadena",
+"ruedas",
+"itv",
+"service",
+"oil change",
+"chain",
+"workshop"
+],
+"maint_add_task": [
+"nueva tarea",
+"recordatorio",
+"new reminder"
+],
+"maint_plan": [
+"plan del manual",
+"intervalos",
+"service schedule"
+],
+"maint_refuel": [
+"repostaje",
+"consumo",
+"litros",
+"gasolina gastada",
+"fill up",
+"fuel consumption",
+"mpg"
+],
+"maint_odometer": [
+"kilómetros",
+"cuentakilómetros",
+"corregir",
+"odometer",
+"mileage"
+],
+"maint_odo_from_ecu": [
+"leer kilómetros de la centralita",
+"read mileage from ECU"
+],
+"fuel_stations": [
+"gasolineras",
+"precio gasolina",
+"repostar",
+"surtidor",
+"barata",
+"petrol station",
+"gas station",
+"fuel price"
+],
+"crash_detection": [
+"accidente",
+"caída",
+"sos",
+"emergencia",
+"avisar familia",
+"accident",
+"fall",
+"SOS",
+"emergency"
+],
+"crash_enable": [
+"activar aviso de caída",
+"turn on fall alert"
+],
+"crash_name": [
+"mi nombre en el mensaje",
+"my name in message"
+],
+"crash_contacts": [
+"contactos de emergencia",
+"a quién avisar",
+"emergency contacts",
+"llamar",
+"llamada de emergencia"
+],
+"crash_simulate": [
+"probar la alarma",
+"simulacro",
+"test alarm",
+"drill"
+],
+"crash_test_sms": [
+"mensaje de prueba",
+"test message"
+],
+"black_box": [
+"caja negra",
+"datos del golpe",
+"fuerza g",
+"frenada",
+"black box",
+"impact data",
+"g-force"
+],
+"controls_screen": [
+"mando",
+"cruceta",
+"escribir destino",
+"remote",
+"d-pad",
+"type destination"
+],
+"nav_to_legacy": [
+"mandar dirección a Android Auto",
+"send address to android auto"
+],
+"pad_fullscreen": [
+"cruceta grande",
+"botones gigantes",
+"big buttons"
+],
+"pad_volume": [
+"volumen",
+"más alto",
+"sonido del móvil",
+"loudness",
+"media volume"
+],
+"connect_mode": [
+"Android Auto o mapa RideScreen",
+"sin Android Auto",
+"waze",
+"android auto or built-in map",
+"cambiar a mapa propio",
+"android auto o mapa",
+"mapa propio",
+"quitar android auto",
+"own map"
+],
+"help_menu": [
+"ayuda",
+"soporte",
+"dudas",
+"cómo se usa",
+"help",
+"support",
+"how to"
+],
+"settings_connection": [
+"conectar",
+"wifi",
+"bluetooth",
+"emparejar",
+"connect",
+"pairing"
+],
+"settings_display": [
+"imagen",
+"pantalla",
+"resolución",
+"colores",
+"picture",
+"screen",
+"quality"
+],
+"settings_dashboard": [
+"relojes",
+"velocímetro",
+"cuentavueltas",
+"gauges",
+"cluster"
+],
+"settings_handlebar": [
+"mandos",
+"piña",
+"volante",
+"teclas",
+"botonera",
+"switches",
+"keys",
+"buttons",
+"joystick"
+],
+"settings_route": [
+"viajes",
+"trayecto",
+"extras",
+"trips"
+],
+"settings_watch": [
+"reloj inteligente",
+"muñeca",
+"smartwatch",
+"wear"
+],
+"settings_privacy": [
+"datos",
+"copia de seguridad",
+"informes",
+"data",
+"backup",
+"reports"
+],
+"settings_advanced": [
+"experto",
+"técnico",
+"problemas",
+"expert",
+"troubleshooting"
+],
+"background_location": [
+"permiso ubicación siempre",
+"se corta con pantalla apagada",
+"gps en segundo plano",
+"always-on location",
+"background gps"
+],
+"donate": [
+"donar",
+"invitar café",
+"ko-fi",
+"apoyar",
+"donate",
+"coffee",
+"tip",
+"comprar",
+"pagar",
+"precio",
+"gratis",
+"price",
+"buy",
+"free"
+],
+"install_android_auto": [
+"bajar android auto",
+"abrir android auto",
+"get android auto"
+],
+"grant_permissions": [
+"permisos",
+"cámara",
+"ubicación",
+"autorizar",
+"permissions",
+"allow"
+],
+"app_system_settings": [
+"ajustes del sistema",
+"permisos denegados",
+"system app info",
+"idioma",
+"lengua",
+"language"
+],
+"head_unit_mode": [
+"modo desarrollador",
+"unidad principal",
+"version 10 veces",
+"developer mode",
+"head unit server"
+],
+"auto_connect": [
+"conectar solo",
+"automático al abrir",
+"connect automatically",
+"que conecte sola",
+"conectar automáticamente"
+],
+"bluetooth_trigger": [
+"arrancar con intercom",
+"casco",
+"al detectar bluetooth",
+"auto start with helmet",
+"intercom"
+],
+"wait_for_bike": [
+"esperar moto",
+"segundo plano",
+"detectar al arrancar",
+"background waiting",
+"detect bike"
+],
+"lock_ends_trip": [
+"bloquear móvil termina viaje",
+"apagar pantalla",
+"lock phone ends trip"
+],
+"connect_chime": [
+"sonido al conectar",
+"pitido",
+"campanita",
+"beep",
+"sound on connect"
+],
+"connect_chime_style": [
+"elegir tono",
+"melodía",
+"choose tone"
+],
+"seamless_resume": [
+"reconectar solo",
+"mostrar sobre otras apps",
+"al volver a arrancar",
+"auto resume",
+"draw over apps"
+],
+"fit_to_dash": [
+"ajustar imagen",
+"se sale",
+"recortado",
+"bordes",
+"negro a los lados",
+"cropped picture",
+"black bars",
+"calibrate screen"
+],
+"video_quality": [
+"calidad",
+"nitidez",
+"borroso",
+"a tirones",
+"fluidez",
+"blurry",
+"lag",
+"stutter",
+"sharpness"
+],
+"app_colors": [
+"color de la app",
+"modo",
+"carrocería",
+"personalizar",
+"app theme",
+"accent colour"
+],
+"map_theme": [
+"modo noche",
+"oscuro",
+"claro",
+"mapa blanco",
+"deslumbra",
+"dark mode",
+"night",
+"day"
+],
+"power_mode": [
+"ahorro de batería",
+"se calienta",
+"fps",
+"battery saver",
+"heating"
+],
+"log_trips": [
+"grabar rutas solo",
+"guardar viajes",
+"auto record rides"
+],
+"crash_settings": [
+"accidente",
+"caída",
+"sos",
+"accident",
+"fall alert"
+],
+"save_parking": [
+"guardar aparcamiento automático",
+"widget",
+"auto save parking spot"
+],
+"rain_alert": [
+"lluvia",
+"aviso de agua",
+"mojarse",
+"rain warning"
+],
+"watch_turn_haptics": [
+"vibrar en el reloj",
+"giros",
+"muñeca",
+"watch buzz on turns"
+],
+"watch_guide": [
+"instrucciones reloj",
+"wear os",
+"smartwatch",
+"smartwatch instructions"
+],
+"anonymous_reports": [
+"telemetría",
+"no enviar datos",
+"privacidad",
+"estadísticas",
+"telemetry",
+"opt out",
+"tracking"
+],
+"log_secrets": [
+"contraseñas en registros",
+"passwords in logs"
+],
+"share_bike_settings": [
+"exportar ajustes",
+"pasar configuración a otro",
+"export tuning"
+],
+"import_bike_settings": [
+"importar ajustes",
+"cargar configuración",
+"load tuning"
+],
+"backup_save": [
+"copia de seguridad",
+"cambiar de móvil",
+"guardar todo",
+"backup",
+"new phone"
+],
+"backup_restore": [
+"recuperar copia",
+"restaurar",
+"restore backup"
+],
+"move_from_other_app": [
+"pasar datos de la otra app",
+"migrar",
+"play",
+"migrate from other install"
+],
+"bike_profile": [
+"modelo de cuadro",
+"800MT",
+"450",
+"tipo de moto",
+"dash model",
+"bike type"
+],
+"screen_fit": [
+"rellenar",
+"estirar",
+"deformado",
+"recortado",
+"stretch",
+"fill",
+"letterbox"
+],
+"mirror_orientation": [
+"girar pantalla",
+"horizontal",
+"vertical",
+"espejo",
+"rotate",
+"landscape",
+"portrait"
+],
+"screen_margins": [
+"márgenes",
+"bordes tapados",
+"recortado",
+"desplazado",
+"edges",
+"inset",
+"offset"
+],
+"heat_cap": [
+"móvil caliente",
+"temperatura",
+"phone overheating"
+],
+"repeat_frame": [
+"pantalla congelada",
+"imagen quieta",
+"frozen picture"
+],
+"loss_split": [
+"pixelado",
+"se ve mal",
+"cortes",
+"pixelated",
+"choppy"
+],
+"intra_refresh": [
+"experimento de vídeo",
+"video experiment"
+],
+"resolution": [
+"píxeles",
+"tamaño de imagen",
+"vertical",
+"horizontal",
+"pixels",
+"video size"
+],
+"panel_aspect": [
+"proporción",
+"círculos ovalados",
+"medidas del panel",
+"aspect ratio",
+"panel size"
+],
+"aa_text_size": [
+"letra pequeña",
+"tamaño de texto",
+"iconos grandes",
+"zoom",
+"font size",
+"bigger icons",
+"tamaño de la imagen",
+"más grande",
+"dpi"
+],
+"disable_touch": [
+"quitar táctil",
+"botones no van",
+"turn off touch"
+],
+"force_touch": [
+"tocar la pantalla",
+"táctil no va",
+"enable touch"
+],
+"wifi_transport": [
+"wifi direct",
+"punto de acceso",
+"no conecta",
+"access point",
+"p2p",
+"ap",
+"se corta la conexión",
+"cortes"
+],
+"auto_recovery": [
+"reconectar si se cae",
+"se congela",
+"reconnect if dropped"
+],
+"clock_lab": [
+"hora mal",
+"reloj del cuadro",
+"zona horaria",
+"wrong dash time",
+"clock"
+],
+"clock_preset": [
+"preajuste de hora",
+"clock preset"
+],
+"clock_query_reply": [
+"respuesta hora experimento",
+"time query reply"
+],
+"clock_timesync": [
+"sincronizar hora experimento",
+"time sync mode"
+],
+"clock_bluetooth": [
+"hora por bluetooth",
+"clock over bluetooth"
+],
+"keep_wifi": [
+"mantener wifi",
+"el reloj se borra",
+"stay on bike wifi"
+],
+"clock_resync": [
+"resincronizar hora",
+"resync time"
+],
+"clock_threshold": [
+"umbral hora",
+"resync threshold"
+],
+"camera_probe": [
+"cámara de la moto",
+"probar dashcam",
+"dashcam test"
+],
+"supported_bikes": [
+"es compatible mi moto",
+"modelos",
+"marcas",
+"lista",
+"compatible models",
+"does my bike work"
+],
+"reset_defaults": [
+"volver a fábrica",
+"restaurar valores",
+"factory reset",
+"restore defaults"
+],
+"dash_show": [
+"poner relojes",
+"quitar relojes",
+"mostrar cuadro",
+"show gauges",
+"hide dashboard"
+],
+"dash_day_night": [
+"modo noche del cuadro",
+"claro",
+"oscuro",
+"dashboard dark mode"
+],
+"dash_design": [
+"cambiar diseño",
+"estilo de relojes",
+"skin",
+"gauge skin",
+"layout"
+],
+"dash_fields": [
+"qué datos se ven",
+"temperatura",
+"voltaje",
+"rpm",
+"quitar campos",
+"which readings",
+"data fields"
+],
+"dash_card_order": [
+"ordenar tarjetas",
+"mover",
+"reorder tiles"
+],
+"dash_accent": [
+"color de los relojes",
+"gauge colour"
+],
+"dash_window_crop": [
+"barra de abajo",
+"recortar ventana",
+"diseño con mapa",
+"hide bottom bar"
+],
+"dash_background": [
+"fondo",
+"foto",
+"imagen de mi moto",
+"wallpaper",
+"photo"
+],
+"dash_scale": [
+"velocidad máxima de la esfera",
+"zona roja",
+"revoluciones",
+"max speed dial",
+"redline"
+],
+"dash_start_on_connect": [
+"abrir relojes al conectar",
+"arrancar en cuadro",
+"start with gauges"
+],
+"dash_saver": [
+"ahorrar batería con relojes",
+"gauges battery saving"
+],
+"dash_nav_arrow": [
+"flecha de giro",
+"indicación en los relojes",
+"turn arrow"
+],
+"design_gallery": [
+"descargar diseños",
+"más relojes",
+"tienda",
+"galería",
+"download designs",
+"more gauges"
+],
+"design_create": [
+"crear mi diseño",
+"editor",
+"hacer relojes",
+"design editor",
+"make my own"
+],
+"design_import": [
+"importar diseño",
+"archivo rsdash",
+"import design file"
+],
+"design_manage": [
+"editar diseño",
+"compartir",
+"borrar diseño",
+"edit",
+"share",
+"delete design"
+],
+"dash_test_values": [
+"probar relojes",
+"simular velocidad",
+"preview values"
+],
+"speed_dial_max": [
+"tope del velocímetro",
+"speedometer max"
+],
+"rpm_dial_max": [
+"tope del cuentavueltas",
+"tach max"
+],
+"gallery_search": [
+"buscar diseño",
+"find design"
+],
+"gallery_with_map": [
+"diseños con mapa",
+"designs with map"
+],
+"handlebar_buttons": [
+"mandos",
+"piña",
+"volante",
+"teclas",
+"manejar con botones",
+"handlebar keys",
+"switchgear control",
+"joystick",
+"mando de la moto"
+],
+"handlebar_volume_keys": [
+"subir bajar",
+"volumen",
+"flechas",
+"intercom",
+"up down keys",
+"volume"
+],
+"handlebar_wifi": [
+"botones por wifi",
+"mandos no responden",
+"buttons over wifi"
+],
+"button_mapping": [
+"asignar teclas",
+"cambiar función de botones",
+"atajos",
+"remap",
+"shortcuts",
+"joystick",
+"asignar botones"
+],
+"double_tap_delay": [
+"doble clic",
+"rapidez de pulsación",
+"double click speed"
+],
+"hold_detection": [
+"mantener pulsado",
+"pulsación larga",
+"long press"
+],
+"hold_delay": [
+"cuánto mantener pulsado",
+"long press time"
+],
+"bluetooth_settings": [
+"emparejar bluetooth",
+"conectar bluetooth",
+"pair bluetooth"
+],
+"speed_volume": [
+"volumen según velocidad",
+"no se oye en carretera",
+"auto volume",
+"speed sensitive"
+],
+"speed_volume_curve": [
+"curva personalizada de volumen",
+"custom volume curve"
+],
+"teach_handlebar": [
+"mi moto no tiene volumen",
+"detectar botones",
+"detect my buttons"
+],
+"remote_pad_pairing": [
+"mando bluetooth",
+"anillo",
+"teclado",
+"gamepad",
+"ring remote",
+"keyboard"
+],
+"teach_remote": [
+"enseñar botón",
+"programar mando",
+"learn button"
+],
+"external_control": [
+"tasker",
+"macrodroid",
+"otras apps",
+"automatización",
+"automation"
+],
+"cluster_preset": [
+"piña izquierda",
+"preajuste según modelo",
+"left switch cluster preset"
+],
+"gesture_actions": [
+"qué hace cada botón",
+"what each button does"
+],
+"reset_buttons": [
+"restaurar botones",
+"restore button defaults"
+],
+"saved_places": [
+"lugares favoritos con botón",
+"favourite places for buttons"
+],
+"margins_reset": [
+"restablecer márgenes",
+"reset margins"
+],
+"free_ride": [
+"salir sin destino",
+"ruta libre",
+"free ride",
+"no destination"
+],
+"map_on_phone": [
+"ver mapa en el móvil",
+"map on phone"
+],
+"poi_search": [
+"cerca",
+"gasolinera",
+"restaurante",
+"taller",
+"parking",
+"nearby",
+"restaurant",
+"mechanic"
+],
+"favourites": [
+"sitios guardados",
+"estrellas",
+"saved places"
+],
+"search_history": [
+"recientes",
+"búsquedas anteriores",
+"recent searches"
+],
+"pick_gpx_file": [
+"cargar ruta",
+"archivo",
+"wikiloc",
+"open track file"
+],
+"download_gpx_maps": [
+"mapa sin internet para esta ruta",
+"offline map for route"
+],
+"reverse_route": [
+"ruta al revés",
+"invertir",
+"vuelta",
+"backwards"
+],
+"project_gpx": [
+"mandar ruta a la moto",
+"send route to bike"
+],
+"open_gpx_map": [
+"ver ruta en el mapa",
+"view track"
+],
+"map_units": [
+"millas",
+"kilómetros",
+"mph",
+"miles",
+"km/h"
+],
+"map_theme_map": [
+"mapa de noche",
+"oscuro",
+"night map"
+],
+"voice_directions": [
+"voz",
+"que me hable",
+"silenciar",
+"audio",
+"instrucciones",
+"spoken turns",
+"mute"
+],
+"next_stop_details": [
+"info siguiente parada",
+"next stop info"
+],
+"auto_finish": [
+"terminar al llegar",
+"fin de navegación",
+"end on arrival"
+],
+"pocket_dim": [
+"móvil en el bolsillo",
+"apagar brillo",
+"pantalla negra",
+"pocket",
+"dim brightness"
+],
+"map_chrome": [
+"color de los paneles del mapa",
+"negro",
+"map panel colour"
+],
+"buildings_3d": [
+"edificios",
+"tres dimensiones",
+"3d map"
+],
+"speed_limit_sign": [
+"límite de velocidad",
+"radares",
+"multas",
+"señal",
+"tramo",
+"speed limit",
+"speed cameras",
+"radar"
+],
+"camera_voice": [
+"aviso de radar hablado",
+"radar voice alert"
+],
+"slowdown_voice": [
+"frena",
+"exceso de velocidad",
+"voz",
+"speeding warning"
+],
+"bend_warning": [
+"curvas peligrosas",
+"aviso de curva cerrada",
+"sharp curve alert"
+],
+"speed_tolerance": [
+"margen de velocidad",
+"cuándo avisa",
+"speeding margin percent"
+],
+"speed_min_margin": [
+"margen mínimo km/h",
+"minimum overspeed"
+],
+"route_mode": [
+"rápido",
+"curvas",
+"divertido",
+"fast or twisty"
+],
+"create_circuit": [
+"vuelta circular",
+"dar un paseo",
+"loop ride"
+],
+"avoid_tolls": [
+"sin peajes",
+"autopista de pago",
+"no tolls"
+],
+"avoid_highways": [
+"sin autopistas",
+"nacionales",
+"no motorways"
+],
+"road_notices": [
+"retenciones",
+"atascos",
+"carretera cortada",
+"obras",
+"accidentes",
+"incidencias",
+"embús",
+"traffic jam",
+"roadworks",
+"road closed"
+],
+"curvy_route": [
+"curvas",
+"carretera de montaña",
+"twisty roads"
+],
+"circuit_length": [
+"cuántos kilómetros de vuelta",
+"loop distance"
+],
+"offline_detail": [
+"calidad del mapa descargado",
+"map detail"
+],
+"offline_radius": [
+"zona a descargar",
+"download area size"
+],
+"offline_around_me": [
+"mapas sin internet",
+"sin cobertura",
+"descargar mi zona",
+"offline maps",
+"no signal"
+],
+"offline_around_gpx": [
+"descargar mapa de la ruta",
+"offline along route"
+],
+"offline_manage": [
+"borrar mapas descargados",
+"liberar espacio",
+"delete downloaded maps"
+],
+"clear_tile_cache": [
+"borrar caché",
+"liberar memoria",
+"clear cache"
+],
+"routing_key": [
+"openrouteservice",
+"clave API",
+"API key"
+],
+"china_map": [
+"mapa de China",
+"tianditu",
+"China map"
+],
+"mark_parking": [
+"guardar dónde aparco",
+"save parking"
+],
+"go_to_parked": [
+"volver a la moto",
+"walk to bike"
+],
+"clear_parked_map": [
+"olvidar aparcamiento",
+"forget parking"
+],
+"set_home": [
+"mi casa",
+"domicilio",
+"my address"
+],
+"go_home": [
+"volver a casa",
+"take me home"
+],
+"roadside_poi": [
+"gasolineras de la ruta",
+"sitios del camino",
+"places along route"
+],
+"export_map_data": [
+"copia de favoritos y mapas",
+"export favourites"
+],
+"import_map_data": [
+"restaurar favoritos",
+"import favourites"
+],
+"dashmap_style": [
+"mapa clásico o moderno",
+"aspecto del mapa",
+"classic or new map"
+],
+"record_route": [
+"grabar recorrido",
+"record track"
+],
+"recenter_recalc": [
+"me he perdido",
+"recalcular",
+"centrar",
+"recalculate",
+"recenter"
+],
+"end_navigation": [
+"cancelar ruta",
+"parar navegación",
+"cancel route"
+],
+"heading_up": [
+"brújula",
+"norte arriba",
+"girar mapa",
+"compass",
+"north up"
+],
+"search_on_map": [
+"buscar desde el mapa",
+"search on the map"
+],
+"guide": [
+"manual",
+"instrucciones",
+"tutorial",
+"cómo se instala",
+"instructions"
+],
+"dash_screens_tip": [
+"pantalla 1 o 2",
+"cambiar vista del cuadro",
+"dash screen 1 2"
+],
+"help_watch_guide": [
+"instrucciones reloj",
+"watch how-to"
+],
+"share_logs": [
+"enviar registro",
+"mandar log",
+"diagnóstico",
+"send log",
+"debug",
+"enviar informe",
+"mandar informe",
+"registro",
+"mandar el log",
+"enviar log",
+"send report"
+],
+"whats_new": [
+"novedades",
+"cambios de la versión",
+"changelog"
+],
+"report_problem": [
+"fallo",
+"error",
+"no funciona",
+"queja",
+"contactar",
+"bug",
+"not working",
+"contact",
+"enviar informe",
+"mensaje",
+"mensajes",
+"soporte",
+"support"
+],
+"view_logs": [
+"ver registros",
+"consola",
+"console"
+],
+"about": [
+"versión",
+"créditos",
+"autor",
+"licencia",
+"version",
+"credits",
+"licence"
+],
+"check_update": [
+"actualizar la app",
+"nueva versión",
+"update app"
+],
+"update_watch_app": [
+"instalar app del reloj",
+"actualizar wear",
+"install watch app"
+],
+"support_project": [
+"donar",
+"café",
+"donate"
+],
+"website": [
+"web",
+"página oficial",
+"homepage"
+],
+"community": [
+"comunidad",
+"sugerencias",
+"problemas",
+"community",
+"issues"
+],
+"privacy_policy": [
+"política de privacidad",
+"datos",
+"privacy policy"
+],
+"source_code": [
+"código fuente",
+"github",
+"source code"
+],
+"license": [
+"licencia",
+"legal"
+],
+"fit_fill_mode": [
+"rellenar",
+"estirar",
+"ajustar imagen",
+"fill",
+"fit",
+"stretch"
+],
+"fit_panel_shape": [
+"forma de la pantalla",
+"proporción",
+"screen shape"
+],
+"fit_reset": [
+"restablecer ajuste de pantalla",
+"reset calibration"
+],
+"theme_presets": [
+"temas",
+"colores predefinidos",
+"colour presets"
+],
+"theme_body_colour": [
+"color de fondo de la app",
+"background colour"
+],
+"theme_accent_colour": [
+"color de botones y detalles",
+"highlight colour"
+],
+"clear_destination": [
+"quitar destino",
+"cancelar ruta",
+"cancel destination"
+],
+"skip_stop": [
+"saltar parada",
+"siguiente punto",
+"skip waypoint"
+],
+"fuel_sort": [
+"ordenar por precio o distancia",
+"la más barata",
+"sort by price or distance"
+],
+"parked_photo_retake": [
+"repetir foto del aparcamiento",
+"retake parking photo"
+],
+"buttons_overlay": [
+"permiso para navegar desde el manillar",
+"overlay permission"
+]
+}

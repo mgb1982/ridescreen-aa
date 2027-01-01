@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Перекрытия и ремонт</string>
+    <string name="road_note">В начале маршрута и в пути предупреждает о перекрытых дорогах, ремонте, авариях и пробках, а при перекрытии ищет другой путь. Только в Испании. Данные: DGT, Servei Català de Trànsit, Ajuntament de Barcelona и Ayuntamiento de Madrid. Время прибытия не учитывает пробки.</string>
+    <string name="road_closed">Дорога перекрыта</string>
+    <string name="road_works">Дорожные работы</string>
+    <string name="road_accident">Авария</string>
+    <string name="road_jam">Пробка</string>
+    <string name="road_hazard">Опасность на дороге</string>
+    <string name="road_snow">Снег или лёд</string>
+    <string name="road_weather">Плохая погода</string>
+    <string name="road_event_on">%1$s на %2$s</string>
+    <string name="road_event_at">%1$s, через %2$s</string>
+    <string name="road_voice_start">На вашем маршруте: %1$s</string>
+    <string name="road_voice_ahead">Внимание. %1$s</string>
+    <string name="road_avoided">Едем другой дорогой: перекрыто на %1$s</string>
+    <string name="road_avoided_unnamed">Едем другой дорогой: одна из дорог перекрыта</string>
+    <plurals name="road_more">
+        <item quantity="one">и ещё %d предупреждение</item>
+        <item quantity="few">и ещё %d предупреждения</item>
+        <item quantity="many">и ещё %d предупреждений</item>
+        <item quantity="other">и ещё %d предупреждения</item>
+    </plurals>
+</resources>

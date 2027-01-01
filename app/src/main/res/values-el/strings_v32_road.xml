@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Κλειστοί δρόμοι και έργα</string>
+    <string name="road_note">Στην εκκίνηση και στη διαδρομή σε προειδοποιεί για κλειστούς δρόμους, έργα, ατυχήματα και μποτιλιαρίσματα, και ψάχνει άλλη διαδρομή όταν κάτι είναι κλειστό. Μόνο στην Ισπανία. Δεδομένα: DGT, Servei Català de Trànsit, Ajuntament de Barcelona και Ayuntamiento de Madrid. Η ώρα άφιξης δεν υπολογίζει την κίνηση.</string>
+    <string name="road_closed">Κλειστός δρόμος</string>
+    <string name="road_works">Έργα</string>
+    <string name="road_accident">Ατύχημα</string>
+    <string name="road_jam">Μποτιλιάρισμα</string>
+    <string name="road_hazard">Κίνδυνος στο οδόστρωμα</string>
+    <string name="road_snow">Χιόνι ή πάγος</string>
+    <string name="road_weather">Κακοκαιρία</string>
+    <string name="road_event_on">%1$s, %2$s</string>
+    <string name="road_event_at">%1$s, σε %2$s</string>
+    <string name="road_voice_start">Στη διαδρομή σου: %1$s</string>
+    <string name="road_voice_ahead">Προσοχή. %1$s</string>
+    <string name="road_avoided">Πας από αλλού: %1$s, κλειστός δρόμος</string>
+    <string name="road_avoided_unnamed">Πας από αλλού: υπάρχει κλειστός δρόμος</string>
+    <plurals name="road_more">
+        <item quantity="one">και άλλη %d ειδοποίηση</item>
+        <item quantity="other">και άλλες %d ειδοποιήσεις</item>
+    </plurals>
+</resources>

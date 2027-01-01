@@ -1,0 +1,52 @@
+name: Deploy road events Worker
+# Deploys road-events/ (the Cloudflare Worker "ridescreen-road-events"): the closures, works, accidents and jams of Spain from public
+# lists. Uses the same two repo secrets as telemetry.yml: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. The address it prints is
+# the ROAD_EVENTS_URL repo variable that the build of the app reads.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, fix/road-events]
+    paths: ['road-events/**', '.github/workflows/road-events.yml']
+
+concurrency: road-events-deploy
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: road-events
+        shell: bash
+    env:
+      DB_NAME: ridescreen-road-events
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Tests
+        run: npm test
+      - name: Install wrangler
+        run: npm install --no-audit --no-fund
+      - name: Find the D1 database
+        run: |
+          ID="$(npx wrangler d1 list --json | jq -r --arg n "$DB_NAME" '.[] | select(.name==$n) | .uuid' | head -1)"
+          [ -n "$ID" ] || { echo "::error::There is no D1 database $DB_NAME"; exit 1; }
+          sed -i "s/^database_id = .*/database_id = \"$ID\"/" wrangler.toml
+      - name: Migrations
+        run: npx wrangler d1 migrations apply "$DB_NAME" --remote
+      - name: Deploy
+        run: |
+          set -o pipefail
+          npx wrangler deploy 2>&1 | tee deploy.log
+          url="$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)"
+          [ -n "$url" ] || { echo "::error::No workers.dev address in the deploy output"; exit 1; }
+          echo "::notice title=ROAD_EVENTS_URL::$url"

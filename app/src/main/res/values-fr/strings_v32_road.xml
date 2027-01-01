@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Fermetures et travaux</string>
+    <string name="road_note">Au départ et en chemin, vous prévient des routes fermées, des travaux, des accidents et des bouchons, et cherche un autre chemin en cas de fermeture. Uniquement en Espagne. Données : DGT, Servei Català de Trànsit, Ajuntament de Barcelona et Ayuntamiento de Madrid. L’heure d’arrivée ne tient pas compte du trafic.</string>
+    <string name="road_closed">Route fermée</string>
+    <string name="road_works">Travaux</string>
+    <string name="road_accident">Accident</string>
+    <string name="road_jam">Bouchons</string>
+    <string name="road_hazard">Danger sur la chaussée</string>
+    <string name="road_snow">Neige ou verglas</string>
+    <string name="road_weather">Mauvais temps</string>
+    <string name="road_event_on">%1$s sur %2$s</string>
+    <string name="road_event_at">%1$s, dans %2$s</string>
+    <string name="road_voice_start">Sur votre itinéraire : %1$s</string>
+    <string name="road_voice_ahead">Attention. %1$s</string>
+    <string name="road_avoided">Autre itinéraire : route fermée, %1$s</string>
+    <string name="road_avoided_unnamed">Autre itinéraire : une route est fermée</string>
+    <plurals name="road_more">
+        <item quantity="one">et %d autre alerte</item>
+        <item quantity="many">et %d autres alertes</item>
+        <item quantity="other">et %d autres alertes</item>
+    </plurals>
+</resources>

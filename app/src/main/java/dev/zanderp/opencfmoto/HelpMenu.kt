@@ -19,8 +19,8 @@ object HelpMenu {
     const val GUIDE_URL = "https://ridescreen.app/guia/"
     const val WATCH_GUIDE_URL = "https://ridescreen.app/reloj/"
 
-    fun show(activity: Activity, shareLogs: () -> Unit, reportProblem: () -> Unit, extras: List<Pair<String, () -> Unit>> = emptyList()) {
-        val items = listOf(
+    private fun items(activity: Activity, shareLogs: () -> Unit, reportProblem: () -> Unit, extras: List<Pair<String, () -> Unit>>): List<Pair<String, () -> Unit>> =
+        listOf(
             activity.getString(R.string.help_guide) to { openGuide(activity) },
             activity.getString(R.string.help_interfaces) to { showInterfacesTip(activity) },
             activity.getString(R.string.help_watch_guide) to { openUrl(activity, WATCH_GUIDE_URL) },
@@ -28,6 +28,15 @@ object HelpMenu {
             activity.getString(R.string.help_whats_new) to { WhatsNew.show(activity) },
             activity.getString(R.string.help_report) to reportProblem,
         ) + extras
+
+    /** One of its entries, found by the search of the app's functions ([FeatureSearchActivity]): the same as tapping it in the menu. */
+    fun run(activity: Activity, title: Int, shareLogs: () -> Unit, reportProblem: () -> Unit, extras: List<Pair<String, () -> Unit>> = emptyList()): Boolean {
+        val name = activity.getString(title)
+        return items(activity, shareLogs, reportProblem, extras).firstOrNull { it.first == name }?.second?.invoke() != null
+    }
+
+    fun show(activity: Activity, shareLogs: () -> Unit, reportProblem: () -> Unit, extras: List<Pair<String, () -> Unit>> = emptyList()) {
+        val items = listOf("🔎 " + activity.getString(R.string.fs_title) to { FeatureSearchActivity.start(activity) }) + items(activity, shareLogs, reportProblem, extras)
         MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.help_title)
             .setItems(items.map { it.first }.toTypedArray()) { _, which -> items[which].second() }

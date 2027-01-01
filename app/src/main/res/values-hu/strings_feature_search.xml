@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Keresés az appban</string>
+    <string name="fs_hint">Mit keresel?</string>
+    <string name="fs_recent">Legutóbbiak</string>
+    <string name="fs_asked">Leggyakrabban keresett</string>
+    <string name="fs_none">Nincs ilyen nevű. Próbálj másik szót.</string>
+    <string name="fs_need_bike">Csak csatlakoztatott motorral</string>
+    <string name="fs_need_dest">Csak beállított úti céllal</string>
+    <string name="fs_need_group">Csak csoporton belül</string>
+    <string name="fs_need_gpx">Csak megnyitott GPX-szel</string>
+    <string name="fs_need_parked">Csak mentett parkolóhellyel</string>
+    <string name="fs_need_ride">Minden mentett útnál</string>
+    <string name="fs_need_obd">OBD-adapter kell hozzá</string>
+    <string name="fs_need_saved_bike">Minden mentett motornál</string>
+</resources>

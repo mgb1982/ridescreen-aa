@@ -103,8 +103,7 @@ class DashMapController(
     private var destMarker: Marker? = null
     private val pinMarkers = ArrayList<Marker>()
     private val cameraMarkers = ArrayList<Marker>()
-    private val cameraDot: Drawable by lazy { dotDrawable(Color.parseColor("#E53935")) }
-    private val cameraDotSection: Drawable by lazy { dotDrawable(Color.parseColor("#FB8C00")) }
+    private val cameraIcons = HashMap<String, Drawable>()
     private val groupMarkers = ArrayList<Marker>()
     private var buildings3d = true
     private var lastBearing = 0f
@@ -315,8 +314,8 @@ class DashMapController(
         map.invalidate()
     }
 
-    /** Speed-camera markers: a small dot, red (orange for average-speed cameras) with a white ring. */
-    fun setCameras(pins: List<MapCameraPin>) {
+    /** Speed cameras, with the picture of each kind. */
+    fun setCameras(pins: List<MapRoadPin>) {
         if (destroyed) return
         for (m in cameraMarkers) map.overlays.remove(m)
         cameraMarkers.clear()
@@ -324,7 +323,7 @@ class DashMapController(
             val mk = Marker(map).apply {
                 position = GeoPoint(p.lat, p.lon)
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                icon = if (p.section) cameraDotSection else cameraDot
+                icon = cameraIcons.getOrPut(p.picture) { BitmapDrawable(context.resources, p.bitmap(dp(12f))) }
                 // Nothing to open on a tap.
                 setOnMarkerClickListener { _, _ -> true }
             }
@@ -338,19 +337,6 @@ class DashMapController(
             map.overlays.add(it)
         }
         map.invalidate()
-    }
-
-    private fun dotDrawable(fill: Int): Drawable {
-        val size = dp(18f).toInt().coerceAtLeast(8)
-        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-        val c = Canvas(bmp)
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        val r = size / 2f
-        paint.color = Color.WHITE
-        c.drawCircle(r, r, r, paint)
-        paint.color = fill
-        c.drawCircle(r, r, r - dp(2.5f), paint)
-        return BitmapDrawable(context.resources, bmp)
     }
 
     /** Group ride: a coloured circle with initials and the distance per rider (nearest first, [more] = riders not drawn). */

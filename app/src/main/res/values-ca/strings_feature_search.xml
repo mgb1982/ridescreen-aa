@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Cerca a l\'app</string>
+    <string name="fs_hint">Què busques?</string>
+    <string name="fs_recent">Recents</string>
+    <string name="fs_asked">El que més es busca</string>
+    <string name="fs_none">Res amb aquest nom. Prova una altra paraula.</string>
+    <string name="fs_need_bike">Només amb la moto connectada</string>
+    <string name="fs_need_dest">Només amb una destinació posada</string>
+    <string name="fs_need_group">Només dins d\'un grup</string>
+    <string name="fs_need_gpx">Només amb un GPX obert</string>
+    <string name="fs_need_parked">Només amb un aparcament desat</string>
+    <string name="fs_need_ride">A cada viatge desat</string>
+    <string name="fs_need_obd">Necessita un adaptador OBD</string>
+    <string name="fs_need_saved_bike">A cada moto desada</string>
+</resources>

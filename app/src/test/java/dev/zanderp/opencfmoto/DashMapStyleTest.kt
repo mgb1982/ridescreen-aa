@@ -37,5 +37,13 @@ class DashMapStyleTest {
         assertEquals(900.0, across(65f), 2.0)
         assertEquals(1800.0, across(110f), 4.0)
         assertEquals(1800.0, across(180f), 4.0)
+        // Nearer to a turn: always in sight in the 190 px ahead of the rider, never closer than 450 m across nor further than by the speed.
+        val fast = GpxNav.dashZoom(110f, 41.4)
+        fun near(m: Double?) = 800 * perPixel(GpxNav.turnZoom(fast, m, 41.4, 190))
+        assertEquals(1800.0, near(null), 4.0)
+        assertEquals(1800.0, near(600.0), 4.0)
+        assertEquals(1120.0, near(200.0), 2.0)
+        assertEquals(450.0, near(40.0), 1.0)
+        for (m in 20..280 step 20) assertTrue("$m", 190 * near(m.toDouble()) / 800 > m * 1.3)
     }
 }

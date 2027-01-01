@@ -205,8 +205,16 @@
 
         <TextView
             android:id="@+id/gpx_next"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:drawablePadding="2dp"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="#C8D0D8"
+            android:textSize="15sp"
+            android:textStyle="bold"
             android:visibility="gone" />
     </LinearLayout>
 
@@ -481,7 +489,7 @@
         android:ellipsize="end"
         android:gravity="center_vertical"
         android:includeFontPadding="false"
-        android:maxLines="2"
+        android:maxLines="4"
         android:paddingHorizontal="14dp"
         android:paddingVertical="8dp"
         android:textColor="#FFFFFF"
@@ -536,6 +544,19 @@
                     android:maxWidth="280dp"
                     android:textColor="#B0B8C0"
                     android:textSize="13sp" />
+
+                <!-- What there is on the way: closures, works… -->
+                <TextView
+                    android:id="@+id/gpx_preview_road"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="3"
+                    android:maxWidth="280dp"
+                    android:textColor="#FFB74D"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <Button

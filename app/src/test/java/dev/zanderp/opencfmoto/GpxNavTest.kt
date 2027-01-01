@@ -24,7 +24,7 @@ class GpxNavTest {
         assertTrue(mid.remainM in 1100.0..1150.0)
         assertTrue(mid.offTrackM < 5.0)
         assertNotNull(mid.etaSec)
-        assertTrue(mid.etaSec!! in 100L..130L)
+        assertTrue(mid.etaSec!! in 80L..95L)
     }
 
     @Test

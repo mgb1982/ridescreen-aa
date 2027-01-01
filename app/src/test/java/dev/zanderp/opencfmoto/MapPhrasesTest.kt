@@ -71,17 +71,17 @@ class MapPhrasesTest {
         assertEquals("gira cerrado a la izquierda", es.instruction("turn", "sharp left", null, null))
         assertEquals("sigue recto", es.instruction("turn", "straight", null, null))
         assertEquals("cambia de sentido", es.instruction("turn", "uturn", null, null))
-        assertEquals("continúa por N-340", es.instruction("new name", null, "N-340", null))
+        assertEquals("continúa por la N 340", es.instruction("new name", null, "N-340", null))
         assertEquals("has llegado a tu destino", es.instruction("arrive", null, null, null))
     }
 
     @Test fun spanishRoundaboutsAndRamps() {
         assertEquals("en la rotonda, toma la segunda salida", es.instruction("roundabout", "right", null, 2))
-        assertEquals("en la rotonda, toma la tercera salida hacia C-31", es.instruction("rotary", null, "C-31", 3))
+        assertEquals("en la rotonda, toma la tercera salida hacia la C 31", es.instruction("rotary", null, "C-31", 3))
         assertEquals("en la rotonda, toma la salida 9", es.instruction("roundabout", null, null, 9))
         assertEquals("en la rotonda, sigue recto", es.instruction("roundabout", null, null, null))
-        assertEquals("toma la salida a la derecha hacia B-20", es.instruction("off ramp", "slight right", "B-20", null))
-        assertEquals("incorpórate por la izquierda a A-2", es.instruction("merge", "slight left", "A-2", null))
+        assertEquals("toma la salida hacia la B 20", es.instruction("off ramp", "slight right", "B-20", null))
+        assertEquals("incorpórate a la A 2", es.instruction("merge", "slight left", "A-2", null))
         assertEquals("mantente a la derecha", es.instruction("fork", "slight right", null, null))
         assertEquals("al final de la calle, gira a la izquierda", es.instruction("end of road", "left", null, null))
     }

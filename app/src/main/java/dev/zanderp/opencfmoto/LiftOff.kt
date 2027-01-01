@@ -67,12 +67,15 @@ object LiftOff {
 
     /** 0..100 while [State.PREPARING]. */
     val percent: Int get() = film?.let { it.done * 100 / it.cams.size } ?: 0
-    val now: Long get() = SystemClock.uptimeMillis() - startedAt
+    val now: Long get() = reel?.feed?.now() ?: (SystemClock.uptimeMillis() - startedAt)
+    /** What the dash is getting: the film made into video beforehand. Null: it is painted as it goes. */
+    @Volatile internal var reel: LiftOffReel? = null
+        private set
     /**
      * It covers the whole dash, and not about to end: what is under it rests. Each step of the map would be one more picture
      * for the dash to take, the same as the one before.
      */
-    val covers: Boolean get() = state == State.PLAYING && (scene?.times?.at(now + 1_200)?.part ?: LiftOffPlan.Part.DONE) < LiftOffPlan.Part.OUT
+    val covers: Boolean get() = state == State.PLAYING && reel == null && (scene?.times?.at(now + 1_200)?.part ?: LiftOffPlan.Part.DONE) < LiftOffPlan.Part.OUT
 
     /** The size of the dash that is connected, or that of the bike in use. */
     private fun size(ctx: Context): Pair<Int, Int> {
@@ -104,14 +107,17 @@ object LiftOff {
         LiftOffPlan.greets(speed(app), ridden(), if (lastHelloAt == 0L) null else SystemClock.elapsedRealtime() - lastHelloAt)
 
     /** The map is on its way to the bike: what the welcome needs gets ready while they connect. */
-    fun expect(ctx: Context) {
+    fun expect(ctx: Context, connecting: Boolean = true) {
         val app = ctx.applicationContext
         if (!helloOn(app) || autoOn(app) || state != State.IDLE || !greets(app)) return
         try { DashCards.refreshWeather(app) } catch (_: Exception) {}
         locate(app) { if (state == State.IDLE && greets(app)) RideExtras.lastLocation(app, PLACE_AGE_MS)?.let {
             val (w, h) = size(app)
             val before = kept?.film
-            if (filmFor(app, it, w, h, hello = true).first !== before) LogBus.log("[LIFTOFF] the welcome's film gets made meanwhile, ${w}x$h")
+            val f = filmFor(app, it, w, h, hello = true).first
+            if (f !== before) LogBus.log("[LIFTOFF] the welcome's film gets made meanwhile, ${w}x$h")
+            // With the bike on its way, into video too: then it is there the moment the dash asks.
+            if (connecting && made?.film !== f) { made?.reel?.cancel(); made = Made(f).also { m -> make(app, it, m); main.postDelayed({ if (made === m) { made = null; m.reel?.cancel() } }, FRESH_MS) } }
         } }
     }
 
@@ -119,7 +125,7 @@ object LiftOff {
     fun expectSoon(ctx: Context) {
         val app = ctx.applicationContext
         if (ConnectMode.load(app) != ConnectMode.MAP || BikeMemory.lastQr(app) == null) return
-        main.postDelayed({ if (!ConnectionState.phase.inUse && state == State.IDLE) expect(app) }, 2_500)
+        main.postDelayed({ if (!ConnectionState.phase.inUse && state == State.IDLE) expect(app, connecting = false) }, 2_500)
     }
 
     /** The dash has begun to ask for the map's picture: again and again in one ride, so it is only the first that counts. */
@@ -137,7 +143,8 @@ object LiftOff {
     private fun greet(app: Context, since: Long) {
         if (state != State.IDLE || LiftOffPlan.moving(speed(app))) return
         val fix = RideExtras.lastLocation(app, PLACE_AGE_MS)
-        if (fix != null && DashOnMap.live && SystemClock.elapsedRealtime() - since > 500) { hello(app, fix); return }
+        // Made into video already, it needs no map: it is the first thing on the dash, instead of a map still empty.
+        if (fix != null && (made?.reel?.ready == true || (DashOnMap.live && SystemClock.elapsedRealtime() - since > 500))) { hello(app, fix); return }
         if (SystemClock.elapsedRealtime() - since < 8_000) main.postDelayed({ greet(app, since) }, 250)
         else LogBus.log("[LIFTOFF] no welcome: ${if (fix == null) "the place is not known" else "no map on the dash"}")
     }
@@ -150,21 +157,89 @@ object LiftOff {
         greeting = true
         state = State.PREPARING
         onChange?.invoke()
+        val old = made
+        val m = old?.takeIf { it.film === f && it.reel?.failed != true && SystemClock.elapsedRealtime() - it.at < FRESH_MS } ?: Made(f).also { make(app, fix, it) }
+        if (m !== old) old?.reel?.cancel()
+        made = null
+        begin(app, id, m, null, SystemClock.elapsedRealtime())
+    }
+
+    /** What is ready of a welcome or of a whole film: its scenes and, as it gets made, its video. */
+    private class Made(val film: LiftOffFilm) {
+        val at = SystemClock.elapsedRealtime()
+        @Volatile var info: LiftOffInfo? = null
+        @Volatile var bare: LiftOffScene? = null
+        @Volatile var whole: LiftOffScene? = null
+        @Volatile var reel: LiftOffReel? = null
+    }
+    private var made: Made? = null
+    /** The hour and the weather of the greeting do for this long. */
+    private const val FRESH_MS = 4 * 60_000L
+    /** The dash waits this long for a video: then it is painted as it goes. */
+    private const val REEL_WAIT_MS = 6_000L
+    /** Asked for by the rider, who sees on the phone how it goes: worth a longer wait. */
+    private const val LAUNCH_WAIT_MS = 25_000L
+
+    private fun make(app: Context, fix: android.location.Location, m: Made) {
+        val f = m.film
         Thread({
             val rider = LiftOffPlan.Spot(fix.latitude, fix.longitude)
             val info = LiftOffInfo(name = bikeName(app), photo = photo(app), checks = emptyList(), riders = emptyList(), more = 0, rider = rider,
                 groundM = if (fix.hasAltitude()) fix.altitude else null, route = null, speedMax = 0, rpmMax = 0, speedUnit = "", nowMs = System.currentTimeMillis(),
                 hello = DashCards.greeting(app).uppercase(), sky = { DashCards.skyInWords(app) })
-            val globe = LiftOffGlobe.load(app)?.apply { warm(f.w / 2, f.h / 2) }
+            val globe = LiftOffGlobe.load(app)
             val whole = LiftOffScene(app, info, globe, f, LiftOffPlan.Times(false, f.cams.size * 1000L / f.fps, hello = true))
             val bare = LiftOffScene(app, info, globe, null, LiftOffPlan.Times(false, null, hello = true))
-            main.post { if (id == job && state == State.PREPARING) { play(app, id, whole, null, info); hold(id, whole, bare) } }
+            m.info = info; m.bare = bare; m.reel = reel(app, f, whole, bare); m.whole = whole
         }, "liftoff").start()
+    }
+
+    /** [whole] into video, or [bare] from the end of its greeting on if there is no film by then. */
+    private fun reel(app: Context, f: LiftOffFilm, whole: LiftOffScene, bare: LiftOffScene?): LiftOffReel {
+        val fps = prefs(app).getInt("fps_${f.w}x${f.h}", LiftOffPlan.FPS).coerceIn(8, LiftOffPlan.FPS)
+        val frame = 1000.0 / fps
+        var on = whole.twin()
+        // The first picture of the map falls on a picture of the reel, and so do all the others.
+        val first = whole.times.start(LiftOffPlan.Part.FILM) % frame
+        return LiftOffReel(f.w, f.h, fps, LiftOffReel.format(app, f.w, f.h), first, { on.times.start(LiftOffPlan.Part.OUT) }, gate@{ ms, ahead ->
+            val at = on.times.at(ms)
+            if (bare != null && at.part == LiftOffPlan.Part.HELLO && at.length - at.ms < 500 && on !== bare && !LiftOffPlan.ready(f.done, f.enough, f.pace, LiftOffPlan.GLOBE_MS, f.fps / 2)) {
+                if (f.failed || f.cancelled || (ahead < AHEAD_MS && ms > LiftOffPlan.HELLO_MAX_MS)) {
+                    LogBus.log("[LIFTOFF] the welcome goes without the film: ${f.done} of ${f.cams.size}")
+                    f.cancel()
+                    bare.times.helloMs = whole.times.helloMs
+                    on = bare
+                    main.post { if (scene === whole) scene = bare }
+                } else if (ahead > AHEAD_MS) return@gate false
+                // The dash is about to run out of greeting: some more of it.
+                else whole.times.helloMs += Math.round(10 * frame)
+            }
+            // A picture that comes in time is better than one bent to look like it.
+            !(at.part == LiftOffPlan.Part.FILM && on !== bare && ahead > AHEAD_MS && f.done < f.cams.size && !f.failed && !f.cancelled)
+        }) { c, ms -> on.draw(c, f.w, f.h, ms) }.also { it.shown = { on }; it.start() }
+    }
+    private const val AHEAD_MS = 900L
+
+    /** Plays [m] as soon as its video can go without a stop; painted as it goes if that is not to be. */
+    private fun begin(app: Context, id: Int, m: Made, tune: ShortArray?, since: Long) {
+        if (id != job || state != State.PREPARING) { m.reel?.cancel(); return }
+        val whole = m.whole; val info = m.info; val r = m.reel
+        val waited = SystemClock.elapsedRealtime() - since
+        if (whole != null && info != null) {
+            if (r != null && r.ready) { play(app, id, whole, tune, info, r); return }
+            if (r == null || r.failed || waited > (if (greeting) REEL_WAIT_MS else LAUNCH_WAIT_MS)) {
+                if (r != null && !r.failed) { LogBus.log("[LIFTOFF] the reel is late: painted as it goes"); r.cancel() }
+                play(app, id, whole, tune, info, null)
+                m.bare?.let { if (greeting) hold(id, whole, it) }
+                return
+            }
+        }
+        main.postDelayed({ begin(app, id, m, tune, since) }, 40)
     }
 
     /** The greeting stays until the fall can be seen without a stop, and without a film it goes on to its end. */
     private fun hold(id: Int, whole: LiftOffScene, bare: LiftOffScene) {
-        if (id != job || state != State.PLAYING) return
+        if (id != job || state != State.PLAYING || reel != null) return
         val f = film ?: return
         val left = whole.times.helloMs - now
         if (left <= 0) return
@@ -243,22 +318,26 @@ object LiftOff {
         Thread({
             // The photo, the globe and the sound take their time: not on the main thread.
             val info = gather(app, rider, if (fix.hasAltitude()) fix.altitude else null, if (line == null) null else route)
-            val globe = LiftOffGlobe.load(app)?.apply { warm(f.w / 2, f.h / 2) }
+            val globe = LiftOffGlobe.load(app)
             fun build(withFilm: Boolean): LiftOffScene {
                 val times = LiftOffPlan.Times(info.riders.isNotEmpty(), if (withFilm) f.cams.size * 1000L / LiftOffPlan.FPS else null)
                 return LiftOffScene(app, info, globe, if (withFilm) f else null, times)
             }
             val whole = build(true)
             val bare = build(false)
+            val m = Made(f)
+            m.info = info; m.whole = whole
+            if (DashOnMap.live || AaVideoBridge.pipeline != null) m.reel = reel(app, f, whole, null)
             val tune = if (soundOn(app)) LiftOffSound.make(whole.times, info.checks.size, info.riders.size) else null
-            main.post { if (id == job && state == State.PREPARING) wait(app, id, whole, bare, tune, info, SystemClock.elapsedRealtime()) }
+            main.post { if (id == job && state == State.PREPARING) wait(app, id, m, bare, tune, info, SystemClock.elapsedRealtime()) else m.reel?.cancel() }
         }, "liftoff").start()
         return Answer.GOING
     }
 
-    private fun wait(app: Context, id: Int, whole: LiftOffScene, bare: LiftOffScene, tune: ShortArray?, info: LiftOffInfo, since: Long) {
-        if (id != job || state != State.PREPARING) return
+    private fun wait(app: Context, id: Int, m: Made, bare: LiftOffScene, tune: ShortArray?, info: LiftOffInfo, since: Long) {
+        if (id != job || state != State.PREPARING) { m.reel?.cancel(); return }
         val f = film ?: return
+        val whole = m.whole ?: return
         val t = SystemClock.elapsedRealtime()
         if (f.done != seenDone) { seenDone = f.done; seenAt = t }
         val late = t - since > WAIT_MS || t - maxOf(seenAt, since) > STUCK_MS
@@ -266,21 +345,24 @@ object LiftOff {
             f.failed || late -> {
                 if (late) { LogBus.log("[LIFTOFF] the film is taking too long: without it"); f.cancel() }
                 val quiet = if (tune == null) null else LiftOffSound.make(bare.times, info.checks.size, info.riders.size)
-                play(app, id, bare, quiet, info)
+                m.reel?.let { m.reel = null; it.cancel(); m.reel = reel(app, f, bare, null) }
+                m.whole = bare
+                begin(app, id, m, quiet, t)
             }
-            LiftOffPlan.ready(f.done, f.cams.size, f.pace, whole.times.start(LiftOffPlan.Part.FILM)) -> play(app, id, whole, tune, info)
-            else -> { onChange?.invoke(); main.postDelayed({ wait(app, id, whole, bare, tune, info, since) }, 150) }
+            LiftOffPlan.ready(f.done, f.cams.size, f.pace, whole.times.start(LiftOffPlan.Part.FILM)) -> begin(app, id, m, tune, t)
+            else -> { onChange?.invoke(); main.postDelayed({ wait(app, id, m, bare, tune, info, since) }, 150) }
         }
     }
 
-    private fun play(app: Context, id: Int, s: LiftOffScene, tune: ShortArray?, info: LiftOffInfo) {
-        if (LiftOffPlan.moving(speed(app))) { stop("moving"); return }
+    private fun play(app: Context, id: Int, s: LiftOffScene, tune: ShortArray?, info: LiftOffInfo, r: LiftOffReel?) {
+        if (LiftOffPlan.moving(speed(app))) { r?.cancel(); stop("moving"); return }
         scene = s
         startedAt = SystemClock.uptimeMillis() + 120
+        reel = r
         state = State.PLAYING
-        LogBus.log("[LIFTOFF] playing${if (greeting) " the welcome" else ""}, ${s.times.total / 1000} s, ${film?.let { "${it.done} of ${it.cams.size} pictures, ${it.pace.toInt()} ms each" }}")
+        LogBus.log("[LIFTOFF] playing${if (greeting) " the welcome" else ""}, ${s.times.total / 1000} s, ${film?.let { "${it.done} of ${it.cams.size} pictures, ${it.pace.toInt()} ms each" }}, ${if (r == null) "painted as it goes" else "reel at ${r.feed.fps}/s, ${r.feed.size} made"}")
         DashOnMap.host?.show(true)
-        AaVideoBridge.pipeline?.setShow { w, h -> picture(w, h) }
+        if (r == null) AaVideoBridge.pipeline?.setShow { w, h -> picture(w, h) }
         if (tune != null) sound = LiftOffSound.play(app, tune)
         val say = voice
         if (say != null) {
@@ -297,6 +379,7 @@ object LiftOff {
         when {
             LiftOffPlan.moving(speed(app)) -> stop("moving")
             now >= s.times.total -> stop("end")
+            (reel?.feed?.idleMs ?: 0L) > 3_000 -> stop("the dash does not ask any more")
             else -> main.postDelayed({ watch(app, id) }, 200)
         }
     }
@@ -309,6 +392,7 @@ object LiftOff {
         if (state == State.PREPARING) film?.cancel()
         state = State.IDLE
         greeting = false
+        reel?.let { r -> reel = null; r.cancel(); r.server?.afterReel() }
         DashOnMap.host?.show(false)
         AaVideoBridge.pipeline?.setShow(null)
         scene = null
@@ -321,6 +405,27 @@ object LiftOff {
         onChange?.invoke()
     }
 
+    /** The last pictures of the reel are on their way: from here on the end is painted, over the map. Any thread. */
+    fun onReelEnding() {
+        main.post {
+            val r = reel
+            if (state != State.PLAYING || r == null) return@post
+            r.shown()?.let { scene?.sameSky(it) }
+            DashOnMap.host?.show(true)
+            AaVideoBridge.pipeline?.setShow { w, h -> picture(w, h) }
+        }
+    }
+
+    /** The dash has the whole reel. Any thread. */
+    internal fun onReelOver(ctx: Context, r: LiftOffReel) {
+        if (reel !== r) return
+        startedAt = SystemClock.uptimeMillis() - (scene?.times?.start(LiftOffPlan.Part.OUT) ?: 0L)
+        reel = null
+        val f = r.feed
+        LogBus.log("[LIFTOFF] reel over: ${f.served} pictures at ${Fmt.decimal(f.rate, 1)}/s, longest gap ${f.longestGap} ms, not made in time ${f.starved}")
+        if (f.starved == 0) prefs(ctx).edit().putInt("fps_${r.w}x${r.h}", ReelFeed.fpsAfter(f.fps, f.rate)).apply()
+    }
+
     /** The dash has asked for a picture: the next one is painted now, for when it asks again. Any thread. */
     fun onAsked() {
         if (state != State.PLAYING) return
@@ -328,11 +433,15 @@ object LiftOff {
         AaVideoBridge.pipeline?.showNext()
     }
 
-    /** Draws the moment it is now; false when there is nothing (more) to show. Any thread. */
-    fun draw(c: Canvas, w: Int, h: Int): Boolean {
+    /** Draws the moment it is now; false when there is nothing (more) to show. [dash]: it may be getting the reel. Any thread. */
+    fun draw(c: Canvas, w: Int, h: Int, dash: Boolean = false): Boolean {
         val s = scene ?: return false
         if (state != State.PLAYING) return false
-        return try { s.draw(c, w, h, now) } catch (e: Exception) { LogBus.log("[LIFTOFF] could not draw: $e"); stop("error"); false }
+        val r = reel
+        if (dash && r != null && !r.feed.ending) return true
+        // While the reel ends, what will come after it waits at its first picture.
+        val t = if (dash && r != null) s.times.start(LiftOffPlan.Part.OUT) else now
+        return try { s.draw(c, w, h, t) } catch (e: Exception) { LogBus.log("[LIFTOFF] could not draw: $e"); stop("error"); false }
             catch (_: OutOfMemoryError) { stop("memory"); false }
     }
 
@@ -342,7 +451,7 @@ object LiftOff {
         val b = canvasBmp?.takeIf { it.width == w && it.height == h } ?: Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { canvasBmp = it }
         val c = Canvas(b)
         c.drawColor(android.graphics.Color.BLACK)
-        return if (draw(c, w, h)) b else null
+        return if (draw(c, w, h, dash = true)) b else null
     }
 
     /** At most some 1,500 points: enough for a road seen from a plane. */
@@ -420,7 +529,7 @@ class LiftOffView(context: Context, private val asked: Boolean = false) : View(c
     override fun onDraw(canvas: Canvas) {
         // One at a time: each picture asked for would leave one more on its way, and they add up.
         removeCallbacks(again)
-        if (LiftOff.draw(canvas, width, height)) postDelayed(again, if (asked) LiftOff.SLOWEST_MS else FRAME_MS)
+        if (LiftOff.draw(canvas, width, height, dash = asked)) postDelayed(again, if (asked) LiftOff.SLOWEST_MS else FRAME_MS)
     }
     private companion object { const val FRAME_MS = 32L }
 }

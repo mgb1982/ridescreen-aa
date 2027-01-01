@@ -84,7 +84,7 @@ object RouteStopRules {
         val out = ArrayList<OsrmRouter.RouteStep>(steps.size)
         for ((i, s) in steps.withIndex()) {
             val between = (s.maneuverType == "arrive" && i < steps.lastIndex) || (s.maneuverType == "depart" && i > 0)
-            if (between && out.isNotEmpty()) out[out.lastIndex] = out.last().let { it.copy(distanceM = it.distanceM + s.distanceM) }
+            if (between && out.isNotEmpty()) out[out.lastIndex] = out.last().let { it.copy(distanceM = it.distanceM + s.distanceM, durationSec = it.durationSec + s.durationSec) }
             else out.add(s)
         }
         return out

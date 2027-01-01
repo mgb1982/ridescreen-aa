@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">ถนนปิดและงานซ่อมถนน</string>
+    <string name="road_note">เตือนตอนออกเดินทางและระหว่างทางเรื่องถนนปิด งานซ่อมถนน อุบัติเหตุ และรถติด และหาเส้นทางอื่นเมื่อมีถนนปิด ใช้ได้เฉพาะในสเปน ข้อมูล: DGT, Servei Català de Trànsit, Ajuntament de Barcelona และ Ayuntamiento de Madrid เวลาถึงไม่ได้คิดรวมสภาพการจราจร</string>
+    <string name="road_closed">ถนนปิด</string>
+    <string name="road_works">มีงานซ่อมถนน</string>
+    <string name="road_accident">อุบัติเหตุ</string>
+    <string name="road_jam">รถติด</string>
+    <string name="road_hazard">มีสิ่งอันตรายบนถนน</string>
+    <string name="road_snow">หิมะหรือน้ำแข็ง</string>
+    <string name="road_weather">สภาพอากาศเลวร้าย</string>
+    <string name="road_event_on">%1$s บน %2$s</string>
+    <string name="road_event_at">%1$s อีก %2$s</string>
+    <string name="road_voice_start">บนเส้นทางของคุณ: %1$s</string>
+    <string name="road_voice_ahead">ระวัง %1$s</string>
+    <string name="road_avoided">เปลี่ยนไปเส้นทางอื่น: %1$s ปิด</string>
+    <string name="road_avoided_unnamed">เปลี่ยนไปเส้นทางอื่น: มีถนนปิด</string>
+    <plurals name="road_more">
+        <item quantity="other">และการแจ้งเตือนอีก %d รายการ</item>
+    </plurals>
+</resources>

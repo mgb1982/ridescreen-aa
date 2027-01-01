@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Procurar na app</string>
+    <string name="fs_hint">O que procuras?</string>
+    <string name="fs_recent">Recentes</string>
+    <string name="fs_asked">O que mais se procura</string>
+    <string name="fs_none">Nada com esse nome. Tenta outra palavra.</string>
+    <string name="fs_need_bike">Só com a moto ligada</string>
+    <string name="fs_need_dest">Só com um destino definido</string>
+    <string name="fs_need_group">Só dentro de um grupo</string>
+    <string name="fs_need_gpx">Só com um GPX aberto</string>
+    <string name="fs_need_parked">Só com um estacionamento guardado</string>
+    <string name="fs_need_ride">Em cada viagem guardada</string>
+    <string name="fs_need_obd">Precisa de um adaptador OBD</string>
+    <string name="fs_need_saved_bike">Em cada moto guardada</string>
+</resources>

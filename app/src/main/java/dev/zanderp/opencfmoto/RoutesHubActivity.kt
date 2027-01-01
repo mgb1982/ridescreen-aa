@@ -560,6 +560,7 @@ class RoutesHubActivity : AppCompatActivity() {
         toggle(R.string.rt_opt_fun, { MapPrefs.routeMode(this) == RouteMode.FUN }, { MapPrefs.setRouteMode(this, if (it) RouteMode.FUN else RouteMode.FAST) }, true)
         toggle(R.string.rt_opt_tolls, { MapPrefs.avoidTolls(this) }, { MapPrefs.setAvoidTolls(this, it) }, true)
         toggle(R.string.rt_opt_highways, { MapPrefs.avoidHighways(this) }, { MapPrefs.setAvoidHighways(this, it) }, true)
+        if (RoadNotices.available) toggle(R.string.road_title, { MapPrefs.roadNotices(this) }, { MapPrefs.setRoadNotices(this, it) }, true)
         toggle(R.string.rt_opt_weather, { RouteWeather.enabled(this) }, { RouteWeather.setEnabled(this, it) }, false)
         box.addView(body)
         return box

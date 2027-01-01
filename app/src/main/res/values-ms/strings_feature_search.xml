@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Cari dalam aplikasi</string>
+    <string name="fs_hint">Apa yang anda cari?</string>
+    <string name="fs_recent">Terkini</string>
+    <string name="fs_asked">Paling banyak dicari</string>
+    <string name="fs_none">Tiada apa-apa dengan nama itu. Cuba perkataan lain.</string>
+    <string name="fs_need_bike">Hanya apabila motosikal disambungkan</string>
+    <string name="fs_need_dest">Hanya apabila destinasi ditetapkan</string>
+    <string name="fs_need_group">Hanya dalam kumpulan</string>
+    <string name="fs_need_gpx">Hanya apabila GPX dibuka</string>
+    <string name="fs_need_parked">Hanya apabila tempat letak kenderaan disimpan</string>
+    <string name="fs_need_ride">Pada setiap perjalanan yang disimpan</string>
+    <string name="fs_need_obd">Memerlukan penyesuai OBD</string>
+    <string name="fs_need_saved_bike">Pada setiap motosikal yang disimpan</string>
+</resources>

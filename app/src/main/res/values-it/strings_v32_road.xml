@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Chiusure e lavori</string>
+    <string name="road_note">Alla partenza e lungo la strada ti avvisa di strade chiuse, lavori, incidenti e code, e cerca un’altra strada se c’è una chiusura. Solo in Spagna. Dati: DGT, Servei Català de Trànsit, Ajuntament de Barcelona e Ayuntamiento de Madrid. L’orario di arrivo non tiene conto del traffico.</string>
+    <string name="road_closed">Strada chiusa</string>
+    <string name="road_works">Lavori</string>
+    <string name="road_accident">Incidente</string>
+    <string name="road_jam">Code</string>
+    <string name="road_hazard">Pericolo sulla carreggiata</string>
+    <string name="road_snow">Neve o ghiaccio</string>
+    <string name="road_weather">Maltempo</string>
+    <string name="road_event_on">%1$s su %2$s</string>
+    <string name="road_event_at">%1$s, tra %2$s</string>
+    <string name="road_voice_start">Sul tuo percorso: %1$s</string>
+    <string name="road_voice_ahead">Attenzione. %1$s</string>
+    <string name="road_avoided">Cambio percorso: strada chiusa, %1$s</string>
+    <string name="road_avoided_unnamed">Cambio strada: c’è una strada chiusa</string>
+    <plurals name="road_more">
+        <item quantity="one">e %d altro avviso</item>
+        <item quantity="many">e altri %d avvisi</item>
+        <item quantity="other">e altri %d avvisi</item>
+    </plurals>
+</resources>

@@ -1,0 +1,25 @@
+name = "ridescreen-road-events"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+# Deployed by .github/workflows/road-events.yml. Its address goes in the ROAD_EVENTS_URL repository variable, read by the app.
+workers_dev = true
+preview_urls = false
+
+# One source each minute, in turn: each one is read every five minutes (src/index.js, SOURCES).
+[triggers]
+crons = ["* * * * *"]
+
+# In Madrid: public servers of here may answer only inside the European Union (the Ministry of the fuel prices does, see
+# fuel-source/). It counts for fetch and not for the crons, so the cron calls its own fetch.
+[placement]
+region = "gcp:europe-southwest1"
+
+[[services]]
+binding = "SELF"
+service = "ridescreen-road-events"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ridescreen-road-events"
+database_id = "filled in by the workflow"
+migrations_dir = "migrations"

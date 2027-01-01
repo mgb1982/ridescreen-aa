@@ -57,6 +57,13 @@ android {
             ?: ""
         buildConfigField("String", "TELEMETRY_URL", "\"$telemetryUrl\"")
 
+        // Our list of closures and works (road-events/). Empty: the routes are the ones of always and the
+        // switch does not show. -ProadEventsUrl=… or the ROAD_EVENTS_URL env var.
+        val roadEventsUrl = (project.findProperty("roadEventsUrl") as String?)
+            ?: System.getenv("ROAD_EVENTS_URL")
+            ?: ""
+        buildConfigField("String", "ROAD_EVENTS_URL", "\"$roadEventsUrl\"")
+
         // Short git hash for Share Logs triage (configuration-cache safe).
         val gitHash = providers.exec {
             commandLine("git", "rev-parse", "--short", "HEAD")

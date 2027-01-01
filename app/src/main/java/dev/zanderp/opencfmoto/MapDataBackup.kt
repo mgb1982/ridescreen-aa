@@ -40,6 +40,7 @@ object MapDataBackup {
                 .put("avoidTolls", MapPrefs.avoidTolls(context))
                 .put("avoidHighways", MapPrefs.avoidHighways(context))
                 .put("curvyRoute", MapPrefs.curvyRoute(context))
+                .put("roadNotices", MapPrefs.roadNotices(context))
                 .put("funCircuitKm", MapPrefs.funCircuitKm(context)),
         )
         root.put("favorites", placesArray(MapPlaces.favorites(context)))
@@ -86,6 +87,7 @@ object MapDataBackup {
                 if (p.has("avoidTolls")) MapPrefs.setAvoidTolls(context, p.optBoolean("avoidTolls"))
                 if (p.has("avoidHighways")) MapPrefs.setAvoidHighways(context, p.optBoolean("avoidHighways"))
                 if (p.has("curvyRoute")) MapPrefs.setCurvyRoute(context, p.optBoolean("curvyRoute"))
+                if (p.has("roadNotices")) MapPrefs.setRoadNotices(context, p.optBoolean("roadNotices"))
                 if (p.has("funCircuitKm")) MapPrefs.setFunCircuitKm(context, p.optInt("funCircuitKm", 60))
             }
             MapPlaces.replaceAll(

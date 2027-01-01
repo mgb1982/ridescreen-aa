@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Drumuri închise și lucrări</string>
+    <string name="road_note">La plecare și pe drum te anunță despre drumuri închise, lucrări, accidente și aglomerație și caută alt drum dacă ceva e închis. Doar în Spania. Date: DGT, Servei Català de Trànsit, Ajuntament de Barcelona și Ayuntamiento de Madrid. Ora sosirii nu ține cont de trafic.</string>
+    <string name="road_closed">Drum închis</string>
+    <string name="road_works">Lucrări</string>
+    <string name="road_accident">Accident</string>
+    <string name="road_jam">Aglomerație</string>
+    <string name="road_hazard">Pericol pe carosabil</string>
+    <string name="road_snow">Zăpadă sau gheață</string>
+    <string name="road_weather">Vreme rea</string>
+    <string name="road_event_on">%1$s pe %2$s</string>
+    <string name="road_event_at">%1$s, în %2$s</string>
+    <string name="road_voice_start">Pe ruta ta: %1$s</string>
+    <string name="road_voice_ahead">Atenție. %1$s</string>
+    <string name="road_avoided">Mergi pe alt drum: închis pe %1$s</string>
+    <string name="road_avoided_unnamed">Mergi pe alt drum: există un drum închis</string>
+    <plurals name="road_more">
+        <item quantity="one">și încă %d avertizare</item>
+        <item quantity="few">și încă %d avertizări</item>
+        <item quantity="other">și încă %d de avertizări</item>
+    </plurals>
+</resources>

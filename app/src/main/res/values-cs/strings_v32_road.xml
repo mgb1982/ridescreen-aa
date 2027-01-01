@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Uzavírky a práce na silnici</string>
+    <string name="road_note">Na začátku i během jízdy tě upozorní na uzavřené silnice, práce, nehody a kolony a najde jinou cestu, když je někde uzavírka. Jen ve Španělsku. Data: DGT, Servei Català de Trànsit, Ajuntament de Barcelona a Ayuntamiento de Madrid. Čas příjezdu nezohledňuje provoz.</string>
+    <string name="road_closed">Uzavřená silnice</string>
+    <string name="road_works">Práce na silnici</string>
+    <string name="road_accident">Nehoda</string>
+    <string name="road_jam">Kolona</string>
+    <string name="road_hazard">Nebezpečí na silnici</string>
+    <string name="road_snow">Sníh nebo led</string>
+    <string name="road_weather">Špatné počasí</string>
+    <string name="road_event_on">%1$s na %2$s</string>
+    <string name="road_event_at">%1$s, za %2$s</string>
+    <string name="road_voice_start">Na tvé trase: %1$s</string>
+    <string name="road_voice_ahead">Pozor. %1$s</string>
+    <string name="road_avoided">Jedeš jinudy: %1$s je uzavřená</string>
+    <string name="road_avoided_unnamed">Jedeš jinudy: jedna silnice je uzavřená</string>
+    <plurals name="road_more">
+        <item quantity="one">a %d další upozornění</item>
+        <item quantity="few">a %d další upozornění</item>
+        <item quantity="many">a %d dalšího upozornění</item>
+        <item quantity="other">a %d dalších upozornění</item>
+    </plurals>
+</resources>

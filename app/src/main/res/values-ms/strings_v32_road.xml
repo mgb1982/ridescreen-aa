@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Jalan ditutup dan kerja jalan</string>
+    <string name="road_note">Semasa bertolak dan sepanjang perjalanan, memberi amaran tentang jalan ditutup, kerja jalan, kemalangan dan kesesakan, serta mencari jalan lain jika ada penutupan. Di Sepanyol sahaja. Data: DGT, Servei Català de Trànsit, Ajuntament de Barcelona dan Ayuntamiento de Madrid. Masa ketibaan tidak mengambil kira trafik.</string>
+    <string name="road_closed">Jalan ditutup</string>
+    <string name="road_works">Kerja jalan</string>
+    <string name="road_accident">Kemalangan</string>
+    <string name="road_jam">Kesesakan</string>
+    <string name="road_hazard">Bahaya di jalan</string>
+    <string name="road_snow">Salji atau ais</string>
+    <string name="road_weather">Cuaca buruk</string>
+    <string name="road_event_on">%1$s di %2$s</string>
+    <string name="road_event_at">%1$s, dalam %2$s</string>
+    <string name="road_voice_start">Di laluan anda: %1$s</string>
+    <string name="road_voice_ahead">Awas. %1$s</string>
+    <string name="road_avoided">Ikut jalan lain: %1$s ditutup</string>
+    <string name="road_avoided_unnamed">Ikut jalan lain: ada jalan ditutup</string>
+    <plurals name="road_more">
+        <item quantity="other">dan %d lagi makluman</item>
+    </plurals>
+</resources>

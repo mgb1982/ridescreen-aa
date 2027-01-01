@@ -227,7 +227,7 @@ class DashLabActivity : Activity() {
             // navto:41.3751/2.1491/40 asks for the route there and rides along its own line for 40 s, with a picture every 5.
             s.startsWith("navto:") -> {
                 down()
-                val (toLat, toLon, secs) = s.removePrefix("navto:").split("/")
+                val (toLat, toLon, secs) = s.removePrefix("navto:").split("/"); val fast = s.split("/").getOrNull(3)?.toFloat() ?: 9f
                 val road = OsrmRouter.route(lat, lon, toLat.toDouble(), toLon.toDouble()).points
                 main.post { GpxSession.prepareNavTo(MapPlace(name = "Lab", lat = toLat.toDouble(), lon = toLon.toDouble())) }; Thread.sleep(300)
                 ui { vp = VideoPipeline(applicationContext, dashW, dashH, LogBus::log).also { it.start() } }
@@ -240,10 +240,15 @@ class DashLabActivity : Activity() {
                 while (SystemClock.elapsedRealtime() < end && i < road.lastIndex) {
                     val to = road[i + 1]
                     val m = GpxNav.haversineM(lat, lon, to.lat, to.lon)
-                    if (m > 1) ride(m / 9.0, GpxNav.bearingDeg(lat, lon, to.lat, to.lon), 9f)
+                    if (m > 1) ride(m / fast, GpxNav.bearingDeg(lat, lon, to.lat, to.lon), fast)
                     i++; lat = to.lat; lon = to.lon
                     if (SystemClock.elapsedRealtime() > end - secs.toLong() * 1000 + 8_000 + shots * 5_000) shot("navto-${++shots}")
                 }
+            }
+            // stray:90/12 leaves the route at that course for so many seconds, with a picture every 3: how soon the new one comes.
+            s == "panel" -> dash(true)
+            s.startsWith("stray:") -> s.removePrefix("stray:").split("/").let { (deg, secs) ->
+                for (k in 1..secs.toInt() / 3) { ride(3.0, deg.toFloat(), 12f); shot("stray-$k") }
             }
             s.startsWith("nav") -> {
                 down()
@@ -261,8 +266,17 @@ class DashLabActivity : Activity() {
                 val sheet = Bitmap.createBitmap(n * (exits.size + 1), n * 2, Bitmap.Config.ARGB_8888); val c = android.graphics.Canvas(sheet); c.drawColor(0xFF1C2420.toInt())
                 for (row in 0..1) {
                     exits.forEachIndexed { i, e -> RoundaboutIcon(e, row == 1).apply { setBounds(i * n, row * n, (i + 1) * n, (row + 1) * n); draw(c) } }
-                    getDrawable(GpxNav.iconResFor(GpxNav.TurnDir.UTURN, row == 1))!!.apply { setBounds(exits.size * n, row * n, sheet.width, (row + 1) * n); draw(c) }
+                    ManeuverIcon(GpxNav.TurnDir.UTURN, row == 1).apply { setBounds(exits.size * n, row * n, sheet.width, (row + 1) * n); draw(c) }
                 }
+                // ...and under them the turns, a row of lanes and the speed cameras.
+                val all = GpxNav.TurnDir.entries.filter { it != GpxNav.TurnDir.ROUNDABOUT && it != GpxNav.TurnDir.ARRIVE }
+                val more = Bitmap.createBitmap(n * 8, n * 4, Bitmap.Config.ARGB_8888); val m = android.graphics.Canvas(more); m.drawColor(0xFF1C2420.toInt())
+                all.forEachIndexed { i, d -> ManeuverIcon(d).apply { setBounds(i % 8 * n + 12, i / 8 * n + 12, i % 8 * n + n - 12, i / 8 * n + n - 12); draw(m) } }
+                val lane = { ok: Boolean, arrows: List<String> -> OsrmRouter.Lane(ok, arrows) }
+                LaneRow(listOf(lane(false, listOf("left")), lane(false, listOf("straight")), lane(true, listOf("straight", "slight right")), lane(true, listOf("right"))), GpxNav.TurnDir.EXIT_RIGHT, n)
+                    .apply { setBounds(0, n * 2, intrinsicWidth, n * 2 + intrinsicHeight); draw(m) }
+                SpeedCamera.Kind.entries.forEachIndexed { i, k -> m.drawBitmap(CameraIcon.bitmap(k, n * 0.36f), (4 + i) * n + 6f, n * 2f + 6f, null) }
+                File(out, "giros.png").outputStream().use { more.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 File(out, "iconos.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
             }
             s.startsWith("shot:") -> shot(s.removePrefix("shot:"))

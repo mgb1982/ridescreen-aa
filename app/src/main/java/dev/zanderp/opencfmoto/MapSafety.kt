@@ -11,8 +11,27 @@ import android.os.Looper
 import java.util.Locale
 import kotlin.math.floor
 
-/** A camera to draw on the map: a red dot, or an orange one for an average-speed ("tramo") camera. */
-data class MapCameraPin(val lat: Double, val lon: Double, val section: Boolean)
+/** Something to draw on the map at its place, with its own picture: a camera or what there is on the road. */
+sealed interface MapRoadPin {
+    val lat: Double
+    val lon: Double
+    /** The same for all the ones with the same picture. */
+    val picture: String
+    /** [radius] of a disc, in pixels. */
+    fun bitmap(radius: Float): android.graphics.Bitmap
+}
+
+/** A camera to draw on the map, with the picture of its kind ([CameraIcon]). */
+data class MapCameraPin(override val lat: Double, override val lon: Double, val kind: SpeedCamera.Kind) : MapRoadPin {
+    override val picture: String get() = CameraIcon.key(kind)
+    override fun bitmap(radius: Float) = CameraIcon.bitmap(kind, radius)
+}
+
+/** Works, a closed road, a jam… on the map ([RoadEventIcon]). */
+data class MapEventPin(override val lat: Double, override val lon: Double, val look: RoadEventIcon.Look) : MapRoadPin {
+    override val picture: String get() = look.key
+    override fun bitmap(radius: Float) = RoadEventIcon.bitmap(look, radius)
+}
 
 /** What the map screen shows for one GPS fix, already decided. */
 data class MapSafetyUi(
@@ -110,7 +129,7 @@ object MapSafetyText {
         else cameras.sortedBy { PlanarGeo.distance(here, it.coordinate) }.take(max)
 
     fun pin(c: SpeedCamera): MapCameraPin =
-        MapCameraPin(c.latitude, c.longitude, c.kind == SpeedCamera.Kind.AVERAGE)
+        MapCameraPin(c.latitude, c.longitude, c.kind)
 
     /** What identifies a set of markers, to redraw the map only when it changes (order does not matter). */
     fun pinsKey(cameras: List<SpeedCamera>): String = cameras.map { it.id }.sorted().joinToString("|")

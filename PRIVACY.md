@@ -220,6 +220,11 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
   tiles generated every hour from the Ministry's open data. It asks only for the tile(s) around you, so
   the server can see roughly which area you are in (and your IP address, like any website), but no ID
   and no exact position.
+- **Closures and roadworks (Spain).** With a route in Spain, the app downloads one list of closed roads, works, accidents and
+  queues from the RideScreen server (a Cloudflare Worker, source under [`road-events/`](road-events/)) and looks on the phone for
+  the ones on your route. The list is the same for everybody: neither your position nor your route is sent, and the server keeps
+  nothing of who asks. If a road on your way is closed, a few points of it go to the public routing service with your request.
+  It can be switched off in the map settings.
 - **Routes and place search.** When you plan a route or navigate to a place from the map, the start and
   destination coordinates go to a public routing service: Valhalla (`valhalla1.openstreetmap.de`) or the
   OSRM demo server, or OpenRouteService if you add your own free API key; the stops you add on the way go

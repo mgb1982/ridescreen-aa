@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fs_title">Szukaj w aplikacji</string>
+    <string name="fs_hint">Czego szukasz?</string>
+    <string name="fs_recent">Ostatnie</string>
+    <string name="fs_asked">Najczęściej szukane</string>
+    <string name="fs_none">Nic o tej nazwie. Spróbuj innego słowa.</string>
+    <string name="fs_need_bike">Tylko z podłączonym motocyklem</string>
+    <string name="fs_need_dest">Tylko z ustawionym celem</string>
+    <string name="fs_need_group">Tylko w grupie</string>
+    <string name="fs_need_gpx">Tylko z otwartym GPX</string>
+    <string name="fs_need_parked">Tylko z zapisanym miejscem parkowania</string>
+    <string name="fs_need_ride">Przy każdej zapisanej trasie</string>
+    <string name="fs_need_obd">Wymaga adaptera OBD</string>
+    <string name="fs_need_saved_bike">Przy każdym zapisanym motocyklu</string>
+</resources>

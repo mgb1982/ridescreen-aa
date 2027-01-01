@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="road_title">Kapalı yollar ve yol çalışmaları</string>
+    <string name="road_note">Yola çıkarken ve yol boyunca kapalı yollar, yol çalışmaları, kazalar ve sıkışıklıklar için uyarır; kapalı yol varsa başka bir yol arar. Yalnızca İspanya\'da. Veriler: DGT, Servei Català de Trànsit, Ajuntament de Barcelona ve Ayuntamiento de Madrid. Varış saati trafiği hesaba katmaz.</string>
+    <string name="road_closed">Yol kapalı</string>
+    <string name="road_works">Yol çalışması</string>
+    <string name="road_accident">Kaza</string>
+    <string name="road_jam">Trafik sıkışıklığı</string>
+    <string name="road_hazard">Yolda tehlike</string>
+    <string name="road_snow">Kar veya buz</string>
+    <string name="road_weather">Kötü hava</string>
+    <string name="road_event_on">%2$s üzerinde: %1$s</string>
+    <string name="road_event_at">%1$s, %2$s sonra</string>
+    <string name="road_voice_start">Rotanızda: %1$s</string>
+    <string name="road_voice_ahead">Dikkat. %1$s</string>
+    <string name="road_avoided">Başka yoldan gidiliyor: %1$s kapalı</string>
+    <string name="road_avoided_unnamed">Başka yoldan gidiliyor: kapalı bir yol var</string>
+    <plurals name="road_more">
+        <item quantity="one">ve %d uyarı daha</item>
+        <item quantity="other">ve %d uyarı daha</item>
+    </plurals>
+</resources>

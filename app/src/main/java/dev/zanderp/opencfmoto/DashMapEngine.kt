@@ -153,7 +153,7 @@ class DashMapEngine(
         osm?.setPins(places)
     }
 
-    fun setCameras(pins: List<MapCameraPin>) {
+    fun setCameras(pins: List<MapRoadPin>) {
         libre?.setCameras(pins)
         osm?.setCameras(pins)
     }
