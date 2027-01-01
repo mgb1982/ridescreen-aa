@@ -44,10 +44,8 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
             .setOnAudioFocusChangeListener { }
             .build()
     private val focus = VoiceFocus()
-    // Google/Waze-style: one heads-up ("in 300 m, turn right onto X") then one at the
-    // junction ("turn right"). Track which maneuver already got each phase so we don't spam.
-    private var preparedIdx = Int.MIN_VALUE
-    private var executedIdx = Int.MIN_VALUE
+    /** What was said of the turn that comes next, so that nothing is said twice. */
+    private val calls = TurnCalls()
     private var lastWptKey: String? = null
     private var lastOffTrackSpeakMs = 0L
     private var lastJoinDir: GpxNav.TurnDir? = null
@@ -85,27 +83,9 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
         val turn = p.upcomingTurn
         if (turn != null) {
             val d = turn.distanceFromRiderM
-            // Heads-up further out at speed, execute nearer to the junction.
-            val prepareM = prepareM(speedMps)
-            val executeM = executeM(speedMps)
-            val phrase = turn.instr.takeIf { it.isNotBlank() } ?: MapPhrases.current().dirPhrase(turn.dir)
-            when {
-                // At the junction: short, no distance — "turn right onto X" / "turn right".
-                d <= executeM -> {
-                    if (executedIdx != turn.index) {
-                        executedIdx = turn.index
-                        preparedIdx = turn.index // don't fire the heads-up afterwards
-                        speak(phrase.replaceFirstChar { it.uppercase() }, logged = "turn ${turn.dir} now")
-                    }
-                }
-                // Heads-up once when we first cross the prepare distance.
-                d <= prepareM -> {
-                    if (preparedIdx != turn.index) {
-                        preparedIdx = turn.index
-                        val dist = GpxNav.roundedSpokenDistance(d, units)
-                        speak(MapPhrases.current().inDistance(dist, phrase), logged = "turn ${turn.dir} in $dist")
-                    }
-                }
+            calls.update(turn.route, turn.index, turn.distanceAlongM, d, speedMps, turn.major, turn.exact, turn.once)?.let { call ->
+                val logged = if (call == TurnCalls.Call.NOW) "now" else "in ${GpxNav.roundedSpokenDistance(d, units)}"
+                speak(TurnCalls.phrase(call, turn, units, MapPhrases.current()), logged = "turn ${turn.dir} $logged")
             }
         }
         val wpt = p.nextWaypoint
@@ -158,14 +138,8 @@ class GpxVoice(private val context: Context) : TextToSpeech.OnInitListener {
     }
 
     companion object {
-        fun prepareM(speedMps: Float) = (speedMps * 14.0).coerceIn(150.0, 700.0)
-        fun executeM(speedMps: Float) = (speedMps * 1.6).coerceIn(25.0, 60.0)
-
         /** Whether one of the two calls of a turn [distance] metres away comes within [seconds]. */
-        fun turnDue(distance: Double, speedMps: Float, seconds: Double): Boolean {
-            val soon = maxOf(0f, speedMps) * seconds
-            return listOf(prepareM(speedMps), executeM(speedMps)).any { distance > it - 1 && distance - it <= soon }
-        }
+        fun turnDue(distance: Double, speedMps: Float, seconds: Double): Boolean = TurnCalls.due(distance, speedMps, seconds)
     }
 
     private fun ended(utteranceId: String?) {

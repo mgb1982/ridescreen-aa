@@ -141,8 +141,12 @@ class GpxDashUi(
         var adopting = false
         voiceLocal.muted = { navPeer?.let { GpxNavSync.passive(it) } == true }
         var lastSpeedFetchMs = 0L
-        var offRouteSinceMs = 0L
+        val offRoute = OffRoute()
         var lastAutoRerouteMs = 0L
+        /** New routes asked for one soon after another: each waits longer, and only the first is told aloud. */
+        var reroutesInARow = 0
+        /** The GPX followed has been ridden from far from its end: getting there is arriving. */
+        var onWayToEnd = false
         var rerouteWaitMs = REROUTE_WAIT_MS
         val statusColorNormal = 0xFFC8D0D8.toInt()
         val statusColorOff = 0xFFFF8A80.toInt()
@@ -189,20 +193,42 @@ class GpxDashUi(
         val cueView = root.findViewById<TextView>(R.id.gpx_cue)
         val cueIcon = root.findViewById<ImageView>(R.id.gpx_cue_icon)
         /** The banner's icon. What the route does not tell (which way round) goes by the country's side of the road. */
+        /** What each picture of the turn card shows, not to make it again at every fix. */
+        var iconShown: Any? = null
+        var nextShown: Any? = null
         fun showManeuver(dir: GpxNav.TurnDir, turn: GpxNav.TurnCue? = null) {
-            val left = DrivingSide.isLeft(context)
-            if (dir == GpxNav.TurnDir.ROUNDABOUT) {
-                val clockwise = turn?.round?.clockwise ?: left
-                val exit = turn?.round?.exit(clockwise)
-                val now = cueIcon.drawable as? RoundaboutIcon
-                if (now == null || now.exit != exit || now.clockwise != clockwise) cueIcon.setImageDrawable(RoundaboutIcon(exit, clockwise))
-            } else {
-                cueIcon.setImageResource(GpxNav.iconResFor(dir, turn?.uturnToRight ?: left))
+            val what = listOf(dir, turn?.round, turn?.uturnToRight)
+            if (what != iconShown || cueIcon.drawable == null) {
+                iconShown = what
+                cueIcon.setImageDrawable(ManeuverIcon.of(context, dir, turn?.round, turn?.uturnToRight))
             }
+        }
+        fun showFlag() {
+            if (iconShown == "flag") return
+            iconShown = "flag"
+            cueIcon.setImageResource(R.drawable.ic_man_arrive)
         }
         val cueDist = root.findViewById<TextView>(R.id.gpx_cue_dist)
         val maneuverRow = root.findViewById<View>(R.id.gpx_maneuver_row)
         val laneView = root.findViewById<TextView>(R.id.gpx_lane)
+        /** The lanes under the turn, and at its side the turn that comes right after. */
+        fun showLanes(turn: GpxNav.TurnCue?) {
+            val lanes = turn?.let(GpxNav::lanesToShow)
+            laneView.visibility = if (lanes != null) View.VISIBLE else View.GONE
+            if (turn != null && lanes != null && (laneView.compoundDrawables[0] as? LaneRow)?.lanes !== lanes) {
+                laneView.text = ""
+                laneView.setCompoundDrawablesWithIntrinsicBounds(LaneRow(lanes, turn.dir, (laneView.textSize * 1.9f).toInt()), null, null, null)
+            }
+            // In a design's rectangle there is only room for the turn itself.
+            val next = turn?.then?.takeIf { turn.distanceFromRiderM <= 1_000.0 && !DashOnMap.windowed }
+            nextView.visibility = if (next != null) View.VISIBLE else View.GONE
+            if (next != null && next != nextShown) {
+                nextShown = next
+                nextView.text = MapPhrases.current().then
+                val size = (nextView.textSize * 2.1f).toInt()
+                nextView.setCompoundDrawables(null, null, null, ManeuverIcon.of(context, next.dir, next.round, next.uturnToRight)?.apply { setBounds(0, 0, size, size) })
+            }
+        }
         val lSpeed = root.findViewById<TextView>(R.id.gpx_l_speed)
         val lAlt = root.findViewById<TextView>(R.id.gpx_l_alt)
         val lLimit = root.findViewById<TextView>(R.id.gpx_l_limit)
@@ -328,6 +354,7 @@ class GpxDashUi(
             // Without its turns (the rider's usual way, a straight line) the bends are the guidance already.
             bends = SharpBendAlert(if (route.straight || route.steps.isEmpty()) emptyList() else SharpBends.find(route.points, nav.turnAlongs()))
             bendToSay = null
+            offRoute.reset()
             val pts = route.points.map { it.lat to it.lon }
             dashLocal.clearPreviewRoute()
             dashLocal.setRouteRemain(pts)
@@ -358,6 +385,10 @@ class GpxDashUi(
             statusView.text = context.getString(R.string.map_dash_routing)
             val seq = ++osrmSeq
             osrmBusy = true
+            // The answer comes in half a second: said only when it is late, not before every new route.
+            if (voiceOn && reason == "recalc" && reroutesInARow <= 1 && rerouteWaitMs == REROUTE_WAIT_MS) main.postDelayed({
+                if (isAlive() && !released && osrmBusy && seq == osrmSeq) voiceLocal.say(R.string.map_dash_voice_rerouting)
+            }, 2_500L)
             val through = RoutePlan.stops
             stopsAskedRev = RoutePlan.revision
             stopsAskedMs = System.currentTimeMillis()
@@ -388,7 +419,7 @@ class GpxDashUi(
                             context.getString(R.string.map_dash_route_dist, GpxNav.formatDistance(route.distanceM, units))
                         // Don't announce a "ready" trip that's basically already the pin.
                         val worthAnnounce = route.distanceM >= 150.0
-                        if (voiceOn && (reason == "recalc" || reason == "stops") && worthAnnounce) {
+                        if (voiceOn && (reason == "recalc" && reroutesInARow <= 1 || reason == "stops") && worthAnnounce) {
                             voiceLocal.say(R.string.map_dash_voice_route_updated)
                         } else if (voiceOn && reason == "start" && worthAnnounce) {
                             voiceLocal.say(R.string.map_dash_voice_route_ready)
@@ -409,6 +440,7 @@ class GpxDashUi(
                     }
                 },
                 vias = through.map { FunRoutePlanner.LatLon(it.lat, it.lon, it.pass) },
+                heading = if (from.hasBearing() && from.hasSpeed() && from.speed > 3f) from.bearing else null,
             )
         }
         requestAgain = { loc, why -> requestOsrm(loc, why) }
@@ -424,7 +456,7 @@ class GpxDashUi(
             arriveCard?.visibility = View.VISIBLE
             root.findViewById<View>(R.id.gpx_preview_card)?.visibility = View.GONE
         }
-        fun finishToFreeRideUi(message: Int, offerParking: Boolean = false) {
+        fun finishToFreeRideUi(message: Int, offerParking: Boolean = false, aloud: Boolean = true) {
             if (liveMode == GpxSession.Mode.FREE_RIDE && !offerParking) return
             val arrivedName = liveDest?.name
             GpxSession.finishToFreeRide()
@@ -445,7 +477,7 @@ class GpxDashUi(
             statusView.setTextColor(statusColorNormal)
             refreshTitle()
             statusView.text = context.getString(message)
-            if (voiceOn && message != R.string.map_dash_already_nearby) voiceLocal.say(message)
+            if (voiceOn && aloud && message != R.string.map_dash_already_nearby) voiceLocal.say(message)
             log("[GPX] finished → free ride")
             if (offerParking) showArriveCard(arrivedName) else hideArriveCard()
             // Drop nav chrome immediately (refreshChrome is declared later in bind()).
@@ -455,26 +487,27 @@ class GpxDashUi(
             root.findViewById<View>(R.id.gpx_search_pill)?.visibility = View.VISIBLE
             if (!offerParking) hideArriveCard()
         }
+        fun noteStart(distM: Double) {
+            if (liveMode == GpxSession.Mode.NAV_TO && navStartDistM == null) navStartDistM = distM
+        }
         /**
          * Real arrival only: we must have started farther away and ridden for a bit.
          * Opening the app / resuming a killed Campina trip while already nearby must NOT flash Arrived.
          */
         fun canDeclareArrival(distM: Double): Boolean {
             if (liveMode != GpxSession.Mode.NAV_TO) return false
-            if (navStartDistM == null) {
-                navStartDistM = distM
-                if (distM < 200.0) {
-                    destArrivedSpoken = true // suppress later popups
-                    log("[GPX] near dest at nav start (${distM.toInt()}m) — no Arrived sheet")
-                    main.post {
-                        if (!isAlive() || released) return@post
-                        finishToFreeRideUi(R.string.map_dash_already_nearby, offerParking = false)
-                    }
-                    return false
-                }
-            }
+            // Where it began is noted at the first fix ([noteStart]). It was noted here, that is, on arriving: always a few
+            // metres away, so no arrival was ever told (ride of 31 Dec 2026).
             val start = navStartDistM ?: return false
-            if (start < 200.0) return false
+            if (start < 200.0) {
+                destArrivedSpoken = true // suppress later popups
+                log("[GPX] near dest at nav start (${start.toInt()}m) — no Arrived sheet")
+                main.post {
+                    if (!isAlive() || released) return@post
+                    finishToFreeRideUi(R.string.map_dash_already_nearby, offerParking = false)
+                }
+                return false
+            }
             val elapsed = android.os.SystemClock.elapsedRealtime() - navEngageElapsedRealtime
             val progressed = start - distM >= 80.0
             if (elapsed < 15_000L && !progressed) return false
@@ -597,7 +630,7 @@ class GpxDashUi(
             } else if (maneuverRow.visibility != View.VISIBLE || cueView.text.isNullOrBlank()) {
                 // Never leave an empty black top bar while riding — seed destination until GPS fills turns.
                 maneuverRow.visibility = View.VISIBLE
-                cueIcon.setImageResource(R.drawable.ic_man_arrive)
+                showFlag()
                 if (cueDist.text.isNullOrBlank() || cueDist.text == "…") cueDist.text = "GPS"
                 cueView.text = context.getString(R.string.map_dash_to_dest, liveDest?.name ?: GpxSession.trackName)
                 laneView.visibility = View.GONE
@@ -901,8 +934,7 @@ class GpxDashUi(
             val overview = routes.map { r -> r.points.map { it.lat to it.lon } } +
                 listOf(listOf(loc.latitude to loc.longitude, place.lat to place.lon))
             dashLocal.zoomToRoutes(overview)
-            val etaSec = route.durationSec.toLong().takeIf { it > 0 }
-                ?: GpxNav.etaSeconds(route.distanceM, loc.speed)
+            val etaSec = GpxNav.tripSeconds(route.distanceM, route.durationSec)
             val isDirect = route.label.equals("Direct", ignoreCase = true) ||
                 route.steps.any { it.roadName.contains("offline", ignoreCase = true) }
             previewMeta.text = buildString {
@@ -920,8 +952,7 @@ class GpxDashUi(
                 previewAlts.visibility = View.VISIBLE
                 routes.forEachIndexed { i, r ->
                     val sel = i == idx
-                    val eta = r.durationSec.toLong().takeIf { it > 0 }
-                        ?: GpxNav.etaSeconds(r.distanceM, loc.speed)
+                    val eta = GpxNav.tripSeconds(r.distanceM, r.durationSec)
                     val tag = r.label.ifBlank { if (i == 0) context.getString(R.string.map_dash_route_fast) else context.getString(R.string.map_dash_route_alt) }
                     val label = "$tag · ${GpxNav.formatArrival(eta)} · ${GpxNav.formatDistance(r.distanceM, units)}"
                     val chip = TextView(context).apply {
@@ -2448,6 +2479,7 @@ class GpxDashUi(
             val nav = liveNav
             val dest = liveDest
             if (prog != null && nav != null) {
+                noteStart(maxOf(prog.remainM, dest?.let { GpxNav.haversineM(loc.latitude, loc.longitude, it.lat, it.lon) } ?: 0.0))
                 dashLocal.setRouteRemain(nav.pointsAhead(prog).map { it.lat to it.lon })
                 wTime.text = GpxNav.formatEta(prog.etaSec)
                 wEta.text = GpxNav.formatArrival(prog.etaSec)
@@ -2462,6 +2494,14 @@ class GpxDashUi(
                 val turn = prog.upcomingTurn
                 maneuverRow.visibility = View.VISIBLE
                 when {
+                    // To a destination a new route is on its way: pointing at the old one meanwhile only confuses. With no
+                    // answer (no network) the way back to it is all there is.
+                    offRoute.leaving && liveMode == GpxSession.Mode.NAV_TO && dest?.isLoop != true && rerouteWaitMs == REROUTE_WAIT_MS -> {
+                        showManeuver(GpxNav.TurnDir.STRAIGHT)
+                        cueDist.text = GpxNav.formatDistance(prog.remainM, units)
+                        cueView.text = context.getString(R.string.map_dash_routing)
+                        showLanes(null)
+                    }
                     prog.offTrackM > GpxNav.OFF_ROUTE_GUIDE_M -> {
                         val toSnap = GpxNav.bearingDeg(
                             loc.latitude, loc.longitude, prog.snapLat, prog.snapLon,
@@ -2470,7 +2510,7 @@ class GpxDashUi(
                         showManeuver(dir)
                         cueDist.text = GpxNav.formatDistance(prog.offTrackM, units)
                         cueView.text = GpxNav.joinRouteWord(dir)
-                        laneView.visibility = View.GONE
+                        showLanes(null)
                         // To a destination the route is recalculated from where the rider is, so "turn towards the
                         // route, 41 m" only adds noise (heard as "route 41", "route 54": rc5 ride, 9 Dec). On a GPX
                         // track there is no recalculation and the spoken way back is the guidance.
@@ -2479,31 +2519,35 @@ class GpxDashUi(
                     turn != null -> {
                         showManeuver(turn.dir, turn)
                         cueDist.text = GpxNav.formatDistance(turn.distanceFromRiderM, units)
-                        cueView.text = turn.roadName ?: maneuverWord(turn.dir)
-                        if (turn.laneLabel != null) {
-                            laneView.visibility = View.VISIBLE
-                            laneView.text = turn.laneLabel
-                        } else {
-                            laneView.visibility = View.GONE
-                        }
+                        cueView.text = turn.title ?: maneuverWord(turn.dir)
+                        showLanes(turn)
                         if (voiceOn) voiceLocal.onProgress(prog, units, loc.speed)
                     }
                     else -> {
                         // On route, no turn ahead → show the run-in to the destination.
-                        cueIcon.setImageResource(R.drawable.ic_man_arrive)
+                        showFlag()
                         cueDist.text = GpxNav.formatDistance(prog.remainM, units)
                         cueView.text = context.getString(R.string.map_dash_to_dest, dest?.name ?: GpxSession.trackName)
-                        laneView.visibility = View.GONE
+                        showLanes(null)
                         if (voiceOn) voiceLocal.onProgress(prog, units, loc.speed)
                     }
                 }
-                nextView.visibility = View.GONE
+                // The end of a GPX was never told either. Said once each time it is ridden to: a circuit has several laps.
+                if (liveMode == GpxSession.Mode.GPX && prog.offTrackM <= 80.0) {
+                    if (prog.remainM > 200.0) onWayToEnd = true
+                    else if (prog.atEnd && onWayToEnd) {
+                        onWayToEnd = false
+                        log("[GPX] end of the track")
+                        if (voiceOn) voiceLocal.say(R.string.map_dash_voice_destination_reached)
+                    }
+                }
                 if (prog.atEnd && !destArrivedSpoken && canDeclareArrival(prog.remainM)) {
                     destArrivedSpoken = true
+                    log("[GPX] arrived")
                     if (voiceOn) voiceLocal.say(R.string.map_dash_voice_destination_reached)
                     if (autoFinish) {
                         main.postDelayed({
-                            finishToFreeRideUi(R.string.map_dash_arrived, offerParking = true)
+                            finishToFreeRideUi(R.string.map_dash_arrived, offerParking = true, aloud = false)
                             refreshChrome()
                         }, 2_000L)
                     } else {
@@ -2512,9 +2556,10 @@ class GpxDashUi(
                 }
             } else if (dest != null) {
                 val dM = GpxNav.haversineM(loc.latitude, loc.longitude, dest.lat, dest.lon)
-                val etaSec = GpxNav.etaSeconds(dM, loc.speed)
-                wTime.text = GpxNav.formatEta(etaSec)
-                wEta.text = GpxNav.formatArrival(etaSec)
+                noteStart(dM)
+                // In a straight line and with no road yet, any arrival time would be made up.
+                wTime.text = "—"
+                wEta.text = "—"
                 wLeft.text = GpxNav.formatDistance(dM, units)
                 wAlt.text = altitudeText(null, loc)
                 dashLocal.setToDest(loc.latitude, loc.longitude, dest.lat, dest.lon)
@@ -2530,9 +2575,13 @@ class GpxDashUi(
                     GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> context.getString(R.string.map_dash_go_ahead)
                     else -> GpxNav.joinRouteWord(dir)
                 }
-                laneView.visibility = View.GONE
-                nextView.visibility = View.GONE
-                if (voiceOn && dM > GpxNav.OFF_ROUTE_GUIDE_M) {
+                showLanes(null)
+                if (osrmBusy) {
+                    showFlag()
+                    cueView.text = context.getString(R.string.map_dash_routing)
+                }
+                // Only when no road came back: it said "turn left toward the route, 54 kilometres" before every route.
+                if (voiceOn && osrmRequested && !osrmBusy && dM > GpxNav.OFF_ROUTE_GUIDE_M) {
                     voiceLocal.onJoinRoute(dir, dM, units)
                 }
                 // A round trip ends where it starts: with stops ahead, being next to the destination is not arriving.
@@ -2541,7 +2590,7 @@ class GpxDashUi(
                     if (voiceOn) voiceLocal.say(R.string.map_dash_voice_arriving_at, dest.name)
                     if (autoFinish) {
                         main.postDelayed({
-                            finishToFreeRideUi(R.string.map_dash_arrived, offerParking = true)
+                            finishToFreeRideUi(R.string.map_dash_arrived, offerParking = true, aloud = false)
                             refreshChrome()
                         }, 2_500L)
                     } else {
@@ -2730,23 +2779,18 @@ class GpxDashUi(
                 if (liveMode == GpxSession.Mode.NAV_TO && dest != null && !dest.isLoop && RoutePlan.waiting && !follows && !osrmBusy &&
                     (stopsAskedRev != RoutePlan.revision || now - stopsAskedMs > rerouteWaitMs)
                 ) requestOsrm(loc, "stops")
-                // Auto-reroute: sustained off-route in NAV_TO recalculates from the current spot.
-                // A loop keeps its line: the map guides back to it.
-                if (liveMode == GpxSession.Mode.NAV_TO && dest != null && !dest.isLoop && prog != null) {
-                    if (prog.offTrackM > 80) {
-                        if (offRouteSinceMs == 0L) offRouteSinceMs = now
-                        val offForMs = now - offRouteSinceMs
-                        val cooledDown = now - lastAutoRerouteMs > rerouteWaitMs
-                        if (offForMs > 8_000L && cooledDown && loc.hasAccuracy() && loc.accuracy < 60f &&
-                            navPeer?.let { GpxNavSync.passive(it) } != true) {
-                            lastAutoRerouteMs = now
-                            offRouteSinceMs = 0L
-                            log("[GPX] auto-reroute (off ${prog.offTrackM.toInt()}m for ${offForMs / 1000}s)")
-                            if (voiceOn && rerouteWaitMs == REROUTE_WAIT_MS) voiceLocal.say(R.string.map_dash_voice_rerouting)
-                            requestOsrm(loc, "recalc")
-                        }
-                    } else {
-                        offRouteSinceMs = 0L
+                // Away from the route, or on it the other way: a new one from here ([OffRoute]). A loop keeps its line: the map
+                // guides back to it.
+                if (liveMode == GpxSession.Mode.NAV_TO && dest != null && !dest.isLoop && prog != null && loc.hasAccuracy() && loc.accuracy < 60f) {
+                    val course = if (loc.hasBearing() && loc.hasSpeed() && loc.speed > 1.5f) loc.bearing else null
+                    val why = offRoute.update(prog.offTrackM, prog.trackBearingDeg, course, loc.speed, loc.accuracy)
+                    val inARow = if (now - lastAutoRerouteMs < 60_000L) reroutesInARow else 0
+                    val waitMs = if (rerouteWaitMs > REROUTE_WAIT_MS) rerouteWaitMs else OffRoute.waitMs(inARow)
+                    if (why != null && now - lastAutoRerouteMs > waitMs && !follows) {
+                        reroutesInARow = inARow + 1
+                        lastAutoRerouteMs = now
+                        log("[GPX] auto-reroute (${if (why == OffRoute.Why.WRONG_WAY) "the other way" else "off ${prog.offTrackM.toInt()}m, ${offRoute.away} fixes"})")
+                        requestOsrm(loc, "recalc")
                     }
                 }
                 val moving = loc.hasSpeed() && loc.speed > 1.2f
@@ -2905,6 +2949,7 @@ class GpxDashUi(
         GpxNav.TurnDir.MERGE_LEFT, GpxNav.TurnDir.MERGE_RIGHT -> context.getString(R.string.map_dash_man_merge)
         GpxNav.TurnDir.FORK_LEFT -> context.getString(R.string.map_dash_man_keep_left)
         GpxNav.TurnDir.FORK_RIGHT -> context.getString(R.string.map_dash_man_keep_right)
+        GpxNav.TurnDir.EXIT_LEFT, GpxNav.TurnDir.EXIT_RIGHT -> MapPhrases.current().exitTitle(null)
         GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> context.getString(R.string.map_dash_man_continue)
         GpxNav.TurnDir.ARRIVE -> context.getString(R.string.map_dash_man_arrive)
     }

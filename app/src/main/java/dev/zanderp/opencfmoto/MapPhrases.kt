@@ -18,8 +18,17 @@ abstract class MapPhrases(val language: String) {
             return if (phone.language == language) phone else Locale(language)
         }
 
-    /** A manoeuvre of the router (OSRM vocabulary), without distance: "turn right onto Main St". */
-    abstract fun instruction(type: String, modifier: String?, road: String?, exit: Int?): String
+    /**
+     * A manoeuvre of the router (OSRM vocabulary), without distance: "turn right onto Main St". [exit]: which one of a
+     * roundabout; [sign]: what the sign over an exit or a junction says ("take exit 21 toward Terrassa").
+     */
+    abstract fun instruction(type: String, modifier: String?, road: String?, exit: Int?, sign: RoadSign? = null): String
+    /** An exit as the card shows it: "Exit 21"; without its number, just "Exit". */
+    abstract fun exitTitle(number: String?): String
+    /** Added to a turn when the next one comes right after it. */
+    abstract fun andThen(phrase: String): String
+    /** The same, on the card, before the arrow of the next turn. */
+    abstract val then: String
     /** A bend found in a plain GPX track (no router): left, right, sharp left, sharp right, else continue. */
     abstract fun bendWord(dir: GpxNav.TurnDir): String
     /** The same, as the short dash label that goes with an arrow. */
@@ -58,6 +67,12 @@ abstract class MapPhrases(val language: String) {
 
     protected enum class Side { LEFT, RIGHT }
 
+    /** A way out of the road one is on: the router calls some of them forks, but the sign gives the number of an exit. */
+    protected fun isExit(type: String, sign: RoadSign?): Boolean = GpxNav.isExit(type, sign)
+
+    /** "1,2", and "2" rather than "2,0". */
+    protected fun rounded(v: Double): String = decimal(v).removeSuffix(".0").removeSuffix(",0")
+
     companion object {
         fun forLanguage(language: String?): MapPhrases = when (language?.lowercase()) {
             "es" -> Spanish
@@ -77,17 +92,26 @@ abstract class MapPhrases(val language: String) {
     }
 
     object English : MapPhrases("en") {
-        override fun instruction(type: String, modifier: String?, road: String?, exit: Int?): String {
+        override fun exitTitle(number: String?) = if (number != null) "Exit $number" else "Exit"
+        override fun andThen(phrase: String) = ", then $phrase"
+        override val then = "Then"
+
+        override fun instruction(type: String, modifier: String?, road: String?, exit: Int?, sign: RoadSign?): String {
             val m = modifier?.lowercase()
-            val onto = if (road != null) " onto $road" else ""
+            val onto = if (road != null) " onto ${RoadSign.spoken(road)}" else ""
+            val toward = sign?.towards?.takeIf { it.isNotEmpty() }?.joinToString(", ") { RoadSign.spoken(it) }?.let { " toward $it" } ?: onto
+            if (isExit(type, sign)) {
+                val number = sign?.number?.let { "exit $it" } ?: "the exit"
+                val where = side(m)?.takeIf { it == Side.LEFT || toward.isEmpty() && sign?.number == null }?.let { if (it == Side.LEFT) " on the left" else " on the right" }.orEmpty()
+                return "take $number$where$toward"
+            }
             return when (type.lowercase()) {
                 "roundabout", "rotary", "roundabout turn" ->
                     if (exit != null) "at the roundabout take exit $exit$onto"
                     else "at the roundabout${modWord(m)?.let { ", $it" } ?: ""}$onto"
                 "merge" -> "merge${modWord(m)?.let { " $it" } ?: ""}$onto"
-                "fork" -> "keep ${sideWord(m) ?: "ahead"}$onto"
-                "on ramp" -> "take the ramp${modWord(m)?.let { " $it" } ?: ""}$onto"
-                "off ramp" -> "take the exit${modWord(m)?.let { " $it" } ?: ""}$onto"
+                "fork" -> "keep ${sideWord(m) ?: "ahead"}$toward"
+                "on ramp" -> "take the ramp${sideWord(m)?.let { " on the $it" } ?: ""}$toward"
                 "end of road" -> "turn ${sideWord(m) ?: "ahead"}$onto"
                 "new name", "continue" -> if (road != null) "continue onto $road" else "continue straight"
                 "arrive" -> "you have arrived"
@@ -146,6 +170,8 @@ abstract class MapPhrases(val language: String) {
             GpxNav.TurnDir.MERGE_RIGHT -> "merge right"
             GpxNav.TurnDir.FORK_LEFT -> "keep left at the fork"
             GpxNav.TurnDir.FORK_RIGHT -> "keep right at the fork"
+            GpxNav.TurnDir.EXIT_LEFT -> "take the exit on the left"
+            GpxNav.TurnDir.EXIT_RIGHT -> "take the exit"
             GpxNav.TurnDir.ARRIVE -> "you have arrived"
             GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> "continue straight"
         }
@@ -177,9 +203,9 @@ abstract class MapPhrases(val language: String) {
         override fun inDistance(distance: String, phrase: String) = "In $distance, $phrase"
         override fun approaching(name: String?) = "Approaching ${name ?: "waypoint"}"
         override fun meters(n: Int) = "$n meters"
-        override fun kilometers(km: Double) = "${decimal(km)} kilometers"
+        override fun kilometers(km: Double) = rounded(km).let { if (it == "1") "1 kilometer" else "$it kilometers" }
         override fun feet(n: Int) = "$n feet"
-        override fun miles(mi: Double) = "${decimal(mi)} miles"
+        override fun miles(mi: Double) = rounded(mi).let { if (it == "1") "1 mile" else "$it miles" }
         override val off = "OFF"
         override val avg = "avg"
         override val waypointShort = "wpt"
@@ -214,23 +240,36 @@ abstract class MapPhrases(val language: String) {
             else -> "la salida $n"
         }
 
-        override fun instruction(type: String, modifier: String?, road: String?, exit: Int?): String {
+        override fun exitTitle(number: String?) = if (number != null) "Salida $number" else "Salida"
+        override fun andThen(phrase: String) = ", y después $phrase"
+        override val then = "Luego"
+
+        /** "la A 42", "Calle Mayor". */
+        private fun the(road: String) = if (RoadSign.isRef(road)) "la ${RoadSign.spoken(road)}" else road
+
+        override fun instruction(type: String, modifier: String?, road: String?, exit: Int?, sign: RoadSign?): String {
             val m = modifier?.lowercase()
-            val por = if (road != null) " por $road" else ""
-            val hacia = if (road != null) " hacia $road" else ""
+            val por = if (road != null) " por ${the(road)}" else ""
+            val hacia = sign?.towards?.takeIf { it.isNotEmpty() }?.joinToString(", ", transform = ::the)?.let { " hacia $it" }
+                ?: if (road != null) " hacia ${the(road)}" else ""
             val s = side(m)
+            if (isExit(type, sign)) {
+                val number = sign?.number?.let { " $it" }.orEmpty()
+                val where = s?.takeIf { it == Side.LEFT || hacia.isEmpty() && number.isEmpty() }?.let { " ${aLa(it)}" }.orEmpty()
+                return "toma la salida$number$where$hacia"
+            }
             return when (type.lowercase()) {
                 "roundabout", "rotary", "roundabout turn" ->
                     if (exit != null) "en la rotonda, toma ${exitOrdinal(exit)}$hacia"
                     else if (m != null && m != "straight") "en la rotonda, ${turn(m)}$por"
                     else "en la rotonda, sigue recto$por"
-                "merge" -> "incorpórate${s?.let { " por ${if (it == Side.LEFT) "la izquierda" else "la derecha"}" } ?: ""}" +
-                    (if (road != null) " a $road" else "")
-                "fork" -> (s?.let { "mantente ${aLa(it)}" } ?: "sigue recto") + por
+                // Where to is worth more than the side, which the road itself shows.
+                "merge" -> "incorpórate${s?.takeIf { road == null }?.let { " por ${if (it == Side.LEFT) "la izquierda" else "la derecha"}" } ?: ""}" +
+                    (if (road != null) " a ${the(road)}" else "")
+                "fork" -> (s?.let { "mantente ${aLa(it)}" } ?: "sigue recto") + if (sign?.towards.isNullOrEmpty()) por else hacia
                 "on ramp" -> "toma la incorporación${s?.let { " ${aLa(it)}" } ?: ""}$hacia"
-                "off ramp" -> "toma la salida${s?.let { " ${aLa(it)}" } ?: ""}$hacia"
                 "end of road" -> "al final de la calle, " + (s?.let { "gira ${aLa(it)}" } ?: "sigue recto") + por
-                "new name", "continue" -> if (road != null) "continúa por $road" else "sigue recto"
+                "new name", "continue" -> if (road != null) "continúa$por" else "sigue recto"
                 "arrive" -> "has llegado a tu destino"
                 else -> turn(m) + por
             }
@@ -265,6 +304,8 @@ abstract class MapPhrases(val language: String) {
             GpxNav.TurnDir.MERGE_RIGHT -> "incorpórate por la derecha"
             GpxNav.TurnDir.FORK_LEFT -> "en la bifurcación, mantente a la izquierda"
             GpxNav.TurnDir.FORK_RIGHT -> "en la bifurcación, mantente a la derecha"
+            GpxNav.TurnDir.EXIT_LEFT -> "toma la salida a la izquierda"
+            GpxNav.TurnDir.EXIT_RIGHT -> "toma la salida"
             GpxNav.TurnDir.ARRIVE -> "has llegado a tu destino"
             GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> "sigue recto"
         }
@@ -296,9 +337,9 @@ abstract class MapPhrases(val language: String) {
         override fun inDistance(distance: String, phrase: String) = "En $distance, $phrase"
         override fun approaching(name: String?) = "Llegando a ${name ?: "un punto de paso"}"
         override fun meters(n: Int) = "$n metros"
-        override fun kilometers(km: Double) = "${decimal(km)} kilómetros"
+        override fun kilometers(km: Double) = rounded(km).let { if (it == "1") "un kilómetro" else "$it kilómetros" }
         override fun feet(n: Int) = "$n pies"
-        override fun miles(mi: Double) = "${decimal(mi)} millas"
+        override fun miles(mi: Double) = rounded(mi).let { if (it == "1") "una milla" else "$it millas" }
         override val off = "FUERA"
         override val avg = "media"
         override val waypointShort = "punto"
@@ -332,23 +373,35 @@ abstract class MapPhrases(val language: String) {
             else -> "la sortida $n"
         }
 
-        override fun instruction(type: String, modifier: String?, road: String?, exit: Int?): String {
+        override fun exitTitle(number: String?) = if (number != null) "Sortida $number" else "Sortida"
+        override fun andThen(phrase: String) = ", i després $phrase"
+        override val then = "Després"
+
+        /** "l'A 2", "la C 16", "Carrer Major". */
+        private fun the(road: String) = if (!RoadSign.isRef(road)) road else if (road.startsWith("A")) "l'${RoadSign.spoken(road)}" else "la ${RoadSign.spoken(road)}"
+
+        override fun instruction(type: String, modifier: String?, road: String?, exit: Int?, sign: RoadSign?): String {
             val m = modifier?.lowercase()
-            val per = if (road != null) " per $road" else ""
-            val cap = if (road != null) " cap a $road" else ""
+            val per = if (road != null) " per ${the(road)}" else ""
+            val cap = sign?.towards?.takeIf { it.isNotEmpty() }?.joinToString(", ", transform = ::the)?.let { " cap a $it" }
+                ?: if (road != null) " cap a ${the(road)}" else ""
             val s = side(m)
+            if (isExit(type, sign)) {
+                val number = sign?.number?.let { " $it" }.orEmpty()
+                val where = s?.takeIf { it == Side.LEFT || cap.isEmpty() && number.isEmpty() }?.let { " ${aLa(it)}" }.orEmpty()
+                return "agafa la sortida$number$where$cap"
+            }
             return when (type.lowercase()) {
                 "roundabout", "rotary", "roundabout turn" ->
                     if (exit != null) "a la rotonda, agafa ${exitOrdinal(exit)}$cap"
                     else if (m != null && m != "straight") "a la rotonda, ${turn(m)}$per"
                     else "a la rotonda, continua recte$per"
-                "merge" -> "incorpora't${s?.let { " per ${if (it == Side.LEFT) "l'esquerra" else "la dreta"}" } ?: ""}" +
-                    (if (road != null) " a $road" else "")
-                "fork" -> (s?.let { "mantén-te ${aLa(it)}" } ?: "continua recte") + per
+                "merge" -> "incorpora't${s?.takeIf { road == null }?.let { " per ${if (it == Side.LEFT) "l'esquerra" else "la dreta"}" } ?: ""}" +
+                    (if (road != null) " a ${the(road)}" else "")
+                "fork" -> (s?.let { "mantén-te ${aLa(it)}" } ?: "continua recte") + if (sign?.towards.isNullOrEmpty()) per else cap
                 "on ramp" -> "agafa la incorporació${s?.let { " ${aLa(it)}" } ?: ""}$cap"
-                "off ramp" -> "agafa la sortida${s?.let { " ${aLa(it)}" } ?: ""}$cap"
                 "end of road" -> "al final del carrer, " + (s?.let { "gira ${aLa(it)}" } ?: "continua recte") + per
-                "new name", "continue" -> if (road != null) "continua per $road" else "continua recte"
+                "new name", "continue" -> if (road != null) "continua$per" else "continua recte"
                 "arrive" -> "has arribat a la destinació"
                 else -> turn(m) + per
             }
@@ -383,6 +436,8 @@ abstract class MapPhrases(val language: String) {
             GpxNav.TurnDir.MERGE_RIGHT -> "incorpora't per la dreta"
             GpxNav.TurnDir.FORK_LEFT -> "a la bifurcació, mantén-te a l'esquerra"
             GpxNav.TurnDir.FORK_RIGHT -> "a la bifurcació, mantén-te a la dreta"
+            GpxNav.TurnDir.EXIT_LEFT -> "agafa la sortida a l'esquerra"
+            GpxNav.TurnDir.EXIT_RIGHT -> "agafa la sortida"
             GpxNav.TurnDir.ARRIVE -> "has arribat a la destinació"
             GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> "continua recte"
         }
@@ -414,9 +469,9 @@ abstract class MapPhrases(val language: String) {
         override fun inDistance(distance: String, phrase: String) = "D'aquí a $distance, $phrase"
         override fun approaching(name: String?) = "Arribant a ${name ?: "un punt de pas"}"
         override fun meters(n: Int) = "$n metres"
-        override fun kilometers(km: Double) = "${decimal(km)} quilòmetres"
+        override fun kilometers(km: Double) = rounded(km).let { if (it == "1") "un quilòmetre" else "$it quilòmetres" }
         override fun feet(n: Int) = "$n peus"
-        override fun miles(mi: Double) = "${decimal(mi)} milles"
+        override fun miles(mi: Double) = rounded(mi).let { if (it == "1") "una milla" else "$it milles" }
         override val off = "FORA"
         override val avg = "mitjana"
         override val waypointShort = "punt"
@@ -439,11 +494,24 @@ abstract class MapPhrases(val language: String) {
             else -> "直行"
         }
 
-        override fun instruction(type: String, modifier: String?, road: String?, exit: Int?): String {
+        override fun exitTitle(number: String?) = if (number != null) "${number}号出口" else "出口"
+        override fun andThen(phrase: String) = "，然后$phrase"
+        override val then = "然后"
+
+        override fun instruction(type: String, modifier: String?, road: String?, exit: Int?, sign: RoadSign?): String {
             val m = modifier?.lowercase()
             val s = side(m)
             val into = if (road != null) "进入$road" else ""
-            val toward = if (road != null) "，前往$road" else ""
+            val signed = sign?.towards?.takeIf { it.isNotEmpty() }?.joinToString("、")
+            val toward = (signed ?: road)?.let { "，前往$it" }.orEmpty()
+            if (isExit(type, sign)) {
+                val side = when (s) {
+                    Side.LEFT -> "左侧"
+                    Side.RIGHT -> if (sign?.number == null) "右侧" else ""
+                    null -> ""
+                }
+                return "从$side${sign?.number?.let { "${it}号" }.orEmpty()}出口驶出$toward"
+            }
             return when (type.lowercase()) {
                 "roundabout", "rotary", "roundabout turn" ->
                     if (exit != null) "进入环岛，从第${exit}个出口驶出" + (if (road != null) "，进入$road" else "")
@@ -457,16 +525,11 @@ abstract class MapPhrases(val language: String) {
                     Side.LEFT -> "靠左行驶"
                     Side.RIGHT -> "靠右行驶"
                     null -> "直行"
-                } + (if (road != null) "，进入$road" else "")
+                } + (if (signed != null) toward else if (road != null) "，进入$road" else "")
                 "on ramp" -> when (s) {
                     Side.LEFT -> "向左进入匝道"
                     Side.RIGHT -> "向右进入匝道"
                     null -> "进入匝道"
-                } + toward
-                "off ramp" -> when (s) {
-                    Side.LEFT -> "从左侧出口驶出"
-                    Side.RIGHT -> "从右侧出口驶出"
-                    null -> "从出口驶出"
                 } + toward
                 "end of road" -> "在道路尽头" + when (s) {
                     Side.LEFT -> "左转"
@@ -508,6 +571,8 @@ abstract class MapPhrases(val language: String) {
             GpxNav.TurnDir.MERGE_RIGHT -> "向右汇入"
             GpxNav.TurnDir.FORK_LEFT -> "在岔路口靠左行驶"
             GpxNav.TurnDir.FORK_RIGHT -> "在岔路口靠右行驶"
+            GpxNav.TurnDir.EXIT_LEFT -> "从左侧出口驶出"
+            GpxNav.TurnDir.EXIT_RIGHT -> "从出口驶出"
             GpxNav.TurnDir.ARRIVE -> "您已到达目的地"
             GpxNav.TurnDir.STRAIGHT, GpxNav.TurnDir.CONTINUE -> "直行"
         }
@@ -539,9 +604,9 @@ abstract class MapPhrases(val language: String) {
         override fun inDistance(distance: String, phrase: String) = "前方$distance，$phrase"
         override fun approaching(name: String?) = "即将到达${name ?: "途经点"}"
         override fun meters(n: Int) = "${n}米"
-        override fun kilometers(km: Double) = "${decimal(km).removeSuffix(".0")}公里"
+        override fun kilometers(km: Double) = "${rounded(km)}公里"
         override fun feet(n: Int) = "${n}英尺"
-        override fun miles(mi: Double) = "${decimal(mi).removeSuffix(".0")}英里"
+        override fun miles(mi: Double) = "${rounded(mi)}英里"
         override val off = "偏航"
         override val avg = "平均"
         override val waypointShort = "途经点"

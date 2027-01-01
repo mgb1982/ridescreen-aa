@@ -124,8 +124,8 @@ class MapSafetyTest {
     }
 
     @Test fun pinColourFollowsKind() {
-        assertFalse(MapSafetyText.pin(cam(10.0)).section)
-        assertTrue(MapSafetyText.pin(cam(10.0, SpeedCamera.Kind.AVERAGE)).section)
+        assertEquals(SpeedCamera.Kind.FIXED, MapSafetyText.pin(cam(10.0)).kind)
+        assertEquals(SpeedCamera.Kind.AVERAGE, MapSafetyText.pin(cam(10.0, SpeedCamera.Kind.AVERAGE)).kind)
         val c = cam(10.0)
         assertEquals(c.latitude, MapSafetyText.pin(c).lat, 0.0)
     }

@@ -48,10 +48,11 @@ object OfflineRouter {
         onResult: (OsrmRouter.Route) -> Unit,
         onError: (String) -> Unit,
         vias: List<FunRoutePlanner.LatLon> = emptyList(),
+        heading: Float? = null,
     ) {
         kotlin.concurrent.thread(name = "route") {
             val route = try {
-                computeWithStops(ctx, fromLat, fromLon, toLat, toLon, wantAlts = false, vias).routes.firstOrNull()
+                computeWithStops(ctx, fromLat, fromLon, toLat, toLon, wantAlts = false, vias, heading).routes.firstOrNull()
             } catch (e: Throwable) {
                 LogBus.log("[route] routeAsync failed: ${e.message}")
                 null
@@ -291,12 +292,13 @@ object OfflineRouter {
     /** The route to the destination through the rider's stops. The downloaded roads know nothing of stops: leg by leg. */
     private fun computeWithStops(
         ctx: Context, fromLat: Double, fromLon: Double, toLat: Double, toLon: Double, wantAlts: Boolean, vias: List<FunRoutePlanner.LatLon>,
+        heading: Float? = null,
     ): RouteResult {
         if (vias.isNotEmpty() && !hasValidatedInternet(ctx)) {
             val legs = legByLeg(ctx, listOf(FunRoutePlanner.LatLon(fromLat, fromLon)) + vias + FunRoutePlanner.LatLon(toLat, toLon))
             if (legs.routes.isNotEmpty()) return legs
         }
-        return computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts, forcedVias = vias)
+        return computeRoutes(ctx, fromLat, fromLon, toLat, toLon, wantAlts, forcedVias = vias, heading = heading)
     }
 
     private fun computeRoutes(
@@ -309,6 +311,8 @@ object OfflineRouter {
         forcedVias: List<FunRoutePlanner.LatLon> = emptyList(),
         forceLabel: String? = null,
         optsOverride: RouteOptions? = null,
+        /** Which way the bike goes, when it is riding. */
+        heading: Float? = null,
     ): RouteResult {
         val opts = optsOverride ?: MapPrefs.routeOptions(ctx)
         val approxKm = FunRoutePlanner.haversineKm(fromLat, fromLon, toLat, toLon)
@@ -373,7 +377,7 @@ object OfflineRouter {
             }
             // 2) Valhalla public instance — no key; fastest corridor with use_highways/tolls=0.
             val valhalla = routeWithValhallaAvoid(
-                fromLat, fromLon, toLat, toLon, opts, wantAlts, forcedVias, forceLabel, approxKm,
+                fromLat, fromLon, toLat, toLon, opts, wantAlts, forcedVias, forceLabel, approxKm, heading,
             )
             if (valhalla.isNotEmpty()) {
                 LogBus.log("[route] Valhalla avoid OK — ${valhalla.size} option(s)")
@@ -405,6 +409,7 @@ object OfflineRouter {
                 forcedVias = forcedVias,
                 forceLabel = forceLabel ?: "Fast",
                 orsKey = orsKey,
+                heading = heading,
             )
             return RouteResult(roadOrOffline(fallback, ::offline), avoidHonored = false, warning = msg)
         }
@@ -412,7 +417,7 @@ object OfflineRouter {
         // ——— Normal Fast / Fun (no avoids) ———
         val routes = cloudWithoutAvoids(
             fromLat, fromLon, toLat, toLon, opts, wantAlts, forcedVias, forceLabel, orsKey,
-            returnAlts, curvy,
+            returnAlts, curvy, heading,
         )
         return RouteResult(roadOrOffline(routes, ::offline), avoidHonored = true)
     }
@@ -520,6 +525,7 @@ object OfflineRouter {
         forcedVias: List<FunRoutePlanner.LatLon>,
         forceLabel: String?,
         approxKm: Double,
+        heading: Float?,
     ): List<OsrmRouter.Route> {
         val label = forceLabel ?: avoidLabel(opts)
         val alts = when {
@@ -534,6 +540,7 @@ object OfflineRouter {
                 vias = forcedVias,
                 alternatives = alts,
                 label = label,
+                heading = heading,
             )
         }.onFailure {
             LogBus.log("[route] Valhalla avoid fail: ${it.message}")
@@ -586,6 +593,7 @@ object OfflineRouter {
         orsKey: String,
         returnAlts: Boolean = wantAlts,
         curvy: Boolean = false,
+        heading: Float? = null,
     ): List<OsrmRouter.Route> {
         val merged = ArrayList<OsrmRouter.Route>()
         val approxKm = FunRoutePlanner.haversineKm(fromLat, fromLon, toLat, toLon)
@@ -617,6 +625,7 @@ object OfflineRouter {
                 alternatives = alts,
                 vias = vias,
                 label = label,
+                heading = heading,
             )
         }.onFailure {
             LogBus.log("[route] OSRM fail alts=$alts vias=${vias.size}: ${it.message}")

@@ -201,8 +201,9 @@ class MainActivity : AppCompatActivity() {
      */
     private fun startConnect(qr: QrData) {
         if (ConnectMode.load(this) == ConnectMode.MAP) {
-            log("→ Connect: RideScreen map (no Android Auto)")
-            GpxSession.prepareFreeRide()
+            val keep = GpxSession.hasRoute
+            log("→ Connect: RideScreen map (no Android Auto)${if (keep) ", with the route already chosen: ${GpxSession.logName}" else ""}")
+            if (!keep) GpxSession.prepareFreeRide()
             beginGpxProjection(toBike = true, restart = true)
             return
         }

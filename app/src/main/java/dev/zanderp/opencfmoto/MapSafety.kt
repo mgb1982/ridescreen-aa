@@ -11,8 +11,8 @@ import android.os.Looper
 import java.util.Locale
 import kotlin.math.floor
 
-/** A camera to draw on the map: a red dot, or an orange one for an average-speed ("tramo") camera. */
-data class MapCameraPin(val lat: Double, val lon: Double, val section: Boolean)
+/** A camera to draw on the map, with the picture of its kind ([CameraIcon]). */
+data class MapCameraPin(val lat: Double, val lon: Double, val kind: SpeedCamera.Kind)
 
 /** What the map screen shows for one GPS fix, already decided. */
 data class MapSafetyUi(
@@ -110,7 +110,7 @@ object MapSafetyText {
         else cameras.sortedBy { PlanarGeo.distance(here, it.coordinate) }.take(max)
 
     fun pin(c: SpeedCamera): MapCameraPin =
-        MapCameraPin(c.latitude, c.longitude, c.kind == SpeedCamera.Kind.AVERAGE)
+        MapCameraPin(c.latitude, c.longitude, c.kind)
 
     /** What identifies a set of markers, to redraw the map only when it changes (order does not matter). */
     fun pinsKey(cameras: List<SpeedCamera>): String = cameras.map { it.id }.sorted().joinToString("|")

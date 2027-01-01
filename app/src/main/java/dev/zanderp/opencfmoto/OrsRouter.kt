@@ -211,6 +211,7 @@ object OrsRouter {
                         distanceM = step.optDouble("distance", 0.0),
                         exit = if (step.has("exit_number")) step.optInt("exit_number") else null,
                         lanes = null,
+                        durationSec = step.optDouble("duration", 0.0),
                     ),
                 )
             }

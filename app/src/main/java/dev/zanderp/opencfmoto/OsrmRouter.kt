@@ -28,6 +28,12 @@ object OsrmRouter {
         val lanes: List<Lane>?,
         /** A U-turn by the right (true) or by the left (false), when the service says it. */
         val uturnToRight: Boolean? = null,
+        /** What the sign over the exit or the junction says, when there is one. */
+        val sign: RoadSign? = null,
+        /** The number of the road after it ("AP-7"): shorter than its name, and what the signs of a motorway say. */
+        val ref: String? = null,
+        /** The router's time for this stretch (s); 0 when it does not say. */
+        val durationSec: Double = 0.0,
     )
 
     data class Route(
@@ -77,6 +83,7 @@ object OsrmRouter {
         alternatives: Int = 3,
         vias: List<FunRoutePlanner.LatLon> = emptyList(),
         label: String = "",
+        heading: Float? = null,
     ): List<Route> {
         val coords = buildString {
             append("$fromLon,$fromLat")
@@ -86,20 +93,23 @@ object OsrmRouter {
         val altCount = alternatives.coerceIn(0, 4)
         // annotations=true balloons the JSON on long trips and often times out the public demo.
         val baseQuery = "?overview=full&geometries=geojson&steps=true"
+        // Riding: the way the bike faces, so that a new route goes on from there and does not begin with a U-turn or on the
+        // other carriageway. Only the first point has one.
+        val facing = heading?.let { "&bearings=${it.toInt().mod(360)},$HEADING_TOLERANCE" + ";".repeat(vias.size + 1) }.orEmpty()
         // Public OSRM demo server: keep requests spaced out so we stay a courteous guest.
         AppHttp.throttle("router.project-osrm.org", 600)
         AppHttp.ensureCellularUplink()
         if (!AppHttp.hasInternetPin()) {
             LogBus.log("[route] OSRM: no cellular/internet pin — request may fail on bike Wi‑Fi")
         }
-        fun fetch(altParam: String, simplified: Boolean): List<Route> {
+        fun fetch(altParam: String, simplified: Boolean, facing: String = ""): List<Route> {
             // Long trips: full overview+steps often times out or exceeds body size on the public demo.
             val query = if (simplified) {
                 "?overview=simplified&geometries=geojson&steps=false"
             } else {
                 baseQuery
             }
-            val url = "https://router.project-osrm.org/route/v1/driving/$coords$query$altParam"
+            val url = "https://router.project-osrm.org/route/v1/driving/$coords$query$altParam$facing"
             val root = JSONObject(
                 AppHttp.getText(
                     url,
@@ -121,6 +131,10 @@ object OsrmRouter {
             return out
         }
         val altParam = if (altCount <= 0) "&alternatives=false" else "&alternatives=$altCount"
+        if (facing.isNotEmpty()) {
+            // No road that way within reach (a car park, a poor fix): asked again without it.
+            runCatching { return fetch(altParam, simplified = false, facing) }.onFailure { LogBus.log("[route] OSRM with the heading failed (${it.message})") }
+        }
         return try {
             fetch(altParam, simplified = false)
         } catch (e: Exception) {
@@ -139,7 +153,7 @@ object OsrmRouter {
         }
     }
 
-    private fun parseRoute(r0: JSONObject, label: String): Route {
+    internal fun parseRoute(r0: JSONObject, label: String): Route {
         val coords = r0.getJSONObject("geometry").getJSONArray("coordinates")
         val pts = buildList {
             for (i in 0 until coords.length()) {
@@ -157,7 +171,7 @@ object OsrmRouter {
         )
     }
 
-    private fun parseSteps(route: JSONObject): List<RouteStep> {
+    internal fun parseSteps(route: JSONObject): List<RouteStep> {
         val out = ArrayList<RouteStep>()
         val legs = route.optJSONArray("legs") ?: return out
         for (li in 0 until legs.length()) {
@@ -183,6 +197,9 @@ object OsrmRouter {
                         distanceM = step.optDouble("distance", 0.0),
                         exit = exit,
                         lanes = parseLanes(step),
+                        sign = RoadSign.osrm(step.optString("exits"), step.optString("destinations")),
+                        ref = RoadSign.firstRef(step.optString("ref")),
+                        durationSec = step.optDouble("duration", 0.0),
                     ),
                 )
             }
@@ -190,24 +207,26 @@ object OsrmRouter {
         return out
     }
 
-    /** Turn lanes come from the step's intersections; use the entry intersection when present. */
-    private fun parseLanes(step: JSONObject): List<Lane>? {
-        val inters = step.optJSONArray("intersections") ?: return null
-        for (i in 0 until inters.length()) {
-            val lanesArr = inters.getJSONObject(i).optJSONArray("lanes") ?: continue
-            val lanes = ArrayList<Lane>(lanesArr.length())
-            for (j in 0 until lanesArr.length()) {
-                val l = lanesArr.getJSONObject(j)
-                val indArr = l.optJSONArray("indications")
-                val inds = if (indArr != null) {
-                    buildList { for (k in 0 until indArr.length()) add(indArr.optString(k)) }
-                } else emptyList()
-                lanes.add(Lane(valid = l.optBoolean("valid", false), indications = inds))
-            }
-            if (lanes.isNotEmpty()) return lanes
+    /**
+     * The lanes of the turn: those of the first intersection of its step, which is the turn itself. The ones after it are of
+     * junctions further on, and were shown as the lanes of this turn.
+     */
+    internal fun parseLanes(step: JSONObject): List<Lane>? {
+        val lanesArr = step.optJSONArray("intersections")?.optJSONObject(0)?.optJSONArray("lanes") ?: return null
+        val lanes = ArrayList<Lane>(lanesArr.length())
+        for (j in 0 until lanesArr.length()) {
+            val l = lanesArr.getJSONObject(j)
+            val indArr = l.optJSONArray("indications")
+            val inds = if (indArr != null) {
+                buildList { for (k in 0 until indArr.length()) add(indArr.optString(k)) }
+            } else emptyList()
+            lanes.add(Lane(valid = l.optBoolean("valid", false), indications = inds))
         }
-        return null
+        return lanes.takeIf { it.isNotEmpty() }
     }
+
+    /** How far from the bike's heading the first road may run (degrees). */
+    private const val HEADING_TOLERANCE = 60
 
     fun toTrack(name: String, route: Route): GpxTrack =
         GpxTrack(name = name, points = route.points, waypoints = emptyList())

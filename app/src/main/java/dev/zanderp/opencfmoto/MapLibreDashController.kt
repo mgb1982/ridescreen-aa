@@ -602,13 +602,13 @@ class MapLibreDashController(
                 circleStrokeWidth(1.2f),
             ),
         )
-        // Speed cameras: red dot (orange for average-speed) with a white ring.
+        // Speed cameras: the picture of each kind, upright whichever way the map looks.
         style.addLayer(
-            CircleLayer(LAYER_CAMERAS, SRC_CAMERAS).withProperties(
-                circleColor(Expression.toColor(Expression.get("color"))),
-                circleRadius(6.5f),
-                circleStrokeColor(Color.WHITE),
-                circleStrokeWidth(2f),
+            SymbolLayer(LAYER_CAMERAS, SRC_CAMERAS).withProperties(
+                iconImage(Expression.get("img")),
+                iconAnchor(Property.ICON_ANCHOR_CENTER),
+                iconAllowOverlap(true),
+                iconIgnorePlacement(true),
             ),
         )
         // Destination: teardrop pin anchored at its point.
@@ -647,6 +647,11 @@ class MapLibreDashController(
         val dashArrow = if (onDash) (mapView.height / 6).coerceIn(40, 160) else null
         drawableToBitmap(R.drawable.ic_nav_arrow, dashArrow)?.let { style.addImage(IMG_ME, it) }
         drawableToBitmap(R.drawable.ic_dest_pin)?.let { style.addImage(IMG_DEST, it) }
+        // On the dash in its own pixels, as the arrow: read from a metre away.
+        val r = if (onDash) (mapView.height / 30f).coerceIn(13f, 30f) else 12f * context.resources.displayMetrics.density
+        for (kind in SpeedCamera.Kind.entries) style.addImage(CameraIcon.key(kind), CameraIcon.bitmap(kind, r).also {
+            if (onDash) it.density = android.util.DisplayMetrics.DENSITY_DEFAULT
+        })
     }
 
     private fun drawableToBitmap(resId: Int, px: Int? = null): Bitmap? {
@@ -692,7 +697,7 @@ class MapLibreDashController(
         if (!styleReady) return
         val features = cameraPins.map { p ->
             Feature.fromGeometry(Point.fromLngLat(p.lon, p.lat)).also {
-                it.addStringProperty("color", if (p.section) "#FB8C00" else "#E53935")
+                it.addStringProperty("img", CameraIcon.key(p.kind))
             }
         }
         (style.getSource(SRC_CAMERAS) as? GeoJsonSource)

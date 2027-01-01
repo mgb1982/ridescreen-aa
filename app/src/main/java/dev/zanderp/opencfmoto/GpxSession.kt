@@ -46,6 +46,7 @@ object GpxSession {
         trackFile = null
         sharedRoute = route
         sharedRev = rev
+        chosenAtMs = System.currentTimeMillis()
         trackName = displayName
         destination = null
         overlayPlaces = overlays
@@ -75,6 +76,17 @@ object GpxSession {
     @Volatile var navStartedAtMs: Long = 0L
         private set
 
+    /** When the route in use was chosen (0: none). */
+    @Volatile private var chosenAtMs: Long = 0L
+
+    /**
+     * The rider has a GPX or a destination ready: connecting to the bike shows it. "Connect" began a free ride whatever there
+     * was, and the route opened at home was gone at the first kilometre (ride of 31 Dec 2026). One of another day does not count.
+     */
+    val hasRoute: Boolean get() = active && mode != Mode.FREE_RIDE && System.currentTimeMillis() - chosenAtMs in 0..ROUTE_KEEP_MS
+
+    private const val ROUTE_KEEP_MS = 12 * 3_600_000L
+
     fun prepareFreeRide(overlays: List<MapPlace> = emptyList()) {
         ActiveRoute.clear()
         RoutePlan.clear()
@@ -94,6 +106,7 @@ object GpxSession {
         gpxReversed = reversed
         sharedRoute = null; sharedRev = null
         mode = Mode.GPX
+        chosenAtMs = System.currentTimeMillis()
         trackFile = file
         trackName = displayName
         destination = null
@@ -107,6 +120,7 @@ object GpxSession {
         RoutePlan.begin(place)
         sharedRoute = null; sharedRev = null
         mode = Mode.NAV_TO
+        chosenAtMs = System.currentTimeMillis()
         trackFile = null
         trackName = place.name
         destination = place

@@ -261,8 +261,17 @@ class DashLabActivity : Activity() {
                 val sheet = Bitmap.createBitmap(n * (exits.size + 1), n * 2, Bitmap.Config.ARGB_8888); val c = android.graphics.Canvas(sheet); c.drawColor(0xFF1C2420.toInt())
                 for (row in 0..1) {
                     exits.forEachIndexed { i, e -> RoundaboutIcon(e, row == 1).apply { setBounds(i * n, row * n, (i + 1) * n, (row + 1) * n); draw(c) } }
-                    getDrawable(GpxNav.iconResFor(GpxNav.TurnDir.UTURN, row == 1))!!.apply { setBounds(exits.size * n, row * n, sheet.width, (row + 1) * n); draw(c) }
+                    ManeuverIcon(GpxNav.TurnDir.UTURN, row == 1).apply { setBounds(exits.size * n, row * n, sheet.width, (row + 1) * n); draw(c) }
                 }
+                // ...and under them the turns, a row of lanes and the speed cameras.
+                val all = GpxNav.TurnDir.entries.filter { it != GpxNav.TurnDir.ROUNDABOUT && it != GpxNav.TurnDir.ARRIVE }
+                val more = Bitmap.createBitmap(n * 8, n * 4, Bitmap.Config.ARGB_8888); val m = android.graphics.Canvas(more); m.drawColor(0xFF1C2420.toInt())
+                all.forEachIndexed { i, d -> ManeuverIcon(d).apply { setBounds(i % 8 * n + 12, i / 8 * n + 12, i % 8 * n + n - 12, i / 8 * n + n - 12); draw(m) } }
+                val lane = { ok: Boolean, arrows: List<String> -> OsrmRouter.Lane(ok, arrows) }
+                LaneRow(listOf(lane(false, listOf("left")), lane(false, listOf("straight")), lane(true, listOf("straight", "slight right")), lane(true, listOf("right"))), GpxNav.TurnDir.EXIT_RIGHT, n)
+                    .apply { setBounds(0, n * 2, intrinsicWidth, n * 2 + intrinsicHeight); draw(m) }
+                SpeedCamera.Kind.entries.forEachIndexed { i, k -> m.drawBitmap(CameraIcon.bitmap(k, n * 0.36f), (4 + i) * n + 6f, n * 2f + 6f, null) }
+                File(out, "giros.png").outputStream().use { more.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 File(out, "iconos.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
             }
             s.startsWith("shot:") -> shot(s.removePrefix("shot:"))

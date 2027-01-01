@@ -201,13 +201,13 @@ class RouteStopsTest {
     }
 
     @Test fun aTurnAboutToBeSaidSilencesTheBend() {
-        // At 20 m/s the turn is said at 280 and at 32 m.
+        // At 20 m/s the turn is said at 500 and at 80 m.
         fun due(d: Double) = GpxVoice.turnDue(d, 20f, 5.0)
-        assertFalse(due(450.0))
-        assertTrue(due(370.0))
+        assertFalse(due(650.0))
+        assertTrue(due(570.0))
         assertFalse(due(200.0))
         assertTrue(due(120.0))
-        assertFalse(due(20.0))
+        assertFalse(due(70.0))
     }
 
     // ── links ──

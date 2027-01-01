@@ -15,6 +15,7 @@ class GpxNav(
      * its stops are used as they came. Without it, distances are measured on [track] and stops projected here.
      */
     private val shared: SharedRoute? = null,
+    private val pace: RidePace = RidePace.ride,
 ) {
     val cumDistM: DoubleArray
     val totalM: Double
@@ -35,6 +36,10 @@ class GpxNav(
     val stops: List<GpxStop>
     private val follow: GpxStops.Follow
     private val stopEvents = ArrayList<GpxStops.Event>()
+    private val routeId = routes.incrementAndGet()
+    /** The router's seconds from each guidance step to the end; null when it gave none. */
+    private val secondsFrom: DoubleArray?
+    private val paceMark = RidePace.Mark()
 
     /** What happened to the stops since the last call (reached, or left behind): each is given once. */
     fun takeStopEvents(): List<GpxStops.Event> {
@@ -90,11 +95,33 @@ class GpxNav(
                 n, steps.size, steps.map { it.distanceM }, cumDistM,
             ) { s, i -> haversineM(steps[s].maneuverLat, steps[s].maneuverLon, track.points[i].lat, track.points[i].lon) }
         }
+        secondsFrom = steps?.takeIf { it.sumOf { s -> s.durationSec } > 0 && stepIndex.size == it.size }?.let { all ->
+            DoubleArray(all.size).also { out ->
+                var left = 0.0
+                for (i in all.indices.reversed()) { left += all[i].durationSec; out[i] = left }
+            }
+        }
+    }
+
+    /**
+     * The router's seconds left from [doneM] on. By the speed of the moment the arrival time jumped at every traffic light and roundabout;
+     * the router knows what each stretch takes.
+     */
+    private fun plannedLeft(doneM: Double): Double {
+        val left = (totalM - doneM).coerceAtLeast(0.0)
+        if (left <= 0) return 0.0
+        val from = secondsFrom ?: return left / CRUISE_MPS
+        val all = steps.orEmpty()
+        val s = all.indices.lastOrNull { cumDistM[stepIndex[it]] <= doneM } ?: 0
+        val a = cumDistM[stepIndex[s]]
+        val b = if (s < all.lastIndex) cumDistM[stepIndex[s + 1]] else totalM
+        val ridden = if (b - a > 1) ((doneM - a) / (b - a)).coerceIn(0.0, 1.0) else 0.0
+        return (from[s] - all[s].durationSec * ridden).coerceAtLeast(0.0)
     }
 
     enum class TurnDir {
         LEFT, RIGHT, SHARP_LEFT, SHARP_RIGHT, SLIGHT_LEFT, SLIGHT_RIGHT,
-        UTURN, ROUNDABOUT, MERGE_LEFT, MERGE_RIGHT, FORK_LEFT, FORK_RIGHT,
+        UTURN, ROUNDABOUT, MERGE_LEFT, MERGE_RIGHT, FORK_LEFT, FORK_RIGHT, EXIT_LEFT, EXIT_RIGHT,
         STRAIGHT, ARRIVE, CONTINUE
     }
 
@@ -109,13 +136,28 @@ class GpxNav(
         val instr: String = "",
         /** Road you turn onto (OSRM steps only). */
         val roadName: String? = null,
-        /** Compact lane arrows to be in, when OSRM reports turn lanes. */
-        val laneLabel: String? = null,
+        /** The lanes of the turn, left to right, when the router gives them. */
+        val lanes: List<OsrmRouter.Lane>? = null,
         /** [TurnDir.ROUNDABOUT]: where its exit is and which way round, for the icon. */
         internal val round: TurnShape.Round? = null,
         /** [TurnDir.UTURN]: by the right (true) or by the left (false); null when neither the service nor the line tells. */
         val uturnToRight: Boolean? = null,
+        /** The same instruction without the road or the places: what is said at the turn itself. */
+        val instrNow: String = instr,
+        /** What the card says under the distance: the exit and where it goes, or the road. Null: the turn in words. */
+        val title: String? = roadName,
+        /** An exit or a fork: worth telling well ahead on a motorway. */
+        val major: Boolean = false,
+        /** Joining a road, or going straight on: told ahead, there is nothing to do at the place itself. */
+        val once: Boolean = false,
+        /** The turn that comes right after this one, when there is no time to say it apart. */
+        val then: Then? = null,
+        /** Which route it belongs to, and whether [index] names the turn in it (not so for the bends of a plain GPX). */
+        val route: Int = 0,
+        val exact: Boolean = false,
     )
+
+    data class Then(val dir: TurnDir, val instr: String, internal val round: TurnShape.Round? = null, val uturnToRight: Boolean? = null)
 
     data class Progress(
         val nearestIndex: Int,
@@ -136,7 +178,7 @@ class GpxNav(
         val remainAscentM: Double?,
         /** Approx grade % over the next ~150 m of track. */
         val gradePct: Double?,
-        /** ETA seconds at [speedMps] (null if too slow). */
+        /** Seconds to the end: the router's own time for the road left, or at the pace of the last minute. */
         val etaSec: Long?,
         /** The next stop of the route, in route order; null when none is left. */
         val nextStop: GpxStop? = null,
@@ -156,6 +198,7 @@ class GpxNav(
         speedMps: Float = 0f,
         gpsAltitudeM: Double? = null,
         units: MapUnits = MapUnits.METRIC,
+        nowMs: Long = System.currentTimeMillis(),
     ): Progress? {
         if (track.points.isEmpty()) return null
         val n = track.points.size
@@ -209,11 +252,14 @@ class GpxNav(
                 if (k >= searchFrom && d < aheadD) aheadD = d
             }
             if (aheadD <= allD + RESCAN_PREFER_AHEAD_M) {
-                // The first point ahead that is about as near as the nearest one ahead: the next pass, not a later one.
+                // The first pass ahead that comes about as near as the nearest one ahead, not a later one; and of that pass
+                // its nearest point. Its first one put a rider half way along a long straight 98 m away from it.
+                var found = false
                 for (k in searchFrom until n) {
                     val p = track.points[k]
                     val d = haversineM(lat, lon, p.lat, p.lon)
-                    if (d <= aheadD + 30.0) { bestI = k; bestD = d; break }
+                    if (d <= aheadD + 30.0) { if (!found || d < bestD) { bestI = k; bestD = d }; found = true }
+                    else if (found) break
                 }
             } else {
                 bestI = allI; bestD = allD
@@ -239,11 +285,13 @@ class GpxNav(
         val nextStop = follow.next
         // Away from the route the road left to the stop means nothing (0 m for one before the nearest point): straight there.
         val nextStopM = if (offTrack <= 80.0) follow.distanceToNext(done) else nextStop?.let { haversineM(lat, lon, it.lat, it.lon) }
-        val turn = upcomingTurn(bestI, units = units)
+        val turn = upcomingTurn(bestI, units = units, fromM = done)
         val alt = gpsAltitudeM ?: track.points[bestI].ele
         val remainAsc = if (hasElevation) (totalAscentM - cumAscentM[bestI]).coerceAtLeast(0.0) else null
         val grade = gradeAhead(bestI, 150.0)
-        val eta = etaSeconds(remain, speedMps)
+        val planned = plannedLeft(done)
+        pace.fix(paceMark, nowMs, planned, speedMps, onRoute = offTrack <= 60.0)
+        val eta = pace.real(planned).roundToLong()
         return Progress(
             bestI, done, remain, offTrack,
             snap.lat, snap.lon,
@@ -262,9 +310,11 @@ class GpxNav(
         if (track.points.size < 2) {
             return Snap(track.points[i].lat, track.points[i].lon, 0.0, 0.0)
         }
-        val pairs = listOf(i - 1 to i, i to i + 1)
-        for ((ai, bi) in pairs) {
-            if (ai < 0 || bi > track.points.lastIndex) continue
+        // The same point twice in a row (the routers do it where two stretches meet) is no segment: the next one along.
+        val before = (i - 1 downTo 0).firstOrNull { cumDistM[i] - cumDistM[it] > 0.5 }
+        val after = (i + 1..track.points.lastIndex).firstOrNull { cumDistM[it] - cumDistM[i] > 0.5 }
+        for ((ai, bi) in listOf(before to i, i to after)) {
+            if (ai == null || bi == null) continue
             val a = track.points[ai]
             val b = track.points[bi]
             val mLat = 111_320.0
@@ -307,8 +357,10 @@ class GpxNav(
         lookAheadM: Double = 900.0,
         minTurnDeg: Float = 38f,
         units: MapUnits = MapUnits.METRIC,
+        /** Metres ridden, when known: counted from the point of the track nearest to the rider, the turn came nearer in jumps. */
+        fromM: Double? = null,
     ): TurnCue? {
-        val stepCue = if (!steps.isNullOrEmpty()) stepCue(fromIndex, units) else null
+        val stepCue = if (!steps.isNullOrEmpty()) stepCue(fromIndex, units, fromM) else null
         if (stepCue != null) return stepCue
         if (steps != null && steps.isNotEmpty()) return null // OSRM route: don't fake geometry turns
         if (fromIndex >= track.points.lastIndex) return null
@@ -331,7 +383,7 @@ class GpxNav(
                     delta > 0 -> TurnDir.RIGHT
                     else -> TurnDir.LEFT
                 }
-                val distFromRider = (d - startDist).coerceAtLeast(0.0)
+                val distFromRider = (d - (fromM ?: startDist)).coerceAtLeast(0.0)
                 val distLabel = formatDistance(distFromRider, units)
                 val phrases = MapPhrases.current()
                 val dirWord = phrases.bendWord(dir)
@@ -344,6 +396,7 @@ class GpxNav(
                     speak = phrases.inDistance(distLabel, dirWord),
                     shortLabel = "$short · $distLabel",
                     instr = dirWord,
+                    route = routeId,
                 )
             }
             prevBrng = brng
@@ -380,10 +433,10 @@ class GpxNav(
     }
 
     /** Next OSRM maneuver ahead of [fromIndex], with real street name + lanes. */
-    private fun stepCue(fromIndex: Int, units: MapUnits): TurnCue? {
+    private fun stepCue(fromIndex: Int, units: MapUnits, fromM: Double?): TurnCue? {
         val steps = steps ?: return null
         if (steps.isEmpty() || stepIndex.isEmpty()) return null
-        val startDist = cumDistM.getOrElse(fromIndex) { 0.0 }
+        val startDist = fromM ?: cumDistM.getOrElse(fromIndex) { 0.0 }
         for (s in steps.indices) {
             val type = steps[s].maneuverType
             if (type == "depart") continue
@@ -399,12 +452,12 @@ class GpxNav(
                 // Arrival is handled by the destination logic; skip as a turn banner.
                 if (dist <= 25.0) continue else return null
             }
-            val dir = dirFor(type, step.modifier)
+            val dir = dirFor(type, step.modifier, step.sign)
             val distFromRider = dist.coerceAtLeast(0.0)
             val distLabel = formatDistance(distFromRider, units)
-            val road = step.roadName.takeIf { it.isNotBlank() }
-            val instr = instruction(type, step.modifier, road, step.exit)
-            val laneLabel = laneLabel(step.lanes)
+            val road = roadOf(step)
+            val sign = signOf(s)
+            val instr = instruction(type, step.modifier, road, step.exit, sign)
             return TurnCue(
                 index = idx,
                 distanceAlongM = cumDistM.getOrElse(idx) { startDist },
@@ -417,13 +470,67 @@ class GpxNav(
                     append(" · ").append(distLabel)
                 },
                 roadName = road,
-                laneLabel = laneLabel,
+                lanes = step.lanes,
                 instr = instr,
-                round = if (dir == TurnDir.ROUNDABOUT) roundAt(s).let { it.copy(clockwise = it.clockwise ?: wayRound) } else null,
-                uturnToRight = if (dir == TurnDir.UTURN) step.uturnToRight ?: TurnShape.uturnToRight(track.points, cumDistM, idx) ?: wayRound else null,
+                round = ringOf(s, dir),
+                uturnToRight = uturnOf(s, dir),
+                instrNow = instruction(type, step.modifier, null, step.exit, step.sign?.numberOnly()),
+                title = titleOf(step, sign) ?: road,
+                major = isExit(type, step.sign) || type == "fork",
+                once = dir in ONCE,
+                then = thenAfter(s),
+                route = routeId,
+                exact = true,
             )
         }
         return null
+    }
+
+    /** The sign of step [s], with the road the route takes first: "A5, A51" stands over the ramp to both. */
+    private fun signOf(s: Int): RoadSign? {
+        val all = steps.orEmpty()
+        val sign = all[s].sign ?: return null
+        if (sign.refs.size < 2) return sign
+        fun plain(ref: String?) = ref?.filter { it.isLetterOrDigit() }?.uppercase()
+        for (n in s..minOf(s + 4, all.lastIndex)) {
+            val mine = sign.refs.firstOrNull { plain(it) == plain(all[n].ref) } ?: continue
+            return sign.copy(refs = listOf(mine) + (sign.refs - mine))
+        }
+        return sign
+    }
+
+    private fun ringOf(s: Int, dir: TurnDir): TurnShape.Round? =
+        if (dir == TurnDir.ROUNDABOUT) roundAt(s).let { it.copy(clockwise = it.clockwise ?: wayRound) } else null
+
+    private fun uturnOf(s: Int, dir: TurnDir): Boolean? =
+        if (dir == TurnDir.UTURN) steps.orEmpty()[s].uturnToRight ?: TurnShape.uturnToRight(track.points, cumDistM, stepIndex[s]) ?: wayRound else null
+
+    /** The turn after step [s], when it comes so soon that there is no time to say it apart. */
+    private fun thenAfter(s: Int): Then? {
+        val all = steps.orEmpty()
+        for (n in s + 1..all.lastIndex) {
+            val next = all[n]
+            val gap = cumDistM[stepIndex[n]] - cumDistM[stepIndex[s]]
+            if (gap > THEN_M || next.maneuverType == "arrive") return null
+            if (next.maneuverType == "depart" || next.maneuverType == "merge" || !isDecision(next.maneuverType, next.modifier)) continue
+            val dir = dirFor(next.maneuverType, next.modifier, next.sign)
+            if (dir == TurnDir.STRAIGHT || dir == TurnDir.CONTINUE) continue
+            return Then(dir, instruction(if (next.maneuverType == "end of road") "turn" else next.maneuverType, next.modifier, null, next.exit, next.sign?.numberOnly()), ringOf(n, dir), uturnOf(n, dir))
+        }
+        return null
+    }
+
+    /** On a motorway the number of the road, which is what its signs say; in town the name of the street. */
+    private fun roadOf(step: OsrmRouter.RouteStep): String? {
+        val name = step.roadName.takeIf { it.isNotBlank() }
+        return if (step.maneuverType in BY_NUMBER) step.ref ?: name else name ?: step.ref
+    }
+
+    /** What the card says of an exit or a signed junction: "Exit 21 · Terrassa". */
+    private fun titleOf(step: OsrmRouter.RouteStep, sign: RoadSign?): String? {
+        val to = sign?.towards.orEmpty()
+        return if (isExit(step.maneuverType, step.sign)) (listOf(MapPhrases.current().exitTitle(step.sign?.number)) + to.ifEmpty { listOfNotNull(roadOf(step)) }).joinToString(" · ")
+        else to.takeIf { it.isNotEmpty() }?.joinToString(" · ")
     }
 
     private fun gradeAhead(fromIndex: Int, windowM: Double): Double? {
@@ -448,6 +555,17 @@ class GpxNav(
     companion object {
         /** Steps that enter a roundabout and draw it on the line. */
         private val RINGS = setOf("roundabout", "rotary")
+        /** Steps of a motorway, known by its number. */
+        private val ONCE = setOf(TurnDir.MERGE_LEFT, TurnDir.MERGE_RIGHT, TurnDir.STRAIGHT, TurnDir.CONTINUE)
+        private val BY_NUMBER = setOf("merge", "on ramp", "off ramp", "fork")
+        /** A turn this near after another is said with it (m). */
+        private const val THEN_M = 150.0
+        /** With no time from the router, a usual pace; what this ride really takes comes from [RidePace]. */
+        private const val CRUISE_MPS = 50.0 / 3.6
+        private val routes = java.util.concurrent.atomic.AtomicInteger()
+
+        /** A way out of the road one is on. The router calls some of them forks, but the sign gives the number of an exit. */
+        fun isExit(type: String, sign: RoadSign?): Boolean = type.equals("off ramp", ignoreCase = true) || sign?.number != null
 
         fun haversineM(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
             val r = 6371000.0
@@ -531,12 +649,18 @@ class GpxNav(
             }
         }
 
-        fun dirFor(type: String, modifier: String?): TurnDir {
+        fun dirFor(type: String, modifier: String?, sign: RoadSign? = null): TurnDir {
             val m = modifier?.lowercase()
+            // Leaving a road that goes on, or getting onto one: a real turn keeps its own arrow.
+            val aside = m == null || m == "straight" || m.startsWith("slight")
+            if (isExit(type, sign) || (type.equals("on ramp", ignoreCase = true) && m != null && m.startsWith("slight"))) {
+                if (aside || type == "fork") return if (m?.contains("left") == true) TurnDir.EXIT_LEFT else TurnDir.EXIT_RIGHT
+            }
             return when (type.lowercase()) {
                 "roundabout", "rotary", "roundabout turn", "exit roundabout", "exit rotary" ->
                     TurnDir.ROUNDABOUT
-                "merge" -> if (m?.contains("left") == true) TurnDir.MERGE_LEFT else TurnDir.MERGE_RIGHT
+                // Without a side: one comes in from the right, as where people drive on the right.
+                "merge" -> if (m?.contains("right") == true) TurnDir.MERGE_RIGHT else TurnDir.MERGE_LEFT
                 "fork" -> if (m?.contains("left") == true) TurnDir.FORK_LEFT else TurnDir.FORK_RIGHT
                 "arrive" -> TurnDir.ARRIVE
                 else -> when (m) {
@@ -553,8 +677,12 @@ class GpxNav(
             }
         }
 
-        fun instruction(type: String, modifier: String?, road: String?, exit: Int?): String =
-            MapPhrases.current().instruction(type, modifier, road, exit)
+        fun instruction(type: String, modifier: String?, road: String?, exit: Int?, sign: RoadSign? = null): String {
+            // A street that turns keeping its name is a "continue left": it was read "go straight on" beside an arrow to the left.
+            val kind = if (!type.equals("continue", ignoreCase = true) || !isDecision(type, modifier)) type
+                else if (modifier.orEmpty().startsWith("slight", ignoreCase = true)) "fork" else "turn"
+            return MapPhrases.current().instruction(kind, modifier, road, exit, sign)
+        }
 
         fun arrowFor(dir: TurnDir): String = when (dir) {
             TurnDir.LEFT -> "←"
@@ -569,50 +697,25 @@ class GpxNav(
             TurnDir.MERGE_RIGHT -> "⇝"
             TurnDir.FORK_LEFT -> "⋔"
             TurnDir.FORK_RIGHT -> "⋔"
+            TurnDir.EXIT_LEFT -> "↖"
+            TurnDir.EXIT_RIGHT -> "↗"
             TurnDir.STRAIGHT, TurnDir.CONTINUE -> "↑"
             TurnDir.ARRIVE -> "◉"
         }
 
-        /**
-         * Drawable for the maneuver banner icon. [clockwise]: the U-turn goes round by the right. A roundabout with a known exit is
-         * drawn by [RoundaboutIcon] instead.
-         */
-        fun iconResFor(dir: TurnDir, clockwise: Boolean): Int = when (dir) {
-            TurnDir.LEFT -> R.drawable.ic_man_left
-            TurnDir.RIGHT -> R.drawable.ic_man_right
-            TurnDir.SHARP_LEFT -> R.drawable.ic_man_sharp_left
-            TurnDir.SHARP_RIGHT -> R.drawable.ic_man_sharp_right
-            TurnDir.SLIGHT_LEFT -> R.drawable.ic_man_slight_left
-            TurnDir.SLIGHT_RIGHT -> R.drawable.ic_man_slight_right
-            TurnDir.UTURN -> if (clockwise) R.drawable.ic_man_uturn else R.drawable.ic_man_uturn_left
-            TurnDir.ROUNDABOUT -> R.drawable.ic_man_roundabout
-            TurnDir.MERGE_LEFT, TurnDir.MERGE_RIGHT -> R.drawable.ic_man_merge
-            TurnDir.FORK_LEFT, TurnDir.FORK_RIGHT -> R.drawable.ic_man_fork
-            TurnDir.STRAIGHT, TurnDir.CONTINUE -> R.drawable.ic_man_straight
-            TurnDir.ARRIVE -> R.drawable.ic_man_arrive
+        /** The lanes are drawn from this near on, as on the iPhone. */
+        private const val LANES_WITHIN_M = 1_000.0
+
+        /** The lanes worth drawing, or null: two to eight, the turn near, and some of them good for it and others not. */
+        fun lanesToShow(turn: TurnCue): List<OsrmRouter.Lane>? = turn.lanes?.takeIf { l ->
+            turn.distanceFromRiderM <= LANES_WITHIN_M && l.size in 2..8 && l.any { it.valid } && l.any { !it.valid }
         }
 
-        /** Compact arrows for the lanes you should be in; null when no usable lane data. */
-        fun laneLabel(lanes: List<OsrmRouter.Lane>?): String? {
-            if (lanes.isNullOrEmpty()) return null
-            val valid = lanes.filter { it.valid }
-            val use = if (valid.isNotEmpty()) valid else return null
-            val arrows = use.joinToString(" ") { laneArrow(it.indications) }
-            return if (arrows.isBlank()) null else arrows
-        }
-
-        private fun laneArrow(indications: List<String>): String {
-            val first = indications.firstOrNull()?.lowercase() ?: return "↑"
-            return when {
-                first.contains("sharp left") -> "↰"
-                first.contains("sharp right") -> "↱"
-                first.contains("slight left") -> "↖"
-                first.contains("slight right") -> "↗"
-                first.contains("uturn") -> "⤺"
-                first.contains("left") -> "←"
-                first.contains("right") -> "→"
-                else -> "↑"
-            }
+        /** What a lane's arrow on the road means ("slight left"); null for a lane with none painted. */
+        fun laneDir(indication: String): TurnDir? = when (val i = indication.lowercase()) {
+            "", "none" -> null
+            "uturn" -> TurnDir.UTURN
+            else -> dirFor("turn", i).takeIf { it != TurnDir.CONTINUE }
         }
 
         fun formatKm(metres: Double): String = formatDistance(metres, MapUnits.METRIC)
@@ -636,22 +739,16 @@ class GpxNav(
             MapUnits.IMPERIAL -> {
                 val miles = metres / 1609.344
                 if (miles >= 0.2) MapPhrases.current().miles(miles)
-                else {
-                    val ft = metres * 3.28084
-                    val steps = intArrayOf(50, 100, 150, 200, 300, 500, 800, 1000, 1500)
-                    val r = steps.firstOrNull { it >= ft } ?: ((Math.round(ft / 500.0) * 500).toInt())
-                    MapPhrases.current().feet(r)
-                }
+                else MapPhrases.current().feet(nearest(metres * 3.28084))
             }
             MapUnits.METRIC -> {
-                if (metres >= 1000) MapPhrases.current().kilometers(metres / 1000.0)
-                else {
-                    val steps = intArrayOf(50, 100, 150, 200, 300, 400, 500, 700, 800)
-                    val r = steps.firstOrNull { it >= metres } ?: ((Math.round(metres / 100.0) * 100).toInt())
-                    MapPhrases.current().meters(r)
-                }
+                if (metres >= 950) MapPhrases.current().kilometers(metres / 1000.0)
+                else MapPhrases.current().meters(nearest(metres))
             }
         }
+
+        /** To the nearest 50, and from 300 on to the nearest 100. It was always rounded up: 560 m was "in 700 metres". */
+        private fun nearest(v: Double): Int = (if (v < 275) Math.round(v / 50) * 50 else Math.round(v / 100) * 100).toInt().coerceAtLeast(50)
 
         fun formatSpeed(speedKmh: Float, units: MapUnits): String = when (units) {
             MapUnits.METRIC -> String.format("%.0f", speedKmh)
@@ -673,16 +770,9 @@ class GpxNav(
             MapUnits.IMPERIAL -> "↑${(metres * 3.28084).roundToInt()}"
         }
 
-        /**
-         * Seconds to destination. When stopped / crawling we still estimate using a typical
-         * motorcycle cruise (~50 km/h) so ETA never blanks to "—" while riding UI is up.
-         */
-        fun etaSeconds(remainM: Double, speedMps: Float): Long? {
-            if (remainM <= 0.0) return 0L
-            // ~1.5 m/s ≈ walking; below that use a sensible assumed cruise (50 km/h).
-            val v = if (speedMps >= 1.5f) speedMps.toDouble() else 50.0 / 3.6
-            return (remainM / v).roundToLong().coerceAtLeast(0L)
-        }
+        /** Seconds a whole route takes, from the router's own ([RoutePlan] gives 0 when it has none). */
+        fun tripSeconds(distanceM: Double, durationSec: Double): Long =
+            RidePace.ride.real(if (durationSec > 0) durationSec else distanceM / CRUISE_MPS).roundToLong()
 
         fun formatEta(sec: Long?): String {
             if (sec == null) return "—"
