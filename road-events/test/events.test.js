@@ -40,6 +40,14 @@ test("DGT: what is no business of a motorcycle, or is over, stays out", () => {
   for (const out of ["30415629", "31526077", "28029007", "21113703", "27216349", "20321928"]) assert.ok(!ids.includes("dgt-" + out), out);
 });
 
+test("DGT: a vehicle that has stopped is over in an hour", () => {
+  const e = by(dgt(data("dgt.xml"), NOW), "dgt-31532001"); // since 11:30
+  assert.equal(e.k, "hazard");
+  assert.equal(e.e - e.s, 3600);
+  assert.ok(e.p.length === 2 && e.g > 0);
+  assert.equal(by(dgt(data("dgt.xml"), NOW), "dgt-31526079").e, undefined); // the rest, only when they say it
+});
+
 test("DGT: snow, fog, an accident and a landslide", () => {
   const events = dgt(data("dgt.xml"), NOW);
   assert.equal(by(events, "dgt-31526079").k, "snow"); // chains

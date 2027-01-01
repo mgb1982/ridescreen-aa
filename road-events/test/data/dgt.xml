@@ -1,4 +1,60 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml version="
+    <sit:situation id="31532000">
+        <sit:headerInformation>
+            <com:informationStatus>real</com:informationStatus>
+        </sit:headerInformation>
+        <sit:situationRecord xsi:type="sit:GenericSituationRecord" id="31532001" version="1">
+            <sit:situationRecordCreationReference>GRU_1</sit:situationRecordCreationReference>GRU_1<sit:situationRecordCreationTime>2027-01-01T12:30:00.000+01:00</sit:situationRecordCreationTime>
+            <sit:situationRecordVersionTime>2027-01-01T12:30:00.000+01:00</sit:situationRecordVersionTime>
+            <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+            <sit:source>
+                <com:sourceIdentification>DGT3.0</com:sourceIdentification>
+            </sit:source>
+            <sit:validity>
+                <com:validityStatus>active</com:validityStatus>
+                <com:validityTimeSpecification>
+                    <com:overallStartTime>2027-01-01T12:30:00.000+01:00</com:overallStartTime>
+                </com:validityTimeSpecification>
+            </sit:validity>
+            <sit:cause>
+                <sit:causeType>vehicleObstruction</sit:causeType>
+                <sit:detailedCauseType>
+                    <sit:vehicleObstructionType>vehicleStuck</sit:vehicleObstructionType>
+                </sit:detailedCauseType>
+            </sit:cause>
+            <sit:locationReference xsi:type="loc:PointLocation">
+                <loc:supplementaryPositionalDescription>
+                    <loc:roadInformation>
+                        <loc:roadName>GC-15</loc:roadName>
+                    </loc:roadInformation>
+                </loc:supplementaryPositionalDescription>
+                <loc:tpegPointLocation xsi:type="loc:TpegSimplePoint">
+                    <loc:tpegDirection>northEastBound</loc:tpegDirection>
+                    <loc:tpegSimplePointLocationType>nonLinkedPoint</loc:tpegSimplePointLocationType>
+                    <loc:point xsi:type="loc:TpegNonJunctionPoint">
+                        <loc:pointCoordinates>
+                            <loc:latitude>28.010563</loc:latitude>
+                            <loc:longitude>-15.530426</loc:longitude>
+                        </loc:pointCoordinates>
+                        <loc:_tpegNonJunctionPointExtension>
+                            <loc:extendedTpegNonJunctionPoint>
+                                <lse:autonomousCommunity>Canarias</lse:autonomousCommunity>
+                                <lse:kilometerPoint>11.024</lse:kilometerPoint>
+                                <lse:municipality>Vega de San Mateo</lse:municipality>
+                                <lse:province>Las Palmas</lse:province>
+                            </loc:extendedTpegNonJunctionPoint>
+                        </loc:_tpegNonJunctionPointExtension>
+                    </loc:point>
+                    <loc:_tpegSimplePointExtension>
+                        <loc:extendedTpegSimplePoint>
+                            <lse:tpegDirectionRoad>negative</lse:tpegDirectionRoad>
+                        </loc:extendedTpegSimplePoint>
+                    </loc:_tpegSimplePointExtension>
+                </loc:tpegPointLocation>
+            </sit:locationReference>
+            <sit:genericSituationRecordName>incident</sit:genericSituationRecordName>
+        </sit:situationRecord>
+    </sit:situation>1.0" encoding="UTF-8" standalone="yes"?>
 <d2:payload xsi:type="sit:SituationPublication" lang="es" modelBaseVersion="3" profileName="DGT (Spain) Profile RTTI SituationPublication" profileVersion="3.7_3.1" xsi:schemaLocation="http://levelC/schema/3/d2Payload https://nap.dgt.es/datex2/v3/dgt/SituationPublication/xsd/3.7_1.0/LevelC_3_D2Payload.xsd" xmlns:com="http://levelC/schema/3/common" xmlns:loc="http://levelC/schema/3/locationReferencing" xmlns:cse="http://levelC/schema/3/commonSpanishExtension" xmlns:sse="http://levelC/schema/3/situationSpanishExtension" xmlns:d2="http://levelC/schema/3/d2Payload" xmlns:sit="http://levelC/schema/3/situation" xmlns:ns3="http://levelC/schema/3/locationExtension" xmlns:lse="http://levelC/schema/3/locationReferencingSpanishExtension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <com:feedDescription>
         <com:values>
