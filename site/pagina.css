@@ -198,6 +198,9 @@ html.p-compat[data-modo=noche]{--flood:#161D18;--ink:#D1A955;--glow:#D1A955}
 .p-compat .entrada .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
 .p-compat .pagina section{padding-top:clamp(56px,6vw,92px)}
 .p-compat .note{max-width:44em}
+.real{max-width:760px}
+.real img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.real figcaption{margin-top:12px;color:var(--muted);font-size:16px}
 .tablewrap{overflow-x:auto}
 .cmp.compat td:first-child{color:var(--fg);width:46%;font-weight:600}
 .cmp.compat td small{display:block;color:var(--muted);font-weight:400;font-size:14.5px;margin-top:4px}
