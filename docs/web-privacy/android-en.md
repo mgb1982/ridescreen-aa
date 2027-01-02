@@ -2,7 +2,7 @@
 
 RideScreen is an Android app that shows Android Auto, a map of its own or your phone's screen on your motorcycle's dash, and records your rides. It is published by Manel García (GitHub: mgb1982), as an individual. Contact: hola@ridescreen.app
 
-Last updated: 28 December 2026
+Last updated: 2 January 2027
 
 This covers both the Google Play version and the one downloaded from ridescreen.app. Where they differ, we say so.
 
@@ -12,6 +12,12 @@ This covers both the Google Play version and the one downloaded from ridescreen.
 - **Your rides stay on your phone.** Rides, routes, settings and bike data are stored on the phone itself.
 - **No data is sold.** Some features send your position to map services in order to work; they are all listed on this page.
 - **Anonymous reports are on by default.** You can turn them off in Settings › Privacy.
+
+## Why Google Play says the app may share your location
+
+Because some features need to ask a map or weather service: working out a route, searching for a place, naming a ride, checking for rain or showing speed cameras. To do that, they send it the position or area needed and, if you search or ask for a route, what you type, the destination and the stops. They do not send it your name or any identifier of yours, although, like any website, it sees your IP address. Google uses the word “share” for any data that reaches another company, and that is why we declare it.
+
+We do not sell your data, there are no ads and we do not use your location for advertising. Your rides are stored on your phone and do not pass through our servers; if Android backup is on, they may also be stored in your Google account. Your exact position only passes through our server if you share a ride live or join a group ride, with the name or nickname you enter. It is seen by anyone who has the link or is in the group, and it is deleted afterwards.
 
 ## Permissions and what they are for
 
@@ -61,14 +67,17 @@ These services receive the request and your IP address, like any website you vis
 | Dash map and offline maps | OpenFreeMap | The area shown or downloaded |
 | Dash map in mainland China, only if you add your own key | Tianditu (tianditu.gov.cn) | The area shown and your key |
 | Map of a saved ride | OpenStreetMap | The area of the ride |
-| Working out routes and arrival time | Valhalla (FOSSGIS), OSRM, or OpenRouteService if you add your own key | Start, destination and stops |
+| Working out routes and arrival time | Valhalla (FOSSGIS), OSRM, or OpenRouteService if you add your own key | Start, destination and stops. Since version 3.2, if a road on your way is closed, also a few points of that closure |
+| Closures and roadworks on your route, in Spain (since version 3.2) | RideScreen's server, hosted on Cloudflare | Only that you ask for the list, which is the same for everybody. Neither your position nor your route: the app looks on the phone for what affects you. It can be turned off in the map options |
+| Opening a short link of Google Maps or Apple Maps (since version 3.2) | Google or Apple | The link you share with the app |
 | Searching for a place | Photon (Komoot) and Nominatim (OpenStreetMap) | What you type and your position |
 | Ride names | Nominatim | Start and end, rounded to about 100 m |
 | Street names in “Your traffic lights” | Nominatim | The position of those junctions, only when you open the screen |
 | Speed cameras and speed limits | ridescreen.app and, where we have no data of our own, Overpass (OpenStreetMap) | The area, about 5 km, and the country |
 | Traffic lights, places and offline roads | Overpass | The map area |
 | Weather and rain alert | Open‑Meteo | Your position or your parking spot and, when you see the weather of a route, between 2 and 8 points of it; all rounded to 1 km |
-| Petrol stations in Spain | ridescreen.app | The area, about 25 km |
+| Petrol stations with prices, in Spain and Italy | ridescreen.app | The area, about 25 km |
+| Petrol stations without a price, in other countries (since version 3.2) | ridescreen.app and, where we have no data of our own, Overpass | The area, about 50 km, and the country; Overpass gets your position rounded to 1 km. Only when you open that screen |
 | Design gallery | ridescreen.app | Which designs you view or download, nothing about you |
 | Checking for a new version (ridescreen.app version only) | GitHub | Nothing else |
 

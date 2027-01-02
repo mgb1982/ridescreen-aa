@@ -2,7 +2,7 @@
 
 RideScreen es una app para Android que muestra en el cuadro de tu moto Android Auto, un mapa propio o la pantalla del móvil, y te deja grabar viajes. La publica Manel García (GitHub: mgb1982), a título individual. Contacto: hola@ridescreen.app
 
-Última actualización: 28 de diciembre de 2026
+Última actualización: 2 de enero de 2027
 
 Vale para la versión de Google Play y para la que se descarga de ridescreen.app. Donde se diferencian, se dice.
 
@@ -12,6 +12,12 @@ Vale para la versión de Google Play y para la que se descarga de ridescreen.app
 - **Tus viajes se quedan en tu móvil.** Los viajes, las rutas, los ajustes y los datos de la moto se guardan en el propio teléfono.
 - **No se venden datos.** Algunas funciones envían tu posición a servicios de mapas para poder funcionar; están todas en esta página.
 - **Los informes anónimos vienen activados** y se apagan en Ajustes › Privacidad.
+
+## Por qué Google Play dice que la app puede compartir tu ubicación
+
+Porque algunas funciones necesitan preguntar a un servicio de mapas o del tiempo: calcular una ruta, buscar un sitio, poner nombre a un viaje, ver la lluvia o mostrar radares. Para eso le envían la posición o la zona necesaria y, si buscas o pides una ruta, lo que escribes, el destino y las paradas. No le envían tu nombre ni ningún identificador tuyo, aunque, como cualquier web, ve tu dirección IP. Google llama «compartir» a cualquier dato que llega a otra empresa, y por eso lo declaramos.
+
+No vendemos tus datos, no hay anuncios y no usamos tu ubicación para publicidad. Tus viajes se guardan en tu móvil y no pasan por nuestros servidores; si tienes activada la copia de seguridad de Android, también pueden guardarse en tu cuenta de Google. Tu posición exacta solo pasa por nuestro servidor si compartes un viaje en directo o entras en una salida en grupo, con el nombre o apodo que pongas. La ven quienes tengan el enlace o estén en el grupo, y se borra después.
 
 ## Qué permisos pide y para qué
 
@@ -61,14 +67,17 @@ Estos servicios reciben la petición y tu dirección IP, como cualquier web que 
 | Mapa del cuadro y mapas sin conexión | OpenFreeMap | La zona que se ve o que descargas |
 | Mapa del cuadro en China continental, solo si pones tu clave | Tianditu (tianditu.gov.cn) | La zona que se ve y tu clave |
 | Mapa de un viaje guardado | OpenStreetMap | La zona del viaje |
-| Calcular rutas y la hora de llegada | Valhalla (FOSSGIS), OSRM u OpenRouteService si pones tu clave | Salida, destino y paradas |
+| Calcular rutas y la hora de llegada | Valhalla (FOSSGIS), OSRM u OpenRouteService si pones tu clave | Salida, destino y paradas. Desde la versión 3.2, si hay una carretera cortada en tu camino, también unos puntos de ese corte |
+| Cortes y obras en tu ruta, en España (desde la versión 3.2) | Servidor de RideScreen, alojado en Cloudflare | Solo que pides la lista, que es la misma para todos. Ni tu posición ni tu ruta: la app busca en el móvil lo que te afecta. Se apaga en las opciones del mapa |
+| Abrir un enlace corto de Google Maps o de Apple Maps (desde la versión 3.2) | Google o Apple | El enlace que compartes con la app |
 | Buscar un sitio | Photon (Komoot) y Nominatim (OpenStreetMap) | Lo que escribes y tu posición |
 | Nombre de los viajes | Nominatim | Inicio y final, redondeados a unos 100 m |
 | Calles de «Tus semáforos» | Nominatim | La posición de esos cruces, solo al abrir la pantalla |
 | Radares y límites de velocidad | ridescreen.app y, donde no hay datos nuestros, Overpass (OpenStreetMap) | La zona, de unos 5 km, y el país |
 | Semáforos, sitios y carreteras sin conexión | Overpass | La zona del mapa |
 | El tiempo y el aviso de lluvia | Open‑Meteo | Tu posición o la del aparcamiento y, si ves el tiempo de una ruta, entre 2 y 8 puntos de ella; todo redondeado a 1 km |
-| Gasolineras de España | ridescreen.app | La zona, de unos 25 km |
+| Gasolineras con precio, en España e Italia | ridescreen.app | La zona, de unos 25 km |
+| Gasolineras sin precio, en otros países (desde la versión 3.2) | ridescreen.app y, donde no hay datos nuestros, Overpass | La zona, de unos 50 km, y el país; a Overpass, tu posición redondeada a 1 km. Solo al abrir esa pantalla |
 | Galería de diseños | ridescreen.app | Qué diseños miras o descargas, nada sobre ti |
 | Saber si hay versión nueva (solo la versión de ridescreen.app) | GitHub | Nada más |
 

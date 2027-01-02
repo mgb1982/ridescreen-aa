@@ -1,6 +1,6 @@
 # OpenCfMoto — Privacy & Permissions
 
-_Last updated: 2027-01-01 (fuel prices in Italy)_
+_Last updated: 2027-01-02 (closures and roadworks, petrol stations without a price, short map links: version 3.2)_
 
 > **RideScreen AA** is a fork of OpenCfMoto maintained by Manel (GitHub: mgb1982). Everything
 > below applies to it; the only difference is **who receives the anonymous reports** — since
@@ -223,6 +223,13 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
   (once a day, [IODL 2.0](https://www.dati.gov.it/iodl/2.0/)). It asks only for the tile(s) around you, so
   the server can see roughly which area you are in (and your IP address, like any website), but no ID
   and no exact position.
+- **Closures and roadworks (Spain).** With a route in Spain, the app downloads one list of closed roads, works, accidents and
+  queues from the RideScreen server (a Cloudflare Worker, source under [`road-events/`](https://github.com/mgb1982/ridescreen-aa/tree/fix/road-events/road-events)) and looks on the phone for
+  the ones on your route. The list is the same for everybody: neither your position nor your route is sent, and the server keeps
+  nothing of who asks. If a road on your way is closed, a few points of it go to the public routing service with your request.
+  It can be switched off in the map settings.
+- **Short map links.** When you share a short link of Google Maps or Apple Maps with the app, it opens that link to learn which
+  place or route it is, so Google or Apple receive the request like from any browser. Full links are read on the phone.
 - **Routes and place search.** When you plan a route or navigate to a place from the map, the start and
   destination coordinates go to a public routing service: Valhalla (`valhalla1.openstreetmap.de`) or the
   OSRM demo server, or OpenRouteService if you add your own free API key; the stops you add on the way go
@@ -244,6 +251,11 @@ after 400 days. (Cloudflare and GitHub, as hosts, keep their own request logs, a
 
 ## v3.0 additions
 
+- **Petrol stations without a price.** Where we publish no prices, *Nearby petrol stations* shows the nearest ones of
+  OpenStreetMap: from files of ours on `ridescreen.app/data/stations/` where there are (the server sees which area of about
+  50 km and which country you ask for, and your IP address), or else from the public Overpass service, which receives your
+  position rounded to about 1 km. Neither receives an ID. Only when you open that screen. The country comes from the phone's
+  own geocoder (see *Country* below).
 - **Speed cameras, average-speed sections and speed limits.** On by default; you can turn it off in the map
   options (*Cameras and speed limit*). While it is on and the phone knows where you are, the app downloads the
   speed cameras, average-speed sections and road speed limits around you, and asks again as you move. It asks,
