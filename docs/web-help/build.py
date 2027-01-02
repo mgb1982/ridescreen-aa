@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "site" / "ayuda" / "index.html"
 t = json.loads((HERE / "es.json").read_text(encoding="utf-8"))
 esc = lambda s: html.escape(s, quote=False)
-plain = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s.replace("</p><p>", " ")))
+plain = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s.replace("</p><p>", " ").replace("<ul><li>", " ").replace("</li><li>", " ").replace("</li></ul><p>", " ")))
 GROUP = "https://t.me/ridescreen"
 
 ids = [s["id"] for s in t["sections"]] + [i[0] for s in t["sections"] for i in s["items"]] + ["preguntar", "contenido"]
@@ -68,7 +68,7 @@ document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")}})();
 {sections}
   <section id="preguntar">
     <div class="cab"><h2>¿No está aquí <span>tu duda</span>?</h2></div>
-    <div class="cont"><p>Pregunta en el <a href="{GROUP}">grupo oficial de Telegram</a>, en español o en inglés, o escribe a <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>. Dinos tu moto, tu móvil, la versión de la app y qué pasa.</p><p class="note">No compartas nunca el QR de tu moto ni sus contraseñas. Si te pedimos un registro, mándalo por privado o por correo, no al grupo.</p></div>
+    <div class="cont"><p>Pregunta en el <a href="{GROUP}">grupo oficial de Telegram</a>, en español o en inglés, o escribe a <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>. Dinos tu moto, tu móvil, la versión de la app y qué pasa.</p><p>En Android, la versión está en el engranaje de Inicio → «Ayuda» → «Acerca de y créditos», y el registro, en «Ayuda» → «Compartir registros».</p><p class="note">No compartas nunca el QR de tu moto ni sus contraseñas. Si te pedimos un registro, mándalo por privado o por correo, no al grupo.</p></div>
   </section>
 </main>
 
