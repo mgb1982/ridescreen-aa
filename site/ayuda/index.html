@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" class="p-compat" data-modo="dia">
+<head>
+<meta charset="utf-8">
+<!-- Written by docs/web-help/build.py; do not edit by hand. -->
+<style>html,body{background:#DCE4D3}html[data-modo=noche],html[data-modo=noche] body{background:#161D18}
+/* Own copy of the font, so this page does not call Google Fonts. */
+@font-face{font-family:Archivo;src:url(../editor/fonts/archivo_regular.ttf);font-weight:400;font-display:swap}@font-face{font-family:Archivo;src:url(../editor/fonts/archivo_medium.ttf);font-weight:500;font-display:swap}@font-face{font-family:Archivo;src:url(../editor/fonts/archivo_semibold.ttf);font-weight:600;font-display:swap}@font-face{font-family:Archivo;src:url(../editor/fonts/archivo_extrabold.ttf);font-weight:700 800;font-display:swap}</style>
+<script>
+/* Day or night by the visitor's clock, like the dash does. ?modo=dia|noche forces it. */
+(function(){var q=/[?&]modo=(dia|noche)/.exec(location.search),h=new Date().getHours();
+document.documentElement.dataset.modo=q?q[1]:(h>=8&&h<19?"dia":"noche")})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayuda: dudas de Android, iPhone, OBD y llave · RideScreen</title>
+<meta name="description" content="Respuestas a las dudas más habituales de RideScreen en Android y en iPhone: conexión, códigos QR, datos del motor, llave sin contacto y diseños del cuadro.">
+<link rel="canonical" href="https://ridescreen.app/ayuda/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" type="image/png"><link rel="apple-touch-icon" href="../img/icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ridescreen.app/ayuda/"><meta property="og:title" content="Ayuda de RideScreen"><meta property="og:description" content="Respuestas a las dudas más habituales de RideScreen en Android y en iPhone: conexión, códigos QR, datos del motor, llave sin contacto y diseños del cuadro."><meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "name": "Ayuda de RideScreen", "url": "https://ridescreen.app/ayuda/", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "Conecta con la moto, pero no sale Android Auto", "acceptedAnswer": {"@type": "Answer", "text": "Casi siempre se ha parado el servidor de Android Auto, que se apaga al reiniciar el móvil. En los ajustes de Android Auto, toca ⋮ → «Iniciar servidor de unidad principal». Si ya estaba iniciado, páralo y vuelve a iniciarlo."}}, {"@type": "Question", "name": "¿Puedo usar la app sin Android Auto?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con el mapa propio. Con la moto desconectada, en Inicio, toca el último botón de la fila de Llave, Aparcar y Grupo hasta que ponga «Mapa». Conecta más rápido y no hay que iniciar ningún servidor."}}, {"@type": "Question", "name": "¿Dónde están Waze y Google Maps?", "acceptedAnswer": {"@type": "Answer", "text": "Dentro de Android Auto. Si en el cuadro solo ves nuestro mapa, cambia ese mismo botón de Inicio a «Android Auto»."}}, {"@type": "Question", "name": "¿Cómo calibro la inclinación?", "acceptedAnswer": {"@type": "Answer", "text": "Con el móvil en su soporte, la moto recta y el motor apagado: Viajes → «Calibrar inclinación». Hazlo antes de cada viaje."}}, {"@type": "Question", "name": "Mi cuadro enseña dos códigos QR. ¿Cuál escaneo?", "acceptedAnswer": {"@type": "Answer", "text": "Prueba primero el de iPhone. Si la app no lo reconoce, escanea el otro aunque ponga «Android»: en la T350 y la T350X es el que funciona."}}, {"@type": "Question", "name": "Dice que está conectada, pero no veo nada en el cuadro", "acceptedAnswer": {"@type": "Answer", "text": "El cuadro solo enseña la imagen mientras está en su pantalla de conexión con el móvil, que en muchas Zontes se llama «EasyConnection». Si cambias de pantalla desaparece, y al volver sale otra vez."}}, {"@type": "Question", "name": "El mapa sale vacío con el iPhone bloqueado", "acceptedAnswer": {"@type": "Answer", "text": "Al conectar, deja el iPhone desbloqueado y la app abierta un minuto para que cargue el mapa. Después ya puedes bloquearlo."}}, {"@type": "Question", "name": "¿Se conecta sola?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si tienes activado «Conectar automáticamente» y la app abierta en pantalla."}}, {"@type": "Question", "name": "Ya he pagado y sigue saliendo «Tu moto es compatible»", "acceptedAnswer": {"@type": "Answer", "text": "Pulsa «Restaurar compras» con la misma cuenta de Apple con la que pagaste."}}, {"@type": "Question", "name": "¿Por qué no veo las revoluciones?", "acceptedAnswer": {"@type": "Answer", "text": "Hace falta un adaptador OBD conectado a la moto. Sin él tienes mapa, velocidad por GPS, hora y viaje."}}, {"@type": "Question", "name": "¿Qué adaptador OBD compro?", "acceptedAnswer": {"@type": "Answer", "text": "Uno compatible con ELM327 y con Bluetooth. El Vgate iCar Pro Bluetooth 4.0 va con Android y con iPhone. Evita los que solo tienen Wi‑Fi, porque el móvil ya usa el Wi‑Fi para hablar con la moto. No todas las motos dan estos datos."}}, {"@type": "Question", "name": "¿Dónde lo configuro?", "acceptedAnswer": {"@type": "Answer", "text": "En Android: enlázalo antes en los ajustes de Bluetooth del móvil (el PIN suele ser 1234 o 0000). Después, Moto → «Lector OBD (prueba)» → «Empezar», y activa «Usar este adaptador al proyectar». En iPhone: Moto → «Datos del motor» → «Probar adaptador»."}}, {"@type": "Question", "name": "¿Qué QR tengo que escanear para la llave?", "acceptedAnswer": {"@type": "Answer", "text": "El de información de la moto, no el que usas para conectar el móvil. En Android: Moto → «Bloquear / desbloquear (caja keyless)» → «Escanear QR». En iPhone: Moto → «Llave y cierres» → «Configurar la llave» → «Escanear el QR de información»."}}, {"@type": "Question", "name": "¿Necesito la contraseña Bluetooth?", "acceptedAnswer": {"@type": "Answer", "text": "Prueba primero sin ella. Si la moto contesta pero no abre, escribe la que pusiste en la app oficial. No se la mandes a nadie, tampoco a nosotros."}}, {"@type": "Question", "name": "¿Cómo descargo un diseño?", "acceptedAnswer": {"@type": "Answer", "text": "Desde la propia app, sin pasar por la web. En Android: Inicio → «Estilo» → «Estilo del dashboard» → «Galería…». En iPhone: Ajustes → «Estilo del cuadro» → «Galería de diseños»."}}, {"@type": "Question", "name": "¿Se pueden quitar las franjas de arriba y de abajo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las dibuja la propia moto, y la app no puede taparlas."}}]}</script>
+<meta name="theme-color" content="#161D18">
+<link rel="stylesheet" href="../estilo.css?v=20261217">
+<link rel="stylesheet" href="../pagina.css?v=20270102">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="entrada">
+  <div class="top">
+    <a class="marca" href="../"><img src="../img/icon.svg" alt="" width="34" height="34">RideScreen</a>
+    <nav aria-label="Principal"><a href="../#apps">Android y iPhone</a><a href="../guia/">Guía</a><a href="../compatibilidad/">Compatibilidad</a><a class="op" href="../dashpacks/">Diseños</a></nav>
+  </div>
+  <div class="cuerpo">
+    <div class="dicho">
+<p class="eyebrow">Ayuda</p>
+<h1>¿En qué te <span>ayudamos</span>?</h1>
+<p class="lede">Las dudas que más nos llegan, con el botón exacto que hay que tocar. Si la tuya no está, pregunta en el grupo oficial de Telegram.</p>
+<div class="cta"><a class="btn" href="https://t.me/ridescreen">Grupo de Telegram</a><a class="btn borde" href="../guia/">Guía de instalación</a></div>
+<nav aria-label="En esta página"><ul class="indice"><li><a href="#android">Android</a></li><li><a href="#iphone">iPhone</a></li><li><a href="#obd">Datos del motor (OBD)</a></li><li><a href="#llave">Llave sin contacto</a></li><li><a href="#disenos">Diseños</a></li><li><a href="#preguntar">Preguntar</a></li></ul></nav>
+    </div>
+  </div>
+</header>
+
+<main class="pagina" id="contenido">
+  <section id="android">
+    <div class="cab"><h2>Android</h2><p class="sub">Si falla la instalación o la primera conexión, empieza por la <a href="../guia/#s5">guía</a>: explica cada aviso de la app.</p></div>
+    <div class="cont"><div class="faq">
+      <details id="sin-android-auto"><summary>Conecta con la moto, pero no sale Android Auto</summary><p>Casi siempre se ha parado el servidor de Android Auto, que se apaga al reiniciar el móvil. En los ajustes de Android Auto, toca <strong>⋮ → «Iniciar servidor de unidad principal»</strong>. Si ya estaba iniciado, páralo y vuelve a iniciarlo.</p></details>
+      <details id="mapa-propio"><summary>¿Puedo usar la app sin Android Auto?</summary><p>Sí, con el mapa propio. Con la moto desconectada, en Inicio, toca el último botón de la fila de Llave, Aparcar y Grupo hasta que ponga <strong>«Mapa»</strong>. Conecta más rápido y no hay que iniciar ningún servidor.</p></details>
+      <details id="waze"><summary>¿Dónde están Waze y Google Maps?</summary><p>Dentro de Android Auto. Si en el cuadro solo ves nuestro mapa, cambia ese mismo botón de Inicio a <strong>«Android Auto»</strong>.</p></details>
+      <details id="inclinacion"><summary>¿Cómo calibro la inclinación?</summary><p>Con el móvil en su soporte, la moto recta y el motor apagado: <strong>Viajes → «Calibrar inclinación»</strong>. Hazlo antes de cada viaje.</p></details>
+    </div></div>
+  </section>
+  <section id="iphone">
+    <div class="cab"><h2>iPhone</h2></div>
+    <div class="cont"><div class="faq">
+      <details id="dos-qr"><summary>Mi cuadro enseña dos códigos QR. ¿Cuál escaneo?</summary><p>Prueba primero el de iPhone. Si la app no lo reconoce, escanea el otro aunque ponga «Android»: en la T350 y la T350X es el que funciona.</p></details>
+      <details id="no-veo-nada"><summary>Dice que está conectada, pero no veo nada en el cuadro</summary><p>El cuadro solo enseña la imagen mientras está en su pantalla de conexión con el móvil, que en muchas Zontes se llama «EasyConnection». Si cambias de pantalla desaparece, y al volver sale otra vez.</p></details>
+      <details id="mapa-vacio"><summary>El mapa sale vacío con el iPhone bloqueado</summary><p>Al conectar, deja el iPhone desbloqueado y la app abierta un minuto para que cargue el mapa. Después ya puedes bloquearlo.</p></details>
+      <details id="conecta-sola"><summary>¿Se conecta sola?</summary><p>Sí, si tienes activado <strong>«Conectar automáticamente»</strong> y la app abierta en pantalla.</p></details>
+      <details id="ya-he-pagado"><summary>Ya he pagado y sigue saliendo «Tu moto es compatible»</summary><p>Pulsa <strong>«Restaurar compras»</strong> con la misma cuenta de Apple con la que pagaste.</p></details>
+    </div></div>
+  </section>
+  <section id="obd">
+    <div class="cab"><h2>Datos del motor (OBD)</h2></div>
+    <div class="cont"><div class="faq">
+      <details id="revoluciones"><summary>¿Por qué no veo las revoluciones?</summary><p>Hace falta un adaptador OBD conectado a la moto. Sin él tienes mapa, velocidad por GPS, hora y viaje.</p></details>
+      <details id="adaptador"><summary>¿Qué adaptador OBD compro?</summary><p>Uno compatible con ELM327 y con Bluetooth. El Vgate iCar Pro Bluetooth 4.0 va con Android y con iPhone.</p><p>Evita los que solo tienen Wi‑Fi, porque el móvil ya usa el Wi‑Fi para hablar con la moto. No todas las motos dan estos datos.</p></details>
+      <details id="configurar-obd"><summary>¿Dónde lo configuro?</summary><p><strong>En Android:</strong> enlázalo antes en los ajustes de Bluetooth del móvil (el PIN suele ser 1234 o 0000). Después, Moto → «Lector OBD (prueba)» → «Empezar», y activa «Usar este adaptador al proyectar».</p><p><strong>En iPhone:</strong> Moto → «Datos del motor» → «Probar adaptador».</p></details>
+    </div></div>
+  </section>
+  <section id="llave">
+    <div class="cab"><h2>Llave sin contacto</h2></div>
+    <div class="cont"><div class="faq">
+      <details id="qr-llave"><summary>¿Qué QR tengo que escanear para la llave?</summary><p>El de información de la moto, no el que usas para conectar el móvil.</p><p><strong>En Android:</strong> Moto → «Bloquear / desbloquear (caja keyless)» → «Escanear QR».</p><p><strong>En iPhone:</strong> Moto → «Llave y cierres» → «Configurar la llave» → «Escanear el QR de información».</p></details>
+      <details id="contrasena"><summary>¿Necesito la contraseña Bluetooth?</summary><p>Prueba primero sin ella. Si la moto contesta pero no abre, escribe la que pusiste en la app oficial. No se la mandes a nadie, tampoco a nosotros.</p></details>
+    </div></div>
+  </section>
+  <section id="disenos">
+    <div class="cab"><h2>Diseños</h2></div>
+    <div class="cont"><div class="faq">
+      <details id="descargar-diseno"><summary>¿Cómo descargo un diseño?</summary><p>Desde la propia app, sin pasar por la web.</p><p><strong>En Android:</strong> Inicio → «Estilo» → «Estilo del dashboard» → «Galería…».</p><p><strong>En iPhone:</strong> Ajustes → «Estilo del cuadro» → «Galería de diseños».</p></details>
+      <details id="franjas"><summary>¿Se pueden quitar las franjas de arriba y de abajo?</summary><p>No. Las dibuja la propia moto, y la app no puede taparlas.</p></details>
+    </div></div>
+  </section>
+  <section id="preguntar">
+    <div class="cab"><h2>¿No está aquí <span>tu duda</span>?</h2></div>
+    <div class="cont"><p>Pregunta en el <a href="https://t.me/ridescreen">grupo oficial de Telegram</a>, en español o en inglés, o escribe a <a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a>. Dinos tu moto, tu móvil, la versión de la app y qué pasa.</p><p class="note">No compartas nunca el QR de tu moto ni sus contraseñas. Si te pedimos un registro, mándalo por privado o por correo, no al grupo.</p></div>
+  </section>
+</main>
+
+<footer class="pie"><div>
+  <div class="enlaces"><a href="../">RideScreen</a><a href="../guia/">Guía</a><a href="../ios/">iPhone</a><a href="../compatibilidad/">Compatibilidad</a><a href="../reloj/">Reloj</a><a href="../dashpacks/">Diseños</a><a href="../editor/">Editor</a><a href="../privacidad/">Privacidad</a><a href="https://t.me/ridescreen">Telegram</a><a href="mailto:hola@ridescreen.app">hola@ridescreen.app</a></div>
+  <p>RideScreen es una app independiente: no es oficial ni está afiliada con ningún fabricante de motos. iPhone es una marca de Apple Inc. Android Auto y Google Maps son marcas de Google LLC. Úsala con responsabilidad: la vista, siempre en la carretera.</p>
+</div></footer>
+<script>
+/* ridescreen.app/ayuda/#dos-qr opens that answer. */
+(function(){function f(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView()}}
+addEventListener("hashchange",f);f()})();
+</script>
+</body>
+</html>

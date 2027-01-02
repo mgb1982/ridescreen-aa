@@ -1,0 +1,32 @@
+{
+  "title": "Ayuda: dudas de Android, iPhone, OBD y llave · RideScreen",
+  "description": "Respuestas a las dudas más habituales de RideScreen en Android y en iPhone: conexión, códigos QR, datos del motor, llave sin contacto y diseños del cuadro.",
+  "sections": [
+    {"id": "android", "name": "Android", "intro": "Si falla la instalación o la primera conexión, empieza por la <a href=\"../guia/#s5\">guía</a>: explica cada aviso de la app.", "items": [
+      ["sin-android-auto", "Conecta con la moto, pero no sale Android Auto", "<p>Casi siempre se ha parado el servidor de Android Auto, que se apaga al reiniciar el móvil. En los ajustes de Android Auto, toca <strong>⋮ → «Iniciar servidor de unidad principal»</strong>. Si ya estaba iniciado, páralo y vuelve a iniciarlo.</p>"],
+      ["mapa-propio", "¿Puedo usar la app sin Android Auto?", "<p>Sí, con el mapa propio. Con la moto desconectada, en Inicio, toca el último botón de la fila de Llave, Aparcar y Grupo hasta que ponga <strong>«Mapa»</strong>. Conecta más rápido y no hay que iniciar ningún servidor.</p>"],
+      ["waze", "¿Dónde están Waze y Google Maps?", "<p>Dentro de Android Auto. Si en el cuadro solo ves nuestro mapa, cambia ese mismo botón de Inicio a <strong>«Android Auto»</strong>.</p>"],
+      ["inclinacion", "¿Cómo calibro la inclinación?", "<p>Con el móvil en su soporte, la moto recta y el motor apagado: <strong>Viajes → «Calibrar inclinación»</strong>. Hazlo antes de cada viaje.</p>"]
+    ]},
+    {"id": "iphone", "name": "iPhone", "items": [
+      ["dos-qr", "Mi cuadro enseña dos códigos QR. ¿Cuál escaneo?", "<p>Prueba primero el de iPhone. Si la app no lo reconoce, escanea el otro aunque ponga «Android»: en la T350 y la T350X es el que funciona.</p>"],
+      ["no-veo-nada", "Dice que está conectada, pero no veo nada en el cuadro", "<p>El cuadro solo enseña la imagen mientras está en su pantalla de conexión con el móvil, que en muchas Zontes se llama «EasyConnection». Si cambias de pantalla desaparece, y al volver sale otra vez.</p>"],
+      ["mapa-vacio", "El mapa sale vacío con el iPhone bloqueado", "<p>Al conectar, deja el iPhone desbloqueado y la app abierta un minuto para que cargue el mapa. Después ya puedes bloquearlo.</p>"],
+      ["conecta-sola", "¿Se conecta sola?", "<p>Sí, si tienes activado <strong>«Conectar automáticamente»</strong> y la app abierta en pantalla.</p>"],
+      ["ya-he-pagado", "Ya he pagado y sigue saliendo «Tu moto es compatible»", "<p>Pulsa <strong>«Restaurar compras»</strong> con la misma cuenta de Apple con la que pagaste.</p>"]
+    ]},
+    {"id": "obd", "name": "Datos del motor (OBD)", "items": [
+      ["revoluciones", "¿Por qué no veo las revoluciones?", "<p>Hace falta un adaptador OBD conectado a la moto. Sin él tienes mapa, velocidad por GPS, hora y viaje.</p>"],
+      ["adaptador", "¿Qué adaptador OBD compro?", "<p>Uno compatible con ELM327 y con Bluetooth. El Vgate iCar Pro Bluetooth 4.0 va con Android y con iPhone.</p><p>Evita los que solo tienen Wi‑Fi, porque el móvil ya usa el Wi‑Fi para hablar con la moto. No todas las motos dan estos datos.</p>"],
+      ["configurar-obd", "¿Dónde lo configuro?", "<p><strong>En Android:</strong> enlázalo antes en los ajustes de Bluetooth del móvil (el PIN suele ser 1234 o 0000). Después, Moto → «Lector OBD (prueba)» → «Empezar», y activa «Usar este adaptador al proyectar».</p><p><strong>En iPhone:</strong> Moto → «Datos del motor» → «Probar adaptador».</p>"]
+    ]},
+    {"id": "llave", "name": "Llave sin contacto", "items": [
+      ["qr-llave", "¿Qué QR tengo que escanear para la llave?", "<p>El de información de la moto, no el que usas para conectar el móvil.</p><p><strong>En Android:</strong> Moto → «Bloquear / desbloquear (caja keyless)» → «Escanear QR».</p><p><strong>En iPhone:</strong> Moto → «Llave y cierres» → «Configurar la llave» → «Escanear el QR de información».</p>"],
+      ["contrasena", "¿Necesito la contraseña Bluetooth?", "<p>Prueba primero sin ella. Si la moto contesta pero no abre, escribe la que pusiste en la app oficial. No se la mandes a nadie, tampoco a nosotros.</p>"]
+    ]},
+    {"id": "disenos", "name": "Diseños", "items": [
+      ["descargar-diseno", "¿Cómo descargo un diseño?", "<p>Desde la propia app, sin pasar por la web.</p><p><strong>En Android:</strong> Inicio → «Estilo» → «Estilo del dashboard» → «Galería…».</p><p><strong>En iPhone:</strong> Ajustes → «Estilo del cuadro» → «Galería de diseños».</p>"],
+      ["franjas", "¿Se pueden quitar las franjas de arriba y de abajo?", "<p>No. Las dibuja la propia moto, y la app no puede taparlas.</p>"]
+    ]}
+  ]
+}

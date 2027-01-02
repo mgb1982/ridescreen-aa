@@ -14,7 +14,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent.parent / "site"
-VERSION = "20270102"        # changes the address of the css and js, so nobody mixes an old one with a new page
+VERSION = "20270102b"        # changes the address of the css and js, so nobody mixes an old one with a new page
 LANGS = ["es", "ca", "en", "it", "el", "ru", "de", "fr", "pt", "th"]
 APK = "https://github.com/mgb1982/ridescreen-aa/releases/latest"
 APP_STORE = "https://apps.apple.com/app/apple-store/id6837837867?pt=129846497&amp;ct=web&amp;mt=8"  # campaign "web" in App Store Connect; escaped for href
@@ -70,6 +70,9 @@ def page(lang, names):
     ios = "ios/" if lang in ("es", "ca", "en") else "../en/ios/"
     privacy = {"es": "privacidad/", "ca": "../privacidad/", "en": "privacy/"}.get(lang, "../en/privacy/")
     compat = root + {"es": "compatibilidad/", "ca": "ca/compatibilitat/", "th": "th/compatibility/"}.get(lang, "en/compatibility/")  # page only in es, ca, en, th
+    # The help page (docs/web-help) exists only in Spanish for now.
+    more = 'Más respuestas, en la <a href="ayuda/">página de ayuda</a>. ' if lang == "es" else ""
+    help_link = '<a href="ayuda/">Ayuda</a>' if lang == "es" else ""
     editor = root + "editor/" + ("" if lang == "es" else "?lang=" + lang)
     shot = lambda n: root + "img/" + ("" if lang == "es" else lang + "/") + n + ".webp"
     ids = IDS_ES if lang in ("es", "ca") else IDS_EN
@@ -267,6 +270,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
     <h2>{e("faq_h")}</h2>
     <div>
 {faq}
+      <p class="todas">{more}{t["group_line"]}</p>
     </div>
   </section>
 
@@ -280,7 +284,7 @@ document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.
 </main>
 
 <footer class="pie"><div>
-  <div class="enlaces"><a href="{guide}">{e("f_guide")}</a><a href="{ios}">iPhone</a><a href="{watch}">{e("f_watch")}</a><a href="dashpacks/">{e("f_designs")}</a><a href="{editor}">{e("f_editor")}</a><a href="https://github.com/mgb1982/ridescreen-aa">{e("f_code")}</a><a href="{privacy}">{e("f_privacy")}</a><a href="https://ko-fi.com/mgb1982">{e("f_coffee")}</a></div>
+  <div class="enlaces"><a href="{guide}">{e("f_guide")}</a>{help_link}<a href="{ios}">iPhone</a><a href="{watch}">{e("f_watch")}</a><a href="dashpacks/">{e("f_designs")}</a><a href="{editor}">{e("f_editor")}</a><a href="https://github.com/mgb1982/ridescreen-aa">{e("f_code")}</a><a href="{privacy}">{e("f_privacy")}</a><a href="https://t.me/ridescreen">Telegram</a><a href="https://ko-fi.com/mgb1982">{e("f_coffee")}</a></div>
   <p>{t["thanks"].replace("{names}", THANKS)}</p>
   <p>{t["based"]}</p>
   <p>{e("legal")}</p>

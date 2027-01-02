@@ -110,6 +110,7 @@
     ["¿Gasta datos móviles?", "Para los mapas, las salidas en grupo, la música en streaming y las gasolineras, sí. La conexión con la moto va por su propio Wi‑Fi."],
     ["Algo no funciona, ¿qué hago?", "Mira la <a href=\"{guide}\">guía</a>, que tiene los errores más habituales. Si sigue igual, comparte los registros desde la app o escribe a <a href=\"mailto:hola@ridescreen.app\">hola@ridescreen.app</a>."]
   ],
+  "group_line": "¿Te queda alguna duda? Pregunta en el <a href=\"https://t.me/ridescreen\">grupo oficial de Telegram</a>, en español o en inglés.",
   "start_h": "Diez minutos y arrancas.",
   "steps": [
     ["Instala la app", "El APK desde aquí o, en iPhone, desde la App Store."],
